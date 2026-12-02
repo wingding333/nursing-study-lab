@@ -18,3 +18,13 @@ Bubble tubes (canvas 2D v2, then a WebGL tube stage) are removed. KEEP LIST chan
 - Alternatives: canvas 2D (one radial gradient per bubble per frame, flatter look); 40 CSS elements (many animated
   layers, no rim color shift); Three.js (~670 KB for one effect).
 - Trade-offs: ~6 KB code; GPU work while visible (DPR capped at 1.5, paused off-screen); fallback is a plain panel.
+
+## Revision 12/2 (Lia: "look like the bubbles inside the sensory tubes, just no tubes … relaxing"; "more 3d and realistic";
+photo of her purple LED tube: dense small glowing bubbles in dark water)
+- Hero = the lit water: near-black with an LED-colored haze, brighter toward the bottom.
+- 5 depth layers of rising bubbles (one bokeh layer out of focus + 4 sharp layers, 1.6–15 px radius), each with a lit rim,
+  white specular highlight and soft glow halo; ~1,500 bubbles visible on desktop.
+- LED color cycles slowly (12 s hold, eased fade; 285→320→232→190→160→45), three zones slightly offset for variation.
+- Rendering: one bubble per grid cell per layer (bubble always inside its cell → one lookup per layer per pixel);
+  each column rises at its own speed so no grid shows. Cost: 5 lookups/pixel vs 78–114 bubble tests in the earlier versions.
+- Phone: bubbles ×0.75; text column dims bubbles to 45% (desktop) / 60% (phone).

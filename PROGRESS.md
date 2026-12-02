@@ -135,4 +135,5 @@ LAST PUBLISHED: 1796169607-674d (unchanged; publish on hold per Lia)
 
 [x] 12/2 chat (seq 4): BM_SCORED=true (Lia: burn math scored). check.js rAF crash from mod_tubes.js fixed. Lia: bubble header "still terrible" → WebGL stage redo planned (handoff seq 4). Publish not executed.
 [~] 12/2 chat (seq 5): tubes rebuilt as WebGL stage → Lia: "forget the tubes it looks terrible … just a bubble background with varied colors and bubble sizes". Tubes REMOVED. New: WebGL bubble field behind the whole hero (mod_bubbles.js, css_bubbles.css, spec plans/specs/hero-bubbles.md, ADR-5). Hero text → theme ink, solid countdown, sentence-case meta, no pulse. Screens + clip sent (shots via tools/shot_hero.py <tag> [--video]). WAITING for OK before publish.
+[~] 12/2 seq 5b: Lia sent her purple LED tube photo → hero rebuilt as dense LED-lit bubble field (5 depth layers, glow, slow color cycle). Shots + clips sent. Publish answer: "everything" (Code Run included; keep improving the game). WAITING for visual OK.
 KEEP LIST change (Lia 12/2): bubble tubes → bubble background.
