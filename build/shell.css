@@ -701,3 +701,7 @@ html.railmin .railtog svg{transform:rotate(180deg)}
 .rl em{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:900}
 .rl.here{border-color:#FDE047;box-shadow:0 0 0 3px rgba(253,224,71,.5)}
 @media (max-width:600px){.run-rcard h3{font-size:19px}.ro-opt{font-size:15px}.rl{font-size:12.5px;padding:6px}.rl-q{font-size:15px}}
+.moregrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.moretile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;min-height:96px;justify-content:center;transition:transform .15s,border-color .15s}
+.moretile svg{width:26px;height:26px;color:var(--muted)}
+.moretile:hover,.moretile:focus-visible{transform:translateY(-2px);border-color:var(--accent)}

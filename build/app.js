@@ -20,7 +20,7 @@ function applyTheme(){const t=store.get('theme',null);if(t)document.documentElem
 
 const VIEWS={};
 function route(){const h=location.hash.slice(1)||'home';const i0=h.indexOf('-');const v=i0<0?h:h.slice(0,i0),arg=i0<0?undefined:h.slice(i0+1);
-  document.querySelectorAll('nav button[data-v]').forEach(b=>b.setAttribute('aria-current',(b.dataset.v===v||(v==='mockrun'&&b.dataset.v==='mock')||(v==='case'&&b.dataset.v==='ngn'))?'page':'false'));
+  document.querySelectorAll('nav button[data-v]').forEach(b=>b.setAttribute('aria-current',(b.dataset.v===v||(v==='mockrun'&&b.dataset.v==='mock')||(v==='case'&&b.dataset.v==='ngn')||(v==='drill'&&b.dataset.v==='drills'))?'page':'false'));
   const fn=VIEWS[v]||VIEWS.home;$('#main').innerHTML='<div class="wrap'+(fn===VIEWS.home?' wide':'')+'">'+fn(arg)+'</div>';$('#main').scrollTop=0;
   if(fn.after)fn.after(arg)}
 window.addEventListener('hashchange',route);

@@ -34,7 +34,7 @@ async def main():
             for i in range(5):
                 r=await pg.evaluate(ANS)
                 if r!='ok':print('PM fail',r)
-                await pg.click('#pmq .pager .btn.primary');await pg.wait_for_timeout(60)
+                await pg.evaluate("document.querySelector('#pmnext .btn.primary').click()");await pg.wait_for_timeout(60)
             print(w,'pm seen',await pg.evaluate("PMSEEN.size"),'overflow',await pg.evaluate("document.documentElement.scrollWidth>innerWidth"),'errors',errs)
             if w<500:await pg.screenshot(path='shots/home_phone_potm.png');
             await pg.close()

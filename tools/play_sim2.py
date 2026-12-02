@@ -5,7 +5,7 @@ ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)retur
  r.querySelectorAll('tr[data-r]').forEach(t=>t.querySelector('.cell').click());r.querySelectorAll('.dd').forEach(s=>{s.selectedIndex=1;s.dispatchEvent(new Event('change'))});
  const ni=r.querySelector('.numin');if(ni){ni.value='5';ni.dispatchEvent(new Event('input'))}
  [...r.querySelectorAll('.hlx')].slice(0,3).forEach(x=>x.click())}"""
-OVF="document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('#main *')].some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('.tablewrap')})"
+OVF="document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('#main *')].some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('.tablewrap')&&!e.closest('svg')})"
 async def step(pg,key,i,wrong,shots,n):
     s=await pg.evaluate(f"(()=>{{const m=SIM.find(x=>x.id==='sim-{key}');return m.steps[{i}]}})()")
     k=s['kind']

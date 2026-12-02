@@ -469,7 +469,20 @@ function crGo(id){const e=document.getElementById(id);if(!e)return;if(e.tagName=
 function crAll(open){document.querySelectorAll('#cram details.crtopic,#cram details.crsec').forEach(d=>d.open=open);store.set('cramclosed',open?[]:[...document.querySelectorAll('#cram details.crtopic,#cram details.crsec')].map(d=>d.id))}
 function crFlag(){CRFLAG=!CRFLAG;store.set('cramflag',CRFLAG);const r=$('#cram');if(r)r.classList.toggle('flagonly',CRFLAG);const b=$('#crflagbtn');if(b)b.setAttribute('aria-pressed',CRFLAG)}
 let CR_PRINT_OPEN=null;
-function crPrint(){window.print()}
+/* Download sheet: the artifact frame blocks window.print(), so the sheet is saved as a standalone HTML file
+   (all sections expanded, page CSS inlined) via the artifact `downloads` capability; the file prints to PDF from any browser.
+   Button stays hidden when the capability is unavailable (local preview, old app). */
+let CR_DL=null;
+function crDL(){if(CR_DL)return CR_DL;CR_DL=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);return CR_DL}
+function crDLShow(){crDL().then(d=>{if(d)document.querySelectorAll('.crdl').forEach(b=>b.hidden=false)})}
+async function crSave(kind){const d=await crDL();const root=document.querySelector(kind==='night'?'#main .night':'#cram');if(!d||!root)return;
+  const clone=root.cloneNode(true);clone.querySelectorAll('details').forEach(x=>x.open=true);clone.querySelectorAll('button,.crbar,.crjump').forEach(x=>x.remove());clone.classList.remove('flagonly');
+  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const title=kind==='night'?'Exam 4 night-before sheet':'Exam 4 cram sheet';
+  const html=`<!DOCTYPE html><html lang=en${dark?' data-theme=dark':''}><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${title}</title><style>${css}\nbody{padding:24px;max-width:1100px;margin:0 auto}@media print{body{padding:0}}</style></head><body>${clone.outerHTML}</body></html>`;
+  const b=document.querySelector('.crdl');const lab=b?b.textContent:'';
+  try{await d.save({filename:(kind==='night'?'exam4-night-before':'exam4-cram-sheet')+'.html',data:html});if(b){b.textContent='Saved ✓';setTimeout(()=>b.textContent=lab,2500)}}
+  catch(e){const c=e&&e.code;if(c==='declined'||c==='rate_limited')return;if(c==='host_unavailable'){if(b)b.textContent='Open in a browser to download';return}document.querySelectorAll('.crdl').forEach(x=>x.hidden=true)}}
 window.addEventListener('beforeprint',()=>{const ds=document.querySelectorAll('#main details');CR_PRINT_OPEN=[...ds].map(d=>d.open);ds.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{if(!CR_PRINT_OPEN)return;document.querySelectorAll('#main details').forEach((d,i)=>{if(CR_PRINT_OPEN[i]===false)d.open=false});CR_PRINT_OPEN=null});
 
@@ -491,7 +504,7 @@ VIEWS.cram=()=>{const chs=crChs();const closed=crClosed();
   <div class=crbar><div class=crtabs role=navigation aria-label="Jump to">
    ${chs.map(c=>`<button class="crtab-b ch${c}" onclick="crGo('crch-${c}')"><i></i>Ch ${c}<span class=lg> ${CH[c].short}</span></button>`).join('')}
    <button class=crtab-b onclick="crGo('crs-anti')">Antidotes</button><button class=crtab-b onclick="crGo('crs-hold')">Hold</button><button class=crtab-b onclick="crGo('crs-warn')">Warnings</button><button class=crtab-b onclick="crGo('crs-num')">Numbers</button>${filter==='all'||true?`<button class=crtab-b onclick="crGo('crs-lab')">Labs</button>`:''}</div>
-   <div class=crtools><button class=btn onclick="crAll(true)">Expand all</button><button class=btn onclick="crAll(false)">Collapse all</button><button class=btn id=crflagbtn aria-pressed=${CRFLAG} onclick="crFlag()" title="Hide plain lines; show only labeled lines">Flagged only</button><button class="btn primary" onclick="crPrint()">Print / save as PDF</button></div></div>
+   <div class=crtools><button class=btn onclick="crAll(true)">Expand all</button><button class=btn onclick="crAll(false)">Collapse all</button><button class=btn id=crflagbtn aria-pressed=${CRFLAG} onclick="crFlag()" title="Hide plain lines; show only labeled lines">Flagged only</button><button class="btn primary crdl" hidden onclick="crSave('cram')" title="Saves an HTML file with every section open; open it and print to PDF">Download sheet</button></div></div>
   <div class=crlegend>${legend}</div>
   ${chs.map(c=>{const ts=G.filter(t=>t.ch===c);return `<section class="crch ch${c}" id="crch-${c}"><div class="chhead ch${c}"><span class=dot></span><h2>${CH[c].name}</h2><span class="pill ${CH[c].cls}">${ts.length} topics</span></div>
     <div class=crjump>${ts.map(t=>`<button class="crj ch${c}" onclick="crGo('cr-${t.id}')" title="${esc(t.title)}">${t.bp?'#'+t.bp:'Ch'}</button>`).join('')}</div>
@@ -503,13 +516,13 @@ VIEWS.cram=()=>{const chs=crChs();const closed=crClosed();
   ${crSecHTML('crs-num','Numbers to memorize','sec-num',crTable('',['Number','What it means','Source'],nums.map(r=>[`<b class=crn>${r[1]}</b>`,r[2],crRef(r[3])])),closed,nums.length+' numbers')}
   ${crSecHTML('crs-lab','Lab reference ranges used in this lab','sec-lab',`<p class=small>NCLEX standard ranges, except amylase and lipase (Ch 51 slide 79).</p>`+crTable('',['Lab','Reference range','Exam 4 link'],CR_LABS.map(r=>[`<b>${r[0]}</b>`,`<span class=crn>${r[1]}</span>`,r[2]])),closed,CR_LABS.length+' labs')}
   </section></div>`};
-VIEWS.cram.after=()=>{};
+VIEWS.cram.after=()=>{crDLShow()};
 
 /* ---------- Night-before sheet ---------- */
 VIEWS.night=()=>{const chs=crChs();const items=crRows(NIGHT),traps=crRows(NTRAPS),nums=crRows(CR_NUM).filter(r=>r[4]);
   return `<div class=night>
   <div class=nt-head><div><span class=nt-eye>Night before · Exam 4 · Tue 12/8</span><h2>The short list</h2><p>${items.length} must-knows, ${nums.length} numbers, ${traps.length} traps${filter==='all'?'':' for '+CH[filter].name}. Read once, slowly. Then sleep.</p></div>
-  <button class="btn primary" onclick="window.print()">Print / save as PDF</button></div>
+  <button class="btn primary crdl" hidden onclick="crSave('night')" title="Saves an HTML file; open it and print to PDF">Download sheet</button></div>
   <div class=nt-grid>
    <section class=nt-col><h3>Must-knows</h3>${chs.map(c=>{const it=items.filter(r=>r[0]===c);return it.length?`<div class="nt-ch ch${c}"><h4><i></i>${CH[c].name}</h4><ol>${it.map(r=>`<li>${r[1]} <span class=s>${r[2]}</span></li>`).join('')}</ol></div>`:''}).join('')}</section>
    <aside class=nt-side>
@@ -518,6 +531,7 @@ VIEWS.night=()=>{const chs=crChs();const items=crRows(NIGHT),traps=crRows(NTRAPS
     <section class="nt-box nt-calm"><h3>Before you sleep</h3><p>Lay out ID, pencil, calculator if allowed. Set two alarms. Eat breakfast.</p></section>
    </aside></div></div>`};
 
+VIEWS.night.after=()=>{crDLShow()};
 /* ---------- Redo missed ---------- */
 // NGN items carry no id; give them the id check.js uses so their results save under a unique key.
 function crNgIds(){if(typeof NGN==='undefined')return;NGN.forEach(c=>c.items.forEach((q,k)=>{if(!q.id)q.id=c.id+'-i'+k}))}
