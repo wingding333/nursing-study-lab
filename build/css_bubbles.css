@@ -26,3 +26,6 @@
 .mission .xpbar em{background:var(--accent)}
 .mission .ms-goal button{border:1px solid var(--line-strong);color:var(--ink2)}
 .mission .ms-goal button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* desktop install button (mod_install.js) */
+nav.rail .instbtn{margin:10px 12px 14px;width:calc(100% - 24px);justify-content:center;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink)}
+.moregrid .instbtn{min-height:44px}
