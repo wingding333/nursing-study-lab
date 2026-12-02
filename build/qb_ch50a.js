@@ -1,13 +1,10 @@
 /* Quiz bank Ch 50, part A (#1–#7). */
 QB.push(
 /* ---------- #1 Cirrhosis treatment & lactulose ---------- */
-{id:'qb50-01',tp:'b1',fmt:'mc',
-stem:`<p>A nurse is caring for Mr. Okafor, 61, who has alcohol-related cirrhosis and hepatic encephalopathy. He receives lactulose 30 mL PO four times daily. Over the past 12 hours he has had 7 liquid stools. This morning he is drowsier than yesterday and oriented only to person. Potassium is 3.1 mEq/L (3.5 to 5.0 mEq/L); sodium is 134 mEq/L (136 to 145 mEq/L).</p><p>Which action should the nurse take first?</p>`,
-o:[["Hold the 0900 lactulose dose and notify the provider of the stool count and potassium level.",1,"Mr. Okafor has far more than the 2–3 soft stools/day that show lactulose is working. Seven liquid stools have caused fluid loss and a potassium of 3.1 mEq/L, and hypokalemia and hypovolemia both <b>worsen</b> encephalopathy. That fits his new drowsiness. The dose needs to be adjusted, and the provider needs the data."],
-["Give the 0900 lactulose dose on time because his worsening confusion shows ammonia is rising.",0,"His confusion is worse, but the cause in his chart is excessive stool loss with hypokalemia, both listed factors that worsen encephalopathy. More lactulose now would deepen the potassium and fluid losses."],
-["Offer a high-protein milkshake to replace the nutrients lost in his stools.",0,"Clients with elevated ammonia and encephalopathy need <b>moderate</b> protein, not extra. A high-protein load can worsen encephalopathy, and it does nothing for his potassium of 3.1 mEq/L."],
-["Administer the PRN loperamide on his medication record to slow the diarrhea.",0,"Stopping stool output entirely would let ammonia build again. The problem is the lactulose dose, and the provider needs to adjust it; an antidiarrheal works against the therapy's goal of 2–3 soft stools/day."]],
-st:"When a drug's desired effect has been overshot (7 stools versus 2–3), hold the next dose and report. Don't treat the side effect with a second drug.",src:"Ch 50 S22, S24, S36"},
+{id:'qb50-01',tp:'b1',fmt:'mc',fx:'Cirrhosis drug therapy: gastric-ulcer bleeding is treated with a PPI or H2 blocker, not portal-pressure drugs',
+stem:`<p>A nurse is caring for Mr. Okafor, 61, who has alcohol-related cirrhosis with ascites. His stool is guaiac-positive, and today's endoscopy shows an oozing gastric ulcer; his small esophageal varices are not bleeding. Hemoglobin is 10.2 g/dL (14 to 18 g/dL), down from 11.0 g/dL last week.</p><p>Which prescription should the nurse expect to treat the source of his bleeding?</p>`,
+o:[["Pantoprazole 40 mg IV every 12 hours",1,"The slides list an H2-receptor antagonist or proton pump inhibitor for bleeding from gastric ulcers in cirrhosis; it reduces acid so the ulcer can heal."],["Propranolol 20 mg PO twice daily",0,"<b class=std>Std</b> A nonselective beta blocker lowers portal pressure to prevent variceal bleeding. His varices are not the source; the ulcer is."],["Octreotide 50 mcg/hr IV infusion",0,"Octreotide is a vasoactive drug that lowers portal pressure for bleeding varices. It does not treat an acid-related ulcer."],["Spironolactone 100 mg PO daily",0,"A diuretic for his ascites. It is part of his cirrhosis treatment but does nothing for ulcer bleeding."]],
+st:"Match the drug to the bleeding source: ulcer = acid suppression; varices = portal pressure.",src:"Ch 50 S38, S49"},
 
 {id:'qb50-02',tp:'b1',fmt:'sata',
 stem:`<p>A nurse is reinforcing discharge teaching for Ms. Varga, 54, who has cirrhosis with ascites and is prescribed furosemide, spironolactone, and lactulose.</p><p>Which statements by Ms. Varga indicate understanding? <b>Select all that apply.</b></p>`,
@@ -109,13 +106,10 @@ o:[["Three days without a bowel movement",1,"Constipation keeps ammonia-producin
 ["Head of bed elevated to 30°",0,"Positioning doesn't raise ammonia."]],
 st:"Map each chart entry to the professor's 'worsening factors' list (protein, infection, hypovolemia, hypokalemia, constipation, GI bleed, drugs).",src:"Ch 50 S22"},
 
-{id:'qb50-12',tp:'b4',fmt:'mc',
-stem:`<p>Ms. Petrakis, 57, has stage II hepatic encephalopathy. Her potassium is 3.3 mEq/L (3.5 to 5.0 mEq/L). The nurse reviews her new prescriptions.</p><p>Which prescription should the nurse question?</p>`,
-o:[["Zolpidem 10 mg PO at bedtime for insomnia",1,"Hypnotics are a listed worsening factor. The failing liver can't metabolize the drug, so sedation deepens and masks neurologic changes. Her sleep disturbance is itself a sign of encephalopathy."],
-["Lactulose 30 mL PO every 6 hours",0,"Lactulose is indicated at any stage of encephalopathy to lower ammonia."],
-["Potassium chloride 20 mEq PO twice daily",0,"Correcting her potassium of 3.3 mEq/L removes a worsening factor."],
-["Small, frequent meals with moderate protein",0,"This matches the slide's diet for elevated ammonia; strict protein restriction isn't needed."]],
-st:"'Which prescription should the nurse question?' asks for the order that adds a known risk factor.",src:"Ch 50 S22, S24, S36"},
+{id:'qb50-12',tp:'b4',fmt:'mc',fx:'Hypovolemia plus a diuretic worsen HE: question furosemide in a volume-depleted client with HE',
+stem:`<p>A nurse is caring for Ms. Albright, 66, who has cirrhosis and stage II hepatic encephalopathy. A viral illness has kept her oral intake low for 2 days; she has not vomited today. BP is 94/58 mm Hg (baseline 122/76 mm Hg), HR 108/min, and her mucous membranes are dry. Potassium is 3.6 mEq/L (3.5 to 5.0 mEq/L).</p><p>The nurse reviews her new prescriptions. Which prescription should the nurse question?</p>`,
+o:[["Furosemide 40 mg IV now for 1+ ankle edema",1,"Hypovolemia and diuretics are both on the slide list of factors that worsen hepatic encephalopathy. She is already volume-depleted (BP drop, HR 108, dry mucosa); more diuresis can deepen her encephalopathy."],["Lactulose 30 mL PO four times daily",0,"Lactulose treats encephalopathy at any stage, and she is not vomiting. Continue it and track stools."],["Ondansetron 4 mg IV every 8 hours PRN nausea",0,"<b class=std>Std</b> Antiemetics may be prescribed in liver disease; ondansetron is not a sedative or opioid and helps her eat and drink."],["0.9% sodium chloride 500 mL IV over 1 hour",0,"Correcting her fluid deficit removes a trigger (hypovolemia) rather than adding one."]],
+st:"Find the order that adds a second trigger to one she already has.",src:"Ch 50 S22, S24, S74"},
 
 /* ---------- #5 Portal hypertension ---------- */
 {id:'qb50-13',tp:'b5',fmt:'bow',
@@ -157,13 +151,10 @@ rows:[["Ask the client to void",0,"Voiding immediately before prevents bladder p
 ["Position with the head of the bed elevated",0,"The client is positioned with the HOB elevated before the procedure starts."]],
 st:"Sequence questions follow the timeline. Ask whether each action is setup, monitoring, or wrap-up.",src:"Ch 50 S39, S41"},
 
-{id:'qb50-17',tp:'b6',fmt:'mc',
-stem:`<p>Thirty minutes after 5 L of ascitic fluid was removed, Mr. Ruiz, 64, has BP 92/54 mm Hg (pre-procedure 134/78), HR 112/min (pre-procedure 76), and says he feels lightheaded. His dressing is dry.</p><p>Which action should the nurse take?</p>`,
-o:[["Administer the IV albumin that was prescribed with the procedure.",1,"Removing large volumes of protein-rich fluid lets plasma shift back into the abdomen, causing hypovolemia. His BP drop and tachycardia show it. Albumin raises oncotic pressure and holds fluid in the vessels; the slide says to be prepared to give it."],
-["Raise the head of the bed to high Fowler's position.",0,"Sitting him upright would worsen his hypotension and lightheadedness."],
-["Reweigh him to confirm the procedure was successful.",0,"Weight loss shows the procedure worked, but his falling BP is a safety problem that comes first."],
-["Encourage 500 mL of oral fluids over the next hour.",0,"Oral fluids are slow and don't raise oncotic pressure; he may also be on fluid and sodium limits."]],
-st:"A substantial BP drop after paracentesis means shock, not success. Treat the cause with the prescribed volume expander.",src:"Ch 50 S41, S88–89"},
+{id:'qb50-17',tp:'b6',fmt:'mc',fx:'Paracentesis: document fluid characteristics; cloudy/turbid ascitic fluid is reported (possible infection)',
+stem:`<p>A nurse is assisting with a paracentesis for Mr. Ruiz, 64, who has cirrhosis and tense ascites. His vital signs are stable, and 3.2 L has drained so far. The nurse is documenting the characteristics of the collected fluid.</p><p>Which finding should the nurse report to the provider?</p>`,
+o:[["Fluid that is cloudy and turbid in every container",1,"The nurse documents the characteristics of the fluid. <b class=std>Std</b> Cloudy, turbid ascitic fluid suggests infection (peritonitis) and needs prompt reporting and lab analysis."],["Fluid that is clear and pale straw-colored throughout",0,"<b class=std>Std</b> The expected appearance of ascitic fluid in cirrhosis."],["Flow that slows as the abdomen becomes softer",0,"Expected as the fluid volume falls; document it."],["A total of 3.2 L collected with stable vital signs",0,"Measured and recorded precisely; stable vital signs make this an expected finding."]],
+st:"Expected fluid is clear and straw-colored; anything else gets reported.",src:"Ch 50 S38, S41 (Std)"},
 
 {id:'qb50-18',tp:'b6',fmt:'cloze',
 stem:`<p>Before a paracentesis, Ms. Holm, 60, weighed 84.2 kg, had RR 28/min, and said she couldn't take a deep breath. Afterward she weighs 80.9 kg, RR is 20/min, and BP is 128/74 mm Hg (pre-procedure 130/76).</p>`,
@@ -173,24 +164,16 @@ b:[[["weight decreased by 3.3 kg",1,"Weight loss from fluid removal is the slide
 st:"Evaluation questions want client outcomes tied to the goal (less fluid, easier breathing), not completed tasks.",src:"Ch 50 S40–41"},
 
 /* ---------- #7 TIPS ---------- */
-{id:'qb50-19',tp:'b7',fmt:'sata',
-stem:`<p>Mr. Whitfield, 66, had a TIPS procedure yesterday for recurrent variceal bleeding. Before the procedure: INR 1.7, platelets 88,000/mm³, oriented ×4, weight 79 kg, no JVD.</p><p>Which current findings require follow-up? <b>Select all that apply.</b></p>`,
-o:[["Jugular venous distention at 45°",1,"After TIPS, the sudden extra blood flow to the right heart can raise pulmonary artery pressure and cause right-sided heart failure."],
-["Fine crackles in both lung bases",1,"Crackles suggest fluid overload or heart failure from the increased venous return."],
-["Oriented to person only, with a new flapping tremor",1,"<b class=std>Std</b> Blood now bypasses the liver, so ammonia isn't cleared; new encephalopathy is a known post-TIPS complication."],
-["Bright red drainage in the nasogastric tube",1,"The NG tube is there to detect new bleeding; bright red blood means active hemorrhage."],
-["INR 1.6",0,"This is about his pre-procedure baseline of 1.7 and is expected in cirrhosis."],
-["Platelets 86,000/mm³",0,"This is unchanged from his baseline of 88,000/mm³."],
-["Weight 81.5 kg",1,"A 2.5 kg gain overnight suggests fluid retention from right-sided heart strain."]],
-st:"Compare each finding to the client's own baseline. A finding that is abnormal but unchanged doesn't need follow-up.",src:"Ch 50 S48"},
+{id:'qb50-19',tp:'b7',fmt:'mx',fx:'Day-1 post-TIPS findings: expected course (girth down, NG clear, stable Hgb, discharge in 1–2 days) vs new encephalopathy',
+stem:`<p>A nurse is caring for Mr. Whitfield, 66, on day 1 after a TIPS procedure for recurrent variceal bleeding and refractory ascites. Before the procedure he was oriented ×4.</p><p>For each finding, specify whether it is expected after TIPS or requires follow-up.</p>`,
+cols:['Expected','Requires follow-up'],rowHead:'Finding',
+rows:[["Abdominal girth down 3 cm since the procedure",0,"<b class=std>Std</b> Lower portal pressure reduces ascites formation."],["NG drainage clear yellow for 12 hours",0,"The NG tube is there to detect new bleeding; clear drainage is the goal."],["Hemoglobin 9.4 g/dL (14 to 18 g/dL), was 9.5 g/dL last evening",0,"Stable compared with the last value; no sign of a new bleed."],["Case manager planning discharge for tomorrow",0,"With minimal complications, clients are usually discharged 1 to 2 days after TIPS."],["Oriented to person only, with a new flapping tremor",1,"<b class=std>Std</b> Shunted blood bypasses the liver, so ammonia rises; new encephalopathy needs reporting."]],
+st:"Know the normal post-TIPS course so the abnormal stands out.",src:"Ch 50 S47–48 (Std)"},
 
-{id:'qb50-20',tp:'b7',fmt:'mc',
-stem:`<p>A nurse is reviewing Ms. Duarte's chart before her scheduled TIPS. She is 59 and has cirrhosis with refractory ascites and bleeding varices.</p><p>Which finding should the nurse report to the interventional radiologist before the procedure?</p>`,
-o:[["Echocardiogram showing right ventricular dysfunction",1,"Clients must be evaluated for right-sided heart failure before TIPS: the shunt suddenly increases blood return to the right heart and raises pulmonary artery pressure."],
-["Platelet count of 84,000/mm³",0,"Thrombocytopenia is expected in cirrhosis with splenomegaly."],
-["Ascites unresponsive to maximum diuretic doses",0,"Refractory ascites is a reason to do TIPS, not a reason to stop it."],
-["Two prior endoscopic banding procedures",0,"Prior banding history is consistent with her indication for TIPS."]],
-st:"Pre-procedure 'report' items are the ones that make the procedure unsafe, not the ones that explain why it's being done.",src:"Ch 50 S48"},
+{id:'qb50-20',tp:'b7',fmt:'mc',fx:'Post-TIPS: diverting collateral veins can persist, so the client is still assessed for rebleeding',
+stem:`<p>A nurse is caring for Ms. Duarte, 59, on day 1 after a TIPS procedure for bleeding esophageal varices. Large portal-esophageal collateral veins were embolized during the procedure. Her daughter asks, “If the shunt worked, why are you still checking her NG tube and vital signs every hour?”</p><p>Which response by the nurse is most accurate?</p>`,
+o:[["“Collateral veins can persist after a shunt, so she can still rebleed.”",1,"Even after a successful TIPS, the diverting veins may persist and must be embolized so they will not rebleed. The NG tube and hourly vital signs detect new bleeding early."],["“Hourly checks are routine for 2 weeks after any kind of shunt.”",0,"Clients with minimal complications are usually discharged in 1 to 2 days; the checks target rebleeding, not a set 2-week routine."],["“The shunt usually fails within a day, so bleeding often returns.”",0,"TIPS has minimal to no complications in most clients; it does not usually fail."],["“The NG tube is how we give her lactulose until she is more awake.”",0,"After TIPS the NG tube is used to detect any new bleeding episodes."]],
+st:"Ask what the post-procedure monitoring is meant to catch.",src:"Ch 50 S47–48"},
 
 {id:'qb50-21',tp:'b7',fmt:'mc',
 stem:`<p>Mr. Oyelaran's wife asks the nurse why her husband became confused two days after his TIPS, when his bleeding has stopped.</p><p>Which response by the nurse is most accurate?</p>`,
