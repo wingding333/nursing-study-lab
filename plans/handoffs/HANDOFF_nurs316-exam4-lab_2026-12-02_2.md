@@ -83,6 +83,20 @@ pools, and an engaging high-quality design for ADHD learners. Then build the lab
 
 Remaining NEAR examples (before agent fixes): ng-b1-i3↔sim-b17-c2 0.56; ng-b10-i3↔px-p02 0.46; ng-b15-i3↔sim-b17-c2 0.47; several NGN i3 items ↔ sim-b5-c1 0.43.
 
+### Agent file ownership (do not edit another owner's files while it runs)
+
+| Agent | Owns | Status at handoff |
+|---|---|---|
+| a6a245bf9e821895c | build/ng_ch21b.js (b38–46) | running |
+| add6c8ba3f1569dc7 | build/tr_*.js, build/sw_*.js | running |
+| aab296e7b9f366344 | build/mod_extras.js (px-* items) | running |
+| a2f084353d7a96c24 | build/mod_drills.js, css_drills.css, play_drills.py | running |
+| a6382dbdb887aa6d6 | build/mod_triage.js (not on disk yet) | running |
+| a90b1c14ce7738bdb | build/mod_sim_ch51.js, mod_sim_ch21.js | running |
+| a2687a669208f408a | build/mod_sim.js, mod_sim_ch50.js, css_sim.css | running |
+| abf880d35c36d5132 | mod_cram.js, css_cram.css, play_cram.py | DONE |
+| aa7832fb2abe4b884 | mod_meds*.js, css_meds.css, play_meds.py | DONE |
+
 ## Code Analysis — 3D Code Run design (ready to implement)
 
 - run.js state: `RUN={th,T,sp,lane,x,y,vy,slide,hearts,score,dist,objs[{k:'low'|'high',lane,z,hit}],t,inv,phase:'read'|'approach'|'result'|'boss'|'idle',gate:{it,opts,ok,z},streak,shake,...}`. `runLoop` calls `runDraw()` each frame; `runDrawIdle()` builds a temp RUN with phase 'idle'. `runProj(lane,z,W,H)` → `{x,y,s}` used by `burst()` for particles. Canvas `#runcv` sized by `runSize()` (h = clamp(w·0.55, 420, 600)); `cv._w/_h`.
