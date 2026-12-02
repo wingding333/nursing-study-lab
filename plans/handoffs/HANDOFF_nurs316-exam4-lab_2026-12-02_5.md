@@ -10,6 +10,8 @@
 
 Mining pass: Quick (~95K tokens, ~50 tool calls, one unattended scheduled run). No live user input in this run.
 
+> **SUPERSEDED — read before using this file.** While this run worked, the seq-5 background agents' commits landed on `origin/main` (60ae22f, eeb18d2, 8994bec, e62917c, f26892e, b04bfbb, 4712f84, b55e21d): 150 item rewrites, fx tags (remaining untagged on main: QB 39, PM 22, MK 10), Code Run v3, play_nav.py, the same playhome/play_drills test fixes. Main also has `near-dup pairs 0`. This branch (`lbc/gallant-bardeen-z4bkfp`) conflicts with main on the same item files and should NOT be merged. Worth porting by hand only: `tools/build.py` script-relative paths. Next session: work from `origin/main` and its PROGRESS.md tail; open items there = Code Run v3 screenshot OK + Normal-mode obstacle decision, publish (LAST PUBLISHED still 1796212251-975e), finish fx tags.
+
 ---
 
 ## Related Handoffs
