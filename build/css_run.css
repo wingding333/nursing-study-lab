@@ -1,0 +1,83 @@
+/* Code Run v3 — overrides/additions to shell.css .run-* rules */
+.run-stage{outline:none}
+.run-stage:focus-visible{box-shadow:0 0 0 3px var(--accent),0 14px 34px rgba(15,23,42,.25)}
+.run-hud{top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;font-size:16px;z-index:3;pointer-events:none}
+.run-hud button{pointer-events:auto}
+.run-hearts{display:flex;gap:2px;flex:none}
+.run-hearts i{font-style:normal;font-size:22px;line-height:1;color:rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.run-hearts i.on{color:#F43F5E}
+.run-prog{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.run-prog .rp-bar{display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.6)}
+.run-prog .rp-bar i{width:18px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.run-prog .rp-bar i.on{background:#FDE047}
+.run-prog .rp-bar b{font-size:13px;line-height:1;margin-left:2px}
+.run-prog small{font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);letter-spacing:.02em}
+.run-score{flex:none;min-width:40px;text-align:right;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.run-streak{flex:none;font-size:14px}
+.run-pz{flex:none;min-height:36px;min-width:40px;padding:0 10px;border-radius:10px;border:0;background:rgba(255,255,255,.9);color:#0F172A;font-weight:900;cursor:pointer}
+.run-pz[hidden],.run-toast[hidden],.run-fb[hidden]{display:none}
+/* read card */
+.run-read{overflow:auto;z-index:4}
+.run-rcard{max-height:100%;overflow:auto}
+.run-rcard h3{text-wrap:balance}
+.ro-opt{min-height:52px;transition:border-color .15s,background .15s,transform .15s}
+.ro-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ro-opt.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:inset 4px 0 0 var(--accent)}
+.run-rgo .btn{min-height:46px}
+/* lanes during approach */
+.run-lanes{top:60px;z-index:2}
+.rl-q{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.rl{min-height:44px;border-width:3px;transition:border-color .12s,transform .12s,box-shadow .12s;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.rl.l0{border-top-color:#6366F1}.rl.l1{border-top-color:#DB2777}.rl.l2{border-top-color:#0D9488}
+.rl.here{border-color:#FDE047;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(253,224,71,.45),0 6px 16px rgba(0,0,0,.25)}
+.rl span{min-width:0;overflow-wrap:anywhere}
+/* feedback card */
+.run-fb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;
+  background:var(--surface);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.35);border-left:6px solid #94A3B8}
+.run-fb>div{flex:1;min-width:0;display:grid;gap:2px}
+.run-fb small{color:var(--ink2);font-size:13.5px;overflow-wrap:anywhere}
+.run-fb .fb-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}
+.run-fb.ok{border-left-color:#10B981}.run-fb.ok .fb-ic{background:#10B981}
+.run-fb.bad{border-left-color:#EF4444}.run-fb.bad .fb-ic{background:#EF4444}
+.run-fb .btn{flex:none;min-height:44px}
+@media (prefers-reduced-motion:no-preference){html:not(.calm) .run-fb{animation:runfb .22s ease-out}html:not(.calm) .run-fb.bad{animation:runfb .22s ease-out,runnudge .3s .22s}}
+@keyframes runfb{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes runnudge{25%{transform:translate(calc(-50% - 5px),0)}75%{transform:translate(calc(-50% + 5px),0)}}
+.run-toast{position:absolute;left:50%;top:46%;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.85);color:#FDE68A;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
+/* overlays */
+.run-over{z-index:5}.run-q{z-index:5}
+.run-over[hidden]{display:none}
+.run-card .qbtns{justify-content:center;flex-wrap:wrap}
+.run-qnext{margin-top:10px}
+/* summary */
+.run-sum{text-align:left;max-height:100%;overflow:auto;width:100%}
+.run-sum h2{margin:2px 0 10px}.run-sum h2 small{font-size:15px;color:var(--muted);font-weight:600}
+.run-sum-k{text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:11.5px;color:var(--muted)}
+.run-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.run-stats div{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--accent-weak)}
+.run-stats b{font-size:19px;font-variant-numeric:tabular-nums}.run-stats small{color:var(--muted);font-size:12px}
+.run-mh{font-size:15px;margin:6px 0}
+.run-miss{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.run-miss li{display:grid;gap:3px;justify-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid #EF4444;background:var(--surface)}
+.run-miss li>b{font-size:15px;line-height:1.35}
+.run-miss li span:not(.pill){font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.run-miss li small{font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.run-clean{text-align:center}
+.run-sum .qbtns{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px;background:var(--surface);border-top:1px solid var(--line);justify-content:flex-start}
+/* phone */
+.run-pad button{touch-action:manipulation;user-select:none}
+@media (max-width:600px){
+  .run-hud{left:8px;right:8px;gap:6px}
+  .run-hearts i{font-size:18px}.run-prog .rp-bar i{width:12px}.run-score{font-size:16px;min-width:30px}
+  .run-lanes{top:56px;left:8px;right:8px}
+  .rl{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;padding:6px 7px;line-height:1.2}
+  .rl em{width:24px;height:24px}
+  .run-read,.run-over,.run-q{padding:10px}
+  .run-rcard{padding:16px}
+  .run-fb{bottom:10px;padding:10px;gap:8px;flex-wrap:wrap}.run-fb .btn{width:100%}
+  .run-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .run-card{padding:16px}
+  .run-sum .qbtns{bottom:-16px;margin:0 -16px -16px;padding:10px 16px}
+}
+html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none}
+@media (prefers-reduced-motion:reduce){.ro-opt,.rl{transition:none}.rl.here{transform:none}}
