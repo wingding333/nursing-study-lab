@@ -39,6 +39,7 @@ const allIds=[...QBx,...M.SW,...M.PM,...M.TR,...M.MK].map(q=>q.id);const dup=all
 // near-duplicate stems: word-set Jaccard > .55 across pools
 const norm=s=>new Set(s.replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3));
 const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem)]);
-let near=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;const a=all[i][2],b=all[j][2];let inter=0;a.forEach(w=>{if(b.has(w))inter++});const jac=inter/(a.size+b.size-inter);if(jac>0.42){near++;console.log('NEAR',all[i][1],all[j][1],jac.toFixed(2))}}
-console.log('near-dup pairs',near);
+const NOK=new Set(JSON.parse(fs.readFileSync(__dirname+'/near_ok.json','utf8')).pairs.map(p=>[p[0],p[1]].sort().join('|')));let nearOk=0;
+let near=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;const a=all[i][2],b=all[j][2];let inter=0;a.forEach(w=>{if(b.has(w))inter++});const jac=inter/(a.size+b.size-inter);if(jac>0.42){if(NOK.has([all[i][1],all[j][1]].sort().join('|'))){nearOk++;continue}near++;console.log('NEAR',all[i][1],all[j][1],jac.toFixed(2))}}
+console.log('near-dup pairs',near,'(reviewed OK:',nearOk+')');
 process.exit(0);

@@ -1,0 +1,10 @@
+{"_doc":"Stem-Jaccard NEAR pairs reviewed by hand: same stem template, different topic AND different tested fact. check.js reports them as NEAR-OK instead of NEAR. Remove a pair if either item is rewritten toward the other.",
+"pairs":[
+["qb21-20","mk51-12","'four clients, greatest risk' template; burn-injury risk (b34) vs pancreatic-cancer risk (b24)"],
+["qb51-02","mk51-12","'four clients, greatest risk' template; cholecystitis risk (b14) vs pancreatic-cancer risk (b24)"],
+["qb21-32","mk21-11","both Parkland, different fact: first-8-h rate at on-time arrival vs remaining-hours rate after 3 h delay minus 1,000 mL given"],
+["qb21-37","mk50-10","matrix template; blistering-rash causes (b40) vs cirrhosis types (b8)"],
+["qb50-10","mk50-05","both hepatic encephalopathy, different fact: staging findings vs factors that worsen HE"],
+["pm50-12","mk50-03","'see first' template; ascites respiratory compromise (b12) vs variceal/coagulopathy bleed (b3)"],
+["pm50-12","mk51-15","'see first' template; ascites respiratory compromise (b12) vs post-Whipple sepsis/leak (b27)"]
+]}
