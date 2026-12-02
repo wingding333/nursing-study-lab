@@ -75,7 +75,8 @@ async def main():
             # BURN MATH
             await pg.evaluate("location.hash='drill-burnmath'");await pg.wait_for_timeout(150)
             bad=[];stats=[]
-            # default: unscored worked examples
+            # unscored worked examples (default is scored since Lia 12/2; force unscored first)
+            await pg.evaluate("BM_SCORED=false")
             for tab in ['nines','park','both']:
                 await pg.evaluate(f"BM.tab('{tab}')");await pg.wait_for_timeout(80)
                 if await pg.query_selector('#bmbody input'):bad.append((tab,'inputs shown in unscored mode'))

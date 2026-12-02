@@ -87,7 +87,7 @@ const XPRIO=[
   ['Cover the area loosely with a clean, dry cloth','Protects the open blisters from contamination (Std).'],
   ['Arrange for him to be seen today','Scalds are common in older adults (S134); blistered skin needs evaluation.']],
  rule:'Stop the burn → prevent constriction → protect → refer',src:'Ch 21 S118, 134; first aid Std'},
-{id:'p19',ch:'21',tp:'b37',ask:'act',fx:'Suspected CO poisoning: 100% O₂ NRB → COHb level → cardiac monitor → detector teaching',sc:'Mr. Dace, 45, was found in his garage with the car running. He has a headache and nausea. SpO₂ reads 99%.',
+{id:'p19',ch:'21',tp:'b37',ask:'act',fx:'Suspected CO poisoning: 100% O₂ NRB → COHb level → cardiac monitor → detector teaching',sc:'Mr. Dace, 45, used a propane heater in a closed ice-fishing shanty. He has a headache and nausea. SpO₂ reads 99%.',
  items:[['Apply 100% oxygen by non-rebreather mask','CO binds hemoglobin in place of O₂ (S135). Oxygen shortens its half-life (Std).'],
   ['Draw a COHb level','SpO₂ reads falsely normal in CO poisoning (Std). COHb grades severity (S136).'],
   ['Place him on a cardiac monitor','Moderate poisoning brings dysrhythmias and ST depression (S136).'],

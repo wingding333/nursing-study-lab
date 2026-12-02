@@ -36,9 +36,32 @@ function val(pool,name){const ids=new Set();for(const q of pool){if(ids.has(q.id
  console.log(name,pool.length)}
 val(M.SW,'SW');val(M.PM,'PM');val(M.TR,'TR');val(M.MK,'MK');const NGI=[];M.NGN.forEach(c=>c.items.forEach((q,k)=>NGI.push(Object.assign({id:c.id+'-i'+k,tp:c.tp},q))));val(NGI,'NGN-items');val(M.XQ,'XQ');console.log('NGN cases',M.NGN.length,M.NGN.filter(c=>c.items.length!==6).map(c=>c.id));
 const allIds=[...QBx,...M.SW,...M.PM,...M.TR,...M.MK].map(q=>q.id);const dup=allIds.filter((x,i)=>allIds.indexOf(x)!==i);console.log('cross-pool dup ids',dup.length);
-// near-duplicate stems: word-set Jaccard > .55 across pools
-const norm=s=>new Set(s.replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3));
-const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem)]);
-let near=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;const a=all[i][2],b=all[j][2];let inter=0;a.forEach(w=>{if(b.has(w))inter++});const jac=inter/(a.size+b.size-inter);if(jac>0.42){near++;console.log('NEAR',all[i][1],all[j][1],jac.toFixed(2))}}
-console.log('near-dup pairs',near);
+// near-duplicate stems + repeated tested facts across pools (uniqueness rule).
+// STOP = question boilerplate ("Which ... should the nurse include? Select all that apply") that made unrelated items look alike.
+// FACT = correct-answer text overlap (> .6), a closer proxy for "same tested fact" than stem wording.
+// ALLOW = pairs reviewed by hand: different scenario and different tested fact (reason recorded). Add only after review.
+const STOP=new Set("which what should nurse nurses select that apply include includes client clients first priority best most action actions intervention interventions instruction instructions information teaching points point plans plan care today with following four receives report caring preparing statement statements finding findings indicates indicate understanding further need needs response take expect expected would about this from have when after their there before will been into them they your during".split(' '));
+const ALLOW={
+ 'qb21-02|sw21-01':'Stage 1 in dark skin (no blanch test, deeper tone) vs light skin non-blanchable redness',
+ 'qb21-28|px-p19':'single best action vs full CO priority sequence; different scenarios',
+ 'qb50-27|mk51-10':'tenofovir nephrotoxicity vs contrast risk before CT',
+ 'mk51-10|ng-b2-i4':'contrast risk before CT vs drug-induced creatinine rise in case',
+ 'qb50-27|ng-b2-i4':'creatinine is the answer in different topics (b9 vs b2) and clients',
+ 'pm50-02|px-p01':'HE + lactulose due vs variceal bleed sequence; shared airway-first principle only',
+ 'tr21-07|sim-b11-c2':'wound measurement trend vs synthetic liver labs (answer words only)',
+ 'qb21-32|mk21-11':'Parkland on-time arrival vs late arrival with prior fluid',
+ 'qb21-34|mk21-12':'different Rule of Nines area sets',
+ 'qb50-07|ng-b1-i0':'highlight boilerplate; different notes and topics',
+ 'qb51-15|tr51-09':'teaching SATA vs definition cloze (b18 has one core fact)',
+ 'tr51-28|ng-b10-i2':'matrix boilerplate; Whipple systems vs liver complications',
+ 'ng-b13-i0|med-urso-h2':'matrix boilerplate; hepatitis diet vs ursodiol'};
+const norm=s=>new Set((s||'').replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));
+const ansN=q=>new Set((q.o||[]).filter(o=>o[1]).map(o=>o[0]).join(' ').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>(w.length>3||/\d/.test(w))&&!STOP.has(w)));
+const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem),ansN(q)]);
+const Jac=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;a.forEach(w=>{if(b.has(w))n++});return n/(a.size+b.size-n)};
+let near=0,fact=0,allowed=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;
+ const s=Jac(all[i][2],all[j][2]),a=all[i][3].size>2?Jac(all[i][3],all[j][3]):0;if(s<=0.42&&a<=0.6)continue;
+ const k1=all[i][1]+'|'+all[j][1],k2=all[j][1]+'|'+all[i][1];if(ALLOW[k1]||ALLOW[k2]){allowed++;continue}
+ if(s>0.42){near++;console.log('NEAR',all[i][1],all[j][1],s.toFixed(2))}if(a>0.6){fact++;console.log('FACT',all[i][1],all[j][1],a.toFixed(2))}}
+console.log('near-dup pairs',near,'repeated-fact pairs',fact,'allowed (reviewed)',allowed);
 process.exit(0);

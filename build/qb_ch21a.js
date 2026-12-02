@@ -12,7 +12,7 @@ rows:[["Intact skin over the coccyx, red, does not blanch with pressure",0,"Nonb
 ["Intact skin over the heel with a persistent maroon discoloration",5,"Purple or maroon discoloration of intact skin indicates suspected deep-tissue injury; Stage 1 is specifically not purple or maroon."]],
 st:"Stage by the deepest tissue you can see; if you can't see the base, it's unstageable.",src:"Ch 21 S20–24"},
 
-{id:'qb21-02',tp:'b28',fmt:'mc',
+{id:'qb21-02',tp:'b28',fmt:'mc',fx:'Stage 1 in darkly pigmented skin: persistent deeper tone, blanching not reliable',
 stem:`<p>Mr. Asante, 79, has darkly pigmented skin and limited mobility. Over his sacrum the skin is intact and a deeper brown than the surrounding skin. The color does not change when pressed, and there is no purple or maroon tone.</p><p>How should the nurse document this finding?</p>`,
 o:[["Stage 1 pressure injury",1,"In dark skin, Stage 1 appears as a color that <b>differs from surrounding tissue</b> on intact skin; nonblanching confirms it. The absence of purple or maroon rules out deep-tissue injury."],
 ["Stage 2 pressure injury",0,"Stage 2 requires loss of skin with exposed dermis; his skin is intact."],

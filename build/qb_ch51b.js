@@ -114,10 +114,10 @@ o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 
 ["\"It's used to decide which chemotherapy drugs you'll receive.\"",0,"That isn't its stated purpose."]],
 st:"Diagnosis vs monitoring: CA 19-9 is for monitoring.",src:"Ch 51 S65"},
 
-{id:'qb51-36',tp:'b25',fmt:'sata',
-stem:`<p>Ms. Ruiz-Ortega, 69, has a tumor in the head of the pancreas obstructing the common bile duct.</p><p>Which laboratory findings does the nurse anticipate? <b>Select all that apply.</b></p>`,
-o:[["Elevated serum bilirubin",1,"Obstruction raises bilirubin."],["Elevated alkaline phosphatase",1,"ALP rises with biliary obstruction."],["Elevated amylase and lipase",1,"Listed as increased in pancreatic cancer."],["Elevated CEA",1,"Elevated in most clients."],["Decreased serum bilirubin",0,"Obstruction raises bilirubin."],["Decreased alkaline phosphatase",0,"ALP rises with obstruction."]],
-st:"Obstruction raises the bile labs; the tumor raises the pancreatic labs and markers.",src:"Ch 51 S65"},
+{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Bilirubin and ALP rise from bile-duct obstruction, so they fall when drainage is restored; CEA/CA 19-9 track the tumor',
+stem:`<p>Ms. Ruiz-Ortega, 69, has a tumor in the head of the pancreas blocking the common bile duct. Three days ago a biliary drain was placed.</p><p>Which lab trend best shows that bile is draining again?</p>`,
+o:[["Bilirubin 9.8 → 4.1 mg/dL; alkaline phosphatase 610 → 380 U/L",1,"Both rose because the duct was blocked (S65). Falling values show bile is flowing."],["CEA 14 → 13 ng/mL; CA 19-9 still above the normal range",0,"Tumor markers reflect the cancer, not duct patency (S65–66)."],["Amylase 310 → 290 U/L; lipase 420 → 400 U/L over 3 days",0,"Pancreatic enzymes reflect the pancreas, not bile flow."],["Albumin 3.0 → 3.1 g/dL; INR unchanged at 1.1 since placement",0,"Synthetic liver labs don't show relief of obstruction."]],
+st:"Obstruction labs go down when the block is bypassed.",src:"Ch 51 S65"},
 
 /* ---------- #26 NG tube maintenance ---------- */
 {id:'qb51-37',tp:'b26',fmt:'mc',
