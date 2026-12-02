@@ -356,7 +356,7 @@ function stopSwipe(el){let x0=null,dx=0;el.addEventListener('pointerdown',e=>{if
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 function stopDecide(v){if(!XS||XS.m!=='stops'||XS.sub.done)return;XS.sub.done=true;const r=XS.list[XS.i].r,ok=v===r[4];xScore(ok?1:0,1,ok);
   if(!ok){XS.missIds.push(r[0]);XS.miss.push({ch:r[1],q:r[3],you:v?'Hard stop':'Safe',ans:r[4]?'Hard stop':'Safe',why:r[5],src:r[6]})}
-  const el=$('#xscard');el.style.transition='transform .35s, opacity .35s';el.style.transform=`translateX(${v?-1:1}*0px)`;el.classList.add('out',v?'gl':'gr');
+  const el=$('#xscard');el.style.transition='';el.style.transform='';el.dataset.lean='';el.classList.add('out',v?'gl':'gr');
   document.querySelectorAll('.xs-b').forEach(b=>b.disabled=true);
   $('#xsrev').innerHTML=`<div class="xm-verdict ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}: ${r[4]?'✋ Hard stop':'✓ Safe to do'}</b><span>You chose ${v?'Hard stop':'Safe'}</span></div>
   <div class="xcard xs-why"><p>${esc(r[5])}</p><p class=xm-src>Source: ${esc(r[6])}</p></div>${xNextBtn()}`}
@@ -369,7 +369,7 @@ function cueShow(it){XS.sub={sel:null,side:null,done:{},mis:0,wrong:[],cu:shuffl
   <div class=xq-grid><div><h4 class=xq-h>Cues</h4><div class=xq-col>${XS.sub.cu.map(k=>`<button class="xq-b cue" data-k=${k} onclick="cueTap('cue',${k})">${esc(it.pairs[k][0])}</button>`).join('')}</div></div>
   <div><h4 class=xq-h>Conditions</h4><div class="xq-col xq-conds">${XS.sub.co.map(k=>`<button class="xq-b cond" data-k=${k} onclick="cueTap('cond',${k})">${esc(it.pairs[k][1])}</button>`).join('')}</div></div></div>
   <div class=xc-msg id=xqmsg aria-live=polite>0 of 6 matched</div><div id=xqrev></div>`}
-function cueTap(side,k){const S=XS.sub,it=XS.list[XS.i];if(S.done[k]&&true&&document.querySelector(`.xq-b.${side}[data-k="${k}"]`).classList.contains('lock'))return;
+function cueTap(side,k){const S=XS.sub,it=XS.list[XS.i];const me=document.querySelector(`.xq-b.${side}[data-k="${k}"]`);if(!me||me.classList.contains('lock'))return;
   if(S.sel==null||S.side===side){S.sel=k;S.side=side;document.querySelectorAll('.xq-b').forEach(b=>b.classList.toggle('sel',b.classList.contains(side)&&+b.dataset.k===k));return}
   const cue=side==='cue'?k:S.sel,cond=side==='cond'?k:S.sel;const bc=document.querySelector(`.xq-b.cue[data-k="${cue}"]`),bd=document.querySelector(`.xq-b.cond[data-k="${cond}"]`);
   document.querySelectorAll('.xq-b').forEach(b=>b.classList.remove('sel'));S.sel=null;S.side=null;const msg=$('#xqmsg');

@@ -163,3 +163,6 @@ python3 tools/play_meds.py
 
 - ng_ch21b.js DONE, commit 8daa52b: 9 cases b38–b46, 54 items, no calc items; playngn 47 cases both sizes, 0 errors. ng-b43 moved to acute phase (was near-identical to ng-b33).
 - Drills DONE (in 457c00a): 11 drills (learn/recall/challenge) + `#drill-burnmath` worked-example generator, unscored; scored mode built but off via `var BM_SCORED=false`. PROGRESS.md lists burn math (Rule of 9s + Parkland + 8 h/16 h rates) as a BINDING user decision → likely set BM_SCORED=true; confirm with Lia together with the ng-b33 Parkland question. play_drills.py both sizes, 0 errors. Remaining giveaway: sim-b9-c1 (sim agent).
+- Sim Ch51/Ch21 DONE, commit 40509f5: mod_sim_ch51.js (b14–b27, 14 modules, 28 checks), mod_sim_ch21.js (b28–b46, 19 modules, 38 checks), tools/play_sim2.py; 33/33 modules both sizes, 0 errors; check.js clean for its ids. Fixed sim-b17-c2, b19-c2, b21-c2, b23-c2, b25-c2, b42-c2, b45-c1.
+  - CONTAINS SCORED BURN-MATH (num) checks in b38, b39, b45 (Parkland/Rule of Nines). Consistent with PROGRESS "binding user decision" on burn math, but confirm with Lia alongside BM_SCORED and ng-b33.
+  - Forwarded to engine agent a2687a669208f408a: sim-b9-c1 giveaway, sim-b5-c1 NEAR, ECG path causing false overflow flags on vitals steps, a sort step whose Check button never enables (likely Ch50).
