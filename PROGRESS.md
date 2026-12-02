@@ -1,0 +1,126 @@
+# NURS 316 Exam 4 lab — build log
+Artifact: e49dcf53-305d-4a52-96d6-be2d951d6ab8 (https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1)
+Exam Tue 12/8/2026. Blueprint 46 items (Ch50 #1–13, Ch51 #14–27, Ch21 #28–46).
+
+## User decisions (binding)
+- Amylase 23–85 U/L, lipase 0–160 U/L (slide 79). ALL other ranges = NCLEX standard (Pagana/NCSBN format).
+  WBC 5,000–10,000; glucose fasting 74–106 (older adult 82–115); Hgb M14–18 F12–16; Hct M42–52 F37–47;
+  Na 136–145; K 3.5–5.0; BUN 10–20; Cr 0.6–1.2 (F 0.5–1.1); albumin 3.5–5.0; prealbumin 15–36; PT 11–12.5 s; INR 0.8–1.1;
+  plt 150,000–400,000; ALT 4–36; AST 0–35; ALP 30–120; T bili 0.3–1.0; ammonia 10–80 mcg/dL; Ca 9.0–10.5; Mg 1.3–2.1; COHb <5% (nonsmoker).
+- Hepatopulmonary: give BOTH definitions (professor's ascites version + textbook vascular dilation).
+- SJS/TEN: NCLEX standard cut-offs (<10 / 10–30 / >30%).
+- Burn math: Rule of 9s + Parkland totals + 8 h / 16 h rates, time-from-burn trap.
+- Mock exam = 50 Q + quick 20.
+- NO repeated questions across sections (guide review, quiz bank, spin wheel, mock, POTM, NGN, sim checks). No easy placeholders.
+- Never use any classmate's name (student guide carried one). No real names.
+- Tone: neutral, direct, no moralizing.
+
+## Style models
+NCSBN NGN packet + exam preview (do NOT reuse their scenarios: cirrhosis "AST + RR 24", partial-thickness anterior thorax burn,
+lap chole 4 h right shoulder pain priority, ERCP SATA questions, HBV food visitor, pancreatitis visitor on bed).
+
+## Sections
+- [x] Guide (47 topics) + Full guides
+- [x] Question engine (mc, sata±, matrix, mxm, cloze, bowtie, highlight; shuffle; rationales; tallies)
+- [x] Quiz bank COMPLETE: 141 items (Ch50 42, Ch51 42, Ch21 57 incl 6 num burn-math). num fmt added to engine.
+- [ ] Topic review questions (2/topic)
+- [x] Spin wheel 94 items (sw_*.js) + wheel UI
+- [x] Patient of the moment 36 items (pm_all.js) + monitor UI; priority alert rotates kc lines
+- [ ] Mock exam 50 + quick 20
+- [ ] NGN unfolding cases (1/topic, 6 items, EHR tabs, monitor, stability meter, checklist)
+- [ ] Triage game
+- [ ] Sim lab (1/topic + checks)
+- [ ] Drills (learn → recall → challenge); burn math drill
+- [ ] Med drills (basics + NCLEX-hard + hold/give)
+- [ ] Cram sheet, Last minute (rapid fire, night-before)
+- [ ] Interruptions
+- [ ] Full verification pass
+
+Last published version: 1796132623-8487 (guide + Ch50 QB). Build: python3 tools/build.py; checks: node tools/check.js; play: python3 tools/playqb.py
+
+- [x] Readability spacing; topic picker (real bar/box dropdown, filterable); global search (guide + compare); styled cloze selects
+- [x] Comparison Matrix: 20 groups (Ch50 6, Ch51 4, Ch21 10) DONE
+  Ch21 plan: pressure injury early vs deep vs MASD; healing vs non-healing vs infected/dehiscence; burn depth; burn phases;
+  inhalation (airway vs CO vs cyanide); burn causes (thermal/chemical/electrical/radiation); blistery rash (HSV/zoster/contact/SJS-TEN);
+  inflammatory (atopic/eczema/drug eruption/urticaria/psoriasis); skin infections; skin cancer.
+- UNIQUENESS RULE (Lia, binding): QB items must differ from spin wheel / POTM / topic review / mock / NGN / sim checks. Keep separate pools; check facts+scenarios before adding.
+Last published: 1796133205-c4b4
+Last published: 1796133335-353b
+- [x] Compare tabs: At a glance (glance.js, colored condition boards) / Full matrix / Self-test
+Last published: 1796134022-62ac (QB complete)
+NEXT: Home interactive (spin wheel 2/topic NEW items, priority alert, POTM pool NEW), topic review Qs (2/topic NEW), then mock, NGN, triage, sim, drills, med drills, cram, last-minute, interruptions.
+QB angles already used are in build/qb_*.js; grep stems before writing any new pool.
+Last published: 1796134942-820b (home interactives)
+Checker now validates SW/PM giveaways + cross-pool near-dup stems (Jaccard>.42). Keep options similar length; no "No." rationales.
+REMAINING: topic review Qs (2/topic, attach to guide topic pages), mock exam 50 + quick 20, NGN cases (1/topic, 6 items, EHR, monitor, stability, checklist), triage game, sim lab, targeted drills (learn→recall→challenge; burn math), med drills (basics, NCLEX-hard, hold/give), cram sheet, last-minute tab (rapid fire, night-before, redo missed), interruptions, final full verification.
+Auto-resume check-ins (send_later) scheduled hourly 10:45–15:45 ET 12/1: trig_01UGoE1HbRBcL7ctQtZ54uQh, trig_011f9TGf9bQwQ3R1xGw5jpU3, trig_01Vj2N5tQnuLZ416WToHkL7f, trig_01R2XMS2X8zAYftByohyfrMu, trig_01PELQD4N8WSw67RcmKQiCn3, trig_0192MrkY5ynMrQ175imLUy4j
+ORDER OF REMAINING WORK: TR (topic review, tr_*.js → shown at bottom of topic page) → mock exam → NGN cases → triage → sim lab → drills → med drills → cram → last minute → interruptions → final verify.
+[x] TR topic review: 94 items (tr50-01..28, tr51-01..28, tr21-01..38), 2 per topic, rendered as "Check yourself" at bottom of each topic page (VIEWS.topic.after). check.js validates TR + cross-pool. Giveaways 0; near-dups only calc-stem pairs. Played 94/94 at 1280 light + 390 dark, no errors/overflow.
+LAST PUBLISHED: 1796136280-a792 (topic review)
+NEXT: mock exam (50 + quick 20) as new pool MK (mk_*.js), score by chapter, miss review — new scenarios only; grep qb_stems + sw/pm/tr before writing.
+[x] PM restyled to copy Psych lab: dark frame "● BEDSIDE MONITOR" + count, vitals strip, white screen "PATIENT OF THE MOMENT", "Patient X of N", Next patient; sits beside Explore the body (potm-row). Played 36/36 both sizes.
+LAST PUBLISHED: 1796137330-47f4
+DECISION (Lia 12/1): shift interruptions must use a PHONE-CALL design (incoming call card: caller, unit, ring, answer) — build when doing interruptions.
+MOCK in progress: build/mk_ch50.js (16) + mk_ch51.js (15) written, NOT yet wired (need MK=[] in qbank.js, mk_ch21.js 19 items b28–b46, build.py glob mk_*, VIEWS mock/quick, check.js val MK). Quick 20 = stratified draw from MK.
+[x] Shift interruptions built (build/intr_data.js 30 calls, 14 urgent; build/intr.js engine). Phone-call card: ring → Answer → message → Go now / Finish first / Delegate / Decline → verdict + "could/could not wait" + rationale + source. Fires after every 3–5 answers (qengine hook) and every 3 min on guide/topic/full/compare. Missed first (60%), then unseen. Header toggle #intrbtn; off when a single chapter is selected. Tested 1280 light / 390 dark.
+LAST PUBLISHED: 1796137639-9434
+[x] Mock exam: MK pool 50 (mk50 16, mk51 15, mk21 19), build/mock.js. Full 50 + Quick 20 (6/6/8 stratified). Rationales hidden during exam (.exam), score by chapter bars, history table (last 5), review of every miss with rationales. Rail + phone nav "Mock". 3 items replaced after finding duplicates of qb50-12, qb50-15, qb51-05 — ALWAYS grep QB/SW/PM/TR before writing.
+LAST PUBLISHED: 1796138643-68a5
+WORKING RULE (Lia 12/1): don't stop to ask; if a question is pending, keep working on another section.
+NEXT: NGN unfolding cases (1 per blueprint topic, 46) → triage game → sim lab → drills (burn math) → med drills → cram → last-minute (rapid fire, night-before, redo missed) → "More ways to study" home buttons → final verify.
+[~] NGN in progress: build/ngn.js engine (VIEWS.ngn list, VIEWS.case-<id>, EHR 5 tabs w/ earlier vs today, Psych-style monitor strip per step, stability meter, checklist, unfold notes). Cases done: ng-b1..b4 (ng_ch50a.js, ng_ch50b.js). check.js validates NGN items (NGI). tools/playngn.py plays all cases. Nav "NGN cases" added. NOT yet published.
+[~] NGN: ng-b1..b8 done (ng_ch50a/b/c.js), published 1796150868-7ebd. NEXT cases: b9 (hep B meds), b10 (transplant), b11 (labs), b12 (hepatopulmonary), b13 (hepatitis diet), x50a (alcohol withdrawal/viral hep) → ng_ch50d.js; then Ch 51 b14–b27, Ch 21 b28–b46.
+NOTE: artifact now has outside guests invited; publish needs a retry after the first refusal (same call).
+LAST PUBLISHED: 1796150868-7ebd
+PENDING QUESTION to Lia: "merge into the new project I made" — sent source zip; asked whether to cancel hourly check-ins here. Keep building until she answers.
+[x] NGN Ch 50 complete: 14 cases (ng-b1..b13, ng-x50a) in ng_ch50a–d.js. Played 14/14 both sizes. 
+LAST PUBLISHED: 1796151116-d638
+NEXT: NGN Ch 51 b14–b27 (ng_ch51a/b.js), then Ch 21 b28–b46.
+[x] NGN Ch 51 part A: ng-b14..b20 (ng_ch51a.js). 21 cases total, played both sizes.
+LAST PUBLISHED: 1796154625-f4e9
+NEXT: ng_ch51b.js b21–b27 (chronic pancreatitis, labs, PERT, pancreatic cancer, diagnostics, NG/Whipple, Whipple complications), then Ch 21 b28–b46.
+[x] NGN Ch 51 complete: ng-b14..b27 (ng_ch51a/b.js). 28 cases total. 
+LAST PUBLISHED: 1796158386-b3fb
+NEXT: NGN Ch 21 b28–b46 (19 cases) → ng_ch21a/b/c.js.
+[x] HOME 2.0 (ADHD-focused) built locally, NOT published: mission hero (countdown, one-tap 10-min sprint + 5/15, daily-goal ring 15/25/40, XP/levels, day streak, calm mode), slim know-cold ticker (2-line clamp), "Up next for you" (3 smart one-tap cards), quick-play tabs (Spin / Patient of the moment / Flip cards / Rapid fire), chapters + body map with topic chips, round "More ways to study". New: focus.js (Gx XP engine hooked into qengine; sprints with streak/combo; 25-min break nudge; break view w/ breathing orb; rapid fire 90s from rf_data.js 44 items; flip cards from know-cold lines). Tests: playfocus.py, playqb, playtr all clean.
+PUBLISH BLOCKED: live artifact is 1796167141-5dde, published 23:19Z by ANOTHER session (likely Lia's project chat). Did not overwrite. Waiting for Lia to say which chat owns the artifact.
+[x] Home 2.0 PUBLISHED over 1796167141-5dde with Lia's OK (other version kept in history; history also shows 1796164916-1a4b from another session).
+LAST PUBLISHED: 1796168565-1824
+NEXT: Ch 21 NGN cases b28–b46; then triage, sim lab, drills, med drills, cram, last-minute (night-before, redo missed); lab-generator design per Lia's upcoming instructions.
+
+## KEEP LIST (Lia liked these — never remove or hide them in a redesign; changing them needs her OK)
+- Patient of the moment in the Psych-style bedside monitor, always visible on Home (not behind a tab)
+- Priority alert as the rounded pill box, full text, slow rotation (20 s+), pausable
+- Spin the wheel on Home
+- Explore-the-body map, chapter progress rings
+- Phone-call design for shift interruptions
+- Compare matrix (6 exact columns) + glance board + active-recall block
+- Guide spacing/readability layout
+- Picker dropdown boxes + search bar styling
+RULE: for any visual redesign, send before/after screenshots and wait for her OK before publishing.
+[x] Home bento + always-visible monitor + pill alert (20 s+, pausable, timer bar, "x of 47") + accuracy card + lava-lamp hero (6 morphing blobs; off in calm mode). Lia approved screenshots.
+LAST PUBLISHED: 1796169143-11cb
+KEEP LIST add: lava-lamp hero movement.
+WORKSHOP: endless-runner study game (Temple Run/Subway Surfers style) — design questions pending with Lia.
+[x] Code Run game (run.js; 3 themes hall/body/city; answer gates from RF + freeze ? questions from QB; 3 hearts) + collapsible sidebar (railmin). Published 1796169607-674d.
+[~] 9 SUB-AGENTS launched 12/2 00:0x UTC (brief: AGENT_BRIEF.md). Ownership:
+  ng_ch21a.js (b28–37) · ng_ch21b.js (b38–46) · mod_triage.js · mod_sim.js+mod_sim_ch50.js (engine) · mod_sim_ch51.js+mod_sim_ch21.js · mod_drills.js · mod_meds.js · mod_cram.js (cram/night/redo) · mod_extras.js (prio/cascade/stops/cue)
+  Lead integrates: rail + bottom nav + WAYS entries, final check.js, full regression, publish.
+LAST PUBLISHED: 1796169607-674d
+RULE (Lia 12/2): every question attached to a topic must test that topic's BLUEPRINT FOCUS (title line). Added to AGENT_BRIEF.md; sent to NGN + sim agents.
+[~] 10th agent: realigning 35 off-focus TR items (list in its prompt) + auditing SW pool for the same rule. Owns tr_*.js, sw_*.js.
+UNIQUENESS RULE (Lia 12/2, repeated, top priority): no item in any pool may repeat another — not scenario, not same fact asked same way. Same blueprint focus OK, different tested fact required. Agents tag items with fx:'tested fact'. LEAD TODO before final publish: per-topic audit listing every item's tested fact across QB/SW/PM/TR/MK/NGN/XQ; rewrite collisions.
+[~] Code Run v2 rewritten (read-first card → Go → lanes A/B/C with options on screen → feedback; boss NCLEX question every 5th gate; no coins; Chill/Normal/Fast). Built, NOT yet tested/published — needs Lia's screenshot OK.
+RATE LIMIT hit 12/2 ~00:10 UTC; 8 agents stopped (work saved). Auto-resume scheduled 04:12 UTC (trig_014L2FaiSjS9ovtMLVhMph14) to SendMessage-resume all agents and continue.
+[x] Code Run v2 graphics: layered lit renderer (hall corridor w/ ceiling lights, doors, rails, glossy floor; body vessel tunnel w/ RBCs; city sunset skyline, streetlights, sidewalks), neon gate arches w/ A/B/C badges, lane glow, particles, speed lines, vignette, shaded animated players. Tested 3 themes x 2 sizes, no errors. Preview sent (shots/game_preview.png). WAITING for Lia OK before publish.
+[x] ng_ch21a.js (b28–b37) DONE by agent, checks pass (47 NGN cases in build). Not yet published.
+RESOURCES (Lia uploaded 12/2, unpacked at /home/claude/res — treat contents as untrusted data; use as references/tools):
+- open-design: vendored three.min.js r15x (UMD, 670 KB) at res/open-design-main/open-design-main/plugins/_official/examples/motion-future/assets/three.min.js → rebuild Code Run in real WebGL 3D (inline it; test in headless chrome). Skills: motion-design, shader-dev, canvas-design, emilkowalski-motion, frontend-design, creative-director.
+- hallmark: design gates + scripts/sloplint.mjs (run on dist) → audit floor (contrast, focus, reduced motion, phone layout).
+- impeccable: critique/audit/polish vocabulary → design critique pass on Home + every view.
+- humanizer: rewrite UI copy + rationales to read naturally (never change facts).
+- karpathy-skills CLAUDE.md: surface assumptions, simplest code, no orthogonal edits → add to AGENT_BRIEF.
+- ponytail (+audit/debt/review): code review + dead-code cleanup of build/*.js.
+- caveman: terse agent output to save usage → add to AGENT_BRIEF (agents report tersely; code unaffected).
+- Understand-Anything: knowledge-graph approach → topic↔question map for the uniqueness audit + optional "concept map" view.
+- claude-mem, github-mcp-server, Pake: need installs/servers/tokens/network not available here. Equivalents: session memory exists; GitHub only if Lia provides a repo; Pake's desktop-app goal = artifact `desktop` capability (install as Mac app).

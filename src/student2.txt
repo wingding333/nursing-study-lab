@@ -1,0 +1,770 @@
+                                                                                                              NURS316 | Exam 4 | Master Study Guide
+
+
+
+
+                                           NURS 316 - Exam 4
+                                                    MASTER Study Guide
+                                       Recognize • Analyze • Prioritize • Act • Evaluate
+                              Exam 4: Tuesday 12/8 • Chapters 50, 51 and 21 (whole chapters)
+How to read this guide
+ KEY POINTS    RISK FACTORS     SIGNS     TESTS / LABS    PRIORITY    USE     SIDE EFFECTS     PRE-OP       POST-OP   WHAT TO DO
+ TEACH      GOALS   EXTRA (standard)
+
+ Dark violet chips = drug names. Orange-brown labels = the heading at the start of a bullet (stage, type, timing). Blue bold = key
+terms. Red bold = safety-critical (priority, hold, emergency). (standard) = not on the slides, added from standard nursing content.
+(slide note) = the professor's note on the slide. ★ BLUEPRINT # numbers follow the professor's blueprint list in her order (1-46).
+
+
+  1. Liver Conditions - Chapter 50 (whole chapter)
+   ★ BLUEPRINT #1       CIRRHOSIS: TREATMENT, LACTULOSE
+               Cirrhosis: widespread fibrotic scarring; nodules block blood and lymph flow; the liver shrinks and hardens.
+               Types: postnecrotic (viral hepatitis C, toxins), Laennec's (alcohol), biliary (chronic obstruction or autoimmune
+   KEY         (standard)).
+  POINTS       Compensated cirrhosis: patient may be unaware; thrombocytopenia may be the first sign.
+               Causes: hepatitis C is the leading cause in the US; hepatitis B and D are the most common worldwide; NAFLD
+               (obesity, T2DM, metabolic syndrome); alcohol.
+ PRIORITY      Priority problems: fluid overload, hemorrhage risk, acute confusion, pruritus.
+                Lactulose 30 mL up to 4 times a day. Osmotic: draws fluid into the colon and stops ammonia absorption, so
+               ammonia leaves in the stool. (slide note)
+    USE        Desired effect: 2-3 soft stools a day and less confusion. That is how you evaluate it.
+               Tastes thick, like honey. Slide reminder: "TAKE LACTULOSE!" (slide note)
+               Too much diarrhea causes dehydration and hypokalemia, which worsen encephalopathy. (standard)
+               Daily weight: morning, before breakfast, after voiding, same scale. Also abdominal girth, I&O, neuro checks,
+               stool and urine for blood, labs, fetor hepaticus.
+ WHAT TO       Diet: small frequent meals; moderate protein (strict restriction is not needed). Avoid excess vitamins, iron,
+   DO          niacin. IV thiamine and folate.
+               Pruritus: avoid warmth, moisturize, cool compresses, steroid cream, sertraline .
+               Limit drugs, especially opioids (sedatives and analgesics worsen confusion).
+
+  TEACH
+               Avoid alcohol and smoking; avoid OTC drugs, especially acetaminophen, NSAIDs, herbals. Report GI bleeding
+               and mental-status change. Take lactulose.
+ Other treatment for cirrhosis
+  Treatment                       Key points
+   Furosemide +                   Reduce ascites and edema; monitor K and Na, daily weight, I&O, girth.
+   spironolactone
+  Sodium restriction              1-2 g/day.
+  Paracentesis                    Removes ascites (item 6).
+   Octreotide / vasopressin       Lower portal pressure in bleeding varices (item 5).
+   Lorazepam , IV thiamine ,      Alcohol withdrawal; thiamine prevents Wernicke-Korsakoff.
+   folic acid
+  PleurX (tunneled drain)         Permanent drain for comfort care in end-stage disease. (slide note)
+
+
+
+
+                                  NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 1 of 14
+                                                                                                            NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #2          HEPATITIS C: HOW IT IS CONTRACTED
+                Bloodborne. Illicit IV drug needle sharing = highest incidence. Also other drug paraphernalia.
+  KEY           Blood, blood products or organ transplants before 1992; baby boomers (born 1945-1965); needlestick (health
+ POINTS         care workers); hemodialysis; incarcerated people.
+                NO vaccine for hepatitis C.
+
+ TEACH
+                Never share needles, razors, toothbrushes; Standard Precautions; report cases to the health department.
+                (standard)
+
+Hepatitis A-E compared
+ Type                             How it spreads / key points
+ Hepatitis A                      Fecal-oral: shellfish, contaminated food and water, food handlers. Immune globulin within 14
+                                  days of exposure.
+  Hepatitis B                     Blood, sex, needles, razors, toothbrushes, birth. Vaccine available.
+  Hepatitis C                     Blood (see above). No vaccine.
+  Hepatitis D                     Needs hepatitis B to infect.
+  Hepatitis E                     Waterborne (fecal-oral).
+
+ ★ BLUEPRINT #3          END-STAGE LIVER DISEASE: ASSESSMENT, SIGNS AND SYMPTOMS
+  KEY
+ POINTS
+                Early signs are vague: fatigue, weight change, anorexia, vomiting, abdominal pain, liver tenderness.
+  RISK          History: alcohol use and withdrawal, needlestick, occupational exposure (pool and dry-cleaning chemicals,
+FACTORS         pesticides), sexual and family history.
+                Skin: jaundice/icterus, dry skin, pruritus, rashes, petechiae and ecchymoses, palmar erythema, spider
+                angiomas.
+                Abdomen: ascites, protruding umbilicus, caput medusae, hepatomegaly/splenomegaly.
+ SIGNS          Legs: dependent edema. Fat-soluble vitamin deficiency (A, D, E, K).
+                Brain: hepatic encephalopathy (item 4).
+                Bile reduced -> poor vitamin K absorption -> low clotting factors II, VII, IX, X -> bleeding. Pruritus is the most
+                common biliary-obstruction symptom.
+
+RED FLAGS
+                Hematemesis or melena (bleeding varices); shallow rapid breathing with ascites; new confusion; urine output <
+                500 mL/day.
+Other complications (whole chapter)
+ Complication                Key points
+ Hepatorenal syndrome        Oliguria < 500 mL/24 h, BUN and creatinine up, urine Na down, urine osmolarity up. Poor
+                             prognosis. This is why renal failure happens in cirrhosis.
+ Alcohol withdrawal          CIWA-Ar (10 items). Tremors as early as 6-8 h. DTs = medical emergency (ICU). Lorazepam ; IV
+                              folic acid and thiamine .
+
+ ★ BLUEPRINT #4          HEPATIC ENCEPHALOPATHY: SYMPTOMS, WORSENING SYMPTOMS
+  KEY           Failing liver cannot turn ammonia into urea; ammonia is the main toxin to the brain. May be reversible with early
+ POINTS         treatment.
+                Stage I: personality and behavior change, emotional lability, impaired thinking, slurred speech, sleep
+                disturbance.
+ SIGNS
+                Stage II: confusion, disorientation, asterixis (hand-flapping tremor).
+                Stage III: marked confusion, stuporous but arousable, abnormal EEG, muscle twitching, hyperreflexia.
+                Stage IV: unarousable, no response to pain, asterixis disappears, positive Babinski, rigidity, fetor hepaticus,
+                seizures.
+  RISK          What WORSENS it: high-protein diet, infection, hypovolemia, hypokalemia, constipation, GI bleeding, drugs
+FACTORS         (hypnotics, opioids, sedatives, analgesics, diuretics, illicit drugs).
+WHAT TO         Lactulose for 2-3 soft stools a day; neuro checks; avoid sedatives and opioids; treat the trigger.
+  DO            Moderate protein; remove legumes (high-protein foods) from the tray.
+
+
+                                  NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 2 of 14
+                                                                                                        NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #5      PORTAL HYPERTENSION: SIGNS AND SYMPTOMS, INTERVENTIONS
+            Portal pressure rises from about 3 mm Hg to 10 mm Hg or more; blood backs up into the spleen and the veins of
+  KEY
+ POINTS
+            the esophagus, stomach, intestines, abdomen, rectum.
+            Ascites forms from high hydrostatic pressure and protein loss.
+            Splenomegaly -> thrombocytopenia (often the first sign); ascites; esophageal varices; caput medusae;
+            hemorrhoids.
+ SIGNS      Slow gastric bleeding: occult-positive stools, anemia.
+            Variceal bleeding: hematemesis or melena, hypovolemic shock. Triggers: lifting, exercise, chest trauma, hard
+            food.
+            Ascites: diuretics, Na restriction, paracentesis, respiratory support.
+            Varices: endoscopic banding (EVL) or sclerotherapy; octreotide or vasopressin ; TIPS.
+             Sengstaken-Blakemore tube = last resort: esophageal balloon 20-40 mm Hg, gastric balloon 250 mL, with
+WHAT TO
+  DO        traction.
+            After a bleed: NG tube to watch for new bleeding; PRBCs, FFP, albumin, platelets through large-bore IVs (18-20
+            g); VS every hour; PT, PTT, platelets, INR.
+            Prevent bleeding: avoid heavy lifting, straining, vigorous exercise, hard dry foods; prevent nausea and vomiting.
+RED FLAGS   Bleeding esophageal varices are a life-threatening emergency.
+
+ ★ BLUEPRINT #6      PARACENTESIS: CARE OF THE PATIENT
+            Before: explain the procedure; VS and weight BEFORE; have the patient VOID (prevents bladder injury).
+WHAT TO     During: HOB elevated; monitor VS.
+  DO        After: measure and record drainage and describe the fluid; label and send specimens; dressing on site, check
+            for leakage; bed rest per protocol; VS and weight AFTER; be ready to give IV ALBUMIN.
+ GOALS      Success = weight goes DOWN; breathing improves.
+
+RED FLAGS
+            Substantial BP drop (hypovolemia or shock). Albumin is given because it pulls fluid back into the vessels.
+            (standard) Leakage at site; signs of bladder injury. (standard)
+
+ ★ BLUEPRINT #7      TIPS: ASSESSMENT
+            Transjugular intrahepatic portosystemic shunt: a stent placed by an interventional radiologist creates a shunt
+  KEY
+ POINTS     through the liver that lowers portal pressure; may embolize the diverting veins. Used for varices and refractory
+            ascites. Discharge in 1-2 days.
+            Before TIPS: evaluate for right-sided heart failure (the shunt sends more blood to the right heart, so pulmonary
+            artery pressure rises).
+            After: watch for right-sided HF (JVD, peripheral edema, weight gain, crackles/dyspnea). Diuretics treat this.
+WHAT TO
+  DO        NG tube to detect new bleeding; PRBC/FFP/albumin/platelets as ordered via large-bore IV (18-20 g); VS every
+            hour; PT, PTT, INR.
+            Watch for new or worse hepatic encephalopathy (ammonia-rich blood bypasses the liver); check mental status.
+            (standard)
+
+ ★ BLUEPRINT #8      NAFLD: TEACHING
+            Liver stores excess fat, unrelated to alcohol. Linked to obesity, high cholesterol, T2DM, metabolic syndrome.
+  KEY       Labs: elevated ALT and AST.
+ POINTS     NASH is the severe form (inflammation + fibrosis); about 20% of NAFLD progresses to NASH -> cirrhosis, liver
+            cancer, liver failure.
+            Lifestyle changes are the treatment: nutrition, exercise, behavior change; gradual weight loss; control blood
+            sugar and cholesterol. (standard)
+ TEACH
+            NO supplements, especially herbal.
+            Avoid alcohol and liver-toxic drugs; report RUQ pain, itching, jaundice. (standard)
+
+
+
+
+                              NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 3 of 14
+                                                                                                           NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #9         CHRONIC HEPATITIS B: TENOFOVIR
+               Tenofovir (nucleoside analog): monitor kidney function (BUN, creatinine, urine output).
+   USE         Can cause bone demineralization -> fall and fracture risk; teach fall prevention.
+               Do not stop without the provider: stopping can cause a hepatitis B flare.
+Antiviral drugs on the slides
+ Drug                            Used for                      Key points
+ Tenofovir                       Hepatitis B                   Kidney function; bone demineralization; never stop on your own
+ Adefovir, lamivudine            Hepatitis B                   Nucleoside analogs; stopping can cause a flare
+ Entecavir                       Hepatitis B                   Avoid alcohol
+ Interferon alfa                 Hepatitis B                   Injectable option
+ Glecaprevir/pibrentasvir,       Hepatitis C (direct-acting    Sofosbuvir drugs are not given with amiodarone (bradycardia); can
+ elbasvir/grazoprevir,           antivirals)                   reactivate hepatitis B; monitor ALT
+ ledipasvir/sofosbuvir,
+ sofosbuvir/velpatasvir
+
+ ★ BLUEPRINT #10         LIVER TRANSPLANT: REJECTION
+               Acute rejection: 7-14 days after surgery.
+  SIGNS
+               Tachycardia, fever, RUQ or flank pain, decreased bile drainage or change in bile color, increased jaundice.
+ TESTS /
+  LABS         Bilirubin, transaminases (AST/ALT), ALP up; PT prolonged.
+   USE         Prophylaxis: prednisone , tacrolimus , cyclosporine . Early diagnosis = stronger antirejection drugs.
+               Infection prevention (any time): fever, foul drainage; handwashing.
+WHAT TO        Hepatic complications (bile leak, abscess, thrombosis): less bile drainage, more RUQ pain, distension, jaundice,
+  DO           clay stools. T-tube: keep dependent, check for kinks; report to the surgeon.
+               AKI: change in urine output, up BUN and creatinine; monitor cyclosporine levels; prevent hypotension.
+
+ ★ BLUEPRINT #11         BLOOD WORK: CIRRHOSIS / END-STAGE LIVER DISEASE
+  EXTRA        The slides list these tests but do not state the direction; arrows and normals below are standard (use your lab
+(standard)     book values).
+Expected labs
+ Lab                             Cirrhosis / ESLD                      Why
+ AST, ALT, LDH                   Up                                    Liver cells damaged
+ ALP, GGT                        Up                                    Biliary obstruction
+ Bilirubin (direct and           Up                                    Liver cannot process bilirubin -> jaundice
+ indirect), urine bilirubin
+ Albumin                         Down (norm 3.5-5.0 g/dL)              Less made -> ascites and edema
+ PT/INR                          Prolonged / up                        Low vitamin K-dependent factors II, VII, IX, X
+ Platelets                       Down (150,000-400,000)                Enlarged spleen destroys them; often the first sign
+ CBC                             Down Hgb/Hct                          Slow GI bleeding
+ Ammonia                         Up                                    Encephalopathy
+ K and Na                        Often down                            Diuretics, lactulose
+ BUN, creatinine                 Up (hepatorenal)                      With urine output < 500 mL/day
+Other tests
+ Test                            Use
+ Ultrasound, transient           Liver size, stiffness, scarring
+ elastography, CT/MRI
+ EGD                             Varices
+ ERCP, biopsy                    Biliary system, tissue diagnosis
+
+
+
+
+                                 NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 4 of 14
+                                                                                                        NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #12     HEPATOPULMONARY SYNDROME
+  KEY       Excessive ascites raises intra-abdominal pressure, limits chest expansion and diaphragm movement ->
+ POINTS     dyspnea.
+            Auscultate the lungs every 4-8 hours.
+WHAT TO
+  DO        Elevate the HOB, oxygen as ordered, monitor RR and SpO2 (standard); reduce ascites (diuretics, Na restriction,
+            paracentesis).
+
+RED FLAGS
+            Severe ascites with shallow respirations at 32/min needs immediate intervention (ahead of confusion, temp
+            38.2 C, or HR 110). (slide note)
+
+ ★ BLUEPRINT #13     NUTRITION: HEPATITIS
+            High carbohydrate and high calorie.
+            Add moderate fat and protein AFTER nausea and anorexia subside.
+WHAT TO
+  DO        Small, frequent meals; ask about favorite foods; high-calorie snacks; vitamins as prescribed (standard);
+            antiemetics if ordered; rest so the liver can regenerate.
+            Priority problems in viral hepatitis: weight loss and fatigue.
+
+ SIGNS
+            Viral hepatitis features: abdominal pain, icterus/jaundice, arthralgia/myalgia, light clay-colored stools, dark
+            urine, fever, fatigue, nausea/vomiting, pruritus.
+  KEY       Compare with cirrhosis: high-carb, moderate-fat, moderate-protein diet; Na 1-2 g; avoid excess vitamins, iron,
+ POINTS     niacin.
+
+ 2. Biliary System and Pancreas - Chapter 51 (whole chapter)
+ ★ BLUEPRINT #14      CHOLECYSTITIS: SIGNS AND SYMPTOMS
+            Inflammation of the gallbladder. 95% is acute, usually calculous (gallstones block the cystic duct, gallbladder
+  KEY
+ POINTS     neck or common bile duct). Acalculous: sepsis, trauma/burns, long-term TPN, MODS, major surgery,
+            hypovolemia.
+  RISK      "Female, Forty, Fat, Fertile" (younger thin females can too); family history; T2DM; gastric bypass; Crohn's; rapid
+FACTORS     weight loss; sickle cell.
+            Episodic upper abdominal / RUQ pain that radiates to the right shoulder or scapula, triggered by a high-fat
+            meal.
+ SIGNS
+            Flatulence, dyspepsia, eructation, fullness, anorexia, nausea and vomiting.
+            Blumberg (rebound) sign; Murphy sign (provider only: stops breathing in when RUQ is pressed); fever,
+            tachycardia.
+            Jaundice/icterus, clay stools, dark urine if the duct is blocked (mostly chronic).
+ TESTS /
+  LABS      WBC up, ALP, AST, LDH, bilirubin up. Ultrasound; ERCP or MRCP.
+  USE       Rest the gut, low-fat diet, IV fluids, antibiotics; ursodiol or chenodiol to dissolve stones.
+
+ ★ BLUEPRINT #15     CHRONIC CHOLECYSTITIS WITH BILIARY OBSTRUCTION
+  KEY       Repeated cystic duct obstruction -> ongoing inflammation -> gallbladder atrophy. Bile cannot reach the
+ POINTS     intestine, so bilirubin builds up and fats are not absorbed.
+
+ SIGNS
+            Jaundice, icterus, pruritus, clay-colored stools, dark frothy urine, steatorrhea; bleeding tendency from low
+            vitamin K (standard).
+ TESTS /
+  LABS
+            Pruritus + clay stools + dark frothy urine = check TOTAL BILIRUBIN first.
+
+
+
+
+                              NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 5 of 14
+                                                                                                        NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #16         BILIARY DRAIN CARE
+  KEY       Percutaneous transhepatic biliary drain bypasses a stricture. Internal (all bile to duodenum), external (to a bag),
+ POINTS     or internal/external (some bile to a bag; may be capped).
+            Keep the drainage bag BELOW the insertion site (gravity).
+            A drop in drainage means the drain is not working; assess and report.
+WHAT TO     Flush each shift, forward only (never pull back). (slide note)
+  DO        Record amount and color; check site for leakage, redness, infection; secure the tube. (standard)
+            Other drains: JP drain after open cholecystectomy; T-tube kept dependent, secured, empty often and record.
+            (standard)
+
+ ★ BLUEPRINT #17         LAPAROSCOPIC CHOLECYSTECTOMY: POST-OP
+  KEY       Lap cholecystectomy = gold standard. Open procedure if ducts need exploring, visibility is poor or cancer is
+ POINTS     suspected; open cases may have a JP drain.
+            Shoulder pain from CO2 gas irritating the diaphragm: early ambulation, heat, side-lying (Sims) position
+            (standard).
+POST-OP     Pain control, then cough and deep breathe with splinting. Same-day or next-day discharge. General post-op
+            care follows Ch 9.
+            Watch for bleeding, bile leak (abdominal pain, fever, jaundice), incision infection (standard).
+
+ TEACH
+            Nutritious meals; avoid excess fat; report fever, increasing pain, jaundice, redness or drainage at incisions;
+            teach about post-cholecystectomy syndrome.
+
+ ★ BLUEPRINT #18         POST-CHOLECYSTECTOMY SYNDROME (PCS): SIGNS AND SYMPTOMS
+ SIGNS
+            Repeated abdominal or epigastric pain with vomiting and/or diarrhea weeks to months after surgery. Teach the
+            patient to report it.
+
+ ★ BLUEPRINT #19         BILIARY COLIC: PRIORITY INTERVENTIONS
+  KEY       Severe episodic RUQ/epigastric pain when a stone blocks the cystic duct and the gallbladder spasms against it;
+ POINTS     often after a fatty meal; radiates to the right shoulder/scapula.
+ SIGNS      Tachycardia, pallor or ash-gray color, diaphoresis, prostration, vomiting.
+PRIORITY    PAIN MANAGEMENT is the priority (priority problem for cholecystitis = acute pain).
+            Analgesics as ordered; assess for shock; notify the provider or rapid response team; stay with the patient;
+            HOB flat if in shock.
+WHAT TO     NPO; NG tube to suction if vomiting is severe; IV fluids/electrolytes (standard); antiemetics; monitor VS,
+  DO        temperature, WBC.
+            Assess for obstruction (jaundice, clay stools, dark urine, bilirubin); prepare for ultrasound, ERCP or
+            cholecystectomy. (standard)
+
+RED FLAGS
+            Fever with a rigid abdomen (perforation/peritonitis); new jaundice; pain moving to the LUQ or back with high
+            lipase (pancreatitis). (standard)
+
+
+
+
+                              NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 6 of 14
+                                                                                                         NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #20      ACUTE PANCREATITIS: SIGNS AND SYMPTOMS, HOME MANAGEMENT
+            Autodigestion of the pancreas: lipolysis, proteolysis, necrosis of blood vessels, inflammation.
+  KEY
+ POINTS     Causes: alcohol, biliary disease (gallstones), trauma, ERCP, obstruction, metabolic (hyperlipidemia,
+            hypercalcemia), drugs, smoking, cystic fibrosis. Never assume alcohol.
+            Severe mid-epigastric or LUQ pain, "boring", radiates to the back, worse lying supine, relieved in the fetal
+ SIGNS      position; jaundice. ASSESS bowel sounds (standard); N/V, fever, distension, hypotension, tachycardia (standard).
+            Cullen (umbilical bruising) and Turner (flank bruising) = hemorrhagic pancreatitis (standard).
+            NPO 24-48 h to REST THE GUT (food stimulates enzyme release). IV fluids. VS every 4 h.
+WHAT TO
+  DO        PCA morphine (or hydromorphone); NOT meperidine. PPI or H2 blocker . NG tube for continuous vomiting.
+            Enteral feeding preferred over TPN. Clear liquids first.
+            Home management: small, frequent high-carbohydrate, high-protein, low-fat, bland meals. Avoid alcohol and
+ TEACH      caffeine completely.
+            Report acute abdominal pain, jaundice, clay stools, dark urine. Monitor blood glucose; stop smoking. (standard)
+ GOALS      Less pain; drop in amylase, lipase and glucose.
+            Increased RR / work of breathing is the PRIORITY (pleural effusion, atelectasis, pneumonia, ARDS), ahead of HR
+RED FLAGS   105, glucose 136, BP 102/76. Also hypovolemic shock, hemorrhage, AKI, paralytic ileus, DIC, organ failure,
+            diabetes. (slide note)
+
+ ★ BLUEPRINT #21      PANCREATIC INSUFFICIENCY: SIGNS AND SYMPTOMS
+  KEY       Chronic pancreatitis (alcohol, calcifying) -> loss of exocrine function (less enzyme and bicarbonate; fat not
+ POINTS     absorbed) and loss of endocrine function (less insulin -> DIABETES).
+            Steatorrhea: stools pale, bulky, frothy, foul-smelling, with visible fat. Weight loss, malnutrition.
+ SIGNS      Polyuria, polydipsia, polyphagia (diabetes).
+            Continuous burning or gnawing pain, abdominal tenderness, ascites, jaundice.
+ TEACH      Prevention: no alcohol, nicotine, caffeine; bland, low-fat, high-protein diet.
+
+ ★ BLUEPRINT #22      LAB VALUES: PANCREATITIS
+            Amylase and lipase up; their fall shows symptoms are subsiding. Always look at both. (slide note)
+            WBC and ESR up (inflammation); bilirubin, ALP, ALT up (biliary cause); glucose up. Imaging: contrast CT,
+ TESTS /
+  LABS      ultrasound.
+            Normal ranges conflict between slides (the case study has amylase and lipase ranges swapped); use your
+            program's values.
+
+ ★ BLUEPRINT #23      PANCREATIC ENZYMES (PERT)
+  USE
+             Pancreatic enzymes (amylase, lipase, protease) = standard of care to prevent malabsorption and weight loss;
+            dose depends on severity.
+            Do NOT chew or crush delayed-release or enteric-coated forms.
+ TEACH
+            Take with ALL meals AND snacks.
+ GOALS      Working = stools LESS frequent and LESS fatty. Record number and consistency of stools.
+
+ ★ BLUEPRINT #24      PANCREATIC CANCER: SYMPTOMS AND PRIORITIES
+  KEY
+ POINTS     Usually adenocarcinoma; diagnosed late. VTE is common (hypercoagulable).
+
+ SIGNS
+            Metallic taste, jaundice, clay stools, dark urine, vague back-radiating pain, weight loss out of proportion to
+            intake (poor digestion/absorption and a hypermetabolic tumor (standard)), new-onset diabetes, leg or calf pain.
+
+PRIORITY
+            Pain control, nutrition, glucose monitoring, VTE prevention; palliative care. Treatment: FOLFIRINOX , stents for
+            obstruction, Whipple (item 27).
+
+
+
+
+                               NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 7 of 14
+                                                                                                         NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #25       LABS: DIAGNOSING PANCREATIC CANCER
+             CEA elevated in most patients; may give early information that tumor cells are present.
+ TESTS /     CA 19-9 tumor marker: monitor a proven diagnosis and watch for spread or recurrence.
+  LABS       Amylase/lipase, ALP and bilirubin up (obstruction); glucose up. Endoscopic ultrasound = gold standard; CT;
+             ERCP with biopsy.
+
+ ★ BLUEPRINT #26       NG TUBE MAINTENANCE
+             Low continuous or high intermittent suction; keep it secured.
+             No drainage? Flush/irrigate per order and watch for return. Measure output.
+WHAT TO
+  DO         HOB at least 30 degrees (ignore textbook pictures with the HOB flat): prevents aspiration, reduces tension on the
+             suture line, helps the lungs expand. (slide note)
+             Check pH to confirm placement. Mouth and nares care; monitor electrolytes. (standard)
+
+ ★ BLUEPRINT #27       WHIPPLE PROCEDURE
+             Pancreaticoduodenectomy, mainly for cancer of the pancreatic head. Removes the pancreatic head,
+  KEY
+ POINTS      duodenum, part of the jejunum, part or all of the stomach, gallbladder, sometimes the spleen; reconnects the
+             pancreatic duct, bile duct and stomach to the jejunum (anastomoses).
+             NG tube; semi-Fowler's; biliary drains no kinks, dependent, drainage serosanguineous.
+POST-OP      Monitor: glucose (diabetes), hemorrhage, wound infection, bowel obstruction, abscess.
+             Nutrition: jejunostomy enteral feeding or TPN; prealbumin and albumin.
+
+RED FLAGS
+             Clear, colorless, bile-tinged drainage or frank blood with increased output = anastomosis leak, usually 7-10
+             days.
+
+ 3. Skin, Hair and Nails - Chapter 21 (whole chapter)
+ ★ BLUEPRINT #28       SKIN: SIGNS AND SYMPTOMS OF STAGING (PRESSURE INJURIES)
+  KEY        Caused by pressure plus friction and shear. Assess bony prominences; do NOT delegate skin assessment to
+ POINTS      AP.
+             Stage 1: non-blanchable erythema, skin INTACT.
+             Stage 2: partial-thickness loss, exposed dermis, pink/red moist bed, no slough; open blister or abrasion.
+ SIGNS
+             Stage 3: full-thickness loss, fat visible; slough/eschar possible; undermining and tunneling.
+             Stage 4: full thickness with exposed fascia, muscle, tendon, ligament, cartilage or bone.
+             Unstageable: base covered by slough/eschar so depth cannot be seen. Deep tissue injury: deep red, maroon or
+             purple, non-blanchable, or blood-filled blister.
+WHAT TO      Document location, size (length x width x depth), color, tissue, base, margins, exudate. Case study: sacral
+  DO         redness = stage 1; skin no longer intact two days later = stage 2 -> transparent film dressing.
+Exudate
+ Drainage                      Meaning
+ Serosanguineous               Normal healing
+ Creamy yellow                 Staph
+ Greenish-blue, fruity odor    Pseudomonas
+ Beige, fishy odor             Proteus
+ Brown, fecal odor             Coliform / Bacteroides
+
+
+
+
+                               NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 8 of 14
+                                                                                                         NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #29      PREVENTING SKIN BREAKDOWN
+            Immobility, undernourishment, aging skin, moisture (MASD, incontinence-associated dermatitis), friction and
+  RISK      shear. First sign of moisture damage = redness (erythema). (standard)
+FACTORS     Braden scale within 24 hours of admission: lower score = higher risk; slide: 11 or less = extremely high risk.
+            Intervention for a low score: turn q2h, pressure-redistributing surface, nutrition, moisture care. (standard)
+            Fluids 2,000-3,000 mL/day; protein and calories (RDN consult).
+            HOB 30 degrees or less; side-lying 30-degree tilt; turn at least every 2 hours; no donut pillows; do NOT
+WHAT TO     massage red areas; lift, do not drag.
+  DO        Inspect under incontinence products q2h; perineal care q2h; clean as soon as soiled, pat dry; moisturize;
+            barrier creams.
+            Float heels; foam dressings on bony prominences.
+
+ ★ BLUEPRINT #30      NON-HEALING WOUND: PLAN OF CARE
+  RISK      Find out why: arteriosclerosis, diabetes, venous insufficiency, malnutrition, infection, unrelieved pressure,
+FACTORS     incontinence, smoking, steroids.
+TESTS /     Prealbumin, albumin, total protein; wound cultures are not routine (open wounds are colonized); osteomyelitis
+ LABS       work-up if bone exposed.
+            Consult wound care specialist and RDN; debride necrotic tissue; advanced therapies: NPWT (wound vac),
+WHAT TO
+  DO
+            electrical stimulation, hyperbaric oxygen, growth factors, ultrasound.
+            Offload pressure; manage moisture; reassess and measure weekly.
+
+ ★ BLUEPRINT #31      SLOW HEALING: SIGNS OF IMPROVEMENT AND TREATMENT
+            Phases: inflammatory (to days 3-5) -> proliferative (day 4 for 2-4 weeks) -> maturation (week 3 to a year or
+ KEY
+POINTS      more). Intentions: 1st edges together, 2nd fills in, 3rd delayed closure. Partial thickness re-epithelializes in 5-7
+            days.
+            Improving: beefy red, moist granulation; epithelialization, contraction, smaller wound on weekly measurement;
+ SIGNS
+            less serosanguineous exudate; no foul odor.
+            Worse: sudden increase in size/depth, color/texture change, purulent drainage, redness > 1 cm past margins,
+            fever, WBC up, dehiscence.
+WHAT TO
+  DO        Assess every 24 h; measure weekly. Leave stable, dry eschar on heels alone unless infected.
+Debridement
+ Type                          Use / avoid
+ Autolytic                     Body's own fluids; slow; avoid with heavy necrosis or infection
+ Enzymatic                     Best for older, debilitated patients (case study); avoid if pain uncontrolled
+ Mechanical                    Irrigation, wet-to-damp
+ Surgical (sharp)              Devitalized/infected tissue
+ Biologic (maggots)            Necrotic wounds
+ Hydrosurgical                 Water-jet removal of dead tissue (standard)
+Other therapies
+ Therapy                       Points
+ Wound vac (NPWT)              Change every 48-120 h
+ E-stim                        Not with a pacemaker, wound over the heart, or cancer (standard)
+ HBOT                          100% oxygen under pressure
+
+
+
+
+                               NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 9 of 14
+                                                                                                        NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #32      INHALATION SYMPTOMS
+            Soot in mouth, throat or nose; singed nasal hair; facial burns; hoarseness, cough, wheezes, stridor, shortness
+            of breath; drooling, difficulty swallowing.
+ SIGNS      Carbon monoxide: cherry-red skin, headache, confusion. Levels: 11-20% mild, 21-40% moderate, 41-60%
+            severe, 61-80% fatal. Pulse oximetry can read falsely normal.
+            Cyanide (burning wool, silk, polyurethane): headache, confusion, flushing, tachypnea then bradypnea.
+
+ ★ BLUEPRINT #33      BURN PRIORITIES
+            Emergent phase, in order: 1. airway; 2. circulation/perfusion (fluid resuscitation); 3. body temperature; 4.
+PRIORITY
+            comfort (analgesia); 5. emotional support.
+            SATA on the slides: priorities = ABC, fluid resuscitation, preventing infection, increasing calories. Not
+            priorities: mobilization, self-ADLs.
+  KEY       Phases: emergent (resuscitation) -> acute (starts 36-48 h after the burn, when fluid shift resolves, until wound
+ POINTS     closure) -> rehabilitative (to highest function).
+
+ ★ BLUEPRINT #34      RISK FACTORS FOR BURNS
+            Older adults (scalds), smoking in bed, illicit drugs/alcohol, no working smoke detectors, space heaters,
+  RISK
+FACTORS
+            flammable liquids, children with matches, occupational (chemicals, electricity, radiation), sun/tanning.
+            Home chemicals: acids and alkalis; alkalis burn deeper.
+
+ TEACH
+            Water heater below 120 F (49 C); smoke and CO detectors checked every 6 months; escape plan with meeting
+            place; sunscreen.
+
+ ★ BLUEPRINT #35      SKIN INFLAMMATION: RECOGNITION
+            Pruritus: itching, worse with dry skin. Urticaria: white or red wheals. Eczema: weeping papules/plaques,
+            lichenification.
+ SIGNS      Contact dermatitis: well-defined geometric margins; linear streaks (poison ivy). Atopic dermatitis: Dennie-
+            Morgan lines, extremely itchy, antecubital and popliteal. Drug eruption: bright red merging macules/papules,
+            starts on the trunk, clears when the drug stops.
+            Identify and avoid the cause; steroids; antihistamines; cool moist compresses; lukewarm colloidal oatmeal
+WHAT TO
+  DO
+            baths. Urticaria after hiking: antihistamine, then avoid heat (hot tubs, warm showers), alcohol and overexertion.
+            Prevent dry skin: 3,000 mL fluid, tepid baths.
+
+ ★ BLUEPRINT #36      CHRONIC WOUND: PLAN OF CARE
+            Assess pain, measure weekly, base/margins every 24 h, temperature daily; nonpharmacologic pain relief first.
+            Clean with normal saline; leave stable dry eschar on heels unless infection; watch for biofilm and osteomyelitis;
+WHAT TO     reposition often; RDN consult.
+  DO        Goals: heal by second intention; skin barrier restored; no infection.
+            Odor when the dressing comes off: clean and reassess before calling. Discharge: home care referral; patient or
+            caregiver demonstrates dressing change.
+
+ ★ BLUEPRINT #37      INHALATION BURNS
+  KEY       Hot air, steam, toxic fumes or smoke, usually indoors; upper airway swells; lung tissue damaged by toxins; CO
+ POINTS     poisoning; chest burns restrict breathing.
+WHAT TO     Intubate as soon as suspected (waiting can make it impossible); upright; oxygen (100% for CO); auscultate for
+  DO        wheezes; watch for pneumonia.
+RED FLAGS   Wheezing that suddenly DISAPPEARS = complete airway obstruction -> immediate intubation.
+
+
+
+
+                             NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 10 of 14
+                                                                                                          NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #38      FLUID RESUSCITATION
+ KEY        First 24 h: capillary leak (third spacing) -> hypovolemia and hemoconcentration.
+POINTS      Around 24 h the leak stops. At 48-72 h fluid returns to the vessels -> diuresis and hyponatremia.
+            Half in the first 8 h (counted from the time of the burn, not arrival); half over the next 16 h.
+  USE
+            Lactated Ringer's ; titrate to urine output of about 0.5 mL/kg/hr (30-50 mL/hr). (standard)
+WHAT TO
+  DO        Hourly urine output (Foley), VS, LOC, lung sounds, electrolytes, weight.
+
+                  PARKLAND: 4 mL x weight (kg) x %TBSA = total mL in the first 24 h
+Slide example: 154 lb, 50% TBSA (go step by step)
+ Step     What to do                                                         The math                 Answer
+    1    Change pounds to kg                                                 154 / 2.2                70 kg
+    2    Plug into Parkland                                                  4 x 70 x 50              14,000 mL in 24 h
+    3    First 8 hours = half                                                14,000 / 2               7,000 mL
+    4    Rate for the first 8 h (standard)                                   7,000 / 8                875 mL/hr
+    5    Next 16 hours = other half (standard)                               7,000 / 16               437.5 mL/hr
+
+
+
+
+                               NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 11 of 14
+                                                                                                               NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #39         RULE OF 9S (MATH QUESTION)
+ KEY          The professor will give you the chart. Count only partial- and full-thickness burns; superficial (1st degree) is
+POINTS        NOT counted. Values below are the standard adult chart (standard).
+GOALS         Put it together: %TBSA from the chart -> Parkland (item 38) -> half in 8 h, half in 16 h.
+Rule of 9s chart
+ Area                           Whole                                   Front                                 Back
+ Head and neck                  9%                                      4.5%                                  4.5%
+ Each arm                       9%                                      4.5%                                  4.5%
+ Trunk                          36%                                     18%                                   18%
+ Each leg                       18%                                     9%                                    9%
+ Perineum                       1%                                      -                                     -
+The 5 steps
+ Step                              Do this
+ 1                                 List each burned area and look up its % (watch front vs entire).
+ 2                                 Leave out superficial burns. Add the rest = %TBSA.
+ 3                                 lb / 2.2 = kg.
+ 4                                 4 x kg x %TBSA = total mL in 24 h.
+ 5                                 Divide by 2 = first 8 h (then / 8 for mL/hr). Other half / 16 for mL/hr.
+Practice: find the %TBSA
+ Burn                           Add it up                                                         %TBSA
+ Entire right arm + front of    9 + 18                                                            27%
+ trunk
+ Front of both legs +           9+9+1                                                             19%
+ perineum
+ Head/neck, both arms,          9 + 9 + 9 + 18                                                    45%
+ chest and abdomen
+Full problem: 176 lb, full-thickness burns to the entire back and backs of both legs, superficial sunburn on the face
+ Step                              The math                                                           Answer
+ %TBSA (face not counted)          18 (back) + 9 + 9 (backs of legs)                                  36%
+ Weight                            176 / 2.2                                                          80 kg
+ 24-hour total                     4 x 80 x 36                                                        11,520 mL
+ First 8 h (half)                  11,520 / 2 = 5,760 mL; 5,760 / 8                                   720 mL/hr
+ Next 16 h (half)                  5,760 / 16                                                         360 mL/hr
+
+
+
+
+                                NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 12 of 14
+                                                                                                           NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #40        BLISTERY RASH: TYPE
+Compare
+ Rash                           Look / clue
+ Herpes simplex                 Grouped vesicles on a red base; recurs in the same spot; contagious
+ Herpes zoster (shingles)       One side along a dermatome; deep pain/paresthesia BEFORE the rash; antivirals within 72 h;
+                                Shingrix 2 doses, age over 50
+ Contact dermatitis (poison     Linear streaks of vesicles
+ ivy)
+ Eczema                         Weeping papules/plaques, crusting; hands or feet
+ Drug eruption                  Red macules/papules; blisters only in extreme cases; starts on trunk
+ SJS / TEN                      Widespread blistering and skin sloughing; mucous membranes and eyes; triggers: lamotrigine,
+                                carbamazepine, phenytoin, allopurinol, sulfonamides, antibiotics (vancomycin, linezolid (slide
+                                note)); STOP the drug; ICU/burn unit, reverse isolation
+ Superficial partial-           Moist, red, blisters, blanches, very painful
+ thickness burn
+
+ ★ BLUEPRINT #41        PSORIASIS: SIGNS AND SYMPTOMS
+ KEY          Chronic autoimmune; exacerbations and remissions; skin cells grow too fast. Triggers: stress, skin injury,
+POINTS        infection, medications.
+
+ SIGNS
+              Raised red plaques with silvery-white scales on elbows, knees, scalp, lower back; may itch. Plaque (vulgaris)
+              is most common. Six types incl. guttate, inverse, pustular, erythrodermic, nail.
+
+  USE
+              Topical: emollients, corticosteroids, tar, retinoids (teratogenic). Systemic: biologics, methotrexate (with folic
+              acid). UVB phototherapy.
+WHAT TO
+  DO
+              Touch the patient without gloves during social contact (acceptance); emotional support, body image.
+
+ ★ BLUEPRINT #42        BURN CLASSIFICATIONS
+ KEY          Severity = %TBSA + depth. Causes: chemical, contact, electrical ("iceberg": inside worse than outside),
+POINTS        fire/flash, radiation, scald.
+Burn depth
+ Depth                          Look                                                   Pain                   Healing
+ Superficial (1st)              Dry, pink-red, no blisters                             Yes                    About 1 week; peels
+ Superficial partial (2nd)      Moist, red, blanches, BLISTERS                         Very painful           About 2 weeks
+ Deep partial (deep 2nd)        Less moist/blanching, rare blisters, soft dry          Some                   2-6 weeks; may need
+                                eschar                                                                        graft
+ Full thickness (3rd)           Any color (black, red, yellow, brown, white); hard     No (nerves             Needs graft
+                                eschar                                                 destroyed)
+ 4th degree                     Muscle, tendon, bone; black                            No                     Months, if ever
+
+ ★ BLUEPRINT #43        PRIORITY INTERVENTIONS: BURNS
+              1. Airway/gas exchange: soot, hoarseness, stridor; upright; O2; early intubation.
+PRIORITY
+              2. Circulation/fluids: Parkland, large-bore IVs, hourly urine output.
+              3. Temperature: prevent hypothermia.
+              4. Pain: IV opioids.
+              5. Infection/tissue integrity: wound care, asepsis, watch for sepsis.
+WHAT TO       6. GI/nutrition: high-calorie, high-protein diet, PEG possible, early enteral feeding; ulcer prophylaxis ( H2
+  DO          blocker/PPI ).
+              7. Psychosocial: body image, support.
+ KEY          Priority problems: impaired gas exchange; life-threatening fluid/electrolyte imbalance; compromised tissue
+POINTS        integrity; infection; pain.
+
+
+                                NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 13 of 14
+                                                                                                            NURS316 | Exam 4 | Master Study Guide
+
+
+ ★ BLUEPRINT #44         ASSESSMENT OF BURNS: PARTIAL THICKNESS
+              Superficial partial: into the dermis; moist, red, blanches, blisters, VERY painful, mild-moderate edema, no
+ SIGNS
+              eschar, heals in about 2 weeks.
+              Deep partial: less moist, less blanching, blisters rare, less painful, moderate edema, soft dry eschar, 2-6
+              weeks, may need graft.
+ KEY
+POINTS        Exam tip: partial thickness hurts; full thickness does not.
+
+ ★ BLUEPRINT #45         BURN CARE OF PATIENTS WITH > 50% TBSA
+ KEY          Every system is affected: massive capillary leak, hypovolemic shock, hypermetabolism, immune suppression,
+POINTS        GI ischemia, heat loss, large evaporative loss.
+Care priorities, one system at a time
+ System                         What to do
+ Airway                         Burn center/ICU; intubation is likely; upright; oxygen.
+ Fluids                         Parkland: 70 kg x 50% = 14,000 mL in 24 h; large-bore IVs; Foley, hourly urine (about 0.5
+                                mL/kg/hr); watch for overload and hyponatremia.
+ Temperature                    Prevent hypothermia: warm room, cover the patient, warmed fluids.
+ Pain                           IV opioids, especially before wound care.
+ Infection                      Strict asepsis, reverse isolation, sepsis screening, wound care.
+ GI / nutrition                 NG tube (ileus); PPI or H2 blocker (Curling ulcers); early enteral feeding; high-calorie, high-
+                                protein diet; PEG possible.
+ Limbs                          Check circulation: compartment syndrome under circumferential eschar (escharotomy
+                                (standard)).
+ Labs                           Glucose, electrolytes, ABGs, CBC.
+ Emotional                      Body image and family support; rehabilitation can take years.
+
+ ★ BLUEPRINT #46         MELANOMA IDENTIFICATION
+              Irregular pigmented papule or plaque; mixed colors (red, white, blue tones); moles/birthmarks; upper back and
+              lower legs; soles and palms in dark-skinned people.
+ SIGNS        Suspicious: sudden change in size, itching or bleeding. Grows horizontally then vertically; highly metastatic.
+              ABCDE: Asymmetry, Border irregular, Color varied, Diameter > 6 mm, Evolving (standard) (named on the slide, not
+              spelled out).
+ KEY          Actinic keratosis: premalignant. Basal cell: most common, rarely metastasizes. Squamous cell: invades locally.
+POINTS        Melanoma: most deadly. Surgery options include Mohs.
+TEACH         Sunscreen SPF 30+, protective clothing, avoid midday sun and tanning beds, monthly skin self-checks.
+
+Where the slides were silent or conflicting (confirm in class or your textbook): lab directions and normals for cirrhosis/ESLD
+(listed without arrows); hepatitis blood tests (not specified); amylase/lipase normal ranges (slides conflict); Braden low-score
+intervention (slide asks, does not answer); Rule of 9s percentages (the slide is a picture; the professor says she will give the
+chart); ABCDE (named, not spelled out); acute pancreatitis home-management slide is empty (chronic teaching and the case
+study fill it in).
+
+
+
+
+                                 NURS 316 Exam 4 MASTER Study Guide | Chapters 50, 51, 21 | Page 14 of 14
+

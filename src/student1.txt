@@ -1,0 +1,1683 @@
+Med Surg 2 (NURS 316) Exam 4 Study Guide — Ch 21, 50, 51
+
+Nov 13, 2026 · @Gabrielle
+
+Blueprint checklist: Ch 50 Liver (responsible for the whole chapter)
+
+Your professor's Exam 4 blueprint, item by item. Each answer comes from her slides. The chapter sections further down have the full detail.
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Blueprint item                                         What you need to know
+  ------------------------------------------------------ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Cirrhosis: treatment, lactulose                        Treatment: Na restriction 1–2 g/day; furosemide + spironolactone (balances K+); daily weight, girth, I&O; paracentesis; IV thiamine, folate and multivitamins; limit meds, especially opioids; no alcohol, acetaminophen or NSAIDs. Lactulose: pulls ammonia out in the stool (osmotic laxative). Usually 30 mL up to 4×/day, given at any stage of HE. Goal = 2–3 soft stools/day + LESS confusion. Watch for dehydration and hypokalemia (which worsens HE).
+
+  Hep C: how it's contracted                             Blood. IV drug needle sharing = highest incidence; blood, blood products or organs before 1992; baby boomers (born 1945–1965); needlesticks (health care workers); hemodialysis; incarceration; shared drug paraphernalia. NO vaccine. Most common bloodborne infection in the US.
+
+  End-stage liver disease: assessment                    Jaundice + icterus, dry skin, PRURITUS, rashes, petechiae/ecchymoses, palmar erythema, spider angiomas, ascites (bulging umbilicus, caput medusae), dependent edema (legs, sacrum), fat-soluble vitamin (A, D, E, K) deficiency. Early signs are vague: fatigue, weight change, anorexia/vomiting, RUQ tenderness.
+
+  Hepatic encephalopathy: symptoms and what worsens it   Early: sleep and mood changes, personality and behavior changes, slurred speech, poor concentration. Later: asterixis (liver flap), ↓LOC. Stage IV: unarousable, no asterixis, +Babinski, rigidity, fetor hepaticus (sweet musty breath), seizures. Makes it WORSE: high-protein diet, infection, hypovolemia, hypokalemia, CONSTIPATION, GI BLEEDING, drugs (opioids, sedatives, hypnotics, analgesics, diuretics).
+
+  Portal hypertension: signs and interventions           Portal pressure 3 → at least 10 mm Hg. Signs: splenomegaly (→ low platelets), ascites, esophageal varices, caput medusae, hemorrhoids. Interventions: ascites care (Na restriction, diuretics, paracentesis); prevent variceal bleeding (avoid straining, heavy lifting and vomiting; manage N/V); bleeding → octreotide or vasopressin, banding or sclerotherapy, TIPS, Sengstaken-Blakemore tube as a last resort.
+
+  Paracentesis: care of the patient                      Before: explain, vitals + WEIGHT, have the patient VOID, HOB up. During: vitals per protocol. After: measure and describe the fluid, label and send it to the lab, dressing (check for leaking), bed rest, vitals + weight (weight should drop = success). Be ready to give IV ALBUMIN (prevents hypovolemia and hypotension). A big BP drop = shock.
+
+  TIPS: assessment                                       Done by interventional radiology (non-surgical). After TIPS: sudden extra blood to the right heart → ↑pulmonary artery pressure / right-sided HF (screened for beforehand; treated with diuretics). NG tube to detect new bleeding. Vitals every hour; PT, PTT, INR, platelets. May get PRBCs, FFP, albumin or platelets through large-bore IVs. (Extra: watch for worsening encephalopathy, since ammonia now bypasses the liver.)
+
+  NAFLD: teaching                                        Fat builds up in the liver without alcohol; linked to obesity, high cholesterol, type 2 diabetes, metabolic syndrome. Teach lifestyle changes: nutrition, exercise, behavior change. NO supplements, especially herbal. Can progress to NASH (about 20%) → cirrhosis, liver cancer. ALT and AST are up.
+
+  Chronic hep B: tenofovir                               Nucleoside analog. Monitor KIDNEY function (excreted by the kidneys). Causes bone demineralization → teach FALL and fracture prevention. (Same class: lamivudine (don't stop it on your own: flare), entecavir (no alcohol), adefovir.)
+
+  Liver transplant: rejection                            Acute rejection = days 7–14 post-op. Signs: tachycardia, fever, RUQ or flank pain, ↓bile drainage or a change in bile color, ↑jaundice. Labs: ↑bilirubin, ↑transaminases (AST/ALT), ↑alk phos, prolonged PT. Prevented with immunosuppressants (prednisone, tacrolimus, cyclosporine); diagnose early.
+
+  Blood work in cirrhosis / ESLD                         ↑AST, ALT, LDH, alk phos, GGT, bilirubin, ammonia; ↑PT/INR (prolonged); ↓albumin; ↓platelets (often the FIRST sign); anemia. Jaundice = ↑direct AND ↑indirect bilirubin (prof's case Q2).
+
+  Hepatopulmonary syndrome                               Too much ascites → ↑pressure in the abdomen → limits chest expansion and diaphragm movement → DYSPNEA. Auscultate lungs q4–8h for crackles. HOB up; respiratory support; paracentesis. ARS Q1: shallow RR of 32 = needs action first.
+
+  Nutrition in hepatitis                                 High CARBOHYDRATE, high CALORIE; add moderate fat and protein once nausea and anorexia settle. Small, frequent meals; favorite foods (tolerated better); high-calorie snacks; vitamin supplements. Plus REST to let the liver regenerate.
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blueprint checklist: Ch 51 Biliary & Pancreas (responsible for the whole chapter)
+
+Items marked (general teaching) were image-only or blank on her slides, so the answer comes from standard med-surg content.
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Blueprint item                                   What you need to know
+  ------------------------------------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Cholecystitis: signs and symptoms                RUQ pain radiating to the RIGHT SHOULDER or SCAPULA, often after fatty food; ranges from indigestion to steady severe pain, in episodes ("gallbladder attacks"). Flatulence, dyspepsia, belching, anorexia, N/V. Labs: ↑WBC, alk phos, AST, LDH, bilirubin. Diagnose with ultrasound, x-ray, ERCP or MRCP. Risk: 4 F's (female, fat, forty, fertile), T2DM, gastric bypass, Crohn's, rapid weight loss, sickle cell.
+
+  Chronic cholecystitis with biliary obstruction   Repeated duct blockage → the gallbladder shrinks (atrophies). Bile can't reach the gut → jaundice, icterus, CLAY-colored stools, DARK/frothy urine, PRURITUS, steatorrhea. ARS Q1: the priority lab = TOTAL BILIRUBIN. Also: very low-fat diets in young, thin women → chronic cholecystitis.
+
+  Biliary drain care                               Percutaneous transhepatic biliary catheter bypasses a stricture: internal, external, or internal/external drain. Keep the drainage bag LOWER than the insertion site (gravity). Less bile draining = the drain may NOT be working → report. May have orders to flush. A long-term external drain may be capped. (Open chole: a JP drain in the gallbladder bed, or a T-tube: keep it dependent, secured, emptied often, output recorded.)
+
+  Lap cholecystectomy: post-op                     Pain control: opioids, IV acetaminophen, IV anti-inflammatory. Cough and deep breathe with the incision splinted once pain is controlled. (General teaching: shoulder pain from the CO2 gas is expected → walking and position changes help; usually home the same or next day; small incisions; report fever, jaundice, increasing pain, or bile-colored drainage.) Diet: avoid fatty, fried and fast food.
+
+  Post-cholecystectomy syndrome (PCS)              Repeated abdominal or epigastric pain WITH vomiting and/or diarrhea, weeks to months after surgery. Teach patients to recognize and report it.
+
+  Biliary colic: priority interventions            Colic = severe, spasmodic pain when a stone blocks a duct (can come with tachycardia, pallor, sweating). Priorities (general teaching): 1) PAIN control (opioids/IV analgesics, as on her slides), 2) NPO ± NG to suction if vomiting, 3) IV fluids and an antiemetic, 4) monitor for obstruction or infection: fever, jaundice, clay stools, dark urine, ↑WBC/bilirubin → report. Prepare for ERCP or cholecystectomy.
+
+  Acute pancreatitis: signs and symptoms           Sudden severe constant epigastric/LUQ pain radiating to the BACK or LEFT FLANK, often after a big meal or alcohol; relieved by the fetal position. N/V, fever, guarding, ↓bowel sounds, jaundice, hypotension/tachycardia, ↑RR or crackles (pleural effusion, ARDS), hyperglycemia. Cullen's / Grey Turner's signs = hemorrhagic (general teaching).
+
+  Acute pancreatitis: home management              NO alcohol or caffeine (coffee, tea, cola, chocolate). Small, frequent, high-carb, high-protein, LOW-fat, bland meals. Report acute abdominal pain, jaundice, clay-colored stools, dark urine (biliary complications), and N/V or diarrhea when eating. (Chronic: take enzymes with every meal, avoid nicotine, rest often.)
+
+  Pancreatic insufficiency                         Chronic pancreatitis destroys exocrine function → ↓enzymes and bicarbonate → STEATORRHEA: pale, bulky, FROTHY, very foul-smelling stools with visible fat; weight loss and malnutrition. Endocrine loss → DIABETES (polyuria, polydipsia, polyphagia).
+
+  Lab values: pancreatitis                         ↑AMYLASE and ↑LIPASE: "always go by BOTH"; falling levels = symptoms settling. Also ↑WBC, ↑glucose, ↑bilirubin, ↑alk phos, ↑ALT (gallstone cause), ↑ESR. Know normals: glucose about 70–110, WBC about 5,000–10,000. Imaging: contrast CT, ultrasound, x-ray.
+
+  Pancreatic enzymes (PERT)                        Amylase + lipase + protease. Take with EVERY meal AND snack. Do NOT chew or crush (delayed-release/enteric). Record the number and consistency of stools. Working = FEWER and LESS FATTY stools. Dose depends on how bad the malabsorption is.
+
+  Pancreatic cancer: symptoms and priorities       Clay stools, dark urine, jaundice; vague dull pain radiating to the BACK; weight loss; NEW-onset diabetes / glucose intolerance; splenomegaly, flatulence, GI bleeding, ascites, weakness and fatigue; leg or calf pain = thrombophlebitis. Priority: VTE is a COMMON complication (hypercoagulable) → watch for DVT and PE; also pain, nutrition and glucose. Risk: smoking, obesity, chronic pancreatitis, cirrhosis, over 65. Hard to diagnose early → low 5-year survival.
+
+  Labs: diagnosing pancreatic cancer               ↑Amylase, lipase, alk phos, bilirubin. CEA elevated in most patients (early information). CA 19-9 = tumor marker for MONITORING a confirmed diagnosis and checking for spread or recurrence.
+
+  NG tube maintenance                              Low continuous or high intermittent suction. Keep it attached and secured to the patient. No drainage → flush or irrigate (per orders) and check for return. Measure output; may need fluid replacement. HOB at least 30° ("ignore the picture with HOB flat"). Check pH to confirm placement in the stomach.
+
+  Whipple procedure                                For cancer of the head of the pancreas. Removes the pancreatic head, duodenum, part of the jejunum, part or all of the stomach, the gallbladder (± spleen). Post-op: NG to decompress, semi-Fowler's (less tension on the anastomosis, better lung expansion), biliary drains dependent with no kinks. Drainage should be serosanguineous. Clear, colorless, bile-tinged drainage or frank blood with ↑output = ANASTOMOSIS LEAK (usually days 7–10) → notify the surgeon. Monitor: glucose (diabetes), hemorrhage (pulse, BP, skin color, LOC), wound infection, bowel obstruction, abscess. Nutrition: jejunostomy feeds or TPN.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blueprint checklist: Ch 21 Skin & Burns (responsible for the whole chapter)
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Blueprint item                                   What you need to know
+  ------------------------------------------------ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Pressure injury staging: signs and symptoms      Stage 1: intact skin, non-blanchable redness (dark skin: color differs from the surrounding skin). Stage 2: partial thickness, dermis exposed: pink/red moist bed, abrasion or blister, no slough. Stage 3: full thickness, FAT visible; granulation, rolled edges, slough/eschar, undermining or tunneling possible. Stage 4: exposed or palpable bone, tendon, muscle, fascia, cartilage. Unstageable: base covered by slough or eschar. Deep-tissue injury: purple or maroon.
+
+  Preventing skin breakdown                        Braden within 24 hrs (≤11 = extremely high risk). HOB ≤30°, 30° side tilt, turn at least q2h, float heels, pillows between bony areas, NO donuts, NO massaging red areas, clean right after soiling, pat dry, barrier creams, check under briefs q2h, keep skin folds dry, fluids 2–3 L, protein and calories, RDN consult. Check under devices (O2 tubing on the ears, braces, casts).
+
+  Non-healing / chronic wound: plan of care        Assess and document (L × W × D, tissue, exudate, edges, odor) and measure WEEKLY; standardized measurement. Find and fix the cause: offload pressure, manage moisture, nutrition (RDN, protein), perfusion studies (arterial flow, duplex), control diabetes. Debridement (choose by wound: autolytic, enzymatic, mechanical, biologic, sharp) + dressings chosen with the wound care nurse. Check for infection, biofilm and osteomyelitis (bone exposed or soft, or not healing) → tissue biopsy if ordered. Adjuvants: NPWT (wound vac), electrical stimulation, HBOT, growth factors, skin substitutes; surgery (flaps, grafts). Pain: non-drug measures first. Discharge: caregiver demonstrates the dressing change.
+
+  Slow healing: signs of improvement / treatment   Improving: beefy red, moist granulation tissue, epithelialization (new skin from the edges), wound contraction, smaller size and depth, less exudate, no odor, no infection. Report: sudden worsening (bigger or deeper), a change in the color or texture of the granulation tissue, a change in the amount, color or odor of drainage. Slows healing: diabetes, arteriosclerosis, venous insufficiency, radiation, lymphedema, crush injury, closure under tension, thrombosis, vasculitis, vasoconstrictors (+ smoking, steroids, malnutrition).
+
+  Inhalation injury: symptoms                      Soot around the mouth/nose/throat, singed nasal hair, facial burns, hoarseness, cough, drooling, trouble swallowing, wheezes, STRIDOR, change in breathing pattern, SOB. Wheezing that DISAPPEARS = obstruction → intubate now. Burns indoors or in an enclosed space = highest risk. Also: CO poisoning (cherry red; SpO2 falsely normal → 100% O2), cyanide (wool, silk, polyurethane). Intubate early when inhalation injury is suspected; sit upright, give O2, report.
+
+  Burn priorities / priority interventions         (1) Secure the AIRWAY → (2) support CIRCULATION and perfusion (fluids) → (3) maintain body TEMPERATURE → (4) PAIN control → (5) emotional support. Then: prevent infection, nutrition, wound care.
+
+  Risk factors for burns                           Older adults (scalds), kids, smoking in bed or while drinking or sedated, alcohol and illicit drugs (bigger flame burns), NO working smoke or CO detectors, space heaters, adding flammable liquids to a flame, fireworks (burns = the most common fireworks injury), water heater above 120°F, matches and lighters within kids' reach, jobs: industry (chemicals, molten metal, tar), electrical, nuclear (radiation).
+
+  Skin inflammation: recognizing conditions        Contact dermatitis: sharp, geometric borders where something touched (poison ivy = linear streaks of vesicles; nickel = earlobes). Atopic: lichenification, extremely itchy, Dennie-Morgan lines, inside elbows and behind knees. Eczema: vesicles → weeping plaques → lichenified. Drug eruption: bright red macules/papules starting on the trunk and spreading outward; clears only when the drug is stopped. Urticaria: raised red or white wheals → remove the trigger + antihistamine; avoid heat.
+
+  Blistery rash: which type?                       Grouped vesicles on a red base, recurring in the same spot (lips or genitals) = herpes SIMPLEX. Vesicles in a band on ONE side along a dermatome, with pain or tingling FIRST = herpes ZOSTER (shingles) → antiviral within 72 hrs. Linear streaks of vesicles = poison ivy (contact dermatitis). Widespread blistering and skin sloughing + burning eyes/mouth after a NEW DRUG = SJS/TEN → STOP the drug. Blisters + very painful, moist, red, blanching = superficial partial-thickness burn.
+
+  Psoriasis: signs and symptoms                    Chronic autoimmune disease (T cells) with flares and remissions: red, raised plaques with SILVERY SCALES. Plaque type is the most common (also guttate, inverse, pustular, erythrodermic, nail). Triggers: stress, skin injury, infection, meds. Treatment: topical steroids, tar, retinoids (teratogenic); systemic biologics or methotrexate; UVB light. Therapeutic touch without gloves; body image.
+
+  Burn classifications                             Superficial (1st): dry pink/red, painful, no blisters, about 1 wk. Superficial partial (2nd): moist, red, blanches, BLISTERS, VERY painful, about 2 wks. Deep partial (2nd): less moist, less blanching, rare blisters, some pain, 2–6 wks, may need a graft. Full thickness (3rd): any color (white, black, leathery), NO pain, hard eschar, needs a graft. 4th: into muscle and bone, black; grafts don't work.
+
+  Assessment of partial-thickness burns            Superficial partial: epidermis + upper dermis; moist, red, blanches, BLISTERS, mild-to-moderate edema, VERY PAINFUL, no eschar; heals in about 2 wks by regrowth from hair follicles and glands. Deep partial: deeper dermis; less moist, less blanching, blisters rare, less painful, moderate edema, soft dry eschar; heals in 2–6 wks with scarring and may need a graft.
+
+  Fluid resuscitation                              Parkland: 4 mL × kg × %TBSA = LR for 24 hrs. Half in the first 8 hrs FROM THE TIME OF THE BURN, half over the next 16 hrs. Best check = urine output (adults at least 0.5 mL/kg/hr), plus HR, BP, LOC. Capillary leak (third spacing, hemoconcentration) in the first 24 hrs → 48–72 hrs: fluid shifts back → diuresis, HYPONATREMIA, watch for overload.
+
+  Burns over 50% TBSA: care                        Mostly general teaching built on her slides. Burn center / ICU. Airway: often intubated early. Large-volume LR by Parkland through 2 large-bore IVs or a central line; Foley for hourly urine output. Hemodynamics: hypovolemic and burn shock, ↑HR, ↓cardiac output. Labs: K+ (high early), Na+ (low during remobilization), Hct (high), glucose, ABGs/COHb. GI: NG tube (paralytic ileus), H2 blocker or PPI + EARLY enteral feeding (Curling ulcers are common above 30% TBSA). Hypermetabolism: high-calorie, high-protein, 3 meals + 2–3 snacks, may need a PEG. Temperature: warm the room and fluids (lost heat). Infection/sepsis watch: temp changes, ↑HR/RR, ↑fluid needs, oliguria, ileus, hyperglycemia, thrombocytopenia, WBC change, metabolic acidosis. Pain: IV opioids. Circumferential burns → check pulses (escharotomy). Tetanus; psychosocial support.
+
+  Melanoma identification                          ABCDE: Asymmetry, irregular Border, varied Color (red, white, blue), Diameter over 6 mm, Evolving. Sudden change in size, ITCHING or BLEEDING. Common on the upper back and lower legs; soles, palms (and nail beds) in dark-skinned people. Highly metastatic (lymphatic spread); survival depends on early detection. Basal cell = most common but rarely spreads; squamous = epidermis, invades locally.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Rule of nines math practice (she said she'll give the chart and make it a math question)
+
+Adult chart: head/neck 9 · each arm 9 · front trunk 18 · back trunk 18 · each leg 18 (front of one leg = 9, back = 9) · perineum 1. Don't count superficial (1st-degree) burns.
+
+1. An 80-kg client has partial-thickness burns to the entire front trunk and entire left arm. What is the %TBSA, and how much LR goes in during the first 8 hrs?
+
+Answer: 18 + 9 = 27%. 4 × 80 × 27 = 8,640 mL/24 hrs. First 8 hrs = 4,320 mL (540 mL/hr); next 16 hrs = 4,320 mL (270 mL/hr).
+
+2. A 60-kg client has burns to the head, both arms and front trunk.
+
+Answer: 9 + 18 + 18 = 45%. 4 × 60 × 45 = 10,800 mL. First 8 hrs = 5,400 mL (675 mL/hr); then 337.5 mL/hr.
+
+3. A client has burns on the entire back trunk and the perineum.
+
+Answer: 18 + 1 = 19%.
+
+4. A client has a sunburn (superficial) on the back and partial-thickness burns on both entire legs.
+
+Answer: 36% (only the legs count; the superficial burn is left out).
+
+5. (Timing trap) A 70-kg client was burned at 0900 with 30% TBSA and arrives at 1100. What rate should the LR run until 1700?
+
+Answer: 4 × 70 × 30 = 8,400 mL; first half = 4,200 mL due by 1700 (8 hrs after the BURN). Only 6 hrs are left → 4,200 ÷ 6 = 700 mL/hr.
+
+6. A 90-kg client has burns to the front of both legs and the front trunk (more than 50%? check).
+
+Answer: 9 + 9 + 18 = 36% (not over 50%). 4 × 90 × 36 = 12,960 mL; first 8 hrs = 6,480 mL (810 mL/hr).
+
+Start here: how to use this guide + the top 20 must-knows
+
+This guide is built from your professor's slides for Ch 21 (Skin, Hair, Nails + Burns), Ch 50 (Liver) and Ch 51 (Biliary & Pancreas). There's no blueprint yet, so I weighted topics by how much slide time they got, which slides she wrote extra notes on ("Critical thinking: WHY??", "YOUR JOB", "you need to know this") and her practice questions. When the blueprint drops, send it and I'll line this up with it.
+
+Labels used throughout:
+
+-   HIGH YIELD: very likely to be tested; she spent time on it or added her own note
+
+-   PRIORITY: the "what do you do first" / airway-breathing-circulation answer
+
+-   NCLEX TIP: how the board phrases or traps this
+
+-   ATI TIP: how ATI tends to test it
+
+-   CJ: clinical judgment (recognize cues → analyze → prioritize → act → evaluate)
+
+-   PROF SAID: wording or emphasis taken straight from her slides
+
+The top 20 must-knows (if you only have 20 minutes)
+
+1.  Braden scale: the LOWER the score, the HIGHER the risk. A score of 11 or less = extremely high risk. Do it within 24 hrs of admission.
+
+2.  Prevention bundle: HOB ≤30°, side-lying at a 30° tilt (never 90°), turn at least q2h, float the heels, NO donut pillows, NO massaging red areas, fluids 2000–3000 mL/day, RDN consult.
+
+3.  Pressure injury staging: Stage 1 = non-blanchable redness, skin intact. Stage 2 = partial thickness, dermis exposed (abrasion / intact or ruptured blister). Stage 3 = full thickness, fat visible. Stage 4 = bone, tendon or muscle exposed. Unstageable = base covered by slough/eschar.
+
+4.  Skin assessment is NOT delegated to AP. AP can turn, reposition and do perineal care.
+
+5.  Leave stable, dry, hard eschar on heels alone unless infection is suspected.
+
+6.  Burn emergent-phase priorities: (1) airway → (2) circulation/perfusion → (3) body temperature → (4) pain → (5) emotional support.
+
+7.  Inhalation injury red flags: soot around the mouth/nose, singed nasal hairs, hoarseness, drooling, stridor, trouble swallowing. Wheezing that suddenly STOPS = complete airway obstruction → intubate immediately.
+
+8.  Parkland formula: 4 mL × kg × %TBSA. Give half in the first 8 hrs (counted from the time of the burn) and the other half over the next 16 hrs.
+
+9.  Burn fluid shifts: first ~24 hrs = capillary leak → hypovolemia, hemoconcentration, hyperkalemia. At 48–72 hrs fluid shifts back → diuresis, and hyponatremia develops. Watch for fluid overload.
+
+10. CO poisoning: "cherry red" skin; the pulse ox reads FALSELY NORMAL. Treat with 100% O2 (non-rebreather).
+
+11. SJS/TEN: STOP the drug first. Common culprits: anticonvulsants, allopurinol, sulfa drugs (+ vancomycin and linezolid per your prof). Care is like a burn unit.
+
+12. Cirrhosis: thrombocytopenia is often the first sign of liver dysfunction. Bleeding risk comes from low vitamin K → low clotting factors II, VII, IX, X.
+
+13. Hepatic encephalopathy = high ammonia. Watch for asterixis (hand flapping), confusion and fetor hepaticus. Lactulose goal = 2–3 soft stools/day + less confusion.
+
+14. Paracentesis: have the patient void first, sit HOB up, weigh before and after (weight should go DOWN), and be ready to give IV albumin (prevents a BP drop from fluid shifting back).
+
+15. Bleeding esophageal varices = life-threatening emergency. Watch for hematemesis/melena and shock. Treated with octreotide/vasopressin, banding (EVL), sclerotherapy, TIPS, or a Sengstaken-Blakemore tube as a last resort.
+
+16. Alcohol withdrawal: CIWA-Ar, tremors start as early as 6–8 hrs; DTs = medical emergency. Treat with a benzodiazepine (lorazepam), thiamine (prevents Wernicke-Korsakoff) and folic acid.
+
+17. Cholecystitis: RUQ pain → right shoulder/scapula, worse after fatty meals. "4 F's" risk factors. Labs: ↑WBC, ↑alk phos, ↑bilirubin.
+
+18. Acute pancreatitis: sudden severe LUQ/epigastric pain radiating to the back/flank, relieved by the fetal position. ↑Amylase AND ↑lipase. Care = NPO (rest the gut), IV fluids, PCA morphine/hydromorphone.
+
+19. Pancreatitis priority: an increased respiratory rate needs action first (pleural effusion/ARDS). Also watch for hyperglycemia, hypovolemic shock and AKI.
+
+20. Pancreatic enzymes (PERT): take with EVERY meal and snack; do NOT crush or chew. They're working when stools are fewer and less fatty.
+
+Ch 21, part 1: pressure injuries and wound care
+
+Priority concepts for Ch 21: gas exchange, tissue integrity, infection, pain (interrelated: fluid/electrolytes, perfusion).
+
+What causes them
+
+-   A pressure injury is skin and soft tissue squeezed between a bony prominence and an external surface. Other names: pressure ulcer, decubitus ulcer, bedsore.
+
+-   Friction: skin rubs against a surface, e.g. dragging the patient up in bed. Fix it by using a lift sheet.
+
+-   Shear (HIGH YIELD): the skin stays still while the deeper tissue slides (e.g. HOB high and the patient slides down). That cuts off the blood supply → hypoxia → ischemia → necrosis. That's why HOB stays ≤30°.
+
+-   Risk factors: immobility, undernutrition, aging skin, moisture (incontinence), diabetes/PVD, and decreased sensation or cognition.
+
+-   Moisture-associated skin damage (MASD), including incontinence-associated dermatitis, leads to pressure injuries. Keeping skin DRY is a key prevention measure.
+
+    -   PROF SAID "Critical thinking: what is the first sign of MASD?" → redness/erythema (inflammation) of the skin, often with burning or itching, before the skin breaks down.
+
+-   Medical devices: ears (from O2 tubing) and feet are the most common sites. Always check under braces, splints, casts, masks, collars, straps and catheter tubing.
+
+Braden scale (HIGH YIELD)
+
+-   Done within 24 hrs of admission, then on a regular schedule.
+
+-   Lower score = higher risk. ≤11 = extremely high risk.
+
+-   NCLEX TIP: a low Braden score → choose actions like turning q2h, a pressure-redistribution mattress, RDN consult, a moisture barrier and floating the heels.
+
+Prevention best practices (straight from her slides)
+
+1. Find the risk level
+
+-   Assess the entire skin daily (include the back of the head) with a reliable tool.
+
+-   Use a consistent skin care bundle so everyone does the same things.
+
+-   RDN consult; fluids 2000–3000 mL/day; help the patient get enough protein and calories.
+
+-   Monitor weight, skin turgor, urine output, renal function, sodium and osmolality.
+
+2. Reduce pressure
+
+-   HOB no higher than 30° (prevents shear).
+
+-   Side-lying at a 30° tilt, NOT 90°.
+
+-   Patients in chairs: stand and march in place for 5 steps every hour if they can.
+
+-   Float the heels off a pillow. In prone patients, pad the cheeks, ears and nose.
+
+-   Air-fluidized beds or powered overlays to manage the microclimate (the area between the skin and the surface).
+
+-   NO donut pillows (they damage capillary beds and increase necrosis).
+
+-   Turn and reposition at least q2h if the patient can't turn on their own.
+
+3. Improve pressure tolerance
+
+-   Pillows or foam wedges between bony surfaces (knees, ankles).
+
+-   Clean skin as soon as it's soiled; use warm water and mild soap, don't scrub, pat dry.
+
+-   Do NOT massage reddened areas (increases breakdown). This is a classic wrong answer.
+
+-   Moisturize with dimethicone, zinc oxide, lanolin or petrolatum.
+
+-   Check under incontinence products at least q2h; perineal care q2h with barrier wipes.
+
+-   Keep skin off plastic and keep skin folds dry (e.g. under the breasts).
+
+Team: nurse + certified wound care specialist + RDN. AP help with prevention under supervision.
+
+NCLEX TIP (delegation): skin and wound ASSESSMENT is the RN's job and can't be delegated to AP. AP can turn, bathe, do incontinence care and report red areas.
+
+Assessment
+
+-   History: if there's no injury yet, focus on risk (poor perfusion, impaired cognition, poor nutrition). If there's an existing injury, find out what caused it and what slows healing.
+
+-   Perfusion cues: peripheral edema, slow capillary refill.
+
+-   Cognition cues: decreased LOC, disoriented.
+
+-   Nutrition cues: loss of muscle mass, dull nails, sparse hair, weight loss >5%, poor intake, trouble swallowing.
+
+-   Labs: prealbumin, albumin, total protein (nutrition). Wound cultures are NOT routine because open injuries are normally colonized. Labs are drawn if osteomyelitis is suspected.
+
+-   Other tests: arterial flow studies or duplex ultrasound if circulation is in question.
+
+Staging (HIGH YIELD: know cold)
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Stage                What you see                                                                                                                            Key words
+  -------------------- --------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------
+  Stage 1              Intact skin, non-blanchable redness. In dark skin, the color differs from the surrounding skin. Not purple or maroon.                   "intact," "non-blanchable"
+
+  Stage 2              Partial-thickness loss, dermis exposed. Wound bed pink/red and moist. May be an intact or ruptured blister or an abrasion. No slough.   "shallow," "abrasion," "blister"
+
+  Stage 3              Full-thickness skin loss, FAT visible. Granulation, rolled edges, slough/eschar, undermining or tunneling possible.                     "adipose visible"
+
+  Stage 4              Full thickness with exposed or palpable fascia, muscle, tendon, ligament, cartilage or BONE.                                            "bone/tendon"
+
+  Unstageable          Base covered by slough or eschar, so the depth can't be seen.                                                                           "can't see the base"
+
+  Deep-tissue injury   Intact or broken skin with a persistent deep red, maroon or purple area, or a blood-filled blister.                                     "purple/maroon"
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+PROF'S CASE STUDY: an 88-year-old COPD patient who is incontinent and sits in high Fowler's → Stage 1 on the sacrum/coccyx (high Fowler's + moisture). Two days later the sacrum has an abrasion where the skin is not intact → Stage 2. Next step for Stage 2 → a transparent film (or hydrocolloid) dressing. Not dry gauze, not surgical debridement, not IV antibiotics.
+
+Wound terms
+
+-   Eschar: black, brown or gray necrotic tissue, dry and leathery.
+
+-   Slough: yellow or tan stringy dead tissue.
+
+-   Granulation tissue: beefy red, moist and slightly spongy = HEALTHY, healing tissue.
+
+-   Undermining: skin separating from the tissue underneath at the wound edges.
+
+-   Tunneling: a channel extending from the wound.
+
+-   Cellulitis: inflammation spreading beyond the wound.
+
+Documentation: location, size (length × width × depth in cm or mm), color, tissue type, exudate, surrounding skin, foreign bodies. Measure wounds WEEKLY and compare each measurement with the first one.
+
+Wound drainage (exudate): know the organisms
+
+  -------------------------------------------------------------------------------------------------------------------------------
+  Drainage                                 What it means
+  ---------------------------------------- --------------------------------------------------------------------------------------
+  Serosanguineous (blood-tinged amber)     Normal for the first 48 hrs. A sudden INCREASE comes before dehiscence in incisions.
+
+  Creamy yellow pus                        Staphylococcus
+
+  Greenish-blue pus with a "fruity" odor   Pseudomonas
+
+  Beige pus with a "fishy" odor            Proteus
+
+  Brown pus with a "fecal" odor            Coliforms/Bacteroides (after bowel surgery)
+  -------------------------------------------------------------------------------------------------------------------------------
+
+Treatment
+
+Wound care best practices:
+
+-   Nonpharmacologic pain measures first for wound pain.
+
+-   Clean gently around the wound with normal saline. Use antimicrobial cleansers only if infection is present or expected.
+
+-   Do NOT disturb stable, hard, dry eschar on the heels or limbs unless infection is suspected (it acts as a natural cover).
+
+-   Check for osteomyelitis if bone is exposed or soft, or the wound won't heal.
+
+-   Pick dressings with the wound care nurse. Reposition often.
+
+Debridement methods:
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Type                   How it works                                                                          Watch out
+  ---------------------- ------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------
+  Autolytic              The body's own fluids under a moisture-retentive dressing slowly digest dead tissue   Too slow for infected or very necrotic wounds
+
+  Biologic               Sterile maggots eat necrotic tissue                                                   Patient or provider may refuse
+
+  Enzymatic (chemical)   Topical enzyme loosens dead tissue                                                    Can be painful. Best for frail older adults too sick for surgery (prof's ARS Q3)
+
+  Mechanical             Irrigation, pulsed lavage, wet-to-dry                                                 Removes healthy tissue too; painful; not for intact eschar without infection
+
+  Hydrosurgical          High-powered saline water jet                                                         Fast and precise
+
+  Surgical (sharp)       Scalpel or curette                                                                    For infected, devitalized tissue; bleeding and anesthesia risk
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+-   Wet-to-damp gauze removes debris with less trauma than wet-to-dry.
+
+Adjuvant therapies:
+
+-   Negative-pressure wound therapy (NPWT, "wound vac"): foam in the wound + suction. Increases blood flow, reduces edema, builds granulation. The dressing is changed every 48–120 hrs.
+
+-   Electrical stimulation: low-voltage current. Do NOT use with a pacemaker, a wound over the heart, or skin cancer in the wound.
+
+-   Hyperbaric oxygen (HBOT): 100% O2 under pressure, about 2 hrs per session. For limb- or life-threatening wounds: burns, necrotizing infections, brown recluse bites, osteomyelitis, diabetic ulcers.
+
+-   Topical growth factors and skin substitutes (mixed evidence); ultrasound wound therapy (limited evidence).
+
+-   Surgery: sharp debridement, skin grafts, muscle flaps.
+
+Infection: when to report (HIGH YIELD)
+
+Report sudden worsening (larger or deeper wound), a change in the color or texture of the granulation tissue, or a change in the amount, color or odor of drainage.
+
+PROF'S ARS Q2 (NCLEX TIP): a strong odor when you remove a dressing → CLEAN the wound and REASSESS first. Drainage reacting with the dressing often smells. Don't call the provider or culture yet.
+
+Monitoring schedules
+
+-   Surgical incision (closed with sutures or staples): check q24h for tenderness, swelling, redness >1 cm on each side, heat, purulent drainage and fluctuance. Check the edges are approximated (sealed). Monitor for dehiscence.
+
+-   Open wounds (healing by secondary intention): measure weekly; check the base and edges at least q24h. Check temp daily; if it's up, check WBC and blood cultures.
+
+-   Discharge: if there's no home care, the patient or caregiver must demonstrate the dressing change (teach-back).
+
+Evaluation: granulation, epithelialization, contraction, smaller wound size, no infection.
+
+Ch 21, part 2: itching, inflammation, psoriasis, infections, parasites, wound healing
+
+Pruritus (itching)
+
+-   Caused by stimulation of itch-specific nerve fibers. Dry skin makes it worse.
+
+-   Interventions: treat the dry skin, keep nails short and filed, mittens or gloves at night, antihistamine if ordered.
+
+Dry-skin teaching (good SATA material):
+
+-   Full bath or shower every OTHER day in TEPID water; wash the face, axillae and perineum daily.
+
+-   Superfatted, non-alkaline soap (Dove, Eucerin); colloidal oatmeal baths.
+
+-   Pat dry, don't rub. Bath oil is fine, but warn about slipping (fall risk).
+
+-   AVOID deodorant soaps, perfumes, alcohol-based lotions, astringents and tight clothing.
+
+-   Fluids 3000 mL/day unless contraindicated; avoid caffeine and alcohol.
+
+-   Humidifier in winter; keep the bedroom cool.
+
+Urticaria (hives)
+
+-   White or red raised, swollen wheals caused by an allergen → histamine release.
+
+-   Remove the trigger + antihistamine (diphenhydramine: fall risk/sedation teaching, especially in older adults).
+
+-   PROF'S ARS Q1: a hiker with hives → teach "avoid outdoor activity" (the trigger is outside). Also avoid heat: no hot showers, hot tubs or alcohol, because vasodilation worsens hives.
+
+Inflammatory disorders (dermatitis)
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Type                   Key look                                                                                                        Clue
+  ---------------------- --------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Eczema (nonspecific)   Vesicles → weeping papules/plaques → lichenification (thickened skin) when chronic; itchy                       Often hands and feet
+
+  Contact dermatitis     Rash with sharp, geometric borders matching what touched the skin                                               Poison ivy = linear streaks; nickel = earlobes; shoes/rubber = top of the feet; cosmetics = face/neck; hair products = scalp; toothpaste = around the mouth
+
+  Atopic dermatitis      Lichenification + scaling; extremely itchy; Dennie-Morgan lines (folds under the eyes); pale around the mouth   Face, neck, upper chest, inside elbows and behind knees
+
+  Drug eruption          Bright red macules/papules that start on the trunk and spread outward                                           Clears only when the drug is stopped. Severe cases cause dehydration and hypothermia
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Treatment for all: find and avoid the cause, steroids, antihistamines, cool moist compresses and lukewarm colloidal oatmeal baths.
+
+Psoriasis
+
+-   Chronic autoimmune disease (T cells and cytokines) with flares and remissions. Skin cells grow too fast → silvery scaled plaques over red, inflamed skin.
+
+-   Triggers: stress, skin injury, medications, infections, environment. Ask about family history (genetic).
+
+-   Types: plaque (most common), guttate, inverse, pustular, erythrodermic, nail.
+
+-   Topical treatment: emollients, corticosteroids, tar preparations (slow cell growth), topical retinoids (TERATOGENIC: no pregnancy).
+
+-   Systemic treatment (for 5–10% BSA or more): biologics, methotrexate (+ folic acid), systemic retinoids.
+
+-   Phototherapy: UVB light.
+
+-   PROF SAID (nursing implication): therapeutic touch. Shake their hand or touch their shoulder WITHOUT gloves during social contact; touch shows acceptance. Body image and self-esteem are the psychosocial priority.
+
+ATI TIP: methotrexate → liver toxicity and bone marrow suppression, no alcohol, no pregnancy, take folic acid.
+
+Skin infections (Box 21-8): HIGH YIELD table
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Infection                          Cause / look                                                                                                           Nursing must-know
+  ---------------------------------- ---------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Cutaneous anthrax                  Bacillus anthracis from infected animals. Itchy but PAINLESS bump → center sinks → black eschar, lots of swelling      Antibiotics (oral or IV). No animal exposure → think bioterrorism → REPORT to the authorities
+
+  Folliculitis                       Infected hair follicles: pustules/papules with redness. Caused by poor hygiene, moisture, tight clothing               Hygiene; keep skin folds clean and dry; topical antibiotics
+
+  Furuncles (boils) / carbuncles     Usually Staph aureus. Deep, firm, red, painful nodule (1–5 cm). Buttocks, thighs, neck, axillae                        Warm compresses; I&D if an abscess forms; systemic antibiotics
+
+  Cellulitis                         Dermis and subcutaneous infection: red, warm, swollen, painful, often on the lower legs. Staph, CA-MRSA, strep         Systemic antibiotics required. Can spread to the lymph nodes and blood (sepsis)
+
+  MRSA                               Mild folliculitis up to large furuncles; life-threatening if it gets into the blood                                    Hospitalized → contact precautions + IV vancomycin or daptomycin
+
+  Herpes simplex                     Grouped vesicles on a red base, last 2–6 wks; HSV-1 face, HSV-2 genitals; recurs in the same spot                      Very contagious; antivirals. Reactivated by UV light, fever, stress, fatigue, menses
+
+  Herpes zoster (shingles)           Unilateral, along a DERMATOME; pain and tingling come BEFORE the rash; postherpetic neuralgia common in older adults   Antivirals (acyclovir, valacyclovir, famciclovir) work best within 72 hrs. Shingrix: 2 doses, adults over 50 (small Guillain-Barré risk). Complications: Bell palsy, eye infection. Comfort: compresses, calamine, baking soda
+
+  Tinea (ringworm, athlete's foot)   Ring-shaped patches with raised scaly borders and a clear center; itchy                                                Keep feet clean and DRY, avoid public showers and pools, don't share shoes; topical antifungal
+
+  Candidiasis                        Red, moist rash with satellite lesions in skin folds; thrush = creamy white plaques; cracks at the mouth corners       Antifungal (route depends on site); keep skin dry, turn often to air the skin
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+MRSA home teaching (SATA material):
+
+-   Finish ALL the antibiotics. Keep the area covered; change the bandage when drainage seeps through.
+
+-   Put used dressings in a sealed plastic bag before the trash. Wash hands before and after touching the area.
+
+-   Shower (don't bathe) daily with antibacterial soap. Wash uninfected areas first or use a fresh cloth.
+
+-   Use each washcloth only once; no sponges or loofahs.
+
+-   Don't share towels, razors, clothes or sports gear. No contact sports until healed; sleep in a separate bed; avoid upholstered furniture.
+
+-   Clean surfaces with bleach solution (1 tbsp bleach per 1 quart water, mixed daily). Wash laundry in hot water and dry hot.
+
+-   Family should shower daily with antibacterial soap. Helpers wear gloves, take them off inside out, bag them and wash hands.
+
+Best prevention for ALL skin infections (including MRSA): HANDWASHING and not sharing personal items.
+
+Parasites
+
+-   Pediculosis (lice, including pubic "crab" lice): topical sprays or creams that kill the lice.
+
+-   Scabies (mites): spreads in crowded places (long-term care) and with poor hygiene. Treat with permethrin cream or ivermectin. ATI TIP: treat close contacts and wash linens in hot water.
+
+-   Bedbugs: check hotel rooms (box spring seams), keep luggage on a rack away from the bed. Topical steroids or antihistamines for bites; a licensed exterminator to get rid of them.
+
+Wound healing
+
+Healing intention:
+
+  -------------------------------------------------------------------------------------------------------------------------
+  Intention                    What it is                                    Example
+  ---------------------------- --------------------------------------------- ----------------------------------------------
+  First (primary)              Edges brought together (sutures/staples)      Surgical incision; least scarring
+
+  Second (secondary)           Left open; fills in with granulation tissue   Pressure injuries; longer healing, more scar
+
+  Third (tertiary / delayed)   Left open first, then closed later            High infection risk, scarring
+  -------------------------------------------------------------------------------------------------------------------------
+
+Healing phases:
+
+1.  Inflammatory (injury to day 3–5): vasoconstriction and clot → then vasodilation and leaky capillaries → WBCs/macrophages arrive. You see edema, pain, redness, warmth (these are NORMAL here).
+
+2.  Proliferative (about day 4 to 2–4 wks): fibrin scaffold → fibroblasts → collagen → new capillary buds = granulation tissue → the wound contracts → epithelial cells grow over it.
+
+3.  Maturation: collagen remodels; the scar strengthens and flattens.
+
+What slows healing: diabetes, arteriosclerosis, venous insufficiency, radiated tissue, lymphedema, crush injuries, a wound closed under tension, thrombosis, vasculitis, vasoconstricting drugs. Also (classic NCLEX) smoking, steroids, malnutrition (low protein, vitamin C, zinc), older age, infection.
+
+Ch 21, part 3: burns (HIGH YIELD: she spent about 50 slides here)
+
+Why burns are dangerous: skin is the barrier against infection, controls temperature, gives sensation and keeps fluid in. Burned skin loses massive fluid by evaporation, in proportion to %TBSA and depth.
+
+Size: rule of nines (adults)
+
+  -----------------------------------------------------------------------
+  Body area                    % TBSA
+  ---------------------------- ------------------------------------------
+  Head and neck                9%
+
+  Each arm                     9% (both arms = 18%)
+
+  Front of trunk               18%
+
+  Back of trunk                18%
+
+  Each leg                     18% (both legs = 36%)
+
+  Perineum                     1%
+  -----------------------------------------------------------------------
+
+Used for the quick first estimate at the scene and in the ED; burn units use more exact methods. NCLEX TIP: first-degree (superficial) burns are NOT counted in %TBSA for fluid formulas.
+
+Depth: classification table (HIGH YIELD)
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Depth                                 Damage                      Look                                                    Edema              Blisters   Pain                         Eschar               Heals               How
+  ------------------------------------- --------------------------- ------------------------------------------------------- ------------------ ---------- ---------------------------- -------------------- ------------------- ----------------------------------------------------------------
+  Superficial (1st degree)              Epidermis only              Dry, pink to red (sunburn)                              No                 No         Yes                          No                   About 1 wk          Peels; new epidermis underneath
+
+  Superficial partial thickness (2nd)   Into the dermis             Moist, red, blanches, BLISTERS                          Mild to moderate   Yes        YES, VERY painful            No                   About 2 wks         Regrows from hair follicles and glands
+
+  Deep partial thickness (2nd)          Deeper dermis               Less moist, less blanching                              Moderate           Rare       Some                         Soft and dry         2–6 wks             Scar; may need a graft
+
+  Full thickness (3rd)                  All skin layers, into fat   Any color: black, red, yellow, brown, WHITE; leathery   SEVERE             No         NO pain (nerves destroyed)   Hard and inelastic   Weeks to months     Needs a graft
+
+  4th degree                            Muscle, tendon, BONE        Black                                                   Severe             No         No                           Yes                  Months, if at all   Specialized care; grafts don't work (amputation may be needed)
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+NCLEX TIP: "Painless, leathery, white or black" = full thickness. "Blisters + most painful" = superficial partial thickness. A full-thickness burn can still have painful partial-thickness areas around it.
+
+Body changes after a burn
+
+Vascular / fluid (MOST TESTED):
+
+1.  Right after the burn: vessels clot and constrict → then vessels near the burn dilate and LEAK.
+
+2.  Fluid shift = third spacing / capillary leak syndrome: plasma moves from the vessels into the tissues → hypovolemia, edema.
+
+3.  Hemoconcentration (↑Hct): thick blood → slower flow → more tissue hypoxia.
+
+4.  About 24 hrs: the leak stops. 48–72 hrs: capillaries recover → fluid moves BACK into the blood (fluid remobilization) → blood volume rises → diuresis (unless the kidneys are damaged) → weight returns to normal.
+
+5.  During remobilization → HYPONATREMIA. (Standard teaching: hyperkalemia early from damaged cells, then hypokalemia during diuresis.) Watch for fluid OVERLOAD (crackles, JVD) in this phase.
+
+Other systems:
+
+-   Cardiac: ↑HR, ↓cardiac output from hypovolemia. Improves with fluids and O2.
+
+-   Pulmonary: hot air, steam, toxic fumes or smoke → airway edema, capillary leak, chest burns that limit chest movement, CO poisoning. Highest risk when the burn happened indoors / in an enclosed space.
+
+-   GI: low blood flow to the gut → stress (Curling) ulcers, especially with a ventilator, multiorgan problems or >30% TBSA. Prevented with H2 blockers, PPIs, GI protectants and EARLY enteral feeding. Also paralytic ileus.
+
+-   Metabolic: HYPERmetabolism (catecholamines, ADH, aldosterone, cortisol) → very high calorie and O2 needs.
+
+-   Immune: barrier lost + immune function suppressed → infection is a major killer.
+
+-   Compensation: the inflammatory response + the sympathetic stress response cause most signs in the first 2–3 days.
+
+-   Psychosocial: body image and self-concept.
+
+Types (etiology)
+
+-   Chemical: acids (bathroom and pool cleaners, rust removers) and alkalis (oven cleaners, drain cleaners, fertilizers). Alkalis are WORSE: they liquefy tissue → deeper injury. Some chemicals also cause systemic organ damage. Standard first aid: remove clothing and flush with large amounts of water.
+
+-   Contact: hot metal or tar (over 400°F) → often full thickness within seconds.
+
+-   Electrical (general teaching): damage is much worse inside than it looks (entry and exit wounds). Risks: dysrhythmias → cardiac monitoring/ECG, myoglobin in the urine (dark urine) → AKI, compartment syndrome, fractures.
+
+-   Fire / flash / flame: check the mouth, throat and nose for SOOT even if the burn looks minor. Listen for cough, shortness of breath, hoarseness.
+
+-   Radiation: sun, x-rays, radiation therapy, nuclear industry.
+
+-   Scald: steam, hot liquid, grease. Common in older adults. Spills burn the chest and arms; immersion burns the legs; grease burns are deep.
+
+Inhalation poisonings (HIGH YIELD)
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 Carbon monoxide (CO)                                                                                           Cyanide
+  -------------- -------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------
+  Source         Any fire; colorless, odorless, tasteless                                                                       Burning wool, silk, polyurethane (furniture, plastics)
+
+  How it harms   Binds Hgb in place of O2 → carboxyhemoglobin → O2 can't reach the tissues                                      Blocks cell O2 use
+
+  Signs          "Cherry red" skin; headache, confusion. Gets worse as the COHb level rises (moderate = 21–40%)                 Headache, confusion, flushing, fast breathing then slow breathing, fast HR then slow HR
+
+  Key            SpO2 reads falsely normal → check a COHb level. Treat with 100% O2 via non-rebreather (hyperbaric if severe)   Antidote (general teaching): hydroxocobalamin
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Prevention teaching
+
+-   Water heater set below 120°F (49°C). Test the water before bathing.
+
+-   Sunscreen and protective clothing.
+
+-   Never add gasoline, lighter fluid or alcohol to an open flame.
+
+-   No smoking in bed, or when drinking or on sedating drugs.
+
+-   Smoke + CO detectors; check them every 6 months.
+
+-   Use space heaters with extreme caution; keep matches and lighters away from kids.
+
+-   Escape plan with a backup route + a MEETING PLACE. Leave a burning building immediately.
+
+-   Risky behavior: illicit drugs are linked to bigger flame burns; fireworks (burns are the most common fireworks injury); no working smoke detector increases deaths.
+
+Three phases of burn care
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Phase                          When                                                                                           Focus
+  ------------------------------ ---------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------
+  Emergent (resuscitation)       From the injury to about 24–48 hrs (until fluid shifts resolve)                                Airway, fluid resuscitation, perfusion, temperature, pain, emotional support
+
+  Acute (healing)                Starts about 36–48 hrs after the burn (when the fluid shift resolves) until the wounds close   Heart and lungs, nutrition, wound care, infection prevention, pain, psychosocial
+
+  Rehabilitative (restorative)   Wound closure → highest function                                                               Prevent scars and contractures, psychosocial adjustment, return to work and family roles. Can take years or a lifetime
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Emergent phase priorities (PROF'S SATA: all 4 are priorities)
+
+PRIORITY ORDER: (1) secure the AIRWAY → (2) support CIRCULATION/perfusion → (3) maintain body TEMPERATURE → (4) PAIN control (analgesics) → (5) emotional support.
+
+Airway (CJ: recognize the cues):
+
+-   Change in breathing pattern, drooling, trouble swallowing, hoarseness, cough, wheezes, STRIDOR.
+
+-   Swelling is worst in the trachea and mainstem bronchi.
+
+-   RED FLAG: wheezing that DISAPPEARS = the airway is closing (too narrow to move air) → IMMEDIATE intubation.
+
+-   Many patients are intubated as soon as inhalation injury is SUSPECTED. Waiting for hypoxia can make intubation impossible.
+
+-   Meanwhile: sit the patient upright, give O2, report immediately.
+
+-   In the acute phase, pneumonia can lead to respiratory failure.
+
+Fluid resuscitation: Parkland (Baxter) formula (CALCULATION: practice it)
+
+4 mL × weight in kg × %TBSA = total fluid (Lactated Ringer's) for the first 24 hrs
+
+Prof's example: 154 lb with 50% TBSA
+
+1.  154 ÷ 2.2 = 70 kg
+
+2.  4 mL × 70 = 280
+
+3.  280 × 50 = 14,000 mL over 24 hrs
+
+4.  Half (7,000 mL) in the FIRST 8 hrs; 7,000 mL over the next 16 hrs (= 875 mL/hr for 8 hrs, then 437.5 mL/hr).
+
+NCLEX TIP: the 8 hrs count from the time of the BURN, not from arrival at the hospital. If the patient arrives 2 hrs late, the first half goes in over 6 hrs. Best sign the fluids are working: urine output (general target at least 0.5 mL/kg/hr for adults), plus HR, BP and mental status.
+
+Assess for infection/sepsis in burns (HIGH YIELD list)
+
+Tachycardia, tachypnea, temperature instability, hypotension, rising fluid needs to keep urine output up, hemodynamic instability, oliguria, GI problems (diarrhea, vomiting, distention, paralytic ileus), hyperglycemia, thrombocytopenia, WBC change (high OR low), metabolic acidosis, hypoxemia.
+
+Nutrition
+
+-   HIGH calorie, HIGH protein (hypermetabolic). 3 meals + 2–3 snacks. May need a PEG or enteral feeding (early enteral feeding also prevents stress ulcers).
+
+Priority problems (analysis)
+
+1.  Impaired gas exchange (smoke inhalation)
+
+2.  Life-threatening fluid and electrolyte problems (shock)
+
+3.  Damaged tissue integrity
+
+4.  Infection risk
+
+5.  Pain
+
+History to get: allergies, meds, immunizations (tetanus), and how the burn happened. CJ: does the story match the injury pattern? Consider abuse.
+
+Ch 21, part 4: skin cancer and SJS/TEN
+
+Skin cancer types
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Type                      What it is                                                                       Key point
+  ------------------------- -------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------
+  Actinic keratosis         Pre-malignant lesion of sun-damaged skin                                         Can become squamous cell carcinoma
+
+  Squamous cell carcinoma   Cancer of the epidermis from chronic skin damage                                 Can invade locally and spread
+
+  Basal cell carcinoma      MOST COMMON skin cancer worldwide; genetics + UV                                 Often goes unnoticed early; rarely metastasizes
+
+  Melanoma                  Cancer of the melanin-producing cells; genetics, UV, chemicals, existing moles   Highly metastatic (spreads through the lymph system) → the most deadly. Survival depends on early detection
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Melanoma clues: irregular pigmented papule or plaque with mixed colors (red, white, blue); a sudden change in size, itching or bleeding. Common on the upper back and lower legs; in dark-skinned people, on the soles and palms (and nail beds). Grows horizontally first, then vertically → rapid invasion.
+
+ABCDE (HIGH YIELD):
+
+-   Asymmetry
+
+-   Border irregular
+
+-   Color varied
+
+-   Diameter over 6 mm
+
+-   Evolving (changing)
+
+Assessment history: family history, past removal of skin growths, recent changes in a mole, birthmark, wart or scar, sun exposure at work and play, tanning beds.
+
+Health equity (prof's slide): nurses must learn how skin conditions look on ALL skin tones. Knowing the warning signs and having access to care are two key social determinants of health for this outcome.
+
+Prevention teaching (general): avoid sun from 10 am–4 pm, broad-spectrum SPF 30+ reapplied after swimming or sweating, hats and protective clothing, no tanning beds, monthly skin self-checks.
+
+Treatment:
+
+-   Surgical: excision, Mohs, cryosurgery, curettage.
+
+-   Nonsurgical: topical therapy, targeted therapy, immunotherapy, chemotherapy, radiation (usually palliative).
+
+Life-threatening: Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN) (HIGH YIELD)
+
+-   Life-threatening skin reactions, usually triggered by a DRUG. Classified by % of body surface involved: SJS = about 10–20% BSA, TEN = 30% BSA or more. The skin and mucous membranes slough off.
+
+-   Common culprit drugs:
+
+    -   Anticonvulsants: lamotrigine, carbamazepine, phenytoin, phenobarbital
+
+    -   Allopurinol
+
+    -   Sulfonamides: Bactrim (TMP-SMX), sulfasalazine
+
+    -   Antibiotics: doxycycline, amoxicillin/ampicillin, cipro, levofloxacin, rifampin (and oxcarbazepine, an anticonvulsant)
+
+    -   Nevirapine
+
+    -   NSAIDs (oxicam type)
+
+    -   PROF SAID (not in the book): also VANCOMYCIN and LINEZOLID
+
+-   PRIORITY ACTION: STOP the suspected drug.
+
+-   The patient may say "I feel like I'm burning inside" or "my eyes are burning."
+
+-   Supportive care = like a burn patient: airway and breathing, skin care, nutrition, fluids and electrolytes, temperature, pain, eye inflammation care, infection prevention.
+
+-   TEN patients go to the ICU or burn unit: sterile handling and reverse (protective) isolation.
+
+-   PROF SAID: assess areas you can't easily see (BACK, legs).
+
+NCLEX TIP: if a patient on one of these drugs reports flu-like symptoms, then a painful rash, blisters or burning eyes/mouth → hold the drug and notify the provider immediately.
+
+Ch 50: liver conditions
+
+Priority concepts: cellular regulation, infection (interrelated: inflammation, nutrition).
+
+Cirrhosis: what's happening
+
+-   Scar (fibrotic) bands + nodules replace liver cells. The nodules block blood and lymph flow, and the liver shrinks and hardens.
+
+-   Types:
+
+    -   Postnecrotic: viral hepatitis (especially hep C), drugs, toxins
+
+    -   Laennec's: alcohol
+
+    -   Biliary (cholestatic): chronic bile duct blockage or autoimmune disease
+
+-   Compensated cirrhosis: the patient doesn't know; it's found on routine labs (abnormal LFTs, low platelets).
+
+-   History: job and exposures, needlesticks, sexual, family and social history (alcohol, drugs), fatigue, weight change, GI symptoms.
+
+Labs (expected changes):
+
+  ----------------------------------------------------------------------------------------------------------
+  Lab                            In cirrhosis
+  ------------------------------ ---------------------------------------------------------------------------
+  AST, ALT, LDH, alk phos, GGT   ↑ (liver damage/obstruction; may be normal late, when few cells are left)
+
+  Bilirubin                      ↑ (jaundice, itching)
+
+  Albumin                        ↓ (liver can't make it → ascites, edema)
+
+  PT/INR                         ↑ / prolonged (fewer clotting factors)
+
+  Platelets                      ↓ (often the FIRST sign)
+
+  Ammonia                        ↑ → hepatic encephalopathy
+
+  CBC                            Anemia (bleeding, nutrition)
+  ----------------------------------------------------------------------------------------------------------
+
+Imaging and tests: x-ray, CT/MRI, liver ultrasound / elastography, EGD (varices), ERCP, liver biopsy.
+
+Signs of late-stage cirrhosis (SATA: HIGH YIELD)
+
+-   Jaundice + icterus (yellow sclera); dry skin, PRURITUS, rashes
+
+-   Petechiae, ecchymoses (bleeding)
+
+-   Palmar erythema (warm red palms); spider angiomas (nose, cheeks, upper chest, shoulders)
+
+-   Ascites: bulging umbilicus, caput medusae (dilated abdominal veins); ascites affects walking
+
+-   Dependent edema (extremities, sacrum)
+
+-   Deficiency of fat-soluble vitamins A, D, E, K
+
+-   Hepatomegaly/splenomegaly (splenomegaly more common in non-alcoholic cirrhosis), clubbing
+
+Complications (HIGH YIELD)
+
+1. Portal hypertension: portal vein pressure rises from about 3 to at least 10 mm Hg. Blood backs up → splenomegaly + dilated veins in the esophagus, stomach, abdomen and rectum → ascites, varices, caput medusae, hemorrhoids.
+
+2. Ascites: fluid in the peritoneal cavity from ↑pressure + ↓albumin (proteins leak into the fluid).
+
+3. Esophageal varices: thin-walled veins swell under pressure. BLEEDING VARICES = LIFE-THREATENING EMERGENCY → hematemesis, melena, hypovolemic shock.
+
+-   Triggers: anything that ↑abdominal pressure (heavy lifting, straining, vigorous exercise, vomiting, coughing), chest trauma, dry hard food. Can also bleed with no trigger.
+
+-   Other bleeding sources: slow gastric mucosal oozing → occult blood, anemia; an enlarged spleen destroys platelets → thrombocytopenia.
+
+4. Biliary obstruction: ↓bile → fat-soluble vitamins (K) not absorbed → clotting factors II, VII, IX, X fall → bleeding and bruising. Jaundice (from liver cell damage or blockage inside the liver). Pruritus is the MOST common complaint.
+
+5. Hepatic encephalopathy (HE): see below.
+
+6. Hepatorenal syndrome = poor prognosis; often the cause of death. Signs: sudden oliguria (<500 mL/24 hr), ↑BUN and creatinine, low urine sodium, ↑urine osmolarity.
+
+-   PROF'S CRITICAL THINKING: why do the kidneys fail? The kidneys themselves are healthy. Blood pools in the dilated gut circulation and fluid shifts into ascites → the kidneys sense low effective blood volume → their vessels constrict hard → low kidney perfusion → oliguria (a prerenal-type failure). That's why they hold on to sodium (low urine Na).
+
+7. Hepatopulmonary syndrome: large ascites pushes up on the diaphragm → the chest can't expand → dyspnea. Auscultate lungs q4–8h. HOB up.
+
+Hepatic encephalopathy (HIGH YIELD)
+
+-   A brain syndrome from liver failure. The failing liver can't convert AMMONIA (from protein breakdown) into urea → ammonia builds up and is toxic to the brain (memory and attention problems, sleep-wake changes, cerebral edema, ↑ICP, seizures, coma).
+
+-   Reversible if caught early.
+
+-   Stages:
+
+    -   Stage I (subtle): personality and behavior change (agitation, belligerence), mood swings (euphoria, depression), poor concentration, fatigue, slurred speech, sleep pattern changes
+
+    -   Stage II: drowsy, disoriented, inappropriate behavior, ASTERIXIS appears
+
+    -   Stage III: stuporous but arousable, very confused, hyperreflexia, asterixis
+
+    -   Stage IV: unarousable, no response to pain, NO asterixis, positive Babinski, muscle rigidity, fetor hepaticus, seizures
+
+-   Asterixis = "liver flap": coarse, irregular flapping tremor of the hands when the arms are held out with the wrists bent back.
+
+-   Fetor hepaticus: musty, sweet breath odor.
+
+-   WHAT MAKES HE WORSE (HIGH YIELD, SATA): high-protein diet, infection, hypovolemia, hypokalemia, CONSTIPATION, GI BLEEDING (blood is a big protein load in the gut), drugs: sedatives, hypnotics, OPIOIDS, analgesics, diuretics, illicit drugs.
+
+LACTULOSE (HIGH YIELD):
+
+-   What it does: draws water into the colon (osmotic laxative) and traps ammonia so it's passed in the stool.
+
+-   Dose: usually 30 mL, up to 4 times a day. Given at ANY stage of HE.
+
+-   It's working when: 2–3 soft stools per day + LESS confusion.
+
+-   Watch for: too many stools → dehydration and hypokalemia (which worsens HE).
+
+-   Teach: "TAKE YOUR LACTULOSE" (prof's caps).
+
+-   ATI TIP: rifaximin (an antibiotic) is often added to cut ammonia-producing gut bacteria.
+
+PROF'S CRITICAL THINKING: why limit meds, especially opioids? The liver can't metabolize them, so they build up → oversedation and respiratory depression, and they hide or worsen encephalopathy (and opioids cause constipation, which raises ammonia).
+
+Priority problems in cirrhosis (analysis)
+
+1.  Fluid overload (third spacing → ascites, edema)
+
+2.  Hemorrhage risk (portal hypertension)
+
+3.  Acute confusion (↑ammonia and/or alcohol withdrawal)
+
+4.  Pruritus (↑bilirubin)
+
+Nursing interventions
+
+-   Measure abdominal girth (same spot, marked on the skin).
+
+-   Daily weight. PROF ASKED "WHEN?" → same time every MORNING, after voiding, before breakfast, same scale, same clothes.
+
+-   Neuro checks (LOC, asterixis, handwriting).
+
+-   Check stool and urine for blood; strict I&O; labs; note fetor hepaticus.
+
+-   Pruritus: it gets worse when warm and in the evening/night. Keep the patient cool, moisturize, avoid irritants, cool compresses, steroid cream. If that fails, an SSRI (sertraline) can help.
+
+Managing fluid / ascites
+
+Nutrition:
+
+-   Sodium restriction: 1–2 g/day to start.
+
+-   Late-stage patients are malnourished. Give IV thiamine, folate and multivitamins (the liver can't store vitamins).
+
+-   High carbohydrate, moderate fat, high protein. With HE + high ammonia → MODERATE protein and fat + simple carbs. No strict protein restriction (they need protein to heal).
+
+-   Small, frequent meals.
+
+-   Avoid too much fat-soluble vitamins, iron and niacin (toxic to the liver).
+
+PROF'S CRITICAL THINKING: why thiamine and folate? Alcohol and liver disease cause malnutrition. Thiamine (B1) prevents Wernicke-Korsakoff syndrome (brain damage). Folate deficiency → macrocytic anemia. The diseased liver can't store either.
+
+PROF'S ARS Q3: with HE, remove legumes from the tray (high protein).
+
+Drug therapy:
+
+-   Diuretics: furosemide + spironolactone together. Furosemide wastes K; spironolactone spares K → keeps the balance.
+
+-   Monitor: daily weight, I&O, girth, edema, hypokalemia and hyponatremia (and BP, dehydration).
+
+-   Bleeding gastric ulcers: H2 blocker or PPI.
+
+-   Infection (peritonitis): fever, abdominal pain, change in bowel sounds, rigid abdominal wall → antibiotics.
+
+Paracentesis (HIGH YIELD: prof's case study)
+
+Before:
+
+-   Explain the procedure; get vitals and WEIGHT.
+
+-   Have the patient VOID (so the needle doesn't puncture the bladder).
+
+-   HOB elevated (sitting up).
+
+During: vitals per protocol.
+
+After:
+
+-   Measure and record the drainage exactly; document what the fluid looks like.
+
+-   Label and send the fluid to the lab.
+
+-   Dressing on the site; check for leaking; bed rest per protocol.
+
+-   Vitals + weight again. SUCCESS = WEIGHT DOWN (prof's Q1).
+
+-   A big BP DROP = shock (bad, not success).
+
+-   Be ready to give IV ALBUMIN. WHY? Removing a lot of protein-rich fluid lets fluid shift from the vessels back into the abdomen → hypovolemia and hypotension. Albumin pulls fluid back into the vessels and replaces lost protein.
+
+PleurX tunneled catheter: a permanent drain for ascites that the patient or nurse uses at home. PROF: "temporary yet permanent, why?" The catheter stays in permanently, but it's palliative: it treats the symptom, not the cause. Ascites keeps coming back, so it's comfort care, not a cure.
+
+Bleeding varices: treatment (HIGH YIELD)
+
+Variceal bleeding is the most common cause of upper GI bleeding in these patients.
+
+PRIORITY (CJ): airway first (aspiration risk from vomiting blood) → 2 large-bore IVs → fluids/blood products (packed RBCs, FFP, platelets, albumin) → vitals hourly, PT/PTT/INR/platelets.
+
+-   Drugs: octreotide or vasopressin constrict the gut vessels and lower portal pressure. Octreotide also suppresses gastrin and serotonin → ↓GI blood flow.
+
+-   Endoscopic: variceal band ligation (EVL) or sclerotherapy (a sclerosing agent is injected into the varix).
+
+-   Sengstaken-Blakemore tube (last resort, critical patients): 3 ports (gastric aspiration, esophageal balloon, gastric balloon). The esophageal balloon is inflated to 20–40 mm Hg; the gastric balloon to 250 mL of air with slight traction. Safety (general teaching): keep SCISSORS at the bedside. If the balloon moves up → airway obstruction → cut the tube.
+
+-   TIPS (transjugular intrahepatic portal-systemic shunt): done by interventional radiology (non-surgical); shunts blood around the liver to lower portal pressure. Bleeding collateral veins may be embolized at the same time. Discharge in 1–2 days.
+
+    -   After TIPS: sudden extra blood to the right heart → ↑pulmonary artery pressure / right-sided HF risk (screen for it before; treat with diuretics). NG tube to detect new bleeding. Vitals hourly; PT, PTT, platelets, INR.
+
+    -   ATI TIP: TIPS can worsen encephalopathy (ammonia bypasses the liver).
+
+-   PROF: signs of infection may mean a bleed is coming.
+
+-   ARS Q2 (prof's key): the priority intervention in decompensated cirrhosis = managing NAUSEA AND VOMITING, because vomiting ↑pressure → variceal rupture.
+
+Alcohol withdrawal (HIGH YIELD)
+
+-   Assess with CIWA-Ar (a 10-item scale) and medicate based on the score.
+
+-   Tremors as early as 6–8 hrs after the last drink.
+
+-   Delirium tremens (DTs) = MEDICAL EMERGENCY: acute confusion, delusions or hallucinations, autonomic signs (↑HR, ↑BP, sweating), seizure risk.
+
+-   Treatment: benzodiazepines (usually LORAZEPAM), IV THIAMINE + folic acid (prevent Wernicke-Korsakoff syndrome, which is permanent brain damage).
+
+-   ATI TIP: give thiamine BEFORE glucose if both are ordered.
+
+-   Therapeutic communication (prof's Q4): a patient says he'll keep drinking → "Does it frighten you to consider quitting?" (open, explores feelings). NOT "why" questions, judgments or ultimatums.
+
+Discharge teaching for cirrhosis
+
+-   NO alcohol, smoking or illicit drugs.
+
+-   Avoid ALL OTC drugs, especially ACETAMINOPHEN and NSAIDs (NSAIDs → bleeding and kidney injury), and liver-toxic herbs, vitamins and minerals.
+
+-   Watch for mental status changes. Take your lactulose.
+
+-   Report any GI bleeding (red blood or black, tarry stools) immediately. Keep follow-up appointments.
+
+-   Will need a support person, home care, and possibly an extended care facility.
+
+-   Expected outcomes: less or no ascites, normal electrolytes, no hemorrhage (or quick treatment), no HE, sober.
+
+NAFLD and NASH
+
+-   NAFLD: too much fat stored in the liver, NOT from alcohol. Linked to obesity, high cholesterol, type 2 diabetes, metabolic syndrome.
+
+-   NASH: the more severe form, with inflammation, liver cell injury and fibrosis. About 20% of NAFLD progresses to NASH → cirrhosis, liver cancer, liver failure.
+
+-   Signs: fatigue, malaise early; RUQ pain and itching later. ↑ALT and AST.
+
+-   Treatment = lifestyle: diet, exercise, behavior change. NO supplements (especially herbal).
+
+Viral hepatitis (HIGH YIELD: know the transmission)
+
+Hepatitis = widespread inflammation of liver cells. It can also come from toxins, drugs or alcohol, or other viruses (EBV, HSV, varicella, CMV).
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Type    How it spreads                                                                                                                                                  Vaccine?                       Key points
+  ------- --------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Hep A   Fecal-oral: shellfish from contaminated water, food handlers, dirty water                                                                                       YES                            Handwashing (especially after handling shellfish), avoid contaminated food and water. Immune globulin within 14 days of exposure. Vaccinate before travel (Mexico, Caribbean) and for dorms, prisons, day care, long-term care
+
+  Hep B   Blood and body fluids: unprotected sex, shared needles, shared razors/toothbrushes, needlesticks, transfusions before 1992, dialysis, mother to baby at birth   YES (3-dose series)            Needlesticks = the main way health care workers get it. The vaccine also prevents hep D
+
+  Hep C   Blood: IV drug needle sharing (highest), blood/organs before 1992, baby boomers (born 1945–1965), needlesticks, dialysis, prisons                               NO vaccine                     Most common bloodborne infection in the US. Often leads to cirrhosis
+
+  Hep D   Blood (IV drug use)                                                                                                                                             Prevented by the HBV vaccine   Defective virus: needs hep B to survive
+
+  Hep E   Waterborne (fecal-oral)                                                                                                                                         No (US)                        Epidemics in some countries
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Memory trick: A and E = enteric (the "vowels" come from the bowels: fecal-oral). B, C, D = blood.
+
+Health care worker prevention: standard precautions, needleless systems, hep B vaccine, seek immune globulin right away after a hep A exposure, report all hepatitis cases to the local health department.
+
+Who should get HAV/HBV vaccines: multiple sex partners, STI history, MSM, chronic liver disease (hep C, cirrhosis), HIV, health care workers, firefighters, police, prisoners, immunosuppressed patients, household and sexual contacts of people with HBV.
+
+Signs (SATA):
+
+-   Abdominal pain, jaundice, icterus
+
+-   Joint and muscle aches
+
+-   CLAY-colored (light) stools, DARK (tea-colored) urine
+
+-   Fever, fatigue, malaise, anorexia, nausea and vomiting
+
+-   Dry skin, pruritus
+
+-   Many patients have no symptoms but abnormal labs.
+
+Diagnosis: liver enzymes, virus-specific blood tests, ultrasound, biopsy.
+
+Priority problems: weight loss and fatigue.
+
+Interventions:
+
+-   REST is essential (rests the liver so it can regenerate). Most patients are not hospitalized (older adults or dehydrated patients may be).
+
+-   Drugs used SPARINGLY (the liver has to metabolize them); an antiemetic if needed.
+
+-   Nutrition: high carbohydrate, high calorie; add moderate fat and protein once the nausea settles. Small, frequent meals, favorite foods, high-calorie snacks, vitamins.
+
+Hepatitis drugs:
+
+-   Chronic hep B: nucleoside analogs (tenofovir, adefovir, lamivudine, entecavir).
+
+    -   Monitor KIDNEY function for all of them (renally excreted).
+
+    -   Tenofovir: bone demineralization → fall and fracture risk teaching.
+
+    -   Lamivudine: don't stop without the provider (stopping causes a hep B flare).
+
+    -   Entecavir: avoid alcohol.
+
+    -   (Interferon alfa is used less now.)
+
+-   Chronic hep C: protease inhibitors (glecaprevir, grazoprevir, simeprevir, paritaprevir) → monitor CBC and chemistry; rash, itching, nausea, headache; kidney/liver impairment and electrolyte changes possible.
+
+-   NS5A combinations (glecaprevir/pibrentasvir, elbasvir/grazoprevir, ledipasvir/sofosbuvir, sofosbuvir/velpatasvir):
+
+    -   ASK about past or current hep B: these can REACTIVATE hep B → liver failure.
+
+    -   Monitor liver enzymes, especially ALT.
+
+    -   Ledipasvir/sofosbuvir + AMIODARONE → severe symptomatic BRADYCARDIA. Don't give them together.
+
+Liver transplant
+
+For end-stage liver disease or acute liver failure.
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Complication                                       When / signs                                                                                                                                                       Prevention / action
+  -------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------
+  Acute rejection                                    Days 7–14. Tachycardia, fever, RUQ or flank pain, ↓bile drainage or a change in bile color, ↑jaundice. Labs: ↑bilirubin, ↑transaminases, ↑alk phos, prolonged PT   Immunosuppressants (prednisone, tacrolimus, cyclosporine); diagnose early
+
+  Infection                                          Any time; fever, foul-smelling drainage                                                                                                                            Antibiotic prophylaxis, vaccines, cultures, remove lines early, HAND HYGIENE
+
+  Hepatic (bile leak, abscess, hepatic thrombosis)   ↓bile drainage, ↑RUQ pain with distention and guarding, N/V, ↑jaundice, clay stools                                                                                Keep the T-tube dependent and secured, empty it often, record the drainage, report to the surgeon immediately
+
+  AKI                                                Caused by hypotension, antibiotics, cyclosporine, liver failure, hypothermia. Early signs: ↓urine output, ↑BUN and creatinine, electrolyte changes                 Monitor levels of nephrotoxic drugs, prevent hypotension, report early
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Hypothermia signs: shivering, hyperventilation, ↑cardiac output, vasoconstriction, alkalemia. Lifelong immunosuppressants → infection risk.
+
+Ch 51: biliary system and pancreas
+
+Priority concept: inflammation (interrelated: pain, nutrition).
+
+Cholecystitis (gallbladder inflammation)
+
+-   Calculous (most common): gallstones (cholelithiasis) block the cystic duct (most often), the gallbladder neck, or the common bile duct (choledocholithiasis) → chemical irritation and inflammation.
+
+-   Acalculous (no stones): seen in very sick patients: sepsis, severe trauma or BURNS, long-term TPN, multiple organ dysfunction (MODS), major abdominal surgery, hypovolemia. Sphincter of Oddi dysfunction can also cause reflux and inflammation.
+
+-   95% of cases are acute (usually stones).
+
+-   Chronic: repeated blockage → chronic inflammation; the gallbladder shrinks (atrophies). Jaundice and icterus are seen in chronic disease (sometimes in acute).
+
+Risk factors: the "4 F's": Female, Fat (obese), Forty, Fertile (pregnancy, estrogen). Also family/genetics, type 2 diabetes, gastric bypass, Crohn's, RAPID weight loss, sickle cell disease. Very low-fat diets in young, thin women → chronic cholecystitis.
+
+Prevention: prevent obesity, avoid high-fat and high-cholesterol foods, exercise regularly.
+
+Signs and symptoms (HIGH YIELD):
+
+-   PAIN in the RUQ that RADIATES to the RIGHT SHOULDER or SCAPULA, especially after fatty meals. It ranges from indigestion to steady severe pain and comes in episodes ("gallbladder attacks" / biliary colic).
+
+-   Flatulence, dyspepsia (heartburn), belching, anorexia, nausea and vomiting.
+
+-   Murphy's sign (general teaching): the patient catches their breath and stops inhaling when you press under the right rib margin.
+
+-   If the common bile duct is blocked (bile can't reach the gut): jaundice, CLAY-colored stools, DARK/frothy urine, PRURITUS (from bilirubin), steatorrhea.
+
+Labs: ↑WBC, ↑alk phos, AST, LDH, ↑bilirubin.
+
+Imaging: ultrasound (first-line), x-ray, ERCP (diagnoses AND removes stones) or MRCP.
+
+PROF'S ARS Q1: chronic cholecystitis with pruritus, clay stools and dark frothy urine → the priority lab is TOTAL BILIRUBIN.
+
+Priority problems: acute or ongoing pain, weight loss.
+
+Treatment:
+
+-   Pain: opioids, IV acetaminophen or IV anti-inflammatories. Cough and deep breathe with the incision splinted once pain is controlled.
+
+-   Nutrition: low fat; avoid fried food, butter and fast food.
+
+-   Percutaneous transhepatic biliary catheter: bypasses a stricture. Internal (all bile goes to the duodenum), external, or internal/external drains. Keep the drainage bag BELOW the insertion site (gravity). Less bile draining = the drain may not be working. May have orders to flush.
+
+-   Surgery: laparoscopic cholecystectomy (most common) → general teaching: shoulder pain from CO2 gas is expected; walking helps it move. Patients usually go home the same or next day.
+
+-   Open (traditional) cholecystectomy: for severe blockage, when the ducts need exploring, poor visibility, or suspected cancer. May have a Jackson-Pratt drain in the gallbladder bed (or a T-tube: keep it dependent).
+
+-   Post-cholecystectomy syndrome (PCS): repeated abdominal or epigastric pain with vomiting and/or diarrhea weeks to months after surgery. Teach patients to report it.
+
+Acute pancreatitis (HIGH YIELD)
+
+-   Normally: pancreatic enzymes (for starches, proteins, fats) are released inactive and switch on only in the small intestine.
+
+-   In pancreatitis: the duct is blocked or the cells are injured → enzymes (trypsin, lipase, elastase) switch on INSIDE the pancreas → AUTODIGESTION.
+
+-   4 processes: lipolysis (fat breakdown), proteolysis (protein breakdown), necrosis of blood vessels (→ bleeding), inflammation.
+
+-   Severity: ranges from mild edema to necrotizing hemorrhagic pancreatitis (NHP): diffuse bleeding and tissue death.
+
+Causes:
+
+-   Gallstones/biliary disease and ALCOHOL are the big two. Chronic alcohol use is the #1 cause of CHRONIC pancreatitis (40–70%).
+
+-   Trauma (blunt, stab wounds, gunshot wounds); after ERCP.
+
+-   Pancreatic obstruction (tumors, cysts, abscess).
+
+-   Metabolic: hyperlipidemia (high triglycerides), hyperparathyroidism, hypercalcemia.
+
+-   Chronic kidney disease or transplant; familial; penetrating ulcers; viruses (coxsackie B, HIV).
+
+-   Drugs: opiates, anticonvulsants, DPP-4 inhibitors (gliptins) and GLP-1 agonists, sulfonamides, thiazides, steroids.
+
+-   Smoking, cystic fibrosis, childbirth.
+
+Signs and symptoms:
+
+-   SUDDEN, SEVERE, CONSTANT abdominal pain: epigastric/LUQ, radiating to the BACK or LEFT FLANK, often after a big meal or alcohol (prof's Thanksgiving case).
+
+-   Pain is relieved by the FETAL position (side-lying, knees to chest) or sitting and leaning forward.
+
+-   N/V, fever, abdominal guarding and rigidity, decreased or absent bowel sounds (ileus).
+
+-   Jaundice.
+
+-   Cullen's sign (bruising around the umbilicus) and Grey Turner's sign (bruising on the flanks) = bleeding into the retroperitoneum (hemorrhagic pancreatitis). These are general teaching (her "assessment" slide was image-only).
+
+-   Hypotension/tachycardia (hypovolemia).
+
+-   Respiratory: crackles, ↓breath sounds (pleural effusion).
+
+-   Hyperglycemia.
+
+-   Hypocalcemia → Chvostek's and Trousseau's signs (general teaching).
+
+Labs (HIGH YIELD):
+
+-   ↑Serum AMYLASE and ↑LIPASE. PROF SAID: "always go by BOTH amylase and lipase." They're also how you know symptoms are settling (falling levels). ATI TIP: lipase is more specific and stays high longer.
+
+-   ↑bilirubin, ↑alk phos, ↑ALT (points to a gallstone cause), ↑WBC, ↑ESR, ↑glucose.
+
+Imaging: abdominal ultrasound, contrast CT (best for severity and necrosis), abdominal x-ray.
+
+A note on her lab question: in her Thanksgiving case, the answer key says B (amylase 200 = elevated), but the ranges printed on the question and in the rationale are swapped. Don't let that confuse you: on her exam, if amylase or lipase is ABOVE its listed normal range, it supports pancreatitis. Know the general normals: glucose about 70–110 mg/dL (she said "you need to know this") and WBC about 5,000–10,000/mm³.
+
+Complications (SATA: HIGH YIELD): pancreatic infection → septic shock; hemorrhage (NHP); acute kidney injury; paralytic ileus; hypovolemic shock; pleural effusion, ARDS, atelectasis, pneumonia; multiorgan failure; DIC; diabetes mellitus.
+
+-   Prof's case Q2 answer: pleural effusion, diabetes, pancreatic infection, acute kidney failure (NOT strep throat).
+
+PROF'S ARS Q2 (PRIORITY): which finding needs immediate action? Respiratory rate 28 → respiratory complications (pleural effusion, ARDS). HR 105, glucose 136 and BP 102/76 are expected and get monitored.
+
+Priority problems: severe acute pain and weight loss.
+
+Treatment (nonsurgical):
+
+-   Assess bowel sounds (focused GI assessment).
+
+-   PAIN: opioids by PCA: MORPHINE or HYDROMORPHONE. Alternatives: IV or transdermal fentanyl, epidural.
+
+    -   Prof's case Q3: best = PCA morphine.
+
+    -   NOT meperidine (rarely used: seizure risk, especially in older adults).
+
+    -   NOT IM or oral.
+
+-   REST THE GUT: NPO. PROF ASKED WHY: food stimulates the pancreas to release enzymes → more autodigestion and pain. NPO reduces pancreatic secretion.
+
+-   IV FLUIDS (large fluid shifts → hypovolemia).
+
+-   Vitals q4h; monitor amylase and lipase.
+
+-   NG tube to suction only for severe cases: constant vomiting or biliary obstruction (stops gastric acid from reaching the duodenum and triggering the pancreas).
+
+-   Positioning: fetal position or sitting with knees flexed.
+
+Medications:
+
+-   H2 blockers (famotidine) or PPIs (pantoprazole) to ↓gastric acid.
+
+-   Antibiotics only for necrotizing pancreatitis or a pancreatic abscess.
+
+Nutrition (HIGH YIELD):
+
+-   NPO for 24–48 hrs. After that, feed by another route: ENTERAL is PREFERRED over TPN.
+
+-   First oral feeding = CLEAR liquids.
+
+-   Once food is tolerated: SMALL, FREQUENT meals that are moderate-to-high CARB, HIGH PROTEIN, LOW FAT, bland.
+
+-   AVOID caffeine (coffee, tea, cola, chocolate) and ALCOHOL.
+
+-   Watch for N/V and diarrhea when eating restarts → notify the provider.
+
+-   Prof's case Q4: "Small and frequent meals are best."
+
+Surgery is usually not needed. If gallstones are the cause and ERCP can't remove them → laparoscopic cholecystectomy. Pseudocyst or abscess → laparoscopic drainage or CT-guided percutaneous drainage (high-risk patients).
+
+Discharge teaching (prof's Q5): report acute abdominal pain, jaundice, clay-colored stools, dark urine (biliary complications).
+
+Chronic pancreatitis
+
+-   Progressive, destructive disease with flares and remissions. Inflammation + fibrosis → pancreatic INSUFFICIENCY (both exocrine and endocrine function are lost).
+
+-   Types:
+
+    -   Chronic calcifying: alcoholism
+
+    -   Chronic obstructive: gallstones
+
+    -   Autoimmune: immunoglobulins invade the pancreas (sometimes the lungs and liver too)
+
+    -   Idiopathic / hereditary: gene mutations, including BRCA2
+
+Key features (SATA):
+
+-   Intense, continuous, burning or gnawing abdominal pain (the major symptom); abdominal tenderness
+
+-   Ascites; possible LUQ mass (pseudocyst or abscess)
+
+-   Respiratory compromise (adventitious or ↓breath sounds, dyspnea, orthopnea)
+
+-   STEATORRHEA, clay-colored stools; weight loss
+
+-   Jaundice, dark urine
+
+-   Polyuria, polydipsia, polyphagia = DIABETES
+
+Exocrine loss → steatorrhea: fat isn't absorbed → stools are pale, bulky, frothy, very foul-smelling, with visible fat.
+
+Endocrine loss → PROF'S CRITICAL THINKING: which chronic disease? DIABETES MELLITUS (insulin-producing beta cells are destroyed). Monitor blood glucose.
+
+Interventions (same 3 focuses): manage pain, keep nutrition adequate, prevent recurrence. During a flare: pain control, rest the bowel + IV fluids, monitor amylase and lipase.
+
+Pancreatic enzyme replacement therapy (PERT): HIGH YIELD, "YOUR JOB" per prof:
+
+-   The standard of care to prevent malnutrition, malabsorption and weight loss. Capsules or tablets with amylase, lipase and protease.
+
+-   Take WITH EVERY MEAL AND SNACK.
+
+-   Do NOT CHEW OR CRUSH delayed-release or enteric-coated forms.
+
+-   Record the number and consistency of stools to check it's working.
+
+-   It's WORKING when stools become LESS FREQUENT and LESS FATTY.
+
+-   Dose depends on how bad the malabsorption is.
+
+-   ATI TIP: swallow whole and follow with water. Don't mix with protein foods like milk (the enzymes can start digesting them); wipe the lips to prevent irritation. Don't take with antacids.
+
+Preventing flare-ups (teaching):
+
+-   Avoid caffeine, ALCOHOL (join a self-help group) and nicotine.
+
+-   Bland, LOW-fat, HIGH-protein, moderate-carb meals; avoid spices and gastric stimulants.
+
+-   Small meals and high-calorie snacks.
+
+-   Take your enzymes with meals.
+
+-   Rest often; stay on one floor until your strength returns.
+
+Pancreatic cancer
+
+-   Hard to diagnose (often end stage by the time it's found), limited treatment, low 5-year survival.
+
+-   Mostly adenocarcinomas; grow fast and spread to the stomach, duodenum, gallbladder, intestine, then lungs, peritoneum, liver, spleen and lymph nodes.
+
+-   VTE (blood clots) is a COMMON complication: the tumor's dead tissue makes the blood hypercoagulable → watch for leg or calf pain (thrombophlebitis), DVT and PE.
+
+-   Risk factors: SMOKING, obesity, chronic pancreatitis, cirrhosis, age over 65, genetic syndromes, metal-industry exposure (OSHA has helped).
+
+Signs (SATA):
+
+-   Clay-colored stools, dark urine, jaundice
+
+-   Vague, dull abdominal pain radiating to the BACK
+
+-   Weight loss, weakness, fatigue
+
+-   Glucose intolerance / NEW-ONSET DIABETES
+
+-   Splenomegaly, flatulence, GI bleeding, ascites
+
+-   Leg or calf pain (thrombophlebitis)
+
+Labs: ↑amylase, lipase, alk phos and bilirubin. CEA is elevated in most patients. CA 19-9 tumor marker → used to monitor a confirmed diagnosis and check for spread or recurrence.
+
+Treatment:
+
+-   Chemo: FOLFIRINOX for 6 months (folinic acid, 5-FU, irinotecan, oxaliplatin). If not tolerated: gemcitabine + capecitabine, or gemcitabine + nab-paclitaxel (metastatic).
+
+-   Biliary stents to relieve blockage and pain in high-surgical-risk patients.
+
+-   Radiation.
+
+-   Surgery is the only effective treatment, and only for small tumors. Partial pancreatectomy is preferred for resectable tumors; minimally invasive surgery is preferred; radical pancreatectomy for localized but advanced tumors.
+
+Whipple procedure (pancreaticoduodenectomy)
+
+What's removed: for cancer of the head of the pancreas: the head of the pancreas, duodenum, part of the jejunum, part or all of the stomach, the gallbladder (± spleen). The pancreatic duct, common bile duct and stomach are reconnected (anastomosed) to the jejunum.
+
+Post-op care (HIGH YIELD):
+
+-   NG tube to decompress the stomach.
+
+    -   Low continuous or high intermittent suction. Keep it secured to the patient.
+
+    -   No drainage → flush or irrigate per orders.
+
+    -   Measure output; may need fluid replacement.
+
+    -   Check pH to confirm it's in the stomach.
+
+-   SEMI-FOWLER'S (HOB at least 30°): takes tension off the suture lines and anastomoses + helps the lungs expand. PROF: "IGNORE the picture with the HOB flat!"
+
+-   Biliary drains: keep them dependent, no kinks or tension.
+
+-   Drainage should be SEROSANGUINEOUS.
+
+-   RED FLAG: clear, colorless, bile-tinged drainage OR frank blood with RISING output = ANASTOMOSIS LEAK or disruption → notify the surgeon. Most leaks happen 7–10 days post-op; hemorrhage can be early or late.
+
+Complications:
+
+-   Cardiovascular: hemorrhage at the anastomosis sites → hypovolemia, MI, heart failure, thrombophlebitis.
+
+-   Pulmonary: atelectasis, pneumonia, PE, ARDS, pulmonary edema.
+
+-   Endocrine/renal: unstable diabetes, chronic kidney disease.
+
+-   GI: paralytic ileus, gastric retention, gastric ulcer, bowel obstruction from peritonitis, acute pancreatitis, liver failure, mesenteric thrombosis.
+
+-   Skin/wound: infection, dehiscence, fistulas (pancreatic, gastric, biliary).
+
+Monitor for:
+
+-   Diabetes → check blood glucose OFTEN.
+
+-   Hemorrhage → pulse, BP, skin color, LOC.
+
+-   Wound infection → temperature, redness, induration (hardness).
+
+-   Bowel obstruction → bowel sounds, stools.
+
+-   Intra-abdominal abscess → temperature + reports of severe pain.
+
+Nutrition: jejunostomy tube feedings (preferred: less reflux, better absorption**)** or TPN. Monitor prealbumin and albumin.
+
+Priority and clinical judgment cheat sheet
+
+How to attack a priority question (NCLEX / ATI)
+
+1.  ABCs first: airway → breathing → circulation. In these chapters that means burn inhalation injury, ascites making breathing hard, a rising RR in pancreatitis, a bleeding varix with vomited blood.
+
+2.  Acute beats chronic; unexpected beats expected. Jaundice in cirrhosis is expected; new confusion is not.
+
+3.  Safety / prevent harm: stop the drug (SJS), void before paracentesis, no donut pillows, fall risk with antihistamines.
+
+4.  Assess before you act, unless it's an emergency. A smelly wound → clean and reassess before calling.
+
+5.  Answers with "always" or "never" are usually wrong. Teaching answers that DELAY care in an emergency are wrong.
+
+"Which finding needs immediate action?": expected vs RED FLAG
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Condition             Expected (monitor)                                     RED FLAG (act NOW)
+  --------------------- ------------------------------------------------------ --------------------------------------------------------------------------------------------------
+  Burns                 Edema, pain in partial-thickness areas, ↑HR early      Hoarseness, stridor, soot, drooling; wheezing that STOPS; urine output below goal; confusion
+
+  Burns, 48–72 hrs      Diuresis                                               Crackles, JVD = fluid overload
+
+  Pressure injury       Odor when the dressing comes off                       Bigger or deeper wound, granulation color change, purulent or foul drainage, fever
+
+  SJS/TEN               n/a                                                    New rash or blistering + burning eyes/mouth on a culprit drug → stop the drug
+
+  Cirrhosis / ascites   Jaundice, pruritus, spider angiomas, palmar erythema   RR 32 and shallow (ARS Q1); new confusion or asterixis; hematemesis or melena; urine <500 mL/day
+
+  After paracentesis    Weight down                                            Big BP drop, ↑HR (shock)
+
+  Liver transplant      n/a                                                    Fever, tachycardia, RUQ pain, ↓bile, ↑jaundice on days 7–14 (rejection)
+
+  Cholecystitis         RUQ pain after fatty meals                             Fever + jaundice + severe pain (blocked or infected duct)
+
+  Acute pancreatitis    HR 105, glucose 136, BP 102/76, ↑amylase/lipase        RR 28 (ARS Q2), crackles or ↓breath sounds, Cullen/Grey Turner signs, hypotension, oliguria
+
+  Whipple post-op       Serosanguineous drainage                               Clear, colorless, bile-tinged drainage OR frank blood with rising output (leak)
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Delegation quick hits
+
+-   RN only: skin and wound assessment and staging, first dressing assessment, burn assessment, teaching, CIWA scoring, paracentesis assessment, evaluating whether lactulose is working.
+
+-   LPN/LVN: stable patients; routine dressing changes on assessed wounds, scheduled meds (not IV push per most state rules), reinforcing teaching.
+
+-   AP: turning q2h, positioning, incontinence/perineal care, baths, vital signs, I&O, daily weights on stable patients, reporting red skin or changes.
+
+Diet comparison (a common test trap)
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Condition                 Diet
+  ------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------
+  Pressure injury / burns   High protein, high calorie, fluids (pressure injury: 2–3 L)
+
+  Cirrhosis                 High carb, moderate fat, high protein; Na 1–2 g; small frequent meals
+
+  Hepatic encephalopathy    MODERATE protein (not strictly restricted), simple carbs. Pull high-protein foods like legumes
+
+  Hepatitis                 High carb, high calorie; add moderate fat and protein once nausea passes; small frequent meals
+
+  Cholecystitis             Low fat; avoid fried food, butter, fast food
+
+  Acute pancreatitis        NPO 24–48 hrs → enteral (preferred over TPN) → clear liquids → small, frequent, high-carb, high-protein, LOW-fat, bland; NO caffeine or alcohol
+
+  Chronic pancreatitis      Bland, low fat, high protein, moderate carb, small high-calorie meals + enzymes with every meal
+
+  Whipple                   J-tube feeds or TPN; check prealbumin
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Stool and urine color clues
+
+-   Clay-colored stool + dark urine + jaundice + itching = bile isn't reaching the gut (cholecystitis with a duct stone, hepatitis, pancreatic cancer, chronic pancreatitis). Check bilirubin.
+
+-   Steatorrhea (pale, bulky, frothy, foul, floating) = no lipase (chronic pancreatitis) → PERT.
+
+-   Black, tarry stool (melena) or hematemesis = upper GI bleed (varices, ulcers) → emergency.
+
+Medication rapid review
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Drug                                         Used for                                                  Key nursing point
+  -------------------------------------------- --------------------------------------------------------- ---------------------------------------------------------------------------------------------------------
+  Lactulose                                    Hepatic encephalopathy                                    Goal 2–3 soft stools/day + less confusion; watch K+ and dehydration
+
+  Furosemide + spironolactone                  Ascites                                                   Weigh daily, girth, I&O; watch K+ and Na+
+
+  Albumin IV                                   After paracentesis                                        Pulls fluid back into the vessels; prevents hypotension
+
+  Octreotide / vasopressin                     Bleeding varices                                          ↓portal pressure (vasoconstriction)
+
+  Lorazepam                                    Alcohol withdrawal                                        Dose by CIWA score; watch sedation and respirations
+
+  Thiamine + folic acid                        Alcohol use / cirrhosis                                   Prevents Wernicke-Korsakoff; thiamine before glucose
+
+  Tenofovir, adefovir, lamivudine, entecavir   Chronic hep B                                             Kidney function; tenofovir = bone loss/falls; don't stop lamivudine on your own; entecavir = no alcohol
+
+  Sofosbuvir-based combos (hep C)              Chronic hep C                                             Ask about hep B (reactivation); ALT; ledipasvir/sofosbuvir + amiodarone = severe bradycardia
+
+  Tacrolimus, cyclosporine, prednisone         Transplant rejection                                      Infection risk; cyclosporine is nephrotoxic
+
+  PCA morphine / hydromorphone                 Pancreatitis pain                                         Not meperidine; IV, not IM or oral
+
+  Famotidine / pantoprazole                    Pancreatitis, burns (stress ulcers), cirrhosis bleeding   ↓acid
+
+  Pancreatic enzymes (PERT)                    Chronic pancreatitis                                      With every meal and snack; don't crush or chew; fewer, less fatty stools = working
+
+  Diphenhydramine                              Pruritus, urticaria                                       Sedation and fall risk (older adults)
+
+  Acyclovir / valacyclovir / famciclovir       Shingles, herpes                                          Best within 72 hrs of the rash
+
+  Permethrin / ivermectin                      Scabies                                                   Treat contacts; wash linens hot
+
+  Vancomycin / daptomycin                      MRSA                                                      Contact precautions (vanc = an SJS risk per prof)
+
+  Methotrexate (+ folic acid)                  Psoriasis                                                 Liver/marrow toxicity, no alcohol or pregnancy
+
+  Topical retinoids                            Psoriasis                                                 Teratogenic
+
+  H2 blocker/PPI + early enteral feeding       Burns                                                     Prevents Curling (stress) ulcers
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clinical judgment model applied (practice the thinking)
+
+Case: a 58-year-old with alcoholic cirrhosis is now confused, with a flapping tremor.
+
+-   Recognize cues: confusion, asterixis, sweet musty breath, 3 days of constipation, on PRN oxycodone.
+
+-   Analyze cues: ↑ammonia → hepatic encephalopathy, made worse by constipation + an opioid.
+
+-   Prioritize hypotheses: HE (most likely) vs alcohol withdrawal (check the time of the last drink, vitals, CIWA) vs a GI bleed (check stools and Hgb).
+
+-   Generate solutions: lactulose, hold the opioid and notify the provider, check ammonia and K+, safety precautions.
+
+-   Take action: give lactulose, fall and seizure precautions, neuro checks.
+
+-   Evaluate: 2–3 soft stools/day + improved orientation = effective.
+
+Practice NCLEX-style questions (answers below each one)
+
+Cover the answer, pick yours, then check the rationale. Questions 1–5 are skin, 6–11 are liver, 12–16 are biliary and pancreas.
+
+1. A client's Braden score is 10. Which actions should the nurse include? (Select all that apply.) A. Raise the HOB to 45° to prevent aspiration B. Reposition at least every 2 hours using a 30° lateral tilt C. Massage reddened areas over the sacrum D. Float the heels off the bed with a pillow E. Request a dietitian consult F. Place a donut cushion under the coccyx
+
+Answer: B, D, E. A score of 10 means extremely high risk. Keep the HOB at 30° or lower (shear). Never massage red areas or use donut cushions.
+
+2. A client has a shallow, open sacral wound with a pink, moist wound bed and no slough. How should the nurse document it?
+
+Answer: Stage 2 pressure injury (partial thickness, dermis exposed). Fat visible = Stage 3; bone or tendon = Stage 4; covered by eschar = unstageable.
+
+3. A client weighing 80 kg has partial- and full-thickness burns over 40% TBSA. The burn happened at 0800. How much fluid should be infused by 1600?
+
+Answer: 6,400 mL. 4 × 80 × 40 = 12,800 mL for 24 hrs. Half (6,400 mL) goes in the first 8 hrs from the time of the burn. The other 6,400 mL runs over the next 16 hrs.
+
+4. A client rescued from a house fire has soot around the nares and a hoarse voice. The nurse previously heard wheezes, which are now absent. What is the priority?
+
+Answer: prepare for immediate intubation. Disappearing wheezes with an inhalation injury = the airway is closing, not improving.
+
+5. A client on carbamazepine reports burning eyes and a new blistering rash. What is the nurse's FIRST action?
+
+Answer: hold (stop) the carbamazepine and notify the provider. Suspect SJS/TEN.
+
+6. Which assessment findings does the nurse expect in a client with hepatic encephalopathy? (Select all that apply.) A. Asterixis B. Sweet, musty breath odor C. Sleep pattern changes D. Bradycardia with hypertension E. Personality changes
+
+Answer: A, B, C, E. D is not a finding of hepatic encephalopathy.
+
+7. A client taking lactulose has had 2 soft stools today and is now oriented ×3. How does the nurse interpret this?
+
+Answer: the medication is effective. The goal is 2–3 soft stools/day and less confusion. No change is needed.
+
+8. Which factor could worsen hepatic encephalopathy? (Select all that apply.) A. GI bleeding B. Constipation C. Hypokalemia D. Opioid analgesics E. Infection
+
+Answer: ALL of them (plus a high-protein diet, hypovolemia and diuretics).
+
+9. The nurse is preparing a client for paracentesis. Which action comes FIRST?
+
+Answer: have the client void. This keeps the bladder from being punctured. Then weigh the client, take vital signs and position them sitting up. After the procedure, expect weight down and be ready to give IV albumin.
+
+10. A client with cirrhosis vomits bright red blood. HR is 124 and BP 84/50. Which actions are priorities? (Select all that apply.) A. Protect the airway (position upright or on the side, suction) B. Start 2 large-bore IVs C. Prepare for octreotide D. Encourage oral fluids E. Prepare for an endoscopy with banding
+
+Answer: A, B, C, E. Bleeding varices are an emergency. The client should be NPO.
+
+11. A client is starting ledipasvir/sofosbuvir. Which home medication should the nurse report to the provider?
+
+Answer: amiodarone. The combination causes severe symptomatic bradycardia. Also ask about any history of hepatitis B, because these drugs can reactivate it.
+
+12. A client reports RUQ pain radiating to the right shoulder after eating fried chicken. Which diagnostic test does the nurse anticipate first?
+
+Answer: abdominal ultrasound. Suspect cholecystitis.
+
+13. A client with acute pancreatitis asks why they can't eat. What is the best response?
+
+Answer: "Not eating rests the pancreas. Food stimulates it to release enzymes that are damaging the tissue and causing your pain."
+
+14. A client with acute pancreatitis has these findings. Which needs immediate follow-up? A. Lipase elevated B. Glucose 150 mg/dL C. Crackles in the left base with SpO2 89% D. Pain 6/10 on PCA
+
+Answer: C. Respiratory complications (pleural effusion, ARDS) come first.
+
+15. Which statement by a client prescribed pancrelipase shows understanding? A. "I'll take it once every morning." B. "I'll crush the capsule into applesauce." C. "I'll take it with every meal and snack." D. "I'll know it works if my stools become larger."
+
+Answer: C. Don't crush; it's working when stools are fewer and less fatty.
+
+16. On day 8 after a Whipple procedure, a client's JP drain output increases and the drainage is clear and colorless. What is the nurse's priority action?
+
+Answer: notify the surgeon. This suggests an anastomosis leak (most occur on days 7–10). Keep the client in semi-Fowler's and monitor vital signs.
+
+Last-night checklist
+
+-   ☐ I can stage a pressure injury from a description
+
+-   ☐ I can do a Parkland calculation and split it 8/16 hrs from the time of the burn
+
+-   ☐ I know the burn priority order and the airway red flags
+
+-   ☐ I can explain why albumin goes with paracentesis and what lactulose's goal is
+
+-   ☐ I know the hep A to E transmission routes and which ones have vaccines
+
+-   ☐ I know the 4 things that make HE worse plus the drugs to avoid
+
+-   ☐ I know the pancreatitis pain position, NPO rationale, PCA choice, labs and RR red flag
+
+-   ☐ I can teach PERT (every meal, no crushing, fewer and less fatty stools)
+
+-   ☐ I know what Whipple drainage should look like vs a leak
+
+You've got this. Finish strong!

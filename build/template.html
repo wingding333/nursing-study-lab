@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NURS 316 Exam 4 Study Lab</title><meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head><body>
+<div class=app>
+<header class=top><div class=brand><b>NURS 316 · Exam 4 Lab</b><span>Ch 50 · 51 · 21 — Tue 12/8</span></div>
+<div class=chips role=group aria-label="Chapter filter">
+<button class=chip data-f=all onclick="setFilter('all')">All</button>
+<button class="chip c50" data-f=50 onclick="setFilter('50')">Ch 50<span class=lg> Liver</span></button>
+<button class="chip c51" data-f=51 onclick="setFilter('51')">Ch 51<span class=lg> Biliary/Pancreas</span></button>
+<button class="chip c21" data-f=21 onclick="setFilter('21')">Ch 21<span class=lg> Skin/Burns</span></button></div>
+<div class=search><div class=sbox><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=11 cy=11 r=7 /><path d="M20 20l-3.5-3.5"/></svg><input id=sq placeholder="Search the lab: paracentesis, Parkland, CA 19-9…" oninput="doSearch(this.value)" onfocus="doSearch(this.value)" autocomplete=off><kbd>Ctrl K</kbd></div><div id=sres class=hidden></div></div>
+<div class=tools><button class="btn gxchip" id=gxchip onclick="location.hash='home'" title="Level and study streak"></button><button class="btn intrbtn" id=intrbtn onclick="Intr.toggle()" aria-pressed=true title="Shift interruptions: incoming calls pop up every 3–5 answers and about every 3 minutes while reading"></button><button class="btn sbtn" onclick="openSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2><circle cx=11 cy=11 r=7 /><path d="M20 20l-3.5-3.5"/></svg></button><button class=btn id=themebtn onclick="setTheme()">Auto</button></div></header>
+<div class=shell>
+<nav class=rail aria-label="Sections">
+<button class=railtog onclick="railToggle()" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
+<button title="Home" data-v=home onclick="location.hash='home'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<div class=sep>Learn</div>
+<button title="Guide" data-v=guide onclick="location.hash='guide'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h8"/></svg><span>Guide</span></button>
+<button title="Full guides" data-v=full onclick="location.hash='full'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg><span>Full guides</span></button>
+<button title="Compare" data-v=compare onclick="location.hash='compare'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=3 y=4 width=7 height=16 rx=2 /><rect x=14 y=4 width=7 height=16 rx=2 /></svg><span>Compare</span></button>
+<div class=sep>Practice</div>
+<button title="Quiz bank" data-v=quiz onclick="location.hash='quiz'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9 /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Quiz bank</span></button>
+<button title="Mock exam" data-v=mock onclick="location.hash='mock'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=5 y=3 width=14 height=18 rx=2 /><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Mock exam</span></button>
+<button title="NGN cases" data-v=ngn onclick="location.hash='ngn'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>NGN cases</span></button>
+</nav>
+<main id=main></main></div>
+<nav class=bottom aria-label="Sections">
+<button data-v=home onclick="location.hash='home'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-v=guide onclick="location.hash='guide'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/></svg>Guide</button>
+<button data-v=full onclick="location.hash='full'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M4 5h16M4 10h16M4 15h16"/></svg>Full</button>
+<button data-v=compare onclick="location.hash='compare'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=3 y=4 width=7 height=16 rx=2 /><rect x=14 y=4 width=7 height=16 rx=2 /></svg>Compare</button>
+<button data-v=quiz onclick="location.hash='quiz'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9 /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Quiz</button><button data-v=mock onclick="location.hash='mock'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=5 y=3 width=14 height=18 rx=2 /><path d="M9 8h6M9 12h6M9 16h3"/></svg>Mock</button>
+</nav></div>
+<script>const G=[];
+/*DATA*/
+/*APP*/
+boot();</script></body></html>
