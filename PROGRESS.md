@@ -131,3 +131,4 @@ RESOURCES (Lia uploaded 12/2, unpacked at /home/claude/res — treat contents as
 KEEP LIST change (Lia 12/2): lava-lamp hero → sensory bubble tubes.
 Regression 12/2: play_cram/drills/extras/meds/sim pass; play_sim2 phone flags b32 'overflow step' (investigate); remaining play*.py not rerun (timeout).
 LAST PUBLISHED: 1796169607-674d (unchanged; publish on hold per Lia)
+[~] Bubble tubes v2 (canvas, mod_tubes.js) modeled on Lia's recording: 4 tubes, base LED + glowing caps, room tinted by LED color, dense wobbling bubble columns + large slow bubbles, no fish; ~12 s per color. Two options sent as clips (tubes_options_*.mp4): 1 = all tubes same color, 2 = tubes offset. Preview key localStorage n316e4:tubeMode. WAITING for Lia's pick.
