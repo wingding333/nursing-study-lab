@@ -1,0 +1,44 @@
+{
+  "id": "nurs316-exam4",
+  "course": "nurs316",
+  "title": "NURS 316 Exam 4 — Liver, Biliary/Pancreas, Skin/Burns",
+  "date": "2026-12-08",
+  "chapters": [
+    { "id": "ch50", "title": "Ch 50 — Liver" },
+    { "id": "ch51", "title": "Ch 51 — Biliary & Pancreas" },
+    { "id": "ch21", "title": "Ch 21 — Skin & Burns" }
+  ],
+  "topics": [
+    { "id": "t-cirrhosis", "chapter": "ch50", "blueprintFocus": "Recognize decompensated cirrhosis complications and priority actions" },
+    { "id": "t-hepatitis", "chapter": "ch50", "blueprintFocus": "Differentiate viral hepatitis types, transmission, and prevention" },
+    { "id": "t-pancreatitis", "chapter": "ch51", "blueprintFocus": "Identify acute pancreatitis cues, labs, and complications" },
+    { "id": "t-burns-resus", "chapter": "ch21", "blueprintFocus": "Calculate Parkland fluids and evaluate resuscitation adequacy" }
+  ],
+  "pools": {
+    "QB": [
+      {
+        "id": "qb50-sample",
+        "topic": "t-cirrhosis",
+        "fx": "asterixis is an early cue of hepatic encephalopathy",
+        "stem": "A client with cirrhosis has new-onset confusion and a flapping tremor of the hands when the wrists are extended. Which finding should the nurse document as an early sign of hepatic encephalopathy?",
+        "options": ["Asterixis", "Spider angiomata", "Palmar erythema", "Caput medusae"],
+        "answer": 0,
+        "rationale": "Asterixis (flapping tremor) reflects rising ammonia and is an early, reversible cue of encephalopathy. The others are chronic liver-disease signs, not markers of acute mental-status change.",
+        "cite": "Std"
+      }
+    ],
+    "NGN": [
+      {
+        "id": "ng-burns-sample",
+        "topic": "t-burns-resus",
+        "fx": "Parkland gives half the 24h volume in the first 8h from time of injury",
+        "stem": "An adult with 40% TBSA burns weighing 70 kg is started on Parkland formula resuscitation at the time of injury. How many milliliters should be infused in the first 8 hours?",
+        "options": ["2800 mL", "5600 mL", "11200 mL", "1400 mL"],
+        "answer": 1,
+        "rationale": "Parkland = 4 mL x 70 kg x 40 = 11,200 mL/24h; half (5,600 mL) is given in the first 8 h from the time of the burn.",
+        "cite": "Std"
+      }
+    ]
+  },
+  "_note": "Seed sample. Full pools live in build/*.js; scripts/import-lab-pools.mjs converts them to this schema."
+}

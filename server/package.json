@@ -1,0 +1,16 @@
+{
+  "name": "exam-content-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable store-and-serve API for study-lab exam content. New exam = new data file.",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "validate": "node scripts/validate-all.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
