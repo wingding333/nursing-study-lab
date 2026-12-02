@@ -73,7 +73,7 @@ async def main():
                 print(n,did,'blur',nbl,'left',left,'learned',learned,'recall kinds',''.join(x[0] for x in kinds),'rb',rb,'chal items',len(kinds2),set(kinds2),'cb',cb,'timeout-misses',to,'mastery',m)
             await pg.evaluate("location.hash='drills'");await pg.wait_for_timeout(150);await pg.screenshot(path=SH+f'drills_list_after_{n}.png',full_page=True)
             # BURN MATH
-            await pg.evaluate("location.hash='drill-burnmath'");await pg.wait_for_timeout(150)
+            await pg.evaluate("location.hash='drill-burnmath'");await pg.wait_for_timeout(150);await pg.evaluate("BM_SCORED=false")
             bad=[];stats=[]
             # default: unscored worked examples
             for tab in ['nines','park','both']:

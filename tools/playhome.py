@@ -12,6 +12,7 @@ async def main():
         for w,sch in ((1280,'light'),(390,'dark')):
             pg=await b.new_page(viewport={'width':w,'height':900},color_scheme=sch);errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
+            await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(400)
             t1=await pg.evaluate("document.querySelector('#al-txt').textContent");await pg.click('.al-nav .btn:nth-child(2)');t2=await pg.evaluate("document.querySelector('#al-txt').textContent")
