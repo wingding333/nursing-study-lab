@@ -1,7 +1,7 @@
 /* Quiz bank Ch 51, part B (#21–#27). */
 QB.push(
 /* ---------- #21 Pancreatic insufficiency ---------- */
-{id:'qb51-22',tp:'b21',fmt:'mc',
+{id:'qb51-22',tp:'b21',fmt:'mc',fx:'Steatorrhea: pale, bulky, frothy, very foul stools with visible fat',
 stem:`<p>Mr. Halloran, 56, has chronic calcifying pancreatitis from long-term alcohol use. He asks the nurse what his "fatty stools" will look like so he knows what to report.</p><p>Which description should the nurse give?</p>`,
 o:[["Pale, bulky and frothy, with a very foul odor and visible fat",1,"Steatorrhea stools are pale, bulky, frothy, offensive-smelling, with visible fat. Colonic bacteria acting on unabsorbed lipids cause the odor."],
 ["Black, sticky and tarry, with a strong metallic smell",0,"That describes melena from upper GI bleeding."],
@@ -9,12 +9,12 @@ o:[["Pale, bulky and frothy, with a very foul odor and visible fat",1,"Steatorrh
 ["Green, watery and streaked with clear mucus",0,"That suggests rapid transit or infection."]],
 st:"Steatorrhea = fat you can see and smell.",src:"Ch 51 S48"},
 
-{id:'qb51-23',tp:'b21',fmt:'sata',
+{id:'qb51-23',tp:'b21',fmt:'sata',fx:'Chronic pancreatitis: continuous burning pain, steatorrhea, weight loss, diabetes (polyuria, polydipsia)',
 stem:`<p>Ms. Bjornsdottir, 61, has chronic pancreatitis with pancreatic insufficiency.</p><p>Which findings are consistent with her diagnosis? <b>Select all that apply.</b></p>`,
 o:[["Continuous burning, gnawing abdominal pain",1,"Intense, continuous burning or gnawing pain is the major symptom."],["Steatorrhea",1,"Exocrine loss means fat malabsorption."],["Unintended weight loss",1,"Malabsorption causes weight loss."],["Polyuria and polydipsia",1,"Endocrine loss means diabetes."],["A palpable left upper quadrant mass",1,"Possible when a pseudocyst or abscess is present."],["Melena",0,"Not a listed feature."],["Abdominal tenderness more intense than in acute pancreatitis",0,"Tenderness is <b>less</b> intense in chronic than in acute pancreatitis."]],
 st:"Chronic = exocrine (fat, weight) + endocrine (diabetes) losses.",src:"Ch 51 S44, S48–52"},
 
-{id:'qb51-24',tp:'b21',fmt:'mc',
+{id:'qb51-24',tp:'b21',fmt:'mc',fx:'Polyuria, polydipsia and hyperglycemia in chronic pancreatitis = endocrine loss causing diabetes',
 stem:`<p>Mr. Oyelowo, 64, has chronic pancreatitis. He reports being thirsty all the time and urinating often. Fasting glucose is 248 mg/dL (74 to 106 mg/dL).</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Loss of pancreatic endocrine function causing diabetes mellitus",1,"Destroyed islet tissue means less insulin. The slide answers its own critical-thinking question: diabetes."],
 ["Steroid-induced hyperglycemia from pancreatic enzymes",0,"Pancreatic enzymes aren't steroids and don't raise glucose."],
@@ -23,7 +23,7 @@ o:[["Loss of pancreatic endocrine function causing diabetes mellitus",1,"Destroy
 st:"3 P's in chronic pancreatitis means endocrine failure.",src:"Ch 51 S44, S49–50"},
 
 /* ---------- #22 Lab values ---------- */
-{id:'qb51-25',tp:'b22',fmt:'mx',
+{id:'qb51-25',tp:'b22',fmt:'mx',fx:'Read amylase and lipase against given ranges together; pancreatitis can raise WBC and glucose, lower calcium',
 stem:`<p>Mr. Gutierrez, 47, is admitted with abdominal pain. Using this lab's reference ranges (amylase 23 to 85 U/L, lipase 0 to 160 U/L, NCLEX ranges otherwise), the nurse reviews his results.</p><p>For each result, specify its status.</p>`,
 cols:['Within range','Above range','Below range'],rowHead:'Result',
 rows:[["Amylase 212 U/L",1,"Above the slide's 23–85 U/L; supports pancreatitis."],
@@ -33,7 +33,7 @@ rows:[["Amylase 212 U/L",1,"Above the slide's 23–85 U/L; supports pancreatitis
 ["Calcium 7.6 mg/dL",2,"<b class=std>Std</b> Below 9.0–10.5 mg/dL; fat necrosis binds calcium."]],
 st:"Apply the exact ranges given. Your professor's rule: always read amylase and lipase together.",src:"Ch 51 S33, S79 (ranges per Lia)"},
 
-{id:'qb51-26',tp:'b22',fmt:'mc',
+{id:'qb51-26',tp:'b22',fmt:'mc',fx:'Falling amylase and lipase toward range indicate improving pancreatitis',
 stem:`<p>Ms. Lefebvre, 52, is on day 4 of treatment for acute pancreatitis.</p><p>Which trend best indicates her condition is improving?</p>`,
 o:[["Amylase and lipase are both falling toward range",1,"Amylase and lipase are \"usually the keys to subsiding of symptoms too.\" Falling values track recovery."],
 ["WBC rising from 11,000 to 14,500/mm³ over two days",0,"A rising WBC suggests worsening inflammation or infection."],
@@ -41,7 +41,7 @@ o:[["Amylase and lipase are both falling toward range",1,"Amylase and lipase are
 ["Hematocrit rising from 42% to 51% since admission",0,"<b class=std>Std</b> A rising Hct suggests hemoconcentration from fluid loss into tissues."]],
 st:"The enzymes that confirm the diagnosis also track its resolution.",src:"Ch 51 S33"},
 
-{id:'qb51-27',tp:'b22',fmt:'mc',
+{id:'qb51-27',tp:'b22',fmt:'mc',fx:'In pancreatitis, hypotension with oliguria (shock) outranks expected lab abnormalities',
 stem:`<p>Mr. Andersson, 59, has acute pancreatitis. The nurse reviews his 1400 data.</p><p>Which finding requires immediate follow-up?</p>`,
 o:[["BP 86/50 mm Hg with urine output 15 mL/hr",1,"Hypotension with oliguria signals hypovolemic shock and early AKI, both listed complications. Perfusion is failing."],
 ["Lipase 920 U/L (0 to 160 U/L)",0,"Elevated lipase is expected; the trend matters more than one value."],
@@ -50,7 +50,7 @@ o:[["BP 86/50 mm Hg with urine output 15 mL/hr",1,"Hypotension with oliguria sig
 st:"Expected lab abnormalities rank below signs of failing perfusion.",src:"Ch 51 S35"},
 
 /* ---------- #23 PERT ---------- */
-{id:'qb51-28',tp:'b23',fmt:'mc',
+{id:'qb51-28',tp:'b23',fmt:'mc',fx:'Pancrelipase is taken with every meal and snack, never skipped',
 stem:`<p>Ms. Moreau, 57, has chronic pancreatitis and was prescribed pancrelipase delayed-release capsules.</p><p>Which statement indicates a need for further teaching?</p>`,
 o:[["\"I can skip a dose when I'm only having a snack.\"",1,"Enzymes are taken with <b>all meals and snacks</b>; any food with fat needs enzymes."],
 ["\"I'll swallow the capsule whole without chewing it.\"",0,"Correct: don't chew or crush delayed-release forms."],
@@ -58,7 +58,7 @@ o:[["\"I can skip a dose when I'm only having a snack.\"",1,"Enzymes are taken w
 ["\"My stools should become less greasy if this works.\"",0,"Correct: effective therapy means less frequent, less fatty stools."]],
 st:"'Further teaching' = find the false statement.",src:"Ch 51 S45–46, S55"},
 
-{id:'qb51-29',tp:'b23',fmt:'mx',
+{id:'qb51-29',tp:'b23',fmt:'mx',fx:'Pancreatic enzyme therapy works when stools decrease and lose fat and weight increases',
 stem:`<p>Mr. Takeda, 62, started pancreatic enzyme replacement 2 weeks ago.</p><p>For each finding, specify whether it shows therapy is <b>effective</b> or <b>not effective</b>.</p>`,
 cols:['Effective','Not effective'],rowHead:'Finding',
 rows:[["Stools decreased from 6 greasy stools/day to 2 formed stools/day",0,"Less frequent, less fatty stools mean it's working."],
@@ -67,7 +67,7 @@ rows:[["Stools decreased from 6 greasy stools/day to 2 formed stools/day",0,"Les
 ["Bulky, foul stools continue after each meal",1,"Unchanged steatorrhea; the dose or timing may need adjustment."]],
 st:"Effectiveness is measured in the stool chart.",src:"Ch 51 S46"},
 
-{id:'qb51-30',tp:'b23',fmt:'cloze',
+{id:'qb51-30',tp:'b23',fmt:'cloze',fx:'Pancrelipase: with each meal and snack, swallowed whole; effectiveness judged by stool fat/frequency',
 stem:`<p>A nurse is administering pancrelipase to Ms. Varga-Lee, 66, who has pancreatic insufficiency.</p>`,
 s:'The nurse gives the enzymes {0} and evaluates effectiveness by {1}.',
 b:[[["with each meal and snack, swallowed whole",1,"Take with all meals and snacks; don't chew or crush."],["once daily at bedtime, crushed in applesauce",0,"Wrong timing and crushing destroys the delayed-release coating."],["only when stools are greasy",0,"Enzymes are scheduled with food, not PRN."]],
@@ -75,12 +75,12 @@ b:[[["with each meal and snack, swallowed whole",1,"Take with all meals and snac
 st:"PERT: with food, whole, judged by stools.",src:"Ch 51 S45–46"},
 
 /* ---------- #24 Pancreatic cancer ---------- */
-{id:'qb51-31',tp:'b24',fmt:'sata',
+{id:'qb51-31',tp:'b24',fmt:'sata',fx:'Pancreatic cancer clues: dull pain to back, new-onset diabetes, obstruction signs, DVT, taste change',
 stem:`<p>Mr. Vasquez, 71, a former smoker, reports losing 9 kg in 2 months "without really trying."</p><p>Which additional findings would increase the nurse's suspicion of pancreatic cancer? <b>Select all that apply.</b></p>`,
 o:[["Dull abdominal pain that radiates to his back",1,"Vague, dull, nonspecific pain radiating to the back is listed."],["New-onset diabetes",1,"Glucose intolerance or new-onset DM is listed."],["Clay-colored stools and dark urine",1,"Obstruction of the bile duct by a pancreatic head tumor."],["Pain and swelling in the left calf",1,"Thrombophlebitis/VTE is common because the tumor causes a hypercoagulable state."],["Food tasting metallic or rancid",1,"The professor's clinical note: \"food tastes like metal… rancid.\""],["Sudden, severe RUQ pain after a fatty meal",0,"This points to biliary colic or cholecystitis."],["Weight gain with edema",0,"Unexplained weight loss is the cancer cue."]],
 st:"Pancreatic cancer = vague, slow, systemic: weight loss, new DM, clots, obstruction signs.",src:"Ch 51 S58, S61–63"},
 
-{id:'qb51-32',tp:'b24',fmt:'mc',
+{id:'qb51-32',tp:'b24',fmt:'mc',fx:'Pancreatic cancer is hypercoagulable: a warm, swollen, tender calf (DVT) is the priority',
 stem:`<p>Ms. Grant, 68, has metastatic pancreatic cancer and is receiving palliative chemotherapy. The nurse reviews today's assessment.</p><p>Which finding is the priority to report?</p>`,
 o:[["Right calf warm, swollen and tender to touch",1,"VTE is a common complication of pancreatic cancer. A swollen, warm, tender calf suggests DVT, which can progress to PE."],
 ["Fatigue that is worse in the afternoon",0,"Expected with cancer and chemotherapy."],
@@ -88,7 +88,7 @@ o:[["Right calf warm, swollen and tender to touch",1,"VTE is a common complicati
 ["Weight down 1 kg in a week",0,"Expected and addressed, but not the acute safety threat."]],
 st:"In pancreatic cancer, a clot is the acute threat to catch.",src:"Ch 51 S58, S62"},
 
-{id:'qb51-33',tp:'b24',fmt:'mc',
+{id:'qb51-33',tp:'b24',fmt:'mc',fx:'Pancreatic cancer weight loss despite intake: tumor hypermetabolism',
 stem:`<p>Mr. Lambert's daughter asks why her father keeps losing weight even though he is eating about the same amount as before his pancreatic cancer diagnosis.</p><p>Which explanation is accurate?</p>`,
 o:[["The tumor burns calories faster than he can take them in",1,"Cancer cells use more nutrient energy (glucose, proteins) and don't die normally, speeding metabolism. The bigger the tumor, the greater the demand (slide 64)."],
 ["He is probably eating less than he reports to his family",0,"This dismisses a real mechanism the slide explains."],
@@ -97,7 +97,7 @@ o:[["The tumor burns calories faster than he can take them in",1,"Cancer cells u
 st:"Use the professor's 'ask WHY' mechanism: hypermetabolic tumor.",src:"Ch 51 S63–64"},
 
 /* ---------- #25 Labs/diagnosis pancreatic cancer ---------- */
-{id:'qb51-34',tp:'b25',fmt:'mx',
+{id:'qb51-34',tp:'b25',fmt:'mx',fx:'Pancreatic cancer tests: EUS gold standard; CEA early clue; CA 19-9 monitors diagnosis, spread or recurrence',
 stem:`<p>A nurse is preparing teaching about tests for suspected pancreatic cancer.</p><p>For each test, specify its main purpose on the slides.</p>`,
 cols:['Gold standard for detecting the tumor','May give early information that tumor cells are present','Monitors a proven diagnosis and spread or recurrence','Alternative to ERCP with biliary drain placement'],rowHead:'Test',
 rows:[["Endoscopic ultrasonography (EUS)",0,"EUS is now considered the gold standard for tumor detection and diagnosis."],
@@ -106,7 +106,7 @@ rows:[["Endoscopic ultrasonography (EUS)",0,"EUS is now considered the gold stan
 ["Percutaneous transhepatic cholangiography (PTC)",3,"An alternative to ERCP that allows placement of a percutaneous transhepatic biliary drain."]],
 st:"Each test has one signature job on the slide.",src:"Ch 51 S65–66"},
 
-{id:'qb51-35',tp:'b25',fmt:'mc',
+{id:'qb51-35',tp:'b25',fmt:'mc',fx:'CA 19-9 monitors a known pancreatic cancer; it does not diagnose it',
 stem:`<p>Mr. Novotny, 66, has abdominal pain and jaundice. He asks the nurse, "Will the CA 19-9 blood test tell me if I have pancreatic cancer?"</p><p>Which response is accurate?</p>`,
 o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 monitors a proven diagnosis and surveils for spread or recurrence."],
 ["\"Yes, a high CA 19-9 confirms the diagnosis on its own.\"",0,"No single marker confirms the diagnosis; EUS is the gold standard."],
@@ -114,13 +114,13 @@ o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 
 ["\"It's used to decide which chemotherapy drugs you'll receive.\"",0,"That isn't its stated purpose."]],
 st:"Diagnosis vs monitoring: CA 19-9 is for monitoring.",src:"Ch 51 S65"},
 
-{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Bilirubin and ALP rise from bile-duct obstruction, so they fall when drainage is restored; CEA/CA 19-9 track the tumor',
+{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Bilirubin and ALP rise with bile-duct obstruction and fall once drainage is restored',
 stem:`<p>Ms. Ruiz-Ortega, 69, has a tumor in the head of the pancreas blocking the common bile duct. Three days ago a biliary drain was placed.</p><p>Which lab trend best shows that bile is draining again?</p>`,
 o:[["Bilirubin 9.8 → 4.1 mg/dL; alkaline phosphatase 610 → 380 U/L",1,"Both rose because the duct was blocked (S65). Falling values show bile is flowing."],["CEA 14 → 13 ng/mL; CA 19-9 still above the normal range",0,"Tumor markers reflect the cancer, not duct patency (S65–66)."],["Amylase 310 → 290 U/L; lipase 420 → 400 U/L over 3 days",0,"Pancreatic enzymes reflect the pancreas, not bile flow."],["Albumin 3.0 → 3.1 g/dL; INR unchanged at 1.1 since placement",0,"Synthetic liver labs don't show relief of obstruction."]],
 st:"Obstruction labs go down when the block is bypassed.",src:"Ch 51 S65"},
 
 /* ---------- #26 NG tube maintenance ---------- */
-{id:'qb51-37',tp:'b26',fmt:'mc',
+{id:'qb51-37',tp:'b26',fmt:'mc',fx:'NG with no output and rising distention: check connections and placement, flush per order',
 stem:`<p>Mr. O'Shea, 70, is 1 day post-Whipple with an NG tube to low continuous suction. There has been no drainage for 2 hours. His abdomen is more distended and he is nauseated.</p><p>Which action should the nurse take?</p>`,
 o:[["Check connections and placement, then flush per order and check return",1,"No drainage means the tube may be blocked. The slide says: no drainage → flush/irrigate per order, with return. Then confirm placement."],
 ["Increase the suction to high continuous to pull out more fluid",0,"High continuous suction can damage the mucosa and the fresh anastomosis; the slide specifies low continuous or high intermittent."],
@@ -128,12 +128,12 @@ o:[["Check connections and placement, then flush per order and check return",1,"
 ["Clamp the tube for an hour and give the PRN antiemetic",0,"Clamping worsens distention."]],
 st:"No output plus distention: troubleshoot patency first.",src:"Ch 51 S70–71"},
 
-{id:'qb51-38',tp:'b26',fmt:'sata',
+{id:'qb51-38',tp:'b26',fmt:'sata',fx:'NG decompression care: HOB 30 or higher, record output, pH placement check, secure, correct suction',
 stem:`<p>Ms. Petrović, 63, has an NG tube for gastric decompression after pancreatic surgery.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Keep the head of the bed at 30° or higher",1,"The slide: at least 30°, and ignore the picture with the HOB flat."],["Measure and record NG output",1,"Output is measured; she may need fluid replacement based on it."],["Check aspirate pH to confirm gastric placement",1,"The slide lists checking pH."],["Secure the tube to the client",1,"Keep it attached and secured."],["Use low continuous or high intermittent suction",1,"These are the slide's suction settings."],["Keep her flat to reduce suture tension",0,"Semi-Fowler's reduces tension and supports lung expansion."],["Replace NG losses only if output exceeds 2 L",0,"Replacement is based on measured output and the provider's order, not a fixed 2 L threshold."]],
 st:"NG care: position, patency, placement, output, secure.",src:"Ch 51 S70–71"},
 
-{id:'qb51-39',tp:'b26',fmt:'mc',
+{id:'qb51-39',tp:'b26',fmt:'mc',fx:'Displaced NG after Whipple/pancreatic surgery: secure in place and notify surgeon; never reinsert or advance',
 stem:`<p>The NG tube of Mr. Kowalski, 72, post-Whipple day 2, appears to have pulled out about 8 cm.</p><p>Which action should the nurse take?</p>`,
 o:[["Secure the tube where it is and notify the surgeon",1,"<b class=std>Std</b> After a Whipple, the NG passes near fresh anastomoses. Blind repositioning risks injury, so the surgeon decides."],
 ["Push the tube back in to the original mark",0,"Blind advancement risks perforating the gastrojejunostomy."],
@@ -142,17 +142,17 @@ o:[["Secure the tube where it is and notify the surgeon",1,"<b class=std>Std</b>
 st:"After gastric/pancreatic surgery, NG position is the surgeon's call.",src:"Ch 51 S70–71 (Std)"},
 
 /* ---------- #27 Whipple ---------- */
-{id:'qb51-40',tp:'b27',fmt:'hl',
+{id:'qb51-40',tp:'b27',fmt:'hl',fx:'Post-Whipple red flags: clear bile-tinged drain fluid (leak), rising output, fever with pain, hyperglycemia',
 stem:`<p>Ms. Harrington, 64, is on post-operative day 8 after a Whipple procedure.</p><p><b>Click to highlight the findings that require immediate follow-up.</b></p>`,
 p:["0800: Semi-Fowler's. JP drainage changed from serosanguineous to",["clear, colorless and bile-tinged",1,"Clear, colorless, bile-tinged drainage suggests an anastomotic leak; most disruptions occur on days 7–10."],", output",["increased from 60 mL to 240 mL over 8 hours",1,"Rising output with that character signals a leak."],". Incision edges",["approximated, no redness",0,"A healing incision."],". NG output 150 mL/8 hr, green. Glucose",["212 mg/dL",1,"<b class=std>Std</b> Unstable diabetes is a listed complication; a value well above 74–106 mg/dL needs treatment."],". BP 124/76 mm Hg, HR 88/min. Bowel sounds",["hypoactive in all quadrants",0,"Hypoactive bowel sounds can be expected early after major abdominal surgery; trend them."],". Reports",["severe new abdominal pain with T 38.6 °C (101.5 °F)",1,"Fever with severe pain is the slide's cue for intra-abdominal abscess."],"."],
 st:"Whipple red flags: drainage character, output trend, fever with pain, glucose.",src:"Ch 51 S70, S74"},
 
-{id:'qb51-41',tp:'b27',fmt:'sata',
+{id:'qb51-41',tp:'b27',fmt:'sata',fx:'Post-Whipple monitoring: glucose, perfusion/LOC, wound infection, bowel function, fever with severe pain',
 stem:`<p>Mr. Lindahl, 66, is 2 days post-Whipple.</p><p>Which assessments are priorities in the post-operative plan? <b>Select all that apply.</b></p>`,
 o:[["Frequent blood glucose checks",1,"Diabetes: check blood glucose often."],["Pulse, BP, skin color and LOC",1,"These detect hemorrhage."],["Temperature and wound redness or induration",1,"These detect wound infection."],["Bowel sounds and stools",1,"These detect bowel obstruction."],["Temperature plus reports of severe pain",1,"These detect intra-abdominal abscess."],["Daily serum ammonia",0,"Not a listed Whipple parameter."],["Visual acuity",0,"Not related to Whipple complications."]],
 st:"Use slide 74's 'monitor for' list as the answer key.",src:"Ch 51 S74"},
 
-{id:'qb51-42',tp:'b27',fmt:'mx',
+{id:'qb51-42',tp:'b27',fmt:'mx',fx:'Whipple removes pancreatic head, duodenum, part of jejunum, gallbladder, part/all of stomach',
 stem:`<p>Mrs. Ito, 61, asks what will be removed in her Whipple procedure for cancer of the head of the pancreas.</p><p>For each structure, specify whether it is removed.</p>`,
 cols:['Removed','Not removed'],rowHead:'Structure',
 rows:[["Head of the pancreas",0,"The proximal head of the pancreas is removed."],["Duodenum",0,"Removed."],["A portion of the jejunum",0,"Removed."],["Gallbladder",0,"Removed."],["Part or all of the stomach",0,"Partial or total gastrectomy is part of the procedure."],["The liver",1,"The liver isn't removed; the common bile duct is anastomosed to the jejunum."],["Both kidneys",1,"Not involved."]],

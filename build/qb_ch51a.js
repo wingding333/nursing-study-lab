@@ -1,7 +1,7 @@
 /* Quiz bank Ch 51, part A (#14–#20). */
 QB.push(
 /* ---------- #14 Cholecystitis S/S ---------- */
-{id:'qb51-01',tp:'b14',fmt:'sata',
+{id:'qb51-01',tp:'b14',fmt:'sata',fx:'Acute cholecystitis: pain to right scapula after fatty meal, belching/flatulence, Murphy sign, fever',
 stem:`<p>Ms. Arroyo, 46, comes to urgent care 2 hours after eating fried fish. She is holding her right side and rates her pain 8/10.</p><p>Which findings are consistent with acute cholecystitis? <b>Select all that apply.</b></p>`,
 o:[["Pain that radiates to the right scapula",1,"Cholecystitis pain radiates to the right shoulder or scapula."],
 ["Pain that started after a high-fat meal",1,"A high-fat or high-volume meal is the classic trigger."],
@@ -13,7 +13,7 @@ o:[["Pain that radiates to the right scapula",1,"Cholecystitis pain radiates to 
 ["Coffee-ground emesis",0,"Coffee-ground emesis signals upper GI bleeding, not gallbladder inflammation."]],
 st:"Anchor on radiation side: right shoulder means gallbladder, back or left flank means pancreas.",src:"Ch 51 S13–16"},
 
-{id:'qb51-02',tp:'b14',fmt:'mc',
+{id:'qb51-02',tp:'b14',fmt:'mc',fx:'Cholecystitis risk: female, obesity, multiparity, rapid weight loss, age over 40',
 stem:`<p>A nurse in a primary care clinic reviews four clients' histories.</p><p>Which client has the greatest risk for cholecystitis?</p>`,
 o:[["A 44-year-old female, BMI 36, with three pregnancies who lost 18 kg in 3 months after gastric bypass",1,"She has female, forty, fat, fertile, plus <b>gastric bypass</b> and <b>rapid weight loss</b>, both separately listed risk factors."],
 ["A 26-year-old male marathon runner with a BMI of 21 who eats a typical mixed diet and has no family history",0,"He has none of the listed risk factors."],
@@ -21,7 +21,7 @@ o:[["A 44-year-old female, BMI 36, with three pregnancies who lost 18 kg in 3 mo
 ["A 31-year-old female with a BMI of 23 who eats a balanced, moderate-fat diet and has never been pregnant",0,"Female sex alone is a minor risk. The slides flag <b>very low-fat</b> diets in young thin women, not a balanced diet."]],
 st:"Count stacked risk factors. The client with the most listed ones wins.",src:"Ch 51 S5, S8, S10, S12"},
 
-{id:'qb51-03',tp:'b14',fmt:'mx',
+{id:'qb51-03',tp:'b14',fmt:'mx',fx:'Cholecystitis labs: elevated WBC, ALP, AST, LDH, bilirubin; anemia is not part of the cluster',
 stem:`<p>Mr. Whitaker, 52, is admitted with suspected acute cholecystitis.</p><p>For each lab result, specify whether it is <b>consistent</b> or <b>not consistent</b> with acute cholecystitis.</p>`,
 cols:['Consistent','Not consistent'],rowHead:'Lab result',
 rows:[["WBC 14,800/mm³ (5,000 to 10,000/mm³)",0,"Leukocytosis reflects gallbladder inflammation."],
@@ -33,12 +33,12 @@ rows:[["WBC 14,800/mm³ (5,000 to 10,000/mm³)",0,"Leukocytosis reflects gallbla
 st:"Know the slide's lab list (WBC, ALP, AST, LDH, bilirubin), and anything outside that cluster is a separate problem.",src:"Ch 51 S16"},
 
 /* ---------- #15 Chronic cholecystitis with biliary obstruction ---------- */
-{id:'qb51-04',tp:'b15',fmt:'hl',
+{id:'qb51-04',tp:'b15',fmt:'hl',fx:'Biliary obstruction: clay stools, dark urine, jaundice, pruritus, steatorrhea',
 stem:`<p>Ms. Feldman, 58, has a 2-year history of vague abdominal discomfort after meals.</p><p><b>Click to highlight the findings that indicate biliary obstruction.</b></p>`,
 p:["Reports",["stools are pale, almost clay-colored",1,"No bilirubin reaches the gut to color the stool, the hallmark of obstruction."],"for the past week and",["urine that looks dark and foamy",1,"Conjugated bilirubin spills into the urine, making it dark and frothy."],". Scratching her forearms; states",["she itches everywhere",1,"Pruritus comes from circulating bilirubin and bile salts."],". Nurse notes",["yellow sclerae",1,"Icterus shows bilirubin accumulation."],". Stools",["float and look greasy",1,"Steatorrhea: without bile, fat isn't absorbed."],". Also reports",["belching after large meals",0,"Eructation is a general gallbladder symptom, not specific to obstruction."],"and",["a dull ache under the right ribs",0,"Chronic RUQ discomfort is a general cholecystitis symptom."],"."],
 st:"Obstruction findings all trace back to bile not reaching the gut: color changes, itching, fat malabsorption.",src:"Ch 51 S7, S15"},
 
-{id:'qb51-05',tp:'b15',fmt:'mc',
+{id:'qb51-05',tp:'b15',fmt:'mc',fx:'Biliary obstruction with bruising and prolonged PT/INR: give vitamin K (phytonadione)',
 stem:`<p>Mr. Reyes, 63, has chronic cholecystitis with biliary obstruction. He has new bruises on both forearms. PT 15.8 sec (11 to 12.5 sec); INR 1.7 (0.8 to 1.1).</p><p>Which prescription should the nurse anticipate?</p>`,
 o:[["Vitamin K (phytonadione)",1,"<b class=std>Std</b> Without bile, fat-soluble vitamin K isn't absorbed, so vitamin K-dependent clotting factors fall. Replacing it addresses the prolonged PT."],
 ["Pancreatic enzyme replacement with meals",0,"PERT treats pancreatic exocrine insufficiency, not vitamin K malabsorption from obstructed bile flow."],
@@ -46,7 +46,7 @@ o:[["Vitamin K (phytonadione)",1,"<b class=std>Std</b> Without bile, fat-soluble
 ["Oral iron supplements",0,"Iron doesn't correct a clotting-factor deficiency."]],
 st:"Prolonged PT plus fat malabsorption points to vitamin K, a fat-soluble vitamin.",src:"Ch 51 S15 (Std)"},
 
-{id:'qb51-06',tp:'b15',fmt:'cloze',
+{id:'qb51-06',tp:'b15',fmt:'cloze',fx:'Common bile duct stone: stools pale, bulky and fatty because no bile pigment or fat absorption',
 stem:`<p>Ms. Takahashi, 49, has chronic cholecystitis with a stone in the common bile duct.</p>`,
 s:'Her stools are most likely {0} because {1}.',
 b:[[["pale, bulky and fatty",1,"Without bile, stools lack bilirubin pigment (pale) and contain unabsorbed fat (steatorrhea)."],["black and tarry",0,"Melena means upper GI bleeding."],["green and watery",0,"Rapid transit can cause green stool, but that isn't the obstruction pattern."]],
@@ -54,7 +54,7 @@ b:[[["pale, bulky and fatty",1,"Without bile, stools lack bilirubin pigment (pal
 st:"For color-change questions, trace the bilirubin.",src:"Ch 51 S15"},
 
 /* ---------- #16 Biliary drain care ---------- */
-{id:'qb51-07',tp:'b16',fmt:'mc',
+{id:'qb51-07',tp:'b16',fmt:'mc',fx:'Biliary drain output drops with pain and fever: check kinks/position, then notify provider',
 stem:`<p>Mr. Lindqvist, 67, has an external percutaneous transhepatic biliary drain. Yesterday it drained 420 mL; in the past 8 hours it has drained 30 mL. He reports increasing RUQ pain; T 38.4 °C (101.1 °F).</p><p>Which action should the nurse take?</p>`,
 o:[["Check the tubing for kinks and position, then notify the provider",1,"A drop in bile drainage means the drain is no longer working. With pain and fever, obstruction or infection is likely. Rule out a simple kink, then report."],
 ["Hang the drainage bag higher than the insertion site to improve flow",0,"The bag must stay <b>lower</b> than the insertion site; raising it stops gravity drainage."],
@@ -62,7 +62,7 @@ o:[["Check the tubing for kinks and position, then notify the provider",1,"A dro
 ["Irrigate forcefully with 60 mL saline to clear the catheter",0,"Flushing is done only per order and gently; forceful irrigation can injure ducts."]],
 st:"Reduced output plus new symptoms: assess the device, then escalate.",src:"Ch 51 S20"},
 
-{id:'qb51-08',tp:'b16',fmt:'sata',
+{id:'qb51-08',tp:'b16',fmt:'sata',fx:'Biliary drain: bag below site, log output, flush only as ordered, secure tubing, report fever/jaundice',
 stem:`<p>Ms. Brennan, 59, is going home with an internal/external biliary drain attached to a drainage bag.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Keep the bag below the level of the insertion site",1,"Gravity drainage requires the bag below the site."],
 ["Write down the amount and color of drainage each day",1,"<b class=std>Std</b> Trends show function; a drop means the drain may not be working."],
@@ -73,7 +73,7 @@ o:[["Keep the bag below the level of the insertion site",1,"Gravity drainage req
 ["A sudden drop in drainage means the stricture has healed",0,"Reduced drainage means the drain isn't working; it needs evaluation."]],
 st:"Device teaching: position, monitor, secure, follow orders, report.",src:"Ch 51 S20"},
 
-{id:'qb51-09',tp:'b16',fmt:'mx',
+{id:'qb51-09',tp:'b16',fmt:'mx',fx:'Biliary drains: internal all to duodenum; internal/external split; external all to bag; JP in gallbladder bed',
 stem:`<p>A nurse is reviewing drain types on a surgical unit.</p><p>For each description, specify the drain.</p>`,
 cols:['Internal biliary drain','External biliary drain','Internal/external drain','Jackson-Pratt drain'],rowHead:'Description',
 rows:[["All bile passes into the duodenum; no bag is attached",0,"When all the bile enters the duodenum, it's called an internal drain."],
@@ -83,7 +83,7 @@ rows:[["All bile passes into the duodenum; no bag is attached",0,"When all the b
 st:"Name the drain by where the bile goes.",src:"Ch 51 S20, S22"},
 
 /* ---------- #17 Lap chole post-op ---------- */
-{id:'qb51-10',tp:'b17',fmt:'mc',
+{id:'qb51-10',tp:'b17',fmt:'mc',fx:'After laparoscopic cholecystectomy, rigid distended abdomen with tachycardia = peritonitis/bleeding, report',
 stem:`<p>Six hours after a laparoscopic cholecystectomy, Ms. Okonkwo, 51, is being assessed for discharge.</p><p>Which finding requires follow-up before she leaves?</p>`,
 o:[["Rigid, distended abdomen with HR 118/min",1,"Rigidity and tachycardia suggest bleeding or a bile leak causing peritonitis, which are complications the slides call uncommon but serious."],
 ["Right shoulder pain rated 4/10",0,"Referred shoulder pain from the CO₂ used to inflate the abdomen is expected."],
@@ -91,7 +91,7 @@ o:[["Rigid, distended abdomen with HR 118/min",1,"Rigidity and tachycardia sugge
 ["One episode of nausea after drinking juice",0,"A single episode of post-anesthesia nausea is common."]],
 st:"Separate expected post-lap findings (CO₂ shoulder pain) from peritoneal signs.",src:"Ch 51 S21, S23"},
 
-{id:'qb51-11',tp:'b17',fmt:'sata',
+{id:'qb51-11',tp:'b17',fmt:'sata',fx:'Post-lap chole: CO2 shoulder pain eased by walking and heat; splint coughs, avoid fatty meals, report jaundice',
 stem:`<p>Mr. Castillo, 48, is being discharged the evening of his laparoscopic cholecystectomy.</p><p>Which statements indicate he understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"Walking around will help the gas pain in my shoulder go away.\"",1,"Ambulation helps the CO₂ absorb; the slide says AMBULATE."],
 ["\"A warm pack on my shoulder may ease the pain.\"",1,"The slide notes heat may help the referred shoulder pain."],
@@ -102,7 +102,7 @@ o:[["\"Walking around will help the gas pain in my shoulder go away.\"",1,"Ambul
 ["\"I'll hold a pillow over my belly when I cough.\"",1,"Splinting the incision supports coughing and deep breathing."]],
 st:"In post-lap teaching, CO₂ shoulder pain is the expected finding that trips people up.",src:"Ch 51 S21, S23, S25"},
 
-{id:'qb51-12',tp:'b17',fmt:'mc',
+{id:'qb51-12',tp:'b17',fmt:'mc',fx:'Laparoscopic chole converts to open when visualization is poor or cancer is suspected',
 stem:`<p>Mrs. Dimitrova, 67, is scheduled for a laparoscopic cholecystectomy. She asks why her surgeon said the procedure "might be switched to an open surgery."</p><p>Which response by the nurse is accurate?</p>`,
 o:[["\"It may be converted if the surgeon can't see well or suspects cancer.\"",1,"Conversion to open happens with poor visibility or suspected gallbladder cancer, and with severe obstruction needing duct exploration."],
 ["\"Open surgery is the routine first choice for people over 65.\"",0,"Lap chole is the gold standard regardless of age."],
@@ -111,7 +111,7 @@ o:[["\"It may be converted if the surgeon can't see well or suspects cancer.\"",
 st:"Know the stated conversion triggers.",src:"Ch 51 S21–22"},
 
 /* ---------- #18 PCS ---------- */
-{id:'qb51-13',tp:'b18',fmt:'mc',
+{id:'qb51-13',tp:'b18',fmt:'mc',fx:'Recurrent pain, nausea and loose stools weeks after cholecystectomy suggest post-cholecystectomy syndrome',
 stem:`<p>Seven weeks after a cholecystectomy, Ms. Haddad, 39, calls the clinic. She reports recurring epigastric pain with vomiting and loose stools over the past 2 weeks. She is afebrile and her incisions are healed.</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Possible post-cholecystectomy syndrome that should be evaluated",1,"Repeated abdominal or epigastric pain with vomiting and/or diarrhea weeks to months after surgery matches the slide's definition of PCS."],
 ["Expected CO₂ effects from surgery that will resolve",0,"CO₂ referred pain lasts days, not 7 weeks."],
@@ -119,7 +119,7 @@ o:[["Possible post-cholecystectomy syndrome that should be evaluated",1,"Repeate
 ["Normal adjustment to a fat-free diet",0,"PCS symptoms are reportable, not an expected diet adjustment."]],
 st:"Timing matters: weeks to months after surgery = PCS.",src:"Ch 51 S23"},
 
-{id:'qb51-14',tp:'b18',fmt:'mx',
+{id:'qb51-14',tp:'b18',fmt:'mx',fx:'Post-chole: early shoulder/incision pain expected; later pain with diarrhea = PCS; fever + jaundice urgent',
 stem:`<p>A nurse is triaging calls from clients who had a cholecystectomy.</p><p>For each finding, specify the best interpretation.</p>`,
 cols:['Expected','Possible PCS (report)','Needs immediate evaluation'],rowHead:'Finding',
 rows:[["Right shoulder pain on post-op day 1 after a laparoscopic approach",0,"CO₂ referred pain is expected."],
@@ -129,7 +129,7 @@ rows:[["Right shoulder pain on post-op day 1 after a laparoscopic approach",0,"C
 ["Repeated vomiting with epigastric pain 6 weeks after surgery",1,"This also fits PCS."]],
 st:"Sort by timeline and severity: early expected, weeks later PCS, fever plus jaundice urgent.",src:"Ch 51 S21, S23"},
 
-{id:'qb51-15',tp:'b18',fmt:'sata',
+{id:'qb51-15',tp:'b18',fmt:'sata',fx:'PCS appears weeks to months post-op; report recurrent epigastric pain, vomiting or diarrhea; may need tests',
 stem:`<p>A nurse is preparing discharge teaching about post-cholecystectomy syndrome for Mr. Petrov, 55.</p><p>Which information should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Symptoms can appear several weeks to months after surgery.",1,"This is the slide's timeframe."],
 ["Report repeated abdominal or epigastric pain with vomiting or diarrhea.",1,"These are the defining symptoms to report."],
@@ -140,7 +140,7 @@ o:[["Symptoms can appear several weeks to months after surgery.",1,"This is the 
 st:"PCS teaching: when it happens, what it looks like, report it.",src:"Ch 51 S23"},
 
 /* ---------- #19 Biliary colic priority ---------- */
-{id:'qb51-16',tp:'b19',fmt:'mc',
+{id:'qb51-16',tp:'b19',fmt:'mc',fx:'Biliary colic with shock signs: stay with client, lay flat, call rapid response',
 stem:`<p>Ms. Navarro, 45, is admitted with gallstones. She suddenly reports severe colicky RUQ pain. She is ash-gray, diaphoretic and exhausted. HR 128/min, BP 88/54 mm Hg.</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Stay with her, lower the HOB flat, and call the rapid response team",1,"Biliary colic can be severe enough to cause shock. The slide's sequence: assess for shock, notify the provider/RRT, <b>stay with the client</b>, and keep the <b>HOB flat</b> if shock occurs."],
 ["Raise the HOB to high Fowler's to relieve abdominal pressure",0,"In shock the HOB stays flat to support perfusion."],
@@ -148,7 +148,7 @@ o:[["Stay with her, lower the HOB flat, and call the rapid response team",1,"Bil
 ["Offer warm clear liquids to relax the spasm",0,"Oral intake isn't appropriate during an acute colic episode with shock signs."]],
 st:"Shock signs move you from pain relief to circulation: stay, position, call.",src:"Ch 51 S24"},
 
-{id:'qb51-17',tp:'b19',fmt:'sata',
+{id:'qb51-17',tp:'b19',fmt:'sata',fx:'Biliary colic care: analgesia, NPO, frequent vitals, watch for and report shock',
 stem:`<p>Mr. Dubois, 52, is having an episode of biliary colic. HR 104/min, BP 126/78 mm Hg; he is pale and diaphoretic.</p><p>Which actions are appropriate? <b>Select all that apply.</b></p>`,
 o:[["Assess for signs of shock",1,"Biliary colic can cause shock; the slide says to assess for it."],
 ["Administer the prescribed analgesic",1,"Acute pain is the priority collaborative problem."],
@@ -159,7 +159,7 @@ o:[["Assess for signs of shock",1,"Biliary colic can cause shock; the slide says
 ["Place him in high Fowler's position if BP falls",0,"If shock occurs, the HOB is kept flat."]],
 st:"Colic care = pain + shock watch + rest the gut.",src:"Ch 51 S17–19, S24"},
 
-{id:'qb51-18',tp:'b19',fmt:'bow',
+{id:'qb51-18',tp:'b19',fmt:'bow',fx:'Biliary colic with impending shock: call RRT, stay, lay flat; monitor BP, HR, LOC, urine output',
 stem:`<p>Mrs. Kaur, 50, has known gallstones. After a large dinner she develops severe RUQ cramping pain that comes in waves. She is ash-gray, diaphoretic and prostrate. HR 132/min, BP 86/50 mm Hg, RR 24/min. ECG: sinus tachycardia, no ST changes.</p><p><b>Complete the diagram.</b></p>`,
 c:[["Biliary colic with impending shock",1,"Wave-like RUQ pain from a stone after a large meal, with pallor, diaphoresis and prostration plus hypotension, matches the slide's description of biliary colic severe enough to cause shock."],["Acute myocardial infarction",0,"Diaphoresis and pallor can mimic MI, but the ECG shows no ST changes and the pain is RUQ colic after a meal."],["Acute pancreatitis",0,"Pancreatitis pain is boring and continuous in the epigastrium/LUQ, radiating to the back."],["Post-cholecystectomy syndrome",0,"She hasn't had surgery."]],
 a:[["Call the rapid response team and stay with the client",1,"The slide's action: notify the provider/RRT and stay."],["Keep the head of the bed flat",1,"HOB flat if shock occurs."],["Encourage oral fluids",0,"Not appropriate with shock signs and an acute abdomen."],["Ambulate to ease the cramping",0,"An unstable client shouldn't ambulate."],["Apply a heating pad and leave to chart",0,"The client must not be left alone."]],
@@ -167,7 +167,7 @@ m:[["Blood pressure and heart rate",1,"These track shock."],["Level of conscious
 st:"Bowtie: name the condition, then actions that match it (RRT, stay, flat), then perfusion parameters.",src:"Ch 51 S24"},
 
 /* ---------- #20 Acute pancreatitis S/S & home management ---------- */
-{id:'qb51-19',tp:'b20',fmt:'sata',
+{id:'qb51-19',tp:'b20',fmt:'sata',fx:'Acute pancreatitis: boring pain to back, worse supine, eased curled up, hypoactive bowel, left crackles',
 stem:`<p>Mr. Ivanov, 58, is admitted with acute pancreatitis.</p><p>Which findings does the nurse expect? <b>Select all that apply.</b></p>`,
 o:[["Boring epigastric pain that goes through to his back",1,"Pain is intense, boring, continuous and mid-epigastric or LUQ, radiating through to the back."],
 ["Pain that worsens when he lies flat on his back",1,"Pain is worsened by the supine position."],
@@ -178,7 +178,7 @@ o:[["Boring epigastric pain that goes through to his back",1,"Pain is intense, b
 ["Pain relieved by eating",0,"Eating stimulates pancreatic secretion and worsens pain."]],
 st:"Pancreatitis pain: boring, to the back, worse supine, better curled up.",src:"Ch 51 S32, S35–37"},
 
-{id:'qb51-20',tp:'b20',fmt:'sata',
+{id:'qb51-20',tp:'b20',fmt:'sata',fx:'Pancreatitis home care: no alcohol or caffeine, small low-fat meals, report biliary obstruction signs',
 stem:`<p>Ms. Adebayo, 44, is being discharged after recovering from acute pancreatitis caused by gallstones.</p><p>Which statements indicate she understands home management? <b>Select all that apply.</b></p>`,
 o:[["\"I'll stop drinking coffee and cola.\"",1,"Caffeine-containing foods are GI stimulants to avoid."],
 ["\"I'll eat small, frequent meals that are low in fat.\"",1,"Small, frequent, low-fat meals that are moderate-to-high carbohydrate and high-protein."],
@@ -189,7 +189,7 @@ o:[["\"I'll stop drinking coffee and cola.\"",1,"Caffeine-containing foods are G
 ["\"Spicy foods are fine as long as portions are small.\"",0,"Food should be bland with little spice."]],
 st:"Home management = no alcohol, no caffeine, small low-fat bland meals, report biliary signs.",src:"Ch 51 S39, S87"},
 
-{id:'qb51-21',tp:'b20',fmt:'cloze',
+{id:'qb51-21',tp:'b20',fmt:'cloze',fx:'Pancreatitis nutrition: enteral preferred over TPN; first oral intake is clear liquids',
 stem:`<p>Mr. Rossi, 61, has been NPO for 48 hours with acute pancreatitis. His pain is controlled and amylase and lipase are falling. The provider is advancing nutrition.</p>`,
 s:'If he can\'t eat yet, the preferred route is {0}. When he starts eating, his first intake should be {1}.',
 b:[[["enteral feeding",1,"The book prefers enteral feeding over TPN."],["total parenteral nutrition",0,"TPN is a second choice."],["a high-fat oral supplement",0,"High fat stimulates the pancreas."]],

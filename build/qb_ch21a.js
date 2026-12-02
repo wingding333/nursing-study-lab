@@ -1,7 +1,7 @@
 /* Quiz bank Ch 21, part A (#28–#36). */
 QB.push(
 /* ---------- #28 Pressure injury staging ---------- */
-{id:'qb21-01',tp:'b28',fmt:'mx',
+{id:'qb21-01',tp:'b28',fmt:'mx',fx:'Stage by deepest visible tissue; hidden base = unstageable; purple/maroon intact skin = DTI',
 stem:`<p>A wound care nurse is reviewing photos and notes for six clients.</p><p>For each wound, specify the stage.</p>`,
 cols:['Stage 1','Stage 2','Stage 3','Stage 4','Unstageable','Deep-tissue injury'],rowHead:'Wound description',
 rows:[["Intact skin over the coccyx, red, does not blanch with pressure",0,"Nonblanchable erythema of intact skin is Stage 1."],
@@ -20,7 +20,7 @@ o:[["Stage 1 pressure injury",1,"In dark skin, Stage 1 appears as a color that <
 ["Normal pigmentation variation",0,"Nonblanching discoloration over a bony prominence in an immobile client is a pressure injury, not normal variation."]],
 st:"Dark-skin Stage 1 = color difference + intact + nonblanching.",src:"Ch 21 S20"},
 
-{id:'qb21-03',tp:'b28',fmt:'mc',
+{id:'qb21-03',tp:'b28',fmt:'mc',fx:'Base covered by slough or eschar: document as unstageable; never guess depth',
 stem:`<p>Ms. Lucero, 84, has a sacral wound. The entire base is covered by yellow-tan slough, and the nurse cannot see how deep it goes.</p><p>Which documentation is accurate?</p>`,
 o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</b> When slough or eschar covers the base, depth can't be determined, so it is documented as unstageable."],
 ["Stage 2 pressure injury with yellow drainage",0,"Stage 2 has a viable pink or red bed <b>without slough</b>."],
@@ -29,7 +29,7 @@ o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</
 st:"Don't guess depth. If the base is hidden, the stage is hidden.",src:"Ch 21 S22, S24"},
 
 /* ---------- #29 Preventing skin breakdown ---------- */
-{id:'qb21-04',tp:'b29',fmt:'sata',
+{id:'qb21-04',tp:'b29',fmt:'sata',fx:'Braden-risk prevention: q2h 30-degree tilt, HOB 30 or lower, float heels, RDN, check briefs q2h',
 stem:`<p>Mr. Whitlock, 82, has a Braden score of 11. He is incontinent of urine, eats about half his meals, and stays in bed.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Reposition at least every 2 hours using a 30° lateral tilt",1,"Turn at least q2h, at a 30° tilt rather than 90°."],
 ["Keep the head of the bed at or below 30° unless contraindicated",1,"This prevents shear."],
@@ -40,7 +40,7 @@ o:[["Reposition at least every 2 hours using a 30° lateral tilt",1,"Turn at lea
 ["Check under his incontinence brief at least every 2 hours",1,"Inspect under incontinence products at least q2h."]],
 st:"Prevention SATA: two classic wrong answers (donuts, massage) are almost always present.",src:"Ch 21 S9–12"},
 
-{id:'qb21-05',tp:'b29',fmt:'mc',
+{id:'qb21-05',tp:'b29',fmt:'mc',fx:'Never massage or rub reddened skin over bony areas; it increases breakdown',
 stem:`<p>The charge nurse observes assistive personnel (AP) caring for Mrs. Delgado, 88, who is at high risk for pressure injury.</p><p>Which action by the AP requires the nurse to intervene?</p>`,
 o:[["Rubbing lotion firmly into a reddened area on her heel",1,"Reddened areas must <b>not</b> be massaged; it increases the risk of skin breakdown."],
 ["Using a draw sheet with a partner to move her up in bed",0,"Lifting rather than dragging prevents friction."],
@@ -48,7 +48,7 @@ o:[["Rubbing lotion firmly into a reddened area on her heel",1,"Reddened areas m
 ["Patting her skin dry after perineal care",0,"Patting, not rubbing, is correct."]],
 st:"'Requires intervention' = find the unsafe action.",src:"Ch 21 S6, S11"},
 
-{id:'qb21-06',tp:'b29',fmt:'mx',
+{id:'qb21-06',tp:'b29',fmt:'mx',fx:'HOB 30 and lift sheet reduce shear; floating heels reduces pressure; barrier cream manages moisture',
 stem:`<p>A nurse is teaching a new graduate how each prevention action works.</p><p>For each action, specify its main purpose.</p>`,
 cols:['Reduces pressure','Reduces shear or friction','Manages moisture'],rowHead:'Action',
 rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide while skin stays put, which is shear."],
@@ -60,7 +60,7 @@ rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide whi
 st:"Link each intervention to the mechanism it blocks.",src:"Ch 21 S5–6, S10–11"},
 
 /* ---------- #30 Non-healing wound plan ---------- */
-{id:'qb21-07',tp:'b30',fmt:'mc',
+{id:'qb21-07',tp:'b30',fmt:'mc',fx:'Long-term corticosteroids (prednisone) impair wound healing',
 stem:`<p>Mr. Faulkner, 66, has a Stage 3 sacral pressure injury that hasn't changed size in 4 weeks. History: COPD treated with prednisone 40 mg daily for 6 months, hypertension controlled with lisinopril, and a remote appendectomy.</p><p>Which factor is most likely impairing healing?</p>`,
 o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are a listed systemic cause of impaired cellular proliferation and healing."],
 ["Lisinopril for hypertension",0,"ACE inhibitors aren't on the impaired-healing list."],
@@ -68,7 +68,7 @@ o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are 
 ["Controlled blood pressure",0,"Controlled BP supports perfusion."]],
 st:"Scan the history for items on the professor's impaired-healing list.",src:"Ch 21 S101–103"},
 
-{id:'qb21-08',tp:'b30',fmt:'sata',
+{id:'qb21-08',tp:'b30',fmt:'sata',fx:'Non-healing wound: wound specialist, nutrition/prealbumin, report palpable bone (osteomyelitis), adjuvants',
 stem:`<p>Ms. Penrose, 71, has a Stage 4 ischial pressure injury with bone palpable at the base. It has not improved in 6 weeks.</p><p>Which actions should the nurse include in the plan? <b>Select all that apply.</b></p>`,
 o:[["Consult the certified wound care specialist",1,"Key team member for improving tissue integrity."],
 ["Request an RDN consult and check prealbumin",1,"Optimize nutrition; prealbumin, albumin and total protein are the listed labs."],
@@ -79,7 +79,7 @@ o:[["Consult the certified wound care specialist",1,"Key team member for improvi
 ["Discuss adjuvant therapy such as negative-pressure wound therapy",1,"Adjuvants are part of the plan for non-healing wounds."]],
 st:"A non-healing plan means find the cause, add expertise, consider adjuvants, and don't over-culture.",src:"Ch 21 S29, S31–33, S48"},
 
-{id:'qb21-09',tp:'b30',fmt:'mx',
+{id:'qb21-09',tp:'b30',fmt:'mx',fx:'Debride: sharp if infected, autolytic if little necrosis, enzymatic if anticoagulated; leave dry heel eschar',
 stem:`<p>A wound care team is choosing debridement for four clients.</p><p>For each situation, specify the most appropriate approach.</p>`,
 cols:['Autolytic','Enzymatic','Surgical (sharp)','Leave intact'],rowHead:'Client situation',
 rows:[["Stable client with an infected wound full of devitalized tissue",2,"Sharp debridement fits wounds with devitalized tissue and infection."],
@@ -89,7 +89,7 @@ rows:[["Stable client with an infected wound full of devitalized tissue",2,"Shar
 st:"Match the method to its stated use and contraindications.",src:"Ch 21 S32, S35–36"},
 
 /* ---------- #31 Slow healing: improvement ---------- */
-{id:'qb21-10',tp:'b31',fmt:'mx',
+{id:'qb21-10',tp:'b31',fmt:'mx',fx:'Healing = beefy red granulation, shrinking size, edge epithelium; increasing depth = deterioration',
 stem:`<p>Mr. Ochoa, 60, has a wound healing by secondary intention. The nurse compares this week's findings to last week's.</p><p>For each finding, specify whether it indicates <b>improvement</b> or <b>deterioration</b>.</p>`,
 cols:['Improvement','Deterioration'],rowHead:'Finding',
 rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy granulation is beefy red, moist and slightly spongy."],
@@ -100,7 +100,7 @@ rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy gr
 ["Granulation now dusky and friable",1,"A change in the color or texture of granulation is reportable."]],
 st:"Compare to the client's last measurement, not to a perfect wound.",src:"Ch 21 S27–28, S44, S51"},
 
-{id:'qb21-11',tp:'b31',fmt:'mc',
+{id:'qb21-11',tp:'b31',fmt:'mc',fx:'Redness, warmth and swelling on post-op day 2 with approximated edges are expected inflammation',
 stem:`<p>Two days after a deep laceration was sutured, Ms. Reinholt, 34, reports that the area is red, warm, slightly swollen and sore. She is afebrile and the edges are approximated with no drainage.</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5 days and normally brings local edema, pain, erythema and warmth."],
 ["Early wound infection needing antibiotics",0,"Without fever, purulent drainage, fluctuance or spreading redness, these are expected findings."],
@@ -108,7 +108,7 @@ o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5
 ["Maturation-phase scar formation",0,"Maturation begins around 3 weeks."]],
 st:"Timeline first: redness and warmth on day 2 are expected.",src:"Ch 21 S96"},
 
-{id:'qb21-12',tp:'b31',fmt:'cloze',
+{id:'qb21-12',tp:'b31',fmt:'cloze',fx:'Greenish-blue fruity-odor pus = Pseudomonas; sudden serosanguineous gush from incision = dehiscence warning',
 stem:`<p>A nurse is reviewing wound drainage findings with a student.</p>`,
 s:'Greenish-blue pus with a fruity odor suggests {0}. A sudden increase in serosanguineous drainage from a sutured incision warns of {1}.',
 b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = Pseudomonas."],["Staphylococcus",0,"Staph = creamy yellow pus."],["Proteus",0,"Proteus = beige pus with a fishy odor."]],
@@ -116,12 +116,12 @@ b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = 
 st:"Drainage table: color plus odor names the organism.",src:"Ch 21 S28"},
 
 /* ---------- #32 Inhalation symptoms ---------- */
-{id:'qb21-13',tp:'b32',fmt:'hl',
+{id:'qb21-13',tp:'b32',fmt:'hl',fx:'Inhalation injury cues: hoarseness, facial/oral soot, singed hair, carbonaceous sputum, dysphagia',
 stem:`<p>Mr. Darko, 45, was pulled from a burning apartment after 15 minutes inside. He has burns on both forearms.</p><p><b>Click to highlight the findings that suggest inhalation injury.</b></p>`,
 p:["ED 2215: Alert, anxious. Speaking in a",["hoarse voice",1,"Hoarseness indicates upper airway edema."],". Nurse notes",["black soot in the nares and on the tongue",1,"Soot in the mouth, nose or throat signals smoke inhalation even when the skin burn looks minor."],"and",["singed nasal hairs",1,"<b class=std>Std</b> A classic inhalation sign."],". Coughing up",["dark, sooty sputum",1,"Carbonaceous sputum shows smoke reached the airway."],". Forearms:",["blistered, moist, very painful",0,"Superficial partial-thickness skin burns, not an inhalation sign."],".",["Drooling, says it hurts to swallow",1,"Drooling and difficulty swallowing are listed airway-injury cues."],". BP 142/88 mm Hg,",["HR 112/min",0,"Tachycardia is nonspecific (pain, anxiety, fluid shift)."],"."],
 st:"Inhalation cues live above the shoulders: voice, soot, swallowing, sputum.",src:"Ch 21 S132, S145"},
 
-{id:'qb21-14',tp:'b32',fmt:'mc',
+{id:'qb21-14',tp:'b32',fmt:'mc',fx:'Airway burn: wheezes disappearing with rising work of breathing signals obstruction, intubate',
 stem:`<p>Ms. Ferrante, 38, was rescued from a house fire 40 minutes ago. Her voice is hoarse and the nurse heard expiratory wheezes on arrival.</p><p>Which finding now indicates the most urgent need for intubation?</p>`,
 o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When narrowing becomes severe, air can't move and the wheezes disappear. That signals airway obstruction and warrants immediate intubation."],
 ["She is now coughing up thick, dark, sooty sputum",0,"A sign of inhalation injury, but not the most urgent change."],
@@ -129,13 +129,13 @@ o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When 
 ["She has partial-thickness burns across her chin and neck",0,"Facial burns raise suspicion of airway edema but don't indicate obstruction now."]],
 st:"In airway burns, silence isn't improvement; it can mean obstruction.",src:"Ch 21 S145"},
 
-{id:'qb21-15',tp:'b32',fmt:'sata',
+{id:'qb21-15',tp:'b32',fmt:'sata',fx:'Inhalation screening: soot in mouth/nose/throat, hoarseness, dyspnea, cough, stridor, drooling or dysphagia',
 stem:`<p>Mr. Novak, 52, has a small partial-thickness burn on his hand from a kitchen fire in a closed room.</p><p>Which assessments should the nurse perform to screen for inhalation injury? <b>Select all that apply.</b></p>`,
 o:[["Inspect the mouth, nose and throat for soot",1,"Even when the burn seems minor, assess for soot."],["Listen for hoarseness",1,"A listed cue."],["Ask about shortness of breath",1,"A listed cue."],["Listen for cough and stridor",1,"Listed cues."],["Observe for drooling or difficulty swallowing",1,"Listed cues."],["Check capillary refill in the burned hand only",0,"Useful for the hand, but not an inhalation screen."]],
 st:"A minor skin burn can hide a major airway injury.",src:"Ch 21 S132, S145"},
 
 /* ---------- #33 Burn priorities ---------- */
-{id:'qb21-16',tp:'b33',fmt:'mc',
+{id:'qb21-16',tp:'b33',fmt:'mc',fx:'Facial burn with airway cues: securing the airway (early intubation) precedes fluids and analgesia',
 stem:`<p>Mr. Halvorsen, 41, arrives at the ED with full-thickness burns to his chest and arms from a gasoline fire. He is hoarse and has soot around his mouth. BP 104/68 mm Hg, HR 124/min, T 35.9 °C (96.6 °F). He rates his pain 9/10.</p><p>Which action is the nurse's <b>first</b> priority?</p>`,
 o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase priority #1 is securing the airway. Hoarseness and soot signal impending airway edema."],
 ["Start lactated Ringer's by the Parkland formula",0,"Circulation is priority #2."],
@@ -143,24 +143,24 @@ o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase prior
 ["Give IV morphine for his pain",0,"Comfort is priority #4."]],
 st:"Emergent phase: airway → circulation → temperature → analgesia → emotional support.",src:"Ch 21 S144"},
 
-{id:'qb21-17',tp:'b33',fmt:'sata',
+{id:'qb21-17',tp:'b33',fmt:'sata',fx:'Emergent-phase priorities: airway, circulation/fluids, temperature, analgesia, emotional support',
 stem:`<p>A nurse is planning care for Ms. Iwata, 33, during the emergent phase after a 40% TBSA burn.</p><p>Which are priorities during this phase? <b>Select all that apply.</b></p>`,
 o:[["Maintaining a patent airway",1,"Emergent priority."],["Supporting circulation with fluid resuscitation",1,"Emergent priority."],["Maintaining body temperature",1,"Emergent priority."],["Providing analgesics for comfort",1,"Emergent priority."],["Providing emotional support",1,"Emergent priority."],["Beginning a resistive exercise program",0,"Rehabilitative phase."],["Teaching her to perform her own dressing changes",0,"Self-care teaching belongs to later phases; the professor's SATA marks self-ADLs as not a priority."]],
 st:"Emergent = keep them alive and comfortable; function comes later.",src:"Ch 21 S144, S191–192"},
 
-{id:'qb21-18',tp:'b33',fmt:'mx',
+{id:'qb21-18',tp:'b33',fmt:'mx',fx:'Burn phases: emergent fluids/airway; acute wounds, infection, nutrition; rehab contractures, function, coping',
 stem:`<p>A nurse is organizing burn care by phase.</p><p>For each focus, specify the phase in which it is the main emphasis.</p>`,
 cols:['Emergent','Acute','Rehabilitative'],rowHead:'Focus',
 rows:[["Fluid resuscitation and airway support",0,"Emergent (resuscitation) phase."],["Wound care and infection prevention until wound closure",1,"The acute phase runs from about 36–48 hr until wound closure."],["Preventing contractures and returning to work and family roles",2,"Rehabilitative phase: from closure to highest function."],["Nutrition for hypermetabolism and pain control during dressing changes",1,"Acute phase focus."],["Psychosocial adjustment that may take years",2,"Rehabilitation may take years or a lifetime."]],
 st:"Anchor each phase to its start and end point.",src:"Ch 21 S143–144, S149–151"},
 
 /* ---------- #34 Risk factors for burns ---------- */
-{id:'qb21-19',tp:'b34',fmt:'sata',
+{id:'qb21-19',tp:'b34',fmt:'sata',fx:'Burn prevention: water heater below 120 F, test detectors q6mo, no smoking in bed, family escape plan',
 stem:`<p>A community health nurse is teaching burn prevention at a senior center.</p><p>Which statements by participants indicate understanding? <b>Select all that apply.</b></p>`,
 o:[["\"I'll set my water heater below 120 degrees.\"",1,"Below 120°F (49°C)."],["\"I'll test my smoke and CO detectors every 6 months.\"",1,"Ensure detectors work every 6 months."],["\"I won't smoke in bed or after taking my sleeping pill.\"",1,"Never smoke in bed or when taking drugs that induce sleep."],["\"Lighter fluid on a slow charcoal fire speeds things up safely.\"",0,"Never add flammable substances to an open flame."],["\"My family has a meeting place outside if there's a fire.\"",1,"A planned escape route with a meeting place."],["\"A space heater is safe next to my bed if I keep the door closed.\"",0,"Space heaters are used with extreme caution and away from bedding."]],
 st:"Prevention statements: water temp, detectors, smoking, accelerants, escape plan.",src:"Ch 21 S142"},
 
-{id:'qb21-20',tp:'b34',fmt:'mc',
+{id:'qb21-20',tp:'b34',fmt:'mc',fx:'Highest burn risk: older adult smoking in bed after a sedative without working smoke detectors',
 stem:`<p>A home health nurse reviews four clients' living situations.</p><p>Which client is at greatest risk for a burn injury?</p>`,
 o:[["An 81-year-old who smokes in bed after taking a sleep aid and has no working smoke detector",1,"Smoking in bed, sedating drugs and no working smoke detector are each listed risks, and together they compound."],
 ["A 45-year-old who cooks with an electric stove and has detectors on every floor",0,"Working detectors are protective."],
@@ -168,14 +168,14 @@ o:[["An 81-year-old who smokes in bed after taking a sleep aid and has no workin
 ["A 55-year-old who stores matches in a locked cabinet",0,"Protective behavior."]],
 st:"Stacked unsafe behaviors identify the highest-risk client.",src:"Ch 21 S141–142, S153"},
 
-{id:'qb21-21',tp:'b34',fmt:'mx',
+{id:'qb21-21',tp:'b34',fmt:'mx',fx:'Burn type by agent: oven cleaner chemical, hot tar contact, entry/exit wounds electrical, hot liquid scald',
 stem:`<p>A nurse is classifying burn causes.</p><p>For each scenario, specify the burn type.</p>`,
 cols:['Chemical','Contact','Electrical','Scald'],rowHead:'Scenario',
 rows:[["Oven cleaner splashed on the forearm",0,"Alkalis such as oven cleaners cause chemical burns and liquefy tissue."],["Roofer's leg touched by hot tar",1,"Hot tar or metal = contact burn; tar over 400°F (204.4°C) causes deep injury in seconds."],["Lineworker with small entry and exit wounds",2,"Entry and exit wounds = electrical (iceberg effect)."],["Older adult spills hot soup on the chest",3,"Hot liquid = scald, common in older adults; spills burn the chest and arms."]],
 st:"Name the agent first; the type follows.",src:"Ch 21 S127–134"},
 
 /* ---------- #35 Skin inflammation recognition ---------- */
-{id:'qb21-22',tp:'b35',fmt:'mx',
+{id:'qb21-22',tp:'b35',fmt:'mx',fx:'Itchy flexural thickening = atopic; post-drug rash = eruption; brief welts = hives; sharp edge = contact',
 stem:`<p>A dermatology clinic nurse is triaging four clients.</p><p>For each presentation, specify the most likely condition.</p>`,
 cols:['Contact dermatitis','Atopic dermatitis','Drug eruption','Urticaria'],rowHead:'Presentation',
 rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knees; lines under the eyes",1,"Lichenification, extreme itch, antecubital/popliteal distribution and Dennie-Morgan lines are atopic dermatitis."],
@@ -184,23 +184,23 @@ rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knee
 ["Itchy rash with a sharp straight border exactly where a new watch band sits",0,"Geometric margins matching contact are contact dermatitis."]],
 st:"Distribution + timing identify the dermatitis.",src:"Ch 21 S52, S59–61"},
 
-{id:'qb21-23',tp:'b35',fmt:'mc',
+{id:'qb21-23',tp:'b35',fmt:'mc',fx:'Earlobe rash after costume jewelry = nickel allergic contact dermatitis',
 stem:`<p>Ms. Kaplan, 27, has an itchy, weeping rash confined to both earlobes since she started wearing new costume earrings.</p><p>Which allergen should the nurse suspect?</p>`,
 o:[["Nickel",1,"Nickel allergy presents on the earlobes."],["Hair dye",0,"Hair product allergy affects the scalp."],["Toothpaste",0,"Mouthwash/toothpaste allergy is perioral."],["Rubber in shoes",0,"Shoe/rubber allergy affects the dorsum of the feet."]],
 st:"Contact dermatitis maps to the contact site.",src:"Ch 21 S59"},
 
-{id:'qb21-24',tp:'b35',fmt:'sata',
+{id:'qb21-24',tp:'b35',fmt:'sata',fx:'Dry-skin pruritus: tepid bath every other day, superfatted soap, pat dry, humidifier, short nails',
 stem:`<p>Mr. Ostrowski, 74, has generalized pruritus from very dry skin.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Take a full bath or shower every other day in tepid water",1,"Every other day, tepid water."],["Use a superfatted, nonalkaline soap",1,"For example Eucerin pH5 or Dove."],["Pat skin dry instead of rubbing",1,"Patting avoids irritation."],["Use a humidifier when the furnace is running",1,"Listed teaching."],["Keep fingernails trimmed short",1,"Reduces damage from scratching."],["Apply rubbing alcohol to cool itchy areas",0,"Drying agents worsen dry skin."],["Take hot showers to relieve the itch",0,"Tepid water; heat dries skin."]],
 st:"Dry-skin teaching: tepid, gentle, moisture in, drying agents out.",src:"Ch 21 S53–55"},
 
 /* ---------- #36 Chronic wound plan ---------- */
-{id:'qb21-25',tp:'b36',fmt:'sata',
+{id:'qb21-25',tp:'b36',fmt:'sata',fx:'Dressing change: nonpharm pain relief first, saline periwound cleanse, report necrosis, choose with WOC nurse',
 stem:`<p>Ms. Gruber, 77, has a chronic Stage 3 pressure injury. The nurse is preparing her dressing change.</p><p>Which actions follow best practice? <b>Select all that apply.</b></p>`,
 o:[["Use nonpharmacologic pain relief measures as the first-line strategy",1,"Nonpharmacologic pain management is first-line."],["Gently cleanse the skin around the wound with normal saline",1,"Cleanse surrounding skin gently with normal saline."],["Assess and report necrotic tissue and exudate amount",1,"Assess and report to the provider."],["Choose the dressing with the certified wound care nurse",1,"Select dressings with the wound care nurse based on assessment and goals."],["Use a standardized measurement method",1,"So all professionals use the same approach."],["Scrub the wound bed firmly to remove debris",0,"Aggressive scrubbing damages granulation tissue."]],
 st:"Best-practice list from slides 32–33 is the answer key.",src:"Ch 21 S32–33"},
 
-{id:'qb21-26',tp:'b36',fmt:'mc',
+{id:'qb21-26',tp:'b36',fmt:'mc',fx:'Permanent pacemaker is a contraindication to electrical stimulation wound therapy',
 stem:`<p>Mr. Harlan, 69, has a chronic venous wound on his lower leg. Electrical stimulation therapy is being considered.</p><p>Which finding in his history should the nurse report before therapy begins?</p>`,
 o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a pacemaker, a wound over the heart, or skin cancer involving the wound."],
 ["Type 2 diabetes",0,"Diabetes impairs healing but doesn't contraindicate e-stim."],
@@ -208,7 +208,7 @@ o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a
 ["Allergy to penicillin",0,"Not relevant to e-stim."]],
 st:"Know the three e-stim contraindications.",src:"Ch 21 S37"},
 
-{id:'qb21-27',tp:'b36',fmt:'mc',
+{id:'qb21-27',tp:'b36',fmt:'mc',fx:'Verify home wound care teaching by return demonstration before discharge',
 stem:`<p>Ms. Yeboah, 58, is going home with a wound requiring daily dressing changes. She declined home health services; her son will help.</p><p>Which action should the nurse take before discharge?</p>`,
 o:[["Have Ms. Yeboah or her son demonstrate the dressing change",1,"Without home care, the client or caregiver demonstrates the dressing change."],
 ["Give her a printed handout and the clinic phone number",0,"A handout alone doesn't verify competence."],

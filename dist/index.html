@@ -3850,7 +3850,7 @@ st:"Hives + airway + hypotension = anaphylaxis.",src:"Ch 21 S52, S56 (Std)"}
 /* Quiz bank Ch 21, part A (#28–#36). */
 QB.push(
 /* ---------- #28 Pressure injury staging ---------- */
-{id:'qb21-01',tp:'b28',fmt:'mx',
+{id:'qb21-01',tp:'b28',fmt:'mx',fx:'Stage by deepest visible tissue; hidden base = unstageable; purple/maroon intact skin = DTI',
 stem:`<p>A wound care nurse is reviewing photos and notes for six clients.</p><p>For each wound, specify the stage.</p>`,
 cols:['Stage 1','Stage 2','Stage 3','Stage 4','Unstageable','Deep-tissue injury'],rowHead:'Wound description',
 rows:[["Intact skin over the coccyx, red, does not blanch with pressure",0,"Nonblanchable erythema of intact skin is Stage 1."],
@@ -3869,7 +3869,7 @@ o:[["Stage 1 pressure injury",1,"In dark skin, Stage 1 appears as a color that <
 ["Normal pigmentation variation",0,"Nonblanching discoloration over a bony prominence in an immobile client is a pressure injury, not normal variation."]],
 st:"Dark-skin Stage 1 = color difference + intact + nonblanching.",src:"Ch 21 S20"},
 
-{id:'qb21-03',tp:'b28',fmt:'mc',
+{id:'qb21-03',tp:'b28',fmt:'mc',fx:'Base covered by slough or eschar: document as unstageable; never guess depth',
 stem:`<p>Ms. Lucero, 84, has a sacral wound. The entire base is covered by yellow-tan slough, and the nurse cannot see how deep it goes.</p><p>Which documentation is accurate?</p>`,
 o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</b> When slough or eschar covers the base, depth can't be determined, so it is documented as unstageable."],
 ["Stage 2 pressure injury with yellow drainage",0,"Stage 2 has a viable pink or red bed <b>without slough</b>."],
@@ -3878,7 +3878,7 @@ o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</
 st:"Don't guess depth. If the base is hidden, the stage is hidden.",src:"Ch 21 S22, S24"},
 
 /* ---------- #29 Preventing skin breakdown ---------- */
-{id:'qb21-04',tp:'b29',fmt:'sata',
+{id:'qb21-04',tp:'b29',fmt:'sata',fx:'Braden-risk prevention: q2h 30-degree tilt, HOB 30 or lower, float heels, RDN, check briefs q2h',
 stem:`<p>Mr. Whitlock, 82, has a Braden score of 11. He is incontinent of urine, eats about half his meals, and stays in bed.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Reposition at least every 2 hours using a 30° lateral tilt",1,"Turn at least q2h, at a 30° tilt rather than 90°."],
 ["Keep the head of the bed at or below 30° unless contraindicated",1,"This prevents shear."],
@@ -3889,7 +3889,7 @@ o:[["Reposition at least every 2 hours using a 30° lateral tilt",1,"Turn at lea
 ["Check under his incontinence brief at least every 2 hours",1,"Inspect under incontinence products at least q2h."]],
 st:"Prevention SATA: two classic wrong answers (donuts, massage) are almost always present.",src:"Ch 21 S9–12"},
 
-{id:'qb21-05',tp:'b29',fmt:'mc',
+{id:'qb21-05',tp:'b29',fmt:'mc',fx:'Never massage or rub reddened skin over bony areas; it increases breakdown',
 stem:`<p>The charge nurse observes assistive personnel (AP) caring for Mrs. Delgado, 88, who is at high risk for pressure injury.</p><p>Which action by the AP requires the nurse to intervene?</p>`,
 o:[["Rubbing lotion firmly into a reddened area on her heel",1,"Reddened areas must <b>not</b> be massaged; it increases the risk of skin breakdown."],
 ["Using a draw sheet with a partner to move her up in bed",0,"Lifting rather than dragging prevents friction."],
@@ -3897,7 +3897,7 @@ o:[["Rubbing lotion firmly into a reddened area on her heel",1,"Reddened areas m
 ["Patting her skin dry after perineal care",0,"Patting, not rubbing, is correct."]],
 st:"'Requires intervention' = find the unsafe action.",src:"Ch 21 S6, S11"},
 
-{id:'qb21-06',tp:'b29',fmt:'mx',
+{id:'qb21-06',tp:'b29',fmt:'mx',fx:'HOB 30 and lift sheet reduce shear; floating heels reduces pressure; barrier cream manages moisture',
 stem:`<p>A nurse is teaching a new graduate how each prevention action works.</p><p>For each action, specify its main purpose.</p>`,
 cols:['Reduces pressure','Reduces shear or friction','Manages moisture'],rowHead:'Action',
 rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide while skin stays put, which is shear."],
@@ -3909,7 +3909,7 @@ rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide whi
 st:"Link each intervention to the mechanism it blocks.",src:"Ch 21 S5–6, S10–11"},
 
 /* ---------- #30 Non-healing wound plan ---------- */
-{id:'qb21-07',tp:'b30',fmt:'mc',
+{id:'qb21-07',tp:'b30',fmt:'mc',fx:'Long-term corticosteroids (prednisone) impair wound healing',
 stem:`<p>Mr. Faulkner, 66, has a Stage 3 sacral pressure injury that hasn't changed size in 4 weeks. History: COPD treated with prednisone 40 mg daily for 6 months, hypertension controlled with lisinopril, and a remote appendectomy.</p><p>Which factor is most likely impairing healing?</p>`,
 o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are a listed systemic cause of impaired cellular proliferation and healing."],
 ["Lisinopril for hypertension",0,"ACE inhibitors aren't on the impaired-healing list."],
@@ -3917,7 +3917,7 @@ o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are 
 ["Controlled blood pressure",0,"Controlled BP supports perfusion."]],
 st:"Scan the history for items on the professor's impaired-healing list.",src:"Ch 21 S101–103"},
 
-{id:'qb21-08',tp:'b30',fmt:'sata',
+{id:'qb21-08',tp:'b30',fmt:'sata',fx:'Non-healing wound: wound specialist, nutrition/prealbumin, report palpable bone (osteomyelitis), adjuvants',
 stem:`<p>Ms. Penrose, 71, has a Stage 4 ischial pressure injury with bone palpable at the base. It has not improved in 6 weeks.</p><p>Which actions should the nurse include in the plan? <b>Select all that apply.</b></p>`,
 o:[["Consult the certified wound care specialist",1,"Key team member for improving tissue integrity."],
 ["Request an RDN consult and check prealbumin",1,"Optimize nutrition; prealbumin, albumin and total protein are the listed labs."],
@@ -3928,7 +3928,7 @@ o:[["Consult the certified wound care specialist",1,"Key team member for improvi
 ["Discuss adjuvant therapy such as negative-pressure wound therapy",1,"Adjuvants are part of the plan for non-healing wounds."]],
 st:"A non-healing plan means find the cause, add expertise, consider adjuvants, and don't over-culture.",src:"Ch 21 S29, S31–33, S48"},
 
-{id:'qb21-09',tp:'b30',fmt:'mx',
+{id:'qb21-09',tp:'b30',fmt:'mx',fx:'Debride: sharp if infected, autolytic if little necrosis, enzymatic if anticoagulated; leave dry heel eschar',
 stem:`<p>A wound care team is choosing debridement for four clients.</p><p>For each situation, specify the most appropriate approach.</p>`,
 cols:['Autolytic','Enzymatic','Surgical (sharp)','Leave intact'],rowHead:'Client situation',
 rows:[["Stable client with an infected wound full of devitalized tissue",2,"Sharp debridement fits wounds with devitalized tissue and infection."],
@@ -3938,7 +3938,7 @@ rows:[["Stable client with an infected wound full of devitalized tissue",2,"Shar
 st:"Match the method to its stated use and contraindications.",src:"Ch 21 S32, S35–36"},
 
 /* ---------- #31 Slow healing: improvement ---------- */
-{id:'qb21-10',tp:'b31',fmt:'mx',
+{id:'qb21-10',tp:'b31',fmt:'mx',fx:'Healing = beefy red granulation, shrinking size, edge epithelium; increasing depth = deterioration',
 stem:`<p>Mr. Ochoa, 60, has a wound healing by secondary intention. The nurse compares this week's findings to last week's.</p><p>For each finding, specify whether it indicates <b>improvement</b> or <b>deterioration</b>.</p>`,
 cols:['Improvement','Deterioration'],rowHead:'Finding',
 rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy granulation is beefy red, moist and slightly spongy."],
@@ -3949,7 +3949,7 @@ rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy gr
 ["Granulation now dusky and friable",1,"A change in the color or texture of granulation is reportable."]],
 st:"Compare to the client's last measurement, not to a perfect wound.",src:"Ch 21 S27–28, S44, S51"},
 
-{id:'qb21-11',tp:'b31',fmt:'mc',
+{id:'qb21-11',tp:'b31',fmt:'mc',fx:'Redness, warmth and swelling on post-op day 2 with approximated edges are expected inflammation',
 stem:`<p>Two days after a deep laceration was sutured, Ms. Reinholt, 34, reports that the area is red, warm, slightly swollen and sore. She is afebrile and the edges are approximated with no drainage.</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5 days and normally brings local edema, pain, erythema and warmth."],
 ["Early wound infection needing antibiotics",0,"Without fever, purulent drainage, fluctuance or spreading redness, these are expected findings."],
@@ -3957,7 +3957,7 @@ o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5
 ["Maturation-phase scar formation",0,"Maturation begins around 3 weeks."]],
 st:"Timeline first: redness and warmth on day 2 are expected.",src:"Ch 21 S96"},
 
-{id:'qb21-12',tp:'b31',fmt:'cloze',
+{id:'qb21-12',tp:'b31',fmt:'cloze',fx:'Greenish-blue fruity-odor pus = Pseudomonas; sudden serosanguineous gush from incision = dehiscence warning',
 stem:`<p>A nurse is reviewing wound drainage findings with a student.</p>`,
 s:'Greenish-blue pus with a fruity odor suggests {0}. A sudden increase in serosanguineous drainage from a sutured incision warns of {1}.',
 b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = Pseudomonas."],["Staphylococcus",0,"Staph = creamy yellow pus."],["Proteus",0,"Proteus = beige pus with a fishy odor."]],
@@ -3965,12 +3965,12 @@ b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = 
 st:"Drainage table: color plus odor names the organism.",src:"Ch 21 S28"},
 
 /* ---------- #32 Inhalation symptoms ---------- */
-{id:'qb21-13',tp:'b32',fmt:'hl',
+{id:'qb21-13',tp:'b32',fmt:'hl',fx:'Inhalation injury cues: hoarseness, facial/oral soot, singed hair, carbonaceous sputum, dysphagia',
 stem:`<p>Mr. Darko, 45, was pulled from a burning apartment after 15 minutes inside. He has burns on both forearms.</p><p><b>Click to highlight the findings that suggest inhalation injury.</b></p>`,
 p:["ED 2215: Alert, anxious. Speaking in a",["hoarse voice",1,"Hoarseness indicates upper airway edema."],". Nurse notes",["black soot in the nares and on the tongue",1,"Soot in the mouth, nose or throat signals smoke inhalation even when the skin burn looks minor."],"and",["singed nasal hairs",1,"<b class=std>Std</b> A classic inhalation sign."],". Coughing up",["dark, sooty sputum",1,"Carbonaceous sputum shows smoke reached the airway."],". Forearms:",["blistered, moist, very painful",0,"Superficial partial-thickness skin burns, not an inhalation sign."],".",["Drooling, says it hurts to swallow",1,"Drooling and difficulty swallowing are listed airway-injury cues."],". BP 142/88 mm Hg,",["HR 112/min",0,"Tachycardia is nonspecific (pain, anxiety, fluid shift)."],"."],
 st:"Inhalation cues live above the shoulders: voice, soot, swallowing, sputum.",src:"Ch 21 S132, S145"},
 
-{id:'qb21-14',tp:'b32',fmt:'mc',
+{id:'qb21-14',tp:'b32',fmt:'mc',fx:'Airway burn: wheezes disappearing with rising work of breathing signals obstruction, intubate',
 stem:`<p>Ms. Ferrante, 38, was rescued from a house fire 40 minutes ago. Her voice is hoarse and the nurse heard expiratory wheezes on arrival.</p><p>Which finding now indicates the most urgent need for intubation?</p>`,
 o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When narrowing becomes severe, air can't move and the wheezes disappear. That signals airway obstruction and warrants immediate intubation."],
 ["She is now coughing up thick, dark, sooty sputum",0,"A sign of inhalation injury, but not the most urgent change."],
@@ -3978,13 +3978,13 @@ o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When 
 ["She has partial-thickness burns across her chin and neck",0,"Facial burns raise suspicion of airway edema but don't indicate obstruction now."]],
 st:"In airway burns, silence isn't improvement; it can mean obstruction.",src:"Ch 21 S145"},
 
-{id:'qb21-15',tp:'b32',fmt:'sata',
+{id:'qb21-15',tp:'b32',fmt:'sata',fx:'Inhalation screening: soot in mouth/nose/throat, hoarseness, dyspnea, cough, stridor, drooling or dysphagia',
 stem:`<p>Mr. Novak, 52, has a small partial-thickness burn on his hand from a kitchen fire in a closed room.</p><p>Which assessments should the nurse perform to screen for inhalation injury? <b>Select all that apply.</b></p>`,
 o:[["Inspect the mouth, nose and throat for soot",1,"Even when the burn seems minor, assess for soot."],["Listen for hoarseness",1,"A listed cue."],["Ask about shortness of breath",1,"A listed cue."],["Listen for cough and stridor",1,"Listed cues."],["Observe for drooling or difficulty swallowing",1,"Listed cues."],["Check capillary refill in the burned hand only",0,"Useful for the hand, but not an inhalation screen."]],
 st:"A minor skin burn can hide a major airway injury.",src:"Ch 21 S132, S145"},
 
 /* ---------- #33 Burn priorities ---------- */
-{id:'qb21-16',tp:'b33',fmt:'mc',
+{id:'qb21-16',tp:'b33',fmt:'mc',fx:'Facial burn with airway cues: securing the airway (early intubation) precedes fluids and analgesia',
 stem:`<p>Mr. Halvorsen, 41, arrives at the ED with full-thickness burns to his chest and arms from a gasoline fire. He is hoarse and has soot around his mouth. BP 104/68 mm Hg, HR 124/min, T 35.9 °C (96.6 °F). He rates his pain 9/10.</p><p>Which action is the nurse's <b>first</b> priority?</p>`,
 o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase priority #1 is securing the airway. Hoarseness and soot signal impending airway edema."],
 ["Start lactated Ringer's by the Parkland formula",0,"Circulation is priority #2."],
@@ -3992,24 +3992,24 @@ o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase prior
 ["Give IV morphine for his pain",0,"Comfort is priority #4."]],
 st:"Emergent phase: airway → circulation → temperature → analgesia → emotional support.",src:"Ch 21 S144"},
 
-{id:'qb21-17',tp:'b33',fmt:'sata',
+{id:'qb21-17',tp:'b33',fmt:'sata',fx:'Emergent-phase priorities: airway, circulation/fluids, temperature, analgesia, emotional support',
 stem:`<p>A nurse is planning care for Ms. Iwata, 33, during the emergent phase after a 40% TBSA burn.</p><p>Which are priorities during this phase? <b>Select all that apply.</b></p>`,
 o:[["Maintaining a patent airway",1,"Emergent priority."],["Supporting circulation with fluid resuscitation",1,"Emergent priority."],["Maintaining body temperature",1,"Emergent priority."],["Providing analgesics for comfort",1,"Emergent priority."],["Providing emotional support",1,"Emergent priority."],["Beginning a resistive exercise program",0,"Rehabilitative phase."],["Teaching her to perform her own dressing changes",0,"Self-care teaching belongs to later phases; the professor's SATA marks self-ADLs as not a priority."]],
 st:"Emergent = keep them alive and comfortable; function comes later.",src:"Ch 21 S144, S191–192"},
 
-{id:'qb21-18',tp:'b33',fmt:'mx',
+{id:'qb21-18',tp:'b33',fmt:'mx',fx:'Burn phases: emergent fluids/airway; acute wounds, infection, nutrition; rehab contractures, function, coping',
 stem:`<p>A nurse is organizing burn care by phase.</p><p>For each focus, specify the phase in which it is the main emphasis.</p>`,
 cols:['Emergent','Acute','Rehabilitative'],rowHead:'Focus',
 rows:[["Fluid resuscitation and airway support",0,"Emergent (resuscitation) phase."],["Wound care and infection prevention until wound closure",1,"The acute phase runs from about 36–48 hr until wound closure."],["Preventing contractures and returning to work and family roles",2,"Rehabilitative phase: from closure to highest function."],["Nutrition for hypermetabolism and pain control during dressing changes",1,"Acute phase focus."],["Psychosocial adjustment that may take years",2,"Rehabilitation may take years or a lifetime."]],
 st:"Anchor each phase to its start and end point.",src:"Ch 21 S143–144, S149–151"},
 
 /* ---------- #34 Risk factors for burns ---------- */
-{id:'qb21-19',tp:'b34',fmt:'sata',
+{id:'qb21-19',tp:'b34',fmt:'sata',fx:'Burn prevention: water heater below 120 F, test detectors q6mo, no smoking in bed, family escape plan',
 stem:`<p>A community health nurse is teaching burn prevention at a senior center.</p><p>Which statements by participants indicate understanding? <b>Select all that apply.</b></p>`,
 o:[["\"I'll set my water heater below 120 degrees.\"",1,"Below 120°F (49°C)."],["\"I'll test my smoke and CO detectors every 6 months.\"",1,"Ensure detectors work every 6 months."],["\"I won't smoke in bed or after taking my sleeping pill.\"",1,"Never smoke in bed or when taking drugs that induce sleep."],["\"Lighter fluid on a slow charcoal fire speeds things up safely.\"",0,"Never add flammable substances to an open flame."],["\"My family has a meeting place outside if there's a fire.\"",1,"A planned escape route with a meeting place."],["\"A space heater is safe next to my bed if I keep the door closed.\"",0,"Space heaters are used with extreme caution and away from bedding."]],
 st:"Prevention statements: water temp, detectors, smoking, accelerants, escape plan.",src:"Ch 21 S142"},
 
-{id:'qb21-20',tp:'b34',fmt:'mc',
+{id:'qb21-20',tp:'b34',fmt:'mc',fx:'Highest burn risk: older adult smoking in bed after a sedative without working smoke detectors',
 stem:`<p>A home health nurse reviews four clients' living situations.</p><p>Which client is at greatest risk for a burn injury?</p>`,
 o:[["An 81-year-old who smokes in bed after taking a sleep aid and has no working smoke detector",1,"Smoking in bed, sedating drugs and no working smoke detector are each listed risks, and together they compound."],
 ["A 45-year-old who cooks with an electric stove and has detectors on every floor",0,"Working detectors are protective."],
@@ -4017,14 +4017,14 @@ o:[["An 81-year-old who smokes in bed after taking a sleep aid and has no workin
 ["A 55-year-old who stores matches in a locked cabinet",0,"Protective behavior."]],
 st:"Stacked unsafe behaviors identify the highest-risk client.",src:"Ch 21 S141–142, S153"},
 
-{id:'qb21-21',tp:'b34',fmt:'mx',
+{id:'qb21-21',tp:'b34',fmt:'mx',fx:'Burn type by agent: oven cleaner chemical, hot tar contact, entry/exit wounds electrical, hot liquid scald',
 stem:`<p>A nurse is classifying burn causes.</p><p>For each scenario, specify the burn type.</p>`,
 cols:['Chemical','Contact','Electrical','Scald'],rowHead:'Scenario',
 rows:[["Oven cleaner splashed on the forearm",0,"Alkalis such as oven cleaners cause chemical burns and liquefy tissue."],["Roofer's leg touched by hot tar",1,"Hot tar or metal = contact burn; tar over 400°F (204.4°C) causes deep injury in seconds."],["Lineworker with small entry and exit wounds",2,"Entry and exit wounds = electrical (iceberg effect)."],["Older adult spills hot soup on the chest",3,"Hot liquid = scald, common in older adults; spills burn the chest and arms."]],
 st:"Name the agent first; the type follows.",src:"Ch 21 S127–134"},
 
 /* ---------- #35 Skin inflammation recognition ---------- */
-{id:'qb21-22',tp:'b35',fmt:'mx',
+{id:'qb21-22',tp:'b35',fmt:'mx',fx:'Itchy flexural thickening = atopic; post-drug rash = eruption; brief welts = hives; sharp edge = contact',
 stem:`<p>A dermatology clinic nurse is triaging four clients.</p><p>For each presentation, specify the most likely condition.</p>`,
 cols:['Contact dermatitis','Atopic dermatitis','Drug eruption','Urticaria'],rowHead:'Presentation',
 rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knees; lines under the eyes",1,"Lichenification, extreme itch, antecubital/popliteal distribution and Dennie-Morgan lines are atopic dermatitis."],
@@ -4033,23 +4033,23 @@ rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knee
 ["Itchy rash with a sharp straight border exactly where a new watch band sits",0,"Geometric margins matching contact are contact dermatitis."]],
 st:"Distribution + timing identify the dermatitis.",src:"Ch 21 S52, S59–61"},
 
-{id:'qb21-23',tp:'b35',fmt:'mc',
+{id:'qb21-23',tp:'b35',fmt:'mc',fx:'Earlobe rash after costume jewelry = nickel allergic contact dermatitis',
 stem:`<p>Ms. Kaplan, 27, has an itchy, weeping rash confined to both earlobes since she started wearing new costume earrings.</p><p>Which allergen should the nurse suspect?</p>`,
 o:[["Nickel",1,"Nickel allergy presents on the earlobes."],["Hair dye",0,"Hair product allergy affects the scalp."],["Toothpaste",0,"Mouthwash/toothpaste allergy is perioral."],["Rubber in shoes",0,"Shoe/rubber allergy affects the dorsum of the feet."]],
 st:"Contact dermatitis maps to the contact site.",src:"Ch 21 S59"},
 
-{id:'qb21-24',tp:'b35',fmt:'sata',
+{id:'qb21-24',tp:'b35',fmt:'sata',fx:'Dry-skin pruritus: tepid bath every other day, superfatted soap, pat dry, humidifier, short nails',
 stem:`<p>Mr. Ostrowski, 74, has generalized pruritus from very dry skin.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Take a full bath or shower every other day in tepid water",1,"Every other day, tepid water."],["Use a superfatted, nonalkaline soap",1,"For example Eucerin pH5 or Dove."],["Pat skin dry instead of rubbing",1,"Patting avoids irritation."],["Use a humidifier when the furnace is running",1,"Listed teaching."],["Keep fingernails trimmed short",1,"Reduces damage from scratching."],["Apply rubbing alcohol to cool itchy areas",0,"Drying agents worsen dry skin."],["Take hot showers to relieve the itch",0,"Tepid water; heat dries skin."]],
 st:"Dry-skin teaching: tepid, gentle, moisture in, drying agents out.",src:"Ch 21 S53–55"},
 
 /* ---------- #36 Chronic wound plan ---------- */
-{id:'qb21-25',tp:'b36',fmt:'sata',
+{id:'qb21-25',tp:'b36',fmt:'sata',fx:'Dressing change: nonpharm pain relief first, saline periwound cleanse, report necrosis, choose with WOC nurse',
 stem:`<p>Ms. Gruber, 77, has a chronic Stage 3 pressure injury. The nurse is preparing her dressing change.</p><p>Which actions follow best practice? <b>Select all that apply.</b></p>`,
 o:[["Use nonpharmacologic pain relief measures as the first-line strategy",1,"Nonpharmacologic pain management is first-line."],["Gently cleanse the skin around the wound with normal saline",1,"Cleanse surrounding skin gently with normal saline."],["Assess and report necrotic tissue and exudate amount",1,"Assess and report to the provider."],["Choose the dressing with the certified wound care nurse",1,"Select dressings with the wound care nurse based on assessment and goals."],["Use a standardized measurement method",1,"So all professionals use the same approach."],["Scrub the wound bed firmly to remove debris",0,"Aggressive scrubbing damages granulation tissue."]],
 st:"Best-practice list from slides 32–33 is the answer key.",src:"Ch 21 S32–33"},
 
-{id:'qb21-26',tp:'b36',fmt:'mc',
+{id:'qb21-26',tp:'b36',fmt:'mc',fx:'Permanent pacemaker is a contraindication to electrical stimulation wound therapy',
 stem:`<p>Mr. Harlan, 69, has a chronic venous wound on his lower leg. Electrical stimulation therapy is being considered.</p><p>Which finding in his history should the nurse report before therapy begins?</p>`,
 o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a pacemaker, a wound over the heart, or skin cancer involving the wound."],
 ["Type 2 diabetes",0,"Diabetes impairs healing but doesn't contraindicate e-stim."],
@@ -4057,7 +4057,7 @@ o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a
 ["Allergy to penicillin",0,"Not relevant to e-stim."]],
 st:"Know the three e-stim contraindications.",src:"Ch 21 S37"},
 
-{id:'qb21-27',tp:'b36',fmt:'mc',
+{id:'qb21-27',tp:'b36',fmt:'mc',fx:'Verify home wound care teaching by return demonstration before discharge',
 stem:`<p>Ms. Yeboah, 58, is going home with a wound requiring daily dressing changes. She declined home health services; her son will help.</p><p>Which action should the nurse take before discharge?</p>`,
 o:[["Have Ms. Yeboah or her son demonstrate the dressing change",1,"Without home care, the client or caregiver demonstrates the dressing change."],
 ["Give her a printed handout and the clinic phone number",0,"A handout alone doesn't verify competence."],
@@ -4069,7 +4069,7 @@ st:"Verify skills by return demonstration.",src:"Ch 21 S26, S51"}
 /* Quiz bank Ch 21, part B (#37–#46). */
 QB.push(
 /* ---------- #37 Inhalation burns: CO, cyanide ---------- */
-{id:'qb21-28',tp:'b37',fmt:'mc',
+{id:'qb21-28',tp:'b37',fmt:'mc',fx:'CO poisoning: SpO2 falsely normal; give 100% O2 by non-rebreather',
 stem:`<p>Mr. Lindgren, 63, was found in a closed garage after a small fire. He is confused and reports a pounding headache. Skin is flushed cherry red. SpO₂ reads 99% on room air.</p><p>Which action should the nurse take?</p>`,
 o:[["Apply 100% oxygen by non-rebreather mask",1,"<b class=std>Std</b> CO binds hemoglobin and pulse oximetry can't tell COHb from oxyhemoglobin, so 99% is falsely reassuring. High-flow O₂ speeds CO elimination."],
 ["Document SpO₂ 99%: oxygenation adequate",0,"SpO₂ is unreliable in CO poisoning."],
@@ -4077,13 +4077,13 @@ o:[["Apply 100% oxygen by non-rebreather mask",1,"<b class=std>Std</b> CO binds 
 ["Give acetaminophen for the headache",0,"The headache is a CO symptom; treat the cause."]],
 st:"CO + normal pulse ox = don't trust the number.",src:"Ch 21 S135–137 (Std)"},
 
-{id:'qb21-29',tp:'b37',fmt:'mx',
+{id:'qb21-29',tp:'b37',fmt:'mx',fx:'COHb severity cut-offs: under 20 mild, 20-40 moderate, 40-60 severe, over 60 fatal',
 stem:`<p>A nurse is reviewing carboxyhemoglobin (COHb) levels for four fire victims.</p><p>For each level, specify the severity.</p>`,
 cols:['Mild','Moderate','Severe','Fatal'],rowHead:'COHb',
 rows:[["15%",0,"11–20% = mild: headache, ↓cerebral function, ↓visual acuity, slight breathlessness."],["32%",1,"21–40% = moderate: confusion, tinnitus, vertigo, ↓BP, irregular HR, ST depression."],["52%",2,"41–60% = severe: coma, convulsions, cardiopulmonary instability."],["70%",3,"61–80% = fatal."]],
 st:"Remember 20-40-60-80 as the upper cut-offs.",src:"Ch 21 S136–138"},
 
-{id:'qb21-30',tp:'b37',fmt:'mc',
+{id:'qb21-30',tp:'b37',fmt:'mc',fx:'Burning synthetics/wool/silk with fast-then-slow HR and RR = cyanide poisoning',
 stem:`<p>Ms. Petit, 47, was in a house fire where a polyurethane foam couch burned. On arrival she was tachycardic and tachypneic; now HR has fallen to 48/min and RR to 8/min. She is confused and flushed.</p><p>Which poisoning should the nurse suspect?</p>`,
 o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea and tachycardia followed by bradypnea and bradycardia are the slide's pattern."],
 ["Carbon monoxide only",0,"CO shares headache and confusion, but the fast-then-slow pattern after burning foam points to cyanide."],
@@ -4092,51 +4092,51 @@ o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea 
 st:"Material clue (foam, wool, silk) + fast-then-slow vitals = cyanide.",src:"Ch 21 S139"},
 
 /* ---------- #38 Fluid resuscitation ---------- */
-{id:'qb21-31',tp:'b38',fmt:'num',
+{id:'qb21-31',tp:'b38',fmt:'num',fx:'Parkland 24-h total = 4 mL x kg x %TBSA (partial + full thickness)',
 stem:`<p>Mr. Esposito weighs 88 kg and has partial- and full-thickness burns over 40% TBSA.</p><p>Using the Parkland formula, how many mL of fluid should he receive in the <b>first 24 hours</b>?</p>`,
 ans:14080,tol:0,unit:'mL',hint:'Enter a whole number.',
 steps:`<ol><li>Parkland: 4 mL × kg × %TBSA</li><li>4 × 88 = 352</li><li>352 × 40 = <b>14,080 mL</b> over 24 hours</li><li>Half (7,040 mL) in the first 8 hours post-burn; 7,040 mL over the next 16 hours</li></ol>`,
 st:"Write the formula before you plug in numbers.",src:"Ch 21 S147"},
 
-{id:'qb21-32',tp:'b38',fmt:'num',
+{id:'qb21-32',tp:'b38',fmt:'num',fx:'Parkland: convert lb to kg, then half the 24-h total over the first 8 h',
 stem:`<p>Ms. Ward weighs 165 lb and has a 36% TBSA burn. She arrives within 30 minutes of the injury.</p><p>Using the Parkland formula, at what rate (mL/hr) should fluid infuse during the <b>first 8 hours</b>?</p>`,
 ans:675,tol:0,unit:'mL/hr',hint:'Round to the nearest whole number.',
 steps:`<ol><li>165 lb ÷ 2.2 = 75 kg</li><li>4 × 75 × 36 = 10,800 mL/24 hr</li><li>First half = 5,400 mL over 8 hours</li><li>5,400 ÷ 8 = <b>675 mL/hr</b></li></ol>`,
 st:"Convert pounds first; then total, halve, divide by hours.",src:"Ch 21 S147"},
 
-{id:'qb21-33',tp:'b38',fmt:'mx',
+{id:'qb21-33',tp:'b38',fmt:'mx',fx:'Burn fluid shifts: first 24 h leak (edema, high Hct); 48-72 h remobilization (diuresis, low Na)',
 stem:`<p>A nurse is tracking fluid shifts in Mr. Abara, 36, who has a 45% TBSA burn.</p><p>For each finding, specify when it is most expected.</p>`,
 cols:['First 24 hours (capillary leak)','48–72 hours (fluid remobilization)'],rowHead:'Finding',
 rows:[["Rising hematocrit from hemoconcentration",0,"Plasma leaks into the interstitium, so blood concentrates."],["Large increase in urine output (diuresis)",1,"Edema fluid returns to the vessels and kidney flow rises."],["Generalized edema forming",0,"Third spacing during capillary leak."],["Serum sodium 129 mEq/L (136 to 145 mEq/L)",1,"Hyponatremia develops during remobilization."],["Tachycardia with low cardiac output",0,"Hypovolemia from the initial fluid shift."]],
 st:"Leak first (edema, ↑Hct, low CO), then return (diuresis, ↓Na).",src:"Ch 21 S118–119"},
 
 /* ---------- #39 Rule of 9s ---------- */
-{id:'qb21-34',tp:'b39',fmt:'num',
+{id:'qb21-34',tp:'b39',fmt:'num',fx:'Rule of nines: count partial and full thickness only; superficial burns are excluded',
 stem:`<p>Using the adult Rule of Nines chart (head 9, chest 9, abdomen 9, upper back 9, lower back 9, each arm 9, each leg anterior 9 and posterior 9, perineum 1), calculate the %TBSA for Mr. Kofi:</p><ul><li>Partial-thickness burns to the entire chest and abdomen</li><li>Full-thickness burns to the entire right arm</li><li>Partial-thickness burn to the front of the right leg</li><li>Superficial (first-degree) sunburn of the face</li></ul>`,
 ans:36,tol:0,unit:'% TBSA',hint:'Enter a whole number.',
 steps:`<ol><li>Chest 9 + abdomen 9 = 18</li><li>Entire right arm = 9</li><li>Anterior right leg = 9</li><li>Face sunburn is superficial → <b>not counted</b></li><li>18 + 9 + 9 = <b>36%</b></li></ol>`,
 st:"Cross out superficial burns before adding.",src:"Ch 21 S107–108"},
 
-{id:'qb21-35',tp:'b39',fmt:'num',
+{id:'qb21-35',tp:'b39',fmt:'num',fx:'Parkland: first half due 8 h from burn time, so divide by hours remaining after arrival',
 stem:`<p>Ms. Barros weighs 176 lb and has a 30% TBSA burn that occurred at <b>0700</b>. She arrives at the burn center at <b>1000</b> and received no IV fluid before arrival.</p><p>At what rate (mL/hr) must fluid infuse to complete the first half of her Parkland volume on time?</p>`,
 ans:960,tol:0,unit:'mL/hr',hint:'Round to the nearest whole number.',
 steps:`<ol><li>176 lb ÷ 2.2 = 80 kg</li><li>4 × 80 × 30 = 9,600 mL/24 hr</li><li>First half = 4,800 mL, due within 8 hours <b>of the burn</b>: by 1500</li><li>Time left: 1000 → 1500 = 5 hours</li><li>4,800 ÷ 5 = <b>960 mL/hr</b></li></ol>`,
 st:"The 8-hour clock starts at the time of the burn, not arrival.",src:"Ch 21 S147 (Std timing)"},
 
-{id:'qb21-36',tp:'b39',fmt:'num',
+{id:'qb21-36',tp:'b39',fmt:'num',fx:'Parkland second half infuses over the next 16 h (hours 9-24)',
 stem:`<p>Mr. Tran weighs 60 kg and has burns to the entire head, both entire arms and the entire anterior trunk (chest and abdomen), all partial thickness.</p><p>What rate (mL/hr) should the nurse expect during hours 9 through 24 after the burn?</p>`,
 ans:337.5,tol:0.05,unit:'mL/hr',hint:'Round to the nearest tenth.',
 steps:`<ol><li>%TBSA: head 9 + arms 18 + chest 9 + abdomen 9 = 45%</li><li>4 × 60 × 45 = 10,800 mL/24 hr</li><li>Second half = 5,400 mL over 16 hours</li><li>5,400 ÷ 16 = <b>337.5 mL/hr</b></li></ol>`,
 st:"Second half runs over 16 hours, not 8.",src:"Ch 21 S107, S147"},
 
 /* ---------- #40 Blistery rash ---------- */
-{id:'qb21-37',tp:'b40',fmt:'mx',
+{id:'qb21-37',tp:'b40',fmt:'mx',fx:'Blisters: dermatomal band = zoster, lip cluster = HSV, linear streaks = contact, febrile sheet = SJS/TEN',
 stem:`<p>A nurse in an urgent care clinic sees four clients with blistering rashes.</p><p>For each presentation, specify the most likely cause.</p>`,
 cols:['Herpes simplex','Herpes zoster','Contact dermatitis','SJS/TEN'],rowHead:'Presentation',
 rows:[["Burning pain on the left chest for 2 days, now a band of vesicles stopping at the midline",1,"Pain precedes a unilateral dermatomal eruption: zoster."],["Grouped vesicles on a red base at the lip corner, same place as last winter",0,"Grouped vesicles on an erythematous base recurring in the same spot: simplex."],["Linear streaks of vesicles on both forearms after clearing brush",2,"Plant allergy classically shows linear streaks: contact dermatitis."],["Fever, then widespread blistering with peeling skin and burning eyes 10 days after starting allopurinol",3,"Drug-triggered blistering with mucosal and eye involvement: SJS/TEN."]],
 st:"Pattern (band, cluster, streak, sheet) + history identify the blister.",src:"Ch 21 S59, S81, S83, S171–174"},
 
-{id:'qb21-38',tp:'b40',fmt:'mc',
+{id:'qb21-38',tp:'b40',fmt:'mc',fx:'Blistering rash with mucosal/eye pain on lamotrigine = SJS/TEN: stop drug, notify provider',
 stem:`<p>Ms. Albrecht, 34, started lamotrigine 2 weeks ago. She now has a spreading blistering rash, painful mouth sores, and says, "My eyes feel like they're burning."</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Hold the lamotrigine and notify the provider immediately",1,"Lamotrigine is a listed SJS/TEN trigger. The first nursing action is to STOP the suspected drug."],
 ["Apply a cool compress and recheck in 4 hours",0,"Delaying lets the reaction progress."],
@@ -4144,7 +4144,7 @@ o:[["Hold the lamotrigine and notify the provider immediately",1,"Lamotrigine is
 ["Swab a lesion for herpes simplex culture",0,"The drug history makes SJS/TEN the priority concern."]],
 st:"Drug-triggered blistering: stop the drug before anything else.",src:"Ch 21 S173–174"},
 
-{id:'qb21-39',tp:'b40',fmt:'mc',
+{id:'qb21-39',tp:'b40',fmt:'mc',fx:'Zoster antivirals work best started within 72 h of rash onset',
 stem:`<p>Mr. Feld, 71, was diagnosed with herpes zoster today; the rash erupted yesterday. He was prescribed valacyclovir.</p><p>Which statement indicates he understands the teaching?</p>`,
 o:[["\"The medicine works best when it's started within 3 days of the rash.\"",1,"Antivirals are most helpful in the first 72 hours after eruption."],
 ["\"Once the blisters crust over, I can stop taking the medicine.\"",0,"He completes the prescribed course."],
@@ -4153,7 +4153,7 @@ o:[["\"The medicine works best when it's started within 3 days of the rash.\"",1
 st:"Zoster antivirals = early, within 72 hours.",src:"Ch 21 S83"},
 
 /* ---------- #41 Psoriasis ---------- */
-{id:'qb21-40',tp:'b41',fmt:'mc',
+{id:'qb21-40',tp:'b41',fmt:'mc',fx:'Psoriasis is not contagious; ungloved touch communicates acceptance',
 stem:`<p>A nurse is meeting Ms. Varga, 42, who has extensive plaque psoriasis on her hands and forearms, for the first time.</p><p>Which action best communicates acceptance?</p>`,
 o:[["Shaking her hand without gloves during the introduction",1,"Therapeutic touch: shake hands or pat the shoulder without gloves during social interactions. Touch communicates acceptance more than any other gesture."],
 ["Putting on gloves before the handshake to protect her skin",0,"Gloves during social contact signal fear of contagion; psoriasis isn't infectious."],
@@ -4161,12 +4161,12 @@ o:[["Shaking her hand without gloves during the introduction",1,"Therapeutic tou
 ["Commenting that the plaques don't look that bad",0,"Minimizing isn't therapeutic."]],
 st:"Psoriasis = autoimmune, not contagious; touch matters.",src:"Ch 21 S68"},
 
-{id:'qb21-41',tp:'b41',fmt:'sata',
+{id:'qb21-41',tp:'b41',fmt:'sata',fx:'Psoriasis flare triggers: stress, skin trauma (Koebner), strep infection, medications; genetics predisposes',
 stem:`<p>Mr. Lindholm, 38, has psoriasis. The nurse is completing his history.</p><p>Which factors should the nurse explore as possible flare triggers? <b>Select all that apply.</b></p>`,
 o:[["Recent emotional stress",1,"Stress is a listed trigger."],["A recent cut or scrape on his elbow",1,"Skin injury is a listed trigger."],["A recent strep throat infection",1,"Infection is a listed trigger."],["A new medication",1,"Medications are listed triggers."],["Family history of psoriasis",1,"Ask about family history (genetic component)."],["Shaking hands with someone who has psoriasis",0,"Psoriasis isn't contagious."]],
 st:"Triggers: environment, stress, skin injury, medications, infection, plus genetics.",src:"Ch 21 S63, S65"},
 
-{id:'qb21-42',tp:'b41',fmt:'mc',
+{id:'qb21-42',tp:'b41',fmt:'mc',fx:'Topical retinoids are teratogenic: reliable contraception required',
 stem:`<p>Ms. Ochieng, 26, is prescribed a topical retinoid for psoriasis.</p><p>Which teaching point is most important?</p>`,
 o:[["Use reliable contraception because the drug can harm a fetus",1,"Topical retinoids are teratogenic."],
 ["Apply it before UVB sessions to boost the effect",0,"Not on the slides; photosensitivity is a concern."],
@@ -4175,13 +4175,13 @@ o:[["Use reliable contraception because the drug can harm a fetus",1,"Topical re
 st:"Teratogen = pregnancy teaching first.",src:"Ch 21 S67"},
 
 /* ---------- #42 Burn classifications ---------- */
-{id:'qb21-43',tp:'b42',fmt:'mx',
+{id:'qb21-43',tp:'b42',fmt:'mx',fx:'Superficial dry, painful; SPT moist, blistered; DPT drier, less blanching; full white, leathery, painless',
 stem:`<p>A burn nurse is assessing five burned areas.</p><p>For each description, specify the depth.</p>`,
 cols:['Superficial','Superficial partial','Deep partial','Full thickness','Fourth degree'],rowHead:'Description',
 rows:[["Dry, pink, painful, no blisters",0,"Superficial: dry pink-red, painful, no blisters."],["Moist, red, blanching, blistered and extremely painful",1,"Superficial partial: moist, red, blanching, blistering, much pain."],["Less moist, less blanching, rare blisters, soft dry eschar, some pain",2,"Deep partial thickness."],["White, leathery, painless with hard inelastic eschar",3,"Full thickness: any color, no pain, hard eschar."],["Black, with exposed tendon and bone",4,"Fourth degree: into muscle, tendon, bone."]],
 st:"Pain and blisters peak at superficial partial and disappear at full thickness.",src:"Ch 21 S111, S114, S116"},
 
-{id:'qb21-44',tp:'b42',fmt:'mc',
+{id:'qb21-44',tp:'b42',fmt:'mc',fx:'Painless white leathery center of a burn = full thickness, nerve endings destroyed',
 stem:`<p>Ms. Duval, 50, has a scald burn on her thigh. The outer area is red, moist and blistered and she says it is excruciating. The center is white and leathery, and she does not feel the nurse touch it.</p><p>How should the nurse interpret the center?</p>`,
 o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness burns are painless because nerves are destroyed; a painful partial-thickness rim often surrounds them."],
 ["A superficial burn that is healing",0,"Superficial burns are pink, dry and painful."],
@@ -4189,7 +4189,7 @@ o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness 
 ["Expected numbness from the scald cooling",0,"Loss of sensation signals depth, not cooling."]],
 st:"Painless in a painful burn = deepest area.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-45',tp:'b42',fmt:'cloze',
+{id:'qb21-45',tp:'b42',fmt:'cloze',fx:'Superficial partial heals in about 2 weeks by regrowth; full thickness needs grafting',
 stem:`<p>A nurse is explaining burn healing to the family of Mr. Kerr, 58.</p>`,
 s:'A superficial partial-thickness burn usually heals in about {0}, while a full-thickness burn {1}.',
 b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."],["2 days",0,"Too short."],["6 months",0,"Far too long for superficial partial thickness."]],
@@ -4197,12 +4197,12 @@ b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."
 st:"Depth predicts healing route: regrowth versus graft.",src:"Ch 21 S105, S110–111, S114"},
 
 /* ---------- #43 Priority interventions: burns ---------- */
-{id:'qb21-46',tp:'b43',fmt:'sata',
+{id:'qb21-46',tp:'b43',fmt:'sata',fx:'Burn sepsis cues: rising fluid needs, ileus, hyperglycemia, thrombocytopenia, high or low WBC, acidosis',
 stem:`<p>Mr. Ansah, 44, is on day 6 after a 35% TBSA burn.</p><p>Which findings should the nurse recognize as possible signs of infection or sepsis? <b>Select all that apply.</b></p>`,
 o:[["Increasing IV fluid needs to keep urine output at goal",1,"Listed sepsis cue."],["New paralytic ileus",1,"GI dysfunction is listed."],["Glucose 236 mg/dL in a client without diabetes",1,"Hyperglycemia is listed."],["Platelets 88,000/mm³",1,"Thrombocytopenia is listed."],["WBC 3,200/mm³",1,"A WBC change above <b>or below</b> normal is listed."],["Metabolic acidosis on ABG",1,"Listed."],["Steady urine output with stable vital signs",0,"Stability doesn't suggest sepsis."]],
 st:"Burn sepsis cues are systemic: fluids, GI, glucose, platelets, WBC either way, acidosis.",src:"Ch 21 S146"},
 
-{id:'qb21-47',tp:'b43',fmt:'mc',
+{id:'qb21-47',tp:'b43',fmt:'mc',fx:'Burn over 30% TBSA on a ventilator: stress-ulcer prophylaxis (PPI) plus early enteral feeding',
 stem:`<p>Ms. Choi, 39, has a 42% TBSA burn and is mechanically ventilated. The nurse reviews new prescriptions.</p><p>Which prescription addresses a burn-specific GI risk?</p>`,
 o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with ventilation and over 30% TBSA; they're prevented with H2 blockers, PPIs and early enteral feeding."],
 ["Delay all feeding for 7 days to rest the gut",0,"Early enteral feeding is protective."],
@@ -4210,7 +4210,7 @@ o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with
 ["Daily stool softener only",0,"Doesn't address stress ulcers."]],
 st:"Burn over 30% TBSA = stress ulcer prophylaxis + early enteral feeds.",src:"Ch 21 S121, S148"},
 
-{id:'qb21-48',tp:'b43',fmt:'mc',
+{id:'qb21-48',tp:'b43',fmt:'mc',fx:'Burn hypermetabolism: high-calorie meals plus snacks; PEG feeding if intake stays inadequate',
 stem:`<p>Mr. Batista, 29, is in the acute phase after a 30% TBSA burn. He has lost 4 kg and eats about 40% of his meals.</p><p>Which plan best meets his nutritional needs?</p>`,
 o:[["High-calorie diet, 3 meals + 2–3 snacks; PEG if intake stays low",1,"High calorie, may need PEG, 3 meals with 2–3 snacks. Hypermetabolism raises calorie and O₂ needs."],
 ["Low-protein diet to protect his kidneys from overload",0,"Burn clients need high protein and calories."],
@@ -4219,13 +4219,13 @@ o:[["High-calorie diet, 3 meals + 2–3 snacks; PEG if intake stays low",1,"High
 st:"Burns = hypermetabolic; feed aggressively.",src:"Ch 21 S122, S148"},
 
 /* ---------- #44 Assessment: partial thickness ---------- */
-{id:'qb21-49',tp:'b44',fmt:'mx',
+{id:'qb21-49',tp:'b44',fmt:'mx',fx:'Superficial partial: blisters, very painful, heals ~2 wk; deep partial: drier, soft dry eschar, may need graft',
 stem:`<p>A nurse is comparing two partial-thickness burns.</p><p>For each feature, specify which depth it describes.</p>`,
 cols:['Superficial partial thickness','Deep partial thickness'],rowHead:'Feature',
 rows:[["Blisters present",0,"Superficial partial: yes; deep partial: rare."],["Soft, dry eschar",1,"Deep partial has soft, dry eschar; superficial partial has none."],["Very painful",0,"Superficial partial = much pain."],["Less moist, less blanching",1,"Deep partial."],["Heals in about 2 weeks",0,"Superficial partial."],["May need grafting; heals in 2–6 weeks",1,"Deep partial."]],
 st:"Superficial partial = wet, blistered, very painful. Deep partial = drier, eschar, less pain.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-50',tp:'b44',fmt:'mc',
+{id:'qb21-50',tp:'b44',fmt:'mc',fx:'Superficial partial-thickness burn: moist, red, blanching, blistered, very painful',
 stem:`<p>Ms. Ruiz, 24, spilled boiling water on her forearm 1 hour ago.</p><p>Which finding is consistent with a superficial partial-thickness burn?</p>`,
 o:[["Moist, red, blanching skin with blisters; very painful",1,"Superficial partial-thickness: moist, red, blanching, blistering, much pain."],
 ["Dry, pink skin without blisters that is tender to touch",0,"Superficial (first-degree)."],
@@ -4233,7 +4233,7 @@ o:[["Moist, red, blanching skin with blisters; very painful",1,"Superficial part
 ["Black, charred skin with tendon exposed in the wound",0,"Fourth degree."]],
 st:"Blisters + pain = superficial partial.",src:"Ch 21 S111"},
 
-{id:'qb21-51',tp:'b44',fmt:'mc',
+{id:'qb21-51',tp:'b44',fmt:'mc',fx:'Deep partial-thickness burn heals in 2-6 weeks and may need a graft',
 stem:`<p>Mr. Osei, 46, has a deep partial-thickness burn on his hand. He asks how long it will take to heal.</p><p>Which response is accurate?</p>`,
 o:[["\"Usually 2 to 6 weeks, and sometimes a skin graft is needed.\"",1,"Deep partial: 2–6 weeks; scar, contraction, limited re-epithelialization; may need grafting."],
 ["\"About 1 week; the top layer will peel.\"",0,"Superficial burns."],
@@ -4242,19 +4242,19 @@ o:[["\"Usually 2 to 6 weeks, and sometimes a skin graft is needed.\"",1,"Deep pa
 st:"Depth → healing time → graft need.",src:"Ch 21 S114"},
 
 /* ---------- #45 Burns over 50% TBSA ---------- */
-{id:'qb21-52',tp:'b45',fmt:'bow',
+{id:'qb21-52',tp:'b45',fmt:'bow',fx:'At 48-72 h remobilization, continued resuscitation-rate fluids cause overload: reassess rate, raise HOB',
 stem:`<p>Mr. Lindberg, 52, is 60 hours after a 55% TBSA burn. Urine output has risen from 45 mL/hr to 220 mL/hr. New crackles are heard in both bases; JVD is present; RR 28/min, SpO₂ 91%. Sodium 128 mEq/L (136 to 145 mEq/L). IV fluids are still running at the resuscitation rate.</p><p><b>Complete the diagram.</b></p>`,
 c:[["Fluid overload during fluid remobilization",1,"At 48–72 hours, edema fluid returns to the vessels, causing diuresis and hyponatremia. Continuing resuscitation-rate fluids now risks overload (crackles, JVD)."],["Burn shock from capillary leak",0,"Capillary leak causes hypovolemia and low urine output in the first 24 hours."],["Acute kidney injury",0,"His urine output is high, not low."],["Smoke inhalation injury",0,"No inhalation history; the timing fits fluid shifts."]],
 a:[["Notify the provider to reassess the IV rate",1,"<b class=std>Std</b> Fluids are titrated down as remobilization occurs."],["Raise the head of the bed",1,"Upright positioning eases breathing with pulmonary congestion."],["Increase the IV rate to keep up with urine output",0,"This worsens overload."],["Restrict all sodium intake",0,"His sodium is already low."],["Insert a second large-bore IV",0,"More access isn't the issue."]],
 m:[["Lung sounds and SpO₂",1,"These track pulmonary congestion."],["Serum sodium",1,"Hyponatremia develops in this phase."],["Wound culture results",0,"Not related to the acute problem."],["Hematocrit for hemoconcentration",0,"Hemoconcentration belongs to the first 24 hours."],["Pain score",0,"Important, but not the parameter for this condition."]],
 st:"Time stamp the burn: 48–72 hours means fluid coming back.",src:"Ch 21 S118"},
 
-{id:'qb21-53',tp:'b45',fmt:'sata',
+{id:'qb21-53',tp:'b45',fmt:'sata',fx:'Early burn compensation is sympathetic: tachycardia, cool pale skin, slow gut, high glucose, low dense urine',
 stem:`<p>Ms. Patel, 40, is 18 hours after a 60% TBSA burn.</p><p>Which findings are expected compensatory responses in the first 2 to 3 days? <b>Select all that apply.</b></p>`,
 o:[["Increased heart rate",1,"Sympathetic stress response."],["Pale, cool extremities with slow capillary refill",1,"Vasoconstriction."],["Decreased bowel sounds",1,"Slowed GI motility."],["Elevated blood glucose",1,"Glycogen release from the liver."],["Decreased urine output with high specific gravity",1,"Fluid conservation."],["Bradycardia",0,"Compensation raises heart rate."],["Warm, flushed extremities",0,"Compensation vasoconstricts the skin."]],
 st:"Compensation = sympathetic: fast heart, cool skin, slow gut, high glucose, low urine.",src:"Ch 21 S124–125"},
 
-{id:'qb21-54',tp:'b45',fmt:'mc',
+{id:'qb21-54',tp:'b45',fmt:'mc',fx:'Burn over 30% TBSA plus mechanical ventilation raises stress (Curling) ulcer risk',
 stem:`<p>Mr. Jansen, 64, has a 52% TBSA burn and lost consciousness in the fire. He is intubated.</p><p>Which condition is he at increased risk for because his burn is over 30% TBSA and he is ventilated?</p>`,
 o:[["Gastric ulcers",1,"Decreased GI blood flow and mucus with increased acid → ulcers, especially with ventilation, multiorgan problems and burns over 30%."],
 ["Hypoglycemia",0,"Stress raises glucose."],
@@ -4263,12 +4263,12 @@ o:[["Gastric ulcers",1,"Decreased GI blood flow and mucus with increased acid �
 st:"Large burn + ventilator = stress-ulcer risk.",src:"Ch 21 S121"},
 
 /* ---------- #46 Melanoma ---------- */
-{id:'qb21-55',tp:'b46',fmt:'hl',
+{id:'qb21-55',tp:'b46',fmt:'hl',fx:'Melanoma signs: irregular shape/border, multiple colors, change in size, itching or bleeding',
 stem:`<p>A nurse is doing a skin check on Mr. Lowell, 57, who worked outdoors for 30 years.</p><p><b>Click to highlight the findings that suggest melanoma.</b></p>`,
 p:["Upper back: a mole that is",["irregular in shape",1,"Irregularly shaped pigmented lesions are suspicious (A and B)."],", with",["red, white and blue areas",1,"Variegated colors are a hallmark."],". Client says it has",["grown noticeably in the past month",1,"Sudden change in size."],"and",["sometimes itches and bleeds",1,"Itching or bleeding is suspicious."],". Forearm:",["rough, scaly patch",0,"More consistent with actinic keratosis."],". Cheek:",["round, uniformly tan freckle unchanged for years",0,"Uniform and stable."],"."],
 st:"Melanoma: irregular, multicolored, changing, itching or bleeding.",src:"Ch 21 S162–163, S168"},
 
-{id:'qb21-56',tp:'b46',fmt:'mc',
+{id:'qb21-56',tp:'b46',fmt:'mc',fx:'In dark skin, melanoma often appears on palms, soles, under nails and mucous membranes',
 stem:`<p>A nurse is teaching skin self-examination to Ms. Adeyemi, 50, who has dark skin.</p><p>Where should the nurse emphasize checking for melanoma?</p>`,
 o:[["Soles of the feet and palms of the hands",1,"In dark-skinned people, melanoma commonly appears on the soles and palms."],
 ["Only sun-exposed areas such as the face",0,"Melanoma can occur anywhere."],
@@ -4276,7 +4276,7 @@ o:[["Soles of the feet and palms of the hands",1,"In dark-skinned people, melano
 ["Areas with tattoos",0,"Not a listed site."]],
 st:"Know the skin-tone-specific sites.",src:"Ch 21 S163, S165"},
 
-{id:'qb21-57',tp:'b46',fmt:'sata',
+{id:'qb21-57',tp:'b46',fmt:'sata',fx:'Skin cancer prevention: avoid midday sun and tanning beds, cover up, monthly self-exam, report changing moles',
 stem:`<p>A nurse is teaching skin cancer prevention at a farmers' market.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Avoid sun exposure during midday",1,"Listed."],["Avoid all tanning beds",1,"Listed."],["Wear a hat, opaque clothing and sunglasses",1,"Listed."],["Examine your skin monthly and keep a body map",1,"Listed."],["Report a mole that darkens, grows or bleeds",1,"Listed."],["Sunscreen is only needed at the beach",0,"Sunscreen appropriate to skin type is used with any sun exposure."],["A base tan from a tanning bed protects against burns",0,"Tanning beds are avoided."]],
 st:"Prevention: avoid, cover, screen, report.",src:"Ch 21 S166–167"}
@@ -4285,7 +4285,7 @@ st:"Prevention: avoid, cover, screen, report.",src:"Ch 21 S166–167"}
 /* Quiz bank Ch 50, part A (#1–#7). */
 QB.push(
 /* ---------- #1 Cirrhosis treatment & lactulose ---------- */
-{id:'qb50-01',tp:'b1',fmt:'mc',
+{id:'qb50-01',tp:'b1',fmt:'mc',fx:'Lactulose overshoot (7 stools, low K and Na): hold next dose and notify provider; goal is 2-3 soft stools',
 stem:`<p>A nurse is caring for Mr. Okafor, 61, who has alcohol-related cirrhosis and hepatic encephalopathy. He receives lactulose 30 mL PO four times daily. Over the past 12 hours he has had 7 liquid stools. This morning he is drowsier than yesterday and oriented only to person. Potassium is 3.1 mEq/L (3.5 to 5.0 mEq/L); sodium is 134 mEq/L (136 to 145 mEq/L).</p><p>Which action should the nurse take first?</p>`,
 o:[["Hold the 0900 lactulose dose and notify the provider of the stool count and potassium level.",1,"Mr. Okafor has far more than the 2–3 soft stools/day that show lactulose is working. Seven liquid stools have caused fluid loss and a potassium of 3.1 mEq/L, and hypokalemia and hypovolemia both <b>worsen</b> encephalopathy. That fits his new drowsiness. The dose needs to be adjusted, and the provider needs the data."],
 ["Give the 0900 lactulose dose on time because his worsening confusion shows ammonia is rising.",0,"His confusion is worse, but the cause in his chart is excessive stool loss with hypokalemia, both listed factors that worsen encephalopathy. More lactulose now would deepen the potassium and fluid losses."],
@@ -4293,7 +4293,7 @@ o:[["Hold the 0900 lactulose dose and notify the provider of the stool count and
 ["Administer the PRN loperamide on his medication record to slow the diarrhea.",0,"Stopping stool output entirely would let ammonia build again. The problem is the lactulose dose, and the provider needs to adjust it; an antidiarrheal works against the therapy's goal of 2–3 soft stools/day."]],
 st:"When a drug's desired effect has been overshot (7 stools versus 2–3), hold the next dose and report. Don't treat the side effect with a second drug.",src:"Ch 50 S22, S24, S36"},
 
-{id:'qb50-02',tp:'b1',fmt:'sata',
+{id:'qb50-02',tp:'b1',fmt:'sata',fx:'Cirrhosis home teaching: daily weight, 2-3 soft stools on lactulose, ~2 g Na, report black stools',
 stem:`<p>A nurse is reinforcing discharge teaching for Ms. Varga, 54, who has cirrhosis with ascites and is prescribed furosemide, spironolactone, and lactulose.</p><p>Which statements by Ms. Varga indicate understanding? <b>Select all that apply.</b></p>`,
 o:[["\"I'll weigh myself each morning after I urinate and before I eat breakfast.\"",1,"Daily weights at the same time, after voiding and before breakfast, track fluid status on diuretics. This is correct."],
 ["\"I'll switch from ibuprofen to acetaminophen for my back pain.\"",0,"Clients with cirrhosis are taught to avoid all OTC drugs, <b>especially acetaminophen and NSAIDs</b>. Trading one hepatotoxic or bleeding-risk drug for another is still unsafe."],
@@ -4305,7 +4305,7 @@ o:[["\"I'll weigh myself each morning after I urinate and before I eat breakfast
 ["\"I can use milk thistle capsules to help my liver heal.\"",0,"Herbal products are on the avoid list for clients with liver disease."]],
 st:"In teaching SATA, test each statement on its own against the rule. Swapping one forbidden OTC drug for another is a classic trap.",src:"Ch 50 S29, S35–37, S52"},
 
-{id:'qb50-03',tp:'b1',fmt:'mx',
+{id:'qb50-03',tp:'b1',fmt:'mx',fx:'Diuretics for ascites: weight/girth loss expected; hyponatremia and orthostatic hypotension need follow-up',
 stem:`<p>Mr. Haddad, 67, has cirrhosis with ascites. He started furosemide 40 mg and spironolactone 100 mg daily 3 days ago. The nurse reviews today's data.</p><p>For each finding, specify whether it is <b>expected</b> with this therapy or <b>requires follow-up</b>.</p>`,
 cols:['Expected','Requires follow-up'],
 rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal of diuresis for ascites. About half a kilogram a day is a safe pace."],
@@ -4317,7 +4317,7 @@ rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal o
 st:"For a drug-monitoring matrix, separate the intended effect (weight, girth) from the dangerous extreme of the same effect (low Na⁺, orthostasis).",src:"Ch 50 S28, S38"},
 
 /* ---------- #2 Hepatitis C transmission ---------- */
-{id:'qb50-04',tp:'b2',fmt:'sata',
+{id:'qb50-04',tp:'b2',fmt:'sata',fx:'Hep C risks: born 1945-1965, transfusion before 1992, hemodialysis, incarceration, shared drug equipment',
 stem:`<p>A nurse at a community screening event reviews the histories of several adults.</p><p>Which clients should the nurse identify as having a risk factor for hepatitis C? <b>Select all that apply.</b></p>`,
 o:[["A 66-year-old born in 1960",1,"Adults born from 1945 to 1965 (baby boomers) are a listed HCV risk group."],
 ["A 41-year-old who received a blood transfusion in 1989",1,"Blood, blood products, or organ transplants received <b>before 1992</b> are a listed HCV risk."],
@@ -4330,7 +4330,7 @@ o:[["A 66-year-old born in 1960",1,"Adults born from 1945 to 1965 (baby boomers)
 ["A 31-year-old who shares drug paraphernalia with friends",1,"Sharing drug paraphernalia, like IV needle sharing, is a listed HCV risk."]],
 st:"Sort each history by route: blood (B, C, D) or enteric (A, E). Then check the date cut-offs (before 1992; born 1945–1965).",src:"Ch 50 S59–61"},
 
-{id:'qb50-05',tp:'b2',fmt:'mc',
+{id:'qb50-05',tp:'b2',fmt:'mc',fx:'There is no hepatitis C vaccine',
 stem:`<p>A nursing student sustains a needlestick injury while recapping a needle used on a client with chronic hepatitis C. The student has completed the hepatitis B vaccine series.</p><p>Which statement by the student indicates a need for further teaching?</p>`,
 o:[["\"I'll start the hepatitis C vaccine series today to protect myself.\"",1,"There is <b>no vaccine for hepatitis C</b>. The student is confusing HCV with HBV, which has a 3-injection series."],
 ["\"I need to report this exposure to employee health right away.\"",0,"Immediate reporting is correct after a bloodborne exposure."],
@@ -4338,7 +4338,7 @@ o:[["\"I'll start the hepatitis C vaccine series today to protect myself.\"",1,"
 ["\"Needleless systems would have lowered my risk of this injury.\"",0,"This is accurate. Eliminating needles with needleless systems is a listed prevention strategy for health care workers."]],
 st:"'Needs further teaching' asks for the false statement. Here the false one invents a vaccine that doesn't exist.",src:"Ch 50 S60–61, S64"},
 
-{id:'qb50-06',tp:'b2',fmt:'mxm',
+{id:'qb50-06',tp:'b2',fmt:'mxm',fx:'Hep routes: A food handlers; B and C needles, dialysis; B birth, razors; E outbreak water',
 stem:`<p>A nurse is preparing a teaching sheet on viral hepatitis transmission.</p><p>For each exposure, select the hepatitis virus or viruses the slides associate with it. <b>Each row may have more than one answer.</b></p>`,
 cols:['Hep A','Hep B','Hep C','Hep E'],rowHead:'Exposure',
 rows:[["Food prepared by an infected food handler",[0],"Food handlers are a hepatitis A (fecal-oral) risk."],
@@ -4350,12 +4350,12 @@ rows:[["Food prepared by an infected food handler",[0],"Food handlers are a hepa
 st:"In a multiple-response matrix, check every column for every row. Leaving off a second correct virus costs a point.",src:"Ch 50 S59–60"},
 
 /* ---------- #3 ESLD assessment ---------- */
-{id:'qb50-07',tp:'b3',fmt:'hl',
+{id:'qb50-07',tp:'b3',fmt:'hl',fx:'ESLD: jaundice, pruritus, angiomas, palmar erythema expected; new confusion, melena, oliguria need follow-up',
 stem:`<p>A nurse is reviewing the 0800 nurses' note for Mr. Ibarra, 59, who has end-stage liver disease.</p><p><b>Click to highlight the findings that require follow-up.</b></p>`,
 p:["0800: Skin and sclerae",["jaundiced, unchanged from admission",0,"Jaundice and icterus are expected in end-stage disease, and this is unchanged."],". Scratching forearms;",["reports itching is worse at night",0,"Pruritus that is worse in the evening and at night is an expected ESLD feature."],".",["Spider angiomas on upper chest",0,"Spider angiomas are an expected late-stage vascular lesion."],"and",["warm, red palms",0,"Palmar erythema is an expected late-stage finding."],". Abdomen distended with ascites, umbilicus protruding. Client asks the same question three times in 5 minutes and",["cannot say what month it is",1,"New disorientation suggests hepatic encephalopathy (stage II: disorientation). It's a change in status that needs action."],". Had a",["large black, tarry stool at 0630",1,"Melena means GI bleeding, a possible variceal or ulcer bleed. Blood is also a protein load that worsens encephalopathy."],".",["Urine output 360 mL over the past 24 hours",1,"Under 500 mL/24 hr is the slide's oliguria threshold for hepatorenal syndrome, a sign of poor prognosis."],".",["2+ pitting edema of sacrum and lower legs",0,"Dependent peripheral and sacral edema is expected in late-stage cirrhosis."],"."],
 st:"Expected chronic findings (jaundice, angiomas, palmar erythema, edema) stay unhighlighted. New mental status changes, bleeding, and oliguria are changes in status.",src:"Ch 50 S14, S17–18, S25, S28"},
 
-{id:'qb50-08',tp:'b3',fmt:'mc',
+{id:'qb50-08',tp:'b3',fmt:'mc',fx:'Thrombocytopenia is often the first clinical sign of liver dysfunction',
 stem:`<p>Ms. Lindqvist, 52, has no symptoms and is having routine pre-operative labs before a knee arthroscopy. She drinks 4 to 5 glasses of wine nightly.</p><p>Which result should the nurse recognize as most often the <b>first</b> clinical sign of liver dysfunction?</p>`,
 o:[["Platelets 96,000/mm³ (150,000 to 400,000/mm³)",1,"The slides state that <b>thrombocytopenia is often the first clinical sign of liver dysfunction</b>: portal pressure enlarges the spleen, which destroys platelets. Abnormal pre-op labs are how compensated cirrhosis is often discovered."],
 ["ALT 41 U/L (4 to 36 U/L)",0,"A mildly elevated ALT is nonspecific, and the slides don't single it out as the first sign."],
@@ -4363,7 +4363,7 @@ o:[["Platelets 96,000/mm³ (150,000 to 400,000/mm³)",1,"The slides state that <
 ["Total bilirubin 1.1 mg/dL (0.3 to 1.0 mg/dL)",0,"A borderline bilirubin is a near-miss distractor. Jaundice is a late-stage feature."]],
 st:"When the stem asks for the earliest sign, pick the finding the source names as the first one, not the most abnormal number.",src:"Ch 50 S5, S15"},
 
-{id:'qb50-09',tp:'b3',fmt:'cloze',
+{id:'qb50-09',tp:'b3',fmt:'cloze',fx:'Oliguria with rising BUN/creatinine and low urine Na in cirrhosis = hepatorenal syndrome (renal hypoperfusion)',
 stem:`<p>Mr. Adeyemi, 63, has end-stage liver disease. Over the past 24 hours his urine output was 380 mL. BUN is 46 mg/dL (10 to 20 mg/dL), creatinine 2.4 mg/dL (0.6 to 1.2 mg/dL), and urine sodium is abnormally low.</p>`,
 s:'The nurse recognizes these findings as {0}, which occurs because {1}.',
 b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and creatinine and <b>low urine sodium</b> is the slide's picture of hepatorenal syndrome, which signals a poor prognosis."],["acute tubular necrosis",0,"In ATN the damaged tubules can't hold sodium, so urine sodium is high. Mr. Adeyemi's is low."],["hepatopulmonary syndrome",0,"That's a respiratory complication, not a renal one."]],
@@ -4371,7 +4371,7 @@ b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and c
 st:"Low urine sodium means the kidneys are working hard to hold volume, which points to a perfusion (prerenal) problem.",src:"Ch 50 S25"},
 
 /* ---------- #4 Hepatic encephalopathy ---------- */
-{id:'qb50-10',tp:'b4',fmt:'mx',
+{id:'qb50-10',tp:'b4',fmt:'mx',fx:'HE stages: I sleep reversal; II disoriented + asterixis; III stupor, hyperreflexia; IV coma, asterixis gone',
 stem:`<p>A nurse on a hepatology unit is assessing four clients with hepatic encephalopathy.</p><p>For each finding, specify the <b>stage</b> it represents.</p>`,
 cols:['Stage I','Stage II','Stage III','Stage IV'],
 rows:[["Sleeps during the day, awake at night; euphoric; speech slowed",0,"Sleep-pattern disturbance, emotional lability, and slurred or slowed speech are stage I (subtle) findings."],
@@ -4381,7 +4381,7 @@ rows:[["Sleeps during the day, awake at night; euphoric; speech slowed",0,"Sleep
 ["Belligerent with staff; can't concentrate on a short form",0,"Behavior change and an inability to concentrate are subtle stage I findings."]],
 st:"Asterixis appears in stage II and disappears in stage IV, which makes it the anchor finding for staging.",src:"Ch 50 S18–21"},
 
-{id:'qb50-11',tp:'b4',fmt:'sata',
+{id:'qb50-11',tp:'b4',fmt:'sata',fx:'HE worsened by constipation, opioids, hypokalemia, GI bleeding, infection (SBP), diuretic-induced hypovolemia',
 stem:`<p>Mr. Castellano, 70, has cirrhosis and newly worsening hepatic encephalopathy. His chart shows:</p><ul><li>No bowel movement for 3 days</li><li>Oxycodone 5 mg PO q4h PRN, 4 doses in 24 hours</li><li>Potassium 3.2 mEq/L (3.5 to 5.0 mEq/L)</li><li>Hgb 9.6 g/dL, down from 11.4 g/dL yesterday; stool guaiac positive</li><li>T 38.4 °C (101.1 °F); paracentesis fluid cloudy</li><li>Furosemide 40 mg PO daily</li><li>Albumin 25 g IV after paracentesis yesterday</li><li>Head of bed at 30°</li></ul><p>Which factors are most likely contributing to his worsening encephalopathy? <b>Select all that apply.</b></p>`,
 o:[["Three days without a bowel movement",1,"Constipation keeps ammonia-producing contents in the colon longer and is a listed worsening factor."],
 ["Repeated oxycodone doses",1,"Opioids are a listed contributing drug class: the liver can't clear them, and they also constipate."],
@@ -4393,7 +4393,7 @@ o:[["Three days without a bowel movement",1,"Constipation keeps ammonia-producin
 ["Head of bed elevated to 30°",0,"Positioning doesn't raise ammonia."]],
 st:"Map each chart entry to the professor's 'worsening factors' list (protein, infection, hypovolemia, hypokalemia, constipation, GI bleed, drugs).",src:"Ch 50 S22"},
 
-{id:'qb50-12',tp:'b4',fmt:'mc',
+{id:'qb50-12',tp:'b4',fmt:'mc',fx:'Sedative-hypnotics (zolpidem) precipitate hepatic encephalopathy; question the order',
 stem:`<p>Ms. Petrakis, 57, has stage II hepatic encephalopathy. Her potassium is 3.3 mEq/L (3.5 to 5.0 mEq/L). The nurse reviews her new prescriptions.</p><p>Which prescription should the nurse question?</p>`,
 o:[["Zolpidem 10 mg PO at bedtime for insomnia",1,"Hypnotics are a listed worsening factor. The failing liver can't metabolize the drug, so sedation deepens and masks neurologic changes. Her sleep disturbance is itself a sign of encephalopathy."],
 ["Lactulose 30 mL PO every 6 hours",0,"Lactulose is indicated at any stage of encephalopathy to lower ammonia."],
@@ -4402,14 +4402,14 @@ o:[["Zolpidem 10 mg PO at bedtime for insomnia",1,"Hypnotics are a listed worsen
 st:"'Which prescription should the nurse question?' asks for the order that adds a known risk factor.",src:"Ch 50 S22, S24, S36"},
 
 /* ---------- #5 Portal hypertension ---------- */
-{id:'qb50-13',tp:'b5',fmt:'bow',
+{id:'qb50-13',tp:'b5',fmt:'bow',fx:'Hematemesis with shock in cirrhosis = bleeding varices: two large-bore IVs, monitor HR, BP, Hgb',
 stem:`<p>Mr. Novak, 55, has cirrhosis. While straining to have a bowel movement, he vomits about 400 mL of bright red blood. HR 126/min, BP 84/48 mm Hg, RR 24/min, SpO₂ 95% on room air. He is restless and pale.</p><p><b>Complete the diagram</b> by selecting the condition he is most likely experiencing, 2 actions the nurse should take, and 2 parameters to monitor.</p>`,
 c:[["Bleeding esophageal varices",1,"Hematemesis triggered by increased abdominal pressure, plus tachycardia and hypotension, in a client with cirrhosis points to ruptured varices from portal hypertension: a life-threatening emergency."],["Hepatic encephalopathy",0,"Restlessness can be early encephalopathy, but the hematemesis and shock vitals point to hemorrhage."],["Spontaneous bacterial peritonitis",0,"Peritonitis presents with fever, abdominal pain, and rigidity, not hematemesis."],["Hepatorenal syndrome",0,"Hepatorenal syndrome presents with oliguria and rising BUN and creatinine."]],
 a:[["Establish two large-bore IV lines",1,"Large-bore access is needed for the blood products and volume a hemorrhage requires."],["Prepare to administer octreotide",1,"Octreotide vasoconstricts the splanchnic vessels to lower portal pressure and slow variceal bleeding."],["Offer ice chips to soothe the throat",0,"He must be NPO while actively bleeding."],["Insert a rectal tube to prevent further straining",0,"This isn't indicated and wouldn't stop the bleeding."],["Give lactulose 30 mL PO now",0,"Oral intake isn't safe during active hematemesis. Ammonia management comes after he's stabilized."]],
 m:[["Heart rate and blood pressure",1,"These track hypovolemic shock and the response to resuscitation."],["Hemoglobin and hematocrit",1,"These quantify the blood loss and guide transfusion."],["Abdominal girth",0,"Girth tracks ascites, not an acute bleed."],["Serum amylase",0,"This is unrelated to a variceal hemorrhage."],["Urine specific gravity",0,"This is less direct than vital signs and Hgb/Hct for monitoring a hemorrhage."]],
 st:"Bowtie: name the condition first, then choose the actions and monitors that fit that condition specifically.",src:"Ch 50 S14, S43, S48–49"},
 
-{id:'qb50-14',tp:'b5',fmt:'sata',
+{id:'qb50-14',tp:'b5',fmt:'sata',fx:'Prevent variceal bleeding: avoid raising abdominal pressure (lifting, vomiting, straining) and hard, dry foods',
 stem:`<p>Ms. Ferreira, 49, has portal hypertension with known esophageal varices. The nurse is reinforcing teaching to reduce her risk of variceal bleeding.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Avoid lifting heavy objects, such as full laundry baskets.",1,"Heavy lifting raises intra-abdominal pressure, a listed trigger for variceal bleeding."],
 ["Take your prescribed antiemetic at the first sign of nausea.",1,"Vomiting raises pressure on fragile varices; managing nausea and vomiting is the professor's priority in decompensated cirrhosis."],
@@ -4421,7 +4421,7 @@ o:[["Avoid lifting heavy objects, such as full laundry baskets.",1,"Heavy liftin
 ["Cough forcefully each morning to clear secretions.",0,"Forceful coughing raises intrathoracic and abdominal pressure. It isn't a teaching point for varices."]],
 st:"Anything that raises abdominal pressure is a variceal trigger. Use that one principle to sort every option.",src:"Ch 50 S14, S52, S99–100"},
 
-{id:'qb50-15',tp:'b5',fmt:'mc',
+{id:'qb50-15',tp:'b5',fmt:'mc',fx:'Balloon tamponade tube with stridor/airway obstruction: cut the tube to deflate balloons and remove it',
 stem:`<p>Mr. Lachance, 62, has a Sengstaken-Blakemore tube in place for bleeding esophageal varices. The esophageal balloon is inflated to 30 mm Hg. He suddenly develops inspiratory stridor and severe respiratory distress, and his SpO₂ drops to 84%.</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Cut across the tube to deflate the balloons and remove it.",1,"<b class=std>Std</b> Sudden airway obstruction means the balloon has migrated upward into the oropharynx. Scissors are kept at the bedside so all lumens can be cut, deflating the balloons at once. Airway comes first."],
 ["Increase oxygen to 6 L/min by nasal cannula.",0,"Oxygen can't get past a mechanical airway obstruction."],
@@ -4430,7 +4430,7 @@ o:[["Cut across the tube to deflate the balloons and remove it.",1,"<b class=std
 st:"When an airway is mechanically obstructed by a device, remove the device first.",src:"Ch 50 S44 (Std safety)"},
 
 /* ---------- #6 Paracentesis ---------- */
-{id:'qb50-16',tp:'b6',fmt:'mx',
+{id:'qb50-16',tp:'b6',fmt:'mx',fx:'Paracentesis: void and baseline weight before; vitals during; dressing, leak check, label fluid after',
 stem:`<p>A nurse is caring for Mrs. Abara, 58, who is scheduled for a paracentesis to relieve ascites.</p><p>For each nursing action, specify when it belongs.</p>`,
 cols:['Before','During','After'],rowHead:'Nursing action',
 rows:[["Ask the client to void",0,"Voiding immediately before prevents bladder puncture."],
@@ -4441,7 +4441,7 @@ rows:[["Ask the client to void",0,"Voiding immediately before prevents bladder p
 ["Position with the head of the bed elevated",0,"The client is positioned with the HOB elevated before the procedure starts."]],
 st:"Sequence questions follow the timeline. Ask whether each action is setup, monitoring, or wrap-up.",src:"Ch 50 S39, S41"},
 
-{id:'qb50-17',tp:'b6',fmt:'mc',
+{id:'qb50-17',tp:'b6',fmt:'mc',fx:'Post-paracentesis hypotension and tachycardia = hypovolemia: give the prescribed IV albumin',
 stem:`<p>Thirty minutes after 5 L of ascitic fluid was removed, Mr. Ruiz, 64, has BP 92/54 mm Hg (pre-procedure 134/78), HR 112/min (pre-procedure 76), and says he feels lightheaded. His dressing is dry.</p><p>Which action should the nurse take?</p>`,
 o:[["Administer the IV albumin that was prescribed with the procedure.",1,"Removing large volumes of protein-rich fluid lets plasma shift back into the abdomen, causing hypovolemia. His BP drop and tachycardia show it. Albumin raises oncotic pressure and holds fluid in the vessels; the slide says to be prepared to give it."],
 ["Raise the head of the bed to high Fowler's position.",0,"Sitting him upright would worsen his hypotension and lightheadedness."],
@@ -4449,7 +4449,7 @@ o:[["Administer the IV albumin that was prescribed with the procedure.",1,"Remov
 ["Encourage 500 mL of oral fluids over the next hour.",0,"Oral fluids are slow and don't raise oncotic pressure; he may also be on fluid and sodium limits."]],
 st:"A substantial BP drop after paracentesis means shock, not success. Treat the cause with the prescribed volume expander.",src:"Ch 50 S41, S88–89"},
 
-{id:'qb50-18',tp:'b6',fmt:'cloze',
+{id:'qb50-18',tp:'b6',fmt:'cloze',fx:'Paracentesis effectiveness: weight loss and easier breathing (lower RR)',
 stem:`<p>Before a paracentesis, Ms. Holm, 60, weighed 84.2 kg, had RR 28/min, and said she couldn't take a deep breath. Afterward she weighs 80.9 kg, RR is 20/min, and BP is 128/74 mm Hg (pre-procedure 130/76).</p>`,
 s:'The nurse evaluates the procedure as effective because the client\'s {0} and {1}.',
 b:[[["weight decreased by 3.3 kg",1,"Weight loss from fluid removal is the slide's marker of a successful paracentesis."],["blood pressure is stable",0,"A stable BP is reassuring but doesn't show the goal (fluid removal) was met."],["urge to void has resolved",0,"She should have voided before the procedure. Bladder sensation isn't a success marker."]],
@@ -4457,7 +4457,7 @@ b:[[["weight decreased by 3.3 kg",1,"Weight loss from fluid removal is the slide
 st:"Evaluation questions want client outcomes tied to the goal (less fluid, easier breathing), not completed tasks.",src:"Ch 50 S40–41"},
 
 /* ---------- #7 TIPS ---------- */
-{id:'qb50-19',tp:'b7',fmt:'sata',
+{id:'qb50-19',tp:'b7',fmt:'sata',fx:'Follow up changes from baseline: new JVD, crackles, confusion + asterixis, bright red NG drainage, weight gain',
 stem:`<p>Mr. Whitfield, 66, had a TIPS procedure yesterday for recurrent variceal bleeding. Before the procedure: INR 1.7, platelets 88,000/mm³, oriented ×4, weight 79 kg, no JVD.</p><p>Which current findings require follow-up? <b>Select all that apply.</b></p>`,
 o:[["Jugular venous distention at 45°",1,"After TIPS, the sudden extra blood flow to the right heart can raise pulmonary artery pressure and cause right-sided heart failure."],
 ["Fine crackles in both lung bases",1,"Crackles suggest fluid overload or heart failure from the increased venous return."],
@@ -4468,7 +4468,7 @@ o:[["Jugular venous distention at 45°",1,"After TIPS, the sudden extra blood fl
 ["Weight 81.5 kg",1,"A 2.5 kg gain overnight suggests fluid retention from right-sided heart strain."]],
 st:"Compare each finding to the client's own baseline. A finding that is abnormal but unchanged doesn't need follow-up.",src:"Ch 50 S48"},
 
-{id:'qb50-20',tp:'b7',fmt:'mc',
+{id:'qb50-20',tp:'b7',fmt:'mc',fx:'Right heart failure (RV dysfunction) is a contraindication to TIPS; report before the procedure',
 stem:`<p>A nurse is reviewing Ms. Duarte's chart before her scheduled TIPS. She is 59 and has cirrhosis with refractory ascites and bleeding varices.</p><p>Which finding should the nurse report to the interventional radiologist before the procedure?</p>`,
 o:[["Echocardiogram showing right ventricular dysfunction",1,"Clients must be evaluated for right-sided heart failure before TIPS: the shunt suddenly increases blood return to the right heart and raises pulmonary artery pressure."],
 ["Platelet count of 84,000/mm³",0,"Thrombocytopenia is expected in cirrhosis with splenomegaly."],
@@ -4476,7 +4476,7 @@ o:[["Echocardiogram showing right ventricular dysfunction",1,"Clients must be ev
 ["Two prior endoscopic banding procedures",0,"Prior banding history is consistent with her indication for TIPS."]],
 st:"Pre-procedure 'report' items are the ones that make the procedure unsafe, not the ones that explain why it's being done.",src:"Ch 50 S48"},
 
-{id:'qb50-21',tp:'b7',fmt:'mc',
+{id:'qb50-21',tp:'b7',fmt:'mc',fx:'TIPS shunts portal blood past the liver, so ammonia rises and encephalopathy can follow',
 stem:`<p>Mr. Oyelaran's wife asks the nurse why her husband became confused two days after his TIPS, when his bleeding has stopped.</p><p>Which response by the nurse is most accurate?</p>`,
 o:[["\"The shunt routes some intestinal blood around the liver, so ammonia isn't filtered out.\"",1,"<b class=std>Std</b> TIPS lowers portal pressure by diverting portal blood past the liver. Ammonia from the gut reaches the brain without hepatic clearance, which can cause or worsen encephalopathy."],
 ["\"The sedation from the procedure can take several days to wear off.\"",0,"Procedural sedation doesn't explain new confusion on day 2. This would delay recognizing encephalopathy."],
@@ -4488,7 +4488,7 @@ st:"Answer the family's question with the true mechanism in plain language.",src
 /* Quiz bank Ch 50, part B (#8–#13 + whole chapter). */
 QB.push(
 /* ---------- #8 NAFLD ---------- */
-{id:'qb50-22',tp:'b8',fmt:'sata',
+{id:'qb50-22',tp:'b8',fmt:'sata',fx:'NAFLD treatment: diet and exercise, glucose control, gradual weight loss; report RUQ pain',
 stem:`<p>Mr. Tanaka, 48, has a new diagnosis of nonalcoholic fatty liver disease. BMI 34, type 2 diabetes, triglycerides 310 mg/dL. ALT 72 U/L (4 to 36 U/L), AST 58 U/L (0 to 35 U/L).</p><p>Which statements by Mr. Tanaka indicate he understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"Changing what I eat and getting regular exercise is the main treatment.\"",1,"Lifestyle change (nutrition, exercise, behavior) is the slide's intervention for NAFLD."],
 ["\"I'll start a turmeric and milk thistle supplement to clean out my liver.\"",0,"The slide specifically says <b>no supplements, especially herbal</b>."],
@@ -4499,7 +4499,7 @@ o:[["\"Changing what I eat and getting regular exercise is the main treatment.\"
 ["\"Losing weight gradually is safer than a crash diet.\"",1,"<b class=std>Std</b> Gradual loss is recommended; rapid loss can worsen liver inflammation."]],
 st:"Watch for supplements and 'can't progress' reassurances. Both are classic wrong teaching statements.",src:"Ch 50 S54–56"},
 
-{id:'qb50-23',tp:'b8',fmt:'mc',
+{id:'qb50-23',tp:'b8',fmt:'mc',fx:'NAFLD risk = metabolic cluster: obesity, type 2 diabetes, hyperlipidemia, without heavy alcohol',
 stem:`<p>A nurse in a primary care clinic is reviewing four clients' histories.</p><p>Which client has the highest risk for nonalcoholic fatty liver disease?</p>`,
 o:[["A 52-year-old with obesity, type 2 diabetes, and high cholesterol",1,"Obesity, hypercholesterolemia, and type 2 diabetes are the slide's named NAFLD risk factors, and this client has all three."],
 ["A 47-year-old who drinks 8 to 10 beers daily and has an enlarged liver",0,"Fat accumulation from heavy drinking is alcohol-related liver disease. NAFLD by definition is unrelated to alcohol."],
@@ -4507,7 +4507,7 @@ o:[["A 52-year-old with obesity, type 2 diabetes, and high cholesterol",1,"Obesi
 ["A 60-year-old marathon runner with a BMI of 21 and normal lipids",0,"This client has no metabolic risk factors."]],
 st:"The definition excludes alcohol. Pick the client with the metabolic cluster.",src:"Ch 50 S54–55"},
 
-{id:'qb50-24',tp:'b8',fmt:'cloze',
+{id:'qb50-24',tp:'b8',fmt:'cloze',fx:'About 20% of NAFLD progresses to NASH, with inflammation and liver cell damage',
 stem:`<p>Ms. Ortega, 45, was just diagnosed with NAFLD and asks whether it is serious.</p>`,
 s:'The nurse explains that NAFLD can progress to {0}, a more severe form with {1}.',
 b:[[["NASH in about 1 in 5 people",1,"Nearly 20% of NAFLD progresses to nonalcoholic steatohepatitis."],["alcoholic hepatitis in most people",0,"NAFLD is unrelated to alcohol."],["hepatitis A without treatment",0,"Hepatitis A is a viral infection, not a progression of fatty liver."]],
@@ -4515,7 +4515,7 @@ b:[[["NASH in about 1 in 5 people",1,"Nearly 20% of NAFLD progresses to nonalcoh
 st:"Give accurate, non-catastrophic information. Name the risk without overstating it.",src:"Ch 50 S54, S56"},
 
 /* ---------- #9 Tenofovir / chronic hep B ---------- */
-{id:'qb50-25',tp:'b9',fmt:'sata',
+{id:'qb50-25',tp:'b9',fmt:'sata',fx:'Tenofovir: monitor renal function and urine output, fall/fracture prevention, do not stop abruptly',
 stem:`<p>Ms. Mensah, 71, is starting tenofovir for chronic hepatitis B. She has osteopenia and lives alone in a two-story house.</p><p>Which should the nurse include in the plan of care? <b>Select all that apply.</b></p>`,
 o:[["Monitor BUN and creatinine",1,"Tenofovir is excreted by the kidneys, so renal function is monitored."],
 ["Teach fall prevention at home, such as removing loose rugs",1,"Tenofovir causes bone demineralization. With her osteopenia and stairs, her fracture risk is high."],
@@ -4525,7 +4525,7 @@ o:[["Monitor BUN and creatinine",1,"Tenofovir is excreted by the kidneys, so ren
 ["Report decreased urine output",1,"A drop in urine output can signal renal impairment from this renally excreted drug."]],
 st:"Match each monitoring point to the right drug. The amiodarone interaction is a distractor borrowed from another hepatitis drug.",src:"Ch 50 S76, S78"},
 
-{id:'qb50-26',tp:'b9',fmt:'mx',
+{id:'qb50-26',tp:'b9',fmt:'mx',fx:'Tenofovir bone/falls; lamivudine flare if stopped; entecavir no alcohol; ledipasvir/sofosbuvir no amiodarone',
 stem:`<p>A nurse is creating a medication reference for the hepatology clinic.</p><p>For each drug, specify the nursing point that matches it on the slides.</p>`,
 cols:['Teach fall and fracture prevention','Don\'t stop without the provider (flare)','Avoid alcohol','Don\'t give with amiodarone'],rowHead:'Drug',
 rows:[["Tenofovir",0,"Tenofovir causes bone demineralization, so the slide pairs it with fall and fracture teaching."],
@@ -4534,7 +4534,7 @@ rows:[["Tenofovir",0,"Tenofovir causes bone demineralization, so the slide pairs
 ["Ledipasvir/sofosbuvir",3,"Given with amiodarone, it can cause severe symptomatic bradycardia."]],
 st:"Each drug has one 'signature' slide point. Learn the pairs.",src:"Ch 50 S76, S78"},
 
-{id:'qb50-27',tp:'b9',fmt:'mc',
+{id:'qb50-27',tp:'b9',fmt:'mc',fx:'Rising creatinine on tenofovir signals nephrotoxicity: report',
 stem:`<p>Mr. Gallo, 58, has taken tenofovir for chronic hepatitis B for 6 months. At his follow-up visit the nurse reviews his results.</p><p>Which finding should the nurse report to the provider?</p>`,
 o:[["Creatinine 1.9 mg/dL (0.6 to 1.2 mg/dL)",1,"Tenofovir is renally excreted and can impair kidney function. A creatinine of 1.9 is well above range and needs a dose review."],
 ["ALT 30 U/L (4 to 36 U/L)",0,"A normal ALT suggests the hepatitis is controlled."],
@@ -4543,12 +4543,12 @@ o:[["Creatinine 1.9 mg/dL (0.6 to 1.2 mg/dL)",1,"Tenofovir is renally excreted a
 st:"Link the abnormal lab to the drug's organ of excretion.",src:"Ch 50 S76"},
 
 /* ---------- #10 Transplant rejection ---------- */
-{id:'qb50-28',tp:'b10',fmt:'hl',
+{id:'qb50-28',tp:'b10',fmt:'hl',fx:'Graft rejection days 7-14: fever, tachycardia, RUQ/flank pain, less bile, more jaundice, high bili, long PT',
 stem:`<p>Ms. Kowalczyk, 50, is on post-operative day 9 after a liver transplant.</p><p><b>Click to highlight the findings that suggest acute graft rejection.</b></p>`,
 p:["Day 9, 0800:",["T 38.3 °C (100.9 °F)",1,"Fever is a sign of acute rejection on days 7–14."],",",["HR 118/min",1,"Tachycardia is a listed sign of rejection."],", BP 128/76 mm Hg. Reports",["new aching pain in the right flank",1,"RUQ or flank pain is a listed sign of rejection."],". T-tube bile drainage",["decreased from 210 mL to 70 mL over 24 hours",1,"Diminished bile drainage is a listed sign: the graft is producing less bile."],". Sclerae",["more yellow than yesterday",1,"Increasing jaundice is a listed sign."],". Incision",["well approximated, no drainage",0,"The incision is healing normally."],". Ambulated",["twice in the hallway with a walker",0,"Activity tolerance doesn't point to rejection."],". Labs: total bilirubin",["3.6 mg/dL (0.3 to 1.0 mg/dL)",1,"Rising bilirubin is a listed laboratory change of rejection."],"; PT",["17.8 sec (11 to 12.5 sec)",1,"A prolonged PT is a listed laboratory change: graft synthetic function is failing."],"; tacrolimus level",["within target range",0,"An in-range level doesn't by itself suggest rejection."],"."],
 st:"Rejection cluster: fever, tachycardia, RUQ/flank pain, less bile, more jaundice, ↑bilirubin, prolonged PT, on days 7–14.",src:"Ch 50 S83"},
 
-{id:'qb50-29',tp:'b10',fmt:'mc',
+{id:'qb50-29',tp:'b10',fmt:'mc',fx:'After liver transplant, guarding, jaundice, clay stools and falling T-tube output suggest bile leak',
 stem:`<p>Mr. Bianchi, 57, is on day 5 after a liver transplant. He has increased RUQ pain, a distended abdomen with guarding, nausea, increasing jaundice, and clay-colored stools. T-tube drainage has decreased.</p><p>Which complication should the nurse suspect?</p>`,
 o:[["Bile leak or another hepatic complication",1,"Distention with <b>guarding</b>, clay-colored stools, ↑jaundice, and ↓bile drainage match the slide's hepatic complications (bile leakage, abscess, hepatic thrombosis). These need immediate surgeon notification."],
 ["Acute graft rejection from an immune response",0,"Rejection typically occurs on days 7–14 with tachycardia, fever, and flank pain. Guarding with distention and clay stools points instead to a leak or obstruction."],
@@ -4556,7 +4556,7 @@ o:[["Bile leak or another hepatic complication",1,"Distention with <b>guarding</
 ["Hypothermia after prolonged surgery",0,"The listed hypothermia cues are shivering, hyperventilation, and vasoconstriction."]],
 st:"Two complications can share jaundice. Separate them with the discriminating cues: guarding and clay stools versus fever, tachycardia, and timing.",src:"Ch 50 S83, S85"},
 
-{id:'qb50-30',tp:'b10',fmt:'sata',
+{id:'qb50-30',tp:'b10',fmt:'sata',fx:'Post-transplant AKI prevention: cyclosporine levels, prevent hypotension and hypothermia, trend renal labs',
 stem:`<p>Ms. Ngata, 44, received a liver transplant 2 days ago. She takes cyclosporine and has received IV antibiotics. The nurse is planning care to prevent acute kidney injury.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Monitor cyclosporine levels",1,"Drug levels with nephrotoxic side effects are monitored; cyclosporine is a listed AKI cause."],
 ["Prevent and promptly treat hypotension",1,"Hypotension is a listed cause of AKI, and preventing it is a listed intervention."],
@@ -4568,7 +4568,7 @@ o:[["Monitor cyclosporine levels",1,"Drug levels with nephrotoxic side effects a
 st:"Prevention SATA: tie each choice back to a listed cause (hypotension, nephrotoxic drugs, hypothermia).",src:"Ch 50 S86–87"},
 
 /* ---------- #11 Labs ---------- */
-{id:'qb50-31',tp:'b11',fmt:'mx',
+{id:'qb50-31',tp:'b11',fmt:'mx',fx:'Cirrhosis labs: albumin, clotting factors, platelets fall; INR, bilirubin, ammonia rise',
 stem:`<p>A nurse is reviewing the labs of Mr. Esposito, 69, who has decompensated cirrhosis.</p><p>For each result, specify whether it is <b>consistent</b> or <b>not consistent</b> with cirrhosis.</p>`,
 cols:['Consistent','Not consistent'],rowHead:'Lab result',
 rows:[["Albumin 2.5 g/dL (3.5 to 5.0 g/dL)",0,"The failing liver makes less albumin, which contributes to ascites and edema."],
@@ -4579,7 +4579,7 @@ rows:[["Albumin 2.5 g/dL (3.5 to 5.0 g/dL)",0,"The failing liver makes less albu
 ["Total bilirubin 4.2 mg/dL (0.3 to 1.0 mg/dL)",0,"Elevated bilirubin causes jaundice and pruritus."]],
 st:"Know the direction of each liver lab: production labs fall (albumin, clotting factors, platelets); clearance labs rise (bilirubin, ammonia).",src:"Ch 50 S10, S15–16"},
 
-{id:'qb50-32',tp:'b11',fmt:'mc',
+{id:'qb50-32',tp:'b11',fmt:'mc',fx:'Biliary obstruction lowers bile flow, reducing vitamin K absorption and factors II, VII, IX, X, so INR rises',
 stem:`<p>Ms. Chukwu, 56, has cirrhosis with biliary obstruction and easy bruising. Her INR is 2.1 (0.8 to 1.1).</p><p>Which explanation for the prolonged INR is most accurate?</p>`,
 o:[["Low bile flow reduces vitamin K absorption, so factors II, VII, IX, and X aren't made",1,"Without bile, fat-soluble vitamin K isn't absorbed, and the liver can't produce adequate factors II, VII, IX, and X."],
 ["The enlarged spleen is destroying clotting factors faster than they are made",0,"The spleen destroys <b>platelets</b>, which causes thrombocytopenia, not a prolonged INR."],
@@ -4587,7 +4587,7 @@ o:[["Low bile flow reduces vitamin K absorption, so factors II, VII, IX, and X a
 ["Low albumin is preventing fibrin clots from forming at injury sites",0,"Albumin maintains oncotic pressure; it isn't a clotting factor."]],
 st:"INR = clotting factors; platelet count = platelets. Don't mix the mechanisms.",src:"Ch 50 S14, S16"},
 
-{id:'qb50-33',tp:'b11',fmt:'cloze',
+{id:'qb50-33',tp:'b11',fmt:'cloze',fx:'Low albumin lowers plasma oncotic pressure, causing ascites and peripheral edema',
 stem:`<p>Mr. Lindgren, 72, has cirrhosis. His serum albumin is 2.3 g/dL (3.5 to 5.0 g/dL).</p>`,
 s:'The nurse anticipates this result will contribute to {0} because it {1}.',
 b:[[["ascites and peripheral edema",1,"Low albumin lowers plasma oncotic pressure, so fluid shifts into the peritoneum and tissues."],["hepatic encephalopathy",0,"Encephalopathy comes from ammonia, not low albumin."],["thrombocytopenia",0,"Thrombocytopenia comes from splenic sequestration."]],
@@ -4595,7 +4595,7 @@ b:[[["ascites and peripheral edema",1,"Low albumin lowers plasma oncotic pressur
 st:"Link the lab to its physiology: albumin means oncotic pressure, which means where fluid goes.",src:"Ch 50 S13, S41"},
 
 /* ---------- #12 Hepatopulmonary syndrome ---------- */
-{id:'qb50-34',tp:'b12',fmt:'mc',
+{id:'qb50-34',tp:'b12',fmt:'mc',fx:'Ascites with dyspnea and low SpO2: raise HOB to high Fowler first',
 stem:`<p>Ms. Bergström, 61, has cirrhosis with tense, massive ascites. She lies flat in bed. RR 30/min and shallow, SpO₂ 89% on room air, HR 104/min, T 37.8 °C (100.0 °F). She says, "I can't get a full breath."</p><p>Which action should the nurse take first?</p>`,
 o:[["Raise the head of the bed to high Fowler's",1,"Her ascites is limiting diaphragmatic excursion and chest expansion, the professor's definition of hepatopulmonary syndrome. Sitting her up lets gravity pull fluid away from the diaphragm immediately and is the fastest nursing action."],
 ["Prepare her for a bedside paracentesis",0,"Paracentesis may follow, but it needs an order and setup. Positioning helps now."],
@@ -4603,7 +4603,7 @@ o:[["Raise the head of the bed to high Fowler's",1,"Her ascites is limiting diap
 ["Give her scheduled dose of IV furosemide",0,"Diuresis takes hours; it won't relieve her breathing in the moment."]],
 st:"With airway or breathing compromise, the fastest independent action (positioning) comes before procedures and drugs.",src:"Ch 50 S26, S40"},
 
-{id:'qb50-35',tp:'b12',fmt:'mx',
+{id:'qb50-35',tp:'b12',fmt:'mx',fx:'Hepatopulmonary: ascites limits breathing (professor) vs lung vessel dilation, orthodeoxia, clubbing (text)',
 stem:`<p>Your professor and the textbook define hepatopulmonary syndrome differently. A nurse is sorting client findings.</p><p>For each finding, specify which definition it fits best.</p>`,
 cols:['Professor: ascites limits breathing','Textbook: lung vessels dilate'],
 rows:[["Shallow, rapid breathing with a tense, distended abdomen",0,"Increased intra-abdominal pressure from ascites limits thoracic expansion (slides 26, 40)."],
@@ -4612,7 +4612,7 @@ rows:[["Shallow, rapid breathing with a tense, distended abdomen",0,"Increased i
 ["Clubbing and cyanosis with minimal ascites",1,"<b class=std>Std</b> Chronic hypoxemia from intrapulmonary shunting causes clubbing and cyanosis without pressure from ascites."]],
 st:"Ascites present and causing the dyspnea → professor's definition. Position-dependent hypoxemia → textbook definition.",src:"Ch 50 S26, S40 (Std)"},
 
-{id:'qb50-36',tp:'b12',fmt:'sata',
+{id:'qb50-36',tp:'b12',fmt:'sata',fx:'Ascites dyspnea care: lung sounds q4-8h, HOB elevated, sodium restriction, prepare for paracentesis',
 stem:`<p>Mr. Afolabi, 53, has cirrhosis with large-volume ascites and dyspnea.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Auscultate lung sounds every 4 to 8 hours",1,"This is the slide's frequency for catching crackles or other pulmonary complications."],
 ["Keep the head of the bed elevated",1,"<b class=std>Std</b> An upright position eases diaphragmatic excursion."],
@@ -4623,7 +4623,7 @@ o:[["Auscultate lung sounds every 4 to 8 hours",1,"This is the slide's frequency
 st:"Every right answer either lowers the ascites or moves it off the diaphragm.",src:"Ch 50 S34–35, S40"},
 
 /* ---------- #13 Nutrition: hepatitis ---------- */
-{id:'qb50-37',tp:'b13',fmt:'mc',
+{id:'qb50-37',tp:'b13',fmt:'mc',fx:'Acute hepatitis with nausea: small frequent high-carbohydrate, high-calorie meals',
 stem:`<p>Mr. Quispe, 34, has acute hepatitis A. He is nauseated most of the day, has eaten little for 4 days, and has lost 2 kg.</p><p>Which meal plan should the nurse recommend?</p>`,
 o:[["Small, frequent high-carbohydrate, high-calorie meals he enjoys",1,"Slide 80: high carbohydrate and calorie, small frequent meals, favorite foods (tolerated better). Moderate fat and protein are added only <b>after</b> the nausea subsides."],
 ["Three large high-protein, high-fat meals to rebuild liver tissue",0,"Large meals worsen nausea, and fat and protein are moderate and added later."],
@@ -4631,7 +4631,7 @@ o:[["Small, frequent high-carbohydrate, high-calorie meals he enjoys",1,"Slide 8
 ["A low-calorie, low-fat diet to rest and protect the liver",0,"The liver is rested with physical rest, not calorie restriction; he needs high calories."]],
 st:"Sequence matters: while nausea persists, carbs and calories; once it settles, add fat and protein.",src:"Ch 50 S80"},
 
-{id:'qb50-38',tp:'b13',fmt:'sata',
+{id:'qb50-38',tp:'b13',fmt:'sata',fx:'Hepatitis recovery: rest, small frequent high-calorie meals, add protein and fat once nausea resolves',
 stem:`<p>Ms. Delacroix, 29, is recovering at home from acute hepatitis B.</p><p>Which statements indicate she understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"I'll have high-calorie snacks between meals.\"",1,"High-calorie snacks are recommended."],
 ["\"I'll eat five or six small meals instead of three big ones.\"",1,"Small, frequent meals are better tolerated."],
@@ -4641,7 +4641,7 @@ o:[["\"I'll have high-calorie snacks between meals.\"",1,"High-calorie snacks ar
 ["\"I should avoid eating anything until the nausea passes completely.\"",0,"She needs calories now; small frequent meals and favorite foods prevent more weight loss."]],
 st:"Hepatitis care = rest + calories + drugs sparingly.",src:"Ch 50 S72, S74, S80"},
 
-{id:'qb50-39',tp:'b13',fmt:'mx',
+{id:'qb50-39',tp:'b13',fmt:'mx',fx:'Liver diets: hepatitis high carb/calorie; cirrhosis high calorie; HE moderate (not 0) protein; ascites low Na',
 stem:`<p>A nurse is reviewing diet orders on a liver unit.</p><p>For each client, specify whether the diet order is <b>appropriate</b> or <b>needs clarification</b>.</p>`,
 cols:['Appropriate','Needs clarification'],rowHead:'Client and diet',
 rows:[["Acute hepatitis with nausea: high carbohydrate, high calorie, small frequent meals",0,"Matches slide 80."],
@@ -4652,7 +4652,7 @@ rows:[["Acute hepatitis with nausea: high carbohydrate, high calorie, small freq
 st:"Three liver diets are tested side by side. Know exactly where 'high', 'moderate', and 'restricted' apply.",src:"Ch 50 S35–36, S80"},
 
 /* ---------- Whole chapter: viral hepatitis overview & alcohol withdrawal ---------- */
-{id:'qb50-40',tp:'x50a',fmt:'mc',
+{id:'qb50-40',tp:'x50a',fmt:'mc',fx:'Early alcohol withdrawal: score with CIWA-Ar and medicate per score',
 stem:`<p>Mr. Halvorsen, 50, has alcohol-related cirrhosis and was admitted 7 hours after his last drink. His hands are tremulous, he is anxious, and HR is 104/min.</p><p>Which action should the nurse take?</p>`,
 o:[["Score his symptoms with the CIWA-Ar and medicate based on the score",1,"Tremors can begin as early as 6–8 hours after the last drink. The CIWA-Ar (10 items) guides benzodiazepine dosing, usually lorazepam."],
 ["Withhold medication until hallucinations or seizures appear",0,"Waiting risks progression to delirium tremens, a medical emergency."],
@@ -4660,12 +4660,12 @@ o:[["Score his symptoms with the CIWA-Ar and medicate based on the score",1,"Tre
 ["Restrain him to keep the tremors from causing injury",0,"Restraint doesn't treat withdrawal and increases agitation and injury risk."]],
 st:"Withdrawal is scored, then treated. A scale-guided action beats waiting.",src:"Ch 50 S30–31"},
 
-{id:'qb50-41',tp:'x50a',fmt:'sata',
+{id:'qb50-41',tp:'x50a',fmt:'sata',fx:'Acute viral hepatitis: clay stools, dark urine, arthralgias/myalgias, icteric sclerae, pruritus',
 stem:`<p>Ms. Oduya, 38, has acute viral hepatitis.</p><p>Which assessment findings does the nurse expect? <b>Select all that apply.</b></p>`,
 o:[["Light, clay-colored stools",1,"A listed key feature: less bilirubin reaches the gut."],["Dark yellow-brown urine",1,"A listed key feature: conjugated bilirubin is excreted in the urine."],["Joint and muscle aches",1,"Arthralgia and myalgia are listed features."],["Yellow sclerae",1,"Icterus is a listed feature."],["Bradycardia with hypertension",0,"This isn't a hepatitis finding."],["Pruritus",1,"Pruritus is a listed feature."],["Polyuria and polydipsia",0,"These are hyperglycemia signs, not viral hepatitis findings."]],
 st:"Bilirubin explains most of the list: yellow eyes and skin, itching, pale stool, dark urine.",src:"Ch 50 S67–68"},
 
-{id:'qb50-42',tp:'x50a',fmt:'mc',
+{id:'qb50-42',tp:'x50a',fmt:'mc',fx:'Hallucinations with autonomic hyperactivity and fever after alcohol cessation = delirium tremens, an emergency',
 stem:`<p>Mr. Szabo, 58, is on day 3 of alcohol withdrawal. He is picking at the air, says insects are crawling on the bed, and is diaphoretic. HR 132/min, BP 172/98 mm Hg, T 38.2 °C (100.8 °F).</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Delirium tremens, a medical emergency requiring immediate treatment",1,"Hallucinations with autonomic hyperactivity (tachycardia, elevated BP, diaphoresis) are DTs, which the slide calls a medical emergency."],
 ["Expected early withdrawal that will resolve on its own",0,"Early withdrawal is tremors from 6–8 hours. Hallucinations with autonomic instability on day 3 are severe."],
@@ -4677,7 +4677,7 @@ st:"Hallucinations plus autonomic storm equals DTs. Name the emergency.",src:"Ch
 /* Quiz bank Ch 51, part A (#14–#20). */
 QB.push(
 /* ---------- #14 Cholecystitis S/S ---------- */
-{id:'qb51-01',tp:'b14',fmt:'sata',
+{id:'qb51-01',tp:'b14',fmt:'sata',fx:'Acute cholecystitis: pain to right scapula after fatty meal, belching/flatulence, Murphy sign, fever',
 stem:`<p>Ms. Arroyo, 46, comes to urgent care 2 hours after eating fried fish. She is holding her right side and rates her pain 8/10.</p><p>Which findings are consistent with acute cholecystitis? <b>Select all that apply.</b></p>`,
 o:[["Pain that radiates to the right scapula",1,"Cholecystitis pain radiates to the right shoulder or scapula."],
 ["Pain that started after a high-fat meal",1,"A high-fat or high-volume meal is the classic trigger."],
@@ -4689,7 +4689,7 @@ o:[["Pain that radiates to the right scapula",1,"Cholecystitis pain radiates to 
 ["Coffee-ground emesis",0,"Coffee-ground emesis signals upper GI bleeding, not gallbladder inflammation."]],
 st:"Anchor on radiation side: right shoulder means gallbladder, back or left flank means pancreas.",src:"Ch 51 S13–16"},
 
-{id:'qb51-02',tp:'b14',fmt:'mc',
+{id:'qb51-02',tp:'b14',fmt:'mc',fx:'Cholecystitis risk: female, obesity, multiparity, rapid weight loss, age over 40',
 stem:`<p>A nurse in a primary care clinic reviews four clients' histories.</p><p>Which client has the greatest risk for cholecystitis?</p>`,
 o:[["A 44-year-old female, BMI 36, with three pregnancies who lost 18 kg in 3 months after gastric bypass",1,"She has female, forty, fat, fertile, plus <b>gastric bypass</b> and <b>rapid weight loss</b>, both separately listed risk factors."],
 ["A 26-year-old male marathon runner with a BMI of 21 who eats a typical mixed diet and has no family history",0,"He has none of the listed risk factors."],
@@ -4697,7 +4697,7 @@ o:[["A 44-year-old female, BMI 36, with three pregnancies who lost 18 kg in 3 mo
 ["A 31-year-old female with a BMI of 23 who eats a balanced, moderate-fat diet and has never been pregnant",0,"Female sex alone is a minor risk. The slides flag <b>very low-fat</b> diets in young thin women, not a balanced diet."]],
 st:"Count stacked risk factors. The client with the most listed ones wins.",src:"Ch 51 S5, S8, S10, S12"},
 
-{id:'qb51-03',tp:'b14',fmt:'mx',
+{id:'qb51-03',tp:'b14',fmt:'mx',fx:'Cholecystitis labs: elevated WBC, ALP, AST, LDH, bilirubin; anemia is not part of the cluster',
 stem:`<p>Mr. Whitaker, 52, is admitted with suspected acute cholecystitis.</p><p>For each lab result, specify whether it is <b>consistent</b> or <b>not consistent</b> with acute cholecystitis.</p>`,
 cols:['Consistent','Not consistent'],rowHead:'Lab result',
 rows:[["WBC 14,800/mm³ (5,000 to 10,000/mm³)",0,"Leukocytosis reflects gallbladder inflammation."],
@@ -4709,12 +4709,12 @@ rows:[["WBC 14,800/mm³ (5,000 to 10,000/mm³)",0,"Leukocytosis reflects gallbla
 st:"Know the slide's lab list (WBC, ALP, AST, LDH, bilirubin), and anything outside that cluster is a separate problem.",src:"Ch 51 S16"},
 
 /* ---------- #15 Chronic cholecystitis with biliary obstruction ---------- */
-{id:'qb51-04',tp:'b15',fmt:'hl',
+{id:'qb51-04',tp:'b15',fmt:'hl',fx:'Biliary obstruction: clay stools, dark urine, jaundice, pruritus, steatorrhea',
 stem:`<p>Ms. Feldman, 58, has a 2-year history of vague abdominal discomfort after meals.</p><p><b>Click to highlight the findings that indicate biliary obstruction.</b></p>`,
 p:["Reports",["stools are pale, almost clay-colored",1,"No bilirubin reaches the gut to color the stool, the hallmark of obstruction."],"for the past week and",["urine that looks dark and foamy",1,"Conjugated bilirubin spills into the urine, making it dark and frothy."],". Scratching her forearms; states",["she itches everywhere",1,"Pruritus comes from circulating bilirubin and bile salts."],". Nurse notes",["yellow sclerae",1,"Icterus shows bilirubin accumulation."],". Stools",["float and look greasy",1,"Steatorrhea: without bile, fat isn't absorbed."],". Also reports",["belching after large meals",0,"Eructation is a general gallbladder symptom, not specific to obstruction."],"and",["a dull ache under the right ribs",0,"Chronic RUQ discomfort is a general cholecystitis symptom."],"."],
 st:"Obstruction findings all trace back to bile not reaching the gut: color changes, itching, fat malabsorption.",src:"Ch 51 S7, S15"},
 
-{id:'qb51-05',tp:'b15',fmt:'mc',
+{id:'qb51-05',tp:'b15',fmt:'mc',fx:'Biliary obstruction with bruising and prolonged PT/INR: give vitamin K (phytonadione)',
 stem:`<p>Mr. Reyes, 63, has chronic cholecystitis with biliary obstruction. He has new bruises on both forearms. PT 15.8 sec (11 to 12.5 sec); INR 1.7 (0.8 to 1.1).</p><p>Which prescription should the nurse anticipate?</p>`,
 o:[["Vitamin K (phytonadione)",1,"<b class=std>Std</b> Without bile, fat-soluble vitamin K isn't absorbed, so vitamin K-dependent clotting factors fall. Replacing it addresses the prolonged PT."],
 ["Pancreatic enzyme replacement with meals",0,"PERT treats pancreatic exocrine insufficiency, not vitamin K malabsorption from obstructed bile flow."],
@@ -4722,7 +4722,7 @@ o:[["Vitamin K (phytonadione)",1,"<b class=std>Std</b> Without bile, fat-soluble
 ["Oral iron supplements",0,"Iron doesn't correct a clotting-factor deficiency."]],
 st:"Prolonged PT plus fat malabsorption points to vitamin K, a fat-soluble vitamin.",src:"Ch 51 S15 (Std)"},
 
-{id:'qb51-06',tp:'b15',fmt:'cloze',
+{id:'qb51-06',tp:'b15',fmt:'cloze',fx:'Common bile duct stone: stools pale, bulky and fatty because no bile pigment or fat absorption',
 stem:`<p>Ms. Takahashi, 49, has chronic cholecystitis with a stone in the common bile duct.</p>`,
 s:'Her stools are most likely {0} because {1}.',
 b:[[["pale, bulky and fatty",1,"Without bile, stools lack bilirubin pigment (pale) and contain unabsorbed fat (steatorrhea)."],["black and tarry",0,"Melena means upper GI bleeding."],["green and watery",0,"Rapid transit can cause green stool, but that isn't the obstruction pattern."]],
@@ -4730,7 +4730,7 @@ b:[[["pale, bulky and fatty",1,"Without bile, stools lack bilirubin pigment (pal
 st:"For color-change questions, trace the bilirubin.",src:"Ch 51 S15"},
 
 /* ---------- #16 Biliary drain care ---------- */
-{id:'qb51-07',tp:'b16',fmt:'mc',
+{id:'qb51-07',tp:'b16',fmt:'mc',fx:'Biliary drain output drops with pain and fever: check kinks/position, then notify provider',
 stem:`<p>Mr. Lindqvist, 67, has an external percutaneous transhepatic biliary drain. Yesterday it drained 420 mL; in the past 8 hours it has drained 30 mL. He reports increasing RUQ pain; T 38.4 °C (101.1 °F).</p><p>Which action should the nurse take?</p>`,
 o:[["Check the tubing for kinks and position, then notify the provider",1,"A drop in bile drainage means the drain is no longer working. With pain and fever, obstruction or infection is likely. Rule out a simple kink, then report."],
 ["Hang the drainage bag higher than the insertion site to improve flow",0,"The bag must stay <b>lower</b> than the insertion site; raising it stops gravity drainage."],
@@ -4738,7 +4738,7 @@ o:[["Check the tubing for kinks and position, then notify the provider",1,"A dro
 ["Irrigate forcefully with 60 mL saline to clear the catheter",0,"Flushing is done only per order and gently; forceful irrigation can injure ducts."]],
 st:"Reduced output plus new symptoms: assess the device, then escalate.",src:"Ch 51 S20"},
 
-{id:'qb51-08',tp:'b16',fmt:'sata',
+{id:'qb51-08',tp:'b16',fmt:'sata',fx:'Biliary drain: bag below site, log output, flush only as ordered, secure tubing, report fever/jaundice',
 stem:`<p>Ms. Brennan, 59, is going home with an internal/external biliary drain attached to a drainage bag.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Keep the bag below the level of the insertion site",1,"Gravity drainage requires the bag below the site."],
 ["Write down the amount and color of drainage each day",1,"<b class=std>Std</b> Trends show function; a drop means the drain may not be working."],
@@ -4749,7 +4749,7 @@ o:[["Keep the bag below the level of the insertion site",1,"Gravity drainage req
 ["A sudden drop in drainage means the stricture has healed",0,"Reduced drainage means the drain isn't working; it needs evaluation."]],
 st:"Device teaching: position, monitor, secure, follow orders, report.",src:"Ch 51 S20"},
 
-{id:'qb51-09',tp:'b16',fmt:'mx',
+{id:'qb51-09',tp:'b16',fmt:'mx',fx:'Biliary drains: internal all to duodenum; internal/external split; external all to bag; JP in gallbladder bed',
 stem:`<p>A nurse is reviewing drain types on a surgical unit.</p><p>For each description, specify the drain.</p>`,
 cols:['Internal biliary drain','External biliary drain','Internal/external drain','Jackson-Pratt drain'],rowHead:'Description',
 rows:[["All bile passes into the duodenum; no bag is attached",0,"When all the bile enters the duodenum, it's called an internal drain."],
@@ -4759,7 +4759,7 @@ rows:[["All bile passes into the duodenum; no bag is attached",0,"When all the b
 st:"Name the drain by where the bile goes.",src:"Ch 51 S20, S22"},
 
 /* ---------- #17 Lap chole post-op ---------- */
-{id:'qb51-10',tp:'b17',fmt:'mc',
+{id:'qb51-10',tp:'b17',fmt:'mc',fx:'After laparoscopic cholecystectomy, rigid distended abdomen with tachycardia = peritonitis/bleeding, report',
 stem:`<p>Six hours after a laparoscopic cholecystectomy, Ms. Okonkwo, 51, is being assessed for discharge.</p><p>Which finding requires follow-up before she leaves?</p>`,
 o:[["Rigid, distended abdomen with HR 118/min",1,"Rigidity and tachycardia suggest bleeding or a bile leak causing peritonitis, which are complications the slides call uncommon but serious."],
 ["Right shoulder pain rated 4/10",0,"Referred shoulder pain from the CO₂ used to inflate the abdomen is expected."],
@@ -4767,7 +4767,7 @@ o:[["Rigid, distended abdomen with HR 118/min",1,"Rigidity and tachycardia sugge
 ["One episode of nausea after drinking juice",0,"A single episode of post-anesthesia nausea is common."]],
 st:"Separate expected post-lap findings (CO₂ shoulder pain) from peritoneal signs.",src:"Ch 51 S21, S23"},
 
-{id:'qb51-11',tp:'b17',fmt:'sata',
+{id:'qb51-11',tp:'b17',fmt:'sata',fx:'Post-lap chole: CO2 shoulder pain eased by walking and heat; splint coughs, avoid fatty meals, report jaundice',
 stem:`<p>Mr. Castillo, 48, is being discharged the evening of his laparoscopic cholecystectomy.</p><p>Which statements indicate he understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"Walking around will help the gas pain in my shoulder go away.\"",1,"Ambulation helps the CO₂ absorb; the slide says AMBULATE."],
 ["\"A warm pack on my shoulder may ease the pain.\"",1,"The slide notes heat may help the referred shoulder pain."],
@@ -4778,7 +4778,7 @@ o:[["\"Walking around will help the gas pain in my shoulder go away.\"",1,"Ambul
 ["\"I'll hold a pillow over my belly when I cough.\"",1,"Splinting the incision supports coughing and deep breathing."]],
 st:"In post-lap teaching, CO₂ shoulder pain is the expected finding that trips people up.",src:"Ch 51 S21, S23, S25"},
 
-{id:'qb51-12',tp:'b17',fmt:'mc',
+{id:'qb51-12',tp:'b17',fmt:'mc',fx:'Laparoscopic chole converts to open when visualization is poor or cancer is suspected',
 stem:`<p>Mrs. Dimitrova, 67, is scheduled for a laparoscopic cholecystectomy. She asks why her surgeon said the procedure "might be switched to an open surgery."</p><p>Which response by the nurse is accurate?</p>`,
 o:[["\"It may be converted if the surgeon can't see well or suspects cancer.\"",1,"Conversion to open happens with poor visibility or suspected gallbladder cancer, and with severe obstruction needing duct exploration."],
 ["\"Open surgery is the routine first choice for people over 65.\"",0,"Lap chole is the gold standard regardless of age."],
@@ -4787,7 +4787,7 @@ o:[["\"It may be converted if the surgeon can't see well or suspects cancer.\"",
 st:"Know the stated conversion triggers.",src:"Ch 51 S21–22"},
 
 /* ---------- #18 PCS ---------- */
-{id:'qb51-13',tp:'b18',fmt:'mc',
+{id:'qb51-13',tp:'b18',fmt:'mc',fx:'Recurrent pain, nausea and loose stools weeks after cholecystectomy suggest post-cholecystectomy syndrome',
 stem:`<p>Seven weeks after a cholecystectomy, Ms. Haddad, 39, calls the clinic. She reports recurring epigastric pain with vomiting and loose stools over the past 2 weeks. She is afebrile and her incisions are healed.</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Possible post-cholecystectomy syndrome that should be evaluated",1,"Repeated abdominal or epigastric pain with vomiting and/or diarrhea weeks to months after surgery matches the slide's definition of PCS."],
 ["Expected CO₂ effects from surgery that will resolve",0,"CO₂ referred pain lasts days, not 7 weeks."],
@@ -4795,7 +4795,7 @@ o:[["Possible post-cholecystectomy syndrome that should be evaluated",1,"Repeate
 ["Normal adjustment to a fat-free diet",0,"PCS symptoms are reportable, not an expected diet adjustment."]],
 st:"Timing matters: weeks to months after surgery = PCS.",src:"Ch 51 S23"},
 
-{id:'qb51-14',tp:'b18',fmt:'mx',
+{id:'qb51-14',tp:'b18',fmt:'mx',fx:'Post-chole: early shoulder/incision pain expected; later pain with diarrhea = PCS; fever + jaundice urgent',
 stem:`<p>A nurse is triaging calls from clients who had a cholecystectomy.</p><p>For each finding, specify the best interpretation.</p>`,
 cols:['Expected','Possible PCS (report)','Needs immediate evaluation'],rowHead:'Finding',
 rows:[["Right shoulder pain on post-op day 1 after a laparoscopic approach",0,"CO₂ referred pain is expected."],
@@ -4805,7 +4805,7 @@ rows:[["Right shoulder pain on post-op day 1 after a laparoscopic approach",0,"C
 ["Repeated vomiting with epigastric pain 6 weeks after surgery",1,"This also fits PCS."]],
 st:"Sort by timeline and severity: early expected, weeks later PCS, fever plus jaundice urgent.",src:"Ch 51 S21, S23"},
 
-{id:'qb51-15',tp:'b18',fmt:'sata',
+{id:'qb51-15',tp:'b18',fmt:'sata',fx:'PCS appears weeks to months post-op; report recurrent epigastric pain, vomiting or diarrhea; may need tests',
 stem:`<p>A nurse is preparing discharge teaching about post-cholecystectomy syndrome for Mr. Petrov, 55.</p><p>Which information should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Symptoms can appear several weeks to months after surgery.",1,"This is the slide's timeframe."],
 ["Report repeated abdominal or epigastric pain with vomiting or diarrhea.",1,"These are the defining symptoms to report."],
@@ -4816,7 +4816,7 @@ o:[["Symptoms can appear several weeks to months after surgery.",1,"This is the 
 st:"PCS teaching: when it happens, what it looks like, report it.",src:"Ch 51 S23"},
 
 /* ---------- #19 Biliary colic priority ---------- */
-{id:'qb51-16',tp:'b19',fmt:'mc',
+{id:'qb51-16',tp:'b19',fmt:'mc',fx:'Biliary colic with shock signs: stay with client, lay flat, call rapid response',
 stem:`<p>Ms. Navarro, 45, is admitted with gallstones. She suddenly reports severe colicky RUQ pain. She is ash-gray, diaphoretic and exhausted. HR 128/min, BP 88/54 mm Hg.</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Stay with her, lower the HOB flat, and call the rapid response team",1,"Biliary colic can be severe enough to cause shock. The slide's sequence: assess for shock, notify the provider/RRT, <b>stay with the client</b>, and keep the <b>HOB flat</b> if shock occurs."],
 ["Raise the HOB to high Fowler's to relieve abdominal pressure",0,"In shock the HOB stays flat to support perfusion."],
@@ -4824,7 +4824,7 @@ o:[["Stay with her, lower the HOB flat, and call the rapid response team",1,"Bil
 ["Offer warm clear liquids to relax the spasm",0,"Oral intake isn't appropriate during an acute colic episode with shock signs."]],
 st:"Shock signs move you from pain relief to circulation: stay, position, call.",src:"Ch 51 S24"},
 
-{id:'qb51-17',tp:'b19',fmt:'sata',
+{id:'qb51-17',tp:'b19',fmt:'sata',fx:'Biliary colic care: analgesia, NPO, frequent vitals, watch for and report shock',
 stem:`<p>Mr. Dubois, 52, is having an episode of biliary colic. HR 104/min, BP 126/78 mm Hg; he is pale and diaphoretic.</p><p>Which actions are appropriate? <b>Select all that apply.</b></p>`,
 o:[["Assess for signs of shock",1,"Biliary colic can cause shock; the slide says to assess for it."],
 ["Administer the prescribed analgesic",1,"Acute pain is the priority collaborative problem."],
@@ -4835,7 +4835,7 @@ o:[["Assess for signs of shock",1,"Biliary colic can cause shock; the slide says
 ["Place him in high Fowler's position if BP falls",0,"If shock occurs, the HOB is kept flat."]],
 st:"Colic care = pain + shock watch + rest the gut.",src:"Ch 51 S17–19, S24"},
 
-{id:'qb51-18',tp:'b19',fmt:'bow',
+{id:'qb51-18',tp:'b19',fmt:'bow',fx:'Biliary colic with impending shock: call RRT, stay, lay flat; monitor BP, HR, LOC, urine output',
 stem:`<p>Mrs. Kaur, 50, has known gallstones. After a large dinner she develops severe RUQ cramping pain that comes in waves. She is ash-gray, diaphoretic and prostrate. HR 132/min, BP 86/50 mm Hg, RR 24/min. ECG: sinus tachycardia, no ST changes.</p><p><b>Complete the diagram.</b></p>`,
 c:[["Biliary colic with impending shock",1,"Wave-like RUQ pain from a stone after a large meal, with pallor, diaphoresis and prostration plus hypotension, matches the slide's description of biliary colic severe enough to cause shock."],["Acute myocardial infarction",0,"Diaphoresis and pallor can mimic MI, but the ECG shows no ST changes and the pain is RUQ colic after a meal."],["Acute pancreatitis",0,"Pancreatitis pain is boring and continuous in the epigastrium/LUQ, radiating to the back."],["Post-cholecystectomy syndrome",0,"She hasn't had surgery."]],
 a:[["Call the rapid response team and stay with the client",1,"The slide's action: notify the provider/RRT and stay."],["Keep the head of the bed flat",1,"HOB flat if shock occurs."],["Encourage oral fluids",0,"Not appropriate with shock signs and an acute abdomen."],["Ambulate to ease the cramping",0,"An unstable client shouldn't ambulate."],["Apply a heating pad and leave to chart",0,"The client must not be left alone."]],
@@ -4843,7 +4843,7 @@ m:[["Blood pressure and heart rate",1,"These track shock."],["Level of conscious
 st:"Bowtie: name the condition, then actions that match it (RRT, stay, flat), then perfusion parameters.",src:"Ch 51 S24"},
 
 /* ---------- #20 Acute pancreatitis S/S & home management ---------- */
-{id:'qb51-19',tp:'b20',fmt:'sata',
+{id:'qb51-19',tp:'b20',fmt:'sata',fx:'Acute pancreatitis: boring pain to back, worse supine, eased curled up, hypoactive bowel, left crackles',
 stem:`<p>Mr. Ivanov, 58, is admitted with acute pancreatitis.</p><p>Which findings does the nurse expect? <b>Select all that apply.</b></p>`,
 o:[["Boring epigastric pain that goes through to his back",1,"Pain is intense, boring, continuous and mid-epigastric or LUQ, radiating through to the back."],
 ["Pain that worsens when he lies flat on his back",1,"Pain is worsened by the supine position."],
@@ -4854,7 +4854,7 @@ o:[["Boring epigastric pain that goes through to his back",1,"Pain is intense, b
 ["Pain relieved by eating",0,"Eating stimulates pancreatic secretion and worsens pain."]],
 st:"Pancreatitis pain: boring, to the back, worse supine, better curled up.",src:"Ch 51 S32, S35–37"},
 
-{id:'qb51-20',tp:'b20',fmt:'sata',
+{id:'qb51-20',tp:'b20',fmt:'sata',fx:'Pancreatitis home care: no alcohol or caffeine, small low-fat meals, report biliary obstruction signs',
 stem:`<p>Ms. Adebayo, 44, is being discharged after recovering from acute pancreatitis caused by gallstones.</p><p>Which statements indicate she understands home management? <b>Select all that apply.</b></p>`,
 o:[["\"I'll stop drinking coffee and cola.\"",1,"Caffeine-containing foods are GI stimulants to avoid."],
 ["\"I'll eat small, frequent meals that are low in fat.\"",1,"Small, frequent, low-fat meals that are moderate-to-high carbohydrate and high-protein."],
@@ -4865,7 +4865,7 @@ o:[["\"I'll stop drinking coffee and cola.\"",1,"Caffeine-containing foods are G
 ["\"Spicy foods are fine as long as portions are small.\"",0,"Food should be bland with little spice."]],
 st:"Home management = no alcohol, no caffeine, small low-fat bland meals, report biliary signs.",src:"Ch 51 S39, S87"},
 
-{id:'qb51-21',tp:'b20',fmt:'cloze',
+{id:'qb51-21',tp:'b20',fmt:'cloze',fx:'Pancreatitis nutrition: enteral preferred over TPN; first oral intake is clear liquids',
 stem:`<p>Mr. Rossi, 61, has been NPO for 48 hours with acute pancreatitis. His pain is controlled and amylase and lipase are falling. The provider is advancing nutrition.</p>`,
 s:'If he can\'t eat yet, the preferred route is {0}. When he starts eating, his first intake should be {1}.',
 b:[[["enteral feeding",1,"The book prefers enteral feeding over TPN."],["total parenteral nutrition",0,"TPN is a second choice."],["a high-fat oral supplement",0,"High fat stimulates the pancreas."]],
@@ -4876,7 +4876,7 @@ st:"Feeding progression: NPO → enteral if needed → clear liquids → small l
 /* Quiz bank Ch 51, part B (#21–#27). */
 QB.push(
 /* ---------- #21 Pancreatic insufficiency ---------- */
-{id:'qb51-22',tp:'b21',fmt:'mc',
+{id:'qb51-22',tp:'b21',fmt:'mc',fx:'Steatorrhea: pale, bulky, frothy, very foul stools with visible fat',
 stem:`<p>Mr. Halloran, 56, has chronic calcifying pancreatitis from long-term alcohol use. He asks the nurse what his "fatty stools" will look like so he knows what to report.</p><p>Which description should the nurse give?</p>`,
 o:[["Pale, bulky and frothy, with a very foul odor and visible fat",1,"Steatorrhea stools are pale, bulky, frothy, offensive-smelling, with visible fat. Colonic bacteria acting on unabsorbed lipids cause the odor."],
 ["Black, sticky and tarry, with a strong metallic smell",0,"That describes melena from upper GI bleeding."],
@@ -4884,12 +4884,12 @@ o:[["Pale, bulky and frothy, with a very foul odor and visible fat",1,"Steatorrh
 ["Green, watery and streaked with clear mucus",0,"That suggests rapid transit or infection."]],
 st:"Steatorrhea = fat you can see and smell.",src:"Ch 51 S48"},
 
-{id:'qb51-23',tp:'b21',fmt:'sata',
+{id:'qb51-23',tp:'b21',fmt:'sata',fx:'Chronic pancreatitis: continuous burning pain, steatorrhea, weight loss, diabetes (polyuria, polydipsia)',
 stem:`<p>Ms. Bjornsdottir, 61, has chronic pancreatitis with pancreatic insufficiency.</p><p>Which findings are consistent with her diagnosis? <b>Select all that apply.</b></p>`,
 o:[["Continuous burning, gnawing abdominal pain",1,"Intense, continuous burning or gnawing pain is the major symptom."],["Steatorrhea",1,"Exocrine loss means fat malabsorption."],["Unintended weight loss",1,"Malabsorption causes weight loss."],["Polyuria and polydipsia",1,"Endocrine loss means diabetes."],["A palpable left upper quadrant mass",1,"Possible when a pseudocyst or abscess is present."],["Melena",0,"Not a listed feature."],["Abdominal tenderness more intense than in acute pancreatitis",0,"Tenderness is <b>less</b> intense in chronic than in acute pancreatitis."]],
 st:"Chronic = exocrine (fat, weight) + endocrine (diabetes) losses.",src:"Ch 51 S44, S48–52"},
 
-{id:'qb51-24',tp:'b21',fmt:'mc',
+{id:'qb51-24',tp:'b21',fmt:'mc',fx:'Polyuria, polydipsia and hyperglycemia in chronic pancreatitis = endocrine loss causing diabetes',
 stem:`<p>Mr. Oyelowo, 64, has chronic pancreatitis. He reports being thirsty all the time and urinating often. Fasting glucose is 248 mg/dL (74 to 106 mg/dL).</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Loss of pancreatic endocrine function causing diabetes mellitus",1,"Destroyed islet tissue means less insulin. The slide answers its own critical-thinking question: diabetes."],
 ["Steroid-induced hyperglycemia from pancreatic enzymes",0,"Pancreatic enzymes aren't steroids and don't raise glucose."],
@@ -4898,7 +4898,7 @@ o:[["Loss of pancreatic endocrine function causing diabetes mellitus",1,"Destroy
 st:"3 P's in chronic pancreatitis means endocrine failure.",src:"Ch 51 S44, S49–50"},
 
 /* ---------- #22 Lab values ---------- */
-{id:'qb51-25',tp:'b22',fmt:'mx',
+{id:'qb51-25',tp:'b22',fmt:'mx',fx:'Read amylase and lipase against given ranges together; pancreatitis can raise WBC and glucose, lower calcium',
 stem:`<p>Mr. Gutierrez, 47, is admitted with abdominal pain. Using this lab's reference ranges (amylase 23 to 85 U/L, lipase 0 to 160 U/L, NCLEX ranges otherwise), the nurse reviews his results.</p><p>For each result, specify its status.</p>`,
 cols:['Within range','Above range','Below range'],rowHead:'Result',
 rows:[["Amylase 212 U/L",1,"Above the slide's 23–85 U/L; supports pancreatitis."],
@@ -4908,7 +4908,7 @@ rows:[["Amylase 212 U/L",1,"Above the slide's 23–85 U/L; supports pancreatitis
 ["Calcium 7.6 mg/dL",2,"<b class=std>Std</b> Below 9.0–10.5 mg/dL; fat necrosis binds calcium."]],
 st:"Apply the exact ranges given. Your professor's rule: always read amylase and lipase together.",src:"Ch 51 S33, S79 (ranges per Lia)"},
 
-{id:'qb51-26',tp:'b22',fmt:'mc',
+{id:'qb51-26',tp:'b22',fmt:'mc',fx:'Falling amylase and lipase toward range indicate improving pancreatitis',
 stem:`<p>Ms. Lefebvre, 52, is on day 4 of treatment for acute pancreatitis.</p><p>Which trend best indicates her condition is improving?</p>`,
 o:[["Amylase and lipase are both falling toward range",1,"Amylase and lipase are \"usually the keys to subsiding of symptoms too.\" Falling values track recovery."],
 ["WBC rising from 11,000 to 14,500/mm³ over two days",0,"A rising WBC suggests worsening inflammation or infection."],
@@ -4916,7 +4916,7 @@ o:[["Amylase and lipase are both falling toward range",1,"Amylase and lipase are
 ["Hematocrit rising from 42% to 51% since admission",0,"<b class=std>Std</b> A rising Hct suggests hemoconcentration from fluid loss into tissues."]],
 st:"The enzymes that confirm the diagnosis also track its resolution.",src:"Ch 51 S33"},
 
-{id:'qb51-27',tp:'b22',fmt:'mc',
+{id:'qb51-27',tp:'b22',fmt:'mc',fx:'In pancreatitis, hypotension with oliguria (shock) outranks expected lab abnormalities',
 stem:`<p>Mr. Andersson, 59, has acute pancreatitis. The nurse reviews his 1400 data.</p><p>Which finding requires immediate follow-up?</p>`,
 o:[["BP 86/50 mm Hg with urine output 15 mL/hr",1,"Hypotension with oliguria signals hypovolemic shock and early AKI, both listed complications. Perfusion is failing."],
 ["Lipase 920 U/L (0 to 160 U/L)",0,"Elevated lipase is expected; the trend matters more than one value."],
@@ -4925,7 +4925,7 @@ o:[["BP 86/50 mm Hg with urine output 15 mL/hr",1,"Hypotension with oliguria sig
 st:"Expected lab abnormalities rank below signs of failing perfusion.",src:"Ch 51 S35"},
 
 /* ---------- #23 PERT ---------- */
-{id:'qb51-28',tp:'b23',fmt:'mc',
+{id:'qb51-28',tp:'b23',fmt:'mc',fx:'Pancrelipase is taken with every meal and snack, never skipped',
 stem:`<p>Ms. Moreau, 57, has chronic pancreatitis and was prescribed pancrelipase delayed-release capsules.</p><p>Which statement indicates a need for further teaching?</p>`,
 o:[["\"I can skip a dose when I'm only having a snack.\"",1,"Enzymes are taken with <b>all meals and snacks</b>; any food with fat needs enzymes."],
 ["\"I'll swallow the capsule whole without chewing it.\"",0,"Correct: don't chew or crush delayed-release forms."],
@@ -4933,7 +4933,7 @@ o:[["\"I can skip a dose when I'm only having a snack.\"",1,"Enzymes are taken w
 ["\"My stools should become less greasy if this works.\"",0,"Correct: effective therapy means less frequent, less fatty stools."]],
 st:"'Further teaching' = find the false statement.",src:"Ch 51 S45–46, S55"},
 
-{id:'qb51-29',tp:'b23',fmt:'mx',
+{id:'qb51-29',tp:'b23',fmt:'mx',fx:'Pancreatic enzyme therapy works when stools decrease and lose fat and weight increases',
 stem:`<p>Mr. Takeda, 62, started pancreatic enzyme replacement 2 weeks ago.</p><p>For each finding, specify whether it shows therapy is <b>effective</b> or <b>not effective</b>.</p>`,
 cols:['Effective','Not effective'],rowHead:'Finding',
 rows:[["Stools decreased from 6 greasy stools/day to 2 formed stools/day",0,"Less frequent, less fatty stools mean it's working."],
@@ -4942,7 +4942,7 @@ rows:[["Stools decreased from 6 greasy stools/day to 2 formed stools/day",0,"Les
 ["Bulky, foul stools continue after each meal",1,"Unchanged steatorrhea; the dose or timing may need adjustment."]],
 st:"Effectiveness is measured in the stool chart.",src:"Ch 51 S46"},
 
-{id:'qb51-30',tp:'b23',fmt:'cloze',
+{id:'qb51-30',tp:'b23',fmt:'cloze',fx:'Pancrelipase: with each meal and snack, swallowed whole; effectiveness judged by stool fat/frequency',
 stem:`<p>A nurse is administering pancrelipase to Ms. Varga-Lee, 66, who has pancreatic insufficiency.</p>`,
 s:'The nurse gives the enzymes {0} and evaluates effectiveness by {1}.',
 b:[[["with each meal and snack, swallowed whole",1,"Take with all meals and snacks; don't chew or crush."],["once daily at bedtime, crushed in applesauce",0,"Wrong timing and crushing destroys the delayed-release coating."],["only when stools are greasy",0,"Enzymes are scheduled with food, not PRN."]],
@@ -4950,12 +4950,12 @@ b:[[["with each meal and snack, swallowed whole",1,"Take with all meals and snac
 st:"PERT: with food, whole, judged by stools.",src:"Ch 51 S45–46"},
 
 /* ---------- #24 Pancreatic cancer ---------- */
-{id:'qb51-31',tp:'b24',fmt:'sata',
+{id:'qb51-31',tp:'b24',fmt:'sata',fx:'Pancreatic cancer clues: dull pain to back, new-onset diabetes, obstruction signs, DVT, taste change',
 stem:`<p>Mr. Vasquez, 71, a former smoker, reports losing 9 kg in 2 months "without really trying."</p><p>Which additional findings would increase the nurse's suspicion of pancreatic cancer? <b>Select all that apply.</b></p>`,
 o:[["Dull abdominal pain that radiates to his back",1,"Vague, dull, nonspecific pain radiating to the back is listed."],["New-onset diabetes",1,"Glucose intolerance or new-onset DM is listed."],["Clay-colored stools and dark urine",1,"Obstruction of the bile duct by a pancreatic head tumor."],["Pain and swelling in the left calf",1,"Thrombophlebitis/VTE is common because the tumor causes a hypercoagulable state."],["Food tasting metallic or rancid",1,"The professor's clinical note: \"food tastes like metal… rancid.\""],["Sudden, severe RUQ pain after a fatty meal",0,"This points to biliary colic or cholecystitis."],["Weight gain with edema",0,"Unexplained weight loss is the cancer cue."]],
 st:"Pancreatic cancer = vague, slow, systemic: weight loss, new DM, clots, obstruction signs.",src:"Ch 51 S58, S61–63"},
 
-{id:'qb51-32',tp:'b24',fmt:'mc',
+{id:'qb51-32',tp:'b24',fmt:'mc',fx:'Pancreatic cancer is hypercoagulable: a warm, swollen, tender calf (DVT) is the priority',
 stem:`<p>Ms. Grant, 68, has metastatic pancreatic cancer and is receiving palliative chemotherapy. The nurse reviews today's assessment.</p><p>Which finding is the priority to report?</p>`,
 o:[["Right calf warm, swollen and tender to touch",1,"VTE is a common complication of pancreatic cancer. A swollen, warm, tender calf suggests DVT, which can progress to PE."],
 ["Fatigue that is worse in the afternoon",0,"Expected with cancer and chemotherapy."],
@@ -4963,7 +4963,7 @@ o:[["Right calf warm, swollen and tender to touch",1,"VTE is a common complicati
 ["Weight down 1 kg in a week",0,"Expected and addressed, but not the acute safety threat."]],
 st:"In pancreatic cancer, a clot is the acute threat to catch.",src:"Ch 51 S58, S62"},
 
-{id:'qb51-33',tp:'b24',fmt:'mc',
+{id:'qb51-33',tp:'b24',fmt:'mc',fx:'Pancreatic cancer weight loss despite intake: tumor hypermetabolism',
 stem:`<p>Mr. Lambert's daughter asks why her father keeps losing weight even though he is eating about the same amount as before his pancreatic cancer diagnosis.</p><p>Which explanation is accurate?</p>`,
 o:[["The tumor burns calories faster than he can take them in",1,"Cancer cells use more nutrient energy (glucose, proteins) and don't die normally, speeding metabolism. The bigger the tumor, the greater the demand (slide 64)."],
 ["He is probably eating less than he reports to his family",0,"This dismisses a real mechanism the slide explains."],
@@ -4972,7 +4972,7 @@ o:[["The tumor burns calories faster than he can take them in",1,"Cancer cells u
 st:"Use the professor's 'ask WHY' mechanism: hypermetabolic tumor.",src:"Ch 51 S63–64"},
 
 /* ---------- #25 Labs/diagnosis pancreatic cancer ---------- */
-{id:'qb51-34',tp:'b25',fmt:'mx',
+{id:'qb51-34',tp:'b25',fmt:'mx',fx:'Pancreatic cancer tests: EUS gold standard; CEA early clue; CA 19-9 monitors diagnosis, spread or recurrence',
 stem:`<p>A nurse is preparing teaching about tests for suspected pancreatic cancer.</p><p>For each test, specify its main purpose on the slides.</p>`,
 cols:['Gold standard for detecting the tumor','May give early information that tumor cells are present','Monitors a proven diagnosis and spread or recurrence','Alternative to ERCP with biliary drain placement'],rowHead:'Test',
 rows:[["Endoscopic ultrasonography (EUS)",0,"EUS is now considered the gold standard for tumor detection and diagnosis."],
@@ -4981,7 +4981,7 @@ rows:[["Endoscopic ultrasonography (EUS)",0,"EUS is now considered the gold stan
 ["Percutaneous transhepatic cholangiography (PTC)",3,"An alternative to ERCP that allows placement of a percutaneous transhepatic biliary drain."]],
 st:"Each test has one signature job on the slide.",src:"Ch 51 S65–66"},
 
-{id:'qb51-35',tp:'b25',fmt:'mc',
+{id:'qb51-35',tp:'b25',fmt:'mc',fx:'CA 19-9 monitors a known pancreatic cancer; it does not diagnose it',
 stem:`<p>Mr. Novotny, 66, has abdominal pain and jaundice. He asks the nurse, "Will the CA 19-9 blood test tell me if I have pancreatic cancer?"</p><p>Which response is accurate?</p>`,
 o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 monitors a proven diagnosis and surveils for spread or recurrence."],
 ["\"Yes, a high CA 19-9 confirms the diagnosis on its own.\"",0,"No single marker confirms the diagnosis; EUS is the gold standard."],
@@ -4989,13 +4989,13 @@ o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 
 ["\"It's used to decide which chemotherapy drugs you'll receive.\"",0,"That isn't its stated purpose."]],
 st:"Diagnosis vs monitoring: CA 19-9 is for monitoring.",src:"Ch 51 S65"},
 
-{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Bilirubin and ALP rise from bile-duct obstruction, so they fall when drainage is restored; CEA/CA 19-9 track the tumor',
+{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Bilirubin and ALP rise with bile-duct obstruction and fall once drainage is restored',
 stem:`<p>Ms. Ruiz-Ortega, 69, has a tumor in the head of the pancreas blocking the common bile duct. Three days ago a biliary drain was placed.</p><p>Which lab trend best shows that bile is draining again?</p>`,
 o:[["Bilirubin 9.8 → 4.1 mg/dL; alkaline phosphatase 610 → 380 U/L",1,"Both rose because the duct was blocked (S65). Falling values show bile is flowing."],["CEA 14 → 13 ng/mL; CA 19-9 still above the normal range",0,"Tumor markers reflect the cancer, not duct patency (S65–66)."],["Amylase 310 → 290 U/L; lipase 420 → 400 U/L over 3 days",0,"Pancreatic enzymes reflect the pancreas, not bile flow."],["Albumin 3.0 → 3.1 g/dL; INR unchanged at 1.1 since placement",0,"Synthetic liver labs don't show relief of obstruction."]],
 st:"Obstruction labs go down when the block is bypassed.",src:"Ch 51 S65"},
 
 /* ---------- #26 NG tube maintenance ---------- */
-{id:'qb51-37',tp:'b26',fmt:'mc',
+{id:'qb51-37',tp:'b26',fmt:'mc',fx:'NG with no output and rising distention: check connections and placement, flush per order',
 stem:`<p>Mr. O'Shea, 70, is 1 day post-Whipple with an NG tube to low continuous suction. There has been no drainage for 2 hours. His abdomen is more distended and he is nauseated.</p><p>Which action should the nurse take?</p>`,
 o:[["Check connections and placement, then flush per order and check return",1,"No drainage means the tube may be blocked. The slide says: no drainage → flush/irrigate per order, with return. Then confirm placement."],
 ["Increase the suction to high continuous to pull out more fluid",0,"High continuous suction can damage the mucosa and the fresh anastomosis; the slide specifies low continuous or high intermittent."],
@@ -5003,12 +5003,12 @@ o:[["Check connections and placement, then flush per order and check return",1,"
 ["Clamp the tube for an hour and give the PRN antiemetic",0,"Clamping worsens distention."]],
 st:"No output plus distention: troubleshoot patency first.",src:"Ch 51 S70–71"},
 
-{id:'qb51-38',tp:'b26',fmt:'sata',
+{id:'qb51-38',tp:'b26',fmt:'sata',fx:'NG decompression care: HOB 30 or higher, record output, pH placement check, secure, correct suction',
 stem:`<p>Ms. Petrović, 63, has an NG tube for gastric decompression after pancreatic surgery.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Keep the head of the bed at 30° or higher",1,"The slide: at least 30°, and ignore the picture with the HOB flat."],["Measure and record NG output",1,"Output is measured; she may need fluid replacement based on it."],["Check aspirate pH to confirm gastric placement",1,"The slide lists checking pH."],["Secure the tube to the client",1,"Keep it attached and secured."],["Use low continuous or high intermittent suction",1,"These are the slide's suction settings."],["Keep her flat to reduce suture tension",0,"Semi-Fowler's reduces tension and supports lung expansion."],["Replace NG losses only if output exceeds 2 L",0,"Replacement is based on measured output and the provider's order, not a fixed 2 L threshold."]],
 st:"NG care: position, patency, placement, output, secure.",src:"Ch 51 S70–71"},
 
-{id:'qb51-39',tp:'b26',fmt:'mc',
+{id:'qb51-39',tp:'b26',fmt:'mc',fx:'Displaced NG after Whipple/pancreatic surgery: secure in place and notify surgeon; never reinsert or advance',
 stem:`<p>The NG tube of Mr. Kowalski, 72, post-Whipple day 2, appears to have pulled out about 8 cm.</p><p>Which action should the nurse take?</p>`,
 o:[["Secure the tube where it is and notify the surgeon",1,"<b class=std>Std</b> After a Whipple, the NG passes near fresh anastomoses. Blind repositioning risks injury, so the surgeon decides."],
 ["Push the tube back in to the original mark",0,"Blind advancement risks perforating the gastrojejunostomy."],
@@ -5017,17 +5017,17 @@ o:[["Secure the tube where it is and notify the surgeon",1,"<b class=std>Std</b>
 st:"After gastric/pancreatic surgery, NG position is the surgeon's call.",src:"Ch 51 S70–71 (Std)"},
 
 /* ---------- #27 Whipple ---------- */
-{id:'qb51-40',tp:'b27',fmt:'hl',
+{id:'qb51-40',tp:'b27',fmt:'hl',fx:'Post-Whipple red flags: clear bile-tinged drain fluid (leak), rising output, fever with pain, hyperglycemia',
 stem:`<p>Ms. Harrington, 64, is on post-operative day 8 after a Whipple procedure.</p><p><b>Click to highlight the findings that require immediate follow-up.</b></p>`,
 p:["0800: Semi-Fowler's. JP drainage changed from serosanguineous to",["clear, colorless and bile-tinged",1,"Clear, colorless, bile-tinged drainage suggests an anastomotic leak; most disruptions occur on days 7–10."],", output",["increased from 60 mL to 240 mL over 8 hours",1,"Rising output with that character signals a leak."],". Incision edges",["approximated, no redness",0,"A healing incision."],". NG output 150 mL/8 hr, green. Glucose",["212 mg/dL",1,"<b class=std>Std</b> Unstable diabetes is a listed complication; a value well above 74–106 mg/dL needs treatment."],". BP 124/76 mm Hg, HR 88/min. Bowel sounds",["hypoactive in all quadrants",0,"Hypoactive bowel sounds can be expected early after major abdominal surgery; trend them."],". Reports",["severe new abdominal pain with T 38.6 °C (101.5 °F)",1,"Fever with severe pain is the slide's cue for intra-abdominal abscess."],"."],
 st:"Whipple red flags: drainage character, output trend, fever with pain, glucose.",src:"Ch 51 S70, S74"},
 
-{id:'qb51-41',tp:'b27',fmt:'sata',
+{id:'qb51-41',tp:'b27',fmt:'sata',fx:'Post-Whipple monitoring: glucose, perfusion/LOC, wound infection, bowel function, fever with severe pain',
 stem:`<p>Mr. Lindahl, 66, is 2 days post-Whipple.</p><p>Which assessments are priorities in the post-operative plan? <b>Select all that apply.</b></p>`,
 o:[["Frequent blood glucose checks",1,"Diabetes: check blood glucose often."],["Pulse, BP, skin color and LOC",1,"These detect hemorrhage."],["Temperature and wound redness or induration",1,"These detect wound infection."],["Bowel sounds and stools",1,"These detect bowel obstruction."],["Temperature plus reports of severe pain",1,"These detect intra-abdominal abscess."],["Daily serum ammonia",0,"Not a listed Whipple parameter."],["Visual acuity",0,"Not related to Whipple complications."]],
 st:"Use slide 74's 'monitor for' list as the answer key.",src:"Ch 51 S74"},
 
-{id:'qb51-42',tp:'b27',fmt:'mx',
+{id:'qb51-42',tp:'b27',fmt:'mx',fx:'Whipple removes pancreatic head, duodenum, part of jejunum, gallbladder, part/all of stomach',
 stem:`<p>Mrs. Ito, 61, asks what will be removed in her Whipple procedure for cancer of the head of the pancreas.</p><p>For each structure, specify whether it is removed.</p>`,
 cols:['Removed','Not removed'],rowHead:'Structure',
 rows:[["Head of the pancreas",0,"The proximal head of the pancreas is removed."],["Duodenum",0,"Removed."],["A portion of the jejunum",0,"Removed."],["Gallbladder",0,"Removed."],["Part or all of the stomach",0,"Partial or total gastrectomy is part of the procedure."],["The liver",1,"The liver isn't removed; the common bile duct is anastomosed to the jejunum."],["Both kidneys",1,"Not involved."]],

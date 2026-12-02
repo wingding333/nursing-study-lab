@@ -1,7 +1,7 @@
 /* Quiz bank Ch 50, part B (#8–#13 + whole chapter). */
 QB.push(
 /* ---------- #8 NAFLD ---------- */
-{id:'qb50-22',tp:'b8',fmt:'sata',
+{id:'qb50-22',tp:'b8',fmt:'sata',fx:'NAFLD treatment: diet and exercise, glucose control, gradual weight loss; report RUQ pain',
 stem:`<p>Mr. Tanaka, 48, has a new diagnosis of nonalcoholic fatty liver disease. BMI 34, type 2 diabetes, triglycerides 310 mg/dL. ALT 72 U/L (4 to 36 U/L), AST 58 U/L (0 to 35 U/L).</p><p>Which statements by Mr. Tanaka indicate he understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"Changing what I eat and getting regular exercise is the main treatment.\"",1,"Lifestyle change (nutrition, exercise, behavior) is the slide's intervention for NAFLD."],
 ["\"I'll start a turmeric and milk thistle supplement to clean out my liver.\"",0,"The slide specifically says <b>no supplements, especially herbal</b>."],
@@ -12,7 +12,7 @@ o:[["\"Changing what I eat and getting regular exercise is the main treatment.\"
 ["\"Losing weight gradually is safer than a crash diet.\"",1,"<b class=std>Std</b> Gradual loss is recommended; rapid loss can worsen liver inflammation."]],
 st:"Watch for supplements and 'can't progress' reassurances. Both are classic wrong teaching statements.",src:"Ch 50 S54–56"},
 
-{id:'qb50-23',tp:'b8',fmt:'mc',
+{id:'qb50-23',tp:'b8',fmt:'mc',fx:'NAFLD risk = metabolic cluster: obesity, type 2 diabetes, hyperlipidemia, without heavy alcohol',
 stem:`<p>A nurse in a primary care clinic is reviewing four clients' histories.</p><p>Which client has the highest risk for nonalcoholic fatty liver disease?</p>`,
 o:[["A 52-year-old with obesity, type 2 diabetes, and high cholesterol",1,"Obesity, hypercholesterolemia, and type 2 diabetes are the slide's named NAFLD risk factors, and this client has all three."],
 ["A 47-year-old who drinks 8 to 10 beers daily and has an enlarged liver",0,"Fat accumulation from heavy drinking is alcohol-related liver disease. NAFLD by definition is unrelated to alcohol."],
@@ -20,7 +20,7 @@ o:[["A 52-year-old with obesity, type 2 diabetes, and high cholesterol",1,"Obesi
 ["A 60-year-old marathon runner with a BMI of 21 and normal lipids",0,"This client has no metabolic risk factors."]],
 st:"The definition excludes alcohol. Pick the client with the metabolic cluster.",src:"Ch 50 S54–55"},
 
-{id:'qb50-24',tp:'b8',fmt:'cloze',
+{id:'qb50-24',tp:'b8',fmt:'cloze',fx:'About 20% of NAFLD progresses to NASH, with inflammation and liver cell damage',
 stem:`<p>Ms. Ortega, 45, was just diagnosed with NAFLD and asks whether it is serious.</p>`,
 s:'The nurse explains that NAFLD can progress to {0}, a more severe form with {1}.',
 b:[[["NASH in about 1 in 5 people",1,"Nearly 20% of NAFLD progresses to nonalcoholic steatohepatitis."],["alcoholic hepatitis in most people",0,"NAFLD is unrelated to alcohol."],["hepatitis A without treatment",0,"Hepatitis A is a viral infection, not a progression of fatty liver."]],
@@ -28,7 +28,7 @@ b:[[["NASH in about 1 in 5 people",1,"Nearly 20% of NAFLD progresses to nonalcoh
 st:"Give accurate, non-catastrophic information. Name the risk without overstating it.",src:"Ch 50 S54, S56"},
 
 /* ---------- #9 Tenofovir / chronic hep B ---------- */
-{id:'qb50-25',tp:'b9',fmt:'sata',
+{id:'qb50-25',tp:'b9',fmt:'sata',fx:'Tenofovir: monitor renal function and urine output, fall/fracture prevention, do not stop abruptly',
 stem:`<p>Ms. Mensah, 71, is starting tenofovir for chronic hepatitis B. She has osteopenia and lives alone in a two-story house.</p><p>Which should the nurse include in the plan of care? <b>Select all that apply.</b></p>`,
 o:[["Monitor BUN and creatinine",1,"Tenofovir is excreted by the kidneys, so renal function is monitored."],
 ["Teach fall prevention at home, such as removing loose rugs",1,"Tenofovir causes bone demineralization. With her osteopenia and stairs, her fracture risk is high."],
@@ -38,7 +38,7 @@ o:[["Monitor BUN and creatinine",1,"Tenofovir is excreted by the kidneys, so ren
 ["Report decreased urine output",1,"A drop in urine output can signal renal impairment from this renally excreted drug."]],
 st:"Match each monitoring point to the right drug. The amiodarone interaction is a distractor borrowed from another hepatitis drug.",src:"Ch 50 S76, S78"},
 
-{id:'qb50-26',tp:'b9',fmt:'mx',
+{id:'qb50-26',tp:'b9',fmt:'mx',fx:'Tenofovir bone/falls; lamivudine flare if stopped; entecavir no alcohol; ledipasvir/sofosbuvir no amiodarone',
 stem:`<p>A nurse is creating a medication reference for the hepatology clinic.</p><p>For each drug, specify the nursing point that matches it on the slides.</p>`,
 cols:['Teach fall and fracture prevention','Don\'t stop without the provider (flare)','Avoid alcohol','Don\'t give with amiodarone'],rowHead:'Drug',
 rows:[["Tenofovir",0,"Tenofovir causes bone demineralization, so the slide pairs it with fall and fracture teaching."],
@@ -47,7 +47,7 @@ rows:[["Tenofovir",0,"Tenofovir causes bone demineralization, so the slide pairs
 ["Ledipasvir/sofosbuvir",3,"Given with amiodarone, it can cause severe symptomatic bradycardia."]],
 st:"Each drug has one 'signature' slide point. Learn the pairs.",src:"Ch 50 S76, S78"},
 
-{id:'qb50-27',tp:'b9',fmt:'mc',
+{id:'qb50-27',tp:'b9',fmt:'mc',fx:'Rising creatinine on tenofovir signals nephrotoxicity: report',
 stem:`<p>Mr. Gallo, 58, has taken tenofovir for chronic hepatitis B for 6 months. At his follow-up visit the nurse reviews his results.</p><p>Which finding should the nurse report to the provider?</p>`,
 o:[["Creatinine 1.9 mg/dL (0.6 to 1.2 mg/dL)",1,"Tenofovir is renally excreted and can impair kidney function. A creatinine of 1.9 is well above range and needs a dose review."],
 ["ALT 30 U/L (4 to 36 U/L)",0,"A normal ALT suggests the hepatitis is controlled."],
@@ -56,12 +56,12 @@ o:[["Creatinine 1.9 mg/dL (0.6 to 1.2 mg/dL)",1,"Tenofovir is renally excreted a
 st:"Link the abnormal lab to the drug's organ of excretion.",src:"Ch 50 S76"},
 
 /* ---------- #10 Transplant rejection ---------- */
-{id:'qb50-28',tp:'b10',fmt:'hl',
+{id:'qb50-28',tp:'b10',fmt:'hl',fx:'Graft rejection days 7-14: fever, tachycardia, RUQ/flank pain, less bile, more jaundice, high bili, long PT',
 stem:`<p>Ms. Kowalczyk, 50, is on post-operative day 9 after a liver transplant.</p><p><b>Click to highlight the findings that suggest acute graft rejection.</b></p>`,
 p:["Day 9, 0800:",["T 38.3 °C (100.9 °F)",1,"Fever is a sign of acute rejection on days 7–14."],",",["HR 118/min",1,"Tachycardia is a listed sign of rejection."],", BP 128/76 mm Hg. Reports",["new aching pain in the right flank",1,"RUQ or flank pain is a listed sign of rejection."],". T-tube bile drainage",["decreased from 210 mL to 70 mL over 24 hours",1,"Diminished bile drainage is a listed sign: the graft is producing less bile."],". Sclerae",["more yellow than yesterday",1,"Increasing jaundice is a listed sign."],". Incision",["well approximated, no drainage",0,"The incision is healing normally."],". Ambulated",["twice in the hallway with a walker",0,"Activity tolerance doesn't point to rejection."],". Labs: total bilirubin",["3.6 mg/dL (0.3 to 1.0 mg/dL)",1,"Rising bilirubin is a listed laboratory change of rejection."],"; PT",["17.8 sec (11 to 12.5 sec)",1,"A prolonged PT is a listed laboratory change: graft synthetic function is failing."],"; tacrolimus level",["within target range",0,"An in-range level doesn't by itself suggest rejection."],"."],
 st:"Rejection cluster: fever, tachycardia, RUQ/flank pain, less bile, more jaundice, ↑bilirubin, prolonged PT, on days 7–14.",src:"Ch 50 S83"},
 
-{id:'qb50-29',tp:'b10',fmt:'mc',
+{id:'qb50-29',tp:'b10',fmt:'mc',fx:'After liver transplant, guarding, jaundice, clay stools and falling T-tube output suggest bile leak',
 stem:`<p>Mr. Bianchi, 57, is on day 5 after a liver transplant. He has increased RUQ pain, a distended abdomen with guarding, nausea, increasing jaundice, and clay-colored stools. T-tube drainage has decreased.</p><p>Which complication should the nurse suspect?</p>`,
 o:[["Bile leak or another hepatic complication",1,"Distention with <b>guarding</b>, clay-colored stools, ↑jaundice, and ↓bile drainage match the slide's hepatic complications (bile leakage, abscess, hepatic thrombosis). These need immediate surgeon notification."],
 ["Acute graft rejection from an immune response",0,"Rejection typically occurs on days 7–14 with tachycardia, fever, and flank pain. Guarding with distention and clay stools points instead to a leak or obstruction."],
@@ -69,7 +69,7 @@ o:[["Bile leak or another hepatic complication",1,"Distention with <b>guarding</
 ["Hypothermia after prolonged surgery",0,"The listed hypothermia cues are shivering, hyperventilation, and vasoconstriction."]],
 st:"Two complications can share jaundice. Separate them with the discriminating cues: guarding and clay stools versus fever, tachycardia, and timing.",src:"Ch 50 S83, S85"},
 
-{id:'qb50-30',tp:'b10',fmt:'sata',
+{id:'qb50-30',tp:'b10',fmt:'sata',fx:'Post-transplant AKI prevention: cyclosporine levels, prevent hypotension and hypothermia, trend renal labs',
 stem:`<p>Ms. Ngata, 44, received a liver transplant 2 days ago. She takes cyclosporine and has received IV antibiotics. The nurse is planning care to prevent acute kidney injury.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Monitor cyclosporine levels",1,"Drug levels with nephrotoxic side effects are monitored; cyclosporine is a listed AKI cause."],
 ["Prevent and promptly treat hypotension",1,"Hypotension is a listed cause of AKI, and preventing it is a listed intervention."],
@@ -81,7 +81,7 @@ o:[["Monitor cyclosporine levels",1,"Drug levels with nephrotoxic side effects a
 st:"Prevention SATA: tie each choice back to a listed cause (hypotension, nephrotoxic drugs, hypothermia).",src:"Ch 50 S86–87"},
 
 /* ---------- #11 Labs ---------- */
-{id:'qb50-31',tp:'b11',fmt:'mx',
+{id:'qb50-31',tp:'b11',fmt:'mx',fx:'Cirrhosis labs: albumin, clotting factors, platelets fall; INR, bilirubin, ammonia rise',
 stem:`<p>A nurse is reviewing the labs of Mr. Esposito, 69, who has decompensated cirrhosis.</p><p>For each result, specify whether it is <b>consistent</b> or <b>not consistent</b> with cirrhosis.</p>`,
 cols:['Consistent','Not consistent'],rowHead:'Lab result',
 rows:[["Albumin 2.5 g/dL (3.5 to 5.0 g/dL)",0,"The failing liver makes less albumin, which contributes to ascites and edema."],
@@ -92,7 +92,7 @@ rows:[["Albumin 2.5 g/dL (3.5 to 5.0 g/dL)",0,"The failing liver makes less albu
 ["Total bilirubin 4.2 mg/dL (0.3 to 1.0 mg/dL)",0,"Elevated bilirubin causes jaundice and pruritus."]],
 st:"Know the direction of each liver lab: production labs fall (albumin, clotting factors, platelets); clearance labs rise (bilirubin, ammonia).",src:"Ch 50 S10, S15–16"},
 
-{id:'qb50-32',tp:'b11',fmt:'mc',
+{id:'qb50-32',tp:'b11',fmt:'mc',fx:'Biliary obstruction lowers bile flow, reducing vitamin K absorption and factors II, VII, IX, X, so INR rises',
 stem:`<p>Ms. Chukwu, 56, has cirrhosis with biliary obstruction and easy bruising. Her INR is 2.1 (0.8 to 1.1).</p><p>Which explanation for the prolonged INR is most accurate?</p>`,
 o:[["Low bile flow reduces vitamin K absorption, so factors II, VII, IX, and X aren't made",1,"Without bile, fat-soluble vitamin K isn't absorbed, and the liver can't produce adequate factors II, VII, IX, and X."],
 ["The enlarged spleen is destroying clotting factors faster than they are made",0,"The spleen destroys <b>platelets</b>, which causes thrombocytopenia, not a prolonged INR."],
@@ -100,7 +100,7 @@ o:[["Low bile flow reduces vitamin K absorption, so factors II, VII, IX, and X a
 ["Low albumin is preventing fibrin clots from forming at injury sites",0,"Albumin maintains oncotic pressure; it isn't a clotting factor."]],
 st:"INR = clotting factors; platelet count = platelets. Don't mix the mechanisms.",src:"Ch 50 S14, S16"},
 
-{id:'qb50-33',tp:'b11',fmt:'cloze',
+{id:'qb50-33',tp:'b11',fmt:'cloze',fx:'Low albumin lowers plasma oncotic pressure, causing ascites and peripheral edema',
 stem:`<p>Mr. Lindgren, 72, has cirrhosis. His serum albumin is 2.3 g/dL (3.5 to 5.0 g/dL).</p>`,
 s:'The nurse anticipates this result will contribute to {0} because it {1}.',
 b:[[["ascites and peripheral edema",1,"Low albumin lowers plasma oncotic pressure, so fluid shifts into the peritoneum and tissues."],["hepatic encephalopathy",0,"Encephalopathy comes from ammonia, not low albumin."],["thrombocytopenia",0,"Thrombocytopenia comes from splenic sequestration."]],
@@ -108,7 +108,7 @@ b:[[["ascites and peripheral edema",1,"Low albumin lowers plasma oncotic pressur
 st:"Link the lab to its physiology: albumin means oncotic pressure, which means where fluid goes.",src:"Ch 50 S13, S41"},
 
 /* ---------- #12 Hepatopulmonary syndrome ---------- */
-{id:'qb50-34',tp:'b12',fmt:'mc',
+{id:'qb50-34',tp:'b12',fmt:'mc',fx:'Ascites with dyspnea and low SpO2: raise HOB to high Fowler first',
 stem:`<p>Ms. Bergström, 61, has cirrhosis with tense, massive ascites. She lies flat in bed. RR 30/min and shallow, SpO₂ 89% on room air, HR 104/min, T 37.8 °C (100.0 °F). She says, "I can't get a full breath."</p><p>Which action should the nurse take first?</p>`,
 o:[["Raise the head of the bed to high Fowler's",1,"Her ascites is limiting diaphragmatic excursion and chest expansion, the professor's definition of hepatopulmonary syndrome. Sitting her up lets gravity pull fluid away from the diaphragm immediately and is the fastest nursing action."],
 ["Prepare her for a bedside paracentesis",0,"Paracentesis may follow, but it needs an order and setup. Positioning helps now."],
@@ -116,7 +116,7 @@ o:[["Raise the head of the bed to high Fowler's",1,"Her ascites is limiting diap
 ["Give her scheduled dose of IV furosemide",0,"Diuresis takes hours; it won't relieve her breathing in the moment."]],
 st:"With airway or breathing compromise, the fastest independent action (positioning) comes before procedures and drugs.",src:"Ch 50 S26, S40"},
 
-{id:'qb50-35',tp:'b12',fmt:'mx',
+{id:'qb50-35',tp:'b12',fmt:'mx',fx:'Hepatopulmonary: ascites limits breathing (professor) vs lung vessel dilation, orthodeoxia, clubbing (text)',
 stem:`<p>Your professor and the textbook define hepatopulmonary syndrome differently. A nurse is sorting client findings.</p><p>For each finding, specify which definition it fits best.</p>`,
 cols:['Professor: ascites limits breathing','Textbook: lung vessels dilate'],
 rows:[["Shallow, rapid breathing with a tense, distended abdomen",0,"Increased intra-abdominal pressure from ascites limits thoracic expansion (slides 26, 40)."],
@@ -125,7 +125,7 @@ rows:[["Shallow, rapid breathing with a tense, distended abdomen",0,"Increased i
 ["Clubbing and cyanosis with minimal ascites",1,"<b class=std>Std</b> Chronic hypoxemia from intrapulmonary shunting causes clubbing and cyanosis without pressure from ascites."]],
 st:"Ascites present and causing the dyspnea → professor's definition. Position-dependent hypoxemia → textbook definition.",src:"Ch 50 S26, S40 (Std)"},
 
-{id:'qb50-36',tp:'b12',fmt:'sata',
+{id:'qb50-36',tp:'b12',fmt:'sata',fx:'Ascites dyspnea care: lung sounds q4-8h, HOB elevated, sodium restriction, prepare for paracentesis',
 stem:`<p>Mr. Afolabi, 53, has cirrhosis with large-volume ascites and dyspnea.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Auscultate lung sounds every 4 to 8 hours",1,"This is the slide's frequency for catching crackles or other pulmonary complications."],
 ["Keep the head of the bed elevated",1,"<b class=std>Std</b> An upright position eases diaphragmatic excursion."],
@@ -136,7 +136,7 @@ o:[["Auscultate lung sounds every 4 to 8 hours",1,"This is the slide's frequency
 st:"Every right answer either lowers the ascites or moves it off the diaphragm.",src:"Ch 50 S34–35, S40"},
 
 /* ---------- #13 Nutrition: hepatitis ---------- */
-{id:'qb50-37',tp:'b13',fmt:'mc',
+{id:'qb50-37',tp:'b13',fmt:'mc',fx:'Acute hepatitis with nausea: small frequent high-carbohydrate, high-calorie meals',
 stem:`<p>Mr. Quispe, 34, has acute hepatitis A. He is nauseated most of the day, has eaten little for 4 days, and has lost 2 kg.</p><p>Which meal plan should the nurse recommend?</p>`,
 o:[["Small, frequent high-carbohydrate, high-calorie meals he enjoys",1,"Slide 80: high carbohydrate and calorie, small frequent meals, favorite foods (tolerated better). Moderate fat and protein are added only <b>after</b> the nausea subsides."],
 ["Three large high-protein, high-fat meals to rebuild liver tissue",0,"Large meals worsen nausea, and fat and protein are moderate and added later."],
@@ -144,7 +144,7 @@ o:[["Small, frequent high-carbohydrate, high-calorie meals he enjoys",1,"Slide 8
 ["A low-calorie, low-fat diet to rest and protect the liver",0,"The liver is rested with physical rest, not calorie restriction; he needs high calories."]],
 st:"Sequence matters: while nausea persists, carbs and calories; once it settles, add fat and protein.",src:"Ch 50 S80"},
 
-{id:'qb50-38',tp:'b13',fmt:'sata',
+{id:'qb50-38',tp:'b13',fmt:'sata',fx:'Hepatitis recovery: rest, small frequent high-calorie meals, add protein and fat once nausea resolves',
 stem:`<p>Ms. Delacroix, 29, is recovering at home from acute hepatitis B.</p><p>Which statements indicate she understands the teaching? <b>Select all that apply.</b></p>`,
 o:[["\"I'll have high-calorie snacks between meals.\"",1,"High-calorie snacks are recommended."],
 ["\"I'll eat five or six small meals instead of three big ones.\"",1,"Small, frequent meals are better tolerated."],
@@ -154,7 +154,7 @@ o:[["\"I'll have high-calorie snacks between meals.\"",1,"High-calorie snacks ar
 ["\"I should avoid eating anything until the nausea passes completely.\"",0,"She needs calories now; small frequent meals and favorite foods prevent more weight loss."]],
 st:"Hepatitis care = rest + calories + drugs sparingly.",src:"Ch 50 S72, S74, S80"},
 
-{id:'qb50-39',tp:'b13',fmt:'mx',
+{id:'qb50-39',tp:'b13',fmt:'mx',fx:'Liver diets: hepatitis high carb/calorie; cirrhosis high calorie; HE moderate (not 0) protein; ascites low Na',
 stem:`<p>A nurse is reviewing diet orders on a liver unit.</p><p>For each client, specify whether the diet order is <b>appropriate</b> or <b>needs clarification</b>.</p>`,
 cols:['Appropriate','Needs clarification'],rowHead:'Client and diet',
 rows:[["Acute hepatitis with nausea: high carbohydrate, high calorie, small frequent meals",0,"Matches slide 80."],
@@ -165,7 +165,7 @@ rows:[["Acute hepatitis with nausea: high carbohydrate, high calorie, small freq
 st:"Three liver diets are tested side by side. Know exactly where 'high', 'moderate', and 'restricted' apply.",src:"Ch 50 S35–36, S80"},
 
 /* ---------- Whole chapter: viral hepatitis overview & alcohol withdrawal ---------- */
-{id:'qb50-40',tp:'x50a',fmt:'mc',
+{id:'qb50-40',tp:'x50a',fmt:'mc',fx:'Early alcohol withdrawal: score with CIWA-Ar and medicate per score',
 stem:`<p>Mr. Halvorsen, 50, has alcohol-related cirrhosis and was admitted 7 hours after his last drink. His hands are tremulous, he is anxious, and HR is 104/min.</p><p>Which action should the nurse take?</p>`,
 o:[["Score his symptoms with the CIWA-Ar and medicate based on the score",1,"Tremors can begin as early as 6–8 hours after the last drink. The CIWA-Ar (10 items) guides benzodiazepine dosing, usually lorazepam."],
 ["Withhold medication until hallucinations or seizures appear",0,"Waiting risks progression to delirium tremens, a medical emergency."],
@@ -173,12 +173,12 @@ o:[["Score his symptoms with the CIWA-Ar and medicate based on the score",1,"Tre
 ["Restrain him to keep the tremors from causing injury",0,"Restraint doesn't treat withdrawal and increases agitation and injury risk."]],
 st:"Withdrawal is scored, then treated. A scale-guided action beats waiting.",src:"Ch 50 S30–31"},
 
-{id:'qb50-41',tp:'x50a',fmt:'sata',
+{id:'qb50-41',tp:'x50a',fmt:'sata',fx:'Acute viral hepatitis: clay stools, dark urine, arthralgias/myalgias, icteric sclerae, pruritus',
 stem:`<p>Ms. Oduya, 38, has acute viral hepatitis.</p><p>Which assessment findings does the nurse expect? <b>Select all that apply.</b></p>`,
 o:[["Light, clay-colored stools",1,"A listed key feature: less bilirubin reaches the gut."],["Dark yellow-brown urine",1,"A listed key feature: conjugated bilirubin is excreted in the urine."],["Joint and muscle aches",1,"Arthralgia and myalgia are listed features."],["Yellow sclerae",1,"Icterus is a listed feature."],["Bradycardia with hypertension",0,"This isn't a hepatitis finding."],["Pruritus",1,"Pruritus is a listed feature."],["Polyuria and polydipsia",0,"These are hyperglycemia signs, not viral hepatitis findings."]],
 st:"Bilirubin explains most of the list: yellow eyes and skin, itching, pale stool, dark urine.",src:"Ch 50 S67–68"},
 
-{id:'qb50-42',tp:'x50a',fmt:'mc',
+{id:'qb50-42',tp:'x50a',fmt:'mc',fx:'Hallucinations with autonomic hyperactivity and fever after alcohol cessation = delirium tremens, an emergency',
 stem:`<p>Mr. Szabo, 58, is on day 3 of alcohol withdrawal. He is picking at the air, says insects are crawling on the bed, and is diaphoretic. HR 132/min, BP 172/98 mm Hg, T 38.2 °C (100.8 °F).</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Delirium tremens, a medical emergency requiring immediate treatment",1,"Hallucinations with autonomic hyperactivity (tachycardia, elevated BP, diaphoresis) are DTs, which the slide calls a medical emergency."],
 ["Expected early withdrawal that will resolve on its own",0,"Early withdrawal is tremors from 6–8 hours. Hallucinations with autonomic instability on day 3 are severe."],
