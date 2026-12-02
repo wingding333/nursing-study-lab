@@ -55,4 +55,4 @@ const TUBES=(()=>{
     if(c!==cv){cv=c;ctx=cv.getContext('2d');size();seed();last=now}
     const r=cv.parentNode.getBoundingClientRect();if(Math.abs(r.width-w)>1||Math.abs(r.height-h)>1)size();
     if(r.bottom<0||r.top>innerHeight)return;draw(now)}
-  raf=requestAnimationFrame(loop);return{mode,hueAt}})();
+  if(typeof requestAnimationFrame==="function")raf=requestAnimationFrame(loop);return{mode,hueAt}})();

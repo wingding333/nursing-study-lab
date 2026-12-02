@@ -287,7 +287,7 @@ const DRX=(()=>{
 /* ---------- BURN MATH ----------
    BM_SCORED=false (default): unscored worked-example generator (learn-mode reference). true: scored practice with inputs + streak.
    PROGRESS.md lists burn math as a user decision; lead flips this flag once scored calc practice is confirmed. */
-var BM_SCORED=false;
+var BM_SCORED=true;
 function bmRec(){return Object.assign({reps:0,ok:0,streak:0,best:0},store.get('drills',{}).burnmath||{})}
 const BM=(()=>{
   let tab='nines',P=null,checked=false,showChart=false;
