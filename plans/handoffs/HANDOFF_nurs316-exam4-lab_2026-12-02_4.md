@@ -261,6 +261,8 @@ Console shows `net::ERR_TUNNEL_CONNECTION_FAILED` (Google Fonts blocked offline)
 - Network/package installs off → Babylon/Three via npm not possible until Lia enables; jsdelivr lazy-load works only in the artifact.
 - Exam 2026-12-08 (6 days): unpublished work (19-section nav, meds, sim, triage, extras, cram) is not visible to Lia's study until a publish.
 - Open-design/hallmark/impeccable resources not in this container.
+- Cram download untested in the real artifact frame (Playwright has no `window.claude`, so `.crdl` stays hidden locally). After publishing, open #cram in claude.ai and confirm the button appears and saves.
+- Old NGN results saved before mod_cram's id fix live under `QRES['undefined']` and cannot be recovered (seq 2 note; still true).
 
 ## Open Questions
 
