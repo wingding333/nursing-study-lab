@@ -6,7 +6,7 @@ stem:`<p>A nurse is caring for Mr. Okafor, 61, who has alcohol-related cirrhosis
 o:[["Pantoprazole 40 mg IV every 12 hours",1,"The slides list an H2-receptor antagonist or proton pump inhibitor for bleeding from gastric ulcers in cirrhosis; it reduces acid so the ulcer can heal."],["Propranolol 20 mg PO twice daily",0,"<b class=std>Std</b> A nonselective beta blocker lowers portal pressure to prevent variceal bleeding. His varices are not the source; the ulcer is."],["Octreotide 50 mcg/hr IV infusion",0,"Octreotide is a vasoactive drug that lowers portal pressure for bleeding varices. It does not treat an acid-related ulcer."],["Spironolactone 100 mg PO daily",0,"A diuretic for his ascites. It is part of his cirrhosis treatment but does nothing for ulcer bleeding."]],
 st:"Match the drug to the bleeding source: ulcer = acid suppression; varices = portal pressure.",src:"Ch 50 S38, S49"},
 
-{id:'qb50-02',tp:'b1',fmt:'sata',
+{id:'qb50-02',fx:'Diuretic + lactulose home teaching: daily weight timing, 2–3 soft stools goal, sodium limit',tp:'b1',fmt:'sata',
 stem:`<p>A nurse is reinforcing discharge teaching for Ms. Varga, 54, who has cirrhosis with ascites and is prescribed furosemide, spironolactone, and lactulose.</p><p>Which statements by Ms. Varga indicate understanding? <b>Select all that apply.</b></p>`,
 o:[["\"I'll weigh myself each morning after I urinate and before I eat breakfast.\"",1,"Daily weights at the same time, after voiding and before breakfast, track fluid status on diuretics. This is correct."],
 ["\"I'll switch from ibuprofen to acetaminophen for my back pain.\"",0,"Clients with cirrhosis are taught to avoid all OTC drugs, <b>especially acetaminophen and NSAIDs</b>. Trading one hepatotoxic or bleeding-risk drug for another is still unsafe."],
@@ -18,7 +18,7 @@ o:[["\"I'll weigh myself each morning after I urinate and before I eat breakfast
 ["\"I can use milk thistle capsules to help my liver heal.\"",0,"Herbal products are on the avoid list for clients with liver disease."]],
 st:"In teaching SATA, test each statement on its own against the rule. Swapping one forbidden OTC drug for another is a classic trap.",src:"Ch 50 S29, S35–37, S52"},
 
-{id:'qb50-03',tp:'b1',fmt:'mx',
+{id:'qb50-03',fx:'Furosemide + spironolactone day 3: expected effects vs hyponatremia and orthostatic hypotension',tp:'b1',fmt:'mx',
 stem:`<p>Mr. Haddad, 67, has cirrhosis with ascites. He started furosemide 40 mg and spironolactone 100 mg daily 3 days ago. The nurse reviews today's data.</p><p>For each finding, specify whether it is <b>expected</b> with this therapy or <b>requires follow-up</b>.</p>`,
 cols:['Expected','Requires follow-up'],
 rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal of diuresis for ascites. About half a kilogram a day is a safe pace."],
@@ -30,7 +30,7 @@ rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal o
 st:"For a drug-monitoring matrix, separate the intended effect (weight, girth) from the dangerous extreme of the same effect (low Na⁺, orthostasis).",src:"Ch 50 S28, S38"},
 
 /* ---------- #2 Hepatitis C transmission ---------- */
-{id:'qb50-04',tp:'b2',fmt:'sata',
+{id:'qb50-04',fx:'HCV risk factors: 1945–1965 birth cohort, transfusion before 1992, hemodialysis, incarceration',tp:'b2',fmt:'sata',
 stem:`<p>A nurse at a community screening event reviews the histories of several adults.</p><p>Which clients should the nurse identify as having a risk factor for hepatitis C? <b>Select all that apply.</b></p>`,
 o:[["A 66-year-old born in 1960",1,"Adults born from 1945 to 1965 (baby boomers) are a listed HCV risk group."],
 ["A 41-year-old who received a blood transfusion in 1989",1,"Blood, blood products, or organ transplants received <b>before 1992</b> are a listed HCV risk."],
@@ -43,7 +43,7 @@ o:[["A 66-year-old born in 1960",1,"Adults born from 1945 to 1965 (baby boomers)
 ["A 31-year-old who shares drug paraphernalia with friends",1,"Sharing drug paraphernalia, like IV needle sharing, is a listed HCV risk."]],
 st:"Sort each history by route: blood (B, C, D) or enteric (A, E). Then check the date cut-offs (before 1992; born 1945–1965).",src:"Ch 50 S59–61"},
 
-{id:'qb50-05',tp:'b2',fmt:'mc',
+{id:'qb50-05',fx:'No hepatitis C vaccine exists (occupational exposure teaching)',tp:'b2',fmt:'mc',
 stem:`<p>A nursing student sustains a needlestick injury while recapping a needle used on a client with chronic hepatitis C. The student has completed the hepatitis B vaccine series.</p><p>Which statement by the student indicates a need for further teaching?</p>`,
 o:[["\"I'll start the hepatitis C vaccine series today to protect myself.\"",1,"There is <b>no vaccine for hepatitis C</b>. The student is confusing HCV with HBV, which has a 3-injection series."],
 ["\"I need to report this exposure to employee health right away.\"",0,"Immediate reporting is correct after a bloodborne exposure."],
@@ -51,7 +51,7 @@ o:[["\"I'll start the hepatitis C vaccine series today to protect myself.\"",1,"
 ["\"Needleless systems would have lowered my risk of this injury.\"",0,"This is accurate. Eliminating needles with needleless systems is a listed prevention strategy for health care workers."]],
 st:"'Needs further teaching' asks for the false statement. Here the false one invents a vaccine that doesn't exist.",src:"Ch 50 S60–61, S64"},
 
-{id:'qb50-06',tp:'b2',fmt:'mxm',
+{id:'qb50-06',fx:'Match exposures to hepatitis viruses A, B, C, E',tp:'b2',fmt:'mxm',
 stem:`<p>A nurse is preparing a teaching sheet on viral hepatitis transmission.</p><p>For each exposure, select the hepatitis virus or viruses the slides associate with it. <b>Each row may have more than one answer.</b></p>`,
 cols:['Hep A','Hep B','Hep C','Hep E'],rowHead:'Exposure',
 rows:[["Food prepared by an infected food handler",[0],"Food handlers are a hepatitis A (fecal-oral) risk."],
@@ -63,12 +63,12 @@ rows:[["Food prepared by an infected food handler",[0],"Food handlers are a hepa
 st:"In a multiple-response matrix, check every column for every row. Leaving off a second correct virus costs a point.",src:"Ch 50 S59–60"},
 
 /* ---------- #3 ESLD assessment ---------- */
-{id:'qb50-07',tp:'b3',fmt:'hl',
+{id:'qb50-07',fx:'ESLD note: new confusion, melena and oliguria vs expected late-stage findings',tp:'b3',fmt:'hl',
 stem:`<p>A nurse is reviewing the 0800 nurses' note for Mr. Ibarra, 59, who has end-stage liver disease.</p><p><b>Click to highlight the findings that require follow-up.</b></p>`,
 p:["0800: Skin and sclerae",["jaundiced, unchanged from admission",0,"Jaundice and icterus are expected in end-stage disease, and this is unchanged."],". Scratching forearms;",["reports itching is worse at night",0,"Pruritus that is worse in the evening and at night is an expected ESLD feature."],".",["Spider angiomas on upper chest",0,"Spider angiomas are an expected late-stage vascular lesion."],"and",["warm, red palms",0,"Palmar erythema is an expected late-stage finding."],". Abdomen distended with ascites, umbilicus protruding. Client asks the same question three times in 5 minutes and",["cannot say what month it is",1,"New disorientation suggests hepatic encephalopathy (stage II: disorientation). It's a change in status that needs action."],". Had a",["large black, tarry stool at 0630",1,"Melena means GI bleeding, a possible variceal or ulcer bleed. Blood is also a protein load that worsens encephalopathy."],".",["Urine output 360 mL over the past 24 hours",1,"Under 500 mL/24 hr is the slide's oliguria threshold for hepatorenal syndrome, a sign of poor prognosis."],".",["2+ pitting edema of sacrum and lower legs",0,"Dependent peripheral and sacral edema is expected in late-stage cirrhosis."],"."],
 st:"Expected chronic findings (jaundice, angiomas, palmar erythema, edema) stay unhighlighted. New mental status changes, bleeding, and oliguria are changes in status.",src:"Ch 50 S14, S17–18, S25, S28"},
 
-{id:'qb50-08',tp:'b3',fmt:'mc',
+{id:'qb50-08',fx:'Thrombocytopenia is often the first clinical sign of liver dysfunction',tp:'b3',fmt:'mc',
 stem:`<p>Ms. Lindqvist, 52, has no symptoms and is having routine pre-operative labs before a knee arthroscopy. She drinks 4 to 5 glasses of wine nightly.</p><p>Which result should the nurse recognize as most often the <b>first</b> clinical sign of liver dysfunction?</p>`,
 o:[["Platelets 96,000/mm³ (150,000 to 400,000/mm³)",1,"The slides state that <b>thrombocytopenia is often the first clinical sign of liver dysfunction</b>: portal pressure enlarges the spleen, which destroys platelets. Abnormal pre-op labs are how compensated cirrhosis is often discovered."],
 ["ALT 41 U/L (4 to 36 U/L)",0,"A mildly elevated ALT is nonspecific, and the slides don't single it out as the first sign."],
@@ -76,7 +76,7 @@ o:[["Platelets 96,000/mm³ (150,000 to 400,000/mm³)",1,"The slides state that <
 ["Total bilirubin 1.1 mg/dL (0.3 to 1.0 mg/dL)",0,"A borderline bilirubin is a near-miss distractor. Jaundice is a late-stage feature."]],
 st:"When the stem asks for the earliest sign, pick the finding the source names as the first one, not the most abnormal number.",src:"Ch 50 S5, S15"},
 
-{id:'qb50-09',tp:'b3',fmt:'cloze',
+{id:'qb50-09',fx:'Recognize hepatorenal syndrome (oliguria, high BUN/creatinine, low urine sodium) and its mechanism',tp:'b3',fmt:'cloze',
 stem:`<p>Mr. Adeyemi, 63, has end-stage liver disease. Over the past 24 hours his urine output was 380 mL. BUN is 46 mg/dL (10 to 20 mg/dL), creatinine 2.4 mg/dL (0.6 to 1.2 mg/dL), and urine sodium is abnormally low.</p>`,
 s:'The nurse recognizes these findings as {0}, which occurs because {1}.',
 b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and creatinine and <b>low urine sodium</b> is the slide's picture of hepatorenal syndrome, which signals a poor prognosis."],["acute tubular necrosis",0,"In ATN the damaged tubules can't hold sodium, so urine sodium is high. Mr. Adeyemi's is low."],["hepatopulmonary syndrome",0,"That's a respiratory complication, not a renal one."]],
@@ -84,7 +84,7 @@ b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and c
 st:"Low urine sodium means the kidneys are working hard to hold volume, which points to a perfusion (prerenal) problem.",src:"Ch 50 S25"},
 
 /* ---------- #4 Hepatic encephalopathy ---------- */
-{id:'qb50-10',tp:'b4',fmt:'mx',
+{id:'qb50-10',fx:'Assign hepatic encephalopathy findings to stages I–IV',tp:'b4',fmt:'mx',
 stem:`<p>A nurse on a hepatology unit is assessing four clients with hepatic encephalopathy.</p><p>For each finding, specify the <b>stage</b> it represents.</p>`,
 cols:['Stage I','Stage II','Stage III','Stage IV'],
 rows:[["Sleeps during the day, awake at night; euphoric; speech slowed",0,"Sleep-pattern disturbance, emotional lability, and slurred or slowed speech are stage I (subtle) findings."],
@@ -94,7 +94,7 @@ rows:[["Sleeps during the day, awake at night; euphoric; speech slowed",0,"Sleep
 ["Belligerent with staff; can't concentrate on a short form",0,"Behavior change and an inability to concentrate are subtle stage I findings."]],
 st:"Asterixis appears in stage II and disappears in stage IV, which makes it the anchor finding for staging.",src:"Ch 50 S18–21"},
 
-{id:'qb50-11',tp:'b4',fmt:'sata',
+{id:'qb50-11',fx:'Identify multiple HE precipitants in one chart (constipation, opioid, hypokalemia, GI bleed, infection, diuretic)',tp:'b4',fmt:'sata',
 stem:`<p>Mr. Castellano, 70, has cirrhosis and newly worsening hepatic encephalopathy. His chart shows:</p><ul><li>No bowel movement for 3 days</li><li>Oxycodone 5 mg PO q4h PRN, 4 doses in 24 hours</li><li>Potassium 3.2 mEq/L (3.5 to 5.0 mEq/L)</li><li>Hgb 9.6 g/dL, down from 11.4 g/dL yesterday; stool guaiac positive</li><li>T 38.4 °C (101.1 °F); paracentesis fluid cloudy</li><li>Furosemide 40 mg PO daily</li><li>Albumin 25 g IV after paracentesis yesterday</li><li>Head of bed at 30°</li></ul><p>Which factors are most likely contributing to his worsening encephalopathy? <b>Select all that apply.</b></p>`,
 o:[["Three days without a bowel movement",1,"Constipation keeps ammonia-producing contents in the colon longer and is a listed worsening factor."],
 ["Repeated oxycodone doses",1,"Opioids are a listed contributing drug class: the liver can't clear them, and they also constipate."],
@@ -112,14 +112,14 @@ o:[["Furosemide 40 mg IV now for 1+ ankle edema",1,"Hypovolemia and diuretics ar
 st:"Find the order that adds a second trigger to one she already has.",src:"Ch 50 S22, S24, S74"},
 
 /* ---------- #5 Portal hypertension ---------- */
-{id:'qb50-13',tp:'b5',fmt:'bow',
+{id:'qb50-13',fx:'Bowtie: bleeding varices → large-bore IVs, octreotide; monitor VS and Hgb',tp:'b5',fmt:'bow',
 stem:`<p>Mr. Novak, 55, has cirrhosis. While straining to have a bowel movement, he vomits about 400 mL of bright red blood. HR 126/min, BP 84/48 mm Hg, RR 24/min, SpO₂ 95% on room air. He is restless and pale.</p><p><b>Complete the diagram</b> by selecting the condition he is most likely experiencing, 2 actions the nurse should take, and 2 parameters to monitor.</p>`,
 c:[["Bleeding esophageal varices",1,"Hematemesis triggered by increased abdominal pressure, plus tachycardia and hypotension, in a client with cirrhosis points to ruptured varices from portal hypertension: a life-threatening emergency."],["Hepatic encephalopathy",0,"Restlessness can be early encephalopathy, but the hematemesis and shock vitals point to hemorrhage."],["Spontaneous bacterial peritonitis",0,"Peritonitis presents with fever, abdominal pain, and rigidity, not hematemesis."],["Hepatorenal syndrome",0,"Hepatorenal syndrome presents with oliguria and rising BUN and creatinine."]],
 a:[["Establish two large-bore IV lines",1,"Large-bore access is needed for the blood products and volume a hemorrhage requires."],["Prepare to administer octreotide",1,"Octreotide vasoconstricts the splanchnic vessels to lower portal pressure and slow variceal bleeding."],["Offer ice chips to soothe the throat",0,"He must be NPO while actively bleeding."],["Insert a rectal tube to prevent further straining",0,"This isn't indicated and wouldn't stop the bleeding."],["Give lactulose 30 mL PO now",0,"Oral intake isn't safe during active hematemesis. Ammonia management comes after he's stabilized."]],
 m:[["Heart rate and blood pressure",1,"These track hypovolemic shock and the response to resuscitation."],["Hemoglobin and hematocrit",1,"These quantify the blood loss and guide transfusion."],["Abdominal girth",0,"Girth tracks ascites, not an acute bleed."],["Serum amylase",0,"This is unrelated to a variceal hemorrhage."],["Urine specific gravity",0,"This is less direct than vital signs and Hgb/Hct for monitoring a hemorrhage."]],
 st:"Bowtie: name the condition first, then choose the actions and monitors that fit that condition specifically.",src:"Ch 50 S14, S43, S48–49"},
 
-{id:'qb50-14',tp:'b5',fmt:'sata',
+{id:'qb50-14',fx:'Variceal bleed prevention teaching: avoid lifting/straining/vigorous exercise, hard foods; control nausea',tp:'b5',fmt:'sata',
 stem:`<p>Ms. Ferreira, 49, has portal hypertension with known esophageal varices. The nurse is reinforcing teaching to reduce her risk of variceal bleeding.</p><p>Which instructions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Avoid lifting heavy objects, such as full laundry baskets.",1,"Heavy lifting raises intra-abdominal pressure, a listed trigger for variceal bleeding."],
 ["Take your prescribed antiemetic at the first sign of nausea.",1,"Vomiting raises pressure on fragile varices; managing nausea and vomiting is the professor's priority in decompensated cirrhosis."],
@@ -131,7 +131,7 @@ o:[["Avoid lifting heavy objects, such as full laundry baskets.",1,"Heavy liftin
 ["Cough forcefully each morning to clear secretions.",0,"Forceful coughing raises intrathoracic and abdominal pressure. It isn't a teaching point for varices."]],
 st:"Anything that raises abdominal pressure is a variceal trigger. Use that one principle to sort every option.",src:"Ch 50 S14, S52, S99–100"},
 
-{id:'qb50-15',tp:'b5',fmt:'mc',
+{id:'qb50-15',fx:'Sengstaken-Blakemore airway obstruction: cut tube to deflate balloons and remove',tp:'b5',fmt:'mc',
 stem:`<p>Mr. Lachance, 62, has a Sengstaken-Blakemore tube in place for bleeding esophageal varices. The esophageal balloon is inflated to 30 mm Hg. He suddenly develops inspiratory stridor and severe respiratory distress, and his SpO₂ drops to 84%.</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Cut across the tube to deflate the balloons and remove it.",1,"<b class=std>Std</b> Sudden airway obstruction means the balloon has migrated upward into the oropharynx. Scissors are kept at the bedside so all lumens can be cut, deflating the balloons at once. Airway comes first."],
 ["Increase oxygen to 6 L/min by nasal cannula.",0,"Oxygen can't get past a mechanical airway obstruction."],
@@ -140,7 +140,7 @@ o:[["Cut across the tube to deflate the balloons and remove it.",1,"<b class=std
 st:"When an airway is mechanically obstructed by a device, remove the device first.",src:"Ch 50 S44 (Std safety)"},
 
 /* ---------- #6 Paracentesis ---------- */
-{id:'qb50-16',tp:'b6',fmt:'mx',
+{id:'qb50-16',fx:'Paracentesis care: before vs during vs after actions',tp:'b6',fmt:'mx',
 stem:`<p>A nurse is caring for Mrs. Abara, 58, who is scheduled for a paracentesis to relieve ascites.</p><p>For each nursing action, specify when it belongs.</p>`,
 cols:['Before','During','After'],rowHead:'Nursing action',
 rows:[["Ask the client to void",0,"Voiding immediately before prevents bladder puncture."],
@@ -156,7 +156,7 @@ stem:`<p>A nurse is assisting with a paracentesis for Mr. Ruiz, 64, who has cirr
 o:[["Fluid that is cloudy and turbid in every container",1,"The nurse documents the characteristics of the fluid. <b class=std>Std</b> Cloudy, turbid ascitic fluid suggests infection (peritonitis) and needs prompt reporting and lab analysis."],["Fluid that is clear and pale straw-colored throughout",0,"<b class=std>Std</b> The expected appearance of ascitic fluid in cirrhosis."],["Flow that slows as the abdomen becomes softer",0,"Expected as the fluid volume falls; document it."],["A total of 3.2 L collected with stable vital signs",0,"Measured and recorded precisely; stable vital signs make this an expected finding."]],
 st:"Expected fluid is clear and straw-colored; anything else gets reported.",src:"Ch 50 S38, S41 (Std)"},
 
-{id:'qb50-18',tp:'b6',fmt:'cloze',
+{id:'qb50-18',fx:'Paracentesis success: weight loss and improved breathing',tp:'b6',fmt:'cloze',
 stem:`<p>Before a paracentesis, Ms. Holm, 60, weighed 84.2 kg, had RR 28/min, and said she couldn't take a deep breath. Afterward she weighs 80.9 kg, RR is 20/min, and BP is 128/74 mm Hg (pre-procedure 130/76).</p>`,
 s:'The nurse evaluates the procedure as effective because the client\'s {0} and {1}.',
 b:[[["weight decreased by 3.3 kg",1,"Weight loss from fluid removal is the slide's marker of a successful paracentesis."],["blood pressure is stable",0,"A stable BP is reassuring but doesn't show the goal (fluid removal) was met."],["urge to void has resolved",0,"She should have voided before the procedure. Bladder sensation isn't a success marker."]],
@@ -175,7 +175,7 @@ stem:`<p>A nurse is caring for Ms. Duarte, 59, on day 1 after a TIPS procedure f
 o:[["“Collateral veins can persist after a shunt, so she can still rebleed.”",1,"Even after a successful TIPS, the diverting veins may persist and must be embolized so they will not rebleed. The NG tube and hourly vital signs detect new bleeding early."],["“Hourly checks are routine for 2 weeks after any kind of shunt.”",0,"Clients with minimal complications are usually discharged in 1 to 2 days; the checks target rebleeding, not a set 2-week routine."],["“The shunt usually fails within a day, so bleeding often returns.”",0,"TIPS has minimal to no complications in most clients; it does not usually fail."],["“The NG tube is how we give her lactulose until she is more awake.”",0,"After TIPS the NG tube is used to detect any new bleeding episodes."]],
 st:"Ask what the post-procedure monitoring is meant to catch.",src:"Ch 50 S47–48"},
 
-{id:'qb50-21',tp:'b7',fmt:'mc',
+{id:'qb50-21',fx:'Post-TIPS confusion: shunted blood bypasses liver, ammonia not filtered',tp:'b7',fmt:'mc',
 stem:`<p>Mr. Oyelaran's wife asks the nurse why her husband became confused two days after his TIPS, when his bleeding has stopped.</p><p>Which response by the nurse is most accurate?</p>`,
 o:[["\"The shunt routes some intestinal blood around the liver, so ammonia isn't filtered out.\"",1,"<b class=std>Std</b> TIPS lowers portal pressure by diverting portal blood past the liver. Ammonia from the gut reaches the brain without hepatic clearance, which can cause or worsen encephalopathy."],
 ["\"The sedation from the procedure can take several days to wear off.\"",0,"Procedural sedation doesn't explain new confusion on day 2. This would delay recognizing encephalopathy."],
