@@ -99,7 +99,9 @@ function simSort(s,b){const st={sel:null,where:{},checked:false,first:null};cons
     <p class="small sim-hint">${st.sel!=null?'Now tap a box to place it.':'Tap an item, then tap the box it belongs in. Tap a placed item to move it.'}</p>
     <div class=sim-buckets style="--n:${Math.min(s.buckets.length,3)}">${s.buckets.map((bk,bi)=>`<div class=sim-bucket data-b=${bi} role=button tabindex=0><div class=sim-bh>${bk}</div><div class=sim-bin>${ord.filter(i=>st.where[i]===bi).map(chip).join('')}</div></div>`).join('')}</div>
     <div class=sim-act><button class="btn primary" id=simchk ${tray.length?'disabled':''}>Check</button>${st.checked&&ord.some(i=>s.items[i][1]!==st.where[i])?'<button class=btn id=simfix>Move the wrong ones back</button>':''}</div>`;
-    b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint()});
+    b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;const z=c.closest('.sim-bucket');
+      if(z&&st.sel!=null&&st.sel!==i){st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint();return}
+      if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint()});
     b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint()};z.onclick=go;z.onkeydown=e=>{if(e.key==='Enter')go()}});
     const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=ord.filter(i=>s.items[i][1]===st.where[i]).length;if(st.first==null){st.first=right;simStepDone(right,ord.length)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===ord.length?'ok':'no'}"><b>${right} of ${ord.length} placed correctly${st.first!=null&&right===ord.length&&st.first<ord.length?' now':''}.</b>${right<ord.length?' Wrong items are marked red; read why below, then move them back and retry.':''}</div>

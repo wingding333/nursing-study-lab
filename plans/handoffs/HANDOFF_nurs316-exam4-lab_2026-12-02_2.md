@@ -158,3 +158,8 @@ python3 tools/build.py && node tools/check.js | tail -5
 python3 tools/play_meds.py
 # Next action: add #meds to rail/bottom-nav/WAYS, rebuild, regression, publish, push.
 ```
+
+## Post-handoff agent results (appended)
+
+- ng_ch21b.js DONE, commit 8daa52b: 9 cases b38–b46, 54 items, no calc items; playngn 47 cases both sizes, 0 errors. ng-b43 moved to acute phase (was near-identical to ng-b33).
+- Drills DONE (in 457c00a): 11 drills (learn/recall/challenge) + `#drill-burnmath` worked-example generator, unscored; scored mode built but off via `var BM_SCORED=false`. PROGRESS.md lists burn math (Rule of 9s + Parkland + 8 h/16 h rates) as a BINDING user decision → likely set BM_SCORED=true; confirm with Lia together with the ng-b33 Parkland question. play_drills.py both sizes, 0 errors. Remaining giveaway: sim-b9-c1 (sim agent).
