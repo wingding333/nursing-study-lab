@@ -22,7 +22,7 @@ const Gx=(()=>{
   function paintChip(){const c=document.getElementById('gxchip');if(c)c.innerHTML=`<span class=lv>Lv ${level()}</span><span>🔥 ${streak()}</span>`}
   function setCalm(v){S.calm=v;save();document.documentElement.classList.toggle('calm',v)}
   function setGoal(n){S.goal=n;save();route()}
-  return {award,level,lvlPct,todayN,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},combo:()=>combo}})();
+  return {award,level,lvlPct,todayN,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},nudge(){if(!breakShown){breakShown=true;breakNudge()}},combo:()=>combo}})();
 
 /* ---------- Smart "up next" ---------- */
 function missedIds(pool){return pool.filter(q=>QRES[q.id]&&QRES[q.id][0]<QRES[q.id][1]).map(q=>q.id)}

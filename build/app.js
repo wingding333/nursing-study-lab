@@ -28,12 +28,17 @@ window.addEventListener('hashchange',route);
 /* ---------- HOME ---------- */
 function ringSVG(done,total,color){const r=30,c=2*Math.PI*r,p=total?done/total:0;
   return `<svg viewBox="0 0 74 74" aria-hidden=true><circle cx=37 cy=37 r=${r} fill=none stroke="var(--surface3)" stroke-width=8 /><circle cx=37 cy=37 r=${r} fill=none stroke="${color}" stroke-width=8 stroke-linecap=round stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 37 37)" style="transition:stroke-dashoffset .6s"/><text x=37 y=42 text-anchor=middle font-size=15 font-weight=700 fill="var(--ink)">${done}/${total}</text></svg>`}
+/* Sensory bubble tubes behind the Home hero (Lia 12/2; replaces lava lamp). Deterministic layout so it doesn't jump between renders. */
+function tubesHTML(){const T=[[3,44,92,200],[14,30,78,260],[27,52,100,300],[41,34,84,20],[58,48,96,240],[72,30,74,180],[84,46,94,280],[95,32,80,320]];
+  return '<div class=tubes aria-hidden=true>'+T.map(([x,w,hgt,h],i)=>{let bs='';for(let k=0;k<11;k++){const s=3+((i*7+k*5)%6),l=10+((i*13+k*29)%75),d=4+((i*3+k*7)%7),dl=-((i*11+k*17)%90)/10;
+    bs+=`<b style="--s:${s}px;--l:${l}%;--d:${d}s;--dl:${dl}s"></b>`}
+    return `<i style="--x:${x}%;--w:${w}px;--ht:${hgt}%;--h:${h};--cd:${-i*6}s">${bs}</i>`}).join('')+'</div>'}
 function daysLeft(){const exam=new Date('2026-12-08T08:00:00-05:00');const d=Math.ceil((exam-new Date())/864e5);return d}
 VIEWS.home=()=>{const dl=daysLeft();const g=Gx.S;const tn=Gx.todayN();const gp=Math.min(1,tn/g.goal);const C=2*Math.PI*44;
   const rings=CH_ORDER.map(ch=>{const ts=G.filter(t=>t.ch===ch);const done=ts.filter(t=>reviewed.has(t.id)).length;
     return `<button class="ring ch${ch}" onclick="location.hash='guide-ch${ch}'">${ringSVG(done,ts.length,`var(--c${ch})`)}<span><b>${CH[ch].name}</b><small>${done} of ${ts.length} reviewed</small></span></button>`}).join('');
   const un=upNext();
-  return `<section class=mission><div class=lava aria-hidden=true><i class=l1></i><i class=l2></i><i class=l3></i><i class=l4></i><i class=l5></i><i class=l6></i></div>
+  return `<section class=mission>${tubesHTML()}
    <div class=ms-left><span class=ms-eyebrow>NURS 316 · Exam 4 · Tue 12/8</span>
     <h1><span class=ms-big>${dl>0?dl:0}</span> ${dl===1?'day':'days'} to go</h1>
     <p class=ms-sub>Liver · Biliary & pancreas · Skin & burns</p>

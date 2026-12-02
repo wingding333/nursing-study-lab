@@ -1330,6 +1330,62 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
  .tri-card{padding:14px 12px}
  .tri-row{flex-direction:column;align-items:stretch;gap:8px}.tri-seg{align-self:stretch}.tri-seg button{flex:1}
  .tri-big{font-size:46px}.tri-miss summary{flex-direction:column;gap:6px}}
+
+/* ===== Sensory bubble tubes (Home hero). Light mode follows theme; calm + reduced motion = off. ===== */
+.mission .tubes{position:absolute;inset:0;z-index:0;pointer-events:none}
+.mission .tubes i{position:absolute;bottom:-6px;left:var(--x);width:var(--w);height:var(--ht);transform:translateX(-50%);border-radius:999px 999px 6px 6px;overflow:hidden;
+ background:linear-gradient(0deg,hsl(var(--h) 95% 62% / .95),hsl(var(--h) 90% 55% / .55) 60%,hsl(var(--h) 90% 70% / .25));
+ box-shadow:0 0 28px hsl(var(--h) 95% 60% / .55),inset 0 0 14px rgba(255,255,255,.35);opacity:.5}
+.mission .tubes i::before{content:"";position:absolute;inset:0 auto 0 18%;width:14%;background:linear-gradient(0deg,rgba(255,255,255,.05),rgba(255,255,255,.45),rgba(255,255,255,.05));border-radius:999px}
+.mission .tubes b{position:absolute;bottom:-12px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(255,255,255,.8)}
+.mission>*:not(.tubes){position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+ .mission .tubes i{animation:tubehue 48s linear infinite;animation-delay:var(--cd)}
+ .mission .tubes b{animation:bubble var(--d) linear infinite;animation-delay:var(--dl)}}
+@keyframes tubehue{to{filter:hue-rotate(360deg)}}
+@keyframes bubble{0%{transform:translate(0,0);opacity:0}8%{opacity:.9}50%{transform:translate(3px,-55vh)}100%{transform:translate(-2px,-110vh);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.mission .tubes{display:none}}
+html.calm .mission .tubes{display:none}
+/* light (explicit or system) */
+:root[data-theme=light] .mission{background:linear-gradient(160deg,#EEF2FF 0%,#F5F3FF 55%,#ECFEFF 100%);color:var(--ink);box-shadow:0 14px 34px rgba(79,70,229,.14)}
+:root[data-theme=light] .mission h1,:root[data-theme=light] .mission .ms-eyebrow,:root[data-theme=light] .mission .ms-sub{color:var(--ink)}
+:root[data-theme=light] .mission .ms-big{background:linear-gradient(180deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text}
+:root[data-theme=light] .mission .tubes i{opacity:.45;box-shadow:0 0 22px hsl(var(--h) 90% 60% / .35),inset 0 0 12px rgba(255,255,255,.6)}
+:root[data-theme=light] .mission .tubes b{background:rgba(255,255,255,.95);box-shadow:0 0 4px hsl(220 60% 60% / .5)}
+:root[data-theme=light] .mission .ms-right{background:rgba(255,255,255,.72);border-color:rgba(79,70,229,.18);color:var(--ink);backdrop-filter:blur(8px)}
+:root[data-theme=light] .mission .ms-alt button{border-color:rgba(79,70,229,.25);background:rgba(255,255,255,.7);color:var(--ink)}
+:root[data-theme=light] .mission .ms-alt button:hover{background:#fff}
+:root[data-theme=light] .mission .ms-ring .trk{stroke:rgba(79,70,229,.14)}
+:root[data-theme=light] .mission .ms-ring .val{stroke:#7C3AED}
+:root[data-theme=light] .mission .xpbar{background:rgba(79,70,229,.14)}
+:root[data-theme=light] .mission .ms-goal button{border-color:rgba(79,70,229,.3);color:var(--ink)}
+:root[data-theme=light] .mission .ms-goal button[aria-pressed=true]{background:#4F46E5;color:#fff}
+@media (prefers-color-scheme:light){
+:root:not([data-theme=dark]) .mission{background:linear-gradient(160deg,#EEF2FF 0%,#F5F3FF 55%,#ECFEFF 100%);color:var(--ink);box-shadow:0 14px 34px rgba(79,70,229,.14)}
+:root:not([data-theme=dark]) .mission h1,:root:not([data-theme=dark]) .mission .ms-eyebrow,:root:not([data-theme=dark]) .mission .ms-sub{color:var(--ink)}
+:root:not([data-theme=dark]) .mission .ms-big{background:linear-gradient(180deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text}
+:root:not([data-theme=dark]) .mission .tubes i{opacity:.45;box-shadow:0 0 22px hsl(var(--h) 90% 60% / .35),inset 0 0 12px rgba(255,255,255,.6)}
+:root:not([data-theme=dark]) .mission .tubes b{background:rgba(255,255,255,.95);box-shadow:0 0 4px hsl(220 60% 60% / .5)}
+:root:not([data-theme=dark]) .mission .ms-right{background:rgba(255,255,255,.72);border-color:rgba(79,70,229,.18);color:var(--ink);backdrop-filter:blur(8px)}
+:root:not([data-theme=dark]) .mission .ms-alt button{border-color:rgba(79,70,229,.25);background:rgba(255,255,255,.7);color:var(--ink)}
+:root:not([data-theme=dark]) .mission .ms-alt button:hover{background:#fff}
+:root:not([data-theme=dark]) .mission .ms-ring .trk{stroke:rgba(79,70,229,.14)}
+:root:not([data-theme=dark]) .mission .ms-ring .val{stroke:#7C3AED}
+:root:not([data-theme=dark]) .mission .xpbar{background:rgba(79,70,229,.14)}
+:root:not([data-theme=dark]) .mission .ms-goal button{border-color:rgba(79,70,229,.3);color:var(--ink)}
+:root:not([data-theme=dark]) .mission .ms-goal button[aria-pressed=true]{background:#4F46E5;color:#fff}}
+/* dark (explicit or system): deep room like the photo */
+:root[data-theme=dark] .mission{background:radial-gradient(120% 90% at 50% 110%,#1E1B4B 0%,#0B0B1F 55%,#05050F 100%);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+:root[data-theme=dark] .mission h1{color:#fff}
+:root[data-theme=dark] .mission .ms-big{background:linear-gradient(180deg,#fff,#C4B5FD);-webkit-background-clip:text;background-clip:text}
+:root[data-theme=dark] .mission .tubes i{opacity:.72}
+:root[data-theme=dark] .mission .ms-right{background:rgba(15,12,40,.6);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .mission{background:radial-gradient(120% 90% at 50% 110%,#1E1B4B 0%,#0B0B1F 55%,#05050F 100%);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+:root:not([data-theme=light]) .mission h1{color:#fff}
+:root:not([data-theme=light]) .mission .ms-big{background:linear-gradient(180deg,#fff,#C4B5FD);-webkit-background-clip:text;background-clip:text}
+:root:not([data-theme=light]) .mission .tubes i{opacity:.72}
+:root:not([data-theme=light]) .mission .ms-right{background:rgba(15,12,40,.6);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}}
 </style></head><body>
 <div class=app>
 <header class=top><div class=brand><b>NURS 316 · Exam 4 Lab</b><span>Ch 50 · 51 · 21 — Tue 12/8</span></div>
@@ -1365,6 +1421,8 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 <div class=sep>Last minute</div>
 <button title="Night before" data-v=night onclick="location.hash='night'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Night before</span></button>
 <button title="Redo missed" data-v=redo onclick="location.hash='redo'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></svg><span>Redo missed</span></button>
+<div class=sep>Rest</div>
+<button title="Take a 5-min break" data-v=break onclick="location.hash='break'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg><span>Take a break</span></button>
 </nav>
 <main id=main></main></div>
 <nav class=bottom aria-label="Sections">
@@ -2385,12 +2443,17 @@ window.addEventListener('hashchange',route);
 /* ---------- HOME ---------- */
 function ringSVG(done,total,color){const r=30,c=2*Math.PI*r,p=total?done/total:0;
   return `<svg viewBox="0 0 74 74" aria-hidden=true><circle cx=37 cy=37 r=${r} fill=none stroke="var(--surface3)" stroke-width=8 /><circle cx=37 cy=37 r=${r} fill=none stroke="${color}" stroke-width=8 stroke-linecap=round stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 37 37)" style="transition:stroke-dashoffset .6s"/><text x=37 y=42 text-anchor=middle font-size=15 font-weight=700 fill="var(--ink)">${done}/${total}</text></svg>`}
+/* Sensory bubble tubes behind the Home hero (Lia 12/2; replaces lava lamp). Deterministic layout so it doesn't jump between renders. */
+function tubesHTML(){const T=[[3,44,92,200],[14,30,78,260],[27,52,100,300],[41,34,84,20],[58,48,96,240],[72,30,74,180],[84,46,94,280],[95,32,80,320]];
+  return '<div class=tubes aria-hidden=true>'+T.map(([x,w,hgt,h],i)=>{let bs='';for(let k=0;k<11;k++){const s=3+((i*7+k*5)%6),l=10+((i*13+k*29)%75),d=4+((i*3+k*7)%7),dl=-((i*11+k*17)%90)/10;
+    bs+=`<b style="--s:${s}px;--l:${l}%;--d:${d}s;--dl:${dl}s"></b>`}
+    return `<i style="--x:${x}%;--w:${w}px;--ht:${hgt}%;--h:${h};--cd:${-i*6}s">${bs}</i>`}).join('')+'</div>'}
 function daysLeft(){const exam=new Date('2026-12-08T08:00:00-05:00');const d=Math.ceil((exam-new Date())/864e5);return d}
 VIEWS.home=()=>{const dl=daysLeft();const g=Gx.S;const tn=Gx.todayN();const gp=Math.min(1,tn/g.goal);const C=2*Math.PI*44;
   const rings=CH_ORDER.map(ch=>{const ts=G.filter(t=>t.ch===ch);const done=ts.filter(t=>reviewed.has(t.id)).length;
     return `<button class="ring ch${ch}" onclick="location.hash='guide-ch${ch}'">${ringSVG(done,ts.length,`var(--c${ch})`)}<span><b>${CH[ch].name}</b><small>${done} of ${ts.length} reviewed</small></span></button>`}).join('');
   const un=upNext();
-  return `<section class=mission><div class=lava aria-hidden=true><i class=l1></i><i class=l2></i><i class=l3></i><i class=l4></i><i class=l5></i><i class=l6></i></div>
+  return `<section class=mission>${tubesHTML()}
    <div class=ms-left><span class=ms-eyebrow>NURS 316 · Exam 4 · Tue 12/8</span>
     <h1><span class=ms-big>${dl>0?dl:0}</span> ${dl===1?'day':'days'} to go</h1>
     <p class=ms-sub>Liver · Biliary & pancreas · Skin & burns</p>
@@ -3085,7 +3148,7 @@ const Gx=(()=>{
   function paintChip(){const c=document.getElementById('gxchip');if(c)c.innerHTML=`<span class=lv>Lv ${level()}</span><span>🔥 ${streak()}</span>`}
   function setCalm(v){S.calm=v;save();document.documentElement.classList.toggle('calm',v)}
   function setGoal(n){S.goal=n;save();route()}
-  return {award,level,lvlPct,todayN,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},combo:()=>combo}})();
+  return {award,level,lvlPct,todayN,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},nudge(){if(!breakShown){breakShown=true;breakNudge()}},combo:()=>combo}})();
 
 /* ---------- Smart "up next" ---------- */
 function missedIds(pool){return pool.filter(q=>QRES[q.id]&&QRES[q.id][0]<QRES[q.id][1]).map(q=>q.id)}
@@ -10393,6 +10456,13 @@ MEDS.filter(c=>c.ch==='51').forEach(c=>XQ.push(...c.basics,...c.hard,...c.hg));
 VIEWS.more=()=>{const sec=[...document.querySelectorAll('nav.rail button[data-v]')].map(b=>({v:b.dataset.v,l:b.title,ic:b.querySelector('svg').outerHTML}));
   return `<div class=sec-h><h2>All sections</h2><p>Every part of the lab.</p></div>
   <div class=moregrid>${sec.map(x=>`<button class=moretile onclick="location.hash='${x.v}'">${x.ic}<span>${esc(x.l)}</span></button>`).join('')}</div>`};
+
+/* Break reminder counts ALL study time (Lia 12/2): visible time in any section except Home/Break accumulates; 25 min → nudge. Visiting #break resets. */
+let STUDY_MS=0,STUDY_T=Date.now();
+setInterval(()=>{const now=Date.now(),dt=now-STUDY_T;STUDY_T=now;const v=(location.hash.slice(1)||'home').split('-')[0];
+  if(v==='break'){STUDY_MS=0;if(typeof Gx!=='undefined'&&Gx.resetActive)Gx.resetActive();return}
+  if(document.visibilityState==='visible'&&v!=='home'&&dt<60e3)STUDY_MS+=dt;
+  if(STUDY_MS>=25*60e3&&typeof Gx!=='undefined'&&Gx.nudge){Gx.nudge();STUDY_MS=0}},15e3);
 
 /* Sim Lab engine. Data files (mod_sim_ch50.js, mod_sim_ch51.js, mod_sim_ch21.js) call SIM.push({...}).
    Module schema: {id:'sim-b5', tp:'b5', title, region:'liver'|'lungs'|'brain'|'gut'|'skin'|'iv'|'meds', intro, steps:[...], check:[renderQ questions]}
