@@ -173,7 +173,7 @@ b:[[["shock can worsen within minutes",1,"Severe colic can bring tachycardia, pa
 [["BP, pulse, skin color and level of consciousness",1,"Ongoing shock assessment (S24)."],["a full diet history",0,"Diet history waits until she is stable."],["teaching about low-fat meals",0,"Teaching is not a priority during shock."]]],
 st:"Stay = continuous eyes on perfusion.",src:"Ch 51 S24"},
 {fx:'Delegation while the RN stays: AP gets equipment and vitals; RN assesses',fmt:'mx',stem:`<p>While the RRT is on the way, the nurse stays at the bedside.</p><p>For each task, specify who should do it.</p>`,cols:['RN','Assistive personnel'],rowHead:'Task',
-rows:[["Bring the crash cart and a 12-lead ECG machine",1,"Retrieving equipment is within AP scope; the RN stays."],["Lower the head of the bed flat",0,"Position change in shock is part of RN assessment and response."],["Take a repeat set of vital signs",1,"<b class=std>Std</b> AP can collect vitals; RN interprets."],["Assess skin, LOC and pain character",0,"Assessment stays with the RN."],["Give report to the RRT on arrival",0,"SBAR is RN responsibility."]],
+rows:[["Bring the crash cart and a 12-lead ECG machine",1,"Retrieving equipment is within AP scope; the RN stays."],["Decide whether to lower the head of the bed flat",0,"Judging when shock calls for HOB flat (S24) requires RN assessment."],["Take a repeat set of vital signs",1,"<b class=std>Std</b> AP can collect vitals; RN interprets."],["Assess skin, LOC and pain character",0,"Assessment stays with the RN."],["Give report to the RRT on arrival",0,"SBAR is RN responsibility."]],
 st:"The RN stays and assesses; AP fetches and measures.",src:"Ch 51 S24 (delegation Std)"},
 {fx:'Normal troponin with sinus tachycardia helps rule out MI',fmt:'mc',stem:`<p>The ECG shows sinus tachycardia; troponin is normal. What does this help rule out?</p>`,
 o:[["Myocardial infarction",1,"Diaphoresis and pallor can mimic MI."],["Biliary colic",0,"Still likely."],["Shock",0,"BP was 84/50."],["Pancreatitis",0,"Lipase does that."]],
@@ -194,7 +194,7 @@ unfold:{4:['Day 2 1000','Chest x-ray: left pleural effusion. O₂ 3 L. HOB up, s
 check:['Identified triggers (alcohol, triglycerides, thiazide)','Positioned for pain','Kept NPO','Recognized pulmonary complication','Monitored calcium and glucose','Evaluated enzymes and RR'],
 items:[
 {fx:'Pancreatitis causes in his history (alcohol, triglycerides, thiazide, holiday meal)',fmt:'sata',stem:`<p>Which factors may have caused his pancreatitis? <b>Select all that apply.</b></p>`,
-o:[["Alcohol",1,"Listed."],["Hypertriglyceridemia",1,"Hyperlipidemia."],["Hydrochlorothiazide",1,"Thiazides listed."],["Holiday meal",1,"Attacks common during holidays."],["Hypertension itself",0,"Not listed."],["Acetaminophen",0,"Not listed."]],
+o:[["Alcohol",1,"Listed."],["Hypertriglyceridemia",1,"Hyperlipidemia."],["Hydrochlorothiazide",1,"Thiazides listed."],["The large holiday meal by itself",0,"Overeating is not a listed cause; holiday attacks are tied to heavy drinking (S29)."],["Hypertension itself",0,"Not listed."],["Acetaminophen",0,"Not listed."]],
 st:"Never assume one cause.",src:"Ch 51 S28–31"},
 {fx:'Day 2 findings needing immediate action (respiratory)',fmt:'hl',stem:`<p>Review Day 2. <b>Highlight findings requiring immediate action.</b></p>`,
 p:[["RR 30; diminished bases; dyspnea",1,"Pulmonary complication: professor's ARS priority."],".",["Lying supine",1,"Worsens pain; reposition."],".",["Pressing PCA often",0,"Expected use."],".",["Hypoactive bowel sounds",0,"Monitor for ileus; less urgent."],"."],
