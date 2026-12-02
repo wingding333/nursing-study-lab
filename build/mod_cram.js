@@ -473,7 +473,7 @@ let CR_PRINT_OPEN=null;
    (all sections expanded, page CSS inlined) via the artifact `downloads` capability; the file prints to PDF from any browser.
    Button stays hidden when the capability is unavailable (local preview, old app). */
 let CR_DL=null;
-function crDL(){if(CR_DL)return CR_DL;CR_DL=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);return CR_DL}
+function crDL(){if(CR_DL)return CR_DL;CR_DL=Promise.resolve().then(()=>window.claude&&typeof window.claude.use==='function'?window.claude.use('downloads'):null).then(d=>d&&typeof d.save==='function'?d:null,()=>null);return CR_DL}
 function crDLShow(){crDL().then(d=>{if(d)document.querySelectorAll('.crdl').forEach(b=>b.hidden=false)})}
 async function crSave(kind){const d=await crDL();const root=document.querySelector(kind==='night'?'#main .night':'#cram');if(!d||!root)return;
   const clone=root.cloneNode(true);clone.querySelectorAll('details').forEach(x=>x.open=true);clone.querySelectorAll('button,.crbar,.crjump').forEach(x=>x.remove());clone.classList.remove('flagonly');

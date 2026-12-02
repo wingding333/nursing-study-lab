@@ -101,7 +101,7 @@ main{overflow-y:auto;overflow-x:hidden;min-height:0;position:relative}
 .chhead{display:flex;align-items:center;gap:10px;margin-top:8px}.chhead .dot{width:12px;height:12px;border-radius:50%;background:var(--cc)}
 /* topic body */
 .topic h1{font-size:26px}.topic .meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
-.kc{border-radius:var(--r-lg);padding:14px 16px;background:var(--grad-soft);border:1px solid var(--line)}
+.kc{overflow-wrap:break-word;border-radius:var(--r-lg);padding:14px 16px;background:var(--grad-soft);border:1px solid var(--line)}
 .kc b.lab{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .gbody h4{font-size:15.5px;margin:20px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .gbody ul,.gbody ol{margin:0 0 8px;padding-left:22px}.gbody li{margin:3px 0}

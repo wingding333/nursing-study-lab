@@ -75,7 +75,10 @@ async def main():
             # BURN MATH
             await pg.evaluate("location.hash='drill-burnmath'");await pg.wait_for_timeout(150)
             bad=[];stats=[]
-            # default: unscored worked examples
+            # live default is BM_SCORED=true: scored stats must show on the list tile + view
+            if not await pg.evaluate("BM_SCORED===true&&!!document.querySelector('#bmcheck')&&!document.querySelector('#bmshow')"):bad.append('default not scored')
+            # unscored worked-example mode (flag off)
+            await pg.evaluate("BM_SCORED=false")
             for tab in ['nines','park','both']:
                 await pg.evaluate(f"BM.tab('{tab}')");await pg.wait_for_timeout(80)
                 if await pg.query_selector('#bmbody input'):bad.append((tab,'inputs shown in unscored mode'))
