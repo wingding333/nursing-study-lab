@@ -711,6 +711,35 @@ html.railmin .railtog svg{transform:rotate(180deg)}
 .moretile svg{width:26px;height:26px;color:var(--muted)}
 .moretile:hover,.moretile:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
 
+/* ===== Home hero: bubble background (mod_bubbles.js) — spec plans/specs/hero-bubbles.md =====
+   Bubbles are the one bold element and the only motion; text and panel use theme tokens. */
+:root{--ms-bg:#FFFFFF;--ms-edge:var(--line)}
+:root[data-theme=dark]{--ms-bg:#141126;--ms-edge:rgba(255,255,255,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ms-bg:#141126;--ms-edge:rgba(255,255,255,.08)}}
+.mission{background:var(--ms-bg);color:var(--ink);border:1px solid var(--ms-edge);box-shadow:var(--sh-2);min-height:300px;align-items:center}
+.mission .bubbles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.mission .bubcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mission .bubcv[data-r=none]{display:none}
+.mission>*:not(.bubbles){position:relative;z-index:1}
+/* text: theme ink, no gradient text, no pulse */
+.mission h1{color:var(--ink);letter-spacing:-.025em}
+.mission .ms-big{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;font-weight:800;font-variant-numeric:tabular-nums;font-size:1.7em;letter-spacing:-.04em}
+.mission .ms-eyebrow{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:var(--muted);opacity:1}
+.mission .ms-sub{color:var(--ink2);opacity:1}
+.mission .ms-go{background:var(--ink);color:var(--bg);animation:none;box-shadow:var(--sh-2)}
+.mission .ms-go span{background:var(--accent);color:var(--on-accent)}
+.mission .ms-go:focus-visible,.mission .ms-alt button:focus-visible,.mission .ms-goal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mission .ms-alt button{border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink2);backdrop-filter:none}
+.mission .ms-alt button:hover{background:var(--surface3);color:var(--ink)}
+/* progress panel sits over bubbles: near-opaque surface so numbers stay crisp */
+.mission .ms-right{background:color-mix(in srgb,var(--ms-bg) 82%,transparent);border:1px solid var(--ms-edge);backdrop-filter:blur(6px);color:var(--ink)}
+.mission .ms-ring .trk{stroke:var(--surface3)}
+.mission .ms-ring .val{stroke:var(--accent)}
+.mission .xpbar{background:var(--surface3)}
+.mission .xpbar em{background:var(--accent)}
+.mission .ms-goal button{border:1px solid var(--line-strong);color:var(--ink2)}
+.mission .ms-goal button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
 /* ---------- Cram sheet / Night-before / Redo missed ---------- */
 #cram{display:flex;flex-direction:column;gap:14px;min-width:0}
 .crbar{position:sticky;top:0;z-index:6;margin:0;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -1330,47 +1359,6 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
  .tri-card{padding:14px 12px}
  .tri-row{flex-direction:column;align-items:stretch;gap:8px}.tri-seg{align-self:stretch}.tri-seg button{flex:1}
  .tri-big{font-size:46px}.tri-miss summary{flex-direction:column;gap:6px}}
-
-/* ===== Sensory bubble tubes (Home hero) — canvas drawn by mod_tubes.js; follows theme; calm + reduced motion = off ===== */
-.mission .tubes{position:absolute;inset:0;z-index:0;pointer-events:none}
-.mission .tubecv{display:block}
-.mission>*:not(.tubes){position:relative;z-index:1}
-html.calm .mission .tubes{display:none}
-@media (prefers-reduced-motion:reduce){.mission .tubes{display:none}}
-/* light (explicit or system) */
-:root[data-theme=light] .mission{background:linear-gradient(160deg,#EEF2FF 0%,#F5F3FF 55%,#ECFEFF 100%);color:var(--ink);box-shadow:0 14px 34px rgba(79,70,229,.14)}
-:root[data-theme=light] .mission h1,:root[data-theme=light] .mission .ms-eyebrow,:root[data-theme=light] .mission .ms-sub{color:var(--ink)}
-:root[data-theme=light] .mission .ms-big{background:linear-gradient(180deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text}
-:root[data-theme=light] :root[data-theme=light] :root[data-theme=light] .mission .ms-right{background:rgba(255,255,255,.72);border-color:rgba(79,70,229,.18);color:var(--ink);backdrop-filter:blur(8px)}
-:root[data-theme=light] .mission .ms-alt button{border-color:rgba(79,70,229,.25);background:rgba(255,255,255,.7);color:var(--ink)}
-:root[data-theme=light] .mission .ms-alt button:hover{background:#fff}
-:root[data-theme=light] .mission .ms-ring .trk{stroke:rgba(79,70,229,.14)}
-:root[data-theme=light] .mission .ms-ring .val{stroke:#7C3AED}
-:root[data-theme=light] .mission .xpbar{background:rgba(79,70,229,.14)}
-:root[data-theme=light] .mission .ms-goal button{border-color:rgba(79,70,229,.3);color:var(--ink)}
-:root[data-theme=light] .mission .ms-goal button[aria-pressed=true]{background:#4F46E5;color:#fff}
-@media (prefers-color-scheme:light){
-:root:not([data-theme=dark]) .mission{background:linear-gradient(160deg,#EEF2FF 0%,#F5F3FF 55%,#ECFEFF 100%);color:var(--ink);box-shadow:0 14px 34px rgba(79,70,229,.14)}
-:root:not([data-theme=dark]) .mission h1,:root:not([data-theme=dark]) .mission .ms-eyebrow,:root:not([data-theme=dark]) .mission .ms-sub{color:var(--ink)}
-:root:not([data-theme=dark]) .mission .ms-big{background:linear-gradient(180deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text}
-:root:not([data-theme=dark]) :root:not([data-theme=dark]) :root:not([data-theme=dark]) .mission .ms-right{background:rgba(255,255,255,.72);border-color:rgba(79,70,229,.18);color:var(--ink);backdrop-filter:blur(8px)}
-:root:not([data-theme=dark]) .mission .ms-alt button{border-color:rgba(79,70,229,.25);background:rgba(255,255,255,.7);color:var(--ink)}
-:root:not([data-theme=dark]) .mission .ms-alt button:hover{background:#fff}
-:root:not([data-theme=dark]) .mission .ms-ring .trk{stroke:rgba(79,70,229,.14)}
-:root:not([data-theme=dark]) .mission .ms-ring .val{stroke:#7C3AED}
-:root:not([data-theme=dark]) .mission .xpbar{background:rgba(79,70,229,.14)}
-:root:not([data-theme=dark]) .mission .ms-goal button{border-color:rgba(79,70,229,.3);color:var(--ink)}
-:root:not([data-theme=dark]) .mission .ms-goal button[aria-pressed=true]{background:#4F46E5;color:#fff}}
-/* dark (explicit or system): deep room like the photo */
-:root[data-theme=dark] .mission{background:radial-gradient(120% 90% at 50% 110%,#1E1B4B 0%,#0B0B1F 55%,#05050F 100%);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-:root[data-theme=dark] .mission h1{color:#fff}
-:root[data-theme=dark] .mission .ms-big{background:linear-gradient(180deg,#fff,#C4B5FD);-webkit-background-clip:text;background-clip:text}
-:root[data-theme=dark] :root[data-theme=dark] .mission .ms-right{background:rgba(15,12,40,.6);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
-@media (prefers-color-scheme:dark){
-:root:not([data-theme=light]) .mission{background:radial-gradient(120% 90% at 50% 110%,#1E1B4B 0%,#0B0B1F 55%,#05050F 100%);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-:root:not([data-theme=light]) .mission h1{color:#fff}
-:root:not([data-theme=light]) .mission .ms-big{background:linear-gradient(180deg,#fff,#C4B5FD);-webkit-background-clip:text;background-clip:text}
-:root:not([data-theme=light]) :root:not([data-theme=light]) .mission .ms-right{background:rgba(15,12,40,.6);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}}
 </style></head><body>
 <div class=app>
 <header class=top><div class=brand><b>NURS 316 · Exam 4 Lab</b><span>Ch 50 · 51 · 21 — Tue 12/8</span></div>
@@ -2428,16 +2416,16 @@ window.addEventListener('hashchange',route);
 /* ---------- HOME ---------- */
 function ringSVG(done,total,color){const r=30,c=2*Math.PI*r,p=total?done/total:0;
   return `<svg viewBox="0 0 74 74" aria-hidden=true><circle cx=37 cy=37 r=${r} fill=none stroke="var(--surface3)" stroke-width=8 /><circle cx=37 cy=37 r=${r} fill=none stroke="${color}" stroke-width=8 stroke-linecap=round stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 37 37)" style="transition:stroke-dashoffset .6s"/><text x=37 y=42 text-anchor=middle font-size=15 font-weight=700 fill="var(--ink)">${done}/${total}</text></svg>`}
-function tubesHTML(){return '<div class=tubes aria-hidden=true><canvas class=tubecv></canvas></div>'}
+function tubesHTML(){return '<div class=bubbles aria-hidden=true><canvas class=bubcv></canvas></div>'}
 function daysLeft(){const exam=new Date('2026-12-08T08:00:00-05:00');const d=Math.ceil((exam-new Date())/864e5);return d}
 VIEWS.home=()=>{const dl=daysLeft();const g=Gx.S;const tn=Gx.todayN();const gp=Math.min(1,tn/g.goal);const C=2*Math.PI*44;
   const rings=CH_ORDER.map(ch=>{const ts=G.filter(t=>t.ch===ch);const done=ts.filter(t=>reviewed.has(t.id)).length;
     return `<button class="ring ch${ch}" onclick="location.hash='guide-ch${ch}'">${ringSVG(done,ts.length,`var(--c${ch})`)}<span><b>${CH[ch].name}</b><small>${done} of ${ts.length} reviewed</small></span></button>`}).join('');
   const un=upNext();
   return `<section class=mission>${tubesHTML()}
-   <div class=ms-left><span class=ms-eyebrow>NURS 316 · Exam 4 · Tue 12/8</span>
+   <div class=ms-left><span class=ms-eyebrow>NURS 316 Exam 4 on Tuesday, Dec 8</span>
     <h1><span class=ms-big>${dl>0?dl:0}</span> ${dl===1?'day':'days'} to go</h1>
-    <p class=ms-sub>Liver · Biliary & pancreas · Skin & burns</p>
+    <p class=ms-sub>Liver, biliary and pancreas, skin and burns</p>
     <div class=ms-cta><button class=ms-go onclick="sprintStart(10,'all')"><span>▶</span>Start a 10-min sprint</button>
      <div class=ms-alt><button onclick="sprintStart(5,'all')">5 min</button><button onclick="sprintStart(15,'all')">15 min</button><button onclick="location.hash='rapid'">⚡ 90-sec rapid fire</button><button onclick="location.hash='run'">🏃 Code Run</button></div></div></div>
    <div class=ms-right>
@@ -7496,6 +7484,79 @@ teach:[["Avoid excess fat early; report PCS symptoms <span class=s>S23, 25</span
 recall:[["Lap chole day 0, right shoulder pain. Action?","Expected CO₂ referred pain: ambulate; heat may help."],["Biliary drain output fell sharply. Meaning?","The drain is no longer working: assess for kinks/position and report."],["Whipple day 8: JP output up, clear and colorless. Action?","Suspect anastomotic leak; notify surgeon; semi-Fowler's; monitor VS."],["Why HOB ≥30° with an NG after Whipple?","Prevents aspiration, reduces tension on suture lines, improves lung expansion."],["NG has no drainage. Action?","Flush/irrigate per order and check for return; confirm placement by pH."]]}
 );
 
+/* ---------- Home hero bubble background — WebGL fragment shader ----------
+   Lia 12/2: "forget the tubes … it should just be a bubble background with varied colors and bubble sizes."
+   Spec + ADR-5: plans/specs/hero-bubbles.md. One full-hero quad; per pixel, 40 procedural soap bubbles, each with its own
+   hue (rim iridescence shifts around the edge), size 8–68 px, slow rise + sway; highlight + small back reflection.
+   Bubbles are dimmed behind the text column so the countdown stays readable.
+   ADR-5 why WebGL: per-pixel rims/highlights at 40 bubbles stay smooth at 60 fps; Rejected: canvas 2D (gradient-per-bubble
+   cost, flat), CSS elements (40 animated layers, no iridescence), Three.js (~670 KB). Trade-off: GPU while visible → DPR <= 1.5,
+   paused off-screen / hidden tab; calm mode + reduced motion → one still frame; no WebGL → canvas hidden, plain panel. */
+const BUBBLES=(()=>{
+  const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uR;uniform float uT,uD,uS,uV;uniform vec3 uBg;
+vec4 h4(float n){return fract(sin(vec4(n,n+1.37,n+2.71,n+4.13))*43758.5453);}
+vec3 hsv(float h,float s,float v){vec3 k=clamp(abs(fract(h+vec3(0.,2./3.,1./3.))*6.-3.)-1.,0.,1.);return v*mix(vec3(1.),k,s);}
+void main(){
+  vec2 p=gl_FragCoord.xy;vec3 col=uBg;
+  /* dim bubbles behind the text column (uV = fraction of width covered by text; 0 = none) */
+  float vis=uV>0.?mix(.5,1.,smoothstep(uV*.75,uV*1.1,p.x/uR.x)):.6;
+  for(int k=0;k<40;k++){float fk=float(k);vec4 s=h4(fk*17.31+3.);
+    float r=mix(8.,68.,pow(s.x,2.3))*uS;
+    float sp=(14.+30.*(1.-s.x))*uS;float L=uR.y+2.*r;
+    float y=-r+fract(s.y+uT*sp/L)*L;
+    float x=s.z*uR.x+sin(uT*(.22+.3*s.w)+s.y*6.28)*(8.+r*.5)*uS;
+    vec2 q=(p-vec2(x,y))/r;float d=length(q);
+    if(d<1.){
+      float edge=smoothstep(1.,1.-1.6/r,d);
+      float ang=atan(q.y,q.x);
+      float hue=fract(s.w+.10*sin(ang*2.+uT*.25+fk));
+      vec3 bc=uD>.5?hsv(hue,.62,1.):hsv(hue,.78,.88);
+      float rim=pow(smoothstep(.62,1.,d),1.6);
+      float a=edge*(.07+.80*rim)*vis*(uD>.5?.9:.85);
+      col=mix(col,bc,a);
+      float hl=smoothstep(.30,.0,length(q-vec2(-.38,.42)))+.5*smoothstep(.13,.0,length(q-vec2(.44,-.46)));
+      col=uD>.5?col+vec3(hl)*edge*vis*.75:mix(col,vec3(1.),clamp(hl,0.,1.)*edge*vis*.9);}}
+  gl_FragColor=vec4(col,1.);}`;
+  let cv=null,gl=null,U={},t0=0,still='';
+  const dark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+  const off=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function init(c){cv=c;gl=c.getContext('webgl',{antialias:false,alpha:false});
+    if(!gl){c.dataset.r='none';return false}
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('bubbles',gl.getShaderInfoLog(o));return null}return o};
+    const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f){c.dataset.r='none';gl=null;return false}
+    const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.dataset.r='none';gl=null;return false}
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    ['uR','uT','uD','uS','uV','uBg'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+    c.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;c.dataset.r='none'});
+    c.dataset.r='webgl';return true}
+  function draw(ms){const box=cv.parentNode,r=box.getBoundingClientRect(),d=Math.min(1.5,devicePixelRatio||1);
+    const W=Math.max(1,Math.round(r.width*d)),H=Math.max(1,Math.round(r.height*d));
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+    const m=box.parentNode,bg=(getComputedStyle(m).backgroundColor.match(/[\d.]+/g)||[255,255,255]).map(Number);
+    const lt=m.querySelector('.ms-left');let tv=0;
+    if(lt&&r.width>820){const lr=lt.getBoundingClientRect();tv=(lr.right-r.left)/r.width}
+    gl.uniform2f(U.uR,W,H);gl.uniform1f(U.uT,(ms/1000)%3600);gl.uniform1f(U.uD,dark()?1:0);
+    gl.uniform1f(U.uS,d*(r.width<600?.7:1));gl.uniform1f(U.uV,tv);gl.uniform3f(U.uBg,bg[0]/255,bg[1]/255,bg[2]/255);
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(now){requestAnimationFrame(loop);const c=document.querySelector('.mission .bubcv');
+    if(!c||document.hidden)return;
+    if(c!==cv){still='';if(!init(c))return;t0=now}
+    if(!gl)return;
+    const r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<2)return;
+    if(off()){const key=dark()+':'+Math.round(r.width)+'x'+Math.round(r.height);if(still!==key){draw(20000);still=key}return}
+    still='';draw(now-t0+20000)}
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);
+  return {}})();
+
 /* ---------- Cram sheet (#cram), Night-before sheet (#night), Redo missed (#redo) ----------
    Content condensed from build/guide_ch50/51/21.js and the slide text. Slide refs are chapter-local ("S24" inside a Ch 50 block).
    Tags: P = PRIORITY, A = ADVERSE, H = HOLD, X = ANTIDOTE, T = TRAP, M = MUST-KNOW, '' = plain fact.
@@ -12488,64 +12549,5 @@ function triEnd(){TG.live=false;clearInterval(TG.tm);const n=TG.q.length,h=TG.re
    ${miss.length?`<h3 class=tri-mh>Missed rounds</h3>${miss.map(r=>`<details class=tri-miss style="--c:var(--c${r.ch})"><summary><span class=tri-kind style="--k:${TRI_K[r.k][1]}">${TRI_K[r.k][0]}</span>${r.stem.replace(/<[^>]+>/g,' ').slice(0,140)}…</summary><ul>${ans(r)}</ul><p class=strat><b>Strategy:</b> ${r.st}</p><p class=srcl>Source: ${r.src}</p></details>`).join('')}`:'<p class=tri-clean>No misses this shift.</p>'}</div>`;
   $('#main').scrollTop=0}
 window.addEventListener('hashchange',()=>{if(TG&&TG.live&&!location.hash.startsWith('#triage')){clearInterval(TG.tm);TG=null}});
-
-/* ---------- Sensory bubble tubes (Home hero) ----------
-   Modeled on Lia's recording of a sensory room (12/2): 4 tubes, LED light from the base, glowing caps, the whole room tinted
-   by the current LED color, dense wobbling bubble columns + a few large slow bubbles, slow color fades. No fish.
-   ADR: canvas 2D instead of the earlier CSS divs. Why: realistic bubbles (rim + highlight, wobble), room light spill and
-   synchronized color fades need per-frame drawing; ~140 bubbles is cheap. Rejected: CSS (no light spill, uniform motion),
-   WebGL (overkill, more code). Trade-off: JS loop — it idles when the hero is not on screen, stops when the tab is hidden,
-   and is off in calm mode / reduced motion (Lia's choice).
-   Modes: 'sync' = every tube shows the same color (as in the video); 'offset' = each tube is a step behind the next.
-   Preview switch: localStorage n316e4:tubeMode = 'sync' | 'offset'. */
-const TUBES=(()=>{
-  const HUES=[350,322,285,232,190,150,45,0];const STEP=12000; // ms per LED color
-  const X=[.1,.37,.64,.9],W=[46,54,50,44],HT=[.86,.96,.9,.84];
-  let cv,ctx,w,h,dpr,bubs=[],last=0,raf=0;
-  const mode=()=>{try{return localStorage.getItem('n316e4:tubeMode')==='offset'?'offset':'sync'}catch(e){return 'sync'}};
-  const dark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
-  const off=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function hueAt(t){const f=t/STEP,i=Math.floor(f),k=f-i,e=k<.7?0:(1-Math.cos((k-.7)/.3*Math.PI))/2; // hold, then ease to next
-    let a=HUES[i%HUES.length],b=HUES[(i+1)%HUES.length];let d=((b-a+540)%360)-180;return (a+d*e+360)%360}
-  function seed(){bubs=[];X.forEach((x,ti)=>{for(let k=0;k<70;k++)bubs.push(mk(ti,true,false));for(let k=0;k<4;k++)bubs.push(mk(ti,true,true))})}
-  function mk(ti,anyY,big){const r=big?4+Math.random()*4:.8+Math.random()*2.4;return{ti,big,r,u:(Math.random()+Math.random()-1)*.55,y:anyY?Math.random():1.02,
-    v:big?.035+Math.random()*.02:.07+Math.random()*.08,ph:Math.random()*6.28,wf:big?.6+Math.random()*.4:1.2+Math.random()*2,wa:big?.22:.12+Math.random()*.18}}
-  function size(){const r=cv.parentNode.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+'px';cv.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-  function col(hu,l,a){return `hsla(${hu},95%,${l}%,${a})`}
-  function draw(now){const dk=dark(),md=mode();const dt=Math.min(.05,(now-last)/1000||0);last=now;
-    const hs=X.map((_,i)=>hueAt(now+(md==='offset'?i*STEP*1.5:0)));
-    ctx.clearRect(0,0,w,h);
-    // room light: dark room tinted by tube color (dark mode) / soft wash on light background (light mode)
-    ctx.fillStyle=dk?'#07060f':'#f6f5ff';ctx.fillRect(0,0,w,h);
-    X.forEach((x,i)=>{const cx=x*w,g=ctx.createRadialGradient(cx,h*.75,10,cx,h*.6,w*.42);g.addColorStop(0,col(hs[i],dk?45:70,dk?.26:.26));g.addColorStop(1,col(hs[i],50,0));ctx.fillStyle=g;ctx.fillRect(0,0,w,h)});
-    X.forEach((x,i)=>{const cx=x*w,tw=W[i]*(w<500?.8:1),th=h*HT[i],top=h-th,hu=hs[i],L=cx-tw/2;
-      // floor pool
-      let g=ctx.createRadialGradient(cx,h,2,cx,h,tw*1.6);g.addColorStop(0,col(hu,dk?65:70,dk?.7:.45));g.addColorStop(1,col(hu,60,0));ctx.fillStyle=g;ctx.fillRect(cx-tw*2,h-tw*1.2,tw*4,tw*1.2);
-      // water column: brighter at the LED base, fading up
-      g=ctx.createLinearGradient(0,h,0,top);g.addColorStop(0,col(hu,dk?62:66,dk?.95:.7));g.addColorStop(.55,col(hu,dk?48:62,dk?.7:.45));g.addColorStop(1,col(hu,dk?40:60,dk?.5:.32));
-      ctx.save();ctx.beginPath();ctx.roundRect(L,top,tw,th+4,[tw/2,tw/2,3,3]);ctx.shadowColor=col(hu,60,dk?.9:.55);ctx.shadowBlur=dk?34:22;ctx.fillStyle=g;ctx.fill();ctx.restore();
-      ctx.save();ctx.beginPath();ctx.roundRect(L,top,tw,th+4,[tw/2,tw/2,3,3]);ctx.clip();
-      // glass: darker edges, two vertical highlights
-      g=ctx.createLinearGradient(L,0,L+tw,0);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.18,'rgba(255,255,255,.22)');g.addColorStop(.3,'rgba(255,255,255,0)');g.addColorStop(.78,'rgba(255,255,255,0)');g.addColorStop(.86,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=g;ctx.fillRect(L,top,tw,th+4);
-      // bubbles
-      for(const b of bubs){if(b.ti!==i)continue;b.y-=b.v*dt*(h/ th);b.ph+=b.wf*dt;if(b.y<-.02){Object.assign(b,mk(i,false,b.big))}
-        const bx=cx+(b.u+Math.sin(b.ph)*b.wa)*tw*.5,by=top+b.y*th;const r=b.r*(w<500?.85:1);
-        ctx.beginPath();ctx.arc(bx,by,r,0,6.283);ctx.fillStyle=b.big?'rgba(255,255,255,.10)':'rgba(255,255,255,.35)';ctx.fill();
-        ctx.lineWidth=b.big?1.2:.8;ctx.strokeStyle='rgba(255,255,255,'+(b.big?.65:.55)+')';ctx.stroke();
-        if(r>1.6){ctx.beginPath();ctx.arc(bx-r*.35,by-r*.35,r*.28,0,6.283);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fill()}}
-      ctx.restore();
-      // glowing cap
-      g=ctx.createRadialGradient(cx,top+6,1,cx,top+6,tw*.9);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.25,col(hu,72,.9));g.addColorStop(1,col(hu,60,0));ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,top+6,tw*.7,tw*.3,0,0,6.283);ctx.fill();
-      // LED base
-      g=ctx.createLinearGradient(0,h-10,0,h);g.addColorStop(0,col(hu,80,.0));g.addColorStop(1,'rgba(255,255,255,.85)');ctx.fillStyle=g;ctx.fillRect(L+2,h-10,tw-4,10)});
-    // readability veil behind the text column
-    const v=ctx.createLinearGradient(0,0,w*.55,0);v.addColorStop(0,dk?'rgba(7,6,15,.55)':'rgba(246,245,255,.6)');v.addColorStop(1,dk?'rgba(7,6,15,0)':'rgba(246,245,255,0)');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
-  }
-  function loop(now){raf=requestAnimationFrame(loop);const c=document.querySelector('.mission .tubecv');
-    if(!c||document.hidden){return}if(off()){c.style.display='none';return}c.style.display='';
-    if(c!==cv){cv=c;ctx=cv.getContext('2d');size();seed();last=now}
-    const r=cv.parentNode.getBoundingClientRect();if(Math.abs(r.width-w)>1||Math.abs(r.height-h)>1)size();
-    if(r.bottom<0||r.top>innerHeight)return;draw(now)}
-  if(typeof requestAnimationFrame==="function")raf=requestAnimationFrame(loop);return{mode,hueAt}})();
 
 boot();</script></body></html>
