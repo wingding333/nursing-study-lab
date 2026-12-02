@@ -14,6 +14,16 @@ Live artifact: https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1 (slug e49dcf53-
 - Handoffs go in `plans/handoffs/`. Commit and push to `origin main` after each handoff.
 - If the session is in claude.ai (no slash commands): read `.claude/skills/handoff/SKILL.md` and follow it manually.
 
+## Usage limits: auto handoff + auto resume (Lia, 12/2)
+- Keep each chat short; do heavy work in fresh chats. After every milestone: update the current handoff, commit, push.
+- Before any long step (big build, many agents), schedule a one-off resume (create_trigger run_once_at ≈ 5 h later) whose
+  prompt says: attach + clone wingding333/nursing-study-lab, read CLAUDE.md and newest plans/handoffs file, continue.
+  Delete it (delete_trigger) if the work finishes first. When a limit stops work, the trigger restarts it.
+- Sub-agents commit + push their own files when done (`git pull --rebase --autostash` first).
+
+## Questions
+- When requirements are ambiguous, ask brief, targeted questions (one AskUserQuestion call, ≤4) instead of assuming or over-explaining; keep working on other parts meanwhile.
+
 ## Build / test / publish
 - Build: `python3 tools/build.py` → `dist/index.html` (single file; artifact page).
 - Content checks: `node tools/check.js` (giveaway length, near-duplicate stems Jaccard > 0.42, bad tp, dup ids).
