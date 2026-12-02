@@ -86,7 +86,7 @@ body:`
 </ul>
 <p><b>Not a hep C route on the slides:</b> shellfish, contaminated water, food handlers (that's <b>hep A</b>); waterborne epidemics (<b>hep E</b>).</p>
 <h4>Key facts <span class=s>S7, 61</span></h4>
-<ul><li><b>Most common bloodborne infection in the U.S.</b>; <b>NO vaccine</b>.</li><li>Leading cause of cirrhosis and liver cancer in the U.S.</li><li>HAV and HBV are declining because of vaccination. <span class=flag-inline>Slide 61 typo: "HBC and HBC are still concerning" (likely HBC/HCV).</span></li></ul>
+<ul><li><b>Most common bloodborne infection in the U.S.</b>; <b>NO vaccine</b>.</li><li>Leading cause of cirrhosis and liver cancer in the U.S.</li><li>HAV and HBV are declining because of vaccination. <span class=flag-inline>Slide 61 typo: "HBC and HBC are still concerning" (likely HBV and HCV).</span></li></ul>
 <h4>Viral hepatitis A–E compared <span class=s>S57–60, 62–65</span></h4>
 <table class=t><tr><th>Type</th><th>Spread (slides)</th><th>Prevention</th></tr>
 <tr><td><b>A</b></td><td>Fecal-oral: <b>shellfish from contaminated water</b>, <b>food handlers</b>, contaminated food/water</td><td>Vaccine; handwashing (esp. after handling shellfish); <b>immunoglobulin within 14 days</b> of exposure; vaccinate before travel (Mexico, Caribbean) and if living/working in dorms, prisons, day care, LTC</td></tr>
@@ -143,7 +143,7 @@ body:`
 </ul>
 <h4>Hepatorenal syndrome <span class=s>S25</span></h4>
 <ul><li>Poor prognosis; <b>often the cause of death</b> in liver failure.</li>
-<li>Sudden <b>oliguria &lt;500 mL/24 hr</b>; ↑<b>BUN</b> (ref 10 to 20 mg/dL) and ↑<b>creatinine</b> (ref 0.6 to 1.2 mg/dL) with <b>abnormally decreased urine sodium</b>; <b>↑urine osmolarity</b>.</li>
+<li>Sudden <b>oliguria &lt;500 mL/24 hr</b>; ↑<b>BUN</b> (ref 10 to 20 mg/dL) and ↑<b>creatinine</b> (ref 0.6 to 1.2 mg/dL; F 0.5 to 1.1) with <b>abnormally decreased urine sodium</b>; <b>↑urine osmolarity</b>.</li>
 <li>Slide asks why the kidneys fail <b class=std>Std explanation</b>: the kidneys are structurally normal. Blood pools in dilated splanchnic vessels and fluid is lost to ascites → the kidneys sense low effective volume → intense renal vasoconstriction → ↓perfusion. That's why the kidneys hold sodium (low urine Na).</li></ul>
 <div class=trap><b>Expected vs. act now:</b> jaundice, pruritus, spider angiomas and palmar erythema are <b>expected</b> in ESLD. <b>New confusion/asterixis, hematemesis or melena, shallow RR above 30 with ascites, urine below 500 mL/day</b> need action.</div>
 `},
@@ -262,7 +262,7 @@ body:`
 <tr><td>Adefovir</td><td>Monitor kidney function</td></tr>
 <tr><td>Lamivudine</td><td>Monitor kidney function. <b>Don't stop without the provider</b>: stopping can cause a <b>hep B flare</b>.</td></tr>
 <tr><td>Entecavir</td><td>Monitor kidney function; <b>avoid alcohol</b> (serious interaction).</td></tr></table>
-<p><b class=std>Std</b> Monitoring cues: BUN (ref 10 to 20 mg/dL), creatinine (ref 0.6 to 1.2 mg/dL), urine output. Bone: falls, fractures, bone density. Abrupt discontinuation flare applies to the whole class (boxed warning); <b>on the slide it is written under lamivudine</b>.</p>
+<p><b class=std>Std</b> Monitoring cues: BUN (ref 10 to 20 mg/dL), creatinine (ref 0.6 to 1.2 mg/dL; F 0.5 to 1.1), urine output. Bone: falls, fractures, bone density. Abrupt discontinuation flare applies to the whole class (boxed warning); <b>on the slide it is written under lamivudine</b>.</p>
 <div class=flag>Student MASTER guide #9 lists "do not stop without the provider" under tenofovir as if it were the slide. It's true class-wide (Std), but the slide's wording attaches it to lamivudine.</div>
 <h4>Rest and drugs sparingly <span class=s>S74</span></h4><p>Rest is essential; drugs used sparingly; antiemetics may be prescribed. Chronic B and C are life-threatening, so antivirals/immunomodulators are given.</p>
 `},
@@ -294,7 +294,7 @@ body:`
 <tr><td>Ammonia (10 to 80 mcg/dL)</td><td>↑</td><td>Encephalopathy</td></tr>
 <tr><td>Hgb (F 12 to 16, M 14 to 18 g/dL)</td><td>↓</td><td>Slow GI bleeding, malnutrition</td></tr>
 <tr><td>Na⁺ (136 to 145), K⁺ (3.5 to 5.0 mEq/L)</td><td>Often ↓</td><td>Diuretics, lactulose, dilution</td></tr>
-<tr><td>BUN (10 to 20), creatinine (0.6 to 1.2 mg/dL)</td><td>↑ with hepatorenal syndrome <span class=s>S25</span></td><td>With urine below 500 mL/24 hr, low urine Na</td></tr></table>
+<tr><td>BUN (10 to 20), creatinine (0.6 to 1.2 mg/dL; F 0.5 to 1.1)</td><td>↑ with hepatorenal syndrome <span class=s>S25</span></td><td>With urine below 500 mL/24 hr, low urine Na</td></tr></table>
 <h4>Diagnostics <span class=s>S10</span></h4><p>Abdominal x-ray, CT, MRI, liver ultrasound, <b>ultrasound transient elastography</b>, arteriography, <b>EGD</b> (varices), ERCP.</p>
 <p><b>Ranges:</b> this lab uses NCLEX-standard reference ranges everywhere, except amylase and lipase, which follow slide 79 of Ch 51.</p>
 `},

@@ -21,11 +21,11 @@ st:"In teaching SATA, test each statement on its own against the rule. Swapping 
 {id:'qb50-03',fx:'Furosemide + spironolactone day 3: expected effects vs hyponatremia and orthostatic hypotension',tp:'b1',fmt:'mx',
 stem:`<p>Mr. Haddad, 67, has cirrhosis with ascites. He started furosemide 40 mg and spironolactone 100 mg daily 3 days ago. The nurse reviews today's data.</p><p>For each finding, specify whether it is <b>expected</b> with this therapy or <b>requires follow-up</b>.</p>`,
 cols:['Expected','Requires follow-up'],
-rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal of diuresis for ascites. About half a kilogram a day is a safe pace."],
+rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal of diuresis for ascites. <b class=std>Std</b> About half a kilogram a day is a safe pace."],
 ["Abdominal girth decreased 2 cm since admission",0,"Decreasing girth shows the ascites is responding."],
 ["Serum sodium 128 mEq/L (136 to 145 mEq/L)",1,"Hyponatremia is a listed diuretic risk. 128 mEq/L is well below range and can cause confusion that mimics encephalopathy."],
 ["Serum potassium 3.9 mEq/L (3.5 to 5.0 mEq/L)",0,"This is within range: pairing potassium-wasting furosemide with potassium-sparing spironolactone balances K⁺."],
-["Standing BP 86/50 mm Hg with dizziness; lying 118/72 mm Hg",1,"An orthostatic drop with dizziness points to volume depletion from over-diuresis, and it's a fall risk."],
+["Standing BP 86/50 mm Hg with dizziness; lying 118/72 mm Hg",1,"<b class=std>Std</b> An orthostatic drop with dizziness points to volume depletion from over-diuresis, and it's a fall risk."],
 ["Bilateral sacral edema 2+, unchanged",0,"Dependent sacral edema is an expected feature of cirrhosis and hasn't worsened."]],
 st:"For a drug-monitoring matrix, separate the intended effect (weight, girth) from the dangerous extreme of the same effect (low Na⁺, orthostasis).",src:"Ch 50 S28, S38"},
 
@@ -79,8 +79,8 @@ st:"When the stem asks for the earliest sign, pick the finding the source names 
 {id:'qb50-09',fx:'Recognize hepatorenal syndrome (oliguria, high BUN/creatinine, low urine sodium) and its mechanism',tp:'b3',fmt:'cloze',
 stem:`<p>Mr. Adeyemi, 63, has end-stage liver disease. Over the past 24 hours his urine output was 380 mL. BUN is 46 mg/dL (10 to 20 mg/dL), creatinine 2.4 mg/dL (0.6 to 1.2 mg/dL), and urine sodium is abnormally low.</p>`,
 s:'The nurse recognizes these findings as {0}, which occurs because {1}.',
-b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and creatinine and <b>low urine sodium</b> is the slide's picture of hepatorenal syndrome, which signals a poor prognosis."],["acute tubular necrosis",0,"In ATN the damaged tubules can't hold sodium, so urine sodium is high. Mr. Adeyemi's is low."],["hepatopulmonary syndrome",0,"That's a respiratory complication, not a renal one."]],
-[["the kidneys constrict their vessels in response to low effective blood volume",1,"Blood pools in the splanchnic circulation and fluid is lost to ascites. The kidneys sense low volume, vasoconstrict, and hold sodium. Kidney structure is normal."],["ammonia directly destroys the renal tubules",0,"Ammonia's toxic target is the brain, not the tubules."],["ascitic fluid obstructs both ureters",0,"Ascites doesn't cause ureteral obstruction. An obstruction pattern wouldn't show low urine sodium."]]],
+b:[[["hepatorenal syndrome",1,"Oliguria under 500 mL/24 hr with rising BUN and creatinine and <b>low urine sodium</b> is the slide's picture of hepatorenal syndrome, which signals a poor prognosis."],["acute tubular necrosis",0,"<b class=std>Std</b> In ATN the damaged tubules can't hold sodium, so urine sodium is high. Mr. Adeyemi's is low."],["hepatopulmonary syndrome",0,"That's a respiratory complication, not a renal one."]],
+[["the kidneys constrict their vessels in response to low effective blood volume",1,"<b class=std>Std</b> Blood pools in the splanchnic circulation and fluid is lost to ascites. The kidneys sense low volume, vasoconstrict, and hold sodium. Kidney structure is normal."],["ammonia directly destroys the renal tubules",0,"Ammonia's toxic target is the brain, not the tubules."],["ascitic fluid obstructs both ureters",0,"Ascites doesn't cause ureteral obstruction. An obstruction pattern wouldn't show low urine sodium."]]],
 st:"Low urine sodium means the kidneys are working hard to hold volume, which points to a perfusion (prerenal) problem.",src:"Ch 50 S25"},
 
 /* ---------- #4 Hepatic encephalopathy ---------- */
