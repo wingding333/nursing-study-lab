@@ -89,3 +89,4 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 .sim-resrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .sim-resrow div{background:var(--surface2);border-radius:12px;padding:10px}.sim-resrow b{display:block;font-size:20px}.sim-resrow small{color:var(--muted);font-size:12px}
 .sim-resbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sim-mon,.sim-mon .bmon-strip,.sim-mon .bm-vit{overflow:hidden;max-width:100%}.sim-mon svg.bm-ecg{overflow:hidden;contain:paint}
