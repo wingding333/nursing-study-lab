@@ -218,7 +218,7 @@ body:`
 <table class=t><tr><th>Area</th><th>%</th></tr>
 <tr><td>Head</td><td>9</td></tr><tr><td>Chest</td><td>9</td></tr><tr><td>Abdomen</td><td>9</td></tr><tr><td>Upper back</td><td>9</td></tr><tr><td>Lower back</td><td>9</td></tr>
 <tr><td>Anterior leg, each</td><td>9</td></tr><tr><td>Posterior leg, each</td><td>9</td></tr><tr><td>Entire arm, each</td><td>9</td></tr><tr><td>Genitalia & perineum</td><td>1</td></tr>
-<tr><td>Rule of palms</td><td>Client's palm ≈ 1% TBSA</td></tr></table>
+<tr><td>Rule of palms <b class=std>Std</b></td><td>Client's palm ≈ 1% TBSA</td></tr></table>
 <p><b class=std>Std</b> Half an arm/head (front or back) = 4.5%. Superficial (1st-degree) burns are <b>not counted</b>.</p>
 <h4>Extent of burn <span class=s>S106, 108</span></h4><ul><li>Severity is determined by how much body surface is involved. Rule of nines = quickest method for adults whose weight is proportional to height; used at the scene and in the ED; burn units use more accurate methods.</li><li>Evaporative fluid loss is proportional to <b>%TBSA and depth</b>.</li></ul>
 <h4>Method</h4><ol><li>List each burned area (front vs whole).</li><li>Drop superficial areas; add the rest = %TBSA.</li><li>lb ÷ 2.2 = kg.</li><li>4 × kg × %TBSA = 24-hr total.</li><li>÷2 = first 8 hr (÷ hours remaining for mL/hr); other half ÷ 16.</li></ol>

@@ -76,7 +76,7 @@ o:[["Consult the certified wound care specialist",1,"Key team member for improvi
 ["Measure the wound weekly against the first measurement",1,"Compare all measurements to the initial one, weekly."],
 ["Swab a routine culture at every dressing change",0,"Wound cultures aren't routinely performed; open injuries are colonized."],
 ["Massage the wound edges to stimulate circulation",0,"Massage damages tissue."],
-["Discuss adjuvant therapy such as negative-pressure wound therapy",1,"Adjuvants are part of the plan for non-healing wounds."]],
+["Discuss adjuvant therapy with the wound team once osteomyelitis is addressed",1,"Adjuvant therapies are part of the plan for non-healing wounds (S31). <b class=std>Std</b> NPWT is not placed over untreated osteomyelitis, so the bone is evaluated first."]],
 st:"A non-healing plan means find the cause, add expertise, consider adjuvants, and don't over-culture.",src:"Ch 21 S29, S31–33, S48"},
 
 {id:'qb21-09',tp:'b30',fmt:'mx',
@@ -106,7 +106,7 @@ o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5
 ["Early wound infection needing antibiotics",0,"Without fever, purulent drainage, fluctuance or spreading redness, these are expected findings."],
 ["Dehiscence of the wound",0,"Dehiscence means separation; her edges are approximated."],
 ["Maturation-phase scar formation",0,"Maturation begins around 3 weeks."]],
-st:"Timeline first: redness and warmth on day 2 are expected.",src:"Ch 21 S96"},
+st:"Timeline first: redness and warmth on day 2 are expected.",src:"Ch 21 S96, S98"},
 
 {id:'qb21-12',tp:'b31',fmt:'cloze',
 stem:`<p>A nurse is reviewing wound drainage findings with a student.</p>`,
@@ -118,7 +118,7 @@ st:"Drainage table: color plus odor names the organism.",src:"Ch 21 S28"},
 /* ---------- #32 Inhalation symptoms ---------- */
 {id:'qb21-13',tp:'b32',fmt:'hl',
 stem:`<p>Mr. Darko, 45, was pulled from a burning apartment after 15 minutes inside. He has burns on both forearms.</p><p><b>Click to highlight the findings that suggest inhalation injury.</b></p>`,
-p:["ED 2215: Alert, anxious. Speaking in a",["hoarse voice",1,"Hoarseness indicates upper airway edema."],". Nurse notes",["black soot in the nares and on the tongue",1,"Soot in the mouth, nose or throat signals smoke inhalation even when the skin burn looks minor."],"and",["singed nasal hairs",1,"<b class=std>Std</b> A classic inhalation sign."],". Coughing up",["dark, sooty sputum",1,"Carbonaceous sputum shows smoke reached the airway."],". Forearms:",["blistered, moist, very painful",0,"Superficial partial-thickness skin burns, not an inhalation sign."],".",["Drooling, says it hurts to swallow",1,"Drooling and difficulty swallowing are listed airway-injury cues."],". BP 142/88 mm Hg,",["HR 112/min",0,"Tachycardia is nonspecific (pain, anxiety, fluid shift)."],"."],
+p:["ED 2215: Alert, anxious. Speaking in a",["hoarse voice",1,"Hoarseness indicates upper airway edema."],". Nurse notes",["black soot in the nares and on the tongue",1,"Soot in the mouth, nose or throat signals smoke inhalation even when the skin burn looks minor."],"and",["singed nasal hairs",1,"<b class=std>Std</b> A classic inhalation sign."],". Coughing up",["dark, sooty sputum",1,"<b class=std>Std</b> Carbonaceous sputum shows smoke reached the airway."],". Forearms:",["blistered, moist, very painful",0,"Superficial partial-thickness skin burns, not an inhalation sign."],".",["Drooling, says it hurts to swallow",1,"Drooling and difficulty swallowing are listed airway-injury cues."],". BP 142/88 mm Hg,",["HR 112/min",0,"Tachycardia is nonspecific (pain, anxiety, fluid shift)."],"."],
 st:"Inhalation cues live above the shoulders: voice, soot, swallowing, sputum.",src:"Ch 21 S132, S145"},
 
 {id:'qb21-14',tp:'b32',fmt:'mc',

@@ -3,11 +3,11 @@ QB.push(
 /* ---------- #37 Inhalation burns: CO, cyanide ---------- */
 {id:'qb21-28',tp:'b37',fmt:'mc',fx:'COHb interpretation in a heavy smoker: 7% is below the mild range (11–20%) and can be his baseline (normal under 5% nonsmoker, up to ~10% smoker, Std)',
 stem:`<p>Mr. Brightman, 52, smokes 2 packs a day. He stood in a lobby for 2 minutes during a small kitchen fire. He is alert with no headache, nausea or confusion. COHb is 7%. A student says he has carbon monoxide poisoning.</p><p>Which response by the nurse is accurate?</p>`,
-o:[["“His level is below the mild range and can reflect his smoking.”",1,"Mild poisoning starts at 11–20% (S137). <b class=std>Std</b> Normal is under 5% for nonsmokers, and heavy smokers can run up to about 10%; with no symptoms, 7% fits his baseline."],
+o:[["“His level is below the mild range and can reflect his smoking.”",1,"Mild poisoning starts at 11–20% (S136). <b class=std>Std</b> Normal is under 5% for nonsmokers, and heavy smokers can run up to about 10%; with no symptoms, 7% fits his baseline."],
 ["“Any measurable COHb after a fire means moderate poisoning.”",0,"Moderate is 21–40% with tinnitus, vertigo, confusion and dysrhythmias (S137)."],
 ["“His SpO₂ will tell us more than the COHb level does.”",0,"SpO₂ reads falsely normal with COHb; the COHb level is the right test <b class=std>Std</b>."],
 ["“At 7% he needs hyperbaric oxygen to prevent brain injury.”",0,"Hyperbaric O₂ is considered for severe poisoning <b class=std>Std</b>, not an asymptomatic 7%."]],
-st:"Read COHb against the severity bands and the client's smoking history.",src:"Ch 21 S137 (Std)"},
+st:"Read COHb against the severity bands and the client's smoking history.",src:"Ch 21 S136–137 (Std)"},
 
 {id:'qb21-29',tp:'b37',fmt:'mx',
 stem:`<p>A nurse is reviewing carboxyhemoglobin (COHb) levels for four fire victims.</p><p>For each level, specify the severity.</p>`,
@@ -89,15 +89,15 @@ st:"One cluster passing from vesicle to crust = herpes simplex.",src:"Ch 21 S59,
 stem:`<p>Mr. Harrowgate, 52, has a history of psoriasis. Today he has bright red, smooth, shiny patches in both axillae and the groin folds. There is no silvery scale.</p><p>Which psoriasis type does the nurse suspect?</p>`,
 o:[["Inverse",1,"<b class=std>Std</b> Inverse psoriasis forms smooth, red, shiny lesions in skin folds, where moisture keeps scale from building. It is one of the six types on S66."],
 ["Guttate",0,"<b class=std>Std</b> Guttate is many small, drop-shaped scaly papules, often after strep."],
-["Plaque",0,"<b class=std>Std</b> Plaque, the most common type (S66), has raised plaques with silvery-white scale on elbows, knees, scalp and lower back."],
+["Plaque",0,"<b class=std>Std</b> Plaque, the most common type (S65), has raised plaques with silvery-white scale on elbows, knees, scalp and lower back."],
 ["Erythrodermic",0,"<b class=std>Std</b> Erythrodermic psoriasis is widespread redness and peeling over most of the body, not limited to folds."]],
-st:"Psoriasis in the folds loses its scale: think inverse.",src:"Ch 21 S66 (Std)"},
+st:"Psoriasis in the folds loses its scale: think inverse.",src:"Ch 21 S65–66 (Std)"},
 
 {id:'qb21-41',tp:'b41',fmt:'mc',fx:'pustular psoriasis: sterile white pustules on red, tender skin, often palms and soles (Std; type list S66)',
 stem:`<p>Ms. Lund, 38, has psoriasis. She now has many small white pustules on red, tender skin of both palms and soles. A culture of the pustules grows no bacteria.</p><p>Which psoriasis type fits these findings?</p>`,
 o:[["Pustular",1,"<b class=std>Std</b> Pustular psoriasis forms sterile pustules on red skin, often on the palms and soles. It is one of the six types on S66."],
 ["Guttate",0,"<b class=std>Std</b> Guttate lesions are drop-shaped scaly papules on the trunk, not pustules."],
-["Nail",0,"Nail psoriasis causes pitting and lifting of the nails (S66), not palm pustules."],
+["Nail",0,"Nail psoriasis (S66) <b class=std>Std</b> causes pitting and lifting of the nails, not palm pustules."],
 ["Inverse",0,"<b class=std>Std</b> Inverse psoriasis is smooth and red in skin folds."]],
 st:"Pus that grows nothing on a psoriasis client: pustular type.",src:"Ch 21 S66 (Std)"},
 
@@ -106,7 +106,7 @@ stem:`<p>Mr. Okafor, 46, has plaque psoriasis with pitted fingernails. He is com
 o:[["Joint pain or morning stiffness in his fingers",1,"<b class=std>Std</b> Psoriatic arthritis often accompanies psoriasis, and nail involvement raises the likelihood; it needs early referral."],
 ["Night sweats and weight loss",0,"Systemic symptoms of infection or cancer, not psoriasis findings."],
 ["Tingling along one side of his chest",0,"Dermatomal tingling suggests a zoster prodrome (S83)."],
-["Itchy rings with clear centers on his feet",0,"Annular lesions with central clearing are tinea (S84–85)."]],
+["Itchy rings with clear centers on his feet",0,"Annular lesions with central clearing are tinea (S85)."]],
 st:"Nails plus psoriasis: ask about the joints.",src:"Ch 21 S63–66 (Std)"},
 
 /* ---------- #42 Burn classifications ---------- */
@@ -219,7 +219,7 @@ stem:`<p>A nurse at a skin screening clinic documents several lesions.</p><p>Whi
 o:[["An irregularly shaped pigmented plaque",1,"Melanoma is an irregularly shaped pigmented papule or plaque (S163–164)."],
 ["Red, white and blue areas within one lesion",1,"Variegated colors are typical (S163–164)."],
 ["A mole that has suddenly doubled in size",1,"Sudden change in size is suspicious (S163)."],
-["A rough, scaly, sun-damaged patch on the forehead",0,"Describes actinic keratosis, a premalignant epidermal lesion (S161)."],
+["A rough, scaly, sun-damaged patch on the forehead",0,"Describes actinic keratosis, a premalignant epidermal lesion (S162)."],
 ["A uniform tan 3-mm mole unchanged for 10 years",0,"Symmetric, one color, under 6 mm and not evolving: no ABCDE warning signs (S168)."],
 ["A pearly nodule with rolled edges",0,"<b class=std>Std</b> Pearly nodules describe basal cell carcinoma, which rarely metastasizes (S162)."]],
 st:"Melanoma = pigment + irregular + changing.",src:"Ch 21 S161–164, S168"}
