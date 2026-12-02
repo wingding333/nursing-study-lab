@@ -346,7 +346,7 @@ function cascDone(){const it=XS.list[XS.i],S=XS.sub;S.done=true;const m=it.steps
 /* ---------- Hard stops ---------- */
 function stopShow(it){const r=it.r;XS.sub={done:false};
   $('#xbody').innerHTML=`<div class=xs-stage><div class=xs-deck><div class=xs-ghost></div><div class=xs-ghost g2></div>
-  <div class=xs-card id=xscard tabindex=0><span class="pill ${CH[r[1]].cls}">${CH[r[1]].name}</span><b class=xs-q>Would you do this?</b><p>${esc(r[3])}</p><small class=xs-hint>← swipe Hard stop · Safe swipe →</small>
+  <div class=xs-card id=xscard tabindex=0><span class="pill ${CH[r[1]].cls}">${CH[r[1]].name}</span><b class=xs-q>Would you do this?</b><p>${esc(r[3])}</p><small class=xs-hint>← Hard stop · swipe or tap · Safe →</small>
   <i class="xs-lean l">✋ HARD STOP</i><i class="xs-lean r">✓ SAFE</i></div></div></div>
   <div class=xs-btns><button class="xs-b stop" onclick="stopDecide(1)"><i>✋</i>Hard stop</button><button class="xs-b safe" onclick="stopDecide(0)"><i>✓</i>Safe</button></div><div id=xsrev></div>`;
   stopSwipe($('#xscard'))}
