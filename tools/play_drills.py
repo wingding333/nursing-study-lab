@@ -36,7 +36,7 @@ async def main():
             for i,did in enumerate(ids):
                 await pg.evaluate(f"location.hash='drill-{did}'");await pg.wait_for_timeout(120)
                 # LEARN: blur on, reveal 2 by click, then reveal all
-                await pg.click('.dr-sw');await pg.wait_for_timeout(60)
+                await pg.evaluate('DRX.blur(true)');await pg.wait_for_timeout(60)
                 nbl=await pg.evaluate("document.querySelectorAll('#drbody li.bl').length")
                 lis=await pg.query_selector_all('#drbody li.bl')
                 for li in lis[:2]:await li.click()
@@ -75,6 +75,19 @@ async def main():
             # BURN MATH
             await pg.evaluate("location.hash='drill-burnmath'");await pg.wait_for_timeout(150)
             bad=[];stats=[]
+            # default: unscored worked examples
+            for tab in ['nines','park','both']:
+                await pg.evaluate(f"BM.tab('{tab}')");await pg.wait_for_timeout(80)
+                if await pg.query_selector('#bmbody input'):bad.append((tab,'inputs shown in unscored mode'))
+                for r in range(25):
+                    e=await pg.evaluate(CHECK_BM)
+                    if e:bad.append((tab,e))
+                    await pg.click('#bmshow');steps=await pg.evaluate("document.querySelectorAll('#bmres .bm-steps li').length")
+                    if steps<3:bad.append((tab,'steps',steps))
+                    if r==0:await pg.screenshot(path=SH+f'drills_bmref_{tab}_{n}.png',full_page=True)
+                    await chk('bmref-'+tab);await pg.click('#bmnext');await pg.wait_for_timeout(10)
+            print(n,'burnmath unscored seen',await pg.evaluate("bmRec().seen"))
+            await pg.evaluate("BM_SCORED=true")
             for tab in ['nines','park','both']:
                 await pg.evaluate(f"BM.tab('{tab}')");await pg.wait_for_timeout(80)
                 for r in range(40):
@@ -88,7 +101,7 @@ async def main():
                     if r==4:await pg.screenshot(path=SH+f'drills_bm_{tab}_wrong_{n}.png',full_page=True)
                     await chk('bm-'+tab);await pg.click('#bmbody .dr-btns .btn:not(.primary)');await pg.wait_for_timeout(15)
             st=await pg.evaluate("bmRec()")
-            print(n,'burnmath problems 120, problems/feedback errors',len(bad),bad[:3],'rec',st)
+            print(n,'burnmath scored problems 120 + unscored 75, problems/feedback errors',len(bad),bad[:3],'rec',st)
             await pg.evaluate("location.hash='drills'");await pg.wait_for_timeout(150);await chk('list2')
             print(n,'overflow',overflow[:10],'errors',errs);total_err+=len(errs)+len(overflow)+len(bad)
             await ctx.close()

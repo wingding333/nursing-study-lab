@@ -1,6 +1,6 @@
 /* ---------- Cram sheet / Night-before / Redo missed ---------- */
 #cram{display:flex;flex-direction:column;gap:14px;min-width:0}
-.crbar{position:sticky;top:0;z-index:6;margin:0 -6px;padding:8px 6px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.crbar{position:sticky;top:0;z-index:6;margin:0;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 
 .crtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .crtabs::-webkit-scrollbar{display:none}

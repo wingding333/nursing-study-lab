@@ -42,7 +42,7 @@ const DRILLS=[
   {q:"HAV and HBV are declining because of (S61)",a:"Vaccination",o:["Needleless systems alone", "Antiviral drugs", "Safe water"],fx:"HAV/HBV decline"},
   {q:"Toxic hepatitis exposure routes (S58)",a:"Inhalation, ingestion or IV",o:["Fecal-oral only", "Sexual contact only", "Insect bites"],fx:"toxic hepatitis routes"},
   {q:"Places where hep A vaccine is advised (S63)",a:"Dorms, prisons, day care, long-term care",o:["Office jobs", "Single-family homes", "Outpatient clinics only"],fx:"HAV vaccine settings"},
-  {q:"Monitoring with hep C protease inhibitors (S77)",a:"CBC and chemistry panel",o:["Serum amylase", "Thyroid panel", "Ammonia only"],fx:"HCV PI monitoring"}]},
+  {q:"Hepatitis types listed as a hemodialysis risk (S59–60)",a:"Hepatitis B and C",o:["Hepatitis A and E", "Hepatitis E only", "Hepatitis A and B"],fx:"hemodialysis = HBV/HCV route"}]},
 
 {id:'panc',ch:'51',tp:'b20',ic:'🔥',title:'Acute pancreatitis: causes + complications',src:'Ch 51 S28–39, 79–83, 91–92',
  intro:'Autodigestion. Sort what starts it, then what it causes.',
@@ -85,8 +85,8 @@ const DRILLS=[
  facts:[
   {q:"Share of cholecystitis that is acute (S3)",a:"95%, usually gallstones",o:["50%, usually alcohol", "75%, usually infection", "25%, usually tumor"],fx:"acute share"},
   {q:"Sphincter of Oddi dysfunction causes (S6)",a:"Reflux and inflammation",o:["Pancreatic necrosis", "Variceal bleeding", "Gallbladder cancer"],fx:"SOD effect"},
-  {q:"Treatment when pain can't be managed medically (S19)",a:"Laparoscopic cholecystectomy",o:["Long-term ursodiol only", "Whipple procedure", "TIPS"],fx:"surgery indication"},
-  {q:"Medical management (S19)",a:"Rest the gut, low-fat diet, IV fluids, IV antibiotics",o:["High-fat diet to empty the gallbladder", "Oral pancreatic enzymes", "Strict bed rest only"],fx:"medical tx"}]},
+  {q:"Why jaundice, clay stools and dark urine appear (S14)",a:"Bile flow is blocked",o:["Gallbladder wall is inflamed only", "Pancreatic enzymes are activated", "Platelets are destroyed"],fx:"obstructive signs mechanism"},
+  {q:"Pain pattern that fits cholecystitis (S13)",a:"RUQ, radiating to the right scapula",o:["LUQ, radiating to the left flank", "Periumbilical, moving to the RLQ", "Mid-epigastric, boring to the back"],fx:"pain radiation pattern"}]},
 
 {id:'pi',ch:'21',tp:'b28',ic:'🛏️',title:'Pressure injury stages',src:'Ch 21 S20–25, 175–183',
  intro:'Stage by the deepest tissue you can see. Hook: 1 Red · 2 Dermis · 3 Fat · 4 Frame (bone, muscle) · U Under cover · DTI Deep bruise.',
@@ -129,10 +129,10 @@ const DRILLS=[
   {n:'Candidiasis',h:'Satellites around a red patch; white plaques in the mouth.',s:'S87',i:['Satellite lesions','Creamy white oral plaques','Fissures at mouth corners']},
   {n:'Urticaria',h:'Histamine wheals; heat makes them worse.',s:'S56, 185–186',i:['White or red edematous papules/plaques','Histamine release after allergen exposure']}],
  facts:[
-  {q:"MRSA surface disinfectant (S80)",a:"1 tablespoon bleach per quart water, mixed daily",o:["1 cup per gallon, weekly", "Undiluted, wiped dry", "1 teaspoon per gallon"],fx:"bleach mix"},
-  {q:"Tinea teaching (S85)",a:"Avoid public showers; don't share footwear",o:["Keep feet covered in damp socks", "Apply steroid cream only", "Soak feet in hot water"],fx:"tinea prevention"},
+  {q:"Furuncle look (S74)",a:"Deep, firm, red, painful 1–5 cm nodule",o:["Grouped vesicles on a red base", "Ring with central clearing", "Linear streaks of vesicles"],fx:"furuncle appearance"},
+  {q:"Folliculitis look (S72)",a:"Pustules and papules at hair follicles with erythema",o:["Satellite lesions around a red patch", "Unilateral dermatomal band", "Bright red macules starting on the trunk"],fx:"folliculitis appearance"},
   {q:"Herpes simplex type 2 classic site (S81)",a:"Genitalia",o:["Face", "Trunk dermatome", "Scalp"],fx:"HSV-2 site"},
-  {q:"Folliculitis risk factors (S72)",a:"Moisture, occlusive clothing, poor hygiene",o:["Sun exposure", "High-protein diet", "Recent vaccine"],fx:"folliculitis risk"}]},
+  {q:"Risk with an extensive drug eruption (S61)",a:"Dehydration and hypothermia",o:["Hyperthermia and fluid overload", "Hypoglycemia and seizures", "Bradycardia and hypertension"],fx:"drug eruption extensive complications"}]},
 
 {id:'sjs',ch:'21',tp:'b40',ic:'⚠️',title:'SJS / TEN: triggers + care',src:'Ch 21 S171–174 · cut-offs NCLEX standard',
  intro:'Drug-triggered blistering and sloughing. First action: STOP the drug. SJS under 10% BSA · overlap 10–30% · TEN over 30% (NCLEX standard; slide 172 differs).',
@@ -170,7 +170,7 @@ const DRX=(()=>{
   const get=()=>store.get('drills',{});
   const rec=id=>Object.assign({learn:false,rb:0,rn:0,cb:0,cn:0},get()[id]||{});
   const save=(id,o)=>{const a=get();a[id]=Object.assign(rec(id),o,{last:Date.now()});store.set('drills',a)};
-  const mastery=id=>{if(id==='burnmath'){const b=bmRec();return Math.min(100,Math.round(b.ok*5))}const r=rec(id);return Math.round((r.learn?20:0)+.3*r.rb+.5*r.cb)};
+  const mastery=id=>{if(id==='burnmath'){const b=bmRec();return Math.min(100,Math.round((BM_SCORED?b.ok:(b.seen||0))*5))}const r=rec(id);return Math.round((r.learn?20:0)+.3*r.rb+.5*r.cb)};
   const D=id=>DRILLS.find(d=>d.id===id);
   const col=(d,gi)=>PAL[gi%PAL.length];
   const allItems=d=>d.groups.flatMap((g,gi)=>g.i.map(t=>({t,gi})));
@@ -183,8 +183,8 @@ const DRX=(()=>{
     const bm=bmRec();
     return `<div class=sec-h><h2>Targeted drills</h2><p>Learn → Recall → Challenge. Short rounds, instant feedback.</p></div>
     <div class="card dr-sum"><div><b>${avg}%</b><small>overall mastery · ${ids.filter(i=>mastery(i)>=80).length} of ${ids.length} mastered</small></div>${bar(avg)}</div>
-    ${showBM?`<button class="dr-bm" onclick="location.hash='drill-burnmath'"><span class=dr-bm-ic>🔥</span><span class=dr-bm-t><b>Burn Math</b><small>Rule of nines + Parkland · random problems · worked steps · unlimited reps</small></span>
-      <span class=dr-bm-st><em>${bm.ok}</em><small>correct</small></span><span class=dr-bm-st><em>${bm.best}</em><small>best streak</small></span></button>`:''}
+    ${showBM?`<button class="dr-bm" onclick="location.hash='drill-burnmath'"><span class=dr-bm-ic>🔥</span><span class=dr-bm-t><b>Burn Math</b><small>Rule of nines + Parkland · new example every time · worked steps${BM_SCORED?' · streaks':' · reference, not scored'}</small></span>
+      ${BM_SCORED?`<span class=dr-bm-st><em>${bm.ok}</em><small>correct</small></span><span class=dr-bm-st><em>${bm.best}</em><small>best streak</small></span>`:`<span class=dr-bm-st><em>${bm.seen||0}</em><small>worked</small></span>`}</button>`:''}
     <div class=dr-grid>${ds.map(d=>{const r=rec(d.id),m=mastery(d.id);return `<button class="dr-card ch${d.ch}" onclick="location.hash='drill-${d.id}'">
       <span class=dr-top><span class="pill ${CH[d.ch].cls}">Ch ${d.ch}</span><span class=dr-ic>${d.ic}</span></span>
       <b>${esc(d.title)}</b><small>${d.groups.length} groups · ${allItems(d).length} items · ${d.facts.length} key numbers</small>
@@ -284,7 +284,10 @@ const DRX=(()=>{
   return {list,view,after,go,blur:setBlur,rv,revealAll,learned,pick,chip,next,start,cpick,mastery,rec,D,get _st(){return st}}
 })();
 
-/* ---------- BURN MATH ---------- */
+/* ---------- BURN MATH ----------
+   BM_SCORED=false (default): unscored worked-example generator (learn-mode reference). true: scored practice with inputs + streak.
+   PROGRESS.md lists burn math as a user decision; lead flips this flag once scored calc practice is confirmed. */
+var BM_SCORED=false;
 function bmRec(){return Object.assign({reps:0,ok:0,streak:0,best:0},store.get('drills',{}).burnmath||{})}
 const BM=(()=>{
   let tab='nines',P=null,checked=false,showChart=false;
@@ -312,7 +315,8 @@ const BM=(()=>{
   function view(){if(!P)newP();const b=bmRec();
     return `<div class=dr-head style="--dc:var(--c21)"><button class=btn onclick="location.hash='drills'">← Drills</button>
       <div class=dr-ht><span class="pill c21">Ch 21 · S106–108, 118–119, 147</span><h1>🔥 Burn Math</h1></div>
-      <div class=bm-stats><span><em id=bmstreak>${b.streak}</em><small>streak</small></span><span><em>${b.best}</em><small>best</small></span><span><em>${b.ok}/${b.reps}</em><small>correct</small></span></div></div>
+      ${BM_SCORED?`<div class=bm-stats><span><em id=bmstreak>${b.streak}</em><small>streak</small></span><span><em>${b.best}</em><small>best</small></span><span><em>${b.ok}/${b.reps}</em><small>correct</small></span></div>`:`<div class=bm-stats><span><em id=bmseen>${b.seen||0}</em><small>examples worked</small></span></div>`}</div>
+      ${BM_SCORED?'':`<div class=dr-intro>Worked examples (reference, not scored). Each example is new. Work it on paper, then tap <b>Show worked steps</b> to compare.</div>`}
       <div class=dr-tabs role=tablist>${[['nines','%','Rule of nines'],['park','mL','Parkland'],['both','∑','Both']].map(([k,n,l])=>`<button role=tab aria-selected=${tab===k} onclick="BM.tab('${k}')"><i>${n}</i>${l}</button>`).join('')}</div>
       <div class=bm-rules><span>Adult chart (S107): head 9 · each arm 9 · chest 9 · abdomen 9 · upper back 9 · lower back 9 · each leg front 9 / back 9 · perineum 1 · half a head or arm (front or back) = 4.5 <b class=std>Std</b></span>
       <span>Parkland (S147): 4 mL × kg × %TBSA = 24-hr total · ½ in the first 8 hr <u>from the burn</u> · ½ over the next 16 hr · lb ÷ 2.2 = kg · superficial areas not counted</span></div>
@@ -323,7 +327,9 @@ const BM=(()=>{
     const tb=P.k==='b'?`the burns below (calculate %TBSA first)`:`a ${fmt(p.T)}% TBSA partial- and full-thickness burn`;
     return `<p class=bm-stem>A client who weighs <b>${wt}</b> has ${tb}. The burn happened at <b>${hm(p.burn)}</b>; the client arrives in the ED at <b>${hm(p.arr)}</b>.${p.given?` EMS already infused <b>${fmt(p.given)} mL</b> of lactated Ringer's before arrival.`:' No fluid was given before arrival.'} The prescription is the Parkland formula.</p>${P.k==='b'?areaList(P.n):''}`}
   const areaList=n=>`<ul class=bm-areas>${n.parts.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.dep[0])}</span></li>`).join('')}</ul>`;
-  function body(){const fields=P.k==='n'?inp('bm_tb','%','Total %TBSA'):(P.k==='b'?inp('bm_tb','%','Total %TBSA'):'')+inp('bm_tot','mL','24-hr total')+inp('bm_r1','mL/hr','Rate now, to finish the first half on time')+inp('bm_r2','mL/hr','Rate for the next 16 hr');
+  function body(){if(!BM_SCORED)return `<div class="card bm-card">${scen()}
+      <div class=dr-btns><button class="btn primary" id=bmshow onclick="BM.show()">Show worked steps</button><button class=btn id=bmnext onclick="BM.next()">New example →</button></div><div id=bmres></div></div>`;
+    const fields=P.k==='n'?inp('bm_tb','%','Total %TBSA'):(P.k==='b'?inp('bm_tb','%','Total %TBSA'):'')+inp('bm_tot','mL','24-hr total')+inp('bm_r1','mL/hr','Rate now, to finish the first half on time')+inp('bm_r2','mL/hr','Rate for the next 16 hr');
     return `<div class="card bm-card">${scen()}<div class=bm-fields>${fields}</div>
       <div class=dr-btns><button class="btn primary" id=bmcheck onclick="BM.check()">Check</button><button class=btn onclick="BM.next()">${checked?'Next problem →':'Skip'}</button></div><div id=bmres></div></div>`}
   const num=id=>{const e=$('#'+id);if(!e)return NaN;const v=parseFloat(e.value.replace(/[, ]/g,''));return v};
@@ -347,10 +353,15 @@ const BM=(()=>{
       <div class=bm-check>${res.map(r=>`<span class="${r[3]?'ok':'no'}">${r[0]}: ${isNaN(r[1])?'—':fmt(r[1])} ${r[3]?'✓':`✗ → ${fmt(r[2])} ${r[4]}`}</span>`).join('')}</div>
       <div class=bm-steps><b>Worked steps</b><ol>${P.k!=='p'?nSteps(P.n):''}${P.k!=='n'?pSteps(P.p):''}</ol><small>Ch 21 S107 (chart), S147 (Parkland worked example). Rates rounded to the nearest whole mL/hr; ±1 accepted. Titrate to urine output ≥0.5 mL/kg/hr <b class=std>Std</b>.</small></div>`;
     const s=$('#bmstreak');if(s)s.textContent=b.streak;const nb=document.querySelector('#bmbody .dr-btns .btn:not(.primary)');if(nb){nb.textContent='Next problem →';nb.focus({preventScroll:true})}}
+  const SRC=`<small>Ch 21 S107 (chart), S147 (Parkland worked example). Rates rounded to the nearest whole mL/hr. Titrate to urine output ≥0.5 mL/kg/hr <b class=std>Std</b>.</small>`;
+  function ans(){const a=[];if(P.k!=='p')a.push(`%TBSA <b>${fmt(P.n.tbsa)}%</b>`);if(P.k!=='n'){const p=P.p;a.push(`24-hr total <b>${fmt(p.total)} mL</b>`,`Rate now <b>${fmt(Math.round(p.first))} mL/hr</b>`,`Next 16 hr <b>${fmt(Math.round(p.nxt))} mL/hr</b>`)}return a}
+  function show(){if(!P||checked)return;checked=true;const a=store.get('drills',{});const b=bmRec();b.seen=(b.seen||0)+1;a.burnmath=b;store.set('drills',a);
+    $('#bmres').innerHTML=`<div class=bm-check>${ans().map(x=>`<span class=ok>${x}</span>`).join('')}</div><div class=bm-steps><b>Worked steps</b><ol>${P.k!=='p'?nSteps(P.n):''}${P.k!=='n'?pSteps(P.p):''}</ol>${SRC}</div>`;
+    const e=$('#bmseen');if(e)e.textContent=b.seen;const n=$('#bmnext');if(n)n.focus({preventScroll:true})}
   function next(){newP();const e=$('#bmbody');if(e){e.innerHTML=body();const f=document.querySelector('#bmbody input');if(f&&innerWidth>760)f.focus({preventScroll:true})}}
   function setTab(t){tab=t;P=null;route()}
   function after(){}
-  return {view,after,check,next,tab:setTab,get P(){return P},solve(){return P}}
+  return {view,after,check,show,next,tab:setTab,get P(){return P},solve(){return P}}
 })();
 
 VIEWS.drills=()=>DRX.list();

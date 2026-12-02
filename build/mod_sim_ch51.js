@@ -30,7 +30,7 @@ steps:[
 ['Nausea after a few sips of broth',0,'N/V is an expected feature; it does not show duct obstruction.'],
 ['Right shoulder ache when she takes a deep breath',0,'Referred pain to the right shoulder is a typical cholecystitis pattern (S13).']]}],
 check:[
-{fmt:'mc',stem:`<p>A nurse is caring for Mr. Thibodeaux, 39, a lean distance runner who reports recurrent abdominal pain.</p><p>Which statement by the client is most consistent with cholecystitis?</p>`,
+{fmt:'mc',stem:`<p>A nurse is caring for Mr. Brisbois, 39, a lean distance runner who reports recurrent abdominal pain.</p><p>Which statement by the client is most consistent with cholecystitis?</p>`,
 o:[["“After a big plate of fries, the ache spreads up to my right shoulder blade.”",1,"Your response is correct: Mr. Thibodeaux describes RUQ pain radiating to the right scapula after a high-fat meal, the classic pattern (S13–14). Thin clients still get it, especially on very low-fat diets (S10)."],
 ["“The burning in my upper belly gets better as soon as I eat something.”",0,"Your response is incorrect: relief with food fits a duodenal ulcer <b class=std>Std</b>. His gallbladder pain would be triggered by eating."],
 ["“The pain is high on my left and bores through to my back when I lie flat.”",0,"Your response is incorrect: LUQ/mid-epigastric boring pain worse supine is acute pancreatitis (S32)."],
@@ -157,15 +157,12 @@ o:[["Bed rest until the morning of post-operative day 1",1,"Your response is cor
 ["Heating pad on low to the right shoulder as needed",0,"Your response is incorrect: heat may help CO₂ shoulder pain (S21)."],
 ["Incentive spirometer 10 times per hour while awake",0,"Your response is incorrect: supports coughing and deep breathing (S23) <b class=std>Std</b>."]],
 st:"Lap chole = up and walking.",src:"Ch 51 S21, 23"},
-{fmt:'sata',stem:`<p>A nurse is planning care for Ms. Whitfield, 50, on the evening of her laparoscopic cholecystectomy.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
-o:[["Have her cough and deep breathe once her pain is controlled and the incision is splinted",1,"Correct: this is the slide sequence (S23)."],
-["Offer an IV anti-inflammatory or opioid as prescribed for pain",1,"Correct: opioids, IV acetaminophen and/or IV anti-inflammatory (S23)."],
-["Assist her to walk in the hallway",1,"Correct: ambulation is emphasized (S21)."],
-["Teach her what post-cholecystectomy syndrome feels like before discharge",1,"Correct: teaching about PCS is part of post-op care (S23)."],
-["Keep her NPO for 48 hours to rest the gut",0,"Incorrect: NPO 24–48 hours is the acute pancreatitis rule (S39); after lap chole she resumes diet as tolerated <b class=std>Std</b>."],
-["Connect an NG tube to low continuous suction",0,"Incorrect: NG decompression is a Whipple intervention (S70), not routine after lap chole."],
-["Position her supine and flat for 6 hours",0,"Incorrect: flat positioning is for biliary colic with shock (S24)."]],
-st:"Lap chole care: pain → splint → cough/deep breathe → walk → teach PCS.",src:"Ch 51 S21–23"}]},
+{fmt:'mc',stem:`<p>Ms. Whitfield, 50, is 2 hours post laparoscopic cholecystectomy and rates her incisional pain 6/10. She says, “Opioids make me vomit; is there anything else through my IV?”</p><p>Which prescription does the nurse anticipate?</p>`,
+o:[["IV acetaminophen on a scheduled basis",1,"Your response is correct: the slide lists opioids, IV acetaminophen and/or IV anti-inflammatory for post-op pain (S23); a non-opioid IV option fits Ms. Whitfield's opioid-induced vomiting."],
+["Meperidine IM every 3 to 4 hours as needed",0,"Your response is incorrect: meperidine is an opioid, is rarely used, and IM dosing is not preferred (S82–83)."],
+["Oral ursodiol twice daily with meals",0,"Your response is incorrect: ursodiol dissolves stones long term (S19); it is not an analgesic, and her gallbladder is gone."],
+["Morphine by PCA with a basal infusion",0,"Your response is incorrect: PCA morphine is the professor's pick for acute pancreatitis pain (S82–83), and it is still an opioid."]],
+st:"Post-op lap chole analgesia: opioids, IV acetaminophen, IV anti-inflammatory.",src:"Ch 51 S23",fx:'non-opioid IV analgesic choice after lap chole'}]},
 
 /* ---------- #18 Post-cholecystectomy syndrome ---------- */
 {id:'sim-b18',tp:'b18',title:'Post-cholecystectomy syndrome: phone triage',region:'gut',
@@ -236,12 +233,12 @@ o:[["“I'll get his pain medicine and come right back.”",0,"Your response is 
 ["“Let's sit him up so he can breathe easier until they arrive.”",0,"Your response is incorrect: HOB stays flat if shock occurs (S24)."],
 ["“Pain like this is expected with gallstones; it will pass soon.”",0,"Your response is incorrect: pain with hypotension and tachycardia is not reassuring; it needs urgent action."]],
 st:"Colic + shock: assess, call RRT, STAY, flat.",src:"Ch 51 S24"},
-{fmt:'mc',stem:`<p>A nurse on a surgical unit receives report on four clients with gallbladder disease.</p><p>Which client should the nurse see first?</p>`,
-o:[["Ms. Oyelaran, RUQ pain 6/10 after lunch; HR 88/min, BP 132/80 mm Hg",0,"Your response is incorrect: Ms. Oyelaran has pain with stable vitals."],
-["Mr. Brandvold, biliary colic, pale and diaphoretic; HR 122/min, BP 92/58 mm Hg",1,"Your response is correct: Mr. Brandvold shows colic with shock cues (tachycardia, pallor, diaphoresis, low BP), which requires immediate assessment (S24)."],
-["Mrs. Teixeira, post-op lap chole, right shoulder pain 5/10",0,"Your response is incorrect: CO₂ shoulder pain is expected (S21)."],
-["Mr. Quillen, chronic cholecystitis with itching and clay-colored stools",0,"Your response is incorrect: obstruction findings need follow-up but are not unstable."]],
-st:"Unstable vitals beat pain alone.",src:"Ch 51 S21, 24"}]},
+{fmt:'mc',stem:`<p>Mr. Brandvold, 58, has biliary colic. He is pale and diaphoretic; HR 122/min, BP 90/56 mm Hg. The nurse reviews the prescriptions just entered.</p><p>Which prescription should the nurse question?</p>`,
+o:[["Elevate the head of the bed to 45 degrees for comfort",1,"Your response is correct: Mr. Brandvold has shock cues, and the slide says keep the HOB flat if shock occurs (S24)."],
+["Lactated Ringer's 1,000 mL IV bolus over 30 minutes",0,"Your response is incorrect: IV fluids are part of treatment (S19) and support his low BP."],
+["NPO until further notice",0,"Your response is incorrect: resting the gut is part of medical treatment (S19)."],
+["Morphine 2 mg IV every 2 hours as needed for pain",0,"Your response is incorrect: acute pain is the priority problem and opioids are used (S17–18) <b class=std>Std</b>."]],
+st:"Shock = flat; question any order that raises the HOB.",src:"Ch 51 S19, 24"}]},
 
 /* ---------- #20 Acute pancreatitis: S&S & home management ---------- */
 {id:'sim-b20',tp:'b20',title:'Acute pancreatitis: admit to discharge',region:'gut',
@@ -322,7 +319,7 @@ o:[["Pancreatic enzyme secretion has dropped enough that fat is not absorbed",1,
 st:"Steatorrhea + weight loss = exocrine failure.",src:"Ch 51 S48, 51"},
 {fmt:'mc',stem:`<p>A nurse is assessing Mr. Thorsen, 61, who has chronic pancreatitis with pancreatic insufficiency.</p><p>Which finding should the nurse address first?</p>`,
 o:[["Four loose, greasy stools since breakfast",0,"Your response is incorrect: steatorrhea is an expected exocrine finding (S48)."],
-["Needs to sit upright to breathe; diminished sounds at both bases",1,"Your response is correct: orthopnea and diminished sounds show respiratory compromise, a listed feature that threatens Mr. Thorsen's breathing (S44, 52)."],
+["Orthopnea with diminished breath sounds at both bases",1,"Your response is correct: orthopnea and diminished sounds show respiratory compromise, a listed feature that threatens Mr. Thorsen's breathing (S44, 52)."],
 ["Fasting glucose 164 mg/dL (74 to 106 mg/dL)",0,"Your response is incorrect: diabetes from endocrine loss is expected (S49–50) and managed, but breathing comes first."],
 ["Reports constant burning abdominal pain rated 6/10",0,"Your response is incorrect: intense, continuous burning pain is the major symptom (S44); breathing is the priority."]],
 st:"Airway/breathing before expected findings.",src:"Ch 51 S44, 48–52"}]},
@@ -399,8 +396,8 @@ st:"Every time food goes in, enzymes go in.",src:"Ch 51 S46, 55"},
 {fmt:'mc',stem:`<p>A nurse is updating the plan of care for Ms. Oduya, 57, who started pancreatic enzyme replacement this week.</p><p>Which documentation best evaluates whether the therapy is effective?</p>`,
 o:[["Daily weight on the same scale",0,"Your response is incorrect: weight helps over time, but the slide's monitoring measure is stool number and consistency (S46)."],
 ["Number and consistency of stools each day",1,"Your response is correct: the slide says record stools per day; fewer, less fatty stools mean Ms. Oduya's therapy works (S46, 55)."],
-["Serum lipase each morning",0,"Your response is incorrect: serum lipase reflects pancreatic inflammation (S33), not replacement effectiveness."],
-["Abdominal girth at the umbilicus",0,"Your response is incorrect: girth monitors ascites (S52)."]],
+["Serum lipase level drawn each morning",0,"Your response is incorrect: serum lipase reflects pancreatic inflammation (S33), not replacement effectiveness."],
+["Abdominal girth measured at the umbilicus",0,"Your response is incorrect: girth monitors ascites (S52)."]],
 st:"PERT works → stools get fewer and less fatty.",src:"Ch 51 S46, 55"}]},
 
 /* ---------- #24 Pancreatic cancer: symptoms & priorities ---------- */
@@ -475,10 +472,10 @@ o:[["“The CT is the gold standard; the ultrasound is a backup if the CT is unc
 ["“It is done to drain bile because ERCP is not possible.”",0,"Your response is incorrect: that describes PTC with a biliary drain (S66)."]],
 st:"EUS = gold standard.",src:"Ch 51 S65–66"},
 {fmt:'mc',stem:`<p>Ms. Ferraro-Quint, 70, has a 2-cm pancreatic mass on endoscopic ultrasound. Her CEA is 1.8 ng/mL (under 2.5 ng/mL, nonsmoker).</p><p>How should the nurse interpret the CEA?</p>`,
-o:[["A normal CEA rules out pancreatic cancer",0,"Your response is incorrect: CEA is elevated in most, not all, clients (S65); the EUS finding stands."],
-["CEA is elevated in most clients, so a normal value does not exclude the tumor",1,"Your response is correct: CEA may give early information but is not diagnostic alone; Ms. Ferraro-Quint's EUS is the gold standard (S65–66)."],
-["The CEA should replace the EUS as the deciding test",0,"Your response is incorrect: EUS is the gold standard (S66)."],
-["A normal CEA means the tumor has already spread",0,"Your response is incorrect: CEA level does not indicate spread; CA 19-9 tracks spread/recurrence (S65)."]],
+o:[["A normal CEA rules out pancreatic cancer in this client",0,"Your response is incorrect: CEA is elevated in most, not all, clients (S65); the EUS finding stands."],
+["CEA is high in most clients, so a normal value does not exclude cancer",1,"Your response is correct: CEA may give early information but is not diagnostic alone; Ms. Ferraro-Quint's EUS is the gold standard (S65–66)."],
+["The CEA result should replace the EUS as the deciding test",0,"Your response is incorrect: EUS is the gold standard (S66)."],
+["A normal CEA means the tumor has already spread beyond the pancreas",0,"Your response is incorrect: CEA level does not indicate spread; CA 19-9 tracks spread/recurrence (S65)."]],
 st:"Markers support; EUS decides.",src:"Ch 51 S65–66"}]},
 
 /* ---------- #26 NG tube maintenance ---------- */
@@ -552,6 +549,7 @@ o:[["Unstable diabetes",0,"Your response is incorrect: monitored with blood gluc
 ["Early hemorrhage at the anastomosis",0,"Your response is incorrect: hemorrhage shows with pulse, BP, skin color and LOC changes (S74)."]],
 st:"Fever + severe pain after Whipple = abscess.",src:"Ch 51 S74"}]}
 ];
-S51.forEach(m=>m.check.forEach((q,i)=>{q.id=m.id+'-c'+(i+1);q.tp=m.tp}));
-SIM.push(...S51);XQ.push(...S51.flatMap(m=>m.check));
+const FX51={"sim-b14-c1": "pain pattern that distinguishes cholecystitis from look-alikes", "sim-b14-c2": "Blumberg sign = rebound tenderness", "sim-b15-c1": "steatorrhea mechanism in biliary obstruction (no bile)", "sim-b15-c2": "client statements: obstruction vs uncomplicated chronic disease", "sim-b16-c1": "bile leak at the insertion site", "sim-b16-c2": "flush technique: no aspiration", "sim-b17-c2": "non-opioid IV analgesic choice after lap chole", "sim-b17-c1": "question bed-rest order (ambulate)", "sim-b18-c1": "identify PCS among post-op reports", "sim-b18-c2": "PCS definition: timing + GI symptoms", "sim-b19-c1": "stay with client during colic with shock", "sim-b19-c2": "question HOB elevation in colic shock", "sim-b20-c1": "home drinks: no caffeine/alcohol", "sim-b20-c2": "expected vs urgent day-2 findings (RR, oliguria)", "sim-b21-c1": "exocrine loss → steatorrhea + weight loss", "sim-b21-c2": "respiratory compromise as priority in chronic pancreatitis", "sim-b22-c1": "discordant amylase/lipase: read both", "sim-b22-c2": "enzyme/WBC/glucose trends", "sim-b23-c1": "enzymes with snacks too", "sim-b23-c2": "stool count/consistency evaluates PERT", "sim-b24-c1": "new diabetes + back pain as cancer cue", "sim-b24-c2": "priority assessments (VTE, glucose, obstruction)", "sim-b25-c1": "EUS is gold standard vs CT", "sim-b25-c2": "normal CEA does not exclude cancer", "sim-b26-c1": "signs of a functioning NG", "sim-b26-c2": "allowed suction settings", "sim-b27-c1": "wound infection signs after Whipple", "sim-b27-c2": "fever + severe pain = intra-abdominal abscess"};
+S51.forEach(m=>m.check.forEach((q,i)=>{q.id=m.id+'-c'+(i+1);q.tp=m.tp;q.fx=q.fx||FX51[q.id]}));
+SIM.push(...S51);
 }
