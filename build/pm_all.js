@@ -47,7 +47,7 @@ stem:`<p>Ms. Lowell fell at home yesterday. She now has severe left groin pain a
 o:[["Tenofovir causes bone loss, raising fracture risk",1,"Tenofovir causes bone demineralization; fall and fracture prevention is its signature teaching."],["Tenofovir causes bradycardia that leads to falls",0,"Bradycardia is the ledipasvir/sofosbuvir + amiodarone interaction."],["Chronic hepatitis B directly causes osteoporosis",0,"Not stated on the slides."],["Tenofovir lowers blood glucose, causing falls",0,"Not a listed effect."]],
 st:"Link the injury to the drug's known adverse effect.",src:"Ch 50 S76"},
 {id:'pm50-12',tp:'b12',fmt:'mc',mon:{who:'Four liver clients',dx:'Charge nurse assignment',hr:'—',bp:'—',spo2:'—',rr:'—',t:'—'},
-stem:`<p>The charge nurse receives report on four clients.</p><p>Which client should be seen first?</p>`,
+stem:`<p>The charge nurse on a liver unit hears report on clients with ascites, cirrhosis, hepatitis A and fatty liver disease.</p><p>Which client should be seen first?</p>`,
 o:[["Tense ascites; RR 34 and shallow; SpO₂ 86%",1,"Breathing is failing from ascites pressure (the professor's hepatopulmonary definition). Breathing comes first."],["Cirrhosis; jaundice and itching unchanged",0,"Expected, stable findings."],["Acute hepatitis A; nauseated, ate half",0,"Stable; manage with small frequent meals."],["NAFLD; ALT 64 U/L, waiting for dietitian",0,"Stable and non-urgent."]],
 st:"Unstable breathing beats chronic, expected findings.",src:"Ch 50 S26, S40, S97–98"},
 

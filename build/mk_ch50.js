@@ -19,7 +19,7 @@ o:[["\"I should get the hepatitis A and B vaccines.\"",1,"Any chronic liver dise
 ["\"Hepatitis C is the leading cause of cirrhosis in the U.S.\"",1,"Slide 7: HCV is the leading cause of cirrhosis and liver cancer in the U.S. — the reason follow-up matters."]],
 st:"Separate bloodborne from fecal-oral routes before you choose.",src:"Ch 50 S7, S60–61, S65"},
 
-{id:'mk50-03',tp:'b3',fmt:'mc',stem:`<p>A nurse receives report on four clients with end-stage liver disease.</p><p>Which client should the nurse see <b>first</b>?</p>`,
+{id:'mk50-03',tp:'b3',fmt:'mc',stem:`<p>Mr. Abbey, Ms. Biel, Mr. Cho and Ms. Dahl all have end-stage liver disease and are on the day assignment.</p><p>Which client should the nurse see <b>first</b>?</p>`,
 o:[["Mr. Abbey, whose gums began bleeding while brushing and whose HR rose from 88 to 116/min",1,"New bleeding plus a rising heart rate signals active blood loss. Reduced clotting factors and low platelets make bleeding in ESLD dangerous; tachycardia is early compensation for hypovolemia."],
 ["Ms. Biel, who has new spider angiomas on her shoulders and upper chest",0,"Spider angiomas are an expected late-stage finding and aren't unstable."],
 ["Mr. Cho, whose ascites makes him walk with a wide, slow gait",0,"Ascites affecting walking is expected; he needs fall precautions, not first assessment."],
@@ -29,7 +29,7 @@ st:"Expected chronic findings wait; new bleeding with a changing vital sign does
 {id:'mk50-04',tp:'b4',fmt:'mc',stem:`<p>Mr. Lorne, 64, has cirrhosis and stage I hepatic encephalopathy: he sleeps poorly and is irritable but oriented ×4 without asterixis.</p><p>Which nursing assessment will best detect subtle worsening from shift to shift?</p>`,
 o:[["Compare a short handwriting sample each shift",1,"<b class=std>Std</b> Handwriting deteriorates early and gives an objective record that tracks progression before disorientation or asterixis appears."],["Check for asterixis only",0,"Asterixis appears at stage II; it misses stage I changes."],["Draw a serum ammonia level every shift",0,"<b class=std>Std</b> Ammonia is a lab value, not a nursing assessment, and correlates imperfectly with symptoms."],["Ask whether he feels more confused",0,"Self-report is unreliable as cognition declines."]],
 st:"Choose the assessment sensitive at the stage the client is in.",src:"Ch 50 S18–20 (Std)"},
-{id:'mk50-05',tp:'b4',fmt:'mx',stem:`<p>A nurse is reviewing Ms. Quill's day. She is 58 and has cirrhosis with stage II hepatic encephalopathy.</p><p>For each finding, specify whether it can worsen her encephalopathy.</p>`,
+{id:'mk50-05',tp:'b4',fmt:'mx',stem:`<p>Ms. Quill, 58, has cirrhosis with stage II hepatic encephalopathy. Her daughter asks what today's events mean.</p><p>For each event, specify whether it can worsen her encephalopathy.</p>`,
 cols:['Can worsen HE','Not expected to worsen HE'],rowHead:'Finding',
 rows:[["Her visitor brought her a bean and lentil salad",0,"Legumes are high protein; the professor's tray item to remove."],
 ["Urinalysis shows a new urinary tract infection",0,"Infection is a listed precipitant."],
@@ -65,7 +65,7 @@ a:[["Prepare to give a prescribed diuretic",1,"Slide treatment for increased PA 
 m:[["Lung sounds and work of breathing",1,"Tracks pulmonary congestion."],["Daily weight and I&O",1,"Tracks diuretic response."],["Serum amylase",0,"Unrelated."],["Stool for occult blood",0,"Not his problem now."],["Pupil size",0,"Not relevant."]],
 st:"After TIPS, think right-heart overload and encephalopathy; use the data to pick which.",src:"Ch 50 S47–48"},
 
-{id:'mk50-10',tp:'b8',fmt:'mx',stem:`<p>A hepatology nurse is reviewing four new clients with cirrhosis.</p><p>For each history, specify the most likely type or cause.</p>`,
+{id:'mk50-10',tp:'b8',fmt:'mx',stem:`<p>Four people newly diagnosed with cirrhosis give their histories at intake.</p><p>For each history, specify the most likely type or cause.</p>`,
 cols:['NAFLD-related','Laennec\'s (alcohol)','Postnecrotic (viral)','Biliary'],rowHead:'History',
 rows:[["BMI 38, type 2 diabetes, metabolic syndrome; drinks one glass of wine a month",0,"Fat storage unrelated to alcohol, driven by obesity, DM and metabolic syndrome."],
 ["Six beers nightly for 20 years",1,"Laennec's cirrhosis = chronic alcohol."],

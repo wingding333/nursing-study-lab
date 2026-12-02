@@ -42,7 +42,7 @@ a:[["Give 100% oxygen by non-rebreather",1,"<b class=std>Std</b> High-flow oxyge
 m:[["Repeat COHb level",1,"Tracks clearance."],["Mental status and neuro checks",1,"Worsening confusion means worsening hypoxia."],["Abdominal girth",0,"Unrelated."],["Hourly blood glucose",0,"Not indicated."],["Wound exudate",0,"No wound."]],
 st:"Classify by COHb, then treat with oxygen, not SpO₂.",src:"Ch 21 S135–140 (Std)"},
 
-{id:'mk21-11',tp:'b38',fmt:'num',stem:`<p>Mr. Aragon weighs 90 kg and has a 25% TBSA burn that occurred at <b>0600</b>. He arrives at <b>0900</b> having received 1,000 mL of IV fluid.</p><p>Using the Parkland formula, at what rate (mL/hr) should fluid infuse for the remainder of the first 8 hours?</p>`,
+{id:'mk21-11',tp:'b38',fmt:'num',stem:`<p>Mr. Aragon weighs 90 kg and has a 25% TBSA burn that occurred at <b>0600</b>. Paramedics gave 1,000 mL of IV fluid before he reached the burn center at <b>0900</b>.</p><p>Using the Parkland formula, what hourly rate (mL/hr) delivers the rest of the first-half volume by <b>1400</b>?</p>`,
 ans:700,tol:0,unit:'mL/hr',hint:'Enter a whole number.',
 steps:`<ol><li>4 × 90 × 25 = 9,000 mL/24 hr</li><li>First half = 4,500 mL due by 1400 (8 hr after the burn)</li><li>Already given 1,000 mL → 3,500 mL remain</li><li>1400 − 0900 = 5 hours left</li><li>3,500 ÷ 5 = <b>700 mL/hr</b></li></ol>`,
 st:"The clock starts at the burn; subtract what's already in.",src:"Ch 21 S147"},

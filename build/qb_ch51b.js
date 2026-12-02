@@ -128,10 +128,10 @@ o:[["Check connections and placement, then flush per order and check return",1,"
 ["Clamp the tube for an hour and give the PRN antiemetic",0,"Clamping worsens distention."]],
 st:"No output plus distention: troubleshoot patency first.",src:"Ch 51 S70–71"},
 
-{id:'qb51-38',tp:'b26',fmt:'sata',
-stem:`<p>Ms. Petrović, 63, has an NG tube for gastric decompression after pancreatic surgery.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
-o:[["Keep the head of the bed at 30° or higher",1,"The slide: at least 30°, and ignore the picture with the HOB flat."],["Measure and record NG output",1,"Output is measured; she may need fluid replacement based on it."],["Check aspirate pH to confirm gastric placement",1,"The slide lists checking pH."],["Secure the tube to the client",1,"Keep it attached and secured."],["Use low continuous or high intermittent suction",1,"These are the slide's suction settings."],["Keep her flat to reduce suture tension",0,"Semi-Fowler's reduces tension and supports lung expansion."],["Replace NG losses only if output exceeds 2 L",0,"Replacement is based on measured output and the provider's order, not a fixed 2 L threshold."]],
-st:"NG care: position, patency, placement, output, secure.",src:"Ch 51 S70–71"},
+{id:'qb51-38',tp:'b26',fmt:'sata',fx:'NG comfort and skin care: nares pressure, oral care, tape without moving the tube, no free ice chips',
+stem:`<p>Ms. Petrović, 63, is on day 4 after pancreatic surgery. Her NG tube is draining well to low continuous suction. She says her nose is sore and her mouth feels dry.</p><p>Which comfort and skin-care measures should the nurse include? <b>Select all that apply.</b></p>`,
+o:[["Inspect the nostril under the tube for redness or breakdown",1,"The tube presses on the nares. Check the skin each shift for a pressure injury."],["Give oral care and moisten the lips often",1,"Mouth breathing and NPO status dry the mucosa. Frequent oral care keeps it intact."],["Retape the tube when the tape loosens, keeping the marking at the nostril",1,"Keeping the tube secured is part of NG maintenance. Check that the depth mark has not moved."],["Anchor the tube so it does not pull up against the nostril",1,"Tension on the tube causes nares pressure injury and can move it."],["Offer ice chips as often as she wants",0,"Ice chips melt into water that is suctioned out with gastric electrolytes. Give them only as prescribed."],["Pull the tube back 2 cm to ease nasal pressure",0,"Never change the tube's depth without an order. It may leave the stomach."]],
+st:"NG comfort SATA: protect the nares and mouth, keep the tube secured at its mark, and never change its depth.",src:"Ch 51 S70–71"},
 
 {id:'qb51-39',tp:'b26',fmt:'mc',
 stem:`<p>The NG tube of Mr. Kowalski, 72, post-Whipple day 2, appears to have pulled out about 8 cm.</p><p>Which action should the nurse take?</p>`,

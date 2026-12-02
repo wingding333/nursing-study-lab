@@ -61,7 +61,7 @@ st:"Before contrast, check the kidneys.",src:"Ch 51 S33, S35 (Std)"},
 o:[["Explain that most enzymes are pork-derived; involve the provider",1,"<b class=std>Std (ATI)</b> Pancrelipase is usually pork-derived; he needs this to make an informed decision with his provider."],["Give the capsules without mentioning where they come from",0,"Withholds information relevant to his beliefs."],["Tell him to stop taking it until he sees the provider",0,"PERT prevents malnutrition; the provider decides."],["Open the capsules into applesauce so he can't see them",0,"Don't crush or open delayed-release capsules."]],
 st:"Respect beliefs with accurate information.",src:"Ch 51 S45, S55 (Std)"},
 
-{id:'mk51-12',tp:'b24',fmt:'mc',stem:`<p>A nurse is reviewing four clients at an occupational health clinic.</p><p>Which client has the greatest risk for pancreatic cancer?</p>`,
+{id:'mk51-12',tp:'b24',fmt:'mc',stem:`<p>An occupational health nurse screens four factory workers during annual physicals.</p><p>Whose history carries the greatest pancreatic cancer risk?</p>`,
 o:[["A 68-year-old aluminum smelter who smokes",1,"Age over 65, smoking and occupational metal exposure are all listed risk factors."],["A 40-year-old office worker with a BMI of 24",0,"No listed risk factors."],["A 55-year-old nonsmoker who had hepatitis A",0,"Hepatitis A isn't listed."],["A 30-year-old with occasional heartburn",0,"Not a listed risk."]],
 st:"Stack the risk factors.",src:"Ch 51 S61"},
 
@@ -73,7 +73,7 @@ st:"CA 19-9 = monitoring and surveillance.",src:"Ch 51 S65"},
 o:[["Metabolic alkalosis from loss of gastric acid",1,"<b class=std>Std</b> Losing HCl through the NG drops chloride and potassium and raises pH; replace fluid based on output."],["Metabolic acidosis from intestinal losses",0,"pH is high."],["Respiratory alkalosis from pain and anxiety",0,"Labs show a metabolic, chloride-loss pattern."],["Expected post-op labs that need no action",0,"Hypokalemia needs correction."]],
 st:"Gastric losses → alkalosis + low K⁺/Cl⁻.",src:"Ch 51 S71 (Std)"},
 
-{id:'mk51-15',tp:'b27',fmt:'mc',stem:`<p>A nurse is caring for four clients after Whipple procedures.</p><p>Which client should the nurse see <b>first</b>?</p>`,
+{id:'mk51-15',tp:'b27',fmt:'mc',stem:`<p>Four clients on the surgical oncology unit are 2 to 6 days past Whipple procedures.</p><p>Which client should the nurse see <b>first</b>?</p>`,
 o:[["Day 6: temperature 38.9 °C (102 °F) and new severe abdominal pain",1,"Fever plus severe pain is the slide's cue for intra-abdominal abscess; peak leak window is days 7–10."],["Day 2: blood glucose 198 mg/dL (74 to 106 mg/dL)",0,"Unstable diabetes is expected; monitor and treat per protocol."],["Day 3: 40 mL of serosanguineous drain output this shift",0,"Serosanguineous drainage is expected."],["Day 4: incisional pain 4/10 after walking",0,"Expected post-op pain."]],
 st:"Expected findings wait; fever + severe pain doesn't.",src:"Ch 51 S70, S72–74"}
 );
