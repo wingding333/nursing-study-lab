@@ -22,6 +22,9 @@ Live artifact: https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1 (slug e49dcf53-
 - Sub-agents commit + push their own files when done (`git pull --rebase --autostash` first).
 - Parallelism (Lia, 12/2, critical): keep as many background agents running as there are independent work streams, to finish ASAP.
   Split by file ownership (no two agents edit the same file); lead integrates, rebuilds dist, regresses, publishes.
+- CRITICAL (Lia, 12/2): when resuming work, launch AS MANY agents as possible to finish quickly. Make agents live immediately
+  on resume (don't just plan them). Make sure completed work is PUBLISHED before the usage limit is hit — publish early and
+  often rather than batching to the end. ALWAYS resume work automatically when the usage limit resets.
 
 ## Questions
 - When requirements are ambiguous, ask brief, targeted questions (one AskUserQuestion call, ≤4) instead of assuming or over-explaining; keep working on other parts meanwhile.
