@@ -20,6 +20,8 @@ Live artifact: https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1 (slug e49dcf53-
   prompt says: attach + clone wingding333/nursing-study-lab, read CLAUDE.md and newest plans/handoffs file, continue.
   Delete it (delete_trigger) if the work finishes first. When a limit stops work, the trigger restarts it.
 - Sub-agents commit + push their own files when done (`git pull --rebase --autostash` first).
+- Parallelism (Lia, 12/2, critical): keep as many background agents running as there are independent work streams, to finish ASAP.
+  Split by file ownership (no two agents edit the same file); lead integrates, rebuilds dist, regresses, publishes.
 
 ## Questions
 - When requirements are ambiguous, ask brief, targeted questions (one AskUserQuestion call, ≤4) instead of assuming or over-explaining; keep working on other parts meanwhile.
