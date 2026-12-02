@@ -1,0 +1,89 @@
+/* ---------- Triage / priority game ---------- */
+.tri-intro .tri-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:26px 26px 22px;background:var(--grad-soft);border:1px solid var(--line)}
+.tri-hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.18),transparent 70%);pointer-events:none}
+.tri-eye{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pop)}
+.tri-hero h2{font-size:28px;margin:4px 0 6px}.tri-hero p{color:var(--ink2);margin:0 0 14px;max-width:620px}
+.tri-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tri-kinds span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink2)}
+.tri-kinds span:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k)}.tri-kinds b{color:var(--ink)}
+.tri-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.tri-best{color:var(--muted);font-size:14px}.tri-best b{color:var(--ink)}
+.btn.big{min-height:46px;padding:0 20px;font-size:15px}
+
+.tri-board{display:flex;flex-direction:column;gap:12px}
+.tri-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 12px;box-shadow:var(--sh-2)}
+.tri-unit{flex:1;min-width:0}.tri-unit small,.tri-stat small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700}
+.tri-unit b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tri-stat{text-align:center;min-width:54px}.tri-stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.tri-clock{position:relative;width:44px;height:44px;flex:none}.tri-clock svg{width:44px;height:44px;transform:rotate(-90deg)}
+.tri-clock circle{fill:none;stroke-width:4}.tri-clock .trk{stroke:var(--surface3)}.tri-clock .val{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.tri-clock b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.tri-board.low .tri-clock .val{stroke:var(--crit)}.tri-board.low .tri-clock b{color:var(--crit)}
+.tri-pause{min-width:42px;justify-content:center;padding:0 10px}
+.tri-board.paused .tri-card{filter:blur(7px);pointer-events:none;user-select:none}
+.tri-board.paused .tri-bar:after{content:"Paused";position:absolute;left:50%;top:calc(100% + 40px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;font-weight:700;z-index:6}
+.tri-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.tri-dots i{width:12px;height:12px;border-radius:50%;background:var(--surface3);border:2px solid var(--c);transition:transform .2s}
+.tri-dots i.hit{background:var(--ok);border-color:var(--ok)}.tri-dots i.miss{background:var(--crit);border-color:var(--crit)}
+.tri-dots i.cur{transform:scale(1.35);background:var(--c);animation:triPulse 1.2s ease-in-out infinite}
+@keyframes triPulse{50%{box-shadow:0 0 0 5px var(--accent-weak)}}
+
+.tri-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--sh-1);animation:triIn .25s var(--ease)}
+@keyframes triIn{from{opacity:0;transform:translateY(6px)}}
+.tri-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tri-kind{display:inline-block;background:var(--k);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tri-stem p{margin:0 0 6px}.tri-how{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.tri-pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tri-pt{position:relative;text-align:left;display:flex;flex-direction:column;gap:3px;background:var(--surface2);border:2px solid var(--line);border-radius:var(--r-lg);padding:12px 12px 12px 14px;min-height:120px;transition:border-color .15s,transform .1s,background .15s}
+.tri-pt:hover{border-color:var(--line-strong)}.tri-pt:active{transform:scale(.99)}
+.tri-pt.on{border-color:var(--accent);background:var(--accent-weak)}
+.tri-rm{font:700 12px var(--mono);color:var(--muted);letter-spacing:.04em}.tri-rm:before{content:"ROOM "}
+.tri-pt b{font-size:15px}.tri-pt small{color:var(--muted);font-size:12.5px}
+.tri-vs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.tri-vs em{font-style:normal;font:600 11.5px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.tri-note{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.tri-ord{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:transparent;border:2px dashed var(--line-strong);color:var(--accent)}
+.tri-pt.on .tri-ord{background:var(--accent);border:0;color:var(--on-accent)}
+.tri-pt.right{border-color:var(--ok);background:var(--ok-bg)}.tri-pt.wrong{border-color:var(--crit);background:var(--crit-bg)}.tri-pt.dim{opacity:.75}
+.tri-key{align-self:flex-start;margin-top:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong)}
+.tri-pt.right .tri-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+.tri-del{display:flex;flex-direction:column;gap:8px}
+.tri-row{display:flex;align-items:center;gap:12px;background:var(--surface2);border:2px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.tri-row>span{flex:1;min-width:0;font-size:14px}
+.tri-seg{display:flex;flex:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:3px;gap:3px}
+.tri-seg button{border:0;background:transparent;border-radius:7px;min-width:52px;min-height:38px;font-weight:700;font-size:13px;color:var(--muted)}
+.tri-seg button.on{background:var(--accent);color:var(--on-accent)}
+.tri-row.right{border-color:var(--ok)}.tri-row.wrong{border-color:var(--crit)}
+.tri-row.wrong .tri-seg button.on{background:var(--crit);color:#fff}.tri-row .tri-seg button.key{box-shadow:inset 0 0 0 2px var(--ok);color:var(--ok)}
+.tri-row.right .tri-seg button.on{background:var(--ok);color:#fff}
+
+.tri-acts{display:flex;flex-direction:column;gap:8px}
+.tri-act{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:52px;font-size:14.5px}
+.tri-let{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--surface);border:1px solid var(--line-strong)}
+.tri-act.on{border-color:var(--accent);background:var(--accent-weak)}.tri-act.on .tri-let{background:var(--accent);color:var(--on-accent);border:0}
+.tri-act.right{border-color:var(--ok);background:var(--ok-bg)}.tri-act.wrong{border-color:var(--crit);background:var(--crit-bg)}.tri-act.dim{opacity:.7}
+
+.tri-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.tri-verdict{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding:12px 16px;border-radius:var(--r-lg);font-size:15px;animation:triPop .35s var(--ease)}
+.tri-verdict.ok{background:var(--ok-bg);color:var(--ok)}.tri-verdict.no{background:var(--crit-bg);color:var(--crit)}.tri-verdict b{font-size:18px}
+@keyframes triPop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.02)}}
+.tri-rats{margin-top:10px}.tri-yr{color:var(--muted);font-weight:500}.tri-tally{margin:6px 0;font-weight:600}
+.tri-next{display:flex;justify-content:flex-end;margin-top:12px}
+
+.tri-end{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:24px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.tri-big{font-size:56px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tri-big small{display:block;font-size:13px;font-weight:600;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:4px}
+.tri-endstats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tri-endstats span{background:var(--surface2);border-radius:var(--r);padding:8px 14px;font-size:12px;color:var(--muted);min-width:110px}.tri-endstats b{display:block;font-size:20px;color:var(--ink)}
+.tri-endbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tri-mh{text-align:left;margin-top:6px}.tri-clean{color:var(--ok);font-weight:600}
+.tri-miss{text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r);padding:10px 14px;background:var(--surface2)}
+.tri-miss summary{cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:flex-start}.tri-miss summary .tri-kind{flex:none;margin-top:1px}
+.tri-miss ul{margin:10px 0;padding-left:18px;font-size:14px}.tri-miss li{margin-bottom:6px}
+
+@media (max-width:760px){
+ .tri-hero{padding:20px 16px}.tri-hero h2{font-size:23px}
+ .tri-pts{grid-template-columns:1fr}.tri-pt{min-height:0}
+ .tri-bar{gap:6px;padding:6px 8px}.tri-stat{min-width:44px}.tri-stat b{font-size:16px}.tri-unit b{font-size:12.5px}
+ .tri-card{padding:14px 12px}
+ .tri-row{flex-direction:column;align-items:stretch;gap:8px}.tri-seg{align-self:stretch}.tri-seg button{flex:1}
+ .tri-big{font-size:46px}.tri-miss summary{flex-direction:column;gap:6px}}
