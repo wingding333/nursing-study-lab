@@ -1008,6 +1008,72 @@ nav.rail .instbtn{margin:10px 12px 14px;width:calc(100% - 24px);justify-content:
   .bsim-tog span:after,.bsim-tog span{transition:none}
 }
 
+/* ===== Learn mode (guided six-step Parkland stepper) ===== */
+.bl-tabs{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.bl-tabs button{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:700 14.5px var(--body);color:var(--ink);cursor:pointer;text-align:left}
+.bl-tabs button small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.bl-tabs button.on{border-color:var(--c21);background:var(--c21-bg);box-shadow:inset 0 -3px 0 var(--c21)}
+.bl-tabs button:focus-visible,.bl-modes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bl-root{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.bl-modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bl-modes button:not(.btn){background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font:650 13.5px var(--body);color:var(--ink);cursor:pointer}
+.bl-modes button.on{background:var(--c21);border-color:var(--c21);color:#fff}
+.bl-modes .btn{margin-left:auto}
+.bl-pt-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bl-pt-b{display:grid;grid-template-columns:minmax(240px,400px) 1fr;gap:16px;align-items:center}
+.bl-pt-b .bsim-body{max-width:400px}
+.bsim-pct.sm{font-size:7.5px}
+.bsim-zone.ro{cursor:default}.bsim-zone.ro:hover{stroke-width:1.2;stroke:var(--line-strong);fill-opacity:inherit!important}
+.bl-facts,.bl-regs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.bl-facts li{background:var(--surface2);border-radius:8px;padding:5px 10px}
+.bl-reg-h{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.bl-regs li{font-size:12.5px;color:var(--ink2);border-left:3px solid var(--c21);padding:2px 8px}
+.bl-regs li.sup{border-left-color:var(--warn);opacity:.85}
+.bl-regs i{font-style:normal;color:var(--warn);font-weight:600}
+.bl-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.bl-sp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:11px;color:var(--muted);position:relative}
+.bl-sp span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface3);font-weight:800;font-size:13px;color:var(--ink2)}
+.bl-sp em{font-style:normal;line-height:1.2}
+.bl-sp.done span{background:var(--ok);color:#fff}
+.bl-sp.cur span{background:var(--c21);color:#fff;box-shadow:0 0 0 4px var(--c21-bg)}
+.bl-sp.cur em{color:var(--ink);font-weight:700}
+.bl-step{display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--c21)}
+.bl-sh{display:flex;align-items:center;gap:10px}.bl-sh h3{margin:0;font-size:17px}
+.bl-num{width:30px;height:30px;border-radius:50%;background:var(--c21);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.bl-why{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.bl-formula{background:var(--surface2);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.bl-formula code{font-family:var(--mono)}
+.bl-fields{display:flex;flex-wrap:wrap;gap:14px}
+.bl-f{display:flex;flex-direction:column;gap:5px;font-size:13px;min-width:200px;flex:1}
+.bl-fl{font-weight:650;color:var(--ink)}
+.bl-ff{font-size:13px;line-height:1.45}
+.bl-tick{color:var(--ok);font-weight:700}
+.bl-x{display:block;background:var(--crit-bg);border-left:4px solid var(--crit);border-radius:8px;padding:7px 10px;color:var(--ink)}
+.bl-choice{display:flex;gap:6px;flex-wrap:wrap}
+.bl-cb{border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font:650 13.5px var(--body);cursor:pointer}
+.bl-cb.on{border-color:var(--c21);background:var(--c21-bg)}
+.bl-cb:disabled,.bl-in:disabled{opacity:.7;cursor:default}
+.bl-ok{background:var(--ok-bg);border-left:4px solid var(--ok);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.55}
+.bl-ok p{margin:4px 0 0;font-family:var(--mono);font-size:12.8px}
+.bl-no{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:8px;padding:9px 12px;font-size:13.5px}
+.bl-act{display:flex;gap:8px;flex-wrap:wrap}
+.bl-sum h3{margin:0 0 8px}
+.bl-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+.bl-tab td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.bl-tab td:first-child{width:32%}
+.bl-score{font-size:15px;margin:10px 0}
+.bl-callout{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.55}
+@media(max-width:760px){
+  .bl-pt-b{grid-template-columns:1fr}
+  .bl-steps{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+  .bl-sp em{font-size:9.5px;word-break:break-word}
+  .bl-sp span{width:24px;height:24px;font-size:12px}
+  .bl-f{min-width:0;flex-basis:100%}
+  .bl-act .btn,.bl-modes .btn{flex:1;justify-content:center}
+  .bl-tabs button{min-width:0}
+  .bl-modes .btn{margin-left:0}
+}
+
 /* ---------- Cram sheet / Night-before / Redo missed ---------- */
 #cram{display:flex;flex-direction:column;gap:14px;min-width:0}
 .crbar{position:sticky;top:0;z-index:6;margin:0;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -1367,6 +1433,42 @@ table.crt td.crk{font-weight:600}
 .xm-you span{background:var(--crit-bg);color:var(--crit)}.xm-ans span{background:var(--ok-bg);color:var(--ok)}
 .xm-mi p{margin:0;color:var(--ink2);font-size:14px}.xm-mi small{color:var(--muted)}
 
+/* ===== Home "More ways to study": glass squircle app icons + opaque bubble-field footer (home2.js wayDecorate) =====
+   Footer field sits behind the grid on an opaque panel; labels get a near-opaque pill so contrast never depends on the bubbles. */
+.b-ways{--wy-bg:#FFFFFF;--wy-bg2:#F3F4FF;--wy-edge:var(--line);--wy-pill:rgba(255,255,255,.74);position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid var(--wy-edge);padding:18px 14px 16px;background:linear-gradient(180deg,var(--wy-bg) 0%,var(--wy-bg) 38%,var(--wy-bg2) 100%);box-shadow:var(--sh-2)}
+:root[data-theme=dark] .b-ways{--wy-bg:#14112A;--wy-bg2:#1C1740;--wy-edge:rgba(255,255,255,.08);--wy-pill:rgba(20,17,42,.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b-ways{--wy-bg:#14112A;--wy-bg2:#1C1740;--wy-edge:rgba(255,255,255,.08);--wy-pill:rgba(20,17,42,.9)}}
+.b-ways>.b-h,.b-ways>.ways{position:relative;z-index:1}
+.b-ways .b-h h2{padding-left:4px}
+.wy-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;-webkit-mask-image:linear-gradient(to bottom,transparent 22%,#000 78%);mask-image:linear-gradient(to bottom,transparent 22%,#000 78%)}
+.wy-orb{position:absolute;bottom:-34%;left:var(--x);width:46%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 68%);opacity:.34;filter:blur(18px);animation:wy-orb 14s ease-in-out infinite alternate;text-decoration:none}
+.wy-orb:nth-child(2){animation-delay:-5s}.wy-orb:nth-child(3){animation-delay:-9s}
+.wy-field b{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(120,120,255,.38);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.14),rgba(236,72,153,.1));box-shadow:inset 0 -3px 6px rgba(99,102,241,.14);opacity:0;animation:wy-rise var(--d) linear var(--dl) infinite}
+:root[data-theme=dark] .wy-field b{border-color:rgba(255,255,255,.28);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.2),rgba(236,72,153,.14))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wy-field b{border-color:rgba(255,255,255,.28);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.2),rgba(236,72,153,.14))}}
+@keyframes wy-rise{0%{transform:translate3d(0,0,0) scale(.8);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translate3d(calc(var(--s)*.6),-230px,0) scale(1.1);opacity:0}}
+@keyframes wy-orb{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+/* tiles */
+.b-ways .way{padding:6px 2px;border-radius:18px;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.b-ways .way span{background:var(--wy-pill);color:var(--ink);padding:2px 8px;border-radius:999px;line-height:1.35}
+.b-ways .way i{position:relative;overflow:hidden;width:64px;height:64px;border-radius:22.5%;font-size:0;color:#fff;border:1px solid rgba(255,255,255,.34);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 46%,color-mix(in srgb,var(--c) 74%,#000) 100%);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -10px 16px color-mix(in srgb,var(--c) 55%,#000 45%),inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000 30%),0 1px 2px rgba(15,23,42,.25),0 10px 20px -6px color-mix(in srgb,var(--c) 62%,transparent);
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+@supports (corner-shape:squircle){.b-ways .way i{border-radius:34%;corner-shape:squircle}}
+.b-ways .way i::before{content:"";position:absolute;inset:0 0 46% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none}
+.b-ways .way i::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:translateX(0) rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;pointer-events:none}
+.b-ways .way i svg{position:relative;z-index:1;width:30px;height:30px;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.28))}
+.b-ways .way:hover i,.b-ways .way:focus-visible i{transform:translateY(-4px) scale(1.04);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -10px 16px color-mix(in srgb,var(--c) 55%,#000 45%),inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000 30%),0 1px 2px rgba(15,23,42,.25),0 16px 26px -8px color-mix(in srgb,var(--c) 75%,transparent)}
+.b-ways .way:hover i::after,.b-ways .way:focus-visible i::after{animation:wy-sheen .7s ease-out 1}
+.b-ways .way:active i{transform:translateY(0) scale(.93);transition-duration:.08s}
+.b-ways .way:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes wy-sheen{from{opacity:1;transform:translateX(0) rotate(18deg)}to{opacity:1;transform:translateX(420%) rotate(18deg)}}
+@media (max-width:760px){.b-ways{padding:14px 8px 12px;border-radius:20px}.b-ways .way i{width:58px;height:58px}.b-ways .way i svg{width:27px;height:27px}}
+html.calm .wy-field b,html.calm .wy-orb{animation:none}html.calm .wy-field b{opacity:.35;bottom:auto;top:calc(40% + var(--x)/3)}
+html.calm .b-ways .way,html.calm .b-ways .way i{transition:none}html.calm .b-ways .way:hover i::after{animation:none}
+@media (prefers-reduced-motion:reduce){.wy-field b,.wy-orb{animation:none}.wy-field b{opacity:.35;bottom:auto;top:calc(40% + var(--x)/3)}.b-ways .way,.b-ways .way i{transition:none}.b-ways .way:hover i::after{animation:none}}
+
 /* ---------- Glossary · tap-a-term popover · search groups (backlog #11) ---------- */
 .gl-t{cursor:help;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:4px;transition:background .15s var(--ease),text-decoration-color .15s var(--ease)}
 .gl-t:hover,.gl-t[aria-expanded=true]{background:var(--accent-weak);text-decoration-color:var(--accent)}
@@ -1463,6 +1565,154 @@ table.crt td.crk{font-weight:600}
 @media (prefers-reduced-motion:reduce){.gl-card,.gl-card.flash{animation:none}.gl-pop{transition:none}}
 html.calm .gl-card,html.calm .gl-card.flash{animation:none}
 html.calm .gl-pop{transition:none}
+
+/* Guard: casual deterrents. Scoped to html[data-guard=on] so saved files (cram sheet) and the "off" setting are unaffected. */
+html[data-guard=on] #main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html[data-guard=on] #main :is(input,textarea,select,[contenteditable=""],[contenteditable=true]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html[data-guard=on] #main :is(.gl-head,.gl-find,.gl-grid,.gl-list,.gl-card){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html[data-guard=on] .gl-pop{-webkit-user-select:text;user-select:text}
+/* Print: question content is hidden (guides, cram and glossary still print). */
+@media print{
+  html[data-guard=on] :is(.q,.qbody,.stem,.opt,.rat,.rorat,.strat,#qbq,#spq,#pmq,#runqq,.run-stage,.tri-card,.xs-card,.rc-a){display:none!important}
+}
+
+/* ---------- Interactive practice (#interact) ---------- */
+.ix{display:flex;flex-direction:column;gap:16px}
+.ix-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:28px 28px 24px;background:var(--grad-soft);border:1px solid var(--line)}
+.ix-hero:before{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 70%);pointer-events:none}
+.ix-hero:after{content:"";position:absolute;right:120px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.2),transparent 70%);pointer-events:none}
+.ix-eye{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pop)}
+.ix-hero h1{font-size:30px;margin:4px 0 6px;position:relative}.ix-hero p{margin:0;max-width:600px;color:var(--ink2);position:relative}
+.ix-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ix-mode{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px 18px 14px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.ix-mode:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--accent-ring)}
+.ix-mode b{font-size:18px;color:var(--ink)}.ix-mode small{font-size:13.5px;color:var(--muted);line-height:1.45}
+.ix-mic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff}.ix-mic svg{width:24px;height:24px}
+.ix-mode:nth-child(2) .ix-mic{background:linear-gradient(135deg,#0891B2,#14B8A6)}.ix-mode:nth-child(3) .ix-mic{background:linear-gradient(135deg,#DB2777,#F59E0B)}.ix-mode:nth-child(4) .ix-mic{background:linear-gradient(135deg,#7C3AED,#4F46E5)}
+.ix-mfoot{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--muted)}.ix-mfoot em{font-style:normal;font-weight:700;color:var(--ink2)}
+.ix-dots{display:flex;gap:4px}.ix-dots i{width:8px;height:8px;border-radius:50%;background:var(--surface3)}.ix-dots i.on{background:var(--ok)}.ix-mdone{margin-left:auto}
+.ix-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ix-mtitle{display:inline-flex;align-items:center;gap:10px;font-size:18px;flex:1;min-width:200px}.ix-mtitle svg{width:22px;height:22px;color:var(--accent)}
+.ix-ch{flex:none}.ix-sub{margin:-6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.ix-tg[aria-pressed=true]{background:var(--accent-weak);border-color:var(--accent-ring);color:var(--accent)}
+.ix-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ix-set{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.ix-set:hover{transform:translateY(-2px);border-color:var(--accent-ring);box-shadow:var(--sh-2)}.ix-set b{font-size:15.5px;color:var(--ink);line-height:1.3}.ix-set small{color:var(--muted);font-size:12.5px}
+.ix-best{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.02em}.ix-best.on{color:var(--ok)}
+.ix-meter{height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}.ix-meter em{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .4s var(--ease)}
+.ix-scn{padding:14px 16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);line-height:1.5;color:var(--ink2)}
+.ix-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ix-hint{font-size:13px;color:var(--muted)}
+.btn.big{min-height:46px;padding:0 20px;font-size:15px}
+
+/* order */
+.ix-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.ix-card{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ix-card.drag{z-index:5;box-shadow:0 14px 34px rgba(15,23,42,.28);border-color:var(--accent);background:var(--surface);outline:2px solid var(--accent-ring)}
+.ix-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--accent-weak);color:var(--accent)}
+.ix-grip{flex:none;width:34px;height:40px;border-radius:8px;display:grid;place-items:center;cursor:grab;touch-action:none;color:var(--faint);background:transparent;border:0}
+.ix-grip svg{width:20px;height:20px;fill:currentColor}.ix-grip:hover,.ix-grip:focus-visible{background:var(--surface2);color:var(--accent)}.ix-card.drag .ix-grip{cursor:grabbing;color:var(--accent)}.ix-grip[disabled]{opacity:.3;cursor:default}
+.ix-ct{flex:1;min-width:0;line-height:1.45;color:var(--ink)}.ix-ct>span{font-weight:560}
+.ix-why{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}.ix-why b{color:var(--ink)}
+.ix-mv{flex:none;display:flex;flex-direction:column;gap:2px}.ix-mv button{width:32px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:10px;line-height:1}.ix-mv button:hover{color:var(--accent);border-color:var(--accent-ring)}
+.ix-card.ok{border-color:var(--ok);background:linear-gradient(90deg,var(--ok-bg),var(--surface) 55%)}.ix-card.ok .ix-n{background:var(--ok);color:#fff}
+.ix-card.bad{border-color:var(--crit);background:linear-gradient(90deg,var(--crit-bg),var(--surface) 55%)}.ix-card.bad .ix-n{background:var(--crit);color:#fff}
+.ix-card.ok .ix-ct>span:before{content:"✓ ";color:var(--ok);font-weight:800}.ix-card.bad .ix-ct>span:before{content:"✗ ";color:var(--crit);font-weight:800}
+
+/* summary */
+.ix-sum{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:var(--r-xl);border:1px solid var(--line);background:var(--surface);animation:ixpop .5s var(--ease)}
+.ix-sum h2{margin:0 0 2px;font-size:20px}.ix-sum p{margin:0;color:var(--muted)}
+.ix-sum.good{background:linear-gradient(110deg,var(--ok-bg),var(--surface) 60%);border-color:var(--ok)}.ix-sum.mid{background:linear-gradient(110deg,var(--warn-bg),var(--surface) 60%)}.ix-sum.low{background:linear-gradient(110deg,var(--crit-bg),var(--surface) 60%)}
+.ix-ring{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface3) 0);position:relative}
+.ix-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface)}.ix-ring b{position:relative;font-size:17px}
+.ix-sum.good .ix-ring{background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--surface3) 0)}
+@keyframes ixpop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.ix-review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ix-review li{padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:3px;border-left:4px solid var(--ok)}
+.ix-review li.bad{border-left-color:var(--crit)}.ix-review b{font-size:14px}.ix-review span{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* hotspots */
+.ix-hot{display:grid;grid-template-columns:minmax(260px,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.ix-prompt{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);position:sticky;top:12px}
+.ix-qn{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--pop)}.ix-prompt p{margin:6px 0 10px;font-size:16px;line-height:1.55;color:var(--ink)}
+.ix-fb{border-radius:var(--r);padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ink2)}.ix-fb:empty{display:none}
+.ix-fb.ok{background:var(--ok-bg);border:1px solid var(--ok)}.ix-fb.bad{background:var(--crit-bg);border:1px solid var(--crit)}.ix-fb.mid{background:var(--warn-bg);border:1px solid var(--warn)}
+.ix-fb .ix-cta{margin-top:10px}.ix-best-is{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);color:var(--ink)}
+.ix-diagram{border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);padding:8px}
+.ix-svg{width:100%;height:auto;display:block;max-height:520px}
+.ix-z{cursor:pointer;outline:none}.ix-z:focus-visible .ix-pill rect{stroke:var(--accent);stroke-width:3}
+.ix-hit{fill:transparent;stroke:transparent;stroke-width:18;pointer-events:all}.ix-hit.open{fill:none;pointer-events:stroke}
+.ix-org{fill:var(--surface2);stroke:var(--line-strong);stroke-width:2;transition:fill .2s,stroke .2s}
+.ix-org.liv{fill:var(--c50-bg);stroke:var(--c50)}.ix-org.gb{fill:var(--c51-bg);stroke:var(--c51)}.ix-org.pan{fill:var(--c21-bg);stroke:var(--c21)}
+.ix-duct{fill:none;stroke:var(--c51);stroke-width:8;stroke-linecap:round;opacity:.85;transition:stroke .2s}
+.ix-duo{fill:none;stroke:var(--faint);stroke-width:20;stroke-linecap:round;opacity:.35;transition:stroke .2s}
+.ix-dot{fill:var(--pop);stroke:var(--surface);stroke-width:3}.ix-lead{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:3 3}
+.ix-pill rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5;transition:fill .2s,stroke .2s}.ix-pill text{fill:var(--ink);font-weight:650;font-family:var(--body);pointer-events:none}
+@media (hover:hover){.ix-z:hover .ix-pill rect{stroke:var(--accent);fill:var(--accent-weak)}.ix-z:hover .ix-org,.ix-z:hover .ix-band{filter:brightness(1.08)}}
+.ix-z.ok .ix-pill rect{fill:var(--ok-bg);stroke:var(--ok);stroke-width:2.5}.ix-z.ok .ix-org,.ix-z.ok .ix-band{fill:var(--ok-bg);stroke:var(--ok)}.ix-z.ok .ix-duct{stroke:var(--ok);stroke-width:11}.ix-z.ok .ix-duo{stroke:var(--ok)}
+.ix-z.bad .ix-pill rect{fill:var(--crit-bg);stroke:var(--crit)}.ix-z.bad .ix-org,.ix-z.bad .ix-band{stroke:var(--crit)}.ix-z.bad .ix-duct{stroke:var(--crit)}.ix-z.bad .ix-duo{stroke:var(--crit)}
+.ix-z.ok .ix-org,.ix-z.ok .ix-duct{animation:ixglow .9s var(--ease)}
+@keyframes ixglow{0%{filter:drop-shadow(0 0 0 var(--ok))}40%{filter:drop-shadow(0 0 10px var(--ok))}100%{filter:none}}
+.ix-band{stroke:var(--line-strong);stroke-width:1.5}
+.ix-band.cor{fill:#E7D9B8}.ix-band.squ{fill:#F1D5C4}.ix-band.bas{fill:#E8B7A6}.ix-band.pap{fill:#F4C9C9}.ix-band.ret{fill:#F0B8B8}.ix-band.hyp{fill:#F6E3A8}
+:root[data-theme=dark] .ix-band.cor,:root[data-theme=dark] .ix-band.squ,:root[data-theme=dark] .ix-band.bas,:root[data-theme=dark] .ix-band.pap,:root[data-theme=dark] .ix-band.ret,:root[data-theme=dark] .ix-band.hyp{filter:brightness(.62) saturate(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ix-band{filter:brightness(.62) saturate(.9)}}
+.ix-flake{fill:none;stroke:#B79A5E;stroke-width:2}.ix-cell{fill:rgba(190,100,90,.35);stroke:rgba(150,70,60,.55);stroke-width:1.2}.ix-cell.b{fill:rgba(130,60,80,.5)}
+.ix-nerve{fill:none;stroke:#E6B800;stroke-width:3;stroke-linecap:round}.ix-cap{fill:rgba(220,38,38,.5);stroke:#B91C1C;stroke-width:2}
+.ix-hair{fill:none;stroke:#6B4423;stroke-width:6;stroke-linecap:round}.ix-gl{fill:rgba(255,255,255,.55);stroke:#8A5A44;stroke-width:3}.ix-sweat{fill:none;stroke:#8A5A44;stroke-width:3;stroke-linecap:round}
+.ix-fat{fill:rgba(255,240,170,.8);stroke:#D4B755;stroke-width:2}
+.ix-zlist{display:none;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.ix-zc{padding:8px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:600;min-height:38px}
+.ix-zc.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.ix-zc.bad{background:var(--crit-bg);border-color:var(--crit);color:var(--crit);opacity:.8}
+
+/* match */
+.ix-mhead{display:flex;flex-wrap:wrap;gap:10px}
+.ix-stat{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:8px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.ix-stat small{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ix-stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.ix-stat.new{border-color:var(--ok);background:var(--ok-bg)}.ix-stat.new b{font-size:14px;color:var(--ok);line-height:1.6}
+.ix-mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ix-mcol{display:flex;flex-direction:column;gap:8px}
+.ix-mi{text-align:left;display:flex;gap:8px;align-items:flex-start;padding:11px 12px;border-radius:var(--r);border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4;font-weight:560;min-height:48px;transition:transform .15s var(--ease),border-color .15s,background .15s}
+.ix-mi:hover:not([disabled]){border-color:var(--accent-ring);background:var(--accent-weak)}
+.ix-mi.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 3px var(--accent-ring);transform:scale(1.015)}
+.ix-mi i{font-style:normal;font-weight:900}.ix-mi[disabled]{cursor:default}
+.ix-mi.paired{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--surface));color:var(--ink);opacity:.92;animation:ixlock .35s var(--ease)}.ix-mi.paired i{color:var(--pc)}
+.ix-mi.p0{--pc:#4F46E5}.ix-mi.p1{--pc:#0891B2}.ix-mi.p2{--pc:#DB2777}.ix-mi.p3{--pc:#D97706}.ix-mi.p4{--pc:#059669}.ix-mi.p5{--pc:#7C3AED}.ix-mi.p6{--pc:#DC2626}.ix-mi.p7{--pc:#0D9488}
+@keyframes ixlock{0%{transform:scale(.97)}60%{transform:scale(1.025)}100%{transform:none}}
+.ix-mi.wrong{border-color:var(--crit);background:var(--crit-bg)}.ix-mi.shake{animation:ixshake .45s}
+@keyframes ixshake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* flow */
+.ix-vits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ix-vt{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);transition:background .4s,border-color .4s}
+.ix-vt small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ix-vt b{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}.ix-vt i{font-style:normal;font-size:10.5px;color:var(--faint)}
+.ix-vt.warn{background:var(--warn-bg);border-color:var(--warn)}.ix-vt.warn b{color:var(--warn)}.ix-vt.crit{background:var(--crit-bg);border-color:var(--crit)}.ix-vt.crit b{color:var(--crit)}
+.ix-vt.chg{animation:ixvt .7s var(--ease)}@keyframes ixvt{0%{transform:scale(1.08)}100%{transform:none}}
+.ix-case{padding:18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.ix-q{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.ix-timer{position:relative;height:22px;border-radius:99px;background:var(--surface3);overflow:hidden}.ix-timer em{position:absolute;left:0;top:0;bottom:0;background:var(--grad);border-radius:99px}
+.ix-timer span{position:absolute;right:10px;top:0;line-height:22px;font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ix-timer.low em{background:var(--crit)}
+.ix-chs{display:flex;flex-direction:column;gap:8px}
+.ix-chc{text-align:left;padding:12px 14px;border-radius:var(--r);border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.45;font-weight:560;transition:border-color .15s,background .15s,transform .15s}
+.ix-chc:hover:not([disabled]){border-color:var(--accent);background:var(--accent-weak);transform:translateX(3px)}
+.ix-chc[disabled]{cursor:default;opacity:.85}.ix-chc.pick.ok{border-color:var(--ok);background:var(--ok-bg)}.ix-chc.pick.mid{border-color:var(--warn);background:var(--warn-bg)}.ix-chc.pick.bad{border-color:var(--crit);background:var(--crit-bg)}
+.ix-chc.best{border-style:dashed;border-color:var(--ok)}
+.ix-deb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}.ix-deb h3{margin:0 0 8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ix-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ix-steps li{padding:10px 12px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.ix-steps li.mid{border-left-color:var(--warn)}.ix-steps li.bad{border-left-color:var(--crit)}.ix-steps small{color:var(--muted);line-height:1.45}
+.ix-vtab{width:100%;border-collapse:collapse;font-size:14px}.ix-vtab th,.ix-vtab td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}.ix-vtab td{font-variant-numeric:tabular-nums;font-weight:650}.ix-vtab tr:first-child td{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ix-take{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+
+/* calm / reduced motion */
+html.calm .ix-mode,html.calm .ix-set,html.calm .ix-chc,html.calm .ix-mi,html.calm .ix-sum,html.calm .ix-vt{transition:none!important;animation:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.ix-mode,.ix-set,.ix-chc,.ix-mi,.ix-sum,.ix-vt,.ix-z .ix-org,.ix-z .ix-duct{transition:none!important;animation:none!important}}
+
+@media (max-width:760px){
+ .ix-hero{padding:22px 18px}.ix-hero h1{font-size:24px}.ix-modes{grid-template-columns:1fr}
+ .ix-hot{grid-template-columns:1fr}.ix-prompt{position:static}.ix-zlist{display:flex}
+ .ix-vits{gap:6px}.ix-vt b{font-size:19px}.ix-vt{padding:8px 2px}
+ .ix-deb{grid-template-columns:1fr}.ix-mi{font-size:13px;padding:10px}.ix-mcols{gap:8px}
+ .ix-card{gap:8px;padding:10px 8px 10px 6px}.ix-grip{width:30px}.ix-sum{padding:14px}
+}
 
 /* ---------- Medication drills ---------- */
 .med-back a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
@@ -1831,6 +2081,20 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 .sim-resrow div{background:var(--surface2);border-radius:12px;padding:10px}.sim-resrow b{display:block;font-size:20px}.sim-resrow small{color:var(--muted);font-size:12px}
 .sim-resbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sim-mon,.sim-mon .bmon-strip,.sim-mon .bm-vit{overflow:hidden;max-width:100%}.sim-mon svg.bm-ecg{overflow:hidden;contain:paint}
+
+/* Difficulty levels */
+.sim-lv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px}
+.sim-lv button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 16px;font:650 13.5px var(--body);cursor:pointer}
+.sim-lv button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sim-lv button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sim-lvtx{flex:1;min-width:220px;font-size:12.5px;color:var(--muted);padding-left:6px}
+.sim-lvpill{margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--surface3);color:var(--ink2)}
+.sim-lvpill.guided{background:var(--ok-bg);color:var(--ok)}
+.sim-lvpill.challenge{background:var(--crit-bg);color:var(--crit)}
+.sim-opt.out{opacity:.45;text-decoration:line-through}
+.sim-v.hint{background:var(--accent-weak);border-left:4px solid var(--accent);color:var(--ink)}
+.sim-chip.lock{border-style:dashed;opacity:.9}
+@media(max-width:760px){.sim-lvtx{flex-basis:100%;padding-left:2px}.sim-lv button{flex:1}}
 
 /* ---------- Triage / priority game ---------- */
 .tri-intro .tri-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:26px 26px 22px;background:var(--grad-soft);border:1px solid var(--line)}
@@ -3480,6 +3744,40 @@ function pmShow(){const h=$('#pmhost');if(!h)return;const pool=PM.filter(q=>{con
   h.innerHTML=`<div class="small muted bm-n">Patient ${Math.min(seenN,pool.length)} of ${pool.length} · no repeats until you've seen them all</div><div id=pmq></div><div id=pmnext class=bm-next></div>`;
   renderQ(q,$('#pmq'),{onDone:()=>{$('#pmnext').innerHTML=`<button class="btn primary" onclick="pmShow();document.querySelector('.bmon').scrollIntoView({behavior:'smooth',block:'start'})">Next patient</button>`}})}
 function pmSection(){if(!PM.length)return'';return `<div class=bmon><div class=bmon-bar><span>● BEDSIDE MONITOR</span><span id=pmcount></span></div><div class=bmon-strip id=pmstrip></div><div class=bmon-scr><div class=bmon-lab>PATIENT OF THE MOMENT</div><div id=pmhost></div></div></div>`}
+
+/* ---------- "More ways to study": glass squircle app-icon tiles + opaque bubble-field footer ----------
+   Markup (focus.js waysHTML) is unchanged; this swaps emoji glyphs for crisp SVG and adds a decorative field behind the grid.
+   Styling: css_extras.css (.b-ways, .wy-*). Motion is CSS-only and is off under calm mode / prefers-reduced-motion. */
+const WAY_SVG={
+ guide:'<path d="M2 5.5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1V19c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6.5V20"/>',
+ full:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ compare:'<rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/>',
+ ngn:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M8 12.2h2l1.2-2.4 1.8 4.6 1.2-2.2H16"/>',
+ mock:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>',
+ 'sprint-go':'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/>',
+ rapid:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+ sim:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+ drills:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ meds:'<path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+ triage:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4h.01"/>',
+ prio:'<path d="M12 20V5M6 11l6-6 6 6"/>',
+ cascade:'<path d="M4 5h5v7h5v7h6"/><path d="M17.5 16.5 20 19l-2.5 2.5"/>',
+ stops:'<path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/>',
+ cue:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
+ cram:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>',
+ night:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+ redo:'<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+ run:'<circle cx="14.5" cy="4.5" r="1.8"/><path d="M13 8.5l-3 3.8 3.2 2.7-1.2 5.5M10 12.3l-3.2 1M13 8.5l3 2.8 3.2-.6M13.2 15l3.3 2.2.7 3"/>',
+ flip:'<rect x="6" y="6" width="13" height="15" rx="2.5"/><path d="M4 17V5.5A2.5 2.5 0 0 1 6.5 3H15"/>'};
+function wayDecorate(){const box=document.querySelector('.b-ways');if(!box||box.dataset.wy)return;box.dataset.wy='1';
+  box.querySelectorAll('.way').forEach(b=>{const oc=b.getAttribute('onclick')||'';const k=/sprintStart/.test(oc)?'sprint-go':((oc.match(/hash='([^']+)'/)||[])[1]||'');const i=b.querySelector('i');
+    if(i&&WAY_SVG[k]){i.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WAY_SVG[k]}</svg>`;i.setAttribute('aria-hidden','true')}});
+  const f=document.createElement('div');f.className='wy-field';f.setAttribute('aria-hidden','true');
+  let h='<u class=wy-orb style="--x:12%;--c:#6366F1"></u><u class=wy-orb style="--x:50%;--c:#EC4899"></u><u class=wy-orb style="--x:88%;--c:#06B6D4"></u>';
+  for(let n=0;n<16;n++){const s=10+((n*37)%26),x=((n*61)%96)+2,d=9+((n*13)%9),dl=-((n*7)%d);h+=`<b style="--x:${x}%;--s:${s}px;--d:${d}s;--dl:${dl}s"></b>`}
+  f.innerHTML=h;box.prepend(f)}
+(()=>{const prev=VIEWS.home.after;VIEWS.home.after=function(){const r=prev&&prev.apply(this,arguments);try{wayDecorate()}catch(e){console.warn('ways',e)}return r}})();
 
 /* Shift interruptions — incoming-call design. best: go | finish | delegate | decline. urgent = could not wait. */
 const INTR=[
@@ -8958,10 +9256,11 @@ const BSIM=(()=>{
     ['full','Full thickness (3rd · leathery)',true,'#7F1D1D']];
   const DEPTH_IDX={sup:0,spart:1,dpart:2,full:3};
   // Default state.
-  const DEF={peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
+  const DEF={tab:'learn',lmode:'worked',peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
   let S=Object.assign({},DEF,store.get('burnsim',{})||{});
   // Normalize loaded state so bad storage doesn't break.
   if(!S.sel||typeof S.sel!=='object')S.sel={};
+  if(S.tab!=='sandbox')S.tab='learn';if(S.lmode!=='try')S.lmode='worked';
   if(!DEPTHS.find(d=>d[0]===S.depth))S.depth='spart';
   const save=()=>store.set('burnsim',S);
   const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -8981,11 +9280,11 @@ const BSIM=(()=>{
     const total=4*kg*T;const half=total/2;const firstDue=Math.max(0,half-ph);const rate1=left>0?firstDue/left:0;const rate2=half/16;
     return {T,kg,eh,left,ph,total,half,firstDue,rate1,rate2}}
   function uoFB(){if(S.uo==null||!S.wkg)return null;const tgt=uoRate();const u=+S.uo;
-    const low=tgt*0.8,hi=tgt*1.3;
+    const low=tgt*0.8,hi=tgt*1.2;
     if(u<low)return {k:'low',msg:`Urine output ${fmt(u)} mL/hr is BELOW the target (${fmt(tgt)} mL/hr).`,
-      fix:`Hypovolemia: titrate the LR rate UP, then recheck in 1 hr.`,cls:'warn'};
+      fix:`Hypovolemia: titrate the LR rate UP (small step, many protocols about 10%), then recheck in 1 hr.`,cls:'warn'};
     if(u>hi)return {k:'hi',msg:`Urine output ${fmt(u)} mL/hr is ABOVE the target (${fmt(tgt)} mL/hr).`,
-      fix:`Over-resuscitation risk (edema, overload). Consider titrating the LR rate DOWN, then recheck.`,cls:'warn'};
+      fix:`Over-resuscitation risk (edema, overload). Titrate the LR rate DOWN (small step), then recheck in 1 hr.`,cls:'warn'};
     return {k:'ok',msg:`Urine output ${fmt(u)} mL/hr is ON TARGET (${fmt(tgt)} mL/hr).`,
       fix:`Keep the current rate. Trend HR, BP, LOC with it; urine output drives the next titration.`,cls:'ok'};}
 
@@ -9002,44 +9301,49 @@ const BSIM=(()=>{
     ['raP',{rc:[302,62,24,76]}],['laP',{rc:[394,62,24,76]}],
     ['rlP',{rc:[334,142,24,110]}],['llP',{rc:[362,142,24,110]}]];
 
-  function colorFor(k){const d=S.sel[k];if(!d)return'';const row=DEPTHS.find(x=>x[0]===d);return row?row[3]:''}
-  function alphaFor(k){const d=S.sel[k];return d?'0.85':'0.12'}
-  function regionSVG(k,geom){const fill=colorFor(k);const sel=!!S.sel[k];
-    const ariaLabel=`${LAB[k]} — ${slots()[k]}%${sel?` · marked ${DEPTHS.find(x=>x[0]===S.sel[k])[1]}`:' · tap to burn'}`;
-    const common=`class="bsim-zone${sel?' bsim-on':''}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${esc(ariaLabel)}" data-k="${k}" style="fill:${fill||'var(--surface3)'};fill-opacity:${alphaFor(k)}"`;
+  function colorFor(k,sel0){const d=(sel0||S.sel)[k];if(!d)return'';const row=DEPTHS.find(x=>x[0]===d);return row?row[3]:''}
+  function alphaFor(k,sel0){const d=(sel0||S.sel)[k];return d?'0.85':'0.12'}
+  // ro = read-only drawing (Learn-mode patient): no buttons, not focusable, not wired to taps.
+  function regionSVG(k,geom,sel0,sl0,ro){const SEL=sel0||S.sel,SL=sl0||slots();const fill=colorFor(k,SEL);const sel=!!SEL[k];
+    const ariaLabel=`${LAB[k]} — ${SL[k]}%${sel?` · marked ${DEPTHS.find(x=>x[0]===SEL[k])[1]}`:' · tap to burn'}`;
+    const common=ro?`class="bsim-zone ro${sel?' bsim-on':''}" data-k="${k}" style="fill:${fill||'var(--surface3)'};fill-opacity:${alphaFor(k,SEL)}"`:`class="bsim-zone${sel?' bsim-on':''}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${esc(ariaLabel)}" data-k="${k}" style="fill:${fill||'var(--surface3)'};fill-opacity:${alphaFor(k,SEL)}"`;
     if(geom.el){const[cx,cy,rx,ry]=geom.el;return `<ellipse cx=${cx} cy=${cy} rx=${rx} ry=${ry} ${common}/>`}
     const[x,y,w,h]=geom.rc;return `<rect x=${x} y=${y} width=${w} height=${h} rx=5 ${common}/>`;
   }
-  function pctLabel(k,geom){const p=slots()[k];const cx=geom.el?geom.el[0]:geom.rc[0]+geom.rc[2]/2;const cy=geom.el?geom.el[1]:geom.rc[1]+geom.rc[3]/2;
-    return `<text class=bsim-pct x=${cx} y=${cy+3} aria-hidden=true>${p}%</text>`}
-  function bodySVG(){
+  function pctLabel(k,geom,sl0){const p=(sl0||slots())[k];const cx=geom.el?geom.el[0]:geom.rc[0]+geom.rc[2]/2;const cy=geom.el?geom.el[1]:geom.rc[1]+geom.rc[3]/2;
+    return `<text class="bsim-pct${String(p).length>3?' sm':''}" x=${cx} y=${cy+3} aria-hidden=true>${p}%</text>`}
+  function bodySVGx(sel0,peds0,ro){
+    const SL=peds0?PEDS:ADULT;
     const t=`<text class=bsim-ttl x=80 y=16 aria-hidden=true>FRONT</text><text class=bsim-ttl x=360 y=16 aria-hidden=true>BACK</text>`;
-    const front=FRONT.map(([k,g])=>regionSVG(k,g)+pctLabel(k,g)).join('');
-    const back=BACK.map(([k,g])=>regionSVG(k,g)+pctLabel(k,g)).join('');
-    return `<svg viewBox="0 0 440 300" class=bsim-body aria-label="Rule of nines body diagram" role=img>${t}${front}${back}</svg>`}
+    const front=FRONT.map(([k,g])=>regionSVG(k,g,sel0,SL,ro)+pctLabel(k,g,SL)).join('');
+    const back=BACK.map(([k,g])=>regionSVG(k,g,sel0,SL,ro)+pctLabel(k,g,SL)).join('');
+    return `<svg viewBox="0 0 440 300" class="bsim-body${ro?' bsim-ro':''}" aria-label="${ro?'Burn map of this patient':'Rule of nines body diagram'}" role=img>${t}${front}${back}</svg>`}
+  function bodySVG(){return bodySVGx(S.sel,S.peds,false)}
 
   // -------- Cases (built-in). Delivered by "Try a case" button. --------
   const CASES=[
-    {id:'c1',title:'80 kg · 40% TBSA · straight-in',brief:'Adult 80 kg with partial- and full-thickness burns totaling 40% TBSA. Burned 30 min ago. No prehospital fluid.',
-      set:{peds:false,wkg:80,wlb:false,burnMin:30,prehosp:0,sel:{ch:'dpart',ab:'dpart',raA:'spart',laA:'spart',rlA:'spart',llA:'spart',ub:'dpart'},depth:'spart'},
-      tbsa:40,note:'Classic board scenario. Count only the partial- and deeper burns.'},
-    {id:'c2',title:'65 kg · 25% TBSA · 1 hr out',brief:'Adult 65 kg, 25% TBSA partial-thickness, burned 1 hr ago, arrives now. No prehospital fluid.',
-      set:{peds:false,wkg:65,wlb:false,burnMin:60,prehosp:0,sel:{ch:'spart',ab:'spart',raA:'spart',ub:'dpart'},depth:'spart'},
-      tbsa:25,note:'Subtract elapsed hr from the first-8-hr window.'},
-    {id:'c3',title:'90 kg · 32% TBSA · with prehospital fluid',brief:'Adult 90 kg, 32% TBSA, burned 2 hr ago, EMS already infused 1,500 mL LR before arrival.',
-      set:{peds:false,wkg:90,wlb:false,burnMin:120,prehosp:1500,sel:{ch:'dpart',ab:'dpart',raA:'dpart',laA:'dpart',rlA:'spart'},depth:'dpart'},
-      tbsa:32,note:'Subtract prehospital 1,500 mL from the first-8-hr half before dividing by hours remaining.'},
-    {id:'c4',title:'Child 20 kg · 15% TBSA',brief:'Child 20 kg, 15% TBSA (peds chart; weight is <30 kg so UO target is 1 mL/kg/hr). Burned 20 min ago. No prehospital fluid.',
+    {id:'c1',title:'80 kg · 36% TBSA · straight-in',brief:'Adult 80 kg with partial- and full-thickness burns to the chest, abdomen and both front legs, totaling 36% TBSA. Burned 30 min ago. No prehospital fluid.',
+      set:{peds:false,wkg:80,wlb:false,burnMin:30,prehosp:0,sel:{ch:'dpart',ab:'dpart',rlA:'spart',llA:'spart'},depth:'spart'},
+      tbsa:36,note:'Classic board scenario. Count only the partial- and deeper burns.'},
+    {id:'c2',title:'65 kg · 27% TBSA · 1 hr out',brief:'Adult 65 kg, 27% TBSA of partial-thickness burns (chest, upper back, both front arms) plus a superficial sunburn on the face, burned 1 hr ago, arrives now. No prehospital fluid.',
+      set:{peds:false,wkg:65,wlb:false,burnMin:60,prehosp:0,sel:{ch:'spart',ub:'dpart',raA:'spart',laA:'spart',hA:'sup'},depth:'spart'},
+      tbsa:27,note:'The superficial face burn is NOT counted. Subtract the elapsed hour from the first-8-hr window (7 hr left).'},
+    {id:'c3',title:'90 kg · 27% TBSA · with prehospital fluid',brief:'Adult 90 kg, 27% TBSA (chest, abdomen, both front arms), burned 2 hr ago, EMS already infused 1,500 mL LR before arrival.',
+      set:{peds:false,wkg:90,wlb:false,burnMin:120,prehosp:1500,sel:{ch:'dpart',ab:'dpart',raA:'dpart',laA:'dpart'},depth:'dpart'},
+      tbsa:27,note:'Subtract prehospital 1,500 mL from the first-8-hr half before dividing by hours remaining.'},
+    {id:'c4',title:'Child 20 kg · 18% TBSA',brief:'Child 20 kg, 18% TBSA (chest and abdomen, 9% each; weight is <30 kg so the UO target is 1 mL/kg/hr). Burned 20 min ago. No prehospital fluid.',
       set:{peds:true,wkg:20,wlb:false,burnMin:20,prehosp:0,sel:{ab:'spart',ch:'spart'},depth:'spart'},
-      tbsa:18,note:'Peds flip: head counts 18%, each leg 13.5%. Target urine output = 1 mL/kg/hr (= 20 mL/hr).'},
-    {id:'c5',title:'70 kg · 50% TBSA · DELAYED (late arrival, prehospital fluid)',brief:'Adult 70 kg, 50% TBSA, burned 4 hr ago, EMS infused 2,000 mL LR before arrival. Only 4 hr remain in the first window.',
-      set:{peds:false,wkg:70,wlb:false,burnMin:240,prehosp:2000,sel:{ch:'full',ab:'full',raA:'dpart',laA:'dpart',rlA:'dpart',llA:'dpart',ub:'full'},depth:'dpart'},
-      tbsa:50,note:'Late-arrival trap: do NOT divide by 8. Divide (half − prehospital) by HOURS LEFT (= 4 hr).'}
+      tbsa:18,note:'Peds flip: the head counts 18% and each leg 13.5% (the trunk stays 18% front, 18% back). Target urine output = 1 mL/kg/hr (= 20 mL/hr). Many pediatric burn protocols use 3 mL/kg/%TBSA plus maintenance fluid; this lab uses the Parkland 4 mL for the exam.'},
+    {id:'c5',title:'70 kg · 45% TBSA · DELAYED (late arrival, prehospital fluid)',brief:'Adult 70 kg, 45% TBSA (chest, abdomen, upper back, both front legs), burned 4 hr ago, EMS infused 2,000 mL LR before arrival. Only 4 hr remain in the first window.',
+      set:{peds:false,wkg:70,wlb:false,burnMin:240,prehosp:2000,sel:{ch:'full',ab:'full',ub:'full',rlA:'dpart',llA:'dpart'},depth:'dpart'},
+      tbsa:45,note:'Late-arrival trap: do NOT divide by 8. Divide (half − prehospital) by HOURS LEFT (= 4 hr).'}
   ];
-  function loadCase(id){const c=CASES.find(x=>x.id===id);if(!c)return;S=Object.assign({},DEF,c.set,{level:S.level,caseId:id,uo:null});save();route()}
+  function loadCase(id){const c=CASES.find(x=>x.id===id);if(!c)return;S=Object.assign({},DEF,c.set,{level:S.level,tab:S.tab,lmode:S.lmode,caseId:id,uo:null});save();route()}
 
   // -------- Views --------
-  function header(){const sum=countedCount();const t=tbsa();
+  function header(learn){const sum=countedCount();const t=tbsa();
+    if(learn)return `<div class=bsim-head><div class=bsim-htitle><span class="pill c21">Ch 21 · Burn Simulator</span><h1>🔥 Burn math, one step at a time</h1>
+        <p>Six steps: count %TBSA → 24-hr total → first-8-hr half and hours left → subtract EMS fluid → hourly rates → urine-output target. Watch a worked example, then try one. Every miss is named.</p></div></div>`;
     return `<div class=bsim-head>
       <div class=bsim-htitle><span class="pill c21">Ch 21 · Burn Simulator</span><h1>🔥 Burn simulator — tap · weigh · time · math</h1>
         <p>Learn Parkland by doing. Tap body regions → pick depth → enter weight + time + prehospital fluid. The math appears step by step, with the numbers substituted — not just a final answer.</p></div>
@@ -9113,6 +9417,7 @@ const BSIM=(()=>{
         <li><b>Urine output target.</b> <span>${pedsTarget()?'1':'0.5'} mL/kg/hr × <b>${p.kg}</b> kg = <b>${fmt(uoT)} mL/hr</b>${pedsTarget()?' <i>(child or &lt;30 kg target)</i>':' <i>(adult target)</i>'}</span></li>
       </ol>
       ${p.eh>=7.9?'<div class=bsim-trap><b>Window about to close.</b> With less than 6 min left in the first window, a huge mL/hr rate is unsafe. Clinical teams often re-split the remaining fluid over the acute phase; the formula calculation above assumes the burn is within 8 hr.</div>':''}
+      ${adv?'':`<div class=bsim-note><b>Exam standard vs. current practice.</b> The course tests Parkland: 4 mL × kg × %TBSA. Newer ABA guidance starts adults near 2 mL/kg/%TBSA, and many pediatric burn protocols use 3 mL/kg/%TBSA plus maintenance fluid. Every version is titrated to urine output.</div>`}
       ${adv?'':`<div class=bsim-trap><b>Timing trap.</b> Dividing by 8 instead of <b>${fmt(p.left)}</b> gives <b>${fmt(Math.round(p.firstDue/8))} mL/hr</b>, which delivers the first half late.</div>`}
     </div>`}
 
@@ -9141,8 +9446,14 @@ const BSIM=(()=>{
       <button class=btn onclick="BSIM.clearCase()">Clear case & keep my values</button>
     </div>`}
 
+  function tabs(){const l=S.tab==='learn';
+    return `<div class=bl-tabs role=tablist aria-label="Burn simulator mode"><button role=tab aria-selected="${l}" class="${l?'on':''}" onclick="BSIM.setTab('learn')">📘 Learn the math<small>step by step</small></button><button role=tab aria-selected="${!l}" class="${!l?'on':''}" onclick="BSIM.setTab('sandbox')">🧪 Free sandbox<small>tap · weigh · time</small></button></div>`}
+  function learnView(){return `${header(true)}${tabs()}
+      <div class=bsim-ctrls><label class=bsim-tog><input type=checkbox id=bsim_adv ${S.level==='adv'?'checked':''} onchange="BSIM.setLevel(this.checked?'adv':'beg')"><span></span><b>Advanced</b><small>(hide formulas)</small></label></div>
+      <div id=bl-root class=bl-root></div>`}
   function view(){
-    return `${header()}
+    if(S.tab==='learn')return learnView();
+    return `${header()}${tabs()}
       ${controls()}
       <div class=bsim-grid>
         <div class=card>
@@ -9162,10 +9473,205 @@ const BSIM=(()=>{
         </div>
       </div>`}
 
+  // ======================================================================
+  // LEARN MODE — guided six-step Parkland stepper + worked examples (Lia 12/3: "You did not teach the burn math well").
+  // Two modes share one patient generator and one step spec:
+  //   worked = the app solves each step with the numbers substituted and says WHY ("Show me");
+  //   try    = the student enters each step; every miss is diagnosed against the common specific mistakes and named.
+  // Steps: 1 %TBSA · 2 24-hr total · 3 first-8-hr half + hours LEFT (clock starts at the BURN) · 4 subtract prehospital fluid
+  //        · 5 hourly rates (now / next 16 hr) · 6 urine-output target + titrate up/down.
+  // Each step is graded against the CORRECT upstream value so one early slip does not cascade.
+  // Patients come from a seeded PRNG (seed shown) so a case is replayable and testable. Weights are multiples of 5 kg so the
+  // arithmetic stays clean; 40% of adults are given in lb to teach the lb → kg conversion.
+  // ======================================================================
+  function mulberry(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+  function sumSel(sel,sl,countAll){let t=0;for(const k in sel){const row=DEPTHS.find(x=>x[0]===sel[k]);if(!row)continue;if(countAll||row[2])t+=sl[k]||0}return Math.round(t*100)/100}
+  function genPatient(seed){
+    const r=mulberry(seed);const pk=a=>a[Math.floor(r()*a.length)];
+    const peds=r()<0.3;
+    const kg=peds?pk([10,15,20,25]):pk([55,60,65,70,75,80,85,90,95]);
+    const lb=(!peds&&r()<0.4)?Math.round(kg*2.2):null;
+    const sl=peds?PEDS:ADULT;const keys=Object.keys(sl).filter(k=>k!=='pe');
+    let sel,T,tries=0;
+    do{sel={};const n=3+Math.floor(r()*3);const pool=keys.slice();
+      for(let i=0;i<n&&pool.length;i++){const k=pool.splice(Math.floor(r()*pool.length),1)[0];sel[k]=pk(['sup','spart','dpart','full','spart','dpart'])}
+      T=sumSel(sel,sl,false);tries++}
+    while((T<9||T>(peds?36:60)||!Object.values(sel).some(d=>d==='sup')&&tries<40)&&tries<60);
+    const burnMin=pk([30,60,90,120,180,240]);
+    const total=4*kg*T,half=total/2;
+    let ph=0;if(burnMin>=60&&r()<0.7){const step=peds?50:250;const cap=Math.floor(half*0.6/step);ph=cap>0?step*(1+Math.floor(r()*Math.min(cap,peds?6:8))):0}
+    const left=8-burnMin/60,due=half-ph;
+    const uoT=kg*(peds?1:0.5);const cls=pk(['low','ok','hi']);
+    const uo=Math.round(cls==='low'?uoT*0.5:cls==='hi'?uoT*1.8:uoT);
+    return {seed,peds,kg,lb,sel,burnMin,ph,uo,uoCls:cls,
+      E:{T,Tall:sumSel(sel,sl,true),Tother:sumSel(sel,peds?ADULT:PEDS,false),total,half,left,due,rate1:due/left,rate2:half/16,uoT,eh:burnMin/60}}}
+  const near=(v,x,tol)=>Math.abs(v-x)<=tol;
+  const tolR=x=>Math.max(2,Math.abs(x)*0.015);   // rate / volume tolerance
+  const hrTxt=m=>m%60===0?(m/60)+' hr':fmt(m/60)+' hr ('+m+' min)';
+  // The step spec. Each step: id, title, why, formula, fields[{id,label,unit,ans,tol}] and diag(vals) → [{field,ok,msg}].
+  function stepsFor(pt){const E=pt.E,kgTxt=pt.lb?`${fmt(pt.lb)} lb ÷ 2.2 = <b>${pt.kg} kg</b>`:`<b>${pt.kg} kg</b>`;
+    const chart=pt.peds?'peds':'adult';
+    return [
+    {id:'tbsa',title:'Count the burn (%TBSA)',
+      why:'Only <b>partial-thickness and deeper</b> burns count toward fluid. Superficial (1st-degree, sunburn) burns are left out. Use the chart that fits the patient: adult rule of nines, or the peds chart (bigger head, smaller legs).',
+      formula:'<code>%TBSA = sum of each marked region (partial + full thickness only)</code>',
+      fields:[{id:'v',label:'%TBSA to count',unit:'%',ans:E.T,tol:0.5}],
+      worked:()=>`${Object.keys(pt.sel).map(k=>{const row=DEPTHS.find(x=>x[0]===pt.sel[k]);return `${esc(LAB[k])} ${slots2(pt)[k]}% ${row[2]?'<b>counts</b>':'<i>superficial — skip</i>'}`}).join(' · ')}<br>Counted total = <b>${fmt(E.T)}%</b>`,
+      diag:v=>{const a=v.v;if(near(a,E.T,0.5))return[{field:'v',ok:true}];
+        if(E.Tall!==E.T&&near(a,E.Tall,0.5))return[{field:'v',ok:false,msg:`<b>Mistake: counted the superficial burn.</b> ${fmt(E.Tall)}% includes 1st-degree regions. Superficial burns do NOT count; the counted total is lower.`}];
+        if(E.Tother!==E.T&&near(a,E.Tother,0.5))return[{field:'v',ok:false,msg:`<b>Mistake: wrong chart.</b> That total comes from the ${pt.peds?'adult':'peds'} chart. This patient is ${pt.peds?'a child (<30 kg) → use the peds chart (head 18, legs 13.5 each)':'an adult → use the adult rule of nines (head 9, legs 18 each)'}.`}];
+        return[{field:'v',ok:false,msg:a>E.T?`Too high. Re-add only the partial- and full-thickness regions, using the ${chart} chart values.`:`Too low. A counted region may be missing. Re-add every partial- and full-thickness region.`}]}},
+    {id:'total',title:'24-hour total LR',
+      why:'Parkland: <b>4 mL × kg × %TBSA</b> over 24 hr. Weight must be in <b>kg</b>.',
+      formula:'<code>4 mL × kg × %TBSA = 24-hr total</code>',
+      fields:[{id:'v',label:'24-hr total',unit:'mL',ans:E.total,tol:tolR(E.total)}],
+      worked:()=>`Weight: ${kgTxt}<br>4 × ${pt.kg} × ${fmt(E.T)} = <b>${fmt(E.total)} mL</b> in 24 hr`,
+      diag:v=>{const a=v.v;if(near(a,E.total,tolR(E.total)))return[{field:'v',ok:true}];let m;
+        if(pt.lb&&near(a,4*pt.lb*E.T,tolR(E.total)*2))m='<b>Mistake: used pounds.</b> The formula needs kg. Convert first: lb ÷ 2.2.';
+        else if(near(a,E.total/2,tolR(E.total)))m='<b>Mistake: gave only half</b> (the first-8-hr portion; it is also what a 2 mL/kg/% rate would give). This step is the full 24-hr total at the Parkland <b>4 mL</b>.';
+        else if(near(a,2*pt.kg*E.T,tolR(E.total)))m='<b>Mistake: used 2 mL.</b> 2 mL/kg/% is the newer ABA / modified-Brooke starting rate. This course tests <b>Parkland: 4 mL</b>.';
+        else if(near(a,3*pt.kg*E.T,tolR(E.total)))m='<b>Mistake: used 3 mL.</b> 3 mL/kg/% is a common pediatric protocol factor (plus maintenance). The Parkland formula is <b>4 mL</b>.';
+        else if(near(a,4*E.T,E.T))m='<b>Mistake: forgot the weight.</b> Multiply by kg too.';
+        else m=`Check the setup: 4 × kg × %TBSA with kg = ${pt.kg} and %TBSA = ${fmt(E.T)}.`;
+        return[{field:'v',ok:false,msg:m}]}},
+    {id:'half',title:'First-8-hr half + hours LEFT',
+      why:'Give <b>half</b> in the first 8 hr, and the 8-hr clock starts at the <b>time of the BURN</b>, not at arrival. Hours left = 8 − hours since the burn.',
+      formula:'<code>half = total ÷ 2 &nbsp;·&nbsp; hours left = 8 − hours since burn</code>',
+      fields:[{id:'half',label:'First-8-hr half',unit:'mL',ans:E.half,tol:tolR(E.half)},{id:'left',label:'Hours LEFT in the window',unit:'hr',ans:E.left,tol:0.05}],
+      worked:()=>`${fmt(E.total)} ÷ 2 = <b>${fmt(E.half)} mL</b> for the first window<br>Burned ${hrTxt(pt.burnMin)} ago → 8 − ${fmt(E.eh)} = <b>${fmt(E.left)} hr left</b>`,
+      diag:v=>{const o=[];
+        if(near(v.half,E.half,tolR(E.half)))o.push({field:'half',ok:true});
+        else o.push({field:'half',ok:false,msg:near(v.half,E.total,tolR(E.total))?'<b>Mistake: gave the whole 24-hr total.</b> Only HALF goes in the first window.':'Half of the 24-hr total is the first-window amount.'});
+        if(near(v.left,E.left,0.05))o.push({field:'left',ok:true});
+        else o.push({field:'left',ok:false,msg:near(v.left,8,0.05)?'<b>Mistake: started the 8-hour clock at arrival.</b> It starts when the patient was BURNED. Subtract the time already passed.':near(v.left,E.eh,0.05)?'<b>Mistake: gave hours elapsed.</b> You need hours <u>left</u> = 8 − elapsed.':`Hours left = 8 − ${fmt(E.eh)} elapsed.`});
+        return o}},
+    {id:'due',title:'Subtract prehospital fluid',
+      why:'Fluid EMS already gave counts toward the first-window half. Subtract it from the <b>first-8-hr half</b> (not the 24-hr total).',
+      formula:'<code>still due = first-8-hr half − prehospital fluid</code>',
+      fields:[{id:'v',label:'Still due in the first window',unit:'mL',ans:E.due,tol:tolR(E.due)}],
+      worked:()=>pt.ph>0?`${fmt(E.half)} − ${fmt(pt.ph)} = <b>${fmt(E.due)} mL</b> still due`:`No prehospital fluid → nothing to subtract. Still due = <b>${fmt(E.due)} mL</b>`,
+      diag:v=>{const a=v.v;if(near(a,E.due,tolR(E.due)))return[{field:'v',ok:true}];let m;
+        if(pt.ph>0&&near(a,E.half,tolR(E.half)))m='<b>Mistake: forgot to subtract the prehospital fluid.</b>';
+        else if(pt.ph>0&&near(a,E.total-pt.ph,tolR(E.total)))m='<b>Mistake: subtracted from the 24-hr total.</b> Subtract it from the first-8-hr half.';
+        else if(pt.ph>0&&near(a,E.half+pt.ph,tolR(E.half)))m='<b>Mistake: added instead of subtracted.</b> Fluid already given reduces what is still owed.';
+        else m=`Still due = first-8-hr half (${fmt(E.half)}) − prehospital (${fmt(pt.ph)}).`;
+        return[{field:'v',ok:false,msg:m}]}},
+    {id:'rate',title:'Hourly rates',
+      why:'Spread what is still due over the hours <b>LEFT</b> (not 8). The second half runs over the next 16 hr.',
+      formula:'<code>now = still due ÷ hours left &nbsp;·&nbsp; next 16 hr = half ÷ 16</code>',
+      fields:[{id:'r1',label:'Rate now (first window)',unit:'mL/hr',ans:E.rate1,tol:tolR(E.rate1)},{id:'r2',label:'Rate for the next 16 hr',unit:'mL/hr',ans:E.rate2,tol:tolR(E.rate2)}],
+      worked:()=>`${fmt(E.due)} ÷ ${fmt(E.left)} hr = <b>${fmt(Math.round(E.rate1))} mL/hr</b> now<br>${fmt(E.half)} ÷ 16 = <b>${fmt(Math.round(E.rate2))} mL/hr</b> for hours 8–24`,
+      diag:v=>{const o=[];
+        if(near(v.r1,E.rate1,tolR(E.rate1)))o.push({field:'r1',ok:true});
+        else{let m;const t=tolR(E.rate1);
+          if(near(v.r1,E.due/8,t)&&Math.abs(E.left-8)>0.01)m='<b>Mistake: divided by 8.</b> Divide by the hours LEFT in the window, because the clock started at the burn.';
+          else if(pt.ph>0&&near(v.r1,E.half/E.left,t))m='<b>Mistake: skipped the prehospital subtraction.</b> Divide the amount still due, not the full half.';
+          else if(near(v.r1,E.total/E.left,t))m='<b>Mistake: used the 24-hr total.</b> Only the first-window amount goes over the hours left.';
+          else m=`Rate now = still due (${fmt(E.due)}) ÷ hours left (${fmt(E.left)}).`;
+          o.push({field:'r1',ok:false,msg:m})}
+        if(near(v.r2,E.rate2,tolR(E.rate2)))o.push({field:'r2',ok:true});
+        else o.push({field:'r2',ok:false,msg:near(v.r2,E.total/16,tolR(E.total/16))?'<b>Mistake: used the whole 24-hr total.</b> The second HALF runs over 16 hr.':near(v.r2,E.total/24,tolR(E.total/24))?'<b>Mistake: averaged over 24 hr.</b> Fluid is front-loaded; the second half goes over 16 hr.':`Next 16 hr = half (${fmt(E.half)}) ÷ 16.`});
+        return o}},
+    {id:'uo',title:'Urine-output target + titrate',
+      why:`Urine output is the bedside check that the rate is right. Target <b>${pt.peds||pt.kg<30?'1':'0.5'} mL/kg/hr</b> (${pt.peds||pt.kg<30?'child or under 30 kg':'adult'}). Low → increase the LR rate. High → decrease it. On target → keep it.`,
+      formula:'<code>target = 0.5 mL/kg/hr (adult) or 1 mL/kg/hr (child / &lt;30 kg) × kg</code>',
+      fields:[{id:'t',label:'Urine-output target',unit:'mL/hr',ans:E.uoT,tol:Math.max(0.6,E.uoT*0.03)},{id:'a',type:'choice',label:`Measured urine output is ${pt.uo} mL/hr. What now?`,
+        opts:[['up','Increase the LR rate'],['keep','Keep the current rate'],['down','Decrease the LR rate']],ans:pt.uoCls==='low'?'up':pt.uoCls==='hi'?'down':'keep'}],
+      worked:()=>`${pt.peds||pt.kg<30?'1':'0.5'} × ${pt.kg} kg = <b>${fmt(E.uoT)} mL/hr</b><br>Measured ${pt.uo} mL/hr is ${pt.uoCls==='low'?'<b>below</b> target → hypovolemia → <b>increase</b> the LR rate (small steps, recheck in 1 hr)':pt.uoCls==='hi'?'<b>above</b> target → over-resuscitation risk → <b>decrease</b> the LR rate, recheck':'<b>on</b> target → <b>keep</b> the rate and keep trending HR, BP, LOC'}`,
+      diag:v=>{const o=[];const ans=pt.uoCls==='low'?'up':pt.uoCls==='hi'?'down':'keep';
+        if(near(v.t,E.uoT,Math.max(0.6,E.uoT*0.03)))o.push({field:'t',ok:true});
+        else{const alt=pt.kg*(pt.peds||pt.kg<30?0.5:1);
+          o.push({field:'t',ok:false,msg:near(v.t,alt,0.6)?(pt.peds||pt.kg<30?'<b>Mistake: used the adult factor.</b> A child or any patient under 30 kg needs <b>1 mL/kg/hr</b>.':'<b>Mistake: used the child factor.</b> An adult target is <b>0.5 mL/kg/hr</b>.'):`Target = ${pt.peds||pt.kg<30?'1':'0.5'} mL/kg/hr × ${pt.kg} kg.`})}
+        if(v.a===ans)o.push({field:'a',ok:true});
+        else o.push({field:'a',ok:false,msg:ans==='up'?'<b>Mistake:</b> urine output is BELOW target. That means underperfusion, so the LR rate goes UP.':ans==='down'?'<b>Mistake:</b> urine output is ABOVE target. That risks over-resuscitation (edema, compartment problems), so the rate comes DOWN.':'<b>Mistake:</b> urine output is within the target range. No change needed.'});
+        return o}}]}
+  function slots2(pt){return pt.peds?PEDS:ADULT}
+
+  // -------- Learn state (in memory; mode + tab persist) --------
+  let LRN=null;
+  function newPatient(seed){const sd=seed!=null?seed>>>0:(Math.floor(Math.random()*1e9)+1);
+    LRN={seed:sd,pt:genPatient(sd),i:0,tries:{},first:{},shown:{},assisted:{},vals:{}}}
+  function ensureLRN(){if(!LRN)newPatient();return LRN}
+  function patientCard(pt){
+    const dp=Object.keys(pt.sel);
+    const facts=[`<li><b>Who:</b> ${pt.peds?'Child':'Adult'} · weight <b>${pt.lb?fmt(pt.lb)+' lb':pt.kg+' kg'}</b></li>`,
+      `<li><b>Burned:</b> <b>${hrTxt(pt.burnMin)} ago</b>, arriving now</li>`,
+      `<li><b>EMS fluid before arrival:</b> <b>${pt.ph>0?fmt(pt.ph)+' mL LR':'none'}</b></li>`,
+      `<li><b>Chart to use:</b> ${pt.peds?'peds (head 18, legs 13.5 each)':'adult rule of nines'}</li>`].join('');
+    const regs=dp.map(k=>{const row=DEPTHS.find(x=>x[0]===pt.sel[k]);return `<li class="${row[2]?'':'sup'}"><b>${esc(LAB[k])}</b> ${slots2(pt)[k]}% · ${esc(row[1])}${row[2]?'':' <i>(not counted)</i>'}</li>`}).join('');
+    return `<div class="card bl-pt"><div class=bl-pt-h><b>Patient</b><span class=small>case #${LRN.seed}</span></div>
+      <div class=bl-pt-b>${bodySVGx(pt.sel,pt.peds,true)}<div class=bl-pt-t><ul class=bl-facts>${facts}</ul><div class=bl-reg-h>Burned regions</div><ul class=bl-regs>${regs}</ul></div></div></div>`}
+  function stepper(L,spec){
+    return `<ol class=bl-steps aria-label="Parkland steps">${spec.map((s,i)=>`<li class="bl-sp${i<L.i?' done':''}${i===L.i?' cur':''}" ${i===L.i?'aria-current=step':''}><span>${i<L.i?'✓':i+1}</span><em>${esc(s.title.replace(/ \(.*\)/,''))}</em></li>`).join('')}</ol>`}
+  function fieldsHTML(s,L){return s.fields.map(f=>{
+    if(f.type==='choice')return `<div class=bl-f><span class=bl-fl>${f.label}</span><div class=bl-choice role=radiogroup>${f.opts.map(([k,l])=>`<button type=button class="bl-cb${L.vals.a===k?' on':''}" role=radio aria-checked="${L.vals.a===k}" data-k="${k}">${l}</button>`).join('')}</div><div class=bl-ff data-f="${f.id}"></div></div>`;
+    const v=L.vals[f.id];return `<label class=bl-f><span class=bl-fl>${f.label}</span><span class=bsim-ig><input class=bl-in data-f="${f.id}" type=number inputmode=decimal step=any value="${v==null?'':v}" aria-label="${esc(f.label)}"><em>${f.unit}</em></span><span class=bl-ff data-f="${f.id}"></span></label>`}).join('')}
+  function paintLearn(){const root=document.getElementById('bl-root');if(!root)return;const L=ensureLRN(),pt=L.pt,spec=stepsFor(pt);const worked=S.lmode==='worked';
+    const done=L.i>=spec.length;
+    const head=`<div class=bl-modes role=tablist><button role=tab aria-selected="${worked}" class="${worked?'on':''}" onclick="BSIM.setLMode('worked')">👀 Show me a worked example</button><button role=tab aria-selected="${!worked}" class="${!worked?'on':''}" onclick="BSIM.setLMode('try')">✍️ Your turn</button><button class=btn onclick="BSIM.nextPatient()">🎲 New patient</button></div>`;
+    let stage='';
+    if(done){
+      const n=spec.length,got=Object.keys(L.first).filter(k=>L.first[k]).length,asst=Object.keys(L.assisted).length;
+      stage=`<div class="card bl-sum"><h3>${worked?'Worked example complete':'Patient done'}</h3>
+        <table class=bl-tab><tbody>${spec.map(s=>`<tr><td><b>${esc(s.title)}</b></td><td>${s.worked()}</td></tr>`).join('')}</tbody></table>
+        ${worked?'':`<p class=bl-score><b>${got}/${n}</b> steps right on the first try${asst?` · ${asst} used “Show me”`:''}.</p>`}
+        <div class=bl-callout><b>Why this exam standard?</b> Parkland (4 mL/kg/%TBSA) is the formula the course tests. Newer ABA guidance starts adults near 2 mL/kg/%TBSA and many pediatric burn protocols use 3 mL/kg/%TBSA plus maintenance fluid; every version is then titrated to urine output. Rule of thumb for titration: low → up, high → down, small steps (many protocols use about 10% per hour), recheck in an hour.</div>
+        <div class=bl-act><button class="btn primary" onclick="BSIM.nextPatient()">🎲 Another patient</button><button class=btn onclick="BSIM.setLMode('${worked?'try':'worked'}')">${worked?'Try one yourself →':'See a worked example'}</button></div></div>`;
+    }else{
+      const s=spec[L.i];const adv=S.level==='adv';
+      if(worked){
+        stage=`<div class="card bl-step"><div class=bl-sh><span class=bl-num>${L.i+1}</span><h3>${esc(s.title)}</h3></div>
+          <p class=bl-why>${s.why}</p>${adv?'':`<div class=bl-formula>${s.formula}</div>`}
+          <div class="bl-ok bl-solved"><b>Worked:</b><p>${s.worked()}</p></div>
+          <div class=bl-act><button class="btn primary" id=bl-next>${L.i+1<spec.length?'Next step →':'Finish'}</button></div></div>`;
+      }else{
+        const t=L.tries[s.id]||0;const hintOn=L.shown[s.id];
+        stage=`<div class="card bl-step"><div class=bl-sh><span class=bl-num>${L.i+1}</span><h3>${esc(s.title)}</h3></div>
+          <p class=bl-why>${s.why}</p>${adv?'':`<div class=bl-formula>${s.formula}</div>`}
+          <div class=bl-fields>${fieldsHTML(s,L)}</div>
+          <div id=bl-fb class=bl-fb aria-live=polite></div>
+          ${hintOn?`<div class="bl-ok bl-hintbox"><b>Substituted:</b><p>${s.worked()}</p></div>`:''}
+          <div class=bl-act><button class="btn primary" id=bl-chk>Check</button><button class=btn id=bl-hint>${hintOn?'Hide the worked step':(t?'Show me this step':'Hint: show the worked step')}</button></div></div>`;
+      }
+    }
+    root.innerHTML=head+patientCard(pt)+stepper(L,spec)+stage;
+    wireLearn(spec);
+  }
+  function wireLearn(spec){const L=LRN,root=document.getElementById('bl-root');if(!root)return;
+    const nxt=root.querySelector('#bl-next');if(nxt)nxt.onclick=()=>{L.i++;paintLearn();scrollStep()};
+    const s=spec[L.i];if(!s||S.lmode==='worked')return;
+    root.querySelectorAll('.bl-in').forEach(el=>{el.oninput=()=>{L.vals[el.dataset.f]=el.value===''?undefined:parseFloat(el.value)};el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check(spec)}}});
+    root.querySelectorAll('.bl-cb').forEach(b=>b.onclick=()=>{L.vals.a=b.dataset.k;root.querySelectorAll('.bl-cb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});
+    const c=root.querySelector('#bl-chk');if(c)c.onclick=()=>check(spec);
+    const h=root.querySelector('#bl-hint');if(h)h.onclick=()=>{L.shown[s.id]=!L.shown[s.id];if(L.shown[s.id])L.assisted[s.id]=1;paintLearn()};
+  }
+  function scrollStep(){const e=document.querySelector('.bl-steps');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  function check(spec){const L=LRN,s=spec[L.i];if(!s)return;
+    const vals={};let missing=false;
+    s.fields.forEach(f=>{if(f.type==='choice'){if(!L.vals.a)missing=true;vals.a=L.vals.a}else{const v=L.vals[f.id];if(v==null||isNaN(v))missing=true;vals[f.id]=v}});
+    const fb=document.getElementById('bl-fb');
+    if(missing){fb.innerHTML='<div class="bl-no">Fill in every box first.</div>';return}
+    L.tries[s.id]=(L.tries[s.id]||0)+1;
+    const res=s.diag(vals);const allOk=res.every(r=>r.ok);
+    document.querySelectorAll('.bl-ff').forEach(e=>e.innerHTML='');
+    res.forEach(r=>{const e=document.querySelector(`.bl-ff[data-f="${r.field}"]`);if(e)e.innerHTML=r.ok?'<span class=bl-tick>✓ correct</span>':`<span class=bl-x>${r.msg}</span>`});
+    if(allOk){
+      if(L.first[s.id]==null){L.first[s.id]=(L.tries[s.id]===1&&!L.assisted[s.id]);if(L.first[s.id]&&typeof Gx!=='undefined')Gx.award(1,1,null)}
+      fb.innerHTML=`<div class="bl-ok"><b>Correct.</b><p>${s.worked()}</p></div><div class=bl-act><button class="btn primary" id=bl-go>${L.i+1<spec.length?'Next step →':'Finish'}</button></div>`;
+      document.querySelectorAll('.bl-in,.bl-cb,#bl-chk').forEach(e=>e.disabled=true);
+      const go=document.getElementById('bl-go');go.onclick=()=>{L.i++;paintLearn();scrollStep()};go.focus({preventScroll:true});
+    }else{L.first[s.id]=L.first[s.id]||false;
+      fb.innerHTML=`<div class="bl-no"><b>Not yet.</b> Fix the box${res.filter(r=>!r.ok).length>1?'es':''} marked below, then Check again.${(L.tries[s.id]||0)>=2?' Still stuck? Use <b>Show me this step</b>.':''}</div>`}
+  }
+  function setLMode(m){S.lmode=m==='try'?'try':'worked';save();const L=ensureLRN();L.i=0;L.tries={};L.first={};L.shown={};L.assisted={};L.vals={};route()}
+  function nextPatient(seed){newPatient(seed);route()}
+  function setTab(t){S.tab=t==='sandbox'?'sandbox':'learn';save();route()}
+
   // -------- Event wiring (after render) --------
   function after(){
     // Click/keyboard on SVG regions.
-    const svg=document.querySelector('.bsim-body');
+    if(S.tab==='learn'){paintLearn();return}
+    const svg=document.querySelector('.bsim-body:not(.bsim-ro)');
     if(svg){const handle=(e,k)=>{e.preventDefault();toggleRegion(k)};
       svg.querySelectorAll('.bsim-zone').forEach(el=>{
         const k=el.dataset.k;
@@ -9178,7 +9684,7 @@ const BSIM=(()=>{
   // -------- Mutators --------
   function toggleRegion(k){if(!LAB[k])return;if(S.sel[k])delete S.sel[k];else S.sel[k]=S.depth;save();if(typeof Gx!=='undefined')Gx.award(1,1,null);route()}
   function clearRegion(k){delete S.sel[k];save();route()}
-  function reset(){S=Object.assign({},DEF,{level:S.level,peds:S.peds});save();route()}
+  function reset(){S=Object.assign({},DEF,{level:S.level,peds:S.peds,tab:S.tab,lmode:S.lmode});save();route()}
   function setPeds(v){S.peds=!!v;save();route()}
   function setLevel(v){S.level=v==='adv'?'adv':'beg';save();route()}
   function setDepth(v){if(!DEPTH_IDX.hasOwnProperty(v))return;S.depth=v;save();
@@ -9198,9 +9704,9 @@ const BSIM=(()=>{
       <div class=bsim-case-grid>${CASES.map(c=>`<button class=bsim-case-card onclick="BSIM.loadCase('${c.id}')"><b>${esc(c.title)}</b><small>${esc(c.brief)}</small></button>`).join('')}</div>`;
     document.querySelector('.wrap').prepend(div);div.scrollIntoView({behavior:'smooth',block:'start'})}
 
-  return {view,after,toggleRegion,clear:clearRegion,reset,setPeds,setLevel,setDepth,setWkg,setBurnMin,setPrehosp,setUO,caseMenu,loadCase,clearCase,
+  return {setTab,setLMode,nextPatient,view,after,toggleRegion,clear:clearRegion,reset,setPeds,setLevel,setDepth,setWkg,setBurnMin,setPrehosp,setUO,caseMenu,loadCase,clearCase,
     // test hooks
-    _tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES}
+    _gen:genPatient,_goto:(i)=>{const L=ensureLRN();L.i=i;L.tries={};L.vals={};paintLearn()},_steps:stepsFor,_lrn:()=>LRN,_tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES}
 })();
 
 VIEWS.burnsim=()=>BSIM.view();
@@ -11039,6 +11545,41 @@ const GLOSS=[
   if(DOM){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()}
 })();
 
+/* ---------- Guard: casual copy deterrents (backlog #4, Lia 12/3 "Studio only + deterrents") ----------
+   CASUAL ONLY. A hosted single-file page exposes its source; see plans/specs/security.md for what is and is not protected.
+   Setting: localStorage n316e4:guard = 'on' (default) | 'off'. No dialogs, no aria changes, no pointer-events tricks.
+   Never touches inputs, the search box, the glossary view/tooltips or the cram-sheet download. */
+(function(){
+  if(typeof document==='undefined'||typeof window==='undefined'||!window.addEventListener||!document.documentElement||!document.documentElement.setAttribute)return;
+  const KEY='n316e4:guard';
+  const ALLOW='input,textarea,select,[contenteditable=""],[contenteditable="true"],.search,#sq,#sres,.gl-head,.gl-find,.gl-grid,.gl-list,.gl-card,.gl-pop';
+  const EDIT='input,textarea,select,[contenteditable=""],[contenteditable="true"]';
+  function on(){try{return localStorage.getItem(KEY)!=='off'}catch(_){return true}}
+  function el(n){return n&&n.nodeType===3?n.parentElement:n}
+  function allowed(n){n=el(n);return !!(n&&n.closest&&n.closest(ALLOW))}
+  function editing(){const a=document.activeElement;return !!(a&&a.matches&&a.matches(EDIT))}
+  function apply(){const v=on();const h=document.documentElement;if(v)h.setAttribute('data-guard','on');else h.removeAttribute('data-guard')}
+  function selAllowed(){try{const s=getSelection();if(!s||!s.rangeCount)return false;return allowed(s.anchorNode)&&allowed(s.focusNode)}catch(_){return false}}
+  function blockClip(e){if(!on())return;if(allowed(e.target)||editing()||selAllowed())return;e.preventDefault()}
+  document.addEventListener('copy',blockClip,true);
+  document.addEventListener('cut',blockClip,true);
+  document.addEventListener('contextmenu',e=>{if(!on())return;if(allowed(e.target))return;e.preventDefault()},true);
+  document.addEventListener('keydown',e=>{
+    if(!on()||editing()||allowed(e.target))return;
+    const k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;let hit=false;
+    if(e.key==='F12')hit=true;
+    else if(mod&&!e.shiftKey&&!e.altKey&&(k==='s'||k==='p'||k==='u'))hit=true;
+    else if(mod&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))hit=true;
+    else if(e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='c'||k==='u'))hit=true;
+    if(hit)e.preventDefault();
+  },true);
+  document.addEventListener('pointerdown',apply,true);
+  window.addEventListener('hashchange',apply);
+  window.addEventListener('focus',apply);
+  window.LabGuard={isOn:on,set(v){try{localStorage.setItem(KEY,v?'on':'off')}catch(_){}apply()},apply};
+  apply();
+})();
+
 /* ---------- Desktop app install (capability `desktop`, declared 12/2 → version 1796223276-7bfa) ----------
    Lia 12/2: wants to open the lab without the chat, as a Mac/Windows app. The Claude desktop app offers "Install as app" for
    artifacts that declare `desktop`. This module adds an in-page "Install as app" / "Open app" button (rail + #more) where
@@ -11071,6 +11612,490 @@ const GLOSS=[
     const go=()=>d.install.state().then(st).catch(()=>{});go();
     addEventListener('hashchange',()=>setTimeout(go,60))}).catch(()=>{});
 })();
+
+/* ---------- Interactive practice (#interact): four non-quiz interaction types ----------
+   Lia 12/3: "It all seems like the same quizzes... interactiveness is severely lacking."
+   Modes: order (drag-to-sequence), hot (labeled-diagram hotspots), match (timed pair matching), flow (timed branching patient).
+   ADR-7  One module, one root (#ixroot) repainted from small state objects; one delegated click/pointer listener.
+          Why: the router replaces #main on every hash change, so per-mode hashes would wipe state mid-game; modes keep state
+          in the closure and only the mode picker uses the hash (#interact, #interact-order, ...).
+          Alternative: one module per mode (rejected: 4x boilerplate for header, timer, XP, progress, calm handling).
+   ADR-8  Drag is hand-rolled Pointer Events + FLIP (no library: ADR-2 says no network/npm). Touch-safe because only the grip has
+          touch-action:none. Every card also has up/down buttons and arrow keys on the grip, so drag is never the only path.
+   ADR-9  Diagrams are inline SVG zones that are real focusable buttons (role=button, aria-label), plus a chip list on phones where
+          the SVG labels would shrink below 10 px. Scoring = first-try correct, so hints never reveal the answer.
+   ADR-10 Flow timers pick the passive choice on timeout (the realistic cost of inaction). Timed is a toggle, default off in calm
+          mode, because countdowns are stressful for some ADHD users. Calm mode / reduced motion removes shake, FLIP, bars.
+   Content lives in mod_interact_data.js (const IX) and is read lazily. XP via Gx.award(score,max,host). Progress: store 'ix'. */
+const IXM=(()=>{
+  const SV=(p)=>`<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true>${p}</svg>`;
+  const MODES={
+    order:{l:'Put in order',d:'Drag the steps into the right sequence, then see why each step goes where it does.',unit:'sequences',
+      ic:SV('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>')},
+    hot:{l:'Tap the diagram',d:'Link a clinical picture to the exact place on an anatomy diagram.',unit:'diagrams',
+      ic:SV('<circle cx=12 cy=12 r=9 /><circle cx=12 cy=12 r=3 /><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>')},
+    match:{l:'Match pairs',d:'Pair findings with causes against the clock and build a streak.',unit:'rounds',
+      ic:SV('<rect x=3 y=4 width=7 height=6 rx=1.5 /><rect x=14 y=14 width=7 height=6 rx=1.5 /><path d="M10 7h2a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2"/>')},
+    flow:{l:'Run the case',d:'Make timed decisions as a patient changes. Every choice moves the vital signs.',unit:'cases',
+      ic:SV('<path d="M3 12h4l2-6 4 12 2-6h6"/>')}
+  };
+  const dat=()=>IX;                       // lazy: mod_interact_data.js sorts after this file
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const calm=()=>{try{return document.documentElement.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}catch(e){return false}};
+  const root=()=>document.getElementById('ixroot');
+  const prog=()=>{try{return store.get('ix',{})||{}}catch(e){return {}}};
+  const saveProg=(id,pct,extra)=>{try{const p=prog();const o=p[id]||{};o.n=(o.n||0)+1;o.last=pct;o.best=Math.max(o.best||0,pct);Object.assign(o,extra||{});p[id]=o;store.set('ix',p)}catch(e){}};
+  const chipC=ch=>`<span class="chip c${ch} ix-ch">Ch ${ch}</span>`;
+  const shuffle=(a,avoid)=>{const r=a.slice();for(let k=0;k<20;k++){for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
+    if(!avoid||r.some((v,i)=>v!==a[i]))break}return r};
+  const award=(s,m)=>{try{if(typeof Gx!=='undefined'&&Gx.award)Gx.award(s,m,root())}catch(e){}};
+  let timers=[];const clearTimers=()=>{timers.forEach(t=>clearInterval(t));timers=[]};
+  const tick=(fn,ms)=>{const t=setInterval(()=>{if(!root()){clearInterval(t);return}fn()},ms);timers.push(t);return t};
+  let ST={mode:null,set:null,g:null};
+
+  /* ---------------- shell: hub, set pickers ---------------- */
+  function hubHTML(){const P=prog(),D=dat();
+    return `<section class=ix-hero><span class=ix-eye>Beyond multiple choice</span><h1>Interactive practice</h1>
+      <p>Four ways to learn that make you do something: sequence, locate, match and decide. Short rounds, instant explanations.</p></section>
+     <div class=ix-modes>${Object.keys(MODES).map(k=>{const m=MODES[k],list=D[k],done=list.filter(s=>(P[s.id]||{}).n).length;
+      return `<button class="ix-mode" data-act=mode data-mode=${k}><span class=ix-mic>${m.ic}</span><b>${m.l}</b><small>${m.d}</small>
+        <span class=ix-mfoot><em>${list.length} ${m.unit}</em><span class="ix-dots">${list.map(s=>`<i class="${(P[s.id]||{}).n?'on':''}"></i>`).join('')}</span><span class=ix-mdone>${done}/${list.length} tried</span></span></button>`}).join('')}</div>`}
+  function setsHTML(mode){const m=MODES[mode],P=prog();
+    return `<div class=ix-bar><button class=btn data-act=hub>← Interactive</button><span class=ix-mtitle>${m.ic}<b>${m.l}</b></span></div>
+     <p class=ix-sub>${m.d}</p>
+     <div class=ix-sets>${dat()[mode].map(s=>{const p=P[s.id]||{};
+      return `<button class=ix-set data-act=open data-id="${s.id}">${chipC(s.ch)}<b>${esc2(s.title)}</b><small>${mode==='order'?s.steps.length+' steps':mode==='hot'?s.qs.length+' prompts':mode==='match'?s.pairs.length+' pairs':s.nodes.length+' decisions'}</small>
+        <span class="ix-best ${p.n?'on':''}">${p.n?'Best '+Math.round((p.best||0)*100)+'%':'New'}</span></button>`}).join('')}</div>`}
+  function view(arg){clearTimers();ST={mode:MODES[arg]?arg:null,set:null,g:null};return `<div id=ixroot class=ix>${ST.mode?setsHTML(ST.mode):hubHTML()}</div>`}
+  function paint(html){const r=root();if(r)r.innerHTML=html}
+  function after(arg){const r=root();if(!r)return;
+    r.addEventListener('click',onClick);r.addEventListener('pointerdown',dragStart);r.addEventListener('keydown',onKey)}
+
+  /* ---------------- click router ---------------- */
+  function onClick(e){const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+    if(a==='mode'){location.hash='interact-'+t.dataset.mode;return}
+    if(a==='hub'){location.hash='interact';return}
+    if(a==='sets'){clearTimers();ST.g=null;paint(setsHTML(ST.mode));return}
+    if(a==='open'){openSet(t.dataset.id);return}
+    if(a==='again'){openSet(ST.set.id);return}
+    if(a==='mv'){move(t.closest('.ix-card'),+t.dataset.d);return}
+    if(a==='check')return orderCheck();
+    if(a==='zone'||(t.dataset.z&&a==='zonec'))return hotPick(t.dataset.z,t);
+    if(a==='hnext')return hotNext();
+    if(a==='mi')return matchPick(t);
+    if(a==='timed'){ST.g.timed=!ST.g.timed;try{store.set('ixtimed',ST.g.timed)}catch(_){ }flowPaint();return}
+    if(a==='fch')return flowChoose(+t.dataset.i,false);
+    if(a==='fnext')return flowNext()}
+  function openSet(id){const s=dat()[ST.mode].find(x=>x.id===id);if(!s)return;clearTimers();ST.set=s;
+    ({order:orderInit,hot:hotInit,match:matchInit,flow:flowInit})[ST.mode](s)}
+  function onKey(e){const g=e.target.closest&&e.target.closest('.ix-grip');if(g&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();move(g.closest('.ix-card'),e.key==='ArrowUp'?-1:1);g.focus()}
+    const z=e.target.closest&&e.target.closest('.ix-z');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hotPick(z.dataset.z,z)}}
+  function head(title,sub,extra){return `<div class=ix-bar><button class=btn data-act=sets>← ${MODES[ST.mode].l}</button><span class=ix-mtitle>${chipC(ST.set.ch)}<b>${esc2(title)}</b></span>${extra||''}</div>${sub?`<p class=ix-sub>${sub}</p>`:''}`}
+  function pctBar(p){return `<div class=ix-meter><em style="width:${Math.round(p*100)}%"></em></div>`}
+  function summaryHTML(title,score,max,lines,extra){const p=max?score/max:0;
+    return `<section class="ix-sum ${p>=.8?'good':p>=.5?'mid':'low'}"><div class=ix-ring style="--p:${Math.round(p*100)}"><b>${Math.round(p*100)}%</b></div>
+      <div><h2>${esc2(title)}</h2><p>${score} of ${max}${extra?' · '+extra:''}</p></div></section>${lines||''}
+      <div class=ix-cta><button class="btn primary big" data-act=again>Try again</button><button class="btn big" data-act=sets>Pick another</button></div>`}
+
+  /* ================= 1. ORDER ================= */
+  let OR=null,D=null;
+  function orderInit(s){const n=s.steps.length;OR={arr:shuffle([...Array(n).keys()],true),checked:false};orderPaint()}
+  function orderPaint(){const s=ST.set,n=s.steps.length;
+    const cards=OR.arr.map((si,pos)=>cardHTML(si,pos));
+    paint(`${head(s.title,'Drag the grip, or use the arrows, to put the steps in the correct order.')}
+     <div class=ix-scn>${esc2(s.scn)}</div>
+     <ol class=ix-list id=ixlist>${cards.join('')}</ol>
+     <div class=ix-cta><button class="btn primary big" data-act=check>Check my order</button><span class=ix-hint>${n} steps · exact position counts</span></div>`)}
+  function cardHTML(si,pos,res){const st=ST.set.steps[si];
+    return `<li class="ix-card ${res?res.cls:''}" data-i=${si}><span class=ix-n>${pos+1}</span><button class=ix-grip aria-label="Move step. Drag, or press arrow up or down" ${OR.checked?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=9 cy=6 r=1.6 /><circle cx=15 cy=6 r=1.6 /><circle cx=9 cy=12 r=1.6 /><circle cx=15 cy=12 r=1.6 /><circle cx=9 cy=18 r=1.6 /><circle cx=15 cy=18 r=1.6 /></svg></button>
+      <div class=ix-ct><span>${esc2(st.t)}</span>${res?`<small class=ix-why>${res.ok?'<b>Correct.</b> ':`<b>Was step ${res.from+1}.</b> `}${esc2(st.why)}</small>`:''}</div>
+      ${OR.checked?'':`<span class=ix-mv><button data-act=mv data-d=-1 aria-label="Move up">▲</button><button data-act=mv data-d=1 aria-label="Move down">▼</button></span>`}</li>`}
+  const listEl=()=>document.getElementById('ixlist');
+  function renumber(){const l=listEl();if(!l)return;[...l.children].forEach((c,i)=>{c.querySelector('.ix-n').textContent=i+1});OR.arr=[...l.children].map(c=>+c.dataset.i)}
+  function flip(list,fn,skip){const els=[...list.children];const first=new Map(els.map(e=>[e,e.getBoundingClientRect().top]));fn();
+    if(calm())return;els.forEach(e=>{if(e===skip)return;const d=first.get(e)-e.getBoundingClientRect().top;if(!d)return;
+      e.style.transition='none';e.style.transform=`translateY(${d}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='transform .2s cubic-bezier(.2,0,0,1)';e.style.transform=''}))})}
+  function move(card,d){if(!card||OR.checked)return;const l=card.parentNode,sib=d<0?card.previousElementSibling:card.nextElementSibling;if(!sib)return;
+    flip(l,()=>{if(d<0)l.insertBefore(card,sib);else l.insertBefore(sib,card)},null);renumber()}
+  function dragStart(e){const grip=e.target.closest&&e.target.closest('.ix-grip');if(!grip||!OR||OR.checked||grip.disabled)return;e.preventDefault();
+    const card=grip.closest('.ix-card'),list=card.parentNode,cr=card.getBoundingClientRect();
+    D={card,list,grab:e.clientY-cr.top,id:e.pointerId};card.classList.add('drag');
+    document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);dragMove(e)}
+  function dragMove(e){if(!D||e.pointerId!==D.id)return;const c=D.card,l=D.list,lr=l.getBoundingClientRect();
+    let top=e.clientY-lr.top-D.grab;top=Math.max(0,Math.min(top,l.offsetHeight-c.offsetHeight));
+    c.style.transition='none';c.style.transform=`translateY(${top-c.offsetTop}px)`;
+    const mid=top+c.offsetHeight/2,nx=c.nextElementSibling,pv=c.previousElementSibling;
+    if(nx&&mid>nx.offsetTop+nx.offsetHeight/2){flip(l,()=>l.insertBefore(c,nx.nextSibling),c);c.style.transform=`translateY(${top-c.offsetTop}px)`}
+    else if(pv&&mid<pv.offsetTop+pv.offsetHeight/2){flip(l,()=>l.insertBefore(c,pv),c);c.style.transform=`translateY(${top-c.offsetTop}px)`}}
+  function dragEnd(e){if(!D)return;const c=D.card;document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);
+    c.style.transition=calm()?'none':'transform .18s cubic-bezier(.2,0,0,1)';c.style.transform='';c.classList.remove('drag');D=null;renumber()}
+  function orderCheck(){if(OR.checked)return;const s=ST.set,n=s.steps.length,cur=OR.arr.slice();let ok=0;
+    const res={};cur.forEach((si,pos)=>{const good=si===pos;if(good)ok++;res[si]={ok:good,from:pos,cls:good?'ok':'bad'}});
+    OR.checked=true;OR.arr=[...Array(n).keys()];const l=listEl();const lt0=l.getBoundingClientRect().top;const first=new Map([...l.children].map(e=>[+e.dataset.i,e.getBoundingClientRect().top-lt0]));
+    paint(`${head(s.title)}<div class=ix-scn>${esc2(s.scn)}</div>${summaryHTML(ok===n?'Perfect sequence':ok>=n-1?'Nearly there':'Review the order',ok,n,'',`${n-ok} out of place`)}
+      <ol class=ix-list id=ixlist>${OR.arr.map((si,pos)=>cardHTML(si,pos,res[si])).join('')}</ol>`);
+    if(!calm()){const nl=listEl(),lt1=nl.getBoundingClientRect().top;[...nl.children].forEach(e=>{const d=first.get(+e.dataset.i)-(e.getBoundingClientRect().top-lt1);if(d){e.style.transition='none';e.style.transform=`translateY(${d}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='transform .45s cubic-bezier(.2,0,0,1)';e.style.transform=''}))}})}
+    saveProg(s.id,ok/n);award(ok,n)}
+
+  /* ================= 2. HOTSPOTS ================= */
+  const pill=(x,y,t,a,fs)=>{fs=fs||15;const w=Math.ceil(t.length*fs*.56+22),x0=a==='end'?x-w:x;
+    return `<g class=ix-pill><rect x=${x0} y=${y-14} width=${w} height=28 rx=14 /><text x=${x0+w/2} y=${y+5} text-anchor=middle font-size=${fs}>${esc2(t)}</text></g>`};
+  const zg=(z,name,shape,lab,lead)=>`<g class="ix-z" data-act=zone data-z=${z} tabindex=0 role=button aria-label="${esc2(name)}">${shape}${lead?`<path class=ix-lead d="${lead}" />`:''}${lab}</g>`;
+  function biliSVG(Z){const nm=Object.fromEntries(Z.map(a=>[a[0],a[1]]));
+    const hit=d=>`<path class=ix-hit d="${d}" />`;
+    const duct=(d)=>`<path class="ix-duct" d="${d}" /><path class="ix-hit open" d="${d}" />`;
+    const org=(d,c)=>`<path class="ix-org ${c||''}" d="${d}" />`;
+    const L='M40 118 C40 70 110 40 190 44 C250 46 300 70 310 110 C318 145 290 170 250 172 C200 176 160 160 120 168 C80 176 40 160 40 118Z';
+    const G='M262 217 C285 217 300 242 296 272 C292 300 270 310 254 298 C240 286 240 260 246 240 C249 226 254 217 262 217Z';
+    const P='M205 345 C205 318 250 312 285 326 C340 332 420 330 480 342 C500 348 498 372 478 378 C420 388 340 386 290 384 C255 392 205 382 205 345Z';
+    const DU='M250 296 C185 290 160 330 168 360 C176 395 225 410 285 404';
+    const CYS='M252 226 C244 222 234 218 224 213',CHD='M196 170 C204 186 214 200 222 212',CBD='M222 212 C220 255 208 300 204 338',PD='M470 360 C400 356 330 356 270 352 C240 350 220 348 208 346';
+    return `<svg class=ix-svg viewBox="0 0 560 440" role=group aria-label="Biliary tree and pancreas diagram">
+      ${zg('liver',nm.liver,org(L,'liv')+hit(L),pill(110,100,nm.liver))}
+      ${zg('gb',nm.gb,org(G,'gb')+hit(G),pill(338,262,nm.gb),'M336 262 L292 262')}
+      ${zg('pancreas',nm.pancreas,org(P,'pan')+hit(P),pill(330,302,nm.pancreas),'M330 316 L330 340')}
+      ${zg('duo',nm.duo,`<path class="ix-duo" d="${DU}" />${hit(DU)}`,pill(48,396,nm.duo),'M150 396 L176 380')}
+      ${zg('chd',nm.chd,duct(CHD),pill(20,176,nm.chd,'start',14),'M196 176 L170 176')}
+      ${zg('cystic',nm.cystic,duct(CYS),pill(334,208,nm.cystic),'M332 208 L244 220')}
+      ${zg('cbd',nm.cbd,duct(CBD),pill(20,262,nm.cbd,'start',14),'M142 262 L216 262')}
+      ${zg('pduct',nm.pduct,duct(PD),pill(400,410,nm.pduct,'start',14),'M420 396 L410 360')}
+      ${zg('ampulla',nm.ampulla,`<circle class="ix-dot" cx=204 cy=342 r=9 /><circle class=ix-hit cx=204 cy=342 r=20 />`,pill(20,330,nm.ampulla,'start',14),'M160 330 L196 340')}
+      </svg>`}
+  function wave(y,amp,n,x0,x1){let d=`M${x0} ${y}`;const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=i%2?amp:-amp;d+=` Q${x0+w*i+w/2} ${y+a} ${x0+w*(i+1)} ${y}`}return d}
+  function skinSVG(Z){const nm=Object.fromEntries(Z.map(a=>[a[0],a[1]])),X0=20,X1=340;
+    const band=(id,y0,y1,cls,extra,lab,ly)=>zg(id,nm[id],`<rect class="ix-band ${cls}" x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />${extra||''}<rect class=ix-hit x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />`,pill(356,ly,lab,'start',15),`M${X1} ${ly} L${X1+14} ${ly}`);
+    let cells='';for(let i=0;i<8;i++)cells+=`<ellipse class=ix-cell cx=${46+i*38} cy=${76+(i%2)*6} rx=15 ry=8 />`;
+    let basal='';for(let i=0;i<9;i++)basal+=`<rect class="ix-cell b" x=${28+i*35} y=100 width=26 height=13 rx=5 />`;
+    let fat='';for(let r=0;r<2;r++)for(let i=0;i<8;i++)fat+=`<circle class=ix-fat cx=${44+i*38+(r%2)*18} cy=${316+r*34} r=16 />`;
+    const nerve=`<path class=ix-nerve d="M120 114 L120 160 M121 140 q-8 4 -14 2 M121 150 q9 3 15 0"/><path class=ix-cap d="M214 116 q-10 22 0 44 q12 -22 0 -44Z"/>`;
+    const gland=`<path class=ix-hair d="M290 114 L290 214"/><ellipse class=ix-gl cx=290 cy=232 rx=12 ry=16 /><path class=ix-sweat d="M96 118 C96 170 120 190 100 220 C86 244 118 250 106 270 M96 118"/><circle class=ix-gl cx=104 cy=272 r=12 />`;
+    return `<svg class=ix-svg viewBox="0 0 600 400" role=group aria-label="Skin cross-section diagram">
+      ${band('corneum',30,52,'cor',`<path class=ix-flake d="${wave(30,5,10,X0,X1)}"/>`,'Stratum corneum',41)}
+      ${band('squamous',52,96,'squ',cells,'Squamous cell layer',74)}
+      ${band('basal',96,116,'bas',basal,'Basal cell layer',106)}
+      ${band('papillary',116,180,'pap',nerve,'Upper (papillary) dermis',148)}
+      ${band('reticular',180,296,'ret',gland,'Deep (reticular) dermis',238)}
+      ${band('hypo',296,384,'hyp',fat,'Hypodermis (fat)',340)}
+      </svg>`}
+  function hotInit(s){ST.g={qi:0,first:0,res:[],tried:{},done:false,ok:false};hotPaint()}
+  function hotPaint(){const s=ST.set,g=ST.g,q=s.qs[g.qi],svg=s.svg==='bili'?biliSVG(s.zones):skinSVG(s.zones);
+    const chips=s.zones.map(z=>`<button class="ix-zc" data-act=zonec data-z=${z[0]}>${esc2(z[1])}</button>`).join('');
+    paint(`${head(s.title,s.intro)}${pctBar(g.qi/s.qs.length)}
+     <div class=ix-hot><div class=ix-prompt><span class=ix-qn>Prompt ${g.qi+1} of ${s.qs.length}</span><p>${esc2(q.q)}</p><div id=ixfb class=ix-fb aria-live=polite></div></div>
+      <div class=ix-diagram>${svg}</div><div class=ix-zlist>${chips}</div></div>`);
+    Object.keys(g.tried).forEach(z=>markZone(z,'bad'))}
+  function markZone(z,cls){document.querySelectorAll(`#ixroot [data-z="${z}"]`).forEach(e=>{e.classList.remove('bad','ok');e.classList.add(cls);if(e.classList.contains('ix-zc'))e.disabled=true})}
+  function hotPick(z,el){const s=ST.set,g=ST.g;if(!g||g.ok)return;const q=s.qs[g.qi],name=(s.zones.find(a=>a[0]===z)||[])[1]||z;
+    if(z===q.z){g.ok=true;const clean=!Object.keys(g.tried).length;if(clean)g.first++;g.res.push(clean);markZone(z,'ok');
+      const last=g.qi===s.qs.length-1;const fb=document.getElementById('ixfb');
+      fb.className='ix-fb ok';fb.innerHTML=`<b>${clean?'Correct.':'Got it.'}</b> ${esc2(q.why)}<div class=ix-cta><button class="btn primary" data-act=hnext>${last?'See results':'Next prompt'}</button></div>`;
+      document.querySelectorAll('#ixroot .ix-z,#ixroot .ix-zc').forEach(e=>{if(!e.classList.contains('ok'))e.setAttribute('aria-disabled','true')})}
+    else{if(g.tried[z])return;g.tried[z]=1;markZone(z,'bad');const fb=document.getElementById('ixfb');fb.className='ix-fb bad';fb.innerHTML=`<b>Not the ${esc2(name)}.</b> Reread the clue and try again; only a first-try tap scores.`}}
+  function hotNext(){const s=ST.set,g=ST.g;if(g.qi<s.qs.length-1){g.qi++;g.ok=false;g.tried={};hotPaint();return}
+    const n=s.qs.length;saveProg(s.id,g.first/n);award(g.first,n);
+    paint(`${head(s.title)}${summaryHTML(g.first===n?'Every one on the first tap':'Diagram complete',g.first,n,`<ul class=ix-review>${s.qs.map((q,i)=>`<li class="${g.res[i]?'ok':'bad'}"><b>${esc2((s.zones.find(a=>a[0]===q.z)||[])[1])}</b><span>${esc2(q.why)}</span></li>`).join('')}</ul>`,'first-try taps')}`)}
+
+  /* ================= 3. MATCH ================= */
+  function matchInit(s){const n=s.pairs.length;ST.g={L:shuffle([...Array(n).keys()]),R:shuffle([...Array(n).keys()]),sel:null,paired:{},miss:{},streak:0,best:0,wrong:0,t0:Date.now(),secs:0,done:false};matchPaint();
+    tick(()=>{const g=ST.g;if(!g||g.done)return;g.secs=Math.floor((Date.now()-g.t0)/1000);const el=document.getElementById('ixmt');if(el)el.textContent=fmtT(g.secs)},500)}
+  const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function matchPaint(){const s=ST.set,g=ST.g,n=s.pairs.length,P=prog()[s.id]||{};const done=Object.keys(g.paired).length;
+    const col=(side,arr)=>arr.map(pi=>{const pr=g.paired[pi],isSel=g.sel&&g.sel.side===side&&g.sel.pi===pi;
+      return `<button class="ix-mi ${pr!==undefined?'paired p'+(pr%8):''} ${isSel?'sel':''}" data-act=mi data-side=${side} data-pi=${pi} ${pr!==undefined?'disabled':''}>${pr!==undefined?'<i>✓</i>':''}<span>${esc2(s.pairs[pi][side==='l'?0:1])}</span></button>`}).join('');
+    paint(`${head(s.title,'Tap one item on each side to pair them. A wrong pairing resets your streak.')}
+     <div class=ix-mhead><span class=ix-stat><small>Time</small><b id=ixmt>${fmtT(g.secs)}</b></span><span class=ix-stat><small>Streak</small><b id=ixms>${g.streak}</b></span><span class=ix-stat><small>Matched</small><b>${done}/${n}</b></span>${P.bestT?`<span class=ix-stat><small>Best time</small><b>${fmtT(P.bestT)}</b></span>`:''}</div>${pctBar(done/n)}
+     <div class=ix-mcols><div class=ix-mcol aria-label="Terms">${col('l',g.L)}</div><div class=ix-mcol aria-label="Matches">${col('r',g.R)}</div></div>`)}
+  function matchPick(t){const g=ST.g;if(!g||g.done)return;const side=t.dataset.side,pi=+t.dataset.pi;
+    if(!g.sel||g.sel.side===side){g.sel=(g.sel&&g.sel.side===side&&g.sel.pi===pi)?null:{side,pi};return matchPaint()}
+    const a=side==='r'?g.sel.pi:pi,b=side==='r'?pi:g.sel.pi,other=g.sel;
+    if(a===b){g.paired[a]=Object.keys(g.paired).length;g.streak++;g.best=Math.max(g.best,g.streak);g.sel=null;matchPaint();
+      if(Object.keys(g.paired).length===ST.set.pairs.length)matchEnd()}
+    else{g.wrong++;g.streak=0;g.miss[a]=1;g.miss[b]=1;g.sel=null;matchPaint();
+      if(!calm())document.querySelectorAll(`#ixroot [data-pi="${pi}"][data-side="${side}"],#ixroot [data-pi="${other.pi}"][data-side="${other.side}"]`).forEach(e=>{e.classList.add('shake','wrong');setTimeout(()=>e.classList.remove('shake','wrong'),500)});
+      else document.querySelectorAll(`#ixroot [data-pi="${pi}"][data-side="${side}"],#ixroot [data-pi="${other.pi}"][data-side="${other.side}"]`).forEach(e=>{e.classList.add('wrong');setTimeout(()=>e.classList.remove('wrong'),700)})}}
+  function matchEnd(){const s=ST.set,g=ST.g,n=s.pairs.length;g.done=true;g.secs=Math.floor((Date.now()-g.t0)/1000);const first=n-Object.keys(g.miss).filter(k=>g.paired[k]!==undefined).length;
+    const P=prog()[s.id]||{},newBest=!P.bestT||g.secs<P.bestT;saveProg(s.id,first/n,{bestT:newBest?g.secs:P.bestT});award(first,n);
+    setTimeout(()=>paint(`${head(s.title)}${summaryHTML(g.wrong===0?'Clean sweep':'All matched',first,n,
+      `<div class=ix-mhead><span class=ix-stat><small>Time</small><b>${fmtT(g.secs)}</b></span><span class=ix-stat><small>Best streak</small><b>${g.best}</b></span><span class=ix-stat><small>Wrong pairings</small><b>${g.wrong}</b></span>${newBest?'<span class="ix-stat new"><small>Record</small><b>New best time</b></span>':''}</div>
+       <ul class=ix-review>${s.pairs.map(p=>`<li class="${g.miss[s.pairs.indexOf(p)]?'bad':'ok'}"><b>${esc2(p[0])}</b><span>${esc2(p[1])}</span></li>`).join('')}</ul>`,'matched first try')}`),calm()?0:450)}
+
+  /* ================= 4. FLOW (branching case) ================= */
+  const VF={hr:['HR','/min'],bp:['BP','mmHg'],sp:['SpO2','%'],rr:['RR','/min'],t:['Temp','°F']};
+  const clampV=v=>({hr:Math.max(30,Math.min(190,Math.round(v.hr))),sbp:Math.max(40,Math.min(220,Math.round(v.sbp))),dbp:Math.max(20,Math.min(130,Math.round(v.dbp))),sp:Math.max(60,Math.min(100,Math.round(v.sp))),rr:Math.max(6,Math.min(50,Math.round(v.rr))),t:Math.round(Math.max(93,Math.min(106,v.t))*10)/10});
+  const flag=(k,v)=>{if(k==='hr')return v>120||v<45?'crit':(v>100||v<55?'warn':'');if(k==='bp')return v.s<90?'crit':v.s<100||v.s>160?'warn':'';if(k==='sp')return v<90?'crit':v<94?'warn':'';if(k==='rr')return v>28||v<8?'crit':(v>20?'warn':'');if(k==='t')return v>102||v<96?'crit':(v>100.4||v<97?'warn':'');return ''};
+  function vitHTML(v,prev){const tiles=[['hr',v.hr,v.hr,'hr'],['bp',v.sbp+'/'+v.dbp,{s:v.sbp},'sbp'],['sp',v.sp,v.sp,'sp'],['rr',v.rr,v.rr,'rr'],['t',v.t.toFixed(1),v.t,'t']];
+    return `<div class=ix-vits role=group aria-label="Vital signs">${tiles.map(([k,txt,fv,pk])=>{const ch=prev&&String(prev[pk])!==String(v[pk]);
+      return `<div class="ix-vt ${flag(k,fv)} ${ch?'chg':''}"><small>${VF[k][0]}</small><b>${txt}</b><i>${VF[k][1]}</i></div>`}).join('')}</div>`}
+  function enterNode(g,nd){if(nd.enter){g.v=clampV(Object.assign({},g.v,nd.enter));g.hist.push(g.v)}}
+  function flowInit(s){let timed;try{timed=store.get('ixtimed',null)}catch(_){ }if(timed===null||timed===undefined)timed=!calm();
+    ST.g={v:clampV(s.vit0),hist:[clampV(s.vit0)],node:s.nodes[0],ni:0,picks:[],timed,left:0,ans:null,prev:null};enterNode(ST.g,s.nodes[0]);flowPaint()}
+  const SECS=40;
+  function flowPaint(){clearTimers();const s=ST.set,g=ST.g,nd=g.node,n=s.nodes.length;
+    const ans=g.ans;
+    paint(`${head(s.title,esc2(s.intro),`<button class="btn ix-tg" data-act=timed aria-pressed=${g.timed}>⏱ Timed: ${g.timed?'on':'off'}</button>`)}${pctBar(g.ni/n)}
+     ${vitHTML(g.v,g.prev)}
+     <section class="ix-case"><span class=ix-qn>Decision ${g.ni+1} of ${n}</span><p class=ix-q>${esc2(nd.q)}</p>
+      ${g.timed&&!ans?`<div class=ix-timer><em id=ixtb style="width:100%"></em><span id=ixtt>${SECS}s</span></div>`:''}
+      <div class=ix-chs>${nd.ch.map((c,i)=>`<button class="ix-chc ${ans?(i===ans.i?'pick '+(c.sc===2?'ok':c.sc===1?'mid':'bad'):(c.sc===2?'best':'')):''}" data-act=fch data-i=${i} ${ans?'disabled':''}><span>${esc2(c.l)}</span></button>`).join('')}</div>
+      ${ans?`<div class="ix-fb ${ans.c.sc===2?'ok':ans.c.sc===1?'mid':'bad'}" aria-live=polite><b>${ans.late?'Time ran out, so the passive option happened. ':''}${ans.c.sc===2?'Best choice.':ans.c.sc===1?'Partly right.':'Harmful or unsafe.'}</b> ${esc2(ans.c.fb)}${ans.c.sc<2?`<div class=ix-best-is><b>Best:</b> ${esc2(nd.ch.find(c=>c.sc===2).l)}</div>`:''}<div class=ix-cta><button class="btn primary" data-act=fnext>${ans.c.next?'Next decision':'See debrief'}</button></div></div>`:''}
+     </section>`);
+    if(g.timed&&!ans){g.left=SECS;const t0=Date.now();tick(()=>{const el=SECS-Math.floor((Date.now()-t0)/1000);const bar=document.getElementById('ixtb'),tx=document.getElementById('ixtt');
+      if(bar)bar.style.width=Math.max(0,100*(SECS*1000-(Date.now()-t0))/(SECS*1000))+'%';if(tx)tx.textContent=Math.max(0,el)+'s';if(bar&&el<=10)bar.parentNode.classList.add('low');
+      if(el<=0){clearTimers();flowChoose(nd.late,true)}},250)}}
+  function flowChoose(i,late){const g=ST.g;if(g.ans)return;clearTimers();const c=g.node.ch[i];if(!c)return;g.prev=Object.assign({},g.v);
+    const d=c.v||{};g.v=clampV({hr:g.v.hr+(d.hr||0),sbp:g.v.sbp+(d.sbp||0),dbp:g.v.dbp+(d.dbp||0),sp:g.v.sp+(d.sp||0),rr:g.v.rr+(d.rr||0),t:g.v.t+(d.t||0)});
+    g.hist.push(g.v);g.picks.push({node:g.node,i,c,late:!!late});g.ans={i,c,late:!!late};flowPaint()}
+  function flowNext(){const s=ST.set,g=ST.g,nx=g.ans&&g.ans.c.next;if(!nx)return flowEnd();g.node=s.nodes.find(x=>x.id===nx);g.ni++;g.ans=null;enterNode(g,g.node);g.prev=null;flowPaint()}
+  function flowEnd(){clearTimers();const s=ST.set,g=ST.g,max=g.picks.length*2,sc=g.picks.reduce((a,p)=>a+p.c.sc,0);saveProg(s.id,max?sc/max:0);award(sc,max);
+    const a=g.hist[0],b=g.v,row=(lab,x,y,u)=>`<tr><th>${lab}</th><td>${x}</td><td>${y}</td></tr>`;
+    paint(`${head(s.title)}${summaryHTML(sc===max?'Ideal care path':sc>=max*.7?'Safe, with room to sharpen':'Review this case',sc,max,
+     `<div class=ix-deb><div><h3>Your decisions</h3><ol class=ix-steps>${g.picks.map(p=>`<li class="${p.c.sc===2?'ok':p.c.sc===1?'mid':'bad'}"><b>${esc2(p.c.l)}</b>${p.c.sc<2?`<small>Best: ${esc2(p.node.ch.find(c=>c.sc===2).l)}</small>`:''}${p.late?'<small>Timer expired.</small>':''}</li>`).join('')}</ol></div>
+      <div><h3>Vital signs</h3><table class=ix-vtab><tr><th></th><td>Start</td><td>End</td></tr>${row('HR',a.hr,b.hr)}${row('BP',a.sbp+'/'+a.dbp,b.sbp+'/'+b.dbp)}${row('SpO2',a.sp+'%',b.sp+'%')}${row('RR',a.rr,b.rr)}${row('Temp',a.t.toFixed(1)+' °F',b.t.toFixed(1)+' °F')}</table>
+      <h3>Key points</h3><ul class=ix-take>${s.take.map(t=>`<li>${esc2(t)}</li>`).join('')}</ul></div></div>`,'points')}`)}
+
+  /* nav injection (same pattern as addBurnSim; guarded for the check.js shim, which has no real DOM) */
+  function addNav(){const rail=document.querySelector&&document.querySelector('nav.rail');if(!rail||typeof rail.querySelector!=='function'||rail.querySelector('button[data-v=interact]'))return;
+    const b=document.createElement('button');b.title='Interactive';b.dataset.v='interact';b.setAttribute('onclick',"location.hash='interact'");
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-2l2 2V11"/></svg><span>Interactive</span>`;
+    const clin=[...rail.querySelectorAll('.sep')].find(s=>/clinical/i.test(s.textContent||''));if(clin)rail.insertBefore(b,clin);else rail.appendChild(b);
+    const cur=((location.hash||'').slice(1)||'home').split('-')[0];b.setAttribute('aria-current',cur==='interact'?'page':'false')}
+  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addNav);else addNav()}
+  return {view,after,test:{get ST(){return ST},get OR(){return OR}}}
+})();
+VIEWS.interact=a=>IXM.view(a);
+VIEWS.interact.after=a=>IXM.after(a);
+
+/* ---------- Interactive modes: content (#interact) ----------
+   Four interaction types that are NOT multiple choice (Lia 12/3: "same quizzes, interactiveness severely lacking"):
+   order (drag-to-sequence), hot (labeled-diagram hotspots), match (timed pair matching), flow (timed branching patient).
+   Content rules: NCLEX-level, chapters 50 liver / 51 biliary-pancreas / 21 skin-burns, facts chosen to be absent from the
+   QB/SW/PM/TR/MK/NGN/XQ pools (checked by grep on fx tags; see tools/playinteract.py "fx collision" test).
+   Every item carries fx:'tested fact' per the uniqueness rule. Accessed lazily by mod_interact.js (this file sorts after it). */
+const IX={
+/* ---------------- 1. DRAG TO ORDER: steps are listed in the CORRECT order; the UI shuffles them ---------------- */
+order:[
+{id:'io-chol',ch:'51',title:'Cholangitis with falling BP',
+ scn:'Mr. Brandt-Ellery, 63, has jaundice, fever 39.4 °C (102.9 °F) and RUQ pain from a bile duct stone. He is now confused, BP 84/50, HR 122. Order your actions.',
+ fx:'cholangitis response order: stabilize, cultures before antibiotics, then urgent biliary drainage',
+ steps:[
+  {t:'Place him on a monitor and recheck airway, vital signs and level of consciousness',why:'He is unstable, so airway, breathing and circulation come before any task.'},
+  {t:'Insert a large-bore IV and draw blood cultures and a lactate level',why:'Cultures must be drawn before the first antibiotic dose; the IV also gives fluid access.'},
+  {t:'Give the ordered IV fluid bolus and broad-spectrum antibiotic',why:'Early fluids and antibiotics treat the sepsis; an infected, blocked duct will not clear with drugs alone.'},
+  {t:'Keep him NPO and prepare consent and transport for urgent biliary drainage (ERCP)',why:'The source is an obstructed, infected duct; drainage is the definitive step once he is resuscitating.'}]},
+{id:'io-bx',ch:'50',title:'Percutaneous liver biopsy',
+ scn:'Ms. Wolcott-Pryce, 52, with suspected cirrhosis, is scheduled for a percutaneous liver biopsy. Order the nursing actions from before the procedure to after it.',
+ fx:'liver biopsy nursing sequence: coagulation check, exhale-and-hold breath, right-side lying after',
+ steps:[
+  {t:'Verify signed consent and acceptable PT/INR and platelet results',why:'A liver that cannot clot can bleed into the abdomen; check coagulation before the needle.'},
+  {t:'Position her supine with the right arm raised above the head',why:'This opens the lower right rib spaces so the provider can reach the liver.'},
+  {t:'Coach her to exhale and hold her breath while the needle goes in',why:'Holding still at the end of exhalation keeps the liver from moving and lowers the risk of tearing it.'},
+  {t:'Turn her onto her right side with a pillow or pressure under the puncture site',why:'Right-side lying compresses the liver against the chest wall and helps seal the puncture.'},
+  {t:'Check vital signs and the site often; report falling BP, rising HR or increasing pain',why:'Hemorrhage is the main early complication; a worsening trend matters more than any single number.'}]},
+{id:'io-elec',ch:'21',title:'High-voltage electrical injury',
+ scn:'Mr. Ferrante-Locke, 36, was shocked by a downed power line and is lying beside it. Order the nursing actions from the moment you arrive.',
+ fx:'electrical injury order: power off, airway and cervical spine, cardiac monitoring, fluids for myoglobinuria, then wound survey',
+ steps:[
+  {t:'Confirm the power source is turned off before touching him',why:'Rescuer safety comes first; a second victim helps no one.'},
+  {t:'Open the airway with cervical spine protection and check breathing',why:'Muscle contraction and falls can injure the neck, and breathing can stop.'},
+  {t:'Attach a cardiac monitor or obtain a 12-lead ECG',why:'Current passing through the chest can cause dysrhythmias, including delayed ones.'},
+  {t:'Start IV fluids as ordered and watch for dark, tea-colored urine',why:'Deep muscle damage releases myoglobin; extra fluid protects the kidneys.'},
+  {t:'Inspect for entrance and exit wounds and check distal pulses',why:'Small skin burns hide deeper damage; the wound survey follows life threats.'}]},
+{id:'io-hbv',ch:'50',title:'Needlestick from a hepatitis B source',
+ scn:'A nurse who never completed hepatitis B vaccination is stuck with a needle used on a client who is HBsAg-positive. Order the post-exposure steps.',
+ fx:'hepatitis B needlestick: wash, report at once, test source and exposed, HBIG plus vaccine within 24 hours',
+ steps:[
+  {t:'Wash the puncture site with soap and water',why:'Immediate cleansing is the first action; flush mucous membranes with water if they were exposed.'},
+  {t:'Report the exposure to the supervisor and employee health right away',why:'Prophylaxis works best inside a short window, so the clock starts now.'},
+  {t:'Arrange baseline blood testing for the exposed nurse and, with consent, the source client',why:'Results show vaccination and infection status and decide which treatment is needed.'},
+  {t:'Receive hepatitis B immune globulin and start the vaccine series, ideally within 24 hours',why:'Immune globulin gives immediate passive protection; the vaccine builds lasting immunity.'},
+  {t:'Complete the incident report and schedule follow-up testing',why:'Documentation and repeat testing finish the process but never delay treatment.'}]},
+{id:'io-ercp',ch:'51',title:'Recovery after ERCP',
+ scn:'Mr. Castellanos-Reyd, 61, returns after ERCP with sedation and throat spray for a common bile duct stone. Order the nursing priorities.',
+ fx:'post-ERCP order: sedation and airway, gag reflex before oral intake, abdominal reassessment, then diet advance',
+ steps:[
+  {t:'Monitor airway, oxygen saturation and sedation until he is awake',why:'Sedation and throat anesthesia threaten the airway first.'},
+  {t:'Confirm the gag reflex has returned before anything by mouth',why:'Numb throat tissue raises aspiration risk.'},
+  {t:'Reassess the abdomen and vital signs at intervals for pain, rigidity, distention or fever',why:'Pancreatitis, perforation and infection are the feared complications of ERCP.'},
+  {t:'Report new pain at once and expect amylase and lipase levels or imaging',why:'Early detection lets the provider treat post-ERCP complications.'},
+  {t:'Advance from clear liquids as ordered',why:'Diet is advanced last, once he is awake, swallowing safely and pain-free.'}]},
+{id:'io-cell',ch:'21',title:'Cellulitis with fever',
+ scn:'Mr. Valtierra-Hume, 57, has a hot, red, swollen lower leg, temperature 38.8 °C (101.8 °F) and HR 108. Order the nursing actions.',
+ fx:'cellulitis order: vital signs and sepsis screen, mark margins as baseline, cultures before antibiotic, then reassess against margins',
+ steps:[
+  {t:'Check vital signs and screen for sepsis',why:'Systemic signs change urgency before any local care.'},
+  {t:'Outline the edge of the redness with a skin marker and record the date and time',why:'A baseline lets the team judge spread and response to treatment.'},
+  {t:'Collect cultures of any drainage, and blood cultures because he is febrile',why:'Cultures are drawn before the first antibiotic dose.'},
+  {t:'Give the ordered IV antibiotic and elevate the leg',why:'Treatment follows cultures; elevation reduces edema and discomfort.'},
+  {t:'Recheck the redness against the marked line and report spread beyond it',why:'Spread past the line after treatment starts means the infection is not controlled.'}]}
+],
+/* ---------------- 2. HOTSPOTS: tap the place on the diagram. zones = labeled regions; qs = prompts ---------------- */
+hot:[
+{id:'ih-bili',ch:'51',title:'Biliary tree and pancreas',svg:'bili',
+ intro:'Tap the structure that fits each clinical picture. Names stay visible; the skill is linking the problem to the place.',
+ zones:[['liver','Liver'],['gb','Gallbladder'],['cystic','Cystic duct'],['chd','Common hepatic duct'],['cbd','Common bile duct'],['pduct','Pancreatic duct'],['ampulla','Ampulla of Vater'],['pancreas','Pancreas (head)'],['duo','Duodenum']],
+ qs:[
+  {z:'cystic',q:'A gallstone lodges in the duct that leaves the gallbladder. She has pain after a fatty meal, but bilirubin and liver enzymes stay normal. Where is it?',
+   why:'The cystic duct drains only the gallbladder. Blocking it causes colic or gallbladder inflammation, but bile from the liver still reaches the intestine, so there is no jaundice.',fx:'stone location by effect: cystic duct blockage gives colic without jaundice'},
+  {z:'cbd',q:'A stone blocks the duct that carries bile from both the liver and the gallbladder. Expect jaundice, dark urine and clay-colored stools. Where is it?',
+   why:'The common bile duct is the final shared pathway. Blocking it stops all bile outflow, so conjugated bilirubin backs into the blood and urine while stool loses its pigment.',fx:'common bile duct blockage gives jaundice, dark urine and clay stools'},
+  {z:'ampulla',q:'One stone sits at the shared opening into the duodenum. Bile and pancreatic juice both back up and lipase rises. Where?',
+   why:'At the ampulla of Vater the bile duct and the pancreatic duct usually meet, so one stone can cause cholestasis and gallstone pancreatitis together.',fx:'ampulla stone blocks bile and pancreatic outflow together'},
+  {z:'pancreas',q:'A tumor in the head of this organ squeezes the bile duct as it passes through, causing painless jaundice. Which organ?',
+   why:'The distal bile duct runs through the pancreatic head, so tumors there compress it early. That is why jaundice can be the first sign.',fx:'pancreatic head mass compresses distal bile duct'},
+  {z:'gb',q:'Between meals bile is stored and concentrated here, then squeezed out after a fatty meal. Where?',
+   why:'The gallbladder concentrates bile and contracts in response to cholecystokinin released when fat reaches the duodenum.',fx:'gallbladder stores and concentrates bile, contracts to cholecystokinin'},
+  {z:'liver',q:'Bile is made continuously by the cells of this organ and drains through the right and left hepatic ducts. Which organ?',
+   why:'Hepatocytes make bile; the hepatic ducts collect it and join to form the common hepatic duct.',fx:'hepatocytes make bile, drained by right and left hepatic ducts'},
+  {z:'pduct',q:'Lipase and amylase leave the pancreas through this duct. Scarring or a stone here backs enzymes up and can cause pain and fatty stools. Which duct?',
+   why:'The main pancreatic duct carries enzymes toward the ampulla. Blockage reduces enzyme delivery to the gut, so fat is poorly digested.',fx:'main pancreatic duct carries enzymes; blockage causes pain and steatorrhea'}
+ ]},
+{id:'ih-skin',ch:'21',title:'Layers of the skin',svg:'skin',
+ intro:'A cross-section of skin. Tap the layer that matches each skin cancer, burn or injection fact.',
+ zones:[['corneum','Stratum corneum (outer dead cells)'],['squamous','Squamous cell layer'],['basal','Basal cell layer'],['papillary','Upper (papillary) dermis'],['reticular','Deep (reticular) dermis'],['hypo','Hypodermis (subcutaneous fat)']],
+ qs:[
+  {z:'basal',q:'Basal cell carcinoma, the most common skin cancer, starts in cells of this layer, the deepest part of the epidermis. Tap it.',
+   why:'Basal cells sit at the bottom of the epidermis and keep dividing to replace the cells above them. Basal cell carcinoma grows slowly and rarely spreads.',fx:'basal cell carcinoma originates in the basal layer'},
+  {z:'squamous',q:'Squamous cell carcinoma grows from the flat keratinocytes of this layer, often on sun-exposed skin. Tap it.',
+   why:'Squamous cells make up the bulk of the epidermis. Squamous cell carcinoma is more likely to spread than basal cell carcinoma, especially on lips and ears.',fx:'squamous cell carcinoma originates in squamous keratinocyte layer'},
+  {z:'corneum',q:'After a sunburn the skin peels in 3 to 7 days. Which layer is being shed?',
+   why:'A superficial burn damages only the epidermis. The dead outer cells slough off, and healing leaves no scar.',fx:'sunburn peeling sheds stratum corneum'},
+  {z:'papillary',q:'In a superficial partial-thickness burn, blisters and a wet pink base are extremely painful. Capillary loops and nerve endings sit in this layer just beneath the epidermis. Tap it.',
+   why:'The upper dermis is rich in capillary loops and nerve endings, so exposing it causes weeping, blanching color and severe pain.',fx:'upper dermis holds capillary loops and nerve endings: painful weeping burn base'},
+  {z:'reticular',q:'In a deep partial-thickness burn, healing depends on hair follicles and sweat glands that reach down into this thick layer. Tap it.',
+   why:'The deeper the surviving glands and follicles lie, the slower new skin grows. Deep partial burns often take more than 3 weeks and may need grafting.',fx:'deep dermis follicles and glands supply regrowth in deep partial burns'},
+  {z:'hypo',q:'Subcutaneous heparin and insulin are injected into this layer of fat and connective tissue. Tap it.',
+   why:'The hypodermis insulates and cushions. Drugs placed here absorb more slowly than IM injections, which is why subcutaneous dosing suits steady effect.',fx:'subcutaneous injections deposit in hypodermis'}
+ ]}
+],
+/* ---------------- 3. MATCHING: pairs [term, partner]; UI shuffles both columns, timed with streak ---------------- */
+match:[
+{id:'im-test',ch:'51',title:'Test ↔ what it shows',fx:'biliary and pancreatic diagnostics matched to purpose (HIDA, MRCP, elastase, fecal fat, EUS, secretin)',
+ pairs:[
+  ['HIDA scan','Tracer imaging of gallbladder filling and emptying; shows a blocked cystic duct'],
+  ['MRCP','Noninvasive MRI of bile and pancreatic ducts, no scope; screen for implanted metal first'],
+  ['RUQ ultrasound','First-line imaging for gallstones and widened bile ducts'],
+  ['Fecal elastase','Low level points to exocrine pancreatic insufficiency'],
+  ['72-hour fecal fat','Measures how much stool fat is lost, confirming steatorrhea'],
+  ['Endoscopic ultrasound','Close-up pancreatic images with needle biopsy from inside the GI tract'],
+  ['Secretin stimulation','Checks how well the pancreas releases fluid and bicarbonate on command']]},
+{id:'im-liver',ch:'50',title:'Liver job ↔ what fails',fx:'liver functions matched to consequence of failure (glucose, drug clearance, estrogen, albumin, clotting factors, ammonia, aldosterone, bile salts)',
+ pairs:[
+  ['Stores glycogen, makes new glucose','Fasting hypoglycemia; check glucose in a confused client'],
+  ['Breaks down many drugs','Sedatives and opioids last longer at usual doses'],
+  ['Inactivates estrogen','Spider angiomas, palmar erythema, gynecomastia in men'],
+  ['Makes albumin','Low oncotic pressure: ascites and edema'],
+  ['Makes clotting factors','Prolonged INR and easy bruising'],
+  ['Converts ammonia to urea','Ammonia rises while BUN may fall'],
+  ['Clears aldosterone','Sodium and water retention worsens ascites'],
+  ['Makes bile salts','Fat malabsorption: pale greasy stools, low vitamins A, D, E, K']]},
+{id:'im-burn',ch:'21',title:'Burn problem ↔ nursing focus',fx:'major burn complications matched to nursing focus (Curling ulcer, myoglobinuria, limb perfusion checks, early hyperkalemia, tetanus, hypermetabolism, contracture)',
+ pairs:[
+  ['Curling ulcer','Stress ulcer after major burn: acid suppression and early enteral feeding'],
+  ['Dark tea-colored urine after electrical injury','Myoglobin from muscle damage: notify provider, expect extra fluids'],
+  ['Pain out of proportion in a fully burned arm','Check pain, pallor, pulses, paresthesia and paralysis; call provider'],
+  ['Peaked T waves on day 1','Hyperkalemia from cell breakdown: watch ECG and potassium'],
+  ['Unknown tetanus history','Give tetanus prophylaxis as ordered'],
+  ['Hypermetabolic state','High-calorie, high-protein feedings started early'],
+  ['Healing skin crossing a joint','Contracture prevention: early range of motion, positioning, splints']]}
+],
+/* ---------------- 4. BRANCHING CLINICAL-JUDGMENT FLOWS ----------------
+   vit0 = starting vitals (t in °F). choice.v = change applied to vitals after that choice; sc 2 best / 1 partial / 0 harmful.
+   late = index of the choice that happens if the timer runs out (the passive one). */
+flow:[
+{id:'if-panc',ch:'51',title:'Pancreatitis: night-shift breathing change',
+ intro:'0200. Mr. Ostrander-Pike, 58, has acute biliary pancreatitis on day 2: NPO, IV fluids at 200 mL/h and a morphine PCA.',
+ vit0:{hr:104,sbp:128,dbp:74,sp:94,rr:22,t:100.6},
+ fx:'branching: new hypoxia in acute pancreatitis, alert client, not opioid depression; recognize pulmonary complication and escalate',
+ nodes:[
+  {id:'n1',enter:{hr:118,sbp:124,dbp:70,sp:89,rr:28},q:'He says he cannot get a deep breath. SpO2 is 89% on 2 L/min, RR 28, HR 118, BP 124/70. He is awake, speaking in short phrases, with crackles at both bases. What do you do first?',
+   late:2,ch:[
+    {l:'Raise the head of the bed, increase oxygen per protocol and complete a focused respiratory assessment',sc:2,fb:'Airway and breathing come first. Sitting upright improves lung expansion and raises saturation while you gather data.',v:{sp:3,rr:-2},next:'n2'},
+    {l:'Give naloxone for suspected opioid overdose',sc:0,fb:'Opioid respiratory depression is slow, shallow breathing with sedation. He is alert at RR 28, so naloxone treats the wrong problem and removes his pain control.',v:{hr:6,rr:2},next:'n2'},
+    {l:'Hold the PCA and recheck in 30 minutes',sc:1,fb:'Holding pain medicine does not treat hypoxia, and 30 minutes is too long to wait with a falling saturation.',v:{sp:-2,rr:2},next:'n2'}]},
+  {id:'n2',q:'Sedation scale: awake and alert. PCA history: 3 small doses in 6 hours. Pupils normal. Diminished breath sounds with fine crackles at both bases. Intake exceeds output by 3.2 L since admission. What does this most suggest?',
+   late:2,ch:[
+    {l:'A pulmonary complication of pancreatitis such as pleural effusion or ARDS, or fluid overload; notify the provider now',sc:2,fb:'Respiratory problems are recognized complications of severe pancreatitis, and the positive fluid balance adds to them. Alert, rapid breathing with low PCA use argues against opioid effect.',v:{},next:'n3'},
+    {l:'Anxiety; coach slow breathing',sc:0,fb:'Anxiety is a diagnosis of exclusion. A low saturation with crackles needs a physical explanation.',v:{sp:-3,hr:6},next:'n3'},
+    {l:'Atelectasis from shallow breathing; encourage incentive spirometry and reassess later',sc:1,fb:'Incentive spirometry helps, but with hypoxia, crackles and positive fluid balance it should not replace escalation.',v:{sp:-1,rr:1},next:'n3'}]},
+  {id:'n3',q:'You call the provider. Which SBAR content matters most?',
+   late:2,ch:[
+    {l:'Falling SpO2 despite oxygen, rapid breathing, new bilateral crackles, 3.2 L positive balance, alert with low PCA use; request ABG, chest x-ray and bedside evaluation',sc:2,fb:'Specific trends and a clear request let the provider act quickly and rule out opioid effect.',v:{sp:1},next:'n4'},
+    {l:'Say he seems short of breath and ask for something to help him sleep',sc:0,fb:'Sedation could further impair breathing, and the report lacks the data needed to decide.',v:{sp:-3,rr:2},next:'n4'},
+    {l:'Report vital signs and ask the provider to come when rounds are finished',sc:1,fb:'The data are right, but the delay is unsafe with a worsening saturation.',v:{sp:-2,rr:2},next:'n4'}]},
+  {id:'n4',enter:{sp:90,rr:30},q:'Orders arrive: ABG, portable chest x-ray, high-flow oxygen and ICU evaluation. SpO2 is 90% and RR 30. What do you do while you wait?',
+   late:2,ch:[
+    {l:'Keep continuous pulse oximetry, head of bed up and NPO; ask the provider to review the IV fluid rate; prepare for ICU transfer',sc:2,fb:'Monitoring, positioning and a fluid review address both the lungs and the cause.',v:{sp:3,rr:-3},next:'n5'},
+    {l:'Send him to radiology for a CT with a transporter and no monitor',sc:0,fb:'A hypoxic client must never travel unmonitored. Portable imaging was ordered for this reason.',v:{sp:-5,hr:8},next:'n5'},
+    {l:'Wait for the ICU team before doing anything else',sc:1,fb:'You can keep monitoring and preparing while the team comes. Waiting passively wastes time.',v:{sp:-1,rr:1},next:'n5'}]},
+  {id:'n5',q:'His pain climbs to 7/10 and breathing stays rapid. How do you handle analgesia?',
+   late:2,ch:[
+    {l:'Give the prescribed analgesic with continuous pulse oximetry, and ask the provider about non-sedating options',sc:2,fb:'Untreated pain makes him splint and breathe shallowly. Safe dosing with monitoring controls pain without hiding respiratory change.',v:{hr:-8,rr:-2,sp:1},next:null},
+    {l:'Give the prescribed dose and recheck pain in an hour without added monitoring',sc:1,fb:'Pain relief is right, but no extra monitoring risks missing sedation in a client with limited respiratory reserve.',v:{hr:-4},next:null},
+    {l:'Stop all pain medicine to protect his breathing',sc:0,fb:'Unrelieved pain worsens splinting, shallow breathing and anxiety.',v:{hr:8,rr:3,sp:-2},next:null}]}],
+ take:['Alert, rapid breathing with crackles is not opioid depression.','Respiratory complications such as pleural effusion and ARDS can follow severe pancreatitis.','Report trends with data (SpO2, RR, fluid balance, sedation level) and a specific request.','Treat pain safely with monitoring; do not leave it untreated.']},
+{id:'if-bx',ch:'50',title:'After the liver biopsy: shoulder pain and falling BP',
+ intro:'Three hours after a percutaneous liver biopsy, Ms. Quillfeather-Dane, 61, who has cirrhosis, is on the unit.',
+ vit0:{hr:96,sbp:112,dbp:68,sp:97,rr:18,t:98.2},
+ fx:'branching: delayed bleeding after liver biopsy, shoulder pain and shock signs, escalate, blood verification',
+ nodes:[
+  {id:'n1',q:'She reports a dull ache in the right upper abdomen and new right shoulder pain. She looks pale. HR 96, BP 112/68. The dressing is dry. What do you do?',
+   late:1,ch:[
+    {l:'Recheck vital signs every 15 minutes, keep her on her right side, inspect the site and notify the provider of the trend',sc:2,fb:'Shoulder pain can mean blood irritating the diaphragm. A dry dressing does not exclude bleeding because it may be internal.',v:{hr:6,sbp:-8,dbp:-4},next:'n2'},
+    {l:'Give the prescribed analgesic and reassess with routine vital signs in an hour',sc:1,fb:'Treating pain is reasonable, but the hour wait misses a developing bleed.',v:{hr:20,sbp:-22,dbp:-12},next:'n2'},
+    {l:'Turn her onto her left side for comfort',sc:0,fb:'Right-side lying compresses the puncture site. Lying on the left removes that pressure and encourages bleeding.',v:{hr:14,sbp:-16,dbp:-9},next:'n2'}]},
+  {id:'n2',enter:{hr:112,sbp:96,dbp:58},q:'Now HR 112, BP 96/58. Her skin is cool and damp and her abdomen is firm and tender. Hemoglobin is pending. What next?',
+   late:1,ch:[
+    {l:'Call the provider and rapid response now, confirm two large-bore IVs, give oxygen, keep her NPO and anticipate type and crossmatch',sc:2,fb:'These signs mean shock from hemorrhage. Early help, access and blood readiness save time.',v:{hr:6,sbp:-6,dbp:-4,sp:1},next:'n3'},
+    {l:'Notify the provider and wait for the hemoglobin before other steps',sc:1,fb:'Hemoglobin lags behind acute bleeding. Waiting for it loses time.',v:{hr:12,sbp:-10,dbp:-6},next:'n3'},
+    {l:'Sit her upright to ease the abdominal pain',sc:0,fb:'Sitting up lowers BP further in hypovolemia. Treat the bleed, not just the pain.',v:{hr:10,sbp:-12,dbp:-8},next:'n3'}]},
+  {id:'n3',enter:{hr:124,sbp:88,dbp:52},q:'The provider suspects intra-abdominal bleeding and orders a fluid bolus, stat hemoglobin, type and crossmatch, INR and urgent CT with interventional radiology. BP 88/52, HR 124.',
+   late:1,ch:[
+    {l:'Start the bolus as ordered, keep monitoring and prepare her for transfer with a nurse and monitor',sc:2,fb:'Volume support begins at once, and an unstable client travels with monitoring and a nurse.',v:{hr:-6,sbp:8,dbp:5},next:'n4'},
+    {l:'Start the bolus, then wait for the radiology team to call before preparing the transfer',sc:1,fb:'The bolus is right, but preparation should run in parallel with treatment.',v:{hr:-2,sbp:4,dbp:2},next:'n4'},
+    {l:'Send her to CT with a transporter while the bolus runs',sc:0,fb:'An unstable client must not travel without a nurse and a monitor.',v:{hr:8,sbp:-8,dbp:-5},next:'n4'}]},
+  {id:'n4',q:'Hemoglobin is 6.9 g/dL. The provider orders 2 units of packed red blood cells.',
+   late:1,ch:[
+    {l:'Verify order and unit with a second nurse at the bedside, take vital signs, start slowly, and stay with her for the first 15 minutes',sc:2,fb:'Two-person verification prevents fatal mismatches, and a slow start lets you catch a transfusion reaction early.',v:{hr:-10,sbp:10,dbp:6},next:'n5'},
+    {l:'Verify with a second nurse, run the blood fast, and check vital signs only when it finishes',sc:1,fb:'Verification is right, but vital signs and observation during the first minutes are essential.',v:{hr:-4,sbp:6,dbp:4},next:'n5'},
+    {l:'Skip the second-nurse check to save time because this is an emergency',sc:0,fb:'Identification errors are the leading cause of severe transfusion reactions. Urgency never removes verification.',v:{hr:6,sbp:-4},next:'n5'}]},
+  {id:'n5',q:'Interventional radiology stops the bleeding and she returns to the unit. How do you monitor her now?',
+   late:1,ch:[
+    {l:'Continue frequent vital signs and report falling BP, rising HR, new abdominal distention or shoulder pain',sc:2,fb:'Re-bleeding can follow treatment, and the same cues give the earliest warning.',v:{hr:-12,sbp:12,dbp:7},next:null},
+    {l:'Return to routine every-4-hour vital signs now that the bleeding was treated',sc:1,fb:'Monitoring should stay close after a bleed until she is clearly stable.',v:{hr:-6,sbp:6,dbp:3},next:null},
+    {l:'Let her walk and eat right away to speed recovery',sc:0,fb:'After a bleed she needs bed rest and monitoring, with diet advanced only as ordered.',v:{hr:6,sbp:-6},next:null}]}],
+ take:['Right shoulder pain after biopsy can signal bleeding into the abdomen.','A dry dressing does not rule out internal hemorrhage.','Right-side lying after biopsy compresses the puncture site.','Never skip two-person blood verification, even in an emergency.']},
+{id:'if-burn',ch:'21',title:'Burn day 5: changing wound and temperature',
+ intro:'Mr. Pellegrino-Voss, 44, burn day 5, flame burn covering 32% of his trunk and arms. A low-grade fever and fast pulse are expected in this hypermetabolic phase.',
+ vit0:{hr:104,sbp:118,dbp:70,sp:96,rr:20,t:100.4},
+ fx:'branching: invasive burn wound infection signs (dark green-black, odor, early eschar separation) with hypothermia and sepsis, cultures before antibiotics',
+ nodes:[
+  {id:'n1',q:'During the dressing change you see a dark green-black area with a sweet musty odor. The eschar is separating early at the edge and the surrounding skin is newly red and swollen. What do you do?',
+   late:2,ch:[
+    {l:'Recognize possible invasive wound infection, document and photograph the change per policy, and notify the provider',sc:2,fb:'Color change, odor, early eschar separation and new redness are warning signs. Low-grade fever alone does not explain them.',v:{},next:'n2'},
+    {l:'Document it as normal healing because low-grade fever is expected in burns',sc:0,fb:'Expected hypermetabolism does not explain local wound changes. Dismissing them delays treatment.',v:{hr:10,rr:2,t:-1.2},next:'n2'},
+    {l:'Apply the usual topical agent and recheck at tomorrow\'s dressing change',sc:1,fb:'Topical care continues, but waiting a day delays evaluation of a possible infection.',v:{hr:8,t:-0.8},next:'n2'}]},
+  {id:'n2',enter:{t:96.4,hr:128,sbp:100,dbp:58,rr:26},q:'An hour later: temperature 35.8 °C (96.4 °F), HR 128, BP 100/58, RR 26, urine output 25 mL/h and new confusion. What does this mean and what do you do?',
+   late:2,ch:[
+    {l:'Treat as possible sepsis: notify the provider urgently and start the sepsis protocol as ordered',sc:2,fb:'In burn sepsis a falling temperature, rapid pulse, low urine output and confusion are ominous. A low temperature is not reassuring.',v:{},next:'n3'},
+    {l:'Cover him with warm blankets; a lower temperature is reassuring',sc:0,fb:'Hypothermia can be a sign of sepsis in burns. Warmth is reasonable, but it does not replace urgent evaluation.',v:{hr:8,sbp:-6,rr:2},next:'n3'},
+    {l:'Recheck his temperature in an hour',sc:1,fb:'Reassessment alone ignores several worsening signs at once.',v:{hr:6,sbp:-4},next:'n3'}]},
+  {id:'n3',q:'The provider orders blood cultures, a lactate, wound cultures and a broad-spectrum IV antibiotic. What is the correct order of events?',
+   late:2,ch:[
+    {l:'Draw blood cultures before the first antibiotic dose, then give the antibiotic promptly',sc:2,fb:'Cultures first preserve the chance to identify the organism, and the antibiotic is not delayed.',v:{hr:-4,sbp:4},next:'n4'},
+    {l:'Give the antibiotic first, then draw cultures',sc:0,fb:'Antibiotics before cultures can sterilize the sample and hide the organism.',v:{hr:2},next:'n4'},
+    {l:'Draw cultures but hold the antibiotic until every lab result is back',sc:1,fb:'Do not wait for labs; early antibiotics matter in sepsis.',v:{hr:6,sbp:-4},next:'n4'}]},
+  {id:'n4',q:'Which precautions protect the other clients on the burn unit?',
+   late:2,ch:[
+    {l:'Strict hand hygiene, sterile technique for wound care, dedicated equipment, and contact precautions if a resistant organism is suspected',sc:2,fb:'Open burns are a major route of spread. Equipment sharing and poor hand hygiene transmit organisms.',v:{},next:'n5'},
+    {l:'No change; the infection is only in his wound',sc:0,fb:'Wound organisms spread by hands and equipment.',v:{},next:'n5'},
+    {l:'Start contact precautions only after cultures confirm the organism',sc:1,fb:'Waiting for results leaves other clients exposed. Act on the suspicion.',v:{},next:'n5'}]},
+  {id:'n5',enter:{sbp:92,dbp:54},q:'The provider changes the topical agent and requests a surgical evaluation for excision. He is shivering and BP is 92/54. What now?',
+   late:2,ch:[
+    {l:'Keep the room warm, monitor vital signs and urine output closely, give fluids as ordered, treat pain and prepare for the OR',sc:2,fb:'Warmth, perfusion monitoring and pain control support him through surgery. Cold raises his metabolic demand.',v:{hr:-14,sbp:14,dbp:8,rr:-4,t:1.8},next:null},
+    {l:'Cool the room to settle his shivering',sc:0,fb:'Cooling a shivering, hypothermic burn client worsens heat loss and metabolic stress.',v:{hr:6,sbp:-6,t:-1},next:null},
+    {l:'Wait to start warming measures until the OR team arrives',sc:1,fb:'Warming should begin now; delay increases metabolic stress.',v:{hr:-4,sbp:4,t:0.6},next:null}]}],
+ take:['Dark green-black color, odor and early eschar separation suggest invasive burn wound infection.','Low temperature with tachycardia, low urine output and confusion can mean burn sepsis.','Draw cultures before the first antibiotic dose.','Keep a burn client warm; cold increases metabolic demand.']}
+]};
 
 /* ---------- Medication drills: #meds (class list) and #meds-<classId> ; #meds-mix = Hold-or-Give mixed ----------
    Data: MEDS (pushed by mod_meds_c50.js / c51 / c21). Every item is a renderQ item, pushed to XQ with ids 'med-…'.
@@ -12728,6 +13753,7 @@ const SET=(()=>{
     breakMin:()=>String(store.get('breakMin',5)),
     goal:()=>String(typeof Gx!=='undefined'?Gx.S.goal:25),
     party:()=>!!store.get('runparty',false),
+    guard:()=>typeof LabGuard!=='undefined'?LabGuard.isOn():true,
     landing:()=>store.get('landing','home')};
   const set={
     intrOn:v=>{typeof Intr!=='undefined'?Intr.setOn(v):store.set('intrOn',v)},
@@ -12740,6 +13766,7 @@ const SET=(()=>{
     breakMin:v=>store.set('breakMin',Number(v)),
     goal:v=>{if(typeof Gx!=='undefined'){Gx.S.goal=Number(v);store.set('gx',Gx.S);if(Gx.paintChip)Gx.paintChip()}},
     party:v=>store.set('runparty',v),
+    guard:v=>{typeof LabGuard!=='undefined'?LabGuard.set(v):store.set('guard',v?'on':'off')},
     landing:v=>store.set('landing',v)};
   const IC={
     bell:'<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0"/>',
@@ -12774,7 +13801,8 @@ const SET=(()=>{
     ${group('target','Goals & sound',
       row('Daily goal','Questions per day.',seg('goal',[['15','15'],['25','25'],['40','40']],'Daily goal'))+
       row('Sound','Game and break audio.',sw('sound','Sound'))+
-      row('Code Run party mode','Confetti and color bursts on streaks.',sw('party','Code Run party mode')))}
+      row('Code Run party mode','Confetti and color bursts on streaks.',sw('party','Code Run party mode'))+
+      row('Copy protection','Blocks selecting, copying and right-click on study content. Deters casual copying only.',sw('guard','Copy protection')))}
     ${group('home','Start-up',
       row('Open the lab on','',`<select class=st-sel data-k=landing aria-label="Default section">${LAND.map(([v,l])=>`<option value=${v}${get.landing()===v?' selected':''}>${l}</option>`).join('')}</select>`))}
     ${group('reset','Progress',
@@ -12831,6 +13859,20 @@ const simMods=()=>SIM.filter(m=>{const t=TOPIC(m.tp);return t&&inFilter(t)});
 const simKey=m=>m.id.replace(/^sim-/,'');
 const simPct=(a)=>a&&a[1]?Math.round(100*a[0]/a[1]):0;
 const simRegName=r=>(typeof REGIONS!=='undefined'&&REGIONS[r])||r;
+/* Difficulty levels (Lia 12/3: "SIM LAB is TOO TOUGH"). Persisted as n316e4:simLevel; default Guided.
+   Only scaffolding, hints and scoring change; every module's content and rationales are identical at all levels.
+   guided    = hints free; step 1 of a module partly done for you; pick/vitals/calc earn credit within 2 (calc 3) tries;
+               sort/order keep your BEST attempt; a missed calc reveals the worked setup so you can retry with it.
+   standard  = a hint button, but using it forfeits that step's credit (hint-placed items are not credited); first-try credit.
+   challenge = no hints; first-try credit only (the original scoring). */
+const SIMLV=['guided','standard','challenge'];
+const SIMLVI={guided:['Guided','Free hints. Step 1 is partly done for you. A couple of tries still earn credit.'],
+  standard:['Standard','Hints on request. A hint forfeits that step’s credit. First-try scoring.'],
+  challenge:['Challenge','No hints. First-try scoring only.']};
+const simLevel=()=>{const v=store.get('simLevel','guided');return SIMLV.includes(v)?v:'guided'};
+function simSetLevel(v){if(!SIMLV.includes(v))return;store.set('simLevel',v);route()}
+function simLevelBar(){const l=simLevel();
+  return `<div class=sim-lv role=radiogroup aria-label="Sim lab difficulty">${SIMLV.map(k=>`<button type=button role=radio aria-checked="${k===l}" class="${k===l?'on':''}" onclick="simSetLevel('${k}')">${SIMLVI[k][0]}</button>`).join('')}<span class=sim-lvtx>${SIMLVI[l][1]}</span></div>`}
 const SIMKIND={sort:'Sort',order:'Put in order',pick:'Bedside decision',vitals:'Monitor check',calc:'Calculate'};
 
 function simBody(counts){
@@ -12853,6 +13895,7 @@ VIEWS.sim=(arg)=>{if(arg){const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(
       return `<button class="simtile ${CH[t.ch].cls}${d?' done':''}" onclick="location.hash='sim-${simKey(m)}'"><span class=simtile-top><span class="pill ${CH[t.ch].cls}">Ch ${t.ch} · ${esc(label(t))}</span>${d?`<span class=simbadge>✓ ${d.best}%</span>`:'<span class=simnew>New</span>'}</span>
       <b>${esc(m.title)}</b><small>${m.steps.length} steps · ${(m.check||[]).length} check questions</small><span class=simkinds>${[...new Set(m.steps.map(s=>s.kind))].map(k=>`<i>${SIMKIND[k]||k}</i>`).join('')}</span></button>`}).join('')}</div></section>`).join('');
   return `<div class=sec-h><h2>Sim Lab</h2><p>One hands-on module per blueprint topic, placed where it acts on the body. Sort, sequence, read the monitor, decide, then answer 2–3 check questions.</p></div>
+  ${simLevelBar()}
   <div class=sim-stats><div class=simstat><b>${nDone}/${mods.length}</b><small>modules complete</small><span class=simbar><i style="width:${mods.length?100*nDone/mods.length:0}%"></i></span></div>
    <div class=simstat><b>${cm?Math.round(100*cs/cm)+'%':'—'}</b><small>average check-question score</small></div>
    <div class="simstat simkeys"><small>Chapter color key</small><div>${key}</div></div></div>
@@ -12864,6 +13907,7 @@ function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:
   const ch=t?t.ch:'';const nx=simNext(m);
   return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a>${t?`<span class="pill ${CH[ch].cls}">${esc(CH[ch].name)} · ${esc(label(t))}</span>`:''}<span class=pill style="--rc:${(SIMREG[m.region]||{}).c}">${esc(simRegName(m.region))}</span></div>
   <h1 class=sim-title>${esc(m.title)}</h1><p class=sim-intro>${m.intro||''}</p>
+  ${simLevelBar()}
   <div class=sim-prog><div class=sim-dots id=simdots></div><span id=simprogtx class=small></span></div>
   <div id=simstage></div>
   <div class=sim-foot><button class=btn onclick="simRestart()">Restart module</button>${nx?`<button class=btn onclick="SIMS=null;location.hash='sim-${simKey(nx)}'">Next module →</button>`:''}</div>`}
@@ -12881,73 +13925,96 @@ function simPaint(m){if(!$('#simstage'))return;simPaintProg(m);const n=m.steps.l
     renderQ(m.check[k],$('#simq'),{counter:`Check ${k+1}/${c}`,onDone:(s,mx)=>{SIMS.ck[k]=[s,mx];$('#simnext').innerHTML=`<button class="btn primary" onclick="simAdv()">${k+1<c?'Next question':'See result'} →</button>`}});return}
   simResult(m,h)}
 function simAdv(){const m=simCur();if(!m)return;SIMS.i++;simPaint(m);const s=$('.sim-prog');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}
-function simStepDone(ok,max){const m=simCur();const i=SIMS.i;if(SIMS.st[i]==null){SIMS.st[i]=[ok,max];if(typeof Gx!=='undefined')Gx.award(ok,max,null)}
+function simStepDone(ok,max,raise){const m=simCur();const i=SIMS.i;if(SIMS.st[i]==null){SIMS.st[i]=[ok,max];if(typeof Gx!=='undefined')Gx.award(ok,max,null)}else if(raise&&ok>SIMS.st[i][0])SIMS.st[i]=[ok,max];
   const nx=$('#simnext');if(nx)nx.innerHTML=`<button class="btn primary" onclick="simAdv()">${i+1<m.steps.length?'Next step':'Check yourself'} →</button>`}
 
 function simStep(m,s,h){const k=s.kind;
-  h.innerHTML=`<div class="card sim-step k-${k}"><div class=sim-kind><span>${SIMKIND[k]||k}</span></div><div class=sim-prompt>${s.prompt}</div><div id=simbody></div><div id=simfb class=sim-fb></div><div class=sim-next id=simnext></div></div>`;
+  h.innerHTML=`<div class="card sim-step k-${k}"><div class=sim-kind><span>${SIMKIND[k]||k}</span><span class="sim-lvpill ${simLevel()}">${SIMLVI[simLevel()][0]}</span></div><div class=sim-prompt>${s.prompt}</div><div id=simbody></div><div id=simfb class=sim-fb></div><div class=sim-next id=simnext></div></div>`;
   const b=$('#simbody');
   if(k==='pick'||k==='vitals')simPick(s,b);else if(k==='sort')simSort(s,b);else if(k==='order')simOrder(s,b);else if(k==='calc')simCalc(s,b);
   else{b.innerHTML='<p>Unknown step.</p>';simStepDone(0,0)}}
 
-/* pick / vitals: single best action; wrong choices explain and allow retry */
-function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0;
+/* pick / vitals: single best action; wrong choices explain and allow retry.
+   Guided: first step starts with one wrong choice already ruled out; hint is free; two tries earn credit.
+   Standard: hint rules out one wrong choice but forfeits the credit. Challenge: no hint, first try only. */
+function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0,hints=0;const lv=simLevel(),out=new Set();
+  const wrongs=()=>s.options.map((x,i)=>i).filter(i=>!s.options[i][1]&&!out.has(i));
   b.innerHTML=(s.kind==='vitals'&&s.mon&&typeof stripHTML==='function'?`<div class="bmon sim-mon"><div class=bmon-bar><span>● BEDSIDE MONITOR</span><span>illustrative</span></div><div class=bmon-strip>${stripHTML(s.mon)}</div></div>`:'')+
-   (s.scene?`<div class=sim-scene>${s.scene}</div>`:'')+`<div class=sim-opts>${ord.map((i,j)=>`<button class=sim-opt data-i=${i}><span class=sim-l>${String.fromCharCode(65+j)}</span><span>${s.options[i][0]}</span></button>`).join('')}</div>`;
+   (s.scene?`<div class=sim-scene>${s.scene}</div>`:'')+`<div class=sim-opts>${ord.map((i,j)=>`<button class=sim-opt data-i=${i}><span class=sim-l>${String.fromCharCode(65+j)}</span><span>${s.options[i][0]}</span></button>`).join('')}</div>`+
+   (lv!=='challenge'?`<div class=sim-act><button class=btn id=simhint type=button>Hint: rule one choice out${lv==='standard'?' (forfeits this step’s credit)':''}</button></div>`:'');
+  const rule=i=>{out.add(i);const btn=b.querySelector('.sim-opt[data-i="'+i+'"]');if(btn){btn.disabled=true;btn.classList.add('out')}
+    $('#simfb').innerHTML=`<div class="sim-v hint"><b>Ruled out:</b> ${s.options[i][0]} — ${s.options[i][2]}</div>`;
+    const h=$('#simhint');if(h&&wrongs().length<=1)h.disabled=true};
+  if(lv==='guided'&&SIMS.i===0&&wrongs().length>1)rule(wrongs()[Math.floor(Math.random()*wrongs().length)]);
+  const hb=$('#simhint');if(hb)hb.onclick=()=>{if(b.dataset.done||wrongs().length<=1)return;hints++;rule(wrongs()[Math.floor(Math.random()*wrongs().length)])};
   b.querySelectorAll('.sim-opt').forEach(btn=>btn.onclick=()=>{if(btn.disabled||b.dataset.done)return;const o=s.options[+btn.dataset.i];tries++;
     const fb=$('#simfb');
-    if(o[1]){btn.classList.add('ok');b.dataset.done=1;b.querySelectorAll('.sim-opt').forEach(x=>x.disabled=true);
+    if(o[1]){btn.classList.add('ok');b.dataset.done=1;b.querySelectorAll('.sim-opt').forEach(x=>x.disabled=true);if(hb)hb.disabled=true;
       fb.innerHTML=`<div class="sim-v ok"><b>Correct${tries>1?' (after '+tries+' tries)':''}.</b> ${o[2]}</div>`+
        `<details class=sim-why><summary>Why the other choices are wrong</summary>${s.options.filter(x=>!x[1]).map(x=>`<p><b>${x[0]}</b> — ${x[2]}</p>`).join('')}</details>`;
-      simStepDone(tries===1?1:0,1)}
+      simStepDone((lv==='guided'?tries<=2:tries===1&&!hints)?1:0,1)}
     else{btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
 
 /* sort: tap an item, then tap a bucket */
-function simSort(s,b){const st={sel:null,where:{},checked:false,first:null};const ord=shuffle(s.items.map((x,i)=>i));
+function simSort(s,b){const lv=simLevel();const st={sel:null,where:{},checked:false,first:null,locked:new Set(),hinted:new Set(),note:''};const ord=shuffle(s.items.map((x,i)=>i));
+  if(lv==='guided'&&SIMS.i===0&&ord.length>1){const i=ord[0];st.where[i]=s.items[i][1];st.locked.add(i);st.note=`<div class="sim-v hint"><b>Started for you:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`}
   const paint=()=>{const chip=i=>{const w=st.where[i];const cls=st.checked&&w!=null?(s.items[i][1]===w?' ok':' no'):'';
-      return `<button class="sim-chip${st.sel===i?' sel':''}${cls}" data-i=${i} aria-pressed=${st.sel===i}>${s.items[i][0]}</button>`};
+      return `<button class="sim-chip${st.sel===i?' sel':''}${cls}${st.locked.has(i)?' lock':''}" data-i=${i} aria-pressed=${st.sel===i}>${s.items[i][0]}</button>`};
     const tray=ord.filter(i=>st.where[i]==null);
     b.innerHTML=`<div class=sim-tray>${tray.length?tray.map(chip).join(''):'<span class=small>All items placed.</span>'}</div>
     <p class="small sim-hint">${st.sel!=null?'Now tap a box to place it.':'Tap an item, then tap the box it belongs in. Tap a placed item to move it.'}</p>
     <div class=sim-buckets style="--n:${Math.min(s.buckets.length,3)}">${s.buckets.map((bk,bi)=>`<div class=sim-bucket data-b=${bi} role=button tabindex=0><div class=sim-bh>${bk}</div><div class=sim-bin>${ord.filter(i=>st.where[i]===bi).map(chip).join('')}</div></div>`).join('')}</div>
-    <div class=sim-act><button class="btn primary" id=simchk ${tray.length?'disabled':''}>Check</button>${st.checked&&ord.some(i=>s.items[i][1]!==st.where[i])?'<button class=btn id=simfix>Move the wrong ones back</button>':''}</div>`;
-    b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;const z=c.closest('.sim-bucket');
+    <div class=sim-act><button class="btn primary" id=simchk ${tray.length?'disabled':''}>Check</button>${st.checked&&ord.some(i=>s.items[i][1]!==st.where[i])?'<button class=btn id=simfix>Move the wrong ones back</button>':''}${lv!=='challenge'&&ord.some(i=>s.items[i][1]!==st.where[i])?`<button class=btn id=simhint type=button>Hint: place one for me${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
+    b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;const z=c.closest('.sim-bucket');if(st.locked.has(i))return;
       if(z&&st.sel!=null&&st.sel!==i){st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint();return}
       if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint()});
     b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint()};z.onclick=go;z.onkeydown=e=>{if(e.key==='Enter')go()}});
-    const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=ord.filter(i=>s.items[i][1]===st.where[i]).length;if(st.first==null){st.first=right;simStepDone(right,ord.length)}
-      $('#simfb').innerHTML=`<div class="sim-v ${right===ord.length?'ok':'no'}"><b>${right} of ${ord.length} placed correctly${st.first!=null&&right===ord.length&&st.first<ord.length?' now':''}.</b>${right<ord.length?' Wrong items are marked red; read why below, then move them back and retry.':''}</div>
+    const hb=$('#simhint');if(hb)hb.onclick=()=>{const miss=ord.filter(i=>s.items[i][1]!==st.where[i]);if(!miss.length)return;const i=miss[Math.floor(Math.random()*miss.length)];
+      st.where[i]=s.items[i][1];st.locked.add(i);st.hinted.add(i);st.sel=null;st.checked=false;paint();$('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`};
+    if(st.note&&!st.checked&&!$('#simfb').innerHTML)$('#simfb').innerHTML=st.note;
+    const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=ord.filter(i=>s.items[i][1]===st.where[i]).length;
+      const credit=lv==='standard'?Math.max(0,right-st.hinted.size):right;
+      if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,ord.length,true)}else if(st.first==null){st.first=credit;simStepDone(credit,ord.length)}
+      $('#simfb').innerHTML=`<div class="sim-v ${right===ord.length?'ok':'no'}"><b>${right} of ${ord.length} placed correctly${right===ord.length&&right>credit?' now':''}.</b>${right<ord.length?' Wrong items are marked red; read why below, then move them back and retry.':''}</div>
       <div class=sim-rats>${s.items.map((it,i)=>{const ok=it[1]===st.where[i];return `<div class="sim-rat ${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span><div><b>${it[0]}</b> → ${s.buckets[it[1]]}. ${it[2]}</div></div>`}).join('')}</div>`;paint()};
     const fx=$('#simfix');if(fx)fx.onclick=()=>{ord.forEach(i=>{if(s.items[i][1]!==st.where[i])delete st.where[i]});st.checked=false;paint()}};
   paint()}
 
 /* order: tap items to build the sequence */
-function simOrder(s,b){const n=s.items.length;let ord=shuffle(s.items.map((x,i)=>i));if(n>1&&ord.every((x,i)=>x===i))ord=ord.slice(1).concat(ord[0]);
-  const st={seq:[],checked:false,first:null};
+function simOrder(s,b){const lv=simLevel();const n=s.items.length;let ord=shuffle(s.items.map((x,i)=>i));if(n>1&&ord.every((x,i)=>x===i))ord=ord.slice(1).concat(ord[0]);
+  const st={seq:[],checked:false,first:null,lock:0,hinted:new Set()};
+  if(lv==='guided'&&SIMS.i===0&&n>1){st.seq=[0];st.lock=1}
   const paint=()=>{const pool=ord.filter(i=>!st.seq.includes(i));
     b.innerHTML=`<div class=sim-seq>${Array.from({length:n},(_,k)=>{const i=st.seq[k];const cls=st.checked&&i!=null?(i===k?' ok':' no'):'';
-      return `<div class="sim-slot${i!=null?' full':''}${cls}"><span class=sim-num>${k+1}</span>${i!=null?`<button class=sim-chip data-q=${k}>${s.items[i][0]}</button>`:'<span class=small>tap an item below</span>'}</div>`}).join('')}</div>
+      return `<div class="sim-slot${i!=null?' full':''}${cls}"><span class=sim-num>${k+1}</span>${i!=null?`<button class="sim-chip${k<st.lock?' lock':''}" data-q=${k}>${s.items[i][0]}</button>`:'<span class=small>tap an item below</span>'}</div>`}).join('')}</div>
     <div class=sim-tray>${pool.map(i=>`<button class=sim-chip data-i=${i}>${s.items[i][0]}</button>`).join('')||'<span class=small>All items placed.</span>'}</div>
-    <div class=sim-act><button class="btn primary" id=simchk ${pool.length?'disabled':''}>Check order</button>${st.checked&&st.seq.some((i,k)=>i!==k)?'<button class=btn id=simfix>Clear wrong positions</button>':''}${st.seq.length&&!st.checked?'<button class=btn id=simclr>Clear</button>':''}</div>`;
+    <div class=sim-act><button class="btn primary" id=simchk ${pool.length?'disabled':''}>Check order</button>${st.checked&&st.seq.some((i,k)=>i!==k)?'<button class=btn id=simfix>Clear wrong positions</button>':''}${st.seq.length>st.lock&&!st.checked?'<button class=btn id=simclr>Clear</button>':''}${lv!=='challenge'&&st.seq.length<n?`<button class=btn id=simhint type=button>Hint: place the next one${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
     b.querySelectorAll('.sim-tray .sim-chip').forEach(c=>c.onclick=()=>{st.seq.push(+c.dataset.i);st.checked=false;paint()});
-    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>c.onclick=()=>{const k=+c.dataset.q;if(st.checked&&st.seq[k]===k)return;st.seq.splice(k,1);st.checked=false;paint()});
-    const cl=$('#simclr');if(cl)cl.onclick=()=>{st.seq=[];paint()};
-    const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=st.seq.filter((i,k)=>i===k).length;if(st.first==null){st.first=right;simStepDone(right,n)}
+    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>c.onclick=()=>{const k=+c.dataset.q;if(k<st.lock)return;if(st.checked&&st.seq[k]===k)return;st.seq.splice(k,1);st.checked=false;paint()});
+    const cl=$('#simclr');if(cl)cl.onclick=()=>{st.seq=st.seq.slice(0,st.lock);paint()};
+    const hb=$('#simhint');if(hb)hb.onclick=()=>{let p=0;while(p<st.seq.length&&st.seq[p]===p)p++;st.seq=st.seq.slice(0,p);const nx=st.seq.length;if(nx>=n)return;st.seq.push(nx);st.lock=st.seq.length;st.hinted.add(nx);st.checked=false;paint();
+      $('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> step ${nx+1} is <b>${s.items[nx][0]}</b>. ${s.items[nx][1]}</div>`};
+    if(lv==='guided'&&SIMS.i===0&&st.lock===1&&!st.checked&&!$('#simfb').innerHTML)$('#simfb').innerHTML=`<div class="sim-v hint"><b>Started for you:</b> step 1 is <b>${s.items[0][0]}</b>. ${s.items[0][1]}</div>`;
+    const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=st.seq.filter((i,k)=>i===k).length;
+      const credit=lv==='standard'?Math.max(0,right-st.hinted.size):right;
+      if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,n,true)}else if(st.first==null){st.first=credit;simStepDone(credit,n)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===n?'ok':'no'}"><b>${right} of ${n} in the correct position.</b>${right<n?' Correct order and reasons below.':''}</div>
       <ol class=sim-rats>${s.items.map((it,k)=>`<li class="sim-rat ${st.seq[k]===k?'ok':'no'}"><div><b>${it[0]}</b> — ${it[1]}</div></li>`).join('')}</ol>`;paint()};
     const fx=$('#simfix');if(fx)fx.onclick=()=>{let keep=[];for(let k=0;k<st.seq.length;k++){if(st.seq[k]===k)keep.push(k);else break}st.seq=keep;st.checked=false;paint()}};
   paint()}
 
-/* calc */
-function simCalc(s,b){let tries=0,done=false;
-  b.innerHTML=`<div class=numrow><input class="numin sim-in" type=text inputmode=decimal placeholder="Your answer" aria-label="Your answer"><span class=numu>${s.unit||''}</span><button class="btn primary" id=simchk>Check</button></div><div id=simsteps></div>`;
-  const inp=b.querySelector('.sim-in');
+/* calc. Guided: 3 tries, a miss reveals the worked setup, any correct try earns credit.
+   Standard: 2 tries; the setup button forfeits credit. Challenge: 2 tries, first-try credit. */
+function simCalc(s,b){const lv=simLevel(),maxT=lv==='guided'?3:2;let tries=0,done=false,hinted=false;
+  b.innerHTML=`<div class=numrow><input class="numin sim-in" type=text inputmode=decimal placeholder="Your answer" aria-label="Your answer"><span class=numu>${s.unit||''}</span><button class="btn primary" id=simchk>Check</button></div>${lv!=='challenge'?`<div class=sim-act><button class=btn id=simhint type=button>Show the worked setup${lv==='standard'?' (forfeits this step’s credit)':''}</button></div>`:''}<div id=simsteps></div>`;
+  const inp=b.querySelector('.sim-in');const reveal=()=>{$('#simsteps').innerHTML=`<div class=steps>${s.steps||''}</div>`};
   const check=()=>{if(done)return;const v=parseFloat(inp.value.replace(/,/g,''));if(isNaN(v)){$('#simfb').innerHTML='<p class=warnmsg>Enter a number.</p>';return}tries++;
     const ok=Math.abs(v-s.ans)<=(s.tol||0);
-    if(ok||tries>=2){done=true;inp.disabled=true;$('#simchk').disabled=true;
-      $('#simfb').innerHTML=`<div class="sim-v ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}:</b> the answer is <b>${s.ans.toLocaleString()} ${s.unit||''}</b>.</div>`;$('#simsteps').innerHTML=`<div class=steps>${s.steps||''}</div>`;simStepDone(ok&&tries===1?1:0,1)}
-    else $('#simfb').innerHTML=`<div class="sim-v no"><b>Not quite.</b> Recheck your setup and units, then try once more.</div>`};
-  $('#simchk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}
+    if(ok||tries>=maxT){done=true;inp.disabled=true;$('#simchk').disabled=true;const hb=$('#simhint');if(hb)hb.disabled=true;
+      $('#simfb').innerHTML=`<div class="sim-v ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}:</b> the answer is <b>${s.ans.toLocaleString()} ${s.unit||''}</b>.</div>`;reveal();simStepDone(ok&&(lv==='guided'||(tries===1&&!hinted))?1:0,1)}
+    else{$('#simfb').innerHTML=`<div class="sim-v no"><b>Not quite.</b> Recheck your setup and units, then try ${lv==='guided'?'again':'once more'}.${lv==='guided'?' The worked setup is shown below.':''}</div>`;if(lv==='guided')reveal()}};
+  $('#simchk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  const hb=$('#simhint');if(hb)hb.onclick=()=>{hinted=true;reveal()}}
 
 /* result */
 function simResult(m,h){const st=SIMS.st.filter(Boolean),ss=st.reduce((a,b)=>a+b[0],0),sm=st.reduce((a,b)=>a+b[1],0);
@@ -12958,6 +14025,7 @@ function simResult(m,h){const st=SIMS.st.filter(Boolean),ss=st.reduce((a,b)=>a+b
   h.innerHTML=`<div class="card sim-res"><div class=sim-medal aria-hidden=true>${pct>=80?'★':'✓'}</div><h2>Module complete</h2>
    <p class=small>${esc(m.title)}${t?' · '+esc(CH[t.ch].name):''}</p>
    <div class=sim-resrow><div><b>${ss}/${sm}</b><small>step points on first try</small></div><div><b>${cs}/${cm}</b><small>check questions</small></div><div><b>${pct}%</b><small>this run · best ${best}%</small></div></div>
+   <p class=small>Level: <b>${SIMLVI[simLevel()][0]}</b>${simLevel()==='guided'?'. Guided scoring is forgiving (retries count, sort and order keep your best attempt). Try Standard when this feels easy.':''}</p>
    <p class=small>${pct>=80?'Solid. Move on to the next module.':pct>=60?'Close. Reread the rationales you missed, then redo this module.':'Review this topic in the guide, then redo the module.'}</p>
    <div class=sim-resbtns><button class=btn onclick="simRestart()">Redo module</button>${t?`<button class=btn onclick="location.hash='topic-${t.id}'">Open guide topic</button>`:''}${nx?`<button class="btn primary" onclick="SIMS=null;location.hash='sim-${simKey(nx)}'">Next module →</button>`:`<button class="btn primary" onclick="SIMS=null;location.hash='sim'">Back to Sim Lab</button>`}</div></div>`}
 
