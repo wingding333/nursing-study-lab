@@ -132,3 +132,39 @@
 .xm-you span,.xm-ans span{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px}
 .xm-you span{background:var(--crit-bg);color:var(--crit)}.xm-ans span{background:var(--ok-bg);color:var(--ok)}
 .xm-mi p{margin:0;color:var(--ink2);font-size:14px}.xm-mi small{color:var(--muted)}
+
+/* ===== Home "More ways to study": glass squircle app icons + opaque bubble-field footer (home2.js wayDecorate) =====
+   Footer field sits behind the grid on an opaque panel; labels get a near-opaque pill so contrast never depends on the bubbles. */
+.b-ways{--wy-bg:#FFFFFF;--wy-bg2:#F3F4FF;--wy-edge:var(--line);--wy-pill:rgba(255,255,255,.74);position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid var(--wy-edge);padding:18px 14px 16px;background:linear-gradient(180deg,var(--wy-bg) 0%,var(--wy-bg) 38%,var(--wy-bg2) 100%);box-shadow:var(--sh-2)}
+:root[data-theme=dark] .b-ways{--wy-bg:#14112A;--wy-bg2:#1C1740;--wy-edge:rgba(255,255,255,.08);--wy-pill:rgba(20,17,42,.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b-ways{--wy-bg:#14112A;--wy-bg2:#1C1740;--wy-edge:rgba(255,255,255,.08);--wy-pill:rgba(20,17,42,.9)}}
+.b-ways>.b-h,.b-ways>.ways{position:relative;z-index:1}
+.b-ways .b-h h2{padding-left:4px}
+.wy-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;-webkit-mask-image:linear-gradient(to bottom,transparent 22%,#000 78%);mask-image:linear-gradient(to bottom,transparent 22%,#000 78%)}
+.wy-orb{position:absolute;bottom:-34%;left:var(--x);width:46%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 68%);opacity:.34;filter:blur(18px);animation:wy-orb 14s ease-in-out infinite alternate;text-decoration:none}
+.wy-orb:nth-child(2){animation-delay:-5s}.wy-orb:nth-child(3){animation-delay:-9s}
+.wy-field b{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(120,120,255,.38);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.14),rgba(236,72,153,.1));box-shadow:inset 0 -3px 6px rgba(99,102,241,.14);opacity:0;animation:wy-rise var(--d) linear var(--dl) infinite}
+:root[data-theme=dark] .wy-field b{border-color:rgba(255,255,255,.28);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.2),rgba(236,72,153,.14))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wy-field b{border-color:rgba(255,255,255,.28);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle,rgba(129,140,248,.2),rgba(236,72,153,.14))}}
+@keyframes wy-rise{0%{transform:translate3d(0,0,0) scale(.8);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translate3d(calc(var(--s)*.6),-230px,0) scale(1.1);opacity:0}}
+@keyframes wy-orb{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+/* tiles */
+.b-ways .way{padding:6px 2px;border-radius:18px;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.b-ways .way span{background:var(--wy-pill);color:var(--ink);padding:2px 8px;border-radius:999px;line-height:1.35}
+.b-ways .way i{position:relative;overflow:hidden;width:64px;height:64px;border-radius:22.5%;font-size:0;color:#fff;border:1px solid rgba(255,255,255,.34);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 46%,color-mix(in srgb,var(--c) 74%,#000) 100%);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -10px 16px color-mix(in srgb,var(--c) 55%,#000 45%),inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000 30%),0 1px 2px rgba(15,23,42,.25),0 10px 20px -6px color-mix(in srgb,var(--c) 62%,transparent);
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+@supports (corner-shape:squircle){.b-ways .way i{border-radius:34%;corner-shape:squircle}}
+.b-ways .way i::before{content:"";position:absolute;inset:0 0 46% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none}
+.b-ways .way i::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:translateX(0) rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;pointer-events:none}
+.b-ways .way i svg{position:relative;z-index:1;width:30px;height:30px;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.28))}
+.b-ways .way:hover i,.b-ways .way:focus-visible i{transform:translateY(-4px) scale(1.04);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -10px 16px color-mix(in srgb,var(--c) 55%,#000 45%),inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000 30%),0 1px 2px rgba(15,23,42,.25),0 16px 26px -8px color-mix(in srgb,var(--c) 75%,transparent)}
+.b-ways .way:hover i::after,.b-ways .way:focus-visible i::after{animation:wy-sheen .7s ease-out 1}
+.b-ways .way:active i{transform:translateY(0) scale(.93);transition-duration:.08s}
+.b-ways .way:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes wy-sheen{from{opacity:1;transform:translateX(0) rotate(18deg)}to{opacity:1;transform:translateX(420%) rotate(18deg)}}
+@media (max-width:760px){.b-ways{padding:14px 8px 12px;border-radius:20px}.b-ways .way i{width:58px;height:58px}.b-ways .way i svg{width:27px;height:27px}}
+html.calm .wy-field b,html.calm .wy-orb{animation:none}html.calm .wy-field b{opacity:.35;bottom:auto;top:calc(40% + var(--x)/3)}
+html.calm .b-ways .way,html.calm .b-ways .way i{transition:none}html.calm .b-ways .way:hover i::after{animation:none}
+@media (prefers-reduced-motion:reduce){.wy-field b,.wy-orb{animation:none}.wy-field b{opacity:.35;bottom:auto;top:calc(40% + var(--x)/3)}.b-ways .way,.b-ways .way i{transition:none}.b-ways .way:hover i::after{animation:none}}

@@ -51,3 +51,6 @@ Custom cursor trailing bubbles (ties to the hero bubble theme). Toggle in settin
 ### 11. Medical-term definitions + search [NEXT]
   (a) Glossary: define medical terms so Lia can relate term -> definition; inline tap-a-term tooltip + a glossary view.
   (b) Search-word feature: search across all content (terms, questions, guide) and jump to matches.
+
+### 12. Home "More ways to study" footer + icons [DONE 12/3, awaiting Lia's OK — Lia, handoff seq 10]
+Bottom bubble-field footer behind the grid, more opaque so it never obscures the nav icons, OR restyle the icons as iOS-glass / macOS squircle. Built both: squircle glass tiles (layered gradient, inner highlight, sheen on hover/press, crisp SVG glyphs) on an opaque panel with a CSS bubble-field footer; label pills keep contrast >= 4.5 (measured min 10.1). Calm / reduced motion = static field. home2.js `wayDecorate`, css_extras.css `.b-ways/.wy-*`, tools/playhome.py `ways()`.

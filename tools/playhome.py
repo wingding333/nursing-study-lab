@@ -41,3 +41,55 @@ async def main():
             await pg.close()
         await b.close()
 asyncio.run(main())
+
+# ---- "More ways to study" glass tiles + bubble footer: structure, overflow, label contrast >= 4.5, calm/reduced motion ----
+import io,struct
+def _lum(c):
+    f=lambda v:(v/255/12.92) if v/255<=.03928 else (((v/255)+.055)/1.055)**2.4
+    return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])
+def _cr(a,b):
+    la,lb=_lum(a),_lum(b);hi,lo=max(la,lb),min(la,lb);return (hi+.05)/(lo+.05)
+async def ways():
+    from PIL import Image
+    fails=[]
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        for w,h,sch,calm in ((1512,860,'light',False),(390,844,'dark',False),(1512,860,'light',True),(390,844,'dark',True)):
+            ctx=await b.new_context(viewport={'width':w,'height':h},color_scheme=sch,reduced_motion='reduce' if calm else 'no-preference')
+            pg=await ctx.new_page();errs=[]
+            pg.on('pageerror',lambda e:errs.append(str(e)))
+            await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
+            await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
+            await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(900)
+            tag=f'{w}{sch}{"-calm" if calm else ""}'
+            info=await pg.evaluate("""()=>{const ws=[...document.querySelectorAll('.b-ways .way')];return {n:ws.length,svg:ws.filter(x=>x.querySelector('i svg')).length,field:!!document.querySelector('.b-ways .wy-field'),
+              ofl:document.documentElement.scrollWidth>innerWidth,labelsOk:ws.every(x=>x.querySelector('span').textContent.trim().length>0),
+              anim:[...document.querySelectorAll('.wy-field b')].some(b=>getComputedStyle(b).animationName!=='none'),
+              smallTap:ws.filter(x=>{const r=x.getBoundingClientRect();return r.width<44||r.height<44}).length}}""")
+            print(tag,info,'errors',errs)
+            if info['n']<21:fails.append(tag+' tiles '+str(info['n']))
+            if info['svg']!=info['n']:fails.append(tag+' svg glyphs '+str(info['svg']))
+            if not info['field']:fails.append(tag+' no bubble field')
+            if info['ofl']:fails.append(tag+' horizontal overflow')
+            if info['smallTap']:fails.append(tag+' tap target <44px')
+            if calm and info['anim']:fails.append(tag+' bubbles animate under reduced motion')
+            if not calm and not info['anim']:fails.append(tag+' bubbles not animating')
+            if errs:fails.append(tag+' page errors')
+            # label contrast: hide label text, sample backdrop pixels behind each label, compare with the real text colour
+            await pg.evaluate("document.querySelector('.b-ways').scrollIntoView({block:'center'})");await pg.wait_for_timeout(300)
+            boxes=await pg.evaluate("""()=>[...document.querySelectorAll('.b-ways .way span')].map(s=>{const r=s.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,c:getComputedStyle(s).color}}).filter(b=>b.y>0&&b.y+b.h<innerHeight)""")
+            await pg.add_style_tag(content='.b-ways .way span{color:transparent!important}')
+            png=await pg.screenshot();im=Image.open(io.BytesIO(png)).convert('RGB')
+            worst=99
+            for bx in boxes:
+                tc=[int(float(v)) for v in bx['c'].replace('rgba(','').replace('rgb(','').replace(')','').split(',')[:3]]
+                for yy in range(int(bx['y']),int(bx['y']+bx['h']),2):
+                    for xx in range(int(bx['x']),int(bx['x']+bx['w']),3):
+                        if 0<=xx<im.width and 0<=yy<im.height:worst=min(worst,_cr(tc,im.getpixel((xx,yy))))
+            print(tag,'labels sampled',len(boxes),'min contrast %.1f'%worst)
+            if worst<4.5:fails.append(tag+' label contrast %.1f'%worst)
+            await ctx.close()
+        await b.close()
+    print('WAYS FAILS',fails)
+    if fails:raise SystemExit(1)
+asyncio.run(ways())

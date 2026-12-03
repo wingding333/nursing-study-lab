@@ -55,3 +55,37 @@ function pmShow(){const h=$('#pmhost');if(!h)return;const pool=PM.filter(q=>{con
   h.innerHTML=`<div class="small muted bm-n">Patient ${Math.min(seenN,pool.length)} of ${pool.length} · no repeats until you've seen them all</div><div id=pmq></div><div id=pmnext class=bm-next></div>`;
   renderQ(q,$('#pmq'),{onDone:()=>{$('#pmnext').innerHTML=`<button class="btn primary" onclick="pmShow();document.querySelector('.bmon').scrollIntoView({behavior:'smooth',block:'start'})">Next patient</button>`}})}
 function pmSection(){if(!PM.length)return'';return `<div class=bmon><div class=bmon-bar><span>● BEDSIDE MONITOR</span><span id=pmcount></span></div><div class=bmon-strip id=pmstrip></div><div class=bmon-scr><div class=bmon-lab>PATIENT OF THE MOMENT</div><div id=pmhost></div></div></div>`}
+
+/* ---------- "More ways to study": glass squircle app-icon tiles + opaque bubble-field footer ----------
+   Markup (focus.js waysHTML) is unchanged; this swaps emoji glyphs for crisp SVG and adds a decorative field behind the grid.
+   Styling: css_extras.css (.b-ways, .wy-*). Motion is CSS-only and is off under calm mode / prefers-reduced-motion. */
+const WAY_SVG={
+ guide:'<path d="M2 5.5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1V19c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6.5V20"/>',
+ full:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ compare:'<rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/>',
+ ngn:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M8 12.2h2l1.2-2.4 1.8 4.6 1.2-2.2H16"/>',
+ mock:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>',
+ 'sprint-go':'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/>',
+ rapid:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+ sim:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+ drills:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ meds:'<path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+ triage:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4h.01"/>',
+ prio:'<path d="M12 20V5M6 11l6-6 6 6"/>',
+ cascade:'<path d="M4 5h5v7h5v7h6"/><path d="M17.5 16.5 20 19l-2.5 2.5"/>',
+ stops:'<path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/>',
+ cue:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
+ cram:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>',
+ night:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+ redo:'<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+ run:'<circle cx="14.5" cy="4.5" r="1.8"/><path d="M13 8.5l-3 3.8 3.2 2.7-1.2 5.5M10 12.3l-3.2 1M13 8.5l3 2.8 3.2-.6M13.2 15l3.3 2.2.7 3"/>',
+ flip:'<rect x="6" y="6" width="13" height="15" rx="2.5"/><path d="M4 17V5.5A2.5 2.5 0 0 1 6.5 3H15"/>'};
+function wayDecorate(){const box=document.querySelector('.b-ways');if(!box||box.dataset.wy)return;box.dataset.wy='1';
+  box.querySelectorAll('.way').forEach(b=>{const oc=b.getAttribute('onclick')||'';const k=/sprintStart/.test(oc)?'sprint-go':((oc.match(/hash='([^']+)'/)||[])[1]||'');const i=b.querySelector('i');
+    if(i&&WAY_SVG[k]){i.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WAY_SVG[k]}</svg>`;i.setAttribute('aria-hidden','true')}});
+  const f=document.createElement('div');f.className='wy-field';f.setAttribute('aria-hidden','true');
+  let h='<u class=wy-orb style="--x:12%;--c:#6366F1"></u><u class=wy-orb style="--x:50%;--c:#EC4899"></u><u class=wy-orb style="--x:88%;--c:#06B6D4"></u>';
+  for(let n=0;n<16;n++){const s=10+((n*37)%26),x=((n*61)%96)+2,d=9+((n*13)%9),dl=-((n*7)%d);h+=`<b style="--x:${x}%;--s:${s}px;--d:${d}s;--dl:${dl}s"></b>`}
+  f.innerHTML=h;box.prepend(f)}
+(()=>{const prev=VIEWS.home.after;VIEWS.home.after=function(){const r=prev&&prev.apply(this,arguments);try{wayDecorate()}catch(e){console.warn('ways',e)}return r}})();
