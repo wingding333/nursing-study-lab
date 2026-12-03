@@ -192,13 +192,13 @@ o:[["Ms. Pedersen, post-op day 1: right shoulder ache that improves when she wal
 ["Ms. Lindgren, week 8: repeated episodes of epigastric pain with vomiting",1,"Your response is correct: repeated epigastric pain with vomiting weeks to months after surgery is the slide definition of PCS (S23)."],
 ["Mr. Haddix, week 1: mild soreness at the umbilical incision when he coughs",0,"Your response is incorrect: Mr. Haddix's incisional soreness is expected early in recovery."]],
 st:"PCS = pain + vomiting/diarrhea, weeks to months later.",src:"Ch 51 S21, 23"},
-{fmt:'mx',stem:`<p>A nurse is teaching a student to recognize post-cholecystectomy syndrome (PCS).</p><p>For each presentation, specify whether it fits the PCS definition.</p>`,
-cols:['Fits PCS','Does not fit PCS'],rowHead:'Presentation',rows:[
-["Recurring abdominal pain with diarrhea 2 months after surgery",0,"Pain + diarrhea months later (S23)."],
-["Repeated epigastric pain with vomiting 5 weeks after surgery",0,"Pain + vomiting weeks later (S23)."],
-["Constant RUQ pain, jaundice and fever on post-op day 2",1,"Early fever and jaundice point to bile leak or retained stone <b class=std>Std</b>."],
-["Right shoulder ache on the evening of surgery",1,"CO₂ insufflation pain, expected (S21)."]],
-st:"Timing (weeks–months) + GI symptoms (vomiting/diarrhea) = PCS.",src:"Ch 51 S21, 23"}]},
+{fmt:'mx',stem:`<p>Ms. Lindgren's post-cholecystectomy syndrome is being caused by a retained stone in the common bile duct.</p><p>For each finding, indicate whether it points to that obstructing stone.</p>`,
+cols:['Points to an obstructing stone','Not an obstruction sign'],rowHead:'Finding',rows:[
+["Dark, tea-colored urine",0,"Conjugated bilirubin spills into the urine when bile flow is obstructed (S89–90)."],
+["Clay-colored (pale) stools",0,"No bile pigment reaches the gut, so the stools lose color (S15)."],
+["New yellowing of the sclerae",0,"Jaundice reflects backed-up bilirubin from the blocked duct <b class=std>Std</b>."],
+["Mild soreness at a healed port site",1,"An old incision is unrelated to a bile-duct obstruction."]],
+st:"Obstruction behind PCS = jaundice, dark urine, clay stools.",src:"Ch 51 S15, S89–90"}]},
 
 /* ---------- #19 Biliary colic: priority interventions ---------- */
 {id:'sim-b19',tp:'b19',title:'Biliary colic: act fast',region:'gut',
@@ -317,12 +317,12 @@ o:[["Pancreatic enzyme secretion has dropped enough that fat is not absorbed",1,
 ["Her body is no longer producing insulin, so calories are lost in urine",0,"Your response is incorrect: endocrine loss causes polyuria and polydipsia (S50), not bulky floating stools."],
 ["She has developed an intolerance to dairy products",0,"Your response is incorrect: lactose intolerance does not explain steatorrhea in chronic pancreatitis."]],
 st:"Steatorrhea + weight loss = exocrine failure.",src:"Ch 51 S48, 51"},
-{fmt:'mc',stem:`<p>A nurse is assessing Mr. Thorsen, 61, who has chronic pancreatitis with pancreatic insufficiency.</p><p>Which finding should the nurse address first?</p>`,
-o:[["Four loose, greasy stools since breakfast",0,"Your response is incorrect: steatorrhea is an expected exocrine finding (S48)."],
-["Orthopnea with diminished breath sounds at both bases",1,"Your response is correct: orthopnea and diminished sounds show respiratory compromise, a listed feature that threatens Mr. Thorsen's breathing (S44, 52)."],
-["Fasting glucose 164 mg/dL (74 to 106 mg/dL)",0,"Your response is incorrect: diabetes from endocrine loss is expected (S49–50) and managed, but breathing comes first."],
-["Reports constant burning abdominal pain rated 6/10",0,"Your response is incorrect: intense, continuous burning pain is the major symptom (S44); breathing is the priority."]],
-st:"Airway/breathing before expected findings.",src:"Ch 51 S44, 48–52"}]},
+{fmt:'mc',stem:`<p>A nurse is assessing Mr. Thorsen, 61, who has chronic pancreatitis with long-standing exocrine insufficiency.</p><p>Which finding most likely reflects a fat-soluble vitamin deficiency from his fat malabsorption?</p>`,
+o:[["Easy bruising and bleeding gums",1,"Your response is correct: poor fat absorption lowers vitamin K, impairing clotting and causing easy bruising and bleeding (S48, Std)."],
+["A fasting glucose of 164 mg/dL (74 to 106 mg/dL)",0,"Your response is incorrect: hyperglycemia reflects endocrine (insulin) loss, not a fat-soluble vitamin deficiency."],
+["Pale, greasy stools that float",0,"Your response is incorrect: steatorrhea shows fat is being lost; it is the cause of the deficiency, not a sign of it."],
+["A burning epigastric pain rated 6/10",0,"Your response is incorrect: pain is the major symptom of chronic pancreatitis, not a vitamin-deficiency sign."]],
+st:"No fat absorption → low vitamins A, D, E, K → bruising, bone and vision problems.",src:"Ch 51 S48 (Std)"}]},
 
 /* ---------- #22 Lab values: pancreatitis ---------- */
 {id:'sim-b22',tp:'b22',title:'Pancreatitis labs: read both',region:'gut',
@@ -428,12 +428,12 @@ steps:[
 ['Pain control',0,'Priority.'],
 ['Murphy sign assessment',1,'Gallbladder sign, provider-only (S15).']]}],
 check:[
-{fmt:'mc',stem:`<p>A nurse is taking histories at a primary care clinic.</p><p>Which client statement should raise the nurse's concern for pancreatic cancer?</p>`,
-o:[["Mr. Abiodun, 68: “I was told I have diabetes 2 months ago and my back has a dull ache.”",1,"Your response is correct: new-onset diabetes and dull pain radiating to the back are signs of pancreatic cancer (S62–63)."],
-["Ms. Feeney, 45: “I've had heartburn after spicy meals for years.”",0,"Your response is incorrect: long-standing reflux symptoms are not pancreatic cancer cues."],
-["Mr. Larkspur, 52: “The pain under my right ribs goes to my shoulder after fried food.”",0,"Your response is incorrect: that is the cholecystitis pattern (S13)."],
-["Ms. Rautio, 60: “My stools have been greasy since my pancreatitis 10 years ago.”",0,"Your response is incorrect: steatorrhea after long-standing chronic pancreatitis is exocrine insufficiency (S48)."]],
-st:"New diabetes + back pain + weight loss in an older adult = think pancreas.",src:"Ch 51 S62–63"},
+{fmt:'mc',stem:`<p>A nurse is taking histories at a primary care clinic.</p><p>Which client finding is most characteristic of the migratory thrombophlebitis seen with pancreatic cancer?</p>`,
+o:[["Mr. Abiodun, 68: tender red cord-like veins that recur in different spots",1,"Your response is correct: migratory superficial thrombophlebitis (Trousseau sign of malignancy) — tender red cords that resolve and recur at new sites — comes from the hypercoagulable state of pancreatic cancer (S59, Std)."],
+["Ms. Feeney, 45: a single varicose vein behind one knee for years",0,"Your response is incorrect: a chronic varicosity is not migratory thrombophlebitis."],
+["Mr. Larkspur, 52: redness and warmth spreading from an infected toe",0,"Your response is incorrect: that pattern suggests cellulitis, not a migratory clot sign."],
+["Ms. Rautio, 60: brief leg cramps at night that resolve with stretching",0,"Your response is incorrect: nocturnal cramps are not a thrombophlebitis sign."]],
+st:"Tender red cords that migrate to new sites = Trousseau sign of malignancy.",src:"Ch 51 S59 (Std)"},
 {fmt:'sata',stem:`<p>A nurse is planning care for Ms. Rothenberg, 71, newly diagnosed with pancreatic adenocarcinoma.</p><p>Which assessments are priorities? <b>Select all that apply.</b></p>`,
 o:[["Calf tenderness, swelling or warmth",1,"Correct: VTE is a common complication (S59); leg or calf pain is a sign (S63)."],
 ["Sudden shortness of breath",1,"Correct: PE screening <b class=std>Std</b> because of the hypercoagulable state (S59)."],
@@ -549,7 +549,7 @@ o:[["Unstable diabetes",0,"Your response is incorrect: monitored with blood gluc
 ["Early hemorrhage at the anastomosis",0,"Your response is incorrect: hemorrhage shows with pulse, BP, skin color and LOC changes (S74)."]],
 st:"Fever + severe pain after Whipple = abscess.",src:"Ch 51 S74"}]}
 ];
-const FX51={"sim-b14-c1": "pain pattern that distinguishes cholecystitis from look-alikes", "sim-b14-c2": "Blumberg sign = rebound tenderness", "sim-b15-c1": "steatorrhea mechanism in biliary obstruction (no bile)", "sim-b15-c2": "client statements: obstruction vs uncomplicated chronic disease", "sim-b16-c1": "bile leak at the insertion site", "sim-b16-c2": "flush technique: no aspiration", "sim-b17-c2": "non-opioid IV analgesic choice after lap chole", "sim-b17-c1": "question bed-rest order (ambulate)", "sim-b18-c1": "identify PCS among post-op reports", "sim-b18-c2": "PCS definition: timing + GI symptoms", "sim-b19-c1": "stay with client during colic with shock", "sim-b19-c2": "question HOB elevation in colic shock", "sim-b20-c1": "home drinks: no caffeine/alcohol", "sim-b20-c2": "expected vs urgent day-2 findings (RR, oliguria)", "sim-b21-c1": "exocrine loss → steatorrhea + weight loss", "sim-b21-c2": "respiratory compromise as priority in chronic pancreatitis", "sim-b22-c1": "discordant amylase/lipase: read both", "sim-b22-c2": "enzyme/WBC/glucose trends", "sim-b23-c1": "enzymes with snacks too", "sim-b23-c2": "stool count/consistency evaluates PERT", "sim-b24-c1": "new diabetes + back pain as cancer cue", "sim-b24-c2": "priority assessments (VTE, glucose, obstruction)", "sim-b25-c1": "EUS is gold standard vs CT", "sim-b25-c2": "normal CEA does not exclude cancer", "sim-b26-c1": "signs of a functioning NG", "sim-b26-c2": "allowed suction settings", "sim-b27-c1": "wound infection signs after Whipple", "sim-b27-c2": "fever + severe pain = intra-abdominal abscess"};
+const FX51={"sim-b14-c1": "pain pattern that distinguishes cholecystitis from look-alikes", "sim-b14-c2": "Blumberg sign = rebound tenderness", "sim-b15-c1": "steatorrhea mechanism in biliary obstruction (no bile)", "sim-b15-c2": "client statements: obstruction vs uncomplicated chronic disease", "sim-b16-c1": "bile leak at the insertion site", "sim-b16-c2": "flush technique: no aspiration", "sim-b17-c2": "non-opioid IV analgesic choice after lap chole", "sim-b17-c1": "question bed-rest order (ambulate)", "sim-b18-c1": "identify PCS among post-op reports", "sim-b18-c2": "Recognizing obstructive signs (jaundice, dark urine, clay stools) when PCS is caused by a retained common bile duct stone", "sim-b19-c1": "stay with client during colic with shock", "sim-b19-c2": "question HOB elevation in colic shock", "sim-b20-c1": "home drinks: no caffeine/alcohol", "sim-b20-c2": "expected vs urgent day-2 findings (RR, oliguria)", "sim-b21-c1": "exocrine loss → steatorrhea + weight loss", "sim-b21-c2": "Fat-soluble vitamin deficiency signs (easy bruising from low vitamin K) from exocrine malabsorption in chronic pancreatitis", "sim-b22-c1": "discordant amylase/lipase: read both", "sim-b22-c2": "enzyme/WBC/glucose trends", "sim-b23-c1": "enzymes with snacks too", "sim-b23-c2": "stool count/consistency evaluates PERT", "sim-b24-c1": "Migratory superficial thrombophlebitis (Trousseau sign of malignancy): tender red cords recurring at new sites in pancreatic cancer", "sim-b24-c2": "priority assessments (VTE, glucose, obstruction)", "sim-b25-c1": "EUS is gold standard vs CT", "sim-b25-c2": "normal CEA does not exclude cancer", "sim-b26-c1": "signs of a functioning NG", "sim-b26-c2": "allowed suction settings", "sim-b27-c1": "wound infection signs after Whipple", "sim-b27-c2": "fever + severe pain = intra-abdominal abscess"};
 S51.forEach(m=>m.check.forEach((q,i)=>{q.id=m.id+'-c'+(i+1);q.tp=m.tp;q.fx=q.fx||FX51[q.id]}));
 SIM.push(...S51);
 }
