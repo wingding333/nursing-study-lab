@@ -25,3 +25,29 @@ Protect the lab's and Studio's content/code from copying. Reality per ADR-1 (sin
 - **Build protection (Studio):** production build with minify + no sourcemaps + javascript-obfuscator (string-array/rc4, control-flow flattening, hex rename) — see copyguard-app scaffold already delivered.
 - **UI deterrents:** user-select:none, blocked right-click / devtools shortcuts — casual-only; document a11y trade-off.
 - Decide which pieces apply to the artifact lab vs the separate Studio/server, and wire accordingly. (copyguard-app/ and server/ already contain the building blocks.)
+
+## Round 2 — Lia 12/2 (eve). Priority noted; not all immediate.
+
+### 5. Interruption pacing [NEXT]
+Space interruptions out MORE (less frequent) than current. Combine with item 3 (section-specific content). Make cadence a user setting (see item 6).
+
+### 6. Settings / capabilities panel [NEXT]
+A settings view so users customize the lab: interruption frequency on/off/pace, calm/reduced-motion, theme, sound on/off, cursor style (see bubble cursor), party mode, default section, etc. Persist to localStorage (n316e4:* keys). One place to control everything already scattered.
+
+### 7. Burn math teaching — EXAM CRITICAL [NOW-ish, top content priority]
+Lia: "You did not teach the burn math well." Current Ch21 items are accurate but the GUIDE/teaching of burn math is weak. Rebuild the burn-math teaching: step-by-step worked Parkland (4 mL x kg x %TBSA; half in first 8 h FROM TIME OF BURN; subtract prehospital fluid; rate = remaining/hours), rule of nines (adult + peds differences), urine-output targets (0.5 mL/kg/hr adult, 1 mL/kg/hr <30kg/child), with visual worked examples, not just Q&A. Pair with item 8.
+
+### 8. Burn simulator [NEXT, pairs with 7]
+Interactive burn simulator: tap body regions on a rule-of-nines diagram -> %TBSA auto-sums -> enter weight + time of burn -> Parkland calc with step-by-step feedback and first-8h vs next-16h rates + target urine output. Teaches by doing. Also: SIM LAB is TOO TOUGH -> tune sim difficulty (scaffolding / hints / difficulty levels).
+
+### 9. Interactivity + content variety [NEXT, broad]
+Lia: "It all seems like the same quizzes... interactiveness is severely lacking." Two parts:
+  (a) DEDUP (uniqueness): check_repeats.js currently finds 2 PM + 18 other cross-pool repeats (burn emergent-phase order across SW/NGN/XQ; pancreatic-cancer labs QB/NGN; qb21-34/mk21-12 b39; qb51-04/ng-b15-i1; etc.). Rewrite repeats so no two items test the same fact the same way. Wire check_repeats.js into the pre-publish gate.
+  (b) NEW interactive modes beyond MC quizzes: drag-to-order, labeled diagrams/hotspots, matching, timed clinical-judgment flows, the burn simulator (item 8), concept map (already queued). Design a few genuinely different interaction types.
+
+### 10. Bubble cursor [NEXT, small/fun]
+Custom cursor trailing bubbles (ties to the hero bubble theme). Toggle in settings (item 6); off under reduced-motion.
+
+### 11. Medical-term definitions + search [NEXT]
+  (a) Glossary: define medical terms so Lia can relate term -> definition; inline tap-a-term tooltip + a glossary view.
+  (b) Search-word feature: search across all content (terms, questions, guide) and jump to matches.
