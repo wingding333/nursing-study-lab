@@ -1,0 +1,9 @@
+/* Guard: casual deterrents. Scoped to html[data-guard=on] so saved files (cram sheet) and the "off" setting are unaffected. */
+html[data-guard=on] #main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html[data-guard=on] #main :is(input,textarea,select,[contenteditable=""],[contenteditable=true]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html[data-guard=on] #main :is(.gl-head,.gl-find,.gl-grid,.gl-list,.gl-card){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html[data-guard=on] .gl-pop{-webkit-user-select:text;user-select:text}
+/* Print: question content is hidden (guides, cram and glossary still print). */
+@media print{
+  html[data-guard=on] :is(.q,.qbody,.stem,.opt,.rat,.rorat,.strat,#qbq,#spq,#pmq,#runqq,.run-stage,.tri-card,.xs-card,.rc-a){display:none!important}
+}
