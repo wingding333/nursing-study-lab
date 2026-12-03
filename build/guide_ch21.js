@@ -194,35 +194,125 @@ body:`
 `},
 
 {id:'b38',ch:'21',bp:38,title:'Fluid resuscitation (Parkland)',region:'iv',slides:'118–119, 147',
-kc:'Parkland: 4 mL × kg × %TBSA = 24-hr total. Half in the first 8 hr post-burn (from the time of injury), half over the next 16 hr. Capillary leak → hypovolemia/hemoconcentration; ~24 hr leak stops; 48–72 hr fluid remobilizes → diuresis and hyponatremia.',
+kc:'Parkland: 4 mL × kg × %TBSA = 24-hr total. HALF in the first 8 hr FROM THE TIME OF THE BURN (not from arrival; subtract any prehospital fluid). Other HALF over the next 16 hr. Fluid is lactated Ringer\'s. Titrate to urine output ≥0.5 mL/kg/hr (adult) or 1 mL/kg/hr (child/<30 kg). Capillary leak ~24 hr; 48–72 hr remobilization → diuresis + hyponatremia.',
 body:`
-<h4>Professor's worked example <span class=s>S147</span></h4>
-<div class=card><p>154 lb, 50% TBSA. <b>4 mL/kg for each % TBSA</b>.</p>
-<ol><li>154 ÷ 2.2 = <b>70 kg</b></li><li>70 × 4 = 280</li><li>280 × 50 = <b>14,000 mL over 24 hr</b></li><li>First 8 hr post-burn: <b>7,000 mL</b>; next 16 hr: <b>7,000 mL</b></li></ol>
-<p><b class=std>Std rates</b>: 7,000 ÷ 8 = 875 mL/hr, then 7,000 ÷ 16 = 437.5 mL/hr.</p></div>
-<p>Slide labels it "Parkland (AKA Baxter) formula." <b class=std>Std</b> Fluid is lactated Ringer's. The 8 hr count from the <b>time of the burn</b>, not arrival. Titrate to urine output ≥0.5 mL/kg/hr (adult, ~30–50 mL/hr), plus HR, BP, LOC.</p>
-<h4>Vascular changes <span class=s>S118</span></h4>
-<ul><li>Circulation to burned skin disrupted immediately by vessel occlusion.</li>
-<li>After initial vasoconstriction, nearby vessels dilate and leak: <b>third spacing / capillary leak syndrome</b> (plasma → interstitium).</li>
-<li><b>Hemoconcentration</b> → ↑viscosity → ↓flow → ↑hypoxia.</li>
-<li><b>~24 hr</b>: capillary leak stops (fluid remobilization starts). <b>48–72 hr</b>: membrane integrity returns; edema fluid → intravascular → ↑blood volume → ↑kidney flow → <b>diuresis</b>; weight normalizes. <b>Hyponatremia</b> develops in this phase.</li></ul>
-<h4>Cardiac changes <span class=s>S119</span></h4><p>↑HR and ↓cardiac output from fluid shift/hypovolemia; CO may stay low for days; improves with resuscitation, normalizing before plasma volume fully restores. Proper fluids + O₂ prevent complications.</p>
-<p><b class=std>Std</b> Early K⁺ ↑ (cell lysis); watch for fluid overload (crackles, JVD) during remobilization.</p>
+<div class=bmk-hero>
+ <div class=bmk-formula><span class=bmk-fl-lab>Parkland formula</span><b>4 mL × kg × %TBSA = 24-hr total LR</b>
+  <span class=bmk-fl-sub>Half in the first <u>8 hours from the TIME OF THE BURN</u> · other half over the next 16 hours</span></div>
+ <div class=bmk-targets><span><em>0.5</em><small>mL/kg/hr<br>urine · adult</small></span><span><em>1</em><small>mL/kg/hr<br>urine · child / &lt;30 kg</small></span></div>
+</div>
+
+<h4>Step-by-step worked calculation <span class=s>S147</span></h4>
+<div class="card bmk-steps">
+ <div class=bmk-case><b>Case:</b> adult, <b>154 lb</b>, burned at <b>1300</b>, arrives in the ED at <b>1500</b>, <b>50% TBSA</b> partial- and full-thickness burn. <b>No</b> prehospital fluid.</div>
+ <ol class=bmk-ol>
+  <li><b>Convert weight to kg.</b><br><span class=bmk-math>154 lb ÷ 2.2 = <b>70 kg</b></span></li>
+  <li><b>Plug into Parkland (24-hr total).</b><br><span class=bmk-math>4 mL × 70 kg × 50 (%TBSA) = <b>14,000 mL</b> over 24 hr</span></li>
+  <li><b>Split in half.</b><br><span class=bmk-math>14,000 ÷ 2 = <b>7,000 mL</b> for the <u>first 8 hr from the burn</u>, and <b>7,000 mL</b> for the next 16 hr.</span></li>
+  <li><b>Clock the first window from the TIME OF THE BURN, not from arrival.</b><br><span class=bmk-math>Burn 1300 → arrival 1500 → <b>2 hr already gone</b>. Only <b>6 hr</b> are left to deliver that first 7,000 mL.</span></li>
+  <li><b>Current rate (first window).</b><br><span class=bmk-math>7,000 mL ÷ <b>6 hr</b> = <b>~1,167 mL/hr</b> right now.</span></li>
+  <li><b>Next-16-hr rate.</b><br><span class=bmk-math>7,000 ÷ 16 = <b>~438 mL/hr</b> after the first window closes.</span></li>
+ </ol>
+ <div class=bmk-trap><b>Timing trap.</b> Dividing 7,000 ÷ 8 gives 875 mL/hr — too slow when the burn was 2 hr ago. That delivers the first half <b>late</b>, and the client stays hypovolemic.</div>
+</div>
+
+<h4>Prehospital-fluid example (SUBTRACT what EMS already gave) <span class=s>S147</span> <b class=std>Std</b></h4>
+<div class="card bmk-steps">
+ <div class=bmk-case><b>Case:</b> adult <b>80 kg</b>, <b>40% TBSA</b>, burned at <b>1000</b>, arrives at <b>1200</b>. <b>EMS infused 1,000 mL LR</b> en route.</div>
+ <ol class=bmk-ol>
+  <li>24-hr total: <span class=bmk-math>4 × 80 × 40 = <b>12,800 mL</b></span></li>
+  <li>First-8-hr half: <span class=bmk-math>12,800 ÷ 2 = <b>6,400 mL</b> owed in the first 8 hr</span></li>
+  <li><b>Subtract prehospital fluid</b>: <span class=bmk-math>6,400 − 1,000 = <b>5,400 mL</b> still due in the first window</span></li>
+  <li>Hours left in that window: <span class=bmk-math>8 − 2 = <b>6 hr</b></span></li>
+  <li>Rate now: <span class=bmk-math>5,400 ÷ 6 = <b>900 mL/hr</b> LR</span></li>
+  <li>Next-16-hr rate: <span class=bmk-math>6,400 ÷ 16 = <b>400 mL/hr</b></span></li>
+ </ol>
+ <div class=bmk-note><b>Why subtract?</b> Parkland counts fluid from the burn, not from arrival. Forgetting the 1,000 mL EMS already gave overshoots volume and risks overload in the remobilization phase.</div>
+</div>
+
+<h4>Urine output: the primary resuscitation-adequacy marker <span class=s>S147</span></h4>
+<div class="card bmk-uo">
+ <table class=t><tr><th>Client</th><th>Target urine output</th><th>Reason</th></tr>
+  <tr><td><b>Adult</b></td><td><b>0.5 mL/kg/hr</b> (adult ≈ 30–50 mL/hr)</td><td>Enough to perfuse kidneys without overloading</td></tr>
+  <tr><td><b>Child or weight &lt;30 kg</b></td><td><b>1 mL/kg/hr</b></td><td>Smaller clients need a higher mL/kg flow</td></tr>
+ </table>
+ <p><b class=std>Std</b> Titrate the LR rate up when urine output falls below target and down when it rises above. Track HR, BP, LOC with it, but urine output is the number that drives the next titration.</p>
+</div>
+
+<h4>What to count in the %TBSA <span class=s>S106</span></h4>
+<div class=bmk-callout><b>Count only partial-thickness and deeper burns.</b> Superficial (first-degree / sunburn) burns are <b>NOT</b> included in the Parkland %TBSA. They peel and heal on their own and do not drive the massive fluid shift.</div>
+
+<h4>Fluid, access, phase physiology <span class=s>S118–119</span></h4>
+<ul><li>Fluid is <b>lactated Ringer's (LR)</b> <b class=std>Std</b>. Large-bore IV or central line; Foley for <b>hourly</b> urine output.</li>
+ <li>Hours 0–24 (<b>capillary leak</b>): plasma → interstitium → third spacing, hemoconcentration, hypovolemia; K⁺ ↑ from cell lysis.</li>
+ <li>Hours 48–72 (<b>remobilization</b>): fluid shifts back intravascular → diuresis, <b>hyponatremia</b>; watch for <b>fluid overload</b> (crackles, JVD).</li>
+ <li>↑HR and ↓cardiac output from the fluid shift; proper fluids + O₂ prevent complications.</li></ul>
 `},
 
 {id:'b39',ch:'21',bp:39,title:'Rule of nines (math)',region:'skin',slides:'106–108',
-kc:'Adult: head 9, each arm 9, anterior trunk 18 (chest 9 + abdomen 9), posterior trunk 18 (upper back 9 + lower back 9), each leg 18 (anterior 9 + posterior 9), genitalia/perineum 1. Count only partial- and full-thickness burns.',
+kc:'Adult: head 9, each arm 9, anterior trunk 18 (chest 9 + abdomen 9), posterior trunk 18 (upper back 9 + lower back 9), each leg 18 (anterior 9 + posterior 9), genitalia/perineum 1. Peds: head bigger (18), legs smaller (13.5 each). Palmar method ≈ 1%. Count only partial- and full-thickness burns.',
 body:`
-<p>Professor: "chart will be given / I will turn this into a math question."</p>
-<h4>Chart on slide 107</h4>
-<table class=t><tr><th>Area</th><th>%</th></tr>
-<tr><td>Head</td><td>9</td></tr><tr><td>Chest</td><td>9</td></tr><tr><td>Abdomen</td><td>9</td></tr><tr><td>Upper back</td><td>9</td></tr><tr><td>Lower back</td><td>9</td></tr>
-<tr><td>Anterior leg, each</td><td>9</td></tr><tr><td>Posterior leg, each</td><td>9</td></tr><tr><td>Entire arm, each</td><td>9</td></tr><tr><td>Genitalia & perineum</td><td>1</td></tr>
-<tr><td>Rule of palms <b class=std>Std</b></td><td>Client's palm ≈ 1% TBSA</td></tr></table>
-<p><b class=std>Std</b> Half an arm/head (front or back) = 4.5%. Superficial (1st-degree) burns are <b>not counted</b>.</p>
-<h4>Extent of burn <span class=s>S106, 108</span></h4><ul><li>Severity is determined by how much body surface is involved. Rule of nines = quickest method for adults whose weight is proportional to height; used at the scene and in the ED; burn units use more accurate methods.</li><li>Evaporative fluid loss is proportional to <b>%TBSA and depth</b>.</li></ul>
-<h4>Method</h4><ol><li>List each burned area (front vs whole).</li><li>Drop superficial areas; add the rest = %TBSA.</li><li>lb ÷ 2.2 = kg.</li><li>4 × kg × %TBSA = 24-hr total.</li><li>÷2 = first 8 hr (÷ hours remaining for mL/hr); other half ÷ 16.</li></ol>
-<div class=trap><b>Timing trap:</b> a client burned at 1300 who arrives at 1500 has only <b>6 hr</b> left to receive the first half.</div>
+<div class=bmk-hero>
+ <div class=bmk-formula><span class=bmk-fl-lab>Rule of nines</span><b>Quick %TBSA at the scene & in the ED</b>
+  <span class=bmk-fl-sub>Body divided into areas that are multiples of 9%. Front vs back vs whole matters. Palmar method ≈ 1% TBSA.</span></div>
+ <div class=bmk-targets><span><em>1%</em><small>client's<br>palm ≈ TBSA</small></span><span><em>4.5%</em><small>half an arm<br>or head</small></span></div>
+</div>
+
+<h4>Visual breakdown — ADULT (anterior view) <span class=s>S107</span></h4>
+<div class="card bmk-nines">
+ <svg viewBox="0 0 220 300" class=bmk-body aria-label="Rule of nines adult diagram" role=img>
+  <defs><style>.zone{fill:var(--surface2);stroke:var(--line-strong);stroke-width:1.2}.zl{font:600 10px var(--body);fill:var(--ink);text-anchor:middle}.zp{font:700 12px var(--body);fill:var(--c21);text-anchor:middle}</style></defs>
+  <circle class=zone cx=110 cy=30 r=22 /><text class=zl x=110 y=29>Head</text><text class=zp x=110 y=42>9%</text>
+  <rect class=zone x=78 y=56 width=64 height=42 rx=5 /><text class=zl x=110 y=73>Chest</text><text class=zp x=110 y=86>9%</text>
+  <rect class=zone x=78 y=100 width=64 height=42 rx=5 /><text class=zl x=110 y=117>Abdomen</text><text class=zp x=110 y=130>9%</text>
+  <rect class=zone x=44 y=58 width=30 height=84 rx=5 /><text class=zl x=59 y=97>R arm</text><text class=zp x=59 y=110>9%</text>
+  <rect class=zone x=146 y=58 width=30 height=84 rx=5 /><text class=zl x=161 y=97>L arm</text><text class=zp x=161 y=110>9%</text>
+  <rect class=zone x=78 y=146 width=30 height=118 rx=5 /><text class=zl x=93 y=200>R leg</text><text class=zp x=93 y=213>18%</text>
+  <rect class=zone x=112 y=146 width=30 height=118 rx=5 /><text class=zl x=127 y=200>L leg</text><text class=zp x=127 y=213>18%</text>
+  <rect class=zone x=102 y=143 width=16 height=10 rx=2 style="fill:var(--c21-bg)"/><text class=zp x=110 y=151>1%</text>
+ </svg>
+ <table class=t>
+  <tr><th>Region</th><th>Whole</th><th>Front only</th><th>Back only</th></tr>
+  <tr><td>Head & neck</td><td><b>9%</b></td><td>4.5%</td><td>4.5%</td></tr>
+  <tr><td>Each arm</td><td><b>9%</b></td><td>4.5%</td><td>4.5%</td></tr>
+  <tr><td>Anterior trunk (chest 9 + abdomen 9)</td><td><b>18%</b></td><td colspan=2>Chest 9 · Abdomen 9</td></tr>
+  <tr><td>Posterior trunk (upper back 9 + lower back 9)</td><td><b>18%</b></td><td colspan=2>Upper 9 · Lower 9</td></tr>
+  <tr><td>Each leg</td><td><b>18%</b></td><td>9%</td><td>9%</td></tr>
+  <tr><td>Genitalia / perineum</td><td><b>1%</b></td><td colspan=2>&nbsp;</td></tr>
+ </table>
+ <div class=bmk-note><b>Palmar method</b> <b class=std>Std</b>: the client's own palm (palm + fingers) ≈ <b>1% TBSA</b>. Useful for scattered or small burns.</div>
+</div>
+
+<h4>Peds differences — head bigger, legs smaller <b class=std>Std</b></h4>
+<div class="card bmk-peds">
+ <p>Infants and young children have a proportionally larger head and shorter legs, so the adult rule overestimates leg burns and underestimates head burns. Use the modified chart (Lund-Browder-derived):</p>
+ <table class=t>
+  <tr><th>Region</th><th>Adult</th><th>Infant (&lt;1 yr)</th><th>Shift</th></tr>
+  <tr><td>Head & neck</td><td>9%</td><td><b>18%</b></td><td class=ok>+9 (head is bigger)</td></tr>
+  <tr><td>Each leg</td><td>18%</td><td><b>13.5%</b></td><td class=warn>−4.5 per leg (legs are smaller)</td></tr>
+  <tr><td>Each arm, anterior & posterior trunk, perineum</td><td>9 · 9 · 18 · 18 · 1</td><td>9 · 9 · 18 · 18 · 1</td><td>same</td></tr>
+ </table>
+ <p class=bmk-note>Rough rule: <b>subtract ~1% from each leg for every year of age over 1</b>, add it to the head, until the child matches the adult chart around age 10.</p>
+</div>
+
+<h4>What to COUNT (and what to DROP) <span class=s>S106</span></h4>
+<div class=bmk-callout><b>Count only partial-thickness and deeper burns</b> (superficial partial, deep partial, full-thickness, 4th-degree). <b>Do NOT count superficial / first-degree / sunburn</b> — they peel and heal and do not drive the massive fluid shift that Parkland is designed for.</div>
+
+<h4>Method — put it all together</h4>
+<ol class=bmk-ol>
+ <li><b>List</b> each burned area (whole, front only, or back only).</li>
+ <li><b>Drop</b> any superficial / sunburn areas.</li>
+ <li><b>Add</b> the rest = <b>%TBSA</b>.</li>
+ <li><b>Weight</b>: lb ÷ 2.2 = kg.</li>
+ <li><b>Parkland</b>: 4 mL × kg × %TBSA = 24-hr total LR.</li>
+ <li><b>Split</b>: ÷ 2 for the first 8 hr (then ÷ hours REMAINING from the burn for mL/hr) · other half ÷ 16 for the next 16 hr.</li>
+ <li><b>Titrate</b> to urine output (0.5 mL/kg/hr adult · 1 mL/kg/hr child or &lt;30 kg).</li>
+</ol>
+
+<div class=trap><b>Timing trap.</b> A client burned at <b>1300</b> who arrives at <b>1500</b> has only <b>6 hr</b> left in the first 8-hr window — divide that first half by <b>6</b>, not by 8.</div>
+
+<h4>Want to practice interactively?</h4>
+<p>Open the <a href="#burnsim" class=bmk-link>🔥 Burn Simulator</a> to tap a body diagram, auto-sum %TBSA, enter weight + time of burn + prehospital fluid, and see the Parkland math laid out step by step. Also in the <a href="#drill-burnmath" class=bmk-link>scored Burn Math drill</a>.</p>
 `},
 
 {id:'b40',ch:'21',bp:40,title:'Blistery rash: which type?',region:'skin',slides:'58–61, 70–93, 111, 171–174',

@@ -743,6 +743,179 @@ html.railmin .railtog svg{transform:rotate(180deg)}
 nav.rail .instbtn{margin:10px 12px 14px;width:calc(100% - 24px);justify-content:center;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink)}
 .moregrid .instbtn{min-height:44px}
 
+/* ---------- Burn Simulator (#burnsim) ----------
+   Chunky, obvious, ADHD-friendly; inherits shell.css tokens so light/dark Just Work.
+   Also styles the burn-math teaching callouts in guide_ch21.js (bmk-* classes). */
+
+/* ===== Guide (Ch 21 burn-math teaching callouts) ===== */
+.bmk-hero{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;background:linear-gradient(120deg,rgba(234,88,12,.10),rgba(219,39,119,.08) 50%,rgba(147,51,234,.08));
+ border:1px solid var(--line);border-left:6px solid var(--c21);border-radius:var(--r-lg);padding:14px 16px;margin:6px 0 10px}
+.bmk-formula{flex:1;min-width:240px;display:flex;flex-direction:column;gap:4px}
+.bmk-fl-lab{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c21)}
+.bmk-formula b{font-size:18px;color:var(--ink);line-height:1.3}
+.bmk-fl-sub{font-size:13px;color:var(--ink2)}
+.bmk-targets{display:flex;gap:10px;flex-wrap:wrap}
+.bmk-targets span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.bmk-targets em{font-style:normal;font-weight:800;font-size:22px;color:var(--c21);line-height:1}
+.bmk-targets small{font-size:11px;color:var(--muted);text-align:center;line-height:1.25}
+
+.bmk-steps{border-left:4px solid var(--c21)}
+.bmk-case{background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14.5px;line-height:1.5}
+.bmk-ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.55}
+.bmk-ol li{padding:4px 0}
+.bmk-math{display:inline-block;background:var(--surface2);border-radius:8px;padding:4px 10px;font-family:var(--mono);font-size:13.5px;margin-top:4px}
+.bmk-trap{margin-top:12px;background:var(--crit-bg);border-left:4px solid var(--crit);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:14px}
+.bmk-note{margin-top:10px;background:var(--accent-weak);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.bmk-callout{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:14.5px;line-height:1.55}
+
+.bmk-uo table.t{width:100%}
+.bmk-nines{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+@media(max-width:640px){.bmk-nines{grid-template-columns:1fr}.bmk-body{max-width:260px;margin:0 auto}}
+.bmk-body{width:100%;max-width:220px;height:auto}
+.bmk-peds .ok{color:var(--ok)}.bmk-peds .warn{color:var(--warn)}
+
+.bmk-link{color:var(--c21);font-weight:650;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.bmk-link:hover{color:var(--accent)}
+
+/* ===== Simulator (#burnsim) ===== */
+.bsim-head{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px 20px;border-left:6px solid var(--c21)}
+.bsim-htitle{flex:1;min-width:260px}
+.bsim-htitle h1{font-size:22px;margin:6px 0 4px;line-height:1.25}
+.bsim-htitle p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.bsim-live{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bsim-lv{background:var(--c21-bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;min-width:92px}
+.bsim-lv em{font-style:normal;font-weight:800;font-size:28px;color:var(--c21);line-height:1}
+.bsim-lv small{font-size:11px;color:var(--muted);text-align:center;margin-top:3px;line-height:1.25}
+.bsim-lv.warn{background:var(--warn-bg)}
+.bsim-lv.warn em{color:var(--warn)}
+
+.bsim-ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:4px 0}
+.bsim-tog{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:13.5px;font-weight:600}
+.bsim-tog input{position:absolute;opacity:0;width:1px;height:1px}
+.bsim-tog span{width:36px;height:20px;border-radius:99px;background:var(--surface3);position:relative;transition:background .2s;flex:none}
+.bsim-tog span:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.bsim-tog input:checked+span{background:var(--c21)}
+.bsim-tog input:checked+span:after{transform:translateX(16px)}
+.bsim-tog input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.bsim-tog small{color:var(--muted);font-weight:500;font-size:12px}
+
+.bsim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.bsim-grid{grid-template-columns:1fr}}
+.bsim-grid .card{display:flex;flex-direction:column;gap:12px}
+.bsim-grid h3{font-size:15px;margin:0;letter-spacing:-.01em}
+
+.bsim-depth{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.bsim-depth>b{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 6px}
+.bsim-dp{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12.5px;position:relative}
+.bsim-dp input{position:absolute;opacity:0;width:1px;height:1px}
+.bsim-sw{width:14px;height:14px;border-radius:50%;background:var(--dc,var(--muted));flex:none;border:2px solid var(--surface3)}
+.bsim-dp.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 10%,var(--surface))}
+.bsim-dp.on .bsim-sw{border-color:var(--dc);box-shadow:0 0 0 2px var(--surface)}
+.bsim-dp em{font-style:normal;font-weight:600;color:var(--ink)}
+.bsim-dp i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:99px;background:var(--surface2)}
+.bsim-dp i.ok{background:var(--ok-bg);color:var(--ok)}
+.bsim-dp i.warn{background:var(--warn-bg);color:var(--warn)}
+.bsim-dp input:focus-visible~.bsim-sw{outline:2px solid var(--accent);outline-offset:2px}
+
+.bsim-body{width:100%;max-width:440px;height:auto;display:block;margin:4px auto;touch-action:manipulation}
+.bsim-ttl{font:700 10px var(--body);fill:var(--muted);text-anchor:middle;letter-spacing:.1em}
+.bsim-pct{font:700 11px var(--body);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.bsim-zone{cursor:pointer;transition:fill-opacity .15s,stroke-width .15s;stroke:var(--line-strong);stroke-width:1.2}
+.bsim-zone:hover{stroke-width:2.2;stroke:var(--c21);fill-opacity:.5!important}
+.bsim-zone:focus-visible{outline:none;stroke:var(--accent);stroke-width:3}
+.bsim-zone.bsim-on{stroke:var(--ink);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.bsim-zone{transition:none}}
+
+.bsim-key{font-size:12px;color:var(--muted);padding:4px 6px}
+.bsim-empty{font-size:13px;color:var(--muted);padding:8px 10px;background:var(--surface2);border-radius:10px;margin:0}
+.bsim-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.bsim-li{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.bsim-li b{flex:1;min-width:0}
+.bsim-li span{color:var(--muted);font-size:12px}
+.bsim-li.sup{opacity:.75}
+.bsim-li.sup i{font-style:normal;color:var(--warn);font-weight:600}
+.bsim-clr{border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.bsim-clr:hover{background:var(--surface3);color:var(--ink)}
+
+.bsim-ins{display:flex;flex-direction:column;gap:10px}
+.bsim-in{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.bsim-in>span:first-child{font-weight:650;color:var(--ink)}
+.bsim-ig{display:inline-flex;align-items:center;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:10px;overflow:hidden;max-width:220px}
+.bsim-ig:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
+.bsim-ig input{border:0;background:transparent;color:var(--ink);font:650 15px var(--mono);padding:8px 10px;width:100%;min-width:0;outline:none}
+.bsim-ig em{font-style:normal;color:var(--muted);font-size:12px;font-weight:600;padding:0 10px}
+.bsim-in>small{color:var(--muted);font-size:11.5px}
+.bsim-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.bsim-chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer}
+.bsim-chip:hover{background:var(--c21-bg);color:var(--c21)}
+
+.bsim-out{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--c21);border-radius:10px;padding:12px 14px}
+.bsim-out.bsim-wait{color:var(--muted);font-size:13px;border-left-color:var(--muted)}
+.bsim-out h3{font-size:15px;margin:0 0 6px}
+.bsim-formula{font-size:12.5px;color:var(--ink2);margin-bottom:8px;line-height:1.45}
+.bsim-formula code{font-family:var(--mono);background:var(--surface);padding:1px 6px;border-radius:5px}
+.bsim-math{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;counter-reset:bm}
+.bsim-math li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;background:var(--surface);border-radius:8px;padding:8px 10px;font-size:13.5px;counter-increment:bm;position:relative;padding-left:34px;border-left:3px solid var(--c21)}
+.bsim-math li:before{content:counter(bm);position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--c21);color:#fff;font-weight:800;font-size:11.5px;display:grid;place-items:center}
+.bsim-math li.bsim-dim{opacity:.6;border-left-color:var(--muted)}
+.bsim-math li.bsim-dim:before{background:var(--muted)}
+.bsim-math li b{color:var(--ink);font-weight:700}
+.bsim-math li>span{color:var(--ink2);font-family:var(--mono);font-size:12.5px;line-height:1.55}
+.bsim-trap{margin-top:10px;background:var(--crit-bg);border-left:4px solid var(--crit);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:13px}
+
+.bsim-uo{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bsim-uo h3{font-size:14.5px;margin:0 0 8px}
+.bsim-uoi{max-width:280px}
+.bsim-fb{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5}
+.bsim-fb b{flex:none;font-size:18px;width:28px;height:28px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.bsim-fb p{margin:0 0 4px}
+.bsim-fb.ok{background:var(--ok-bg);color:var(--ink)}.bsim-fb.ok b{background:var(--ok);color:#fff}
+.bsim-fb.warn{background:var(--warn-bg);color:var(--ink)}.bsim-fb.warn b{background:var(--warn);color:#fff}
+.bsim-fb.bsim-wait{color:var(--muted);font-size:12.5px}
+
+.bsim-case{margin-top:12px;background:var(--accent-weak);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+.bsim-case.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.bsim-case.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.bsim-case b{color:var(--ink)}
+.bsim-case p{margin:4px 0}
+.bsim-note{font-size:12.5px;color:var(--ink2);margin-top:6px!important;padding-top:6px;border-top:1px dashed var(--line)}
+
+.bsim-case-menu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:6px;box-shadow:var(--sh-2)}
+.bsim-case-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bsim-case-h b{font-size:16px}
+.bsim-case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.bsim-case-card{text-align:left;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--c21);border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.bsim-case-card:hover{background:var(--c21-bg);transform:translateY(-1px);box-shadow:var(--sh-1)}
+.bsim-case-card b{font-size:14px}
+.bsim-case-card small{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* Phone ergonomics */
+@media(max-width:760px){
+  .bsim-head{padding:14px 14px}
+  .bsim-htitle h1{font-size:19px}
+  .bsim-live{width:100%;justify-content:flex-start}
+  .bsim-lv{min-width:84px;padding:8px 12px}
+  .bsim-lv em{font-size:22px}
+  .bsim-ctrls{flex-direction:column;align-items:stretch}
+  .bsim-ctrls .btn{width:100%;justify-content:center}
+  .bsim-depth{flex-direction:column;align-items:stretch}
+  .bsim-dp{justify-content:flex-start}
+  .bsim-grid .card{padding:14px 14px}
+  .bsim-case-grid{grid-template-columns:1fr}
+  .bsim-body{max-width:320px}
+  .bsim-ig{max-width:100%}
+  .bmk-body{max-width:200px}
+  .bmk-nines{grid-template-columns:1fr}
+  .bmk-hero{padding:12px}
+  .bmk-targets{width:100%;justify-content:flex-start}
+}
+
+/* Reduced motion & calm */
+@media (prefers-reduced-motion:reduce){
+  .bsim-case-card:hover,.bsim-zone:hover{transform:none;transition:none}
+  .bsim-tog span:after,.bsim-tog span{transition:none}
+}
+
 /* ---------- Cram sheet / Night-before / Redo missed ---------- */
 #cram{display:flex;flex-direction:column;gap:14px;min-width:0}
 .crbar{position:sticky;top:0;z-index:6;margin:0;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -1180,95 +1353,99 @@ table.crt td.crk{font-weight:600}
 .hgq .opt.on .box{background:var(--h);border-color:var(--h)}
 @media (max-width:520px){.hgq .qbody{grid-template-columns:1fr}}
 
-/* Code Run v4 — overrides/additions to shell.css .run-* rules. 3D canvas sits under HTML overlays; HUD = dark glass on the scene. */
-.run-stage{outline:none;background:#0B1022;isolation:isolate}
+/* Code Run v4 — overrides/additions to shell.css .run-* rules */
+.run-stage{outline:none}
 .run-stage:focus-visible{box-shadow:0 0 0 3px var(--accent),0 14px 34px rgba(15,23,42,.25)}
-.run-3d{position:absolute;inset:0;z-index:0}
-.run-3d canvas{display:block;width:100%;height:100%}
-#runcv{position:relative;z-index:0;display:block}
-#runcv.r3off{visibility:hidden}
-.run-note{position:absolute;left:10px;bottom:10px;z-index:3;margin:0;max-width:calc(100% - 20px);padding:5px 11px;border-radius:999px;background:rgba(10,14,32,.78);color:#E2E8F0;font-size:12.5px;font-weight:600;pointer-events:none}
-.run-note[hidden]{display:none}
-/* ---- HUD: three glass capsules (hearts / boss track / score) ---- */
-.run-hud{top:10px;left:12px;right:12px;display:flex;align-items:center;gap:8px;font-size:16px;z-index:3;pointer-events:none}
-.run-hud button{pointer-events:auto}
-.run-hearts,.run-prog .rp-bar,.run-scorebox{background:rgba(10,14,32,.62);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.run-hearts{display:flex;gap:3px;flex:none;padding:6px 9px;border-radius:999px}
-.run-hearts i{display:block;width:20px;height:18px;line-height:0}
-.run-hearts svg{width:100%;height:100%;fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.45);stroke-width:1.4}
-.run-hearts i.on svg{fill:#FB7185;stroke:#FFE4E6;filter:drop-shadow(0 0 4px rgba(251,113,133,.7))}
-.run-prog{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
-.run-prog .rp-bar{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px}
-.run-prog .rp-bar i{width:20px;height:7px;border-radius:4px;background:rgba(255,255,255,.2)}
-.run-prog .rp-bar i.on{background:linear-gradient(90deg,#FDE047,#F59E0B);box-shadow:0 0 6px rgba(253,224,71,.6)}
-.run-prog .rp-bar b{font-size:14px;line-height:1;margin-left:3px}
-.run-prog small{font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.run-score{flex:none;min-width:44px;padding:6px 12px;border-radius:999px;text-align:right;font-weight:800;font-size:18px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;background:rgba(10,14,32,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.run-streak{flex:none;font-size:14px}
-.run-streak:empty,.run-score:empty,.run-hearts:empty{display:none}
-.run-pz{flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,32,.62);color:#fff;font-weight:900;font-size:13px;letter-spacing:-1px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.run-pz:focus-visible{outline:3px solid #FDE047;outline-offset:2px}
-.run-pz[hidden],.run-toast[hidden],.run-fb[hidden]{display:none}
+#runcv3d{border-radius:20px}
+/* setup card: scrub skins + party/sound toggles */
+.run-skins,.run-toggles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.run-row-lab{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.run-skin{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font:inherit}
+.run-skin .sk-sw{width:30px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.run-skin small{font-size:11px;color:var(--ink2)}
+.run-skin.on{border-color:var(--accent);background:var(--accent-weak)}
+.run-skin.lock{opacity:.55;cursor:not-allowed}
+.run-toggle{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:800;font-size:14px}
+.run-toggle small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.run-toggle.on{border-color:#ec4899;background:color-mix(in srgb,#ec4899 14%,var(--surface))}
+/* full-screen colour flash */
+.run-flashfx{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;border-radius:20px}
+.run-flashfx.ok{background:radial-gradient(circle at 50% 60%,rgba(16,185,129,.55),rgba(16,185,129,0) 70%)}
+.run-flashfx.bad{background:radial-gradient(circle at 50% 60%,rgba(239,68,68,.6),rgba(239,68,68,0) 70%)}
+.run-flashfx.hit{background:radial-gradient(circle at 50% 60%,rgba(245,158,11,.5),rgba(245,158,11,0) 70%)}
+.run-flashfx.go{animation:runflash .32s ease-out}
+@keyframes runflash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+/* animated hearts */
+.run-hearts i{transition:color .2s,transform .2s}
 @media (prefers-reduced-motion:no-preference){
-  html:not(.calm) .run-hearts i.lost{animation:rhlost .5s ease-out}
-  html:not(.calm) .run-hearts i.won svg{animation:rhwon .5s ease-out}}
-@keyframes rhlost{0%{transform:scale(1.5);filter:drop-shadow(0 0 8px #F43F5E)}100%{transform:scale(1)}}
-@keyframes rhwon{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
-/* ---- start card ---- */
-.run-intro{background:linear-gradient(180deg,rgba(10,14,32,0) 30%,rgba(10,14,32,.45))}
-@media (min-width:900px){.run-intro{justify-items:start;padding-left:4%;background:linear-gradient(90deg,rgba(10,14,32,.5),rgba(10,14,32,0) 55%)}}
-.run-start{text-align:left;width:min(460px,100%);padding:22px 24px}
-.run-start h2{font-size:32px;letter-spacing:-.02em;margin:6px 0 4px}
-.run-world{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:var(--accent-weak);color:var(--accent);font-weight:700;font-size:13.5px}
-.run-world i{font-style:normal;font-size:17px}
-.run-how{margin:8px 0 10px;line-height:1.55;font-size:15px}
-.run-how li{margin:3px 0}
-kbd{display:inline-block;min-width:1.6em;padding:0 5px;border-radius:6px;border:1px solid var(--line-strong);border-bottom-width:2px;background:var(--surface2);font:700 12.5px/1.6 var(--body);text-align:center;color:var(--ink)}
-.run-rules{list-style:none;padding:10px 12px;margin:0 0 16px;display:grid;gap:6px;border-radius:14px;background:var(--surface2);font-size:14.5px;color:var(--ink2)}
-.run-rules li{display:flex;align-items:center;gap:9px}
-.run-rules b{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;color:#fff}
-.rr-h{background:#F43F5E}.rr-o{background:#F97316}.rr-b{background:#F59E0B}
-.run-start .btn.big{width:100%}
-.run-how-s{display:none}
-/* ---- read card ---- */
-.run-read{overflow:auto;z-index:4;background:linear-gradient(180deg,rgba(10,14,32,.1),rgba(10,14,32,.55));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+ html:not(.calm) .run-hearts.gain i.on:last-child{animation:runheartg .5s ease-out}
+ html:not(.calm) .run-hearts.loss i:not(.on):first-child{animation:runheartl .5s ease-out}}
+@keyframes runheartg{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes runheartl{0%{transform:scale(1.4);color:#fecaca}100%{transform:scale(1)}}
+/* combo gauge */
+.run-combo{flex:none;display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;font-weight:800;font-size:13px}
+.run-combo[hidden]{display:none}
+.run-combo b{font-size:14px}
+.run-combo .cg-bar{width:46px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.run-combo .cg-bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width .3s}
+.run-combo em{font-style:normal;color:#fde68a;font-size:12px;white-space:nowrap}
+.run-combo.t2 em{color:#fdba74}.run-combo.t3 em,.run-combo.t4 em{color:#fca5a5}
+@media (prefers-reduced-motion:no-preference){html:not(.calm) .run-combo.hot{animation:runcombop .6s ease-in-out}}
+@keyframes runcombop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.run-ab{flex:none;min-height:36px;min-width:38px;padding:0 8px;border-radius:10px;border:0;background:rgba(255,255,255,.9);color:#0F172A;font-weight:900;cursor:pointer;font-size:16px}
+.run-ab[hidden]{display:none}
+.run-hud{top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;font-size:16px;z-index:3;pointer-events:none}
+.run-hud button{pointer-events:auto}
+.run-hearts{display:flex;gap:2px;flex:none}
+.run-hearts i{font-style:normal;font-size:22px;line-height:1;color:rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.run-hearts i.on{color:#F43F5E}
+.run-prog{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.run-prog .rp-bar{display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.6)}
+.run-prog .rp-bar i{width:18px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.run-prog .rp-bar i.on{background:#FDE047}
+.run-prog .rp-bar b{font-size:13px;line-height:1;margin-left:2px}
+.run-prog small{font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);letter-spacing:.02em}
+.run-score{flex:none;min-width:40px;text-align:right;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.run-streak{flex:none;font-size:14px}
+.run-pz{flex:none;min-height:36px;min-width:40px;padding:0 10px;border-radius:10px;border:0;background:rgba(255,255,255,.9);color:#0F172A;font-weight:900;cursor:pointer}
+.run-pz[hidden],.run-toast[hidden],.run-fb[hidden]{display:none}
+/* read card */
+.run-read{overflow:auto;z-index:4}
 .run-rcard{max-height:100%;overflow:auto}
 .run-rcard h3{text-wrap:balance}
 .ro-opt{min-height:52px;transition:border-color .15s,background .15s,transform .15s}
 .ro-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ro-opt.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:inset 4px 0 0 var(--accent)}
-.ro-opt.l0 em,.rl.l0 em{background:#6366F1}.ro-opt.l1 em,.rl.l1 em{background:#EC4899}.ro-opt.l2 em,.rl.l2 em{background:#14B8A6}
 .run-rgo .btn{min-height:46px}
-/* ---- lanes during approach: dark glass chips so the 3D gates stay visible ---- */
-.run-lanes{top:62px;z-index:2}
-.rl-q{background:rgba(10,14,32,.8);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 22px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.rl{min-height:44px;border:2px solid rgba(255,255,255,.14);background:rgba(10,14,32,.74);color:#fff;transition:border-color .12s,transform .12s,box-shadow .12s;box-shadow:0 6px 16px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.rl.l0{border-bottom:3px solid #6366F1}.rl.l1{border-bottom:3px solid #EC4899}.rl.l2{border-bottom:3px solid #14B8A6}
-.rl.here{border-color:#FDE047;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(253,224,71,.4),0 8px 18px rgba(0,0,0,.3)}
+/* lanes during approach */
+.run-lanes{top:60px;z-index:2}
+.rl-q{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.rl{min-height:44px;border-width:3px;transition:border-color .12s,transform .12s,box-shadow .12s;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.rl.l0{border-top-color:#6366F1}.rl.l1{border-top-color:#DB2777}.rl.l2{border-top-color:#0D9488}
+.rl.here{border-color:#FDE047;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(253,224,71,.45),0 6px 16px rgba(0,0,0,.25)}
 .rl span{min-width:0;overflow-wrap:anywhere}
-/* ---- feedback card ---- */
-.run-fb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;
-  background:var(--surface);color:var(--ink);box-shadow:0 18px 44px rgba(0,0,0,.4);border:1px solid var(--line);border-left:6px solid #94A3B8}
+/* feedback card */
+.run-fb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;
+  background:var(--surface);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.35);border-left:6px solid #94A3B8}
 .run-fb>div{flex:1;min-width:0;display:grid;gap:2px}
 .run-fb small{color:var(--ink2);font-size:13.5px;overflow-wrap:anywhere}
-.run-fb .fb-h{color:#E11D48;font-weight:700}
-.run-fb .fb-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}
+.run-fb .fb-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}
 .run-fb.ok{border-left-color:#10B981}.run-fb.ok .fb-ic{background:#10B981}
 .run-fb.bad{border-left-color:#EF4444}.run-fb.bad .fb-ic{background:#EF4444}
 .run-fb .btn{flex:none;min-height:44px}
 @media (prefers-reduced-motion:no-preference){html:not(.calm) .run-fb{animation:runfb .22s ease-out}html:not(.calm) .run-fb.bad{animation:runfb .22s ease-out,runnudge .3s .22s}}
 @keyframes runfb{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes runnudge{25%{transform:translate(calc(-50% - 5px),0)}75%{transform:translate(calc(-50% + 5px),0)}}
-.run-toast{position:absolute;left:50%;top:46%;transform:translateX(-50%);z-index:3;padding:7px 15px;border-radius:999px;background:rgba(10,14,32,.85);border:1px solid rgba(255,255,255,.16);color:#FDE68A;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
-/* ---- overlays ---- */
+.run-toast{position:absolute;left:50%;top:46%;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.85);color:#FDE68A;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
+/* overlays */
 .run-over{z-index:5}.run-q{z-index:5}
 .run-over[hidden]{display:none}
 .run-card .qbtns{justify-content:center;flex-wrap:wrap}
 .run-qnext{margin-top:10px}
-/* ---- summary ---- */
+/* summary */
 .run-sum{text-align:left;max-height:100%;overflow:auto;width:100%}
 .run-sum h2{margin:2px 0 10px}.run-sum h2 small{font-size:15px;color:var(--muted);font-weight:600}
-.run-sum-k{font-weight:700;font-size:13px;color:var(--muted)}
+.run-sum-k{text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:11.5px;color:var(--muted)}
 .run-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .run-stats div{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--accent-weak)}
 .run-stats b{font-size:19px;font-variant-numeric:tabular-nums}.run-stats small{color:var(--muted);font-size:12px}
@@ -1280,22 +1457,20 @@ kbd{display:inline-block;min-width:1.6em;padding:0 5px;border-radius:6px;border:
 .run-miss li small{font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .run-clean{text-align:center}
 .run-sum .qbtns{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px;background:var(--surface);border-top:1px solid var(--line);justify-content:flex-start}
-/* ---- phone ---- */
+/* phone */
 .run-pad button{touch-action:manipulation;user-select:none}
 @media (max-width:600px){
-  .run-hud{left:8px;right:8px;gap:5px}
-  .run-hearts{padding:5px 7px;gap:2px}.run-hearts i{width:15px;height:14px}
-  .run-prog .rp-bar{padding:5px 7px;gap:3px}.run-prog .rp-bar i{width:11px;height:6px}.run-prog small{font-size:11px}
-  .run-score{font-size:15px;min-width:34px;padding:5px 9px}
-  .run-pz{width:36px;height:36px}
-  .run-lanes{top:58px;left:8px;right:8px}
+  .run-hud{left:8px;right:8px;gap:5px;flex-wrap:wrap}
+  .run-hearts i{font-size:16px}.run-prog .rp-bar i{width:11px}.run-score{font-size:15px;min-width:26px}
+  .run-combo{font-size:11px;padding:2px 7px;gap:4px}.run-combo .cg-bar{width:32px}.run-combo em{font-size:10.5px}
+  .run-ab{min-width:32px;min-height:32px;font-size:14px}
+  .run-skin{min-height:46px;padding:5px 6px}.run-skin small{font-size:10px}
+  .run-toggle{min-height:42px;padding:6px 10px;font-size:13px}
+  .run-lanes{top:56px;left:8px;right:8px}
   .rl{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;padding:6px 7px;line-height:1.2}
   .rl em{width:24px;height:24px}
   .run-read,.run-over,.run-q{padding:10px}
   .run-rcard{padding:16px}
-  .run-intro{align-items:end}
-  .run-start{padding:14px 16px 16px}.run-start h2{font-size:24px;margin:4px 0 2px}.run-how{display:none}.run-how-s{display:block;margin:0 0 10px;font-size:14px;line-height:1.45}
-  .run-rules{font-size:13.5px;padding:8px 10px;gap:4px;margin-bottom:12px}.run-rules b{width:20px;height:20px;font-size:11px}
   .run-fb{bottom:10px;padding:10px;gap:8px;flex-wrap:wrap}.run-fb .btn{width:100%}
   .run-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .run-card{padding:16px}
@@ -2345,35 +2520,125 @@ body:`
 `},
 
 {id:'b38',ch:'21',bp:38,title:'Fluid resuscitation (Parkland)',region:'iv',slides:'118–119, 147',
-kc:'Parkland: 4 mL × kg × %TBSA = 24-hr total. Half in the first 8 hr post-burn (from the time of injury), half over the next 16 hr. Capillary leak → hypovolemia/hemoconcentration; ~24 hr leak stops; 48–72 hr fluid remobilizes → diuresis and hyponatremia.',
+kc:'Parkland: 4 mL × kg × %TBSA = 24-hr total. HALF in the first 8 hr FROM THE TIME OF THE BURN (not from arrival; subtract any prehospital fluid). Other HALF over the next 16 hr. Fluid is lactated Ringer\'s. Titrate to urine output ≥0.5 mL/kg/hr (adult) or 1 mL/kg/hr (child/<30 kg). Capillary leak ~24 hr; 48–72 hr remobilization → diuresis + hyponatremia.',
 body:`
-<h4>Professor's worked example <span class=s>S147</span></h4>
-<div class=card><p>154 lb, 50% TBSA. <b>4 mL/kg for each % TBSA</b>.</p>
-<ol><li>154 ÷ 2.2 = <b>70 kg</b></li><li>70 × 4 = 280</li><li>280 × 50 = <b>14,000 mL over 24 hr</b></li><li>First 8 hr post-burn: <b>7,000 mL</b>; next 16 hr: <b>7,000 mL</b></li></ol>
-<p><b class=std>Std rates</b>: 7,000 ÷ 8 = 875 mL/hr, then 7,000 ÷ 16 = 437.5 mL/hr.</p></div>
-<p>Slide labels it "Parkland (AKA Baxter) formula." <b class=std>Std</b> Fluid is lactated Ringer's. The 8 hr count from the <b>time of the burn</b>, not arrival. Titrate to urine output ≥0.5 mL/kg/hr (adult, ~30–50 mL/hr), plus HR, BP, LOC.</p>
-<h4>Vascular changes <span class=s>S118</span></h4>
-<ul><li>Circulation to burned skin disrupted immediately by vessel occlusion.</li>
-<li>After initial vasoconstriction, nearby vessels dilate and leak: <b>third spacing / capillary leak syndrome</b> (plasma → interstitium).</li>
-<li><b>Hemoconcentration</b> → ↑viscosity → ↓flow → ↑hypoxia.</li>
-<li><b>~24 hr</b>: capillary leak stops (fluid remobilization starts). <b>48–72 hr</b>: membrane integrity returns; edema fluid → intravascular → ↑blood volume → ↑kidney flow → <b>diuresis</b>; weight normalizes. <b>Hyponatremia</b> develops in this phase.</li></ul>
-<h4>Cardiac changes <span class=s>S119</span></h4><p>↑HR and ↓cardiac output from fluid shift/hypovolemia; CO may stay low for days; improves with resuscitation, normalizing before plasma volume fully restores. Proper fluids + O₂ prevent complications.</p>
-<p><b class=std>Std</b> Early K⁺ ↑ (cell lysis); watch for fluid overload (crackles, JVD) during remobilization.</p>
+<div class=bmk-hero>
+ <div class=bmk-formula><span class=bmk-fl-lab>Parkland formula</span><b>4 mL × kg × %TBSA = 24-hr total LR</b>
+  <span class=bmk-fl-sub>Half in the first <u>8 hours from the TIME OF THE BURN</u> · other half over the next 16 hours</span></div>
+ <div class=bmk-targets><span><em>0.5</em><small>mL/kg/hr<br>urine · adult</small></span><span><em>1</em><small>mL/kg/hr<br>urine · child / &lt;30 kg</small></span></div>
+</div>
+
+<h4>Step-by-step worked calculation <span class=s>S147</span></h4>
+<div class="card bmk-steps">
+ <div class=bmk-case><b>Case:</b> adult, <b>154 lb</b>, burned at <b>1300</b>, arrives in the ED at <b>1500</b>, <b>50% TBSA</b> partial- and full-thickness burn. <b>No</b> prehospital fluid.</div>
+ <ol class=bmk-ol>
+  <li><b>Convert weight to kg.</b><br><span class=bmk-math>154 lb ÷ 2.2 = <b>70 kg</b></span></li>
+  <li><b>Plug into Parkland (24-hr total).</b><br><span class=bmk-math>4 mL × 70 kg × 50 (%TBSA) = <b>14,000 mL</b> over 24 hr</span></li>
+  <li><b>Split in half.</b><br><span class=bmk-math>14,000 ÷ 2 = <b>7,000 mL</b> for the <u>first 8 hr from the burn</u>, and <b>7,000 mL</b> for the next 16 hr.</span></li>
+  <li><b>Clock the first window from the TIME OF THE BURN, not from arrival.</b><br><span class=bmk-math>Burn 1300 → arrival 1500 → <b>2 hr already gone</b>. Only <b>6 hr</b> are left to deliver that first 7,000 mL.</span></li>
+  <li><b>Current rate (first window).</b><br><span class=bmk-math>7,000 mL ÷ <b>6 hr</b> = <b>~1,167 mL/hr</b> right now.</span></li>
+  <li><b>Next-16-hr rate.</b><br><span class=bmk-math>7,000 ÷ 16 = <b>~438 mL/hr</b> after the first window closes.</span></li>
+ </ol>
+ <div class=bmk-trap><b>Timing trap.</b> Dividing 7,000 ÷ 8 gives 875 mL/hr — too slow when the burn was 2 hr ago. That delivers the first half <b>late</b>, and the client stays hypovolemic.</div>
+</div>
+
+<h4>Prehospital-fluid example (SUBTRACT what EMS already gave) <span class=s>S147</span> <b class=std>Std</b></h4>
+<div class="card bmk-steps">
+ <div class=bmk-case><b>Case:</b> adult <b>80 kg</b>, <b>40% TBSA</b>, burned at <b>1000</b>, arrives at <b>1200</b>. <b>EMS infused 1,000 mL LR</b> en route.</div>
+ <ol class=bmk-ol>
+  <li>24-hr total: <span class=bmk-math>4 × 80 × 40 = <b>12,800 mL</b></span></li>
+  <li>First-8-hr half: <span class=bmk-math>12,800 ÷ 2 = <b>6,400 mL</b> owed in the first 8 hr</span></li>
+  <li><b>Subtract prehospital fluid</b>: <span class=bmk-math>6,400 − 1,000 = <b>5,400 mL</b> still due in the first window</span></li>
+  <li>Hours left in that window: <span class=bmk-math>8 − 2 = <b>6 hr</b></span></li>
+  <li>Rate now: <span class=bmk-math>5,400 ÷ 6 = <b>900 mL/hr</b> LR</span></li>
+  <li>Next-16-hr rate: <span class=bmk-math>6,400 ÷ 16 = <b>400 mL/hr</b></span></li>
+ </ol>
+ <div class=bmk-note><b>Why subtract?</b> Parkland counts fluid from the burn, not from arrival. Forgetting the 1,000 mL EMS already gave overshoots volume and risks overload in the remobilization phase.</div>
+</div>
+
+<h4>Urine output: the primary resuscitation-adequacy marker <span class=s>S147</span></h4>
+<div class="card bmk-uo">
+ <table class=t><tr><th>Client</th><th>Target urine output</th><th>Reason</th></tr>
+  <tr><td><b>Adult</b></td><td><b>0.5 mL/kg/hr</b> (adult ≈ 30–50 mL/hr)</td><td>Enough to perfuse kidneys without overloading</td></tr>
+  <tr><td><b>Child or weight &lt;30 kg</b></td><td><b>1 mL/kg/hr</b></td><td>Smaller clients need a higher mL/kg flow</td></tr>
+ </table>
+ <p><b class=std>Std</b> Titrate the LR rate up when urine output falls below target and down when it rises above. Track HR, BP, LOC with it, but urine output is the number that drives the next titration.</p>
+</div>
+
+<h4>What to count in the %TBSA <span class=s>S106</span></h4>
+<div class=bmk-callout><b>Count only partial-thickness and deeper burns.</b> Superficial (first-degree / sunburn) burns are <b>NOT</b> included in the Parkland %TBSA. They peel and heal on their own and do not drive the massive fluid shift.</div>
+
+<h4>Fluid, access, phase physiology <span class=s>S118–119</span></h4>
+<ul><li>Fluid is <b>lactated Ringer's (LR)</b> <b class=std>Std</b>. Large-bore IV or central line; Foley for <b>hourly</b> urine output.</li>
+ <li>Hours 0–24 (<b>capillary leak</b>): plasma → interstitium → third spacing, hemoconcentration, hypovolemia; K⁺ ↑ from cell lysis.</li>
+ <li>Hours 48–72 (<b>remobilization</b>): fluid shifts back intravascular → diuresis, <b>hyponatremia</b>; watch for <b>fluid overload</b> (crackles, JVD).</li>
+ <li>↑HR and ↓cardiac output from the fluid shift; proper fluids + O₂ prevent complications.</li></ul>
 `},
 
 {id:'b39',ch:'21',bp:39,title:'Rule of nines (math)',region:'skin',slides:'106–108',
-kc:'Adult: head 9, each arm 9, anterior trunk 18 (chest 9 + abdomen 9), posterior trunk 18 (upper back 9 + lower back 9), each leg 18 (anterior 9 + posterior 9), genitalia/perineum 1. Count only partial- and full-thickness burns.',
+kc:'Adult: head 9, each arm 9, anterior trunk 18 (chest 9 + abdomen 9), posterior trunk 18 (upper back 9 + lower back 9), each leg 18 (anterior 9 + posterior 9), genitalia/perineum 1. Peds: head bigger (18), legs smaller (13.5 each). Palmar method ≈ 1%. Count only partial- and full-thickness burns.',
 body:`
-<p>Professor: "chart will be given / I will turn this into a math question."</p>
-<h4>Chart on slide 107</h4>
-<table class=t><tr><th>Area</th><th>%</th></tr>
-<tr><td>Head</td><td>9</td></tr><tr><td>Chest</td><td>9</td></tr><tr><td>Abdomen</td><td>9</td></tr><tr><td>Upper back</td><td>9</td></tr><tr><td>Lower back</td><td>9</td></tr>
-<tr><td>Anterior leg, each</td><td>9</td></tr><tr><td>Posterior leg, each</td><td>9</td></tr><tr><td>Entire arm, each</td><td>9</td></tr><tr><td>Genitalia & perineum</td><td>1</td></tr>
-<tr><td>Rule of palms <b class=std>Std</b></td><td>Client's palm ≈ 1% TBSA</td></tr></table>
-<p><b class=std>Std</b> Half an arm/head (front or back) = 4.5%. Superficial (1st-degree) burns are <b>not counted</b>.</p>
-<h4>Extent of burn <span class=s>S106, 108</span></h4><ul><li>Severity is determined by how much body surface is involved. Rule of nines = quickest method for adults whose weight is proportional to height; used at the scene and in the ED; burn units use more accurate methods.</li><li>Evaporative fluid loss is proportional to <b>%TBSA and depth</b>.</li></ul>
-<h4>Method</h4><ol><li>List each burned area (front vs whole).</li><li>Drop superficial areas; add the rest = %TBSA.</li><li>lb ÷ 2.2 = kg.</li><li>4 × kg × %TBSA = 24-hr total.</li><li>÷2 = first 8 hr (÷ hours remaining for mL/hr); other half ÷ 16.</li></ol>
-<div class=trap><b>Timing trap:</b> a client burned at 1300 who arrives at 1500 has only <b>6 hr</b> left to receive the first half.</div>
+<div class=bmk-hero>
+ <div class=bmk-formula><span class=bmk-fl-lab>Rule of nines</span><b>Quick %TBSA at the scene & in the ED</b>
+  <span class=bmk-fl-sub>Body divided into areas that are multiples of 9%. Front vs back vs whole matters. Palmar method ≈ 1% TBSA.</span></div>
+ <div class=bmk-targets><span><em>1%</em><small>client's<br>palm ≈ TBSA</small></span><span><em>4.5%</em><small>half an arm<br>or head</small></span></div>
+</div>
+
+<h4>Visual breakdown — ADULT (anterior view) <span class=s>S107</span></h4>
+<div class="card bmk-nines">
+ <svg viewBox="0 0 220 300" class=bmk-body aria-label="Rule of nines adult diagram" role=img>
+  <defs><style>.zone{fill:var(--surface2);stroke:var(--line-strong);stroke-width:1.2}.zl{font:600 10px var(--body);fill:var(--ink);text-anchor:middle}.zp{font:700 12px var(--body);fill:var(--c21);text-anchor:middle}</style></defs>
+  <circle class=zone cx=110 cy=30 r=22 /><text class=zl x=110 y=29>Head</text><text class=zp x=110 y=42>9%</text>
+  <rect class=zone x=78 y=56 width=64 height=42 rx=5 /><text class=zl x=110 y=73>Chest</text><text class=zp x=110 y=86>9%</text>
+  <rect class=zone x=78 y=100 width=64 height=42 rx=5 /><text class=zl x=110 y=117>Abdomen</text><text class=zp x=110 y=130>9%</text>
+  <rect class=zone x=44 y=58 width=30 height=84 rx=5 /><text class=zl x=59 y=97>R arm</text><text class=zp x=59 y=110>9%</text>
+  <rect class=zone x=146 y=58 width=30 height=84 rx=5 /><text class=zl x=161 y=97>L arm</text><text class=zp x=161 y=110>9%</text>
+  <rect class=zone x=78 y=146 width=30 height=118 rx=5 /><text class=zl x=93 y=200>R leg</text><text class=zp x=93 y=213>18%</text>
+  <rect class=zone x=112 y=146 width=30 height=118 rx=5 /><text class=zl x=127 y=200>L leg</text><text class=zp x=127 y=213>18%</text>
+  <rect class=zone x=102 y=143 width=16 height=10 rx=2 style="fill:var(--c21-bg)"/><text class=zp x=110 y=151>1%</text>
+ </svg>
+ <table class=t>
+  <tr><th>Region</th><th>Whole</th><th>Front only</th><th>Back only</th></tr>
+  <tr><td>Head & neck</td><td><b>9%</b></td><td>4.5%</td><td>4.5%</td></tr>
+  <tr><td>Each arm</td><td><b>9%</b></td><td>4.5%</td><td>4.5%</td></tr>
+  <tr><td>Anterior trunk (chest 9 + abdomen 9)</td><td><b>18%</b></td><td colspan=2>Chest 9 · Abdomen 9</td></tr>
+  <tr><td>Posterior trunk (upper back 9 + lower back 9)</td><td><b>18%</b></td><td colspan=2>Upper 9 · Lower 9</td></tr>
+  <tr><td>Each leg</td><td><b>18%</b></td><td>9%</td><td>9%</td></tr>
+  <tr><td>Genitalia / perineum</td><td><b>1%</b></td><td colspan=2>&nbsp;</td></tr>
+ </table>
+ <div class=bmk-note><b>Palmar method</b> <b class=std>Std</b>: the client's own palm (palm + fingers) ≈ <b>1% TBSA</b>. Useful for scattered or small burns.</div>
+</div>
+
+<h4>Peds differences — head bigger, legs smaller <b class=std>Std</b></h4>
+<div class="card bmk-peds">
+ <p>Infants and young children have a proportionally larger head and shorter legs, so the adult rule overestimates leg burns and underestimates head burns. Use the modified chart (Lund-Browder-derived):</p>
+ <table class=t>
+  <tr><th>Region</th><th>Adult</th><th>Infant (&lt;1 yr)</th><th>Shift</th></tr>
+  <tr><td>Head & neck</td><td>9%</td><td><b>18%</b></td><td class=ok>+9 (head is bigger)</td></tr>
+  <tr><td>Each leg</td><td>18%</td><td><b>13.5%</b></td><td class=warn>−4.5 per leg (legs are smaller)</td></tr>
+  <tr><td>Each arm, anterior & posterior trunk, perineum</td><td>9 · 9 · 18 · 18 · 1</td><td>9 · 9 · 18 · 18 · 1</td><td>same</td></tr>
+ </table>
+ <p class=bmk-note>Rough rule: <b>subtract ~1% from each leg for every year of age over 1</b>, add it to the head, until the child matches the adult chart around age 10.</p>
+</div>
+
+<h4>What to COUNT (and what to DROP) <span class=s>S106</span></h4>
+<div class=bmk-callout><b>Count only partial-thickness and deeper burns</b> (superficial partial, deep partial, full-thickness, 4th-degree). <b>Do NOT count superficial / first-degree / sunburn</b> — they peel and heal and do not drive the massive fluid shift that Parkland is designed for.</div>
+
+<h4>Method — put it all together</h4>
+<ol class=bmk-ol>
+ <li><b>List</b> each burned area (whole, front only, or back only).</li>
+ <li><b>Drop</b> any superficial / sunburn areas.</li>
+ <li><b>Add</b> the rest = <b>%TBSA</b>.</li>
+ <li><b>Weight</b>: lb ÷ 2.2 = kg.</li>
+ <li><b>Parkland</b>: 4 mL × kg × %TBSA = 24-hr total LR.</li>
+ <li><b>Split</b>: ÷ 2 for the first 8 hr (then ÷ hours REMAINING from the burn for mL/hr) · other half ÷ 16 for the next 16 hr.</li>
+ <li><b>Titrate</b> to urine output (0.5 mL/kg/hr adult · 1 mL/kg/hr child or &lt;30 kg).</li>
+</ol>
+
+<div class=trap><b>Timing trap.</b> A client burned at <b>1300</b> who arrives at <b>1500</b> has only <b>6 hr</b> left in the first 8-hr window — divide that first half by <b>6</b>, not by 8.</div>
+
+<h4>Want to practice interactively?</h4>
+<p>Open the <a href="#burnsim" class=bmk-link>🔥 Burn Simulator</a> to tap a body diagram, auto-sum %TBSA, enter weight + time of burn + prehospital fluid, and see the Parkland math laid out step by step. Also in the <a href="#drill-burnmath" class=bmk-link>scored Burn Math drill</a>.</p>
 `},
 
 {id:'b40',ch:'21',bp:40,title:'Blistery rash: which type?',region:'skin',slides:'58–61, 70–93, 111, 171–174',
@@ -3312,62 +3577,113 @@ function qpTab(k){store.set('qptab',k);document.querySelectorAll('.qp-tabs butto
 const WAYS=[['guide','📖','Guide','#2563EB'],['full','≡','Full guides','#7C3AED'],['compare','⇆','Compare','#0891B2'],['quiz','?','Quiz bank','#4F46E5'],['ngn','♥','NGN cases','#DB2777'],['mock','50','Mock exam','#9333EA'],['sprint-go','⏱','Focus sprint','#EA580C'],['rapid','⚡','Rapid fire','#DC2626'],['sim','◉','Sim lab','#0E7490'],['drills','◎','Drills','#B45309'],['meds','💊','Med drills','#16A34A'],['triage','▲','Triage','#C2410C'],['prio','↑','Priorities','#7C3AED'],['cascade','⇣','Cascades','#0369A1'],['stops','⛔','Hard stops','#B91C1C'],['cue','⇄','Cue match','#0F766E'],['cram','▤','Cram sheet','#475569'],['night','☾','Night before','#4338CA'],['redo','↺','Redo missed','#BE123C'],['run','🏃','Code Run','#EA580C'],['flip','🂠','Flip cards','#0D9488']];
 function waysHTML(){return WAYS.map(([k,i,l,c])=>`<button class=way style="--c:${c}" onclick="${k==='sprint-go'?'sprintStart(10,\'all\')':`location.hash='${k}'`}"><i>${i}</i><span>${l}</span></button>`).join('')}
 
-/* ---------- CODE RUN v4: 3D endless-runner study game ----------
-   ADR (12/2/2026) — renderer: Three.js r170, pinned, loaded with a dynamic import from cdn.jsdelivr.net/npm only when #run opens.
-   Why: the student rejected the 2D canvas look twice and asked for a real 3D engine; Three.js gives lights, soft shadows, fog and
-   PBR materials at ~690 KB without a build step, and the artifact CSP allows scripts from cdn.jsdelivr.net/npm/.
-   Alternatives: Babylon Lite (WebGPU-only, needs a bundler — no bundler in this build); inlining three.module.min.js (~690 KB added
-   to a 1.6 MB page for every visitor, even those who never open the game); staying on 2D canvas (rejected by the student).
-   Trade-offs: first open needs network (cached afterwards). If the import or WebGL fails, the v3 2D renderer below runs instead
-   with a one-line note. Everything visual is procedural (geometry + canvas textures); no other libraries, no other fetches.
-   Rules (student, 12/2): 5 hearts. Hearts are lost ONLY for wrong answers (gate or boss). Obstacles never cost a heart:
-   −50 points and the streak resets. Boss correct: +300 and +1 heart (max 5).
+/* ---------- CODE RUN v4: endless-runner study game ----------
    Flow per gate: READ card (untimed) → GO → approach with lanes A/B/C (options stay on screen) → result → next.
-   Every 5th gate = BOSS (full NCLEX-style item via renderQ). End of run: summary with every miss and "Review these".
-   Calm mode (html.calm) and prefers-reduced-motion: no shake, bob, flips, particles, flashing lights or idle animation; still playable. */
+   Every 5th gate = BOSS (full NCLEX-style item via renderQ).
+   Hearts (5): dropped ONLY for a wrong answer at a gate or a boss. Obstacles NEVER cost a heart —
+     bumping one costs −50 points and resets the streak, at every speed. Boss correct: +1 heart (up to 5).
+   Rendering: a real lit/animated Three.js 3D runner loads on demand (dynamic import of three@0.170.0 from the CDN,
+     only when #run opens) and renders the shared RUN game state. If WebGL or the import fails, the 2.5D canvas
+     renderer below is the automatic fallback. Both read the same state; all game logic, input, scoring and DOM
+     overlays live here and are renderer-agnostic.
+   Calm mode (html.calm) and prefers-reduced-motion: no shake, bob, speed lines, particles or idle animation in
+     either renderer; game stays fully playable. */
 const RUN_THEMES={
   hall:{name:'Hospital hallway',ic:'🏥',player:'nurse'},
   body:{name:'Inside the body',ic:'🫀',player:'rbc'},
   city:{name:'Ambulance city run',ic:'🚑',player:'amb'}};
 let RUN=null,RUN_LAST=null;
-const RUN_BOSS=5;
-const RUN_HEARTS=5;
-const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles, slower gates',spd:14,obs:0},normal:{name:'Normal',sub:'Obstacles: −50 points',spd:20,obs:1},fast:{name:'Fast',sub:'More obstacles: −50 points',spd:28,obs:2}};
+const RUN_BOSS=5,RUN_HEARTS=5;
+const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2}};
 const runRM=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ----- progression: unlockable nurse scrub skins (persist n316e4:runskin), chosen on the pre-run card ----- */
+const RUN_SKINS=[
+  {id:'teal',name:'Teal scrubs',top:'#14b8a6',dark:'#0f766e',accent:'#0ea5e9',hair:'#3f2a1d',need:0},
+  {id:'rose',name:'Rose scrubs',top:'#fb7185',dark:'#e11d48',accent:'#f472b6',hair:'#1f2937',need:500},
+  {id:'violet',name:'Violet scrubs',top:'#8b5cf6',dark:'#6d28d9',accent:'#a78bfa',hair:'#2e1065',need:1500},
+  {id:'amber',name:'Sunrise scrubs',top:'#f59e0b',dark:'#b45309',accent:'#fbbf24',hair:'#3f2a1d',need:3000},
+  {id:'mint',name:'Mint + navy',top:'#34d399',dark:'#0f766e',accent:'#1e3a8a',hair:'#111827',need:5000}];
+function runBestMax(){const b=store.get('runbest',{});const v=Object.values(b).map(Number).filter(n=>!isNaN(n));return v.length?Math.max(0,...v):0}
+function runSkinUnlocked(s){return (s.need||0)<=runBestMax()}
+function runSkin(){const id=store.get('runskin','teal');const s=RUN_SKINS.find(x=>x.id===id);return (s&&runSkinUnlocked(s))?s:RUN_SKINS[0]}
+/* ----- hospital ward dressing, themed by the chapter of the current gate (track geometry stays constant) ----- */
+const RUN_WARDS={
+  '50':{name:'Liver ward',wall:0x1e3a5f,accent:0xf59e0b,glow:0xfbbf24,sign:'HEPATOLOGY'},
+  '51':{name:'Biliary / Pancreas',wall:0x134e4a,accent:0x2dd4bf,glow:0x5eead4,sign:'ENDOSCOPY'},
+  '21':{name:'Burn ICU',wall:0x3b1d1d,accent:0xf97316,glow:0xfb923c,sign:'BURN UNIT'}};
+const RUN_WARD_DEF={name:'Med-Surg',wall:0x1e293b,accent:0x38bdf8,glow:0x7dd3fc,sign:'MED-SURG'};
+function runWard(ch){return RUN_WARDS[ch]||RUN_WARD_DEF}
+/* ----- combo tiers: escalating multiplier + speed ramp, reset on wrong/obstacle ----- */
+const RUN_TIERS=[{at:0,mult:1,name:''},{at:3,mult:2,name:'Nice'},{at:6,mult:3,name:'Hot streak'},{at:10,mult:4,name:'On fire'},{at:15,mult:5,name:'Unstoppable'}];
+function runTier(streak){let t=RUN_TIERS[0];for(const x of RUN_TIERS)if(streak>=x.at)t=x;return t}
+const runParty=()=>store.get('runparty',false);
+/* ----- full-screen colour flash (green correct / red wrong / amber obstacle); off under reduced motion ----- */
+function runFlash(kind){if(runRM())return;const el=$('#runflashfx');if(!el)return;el.className='run-flashfx '+kind;el.style.display='block';
+  void el.offsetWidth;el.classList.add('go');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('go');el.style.display='none'},kind==='ok'?260:360)}
+/* ----- WebAudio: synthesized SFX + optional music loop, mute toggle; starts suspended until the Start gesture ----- */
+const runAudio=(()=>{let ctx=null,master=null,mg=null,mt=null,muted=null,party=false;
+  const isMuted=()=>{if(muted==null)muted=store.get('runmute',false);return muted};
+  function ensure(){if(ctx)return ctx;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=isMuted()?0:.5;master.connect(ctx.destination);mg=ctx.createGain();mg.gain.value=0;mg.connect(master)}catch(e){ctx=null}return ctx}
+  function tone(f,dur,type,vol,when){const t=when||ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.3,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03)}
+  return{
+    resume(){ensure();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})},
+    get muted(){return isMuted()},
+    setParty(p){party=!!p},
+    toggleMute(){return this.setMuted(!isMuted())},
+    setMuted(m){muted=!!m;store.set('runmute',muted);if(master&&ctx)master.gain.setTargetAtTime(muted?0:.5,ctx.currentTime,.05);if(muted)this.music(false);return muted},
+    sfx(name){if(!ensure()||isMuted()||ctx.state!=='running')return;const n=ctx.currentTime;
+      if(name==='correct'){tone(660,.12,'triangle',.3,n);tone(990,.16,'triangle',.26,n+.08);tone(1320,.22,'sine',.2,n+.17)}
+      else if(name==='wrong'){tone(233,.18,'sawtooth',.26,n);tone(155,.3,'sawtooth',.22,n+.05)}
+      else if(name==='obstacle'){tone(110,.16,'square',.3,n);tone(82,.22,'square',.24,n+.04)}
+      else if(name==='heart'){tone(880,.1,'sine',.28,n);tone(1318,.18,'sine',.24,n+.08)}
+      else if(name==='combo'){tone(523,.08,'triangle',.26,n);tone(784,.1,'triangle',.26,n+.07);tone(1046,.16,'triangle',.24,n+.14)}
+      else if(name==='start'){tone(392,.1,'triangle',.26,n);tone(587,.14,'triangle',.24,n+.08)}},
+    music(on){if(!ensure()||ctx.state!=='running')return;
+      if(!on||isMuted()){if(mt){clearInterval(mt);mt=null}if(mg)mg.gain.setTargetAtTime(0,ctx.currentTime,.4);return}
+      if(mt)return;mg.gain.setTargetAtTime(party?.16:.1,ctx.currentTime,.6);
+      const scale=party?[523,659,784,880,1046]:[392,440,523,587,659];let i=0;const bpm=party?280:140;
+      const beat=()=>{if(!ctx||isMuted()){return}const t=ctx.currentTime,f=scale[i%scale.length];const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.35);
+        const b=ctx.createOscillator(),bg=ctx.createGain();b.type='sine';b.frequency.value=f/2;bg.gain.setValueAtTime(.001,t);bg.gain.exponentialRampToValueAtTime(.2,t+.02);bg.gain.exponentialRampToValueAtTime(.001,t+.5);b.connect(bg);bg.connect(mg);b.start(t);b.stop(t+.52);i++};
+      beat();mt=setInterval(beat,60000/bpm)}
+  }})();
 const runTxt=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-VIEWS.run=()=>{const th=store.get('runtheme','hall'),sp=store.get('runspeed','chill');const best=store.get('runbest',{});
-  return `<div class=sec-h><h2>Code Run</h2><p>Read each question at your own pace, then steer into the lane with the right answer. Every ${RUN_BOSS}th gate is a boss question. You have ${RUN_HEARTS} hearts: a wrong answer costs one, obstacles only cost points.</p></div>
+VIEWS.run=()=>{const th=store.get('runtheme','hall'),sp=store.get('runspeed','chill');const best=store.get('runbest',{});const sk=store.get('runskin','teal');const party=runParty(),mute=runAudio.muted;const bm=runBestMax();
+  return `<div class=sec-h><h2>Code Run</h2><p>Read each question at your own pace, then steer into the lane with the right answer. Every ${RUN_BOSS}th gate is a boss question. Five hearts — you only lose one for a wrong answer. The ward is themed to each question's chapter.</p></div>
   <div class=run-setup><div class=run-pick role=group aria-label="World">${Object.entries(RUN_THEMES).map(([k,t])=>`<button class="run-th${th===k?' on':''}" aria-pressed="${th===k}" onclick="store.set('runtheme','${k}');route()"><i>${t.ic}</i><b>${t.name}</b><small>Best ${best[k]||0}</small></button>`).join('')}</div>
-   <div class=run-speed role=group aria-label="Speed">${Object.entries(RUN_SPEEDS).map(([k,v])=>`<button class="${sp===k?'on':''}" aria-pressed="${sp===k}" onclick="store.set('runspeed','${k}');route()"><b>${v.name}</b><small>${v.sub}</small></button>`).join('')}</div></div>
-  <div class=run-stage id=runstage data-th="${th}"><canvas id=runcv aria-hidden=true></canvas><div class=run-3d id=run3dhost aria-hidden=true></div><p class=run-note id=runnote hidden></p>
-   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-streak id=runstreak></span><span class=run-score id=runscore></span><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
+   <div class=run-speed role=group aria-label="Speed">${Object.entries(RUN_SPEEDS).map(([k,v])=>`<button class="${sp===k?'on':''}" aria-pressed="${sp===k}" onclick="store.set('runspeed','${k}');route()"><b>${v.name}</b><small>${v.sub}</small></button>`).join('')}</div>
+   <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
+   <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">🎉 Party mode<small>${party?'On · extra juice':'Off'}</small></button>
+    <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button></div></div>
+  <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
+   <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
+   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
    <div class=run-lanes id=runlanes hidden></div>
    <div class=run-toast id=runtoast hidden></div>
    <div class=run-fb id=runflash hidden role=status aria-live=polite></div>
-   <div class="run-over run-intro" id=runover><div class="run-card run-start"><span class=run-world><i>${RUN_THEMES[th].ic}</i>${RUN_THEMES[th].name}</span><h2>Code Run</h2>
-     <ol class=run-how><li><b>Read</b> the question. The run waits for you.</li><li>Tap an answer, or press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> (or <kbd>←</kbd><kbd>→</kbd> then <kbd>Space</kbd>).</li><li>Steer with <kbd>←</kbd><kbd>→</kbd>, jump <kbd>↑</kbd>, slide <kbd>↓</kbd>; on touch, swipe or tap a side.</li><li>Every ${RUN_BOSS}th gate is a full NCLEX-style boss question.</li></ol>
-     <p class=run-how-s>Read, then tap an answer to run into its lane. Swipe to steer, jump or slide.</p>
-     <ul class=run-rules aria-label="Rules"><li><b class=rr-h aria-hidden=true>♥</b>${RUN_HEARTS} hearts. Only a wrong answer costs a heart.</li><li><b class=rr-o aria-hidden=true>▲</b>Obstacles cost 50 points and reset your streak.</li><li><b class=rr-b aria-hidden=true>👑</b>Boss right: +300 and +1 heart (max ${RUN_HEARTS}).</li></ul>
+   <div class=run-over id=runover><div class=run-card><h2>🏃 Code Run</h2>
+     <ol class=run-how><li><b>Read</b> the question. The run waits for you.</li><li>Tap an answer, or press <b>A</b>/<b>B</b>/<b>C</b> (or <b>←/→</b> then <b>Space</b>).</li><li>Steer while running: <b>←/→</b>, swipe, or tap the left/right side.</li><li>Build a <b>combo</b> of right answers for a bigger multiplier. Every ${RUN_BOSS}th gate: a boss question.</li></ol>
      <button class="btn primary big" id=runstartbtn onclick="runStart()">Start run</button></div></div>
    <div class=run-read id=runread hidden></div>
    <div class=run-q id=runq hidden></div>
    <div class=run-over id=runpause hidden><div class=run-card><h2>Paused</h2><p>Press P or Esc to resume.</p><div class=qbtns><button class="btn primary big" onclick="runPause(false)">Resume</button><button class=btn onclick="runEnd()">End run · see summary</button></div></div></div>
   </div>
   <div class=run-pad><button onpointerdown="runPad('L')" aria-label="Move left">◀</button><button onpointerdown="runPad('U')">▲ Jump</button><button onpointerdown="runPad('D')">▼ Slide</button><button onpointerdown="runPad('R')" aria-label="Move right">▶</button></div>`};
-VIEWS.run.after=()=>{if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}RUN=null;runSize();runDrawIdle();r3Init()};
+VIEWS.run.after=()=>{if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}RUN=null;runAudio.music(false);runSize();runEnsure3D();runDrawIdle()};
 function runSize(){const cv=$('#runcv');if(!cv)return;const st=$('#runstage');const w=st.clientWidth;const h=Math.round(w<600?Math.max(460,Math.min(560,innerHeight*.66)):Math.min(600,Math.max(440,w*.55)));
-  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);cv._w=w;cv._h=h}
+  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);cv._w=w;cv._h=h;if(run3dOn())RUN3D.resize(w,h)}
 window.addEventListener('resize',()=>{if(!$('#runcv'))return;runSize();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)});
-function runRender(R){if(R3&&R3.ok)R3.render(R);else runDraw(R)}
 function runPool(){return RF.filter(r=>filter==='all'||r[3]===filter)}
 function runQPool(){const qb=QB.filter(q=>{const t=TOPIC(q.tp);return t&&inFilter(t)});
   const miss=qb.filter(q=>QRES[q.id]&&QRES[q.id][0]<QRES[q.id][1]),un=qb.filter(q=>!QRES[q.id]);return shuffle(miss).concat(shuffle(un),shuffle(qb))}
 function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[store.get('runspeed','chill')]||RUN_SPEEDS.chill;
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
   if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}cancelAnimationFrame(runDrawIdle._r);
-  RUN={th,T:RUN_THEMES[th],sp,lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,dist:0,objs:[],t:0,inv:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,gN:0,gOK:0,qN:0,qOK:0,
+  const party=runParty()&&!runRM(),skin=runSkin();
+  RUN={th,T:RUN_THEMES[th],sp,party,skin,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,gN:0,gOK:0,qN:0,qOK:0,
     missRF:[],missQ:[],rfOrder:shuffle(runPool().map((_,i)=>i)),rfi:0,qpool:runQPool(),qi:0,last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
-  ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runpz').hidden=false;RFX.parts=[];
+  ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
+  runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
+  runEnsure3D();if(run3dOn())RUN3D.reset(RUN);
   runHud();runNextGate();RUN.raf=requestAnimationFrame(runLoop);
   const sr=$('#runstage').getBoundingClientRect(),nav=document.querySelector('nav.bottom'),nb=nav&&nav.offsetParent?nav.offsetHeight:0,pad=document.querySelector('.run-pad'),ph=pad&&pad.offsetParent?pad.offsetHeight+10:0;
   if(sr.top<0||sr.bottom+ph>innerHeight-nb)window.scrollBy(0,sr.top-8)}
@@ -3377,7 +3693,7 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
   if(R.review){const nx=R.queue.shift();if(!nx)return runEnd();R.qDone=R.qTotal-R.queue.length;if(nx.k==='q')return runBoss(nx.q);it=nx.it}
   else{if(R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone){R.bossDone=true;return runBoss()}R.bossDone=false;
     const pool=runPool();if(!pool.length)return runEnd();if(R.rfi>=R.rfOrder.length){R.rfOrder=shuffle(pool.map((_,i)=>i));R.rfi=0}it=pool[R.rfOrder[R.rfi++]]}
-  const opts=shuffle([it[1],...shuffle(it[2]).slice(0,2)]);R.gate={it,opts,ok:opts.indexOf(it[1]),z:null,res:null,pick:null,t:0};R.phase='read';R.lane=1;runHud();
+  const opts=shuffle([it[1],...shuffle(it[2]).slice(0,2)]);R.gate={it,opts,ok:opts.indexOf(it[1]),z:null,res:null,pick:null,t:0};R.phase='read';R.lane=1;R.ward=(it&&it[3])||R.ward;runHud();
   const rd=$('#runread');rd.hidden=false;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
   rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">Ch ${it[3]}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
    <div class=run-ropts>${opts.map((o,i)=>`<button class="ro-opt l${i}${i===R.lane?' sel':''}" onclick="runPickLane(${i})" aria-label="Lane ${'ABC'[i]}: ${esc(o)}"><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>
@@ -3390,11 +3706,11 @@ function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='a
   $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
 function runLanesPaint(){const R=RUN,L=$('#runlanes');if(!R||!R.gate||!L||L.hidden||R._lp===R.lane)return;R._lp=R.lane;
   L.innerHTML=`<div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`}
-function runBoss(q){const R=RUN;q=q||R.qpool[R.qi++%Math.max(1,R.qpool.length)];if(!q)return runNextGate();R.phase='boss';runHud();const box=$('#runq');box.hidden=false;
-  const rule=R.review?'Review question. No hearts at stake.':`Right: +300 and +1 heart (max ${RUN_HEARTS}). Wrong: −1 heart.`;
+function runBoss(q){const R=RUN;q=q||R.qpool[R.qi++%Math.max(1,R.qpool.length)];if(!q)return runNextGate();R.phase='boss';const bt=TOPIC(q.tp);if(bt&&bt.ch)R.ward=bt.ch;runHud();const box=$('#runq');box.hidden=false;
+  const rule=R.review?'Review question · no hearts at stake.':`Right: +1 heart (max ${RUN_HEARTS}) and +300. Wrong: −1 heart.`;
   box.innerHTML=`<div class=run-qcard role=dialog aria-label="Boss question"><div class=run-qh><b tabindex=-1>👑 Boss question</b><small>${rule}</small></div><div id=runqq></div></div>`;box.scrollTop=0;
   box.querySelector('.run-qh b').focus({preventScroll:true});
-  renderQ(q,$('#runqq'),{onDone:(s,m)=>{if(!runAlive(R))return;R.qN++;const ok=s>=m;if(ok){R.qOK++;R.score+=300;if(!R.review)R.hearts=Math.min(RUN_HEARTS,R.hearts+1)}else{R.missQ.push(q);if(!R.review){R.hearts--;R.shake=runRM()?0:.3}}runHud();
+  renderQ(q,$('#runqq'),{onDone:(s,m)=>{if(!runAlive(R))return;R.qN++;const ok=s>=m;if(ok){R.qOK++;R.score+=300;if(!R.review&&R.hearts<RUN_HEARTS){R.hearts=Math.min(RUN_HEARTS,R.hearts+1);R.heartPulse='gain';runAudio.sfx('heart')}runFx('ok');runFlash('ok');runAudio.sfx('correct')}else{R.missQ.push(q);if(!R.review){R.hearts--;R.heartPulse='loss';R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.18}runFx('bad');runFlash('bad');runAudio.sfx('wrong')}runHud();
     const b=document.createElement('div');b.className='pager run-qnext';const dead=R.hearts<=0;b.innerHTML=`<span class=small>${ok?'Boss cleared.':'Read the rationale, then continue.'}</span><button class="btn primary">${dead?'See summary':'Keep running →'}</button>`;
     b.querySelector('button').onclick=()=>{box.hidden=true;if(R.hearts<=0)return runEnd();runNextGate()};$('#runqq').appendChild(b)}})}
 function runPause(force){const R=RUN;if(!R||R.over||R.phase==='boss')return;R.paused=force!=null?!!force:!R.paused;const p=$('#runpause');if(!p)return;p.hidden=!R.paused;
@@ -3411,42 +3727,55 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
   if(R.phase!=='approach')return;if(abc!=null){e.preventDefault();runPickLane(abc);return}
   const k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',' ':'U',w:'U',ArrowDown:'D',s:'D'}[lk];if(!k)return;e.preventDefault();runKey(k)});
 (()=>{let sx=0,sy=0,st=0,on=false;
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#runcv,#run3dhost'))return;on=true;sx=e.clientX;sy=e.clientY;st=performance.now()});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#runcv'))return;on=true;sx=e.clientX;sy=e.clientY;st=performance.now()});
   document.addEventListener('pointerup',e=>{if(!on)return;on=false;const R=RUN;if(!R||R.over||R.paused)return;const dx=e.clientX-sx,dy=e.clientY-sy,m=Math.max(Math.abs(dx),Math.abs(dy));
     if(m>=28)return runPad(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
-    if(m<12&&performance.now()-st<400){const r=$('#runstage').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.36)runPad('L');else if(fx>.64)runPad('R')}})})();
+    if(m<12&&performance.now()-st<400){const cv=$('#runcv'),r=cv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.36)runPad('L');else if(fx>.64)runPad('R')}})})();
 function runPad(k){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){if(k==='L'||k==='R')runSel(k==='L'?-1:1);return}runKey(k)}
 function runKey(k){const R=RUN;if(!R||R.over||R.paused||R.phase!=='approach')return;
   if(k==='L')R.lane=Math.max(0,R.lane-1);if(k==='R')R.lane=Math.min(2,R.lane+1);if(k==='U'&&R.y<=.01){R.vy=9.5;R.slide=0}if(k==='D'){R.slide=.75;if(R.y>0)R.vy=-14}runLanesPaint()}
-function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,R.hearts);
-  const hb=$('#runhearts'),prev=+(hb.dataset.h||h);hb.dataset.h=h;hb.innerHTML=[...Array(RUN_HEARTS)].map((_,i)=>`<i class="${i<h?'on':''}${i===h&&prev>h?' lost':''}${i===h-1&&h>prev?' won':''}"><svg viewBox="0 0 24 22" aria-hidden=true><path d="M12 21.2 10.4 19.8C4.6 14.6 1 11.3 1 7.2 1 3.9 3.6 1.3 6.9 1.3c1.9 0 3.7.9 5.1 2.3 1.4-1.4 3.2-2.3 5.1-2.3 3.3 0 5.9 2.6 5.9 5.9 0 4.1-3.6 7.4-9.4 12.6z"/></svg></i>`).join('');hb.setAttribute('role','img');hb.setAttribute('aria-label',h+' of '+RUN_HEARTS+' hearts');
+function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,Math.min(RUN_HEARTS,R.hearts));const hx=$('#runhearts');const rm=runRM();
+  hx.innerHTML=[...Array(RUN_HEARTS)].map((_,i)=>`<i class="${i<h?'on':''}">♥</i>`).join('');hx.setAttribute('aria-label',h+' of '+RUN_HEARTS+' hearts');
+  if(R.heartPulse&&!rm){hx.classList.remove('gain','loss');void hx.offsetWidth;hx.classList.add(R.heartPulse);R.heartPulse=null}
   let pips,lab;if(R.review){const n=Math.min(R.qTotal,10),f=Math.floor(Math.max(0,(R.qDone||1)-1)/R.qTotal*n);pips=[...Array(n)].map((_,i)=>i<f?'on':'');lab=`Review ${R.qDone||0}/${R.qTotal}`}
   else{const boss=R.phase==='boss'&&!R.review,k=boss?RUN_BOSS:R.gN%RUN_BOSS;pips=[...Array(RUN_BOSS)].map((_,i)=>i<k?'on':'');lab=boss?'Boss question':R.gN%RUN_BOSS===0&&R.gN>0&&!R.bossDone?'Boss next':`Boss in ${RUN_BOSS-k}`}
   $('#runprog').innerHTML=`<span class=rp-bar>${pips.map(c=>`<i class="${c}"></i>`).join('')}<b>👑</b></span><small>${lab}</small>`;
-  $('#runscore').textContent=Math.floor(R.score);const m=Math.min(3,1+Math.floor(R.streak/3));$('#runstreak').textContent=R.streak>=2?`🔥 ${R.streak}${m>1?' ×'+m:''}`:''}
+  // combo gauge: fills within the current tier; shows tier label + multiplier
+  const tier=runTier(R.streak),ti=RUN_TIERS.indexOf(tier),next=RUN_TIERS[ti+1];const cg=$('#runcombo');
+  if(cg){if(R.streak>=2){cg.hidden=false;const lo=tier.at,hi=next?next.at:tier.at+5,pct=Math.max(0,Math.min(1,(R.streak-lo)/Math.max(1,hi-lo)));
+    cg.className='run-combo t'+ti+(tier.mult>1?' hot':'');cg.innerHTML=`<b>🔥 ${R.streak}</b><span class=cg-bar><i style="width:${Math.round(pct*100)}%"></i></span><em>×${tier.mult}${tier.name?' '+tier.name:''}</em>`}
+    else cg.hidden=true}
+  const sc=$('#runscore');if(sc){const target=Math.floor(R.score);if(rm){R.scoreShown=target;sc.textContent=target}else{sc.dataset.t=target;if(!sc._roll)runScoreRoll()}}
+  const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊'}
+function runScoreRoll(){const sc=$('#runscore');if(!sc){return}const step=()=>{const sc2=$('#runscore');if(!sc2){return}const t=+sc2.dataset.t||0;const cur=+(sc2.textContent.replace(/[^\d]/g,''))||0;if(cur===t){sc2._roll=0;return}const d=t-cur,n=cur+Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/6));sc2.textContent=(Math.sign(d)>0?Math.min(n,t):Math.max(n,t));sc2._roll=requestAnimationFrame(step)};sc._roll=requestAnimationFrame(step)}
 function runToast(html,ms){const f=$('#runtoast');if(!f)return;f.hidden=false;f.innerHTML=html;clearTimeout(f._t);f._t=setTimeout(()=>{f.hidden=true},ms||1100)}
-// obstacles never cost a heart (student rule 12/2): −50 points and the streak resets, at every speed
-function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R.streak=0;
-  R.score=Math.max(0,R.score-50);runToast('Bumped: −50 points, streak reset');runHud()}
+function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.12;R.streak=0;
+  R.score=Math.max(0,R.score-50);runToast('Bumped a cart · −50 points, streak reset');runFx('hit');runFlash('hit');runAudio.sfx('obstacle');runHud()}
 function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane;const ok=g.pick===g.ok;g.res=ok?'ok':'bad';g.t=0;$('#runlanes').hidden=true;
-  const cv=$('#runcv'),pc=runProj(g.pick,1.6,cv._w,cv._h),fb=$('#runflash');fb.hidden=false;const r3=R3&&R3.ok;
-  if(ok){R.gOK++;R.streak++;R.best=Math.max(R.best,R.streak);const mult=Math.min(3,1+Math.floor(R.streak/3));R.score+=100*mult;if(!runRM()){if(r3)R3.burst(g.pick,true);else{burst(pc.x,pc.y-90,'#34D399',26,220);burst(pc.x,pc.y-90,'#FDE047',12,180)}}
-    fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct: +${100*mult}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
+  const cv=$('#runcv'),pc=runProj(g.pick,1.6,cv._w,cv._h),fb=$('#runflash');fb.hidden=false;
+  if(ok){R.gOK++;const prevTier=runTier(R.streak);R.streak++;R.best=Math.max(R.best,R.streak);const tier=runTier(R.streak),mult=tier.mult;R.score+=100*mult;
+    if(!runRM()&&!run3dOn()){burst(pc.x,pc.y-90,'#34D399',26,220);burst(pc.x,pc.y-90,'#FDE047',12,180)}runFx('ok');runFlash('ok');runAudio.sfx('correct');
+    if(tier!==prevTier&&tier.mult>1){runToast(`🔥 ${tier.name} · ×${tier.mult}`,1000);runAudio.sfx('combo')}
+    fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${100*mult}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     setTimeout(()=>{if(runAlive(R)&&R.phase==='result'&&R.gate===g)runNextGate()},1150)}
-  else{R.streak=0;R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review){R.hearts--;R.shake=runRM()?0:.28}if(r3&&!runRM())R3.burst(g.pick,false);R.wait=true;
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>Not quite: ${esc(g.it[0])}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> (Ch ${g.it[3]} ${esc(g.it[4])})</small>${R.review?'':`<small class=fb-h>−1 heart · ${Math.max(0,R.hearts)} left</small>`}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue'}</button>`;
+  else{R.streak=0;R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review){R.hearts--;R.heartPulse='loss';R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>Not quite: ${esc(g.it[0])}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · Ch ${g.it[3]} ${esc(g.it[4])}</small></div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runHud()}
 function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();runNextGate()}
 function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=true;return}R.raf=requestAnimationFrame(runLoop);
   const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss')return;const rm=runRM();
-  const spd=R.phase==='approach'?R.sp.spd+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;R.t+=dt;const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
+  // hit-stop: briefly freeze forward travel after a wrong answer / obstacle for punch (off in reduced motion)
+  R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0;
+  const combo=runTier(R.streak).mult,ramp=(combo-1)*2.4;                       // gentle speed ramp with the combo
+  let spd=R.phase==='approach'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
+  if(frozen)spd*=.06;R.t+=dt;const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
   // critically damped spring toward target lane (smooth, no overshoot); stiffer when reduced motion
   const k=rm?420:190,d=2*Math.sqrt(k);R.vx+=(k*(R.lane-R.x)-d*R.vx)*dt;R.x+=R.vx*dt;if(Math.abs(R.lane-R.x)<.002&&Math.abs(R.vx)<.01){R.x=R.lane;R.vx=0}
   const wasAir=R.y>0;R.vy-=28*dt;R.y=Math.max(0,R.y+R.vy*dt);if(R.y===0){R.vy=Math.max(0,R.vy);if(wasAir)R.land=.18}
   R.slide=Math.max(0,R.slide-dt);R.inv=Math.max(0,R.inv-dt);R.shake=Math.max(0,R.shake-dt);R.land=Math.max(0,R.land-dt);
   if(R.phase==='approach'){const g=R.gate;
-    if(R.t>=R.nextObs&&g.z>14){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.floor(Math.random()*3),z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7)}
+    if(R.t>=R.nextObs&&g.z>14){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7)}
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
     for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
@@ -3460,9 +3789,9 @@ function runAnsOf(q){try{
   if(q.p){const c=q.p.filter(x=>typeof x!=='string'&&x[1]);return{a:c.map(x=>runTxt(x[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.rows){return{a:q.rows.map(r=>runTxt(r[0])+': '+[].concat(r[1]).map(i=>q.cols[i]).join(', ')).join('; '),w:runTxt(q.st)}}
   }catch(e){}return{a:'',w:runTxt(q.st)}}
-function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFrame(R.raf);if(!$('#runover'))return;RUN_LAST=R;
+function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
   const best=store.get('runbest',{});const sc=Math.floor(R.score);const nb=!R.review&&sc>(best[R.th]||0);if(nb){best[R.th]=sc;store.set('runbest',best)}
-  ['#runlanes','#runq','#runread','#runflash','#runtoast','#runpause','#runpz'].forEach(s=>$(s).hidden=true);
+  ['#runlanes','#runq','#runread','#runflash','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const tot=R.gN+R.qN,ok=R.gOK+R.qOK,acc=tot?Math.round(ok/tot*100):0,nm=R.missRF.length+R.missQ.length;
   const head=R.review?(nm?'Review done':'Review done · all correct'):R.hearts<=0?'Out of hearts':'Run ended';
   const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">Ch ${m.it[3]}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span><small>Source: Ch ${m.it[3]} ${esc(m.it[4])}</small></li>`).join('')
@@ -3480,8 +3809,13 @@ function runWrap(c,t,x,y,mw,lh,max){const w=String(t).split(' ');let line='',lin
 function runProj(lane,z,W,H){const hz=H*.40,d=7;const s=d/(z+d);const y=hz+(H-hz)*s;const x=W/2+(lane-1)*Math.min(W,H*1.6)*.26*s;return {x,y,s}}
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(spd||260)*(.4+Math.random());RFX.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:1,col,r:2+Math.random()*4})}}
 function runDrawIdle(once){if(!$('#runcv')||(RUN&&!RUN.over))return;const th=store.get('runtheme','hall');const now=performance.now()/1000;
-  runRender({th,T:RUN_THEMES[th],x:1,vx:0,lane:1,y:0,slide:0,land:0,objs:[],dist:runRM()?0:now*2,step:runRM()?0:now*2.3,t:runRM()?0:now,inv:0,shake:0,phase:'idle'});
+  const idle={th,T:RUN_THEMES[th],x:1,vx:0,lane:1,y:0,slide:0,land:0,objs:[],dist:runRM()?0:now*2,step:runRM()?0:now*2.3,t:runRM()?0:now,inv:0,shake:0,phase:'idle'};
+  if(run3dOn()){if(RUN3D.theme!==th)RUN3D.setTheme(th);RUN3D.frame(idle)}else runDraw(idle);
   cancelAnimationFrame(runDrawIdle._r);if(!once&&!runRM()&&!$('#runover').hidden&&!RUN)runDrawIdle._r=requestAnimationFrame(()=>runDrawIdle())}
+/* ----- renderer dispatch: 3D (Three.js) when ready, else the 2.5D canvas renderer ----- */
+function run3dOn(){return !!(RUN3D&&RUN3D.ready)}
+function runRender(R){if(run3dOn()){if(RUN3D.theme!==R.th)RUN3D.setTheme(R.th);RUN3D.frame(R)}else runDraw(R)}
+function runFx(kind){if(run3dOn())RUN3D.fx(kind)}
 function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result')?R.gate.z:-99;const c=cv.getContext('2d'),W=cv._w,H=cv._h,th=R.th,hz=H*.40,rm=runRM(),t=rm?0:(R.t||0),D=R.dist||0;
   const moving=R.phase==='approach';c.save();c.clearRect(0,0,W,H);
   if(R.shake>0&&!rm)c.translate((Math.random()-.5)*12*R.shake,(Math.random()-.5)*12*R.shake);
@@ -3623,442 +3957,228 @@ function drawPlayer(c,R,x,y,u,rm){const th=R.th,slide=R.slide>0,air=R.y>.05,lean
     c.fillStyle='#14B8A6';c.beginPath();c.ellipse(x,hy-u*.02,u*.25,u*.05,0,Math.PI,0);c.fill();
     c.strokeStyle='#1E293B';c.lineWidth=u*.045;c.beginPath();c.arc(x,by-u*1.3*sq,u*.2,.3,Math.PI-.3);c.stroke();c.fillStyle='#94A3B8';c.beginPath();c.arc(x+u*.14,by-u*1.12*sq,u*.06,0,7);c.fill()}
   c.restore()}
-/* ===================== CODE RUN 3D (Three.js r170) =====================
-   One renderer per #run view; created in VIEWS.run.after → r3Init, disposed on re-render, route leave or failure.
-   World units: metres. Player at z=0 running toward −z; the world scrolls toward +z. Logic z (RUN.gate.z, objs[].z) × R3_ZK = metres ahead. */
-const RUN3D_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-const R3_ZK=1.7,R3_LW=2.3,R3_LC=['#6366F1','#EC4899','#14B8A6'];
-let R3=null,R3_LIB=null,R3_FAIL='';
-function r3Note(msg){const n=$('#runnote');if(!n)return;n.hidden=!msg;n.textContent=msg||''}
-function r3Dispose(){if(R3){try{R3.dispose()}catch(e){}}R3=null;const cv=$('#runcv');if(cv)cv.classList.remove('r3off')}
-function r3Init(){r3Dispose();const host=$('#run3dhost');if(!host)return;const tok={};r3Init.tok=tok;
-  if(!R3_LIB)R3_LIB=import(RUN3D_URL);
-  R3_LIB.then(T=>{if(r3Init.tok!==tok||!host.isConnected)return;
-    try{R3=r3Create(T,host,store.get('runtheme','hall'));R3_FAIL=''}catch(e){R3=null;R3_FAIL='webgl';host.innerHTML='';r3Note('3D needs WebGL, which is off in this browser. Showing the 2D view.');return}
-    $('#runcv').classList.add('r3off');r3Note('');if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true),runDrawIdle()})
-   .catch(()=>{R3_LIB=null;R3_FAIL='load';if(r3Init.tok===tok)r3Note('3D view could not load (offline?). Showing the 2D view.')})}
-window.addEventListener('hashchange',()=>{if(!/^#run(\b|-|$)/.test(location.hash))r3Dispose()});
-function r3Create(T,host,th){
-  const phone=host.clientWidth<600||matchMedia('(pointer:coarse)').matches;
-  const bag=[];const K=o=>(bag.push(o),o);
-  const renderer=new T.WebGLRenderer({antialias:!phone,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
-  let prMax=Math.min(window.devicePixelRatio||1,phone?1:1.5);let pr=prMax;renderer.setPixelRatio(pr);
-  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-  renderer.shadowMap.enabled=!phone;renderer.shadowMap.type=T.PCFSoftShadowMap;
-  const cvs=renderer.domElement;cvs.id='run3d';host.appendChild(cvs);
-  const scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.1,420);scene.add(cam);
-  // ---------- helpers
-  const rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(th.length*7919+11);
-  const M=(c,o)=>K(new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o||{})));
-  const MB=(c,o)=>K(new T.MeshBasicMaterial(Object.assign({color:c},o||{})));
-  const EM=(c,i)=>M(c,{emissive:c,emissiveIntensity:i==null?1.4:i,roughness:.4});
-  const box=(w,h,d)=>K(new T.BoxGeometry(w,h,d)),cyl=(a,b,h,s)=>K(new T.CylinderGeometry(a,b,h,s||14)),sph=(r,a,b)=>K(new T.SphereGeometry(r,a||18,b||14)),
-    cap=(r,l)=>K(new T.CapsuleGeometry(r,l,5,12)),pln=(w,h)=>K(new T.PlaneGeometry(w,h)),tor=(r,t,a)=>K(new T.TorusGeometry(r,t,10,28,a||Math.PI*2));
-  const mesh=(g,m,x,y,z,par,cast)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);if(par)par.add(o);if(cast&&!phone)o.castShadow=true;return o};
-  const grp=(par,x,y,z)=>{const g=new T.Group();g.position.set(x||0,y||0,z||0);(par||scene).add(g);return g};
-  const tex=(w,h,draw,rx,ry,srgb)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=K(new T.CanvasTexture(c));
-    if(srgb!==false)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t};
-  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
-  const glowTex=tex(64,64,(c)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)});
-  const blobTex=tex(64,64,(c)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,64,64)});
-  const glow=(col,s,par,x,y,z,op)=>{const m=new T.Sprite(K(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:op==null?.8:op,blending:T.AdditiveBlending,depthWrite:false})));m.scale.set(s,s,1);m.position.set(x||0,y||0,z||0);(par||scene).add(m);return m};
-  const blob=(par,w,d)=>{const m=mesh(pln(1,1),MB('#000',{map:blobTex,transparent:true,depthWrite:false}),0,.02,0,par);m.rotation.x=-Math.PI/2;m.scale.set(w,d,1);m.renderOrder=1;return m};
-  const label=(txt,w,h,bg,fg,font)=>tex(w,h,(c)=>{c.fillStyle=bg;rr(c,0,0,w,h,h*.16);c.fill();c.fillStyle=fg;c.font=font||`800 ${h*.5}px Inter,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,h/2+2)});
-  // scrolling props: z = wrap(base + S) in [-span+near, near]
-  const scrollers=[];const scroll=(o,base,span,near)=>{scrollers.push({o,base,span,near:near==null?14:near});return o};
-  const wrapZ=(b,S,span,near)=>((b+S)%span+span)%span-(span-near);
-  const laneX=l=>(l-1)*R3_LW;
-  // ---------- world
-  const W=r3World[th](T,{glowTex,scene,M,MB,EM,box,cyl,sph,cap,pln,tor,mesh,grp,tex,rr,glow,blob,label,scroll,rng,K,phone,laneX});
-  // image-based light: PMREM from a tiny procedural scene (gradient dome + bright panels) so glossy floors and metals reflect
-  {const es=new T.Scene(),eg=[];const ed=new T.Mesh(K(new T.SphereGeometry(50,24,12)),MB('#fff',{map:tex(16,128,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);W.env.forEach((col,i)=>g.addColorStop(i/(W.env.length-1),col));c.fillStyle=g;c.fillRect(0,0,w,h)}),side:T.BackSide}));es.add(ed);
-   for(let i=0;i<6;i++){const m=new T.Mesh(K(new T.PlaneGeometry(10,4)),MB(W.envPanel||'#fff'));m.position.set((i%3-1)*16,30,-30+Math.floor(i/3)*40);m.lookAt(0,0,0);es.add(m)}
-   const pm=new T.PMREMGenerator(renderer);const rt=pm.fromScene(es,.02);scene.environment=K(rt.texture);bag.push(rt);pm.dispose();scene.environmentIntensity=W.envI==null?.6:W.envI}
-  // lights shared: sun follows the player so the shadow map stays tight
-  const hemi=new T.HemisphereLight(W.sky,W.ground,W.hemiI);scene.add(hemi);
-  const sun=new T.DirectionalLight(W.sunC,W.sunI);sun.position.set(...W.sunP);scene.add(sun);scene.add(sun.target);
-  if(!phone){sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=-9;sc.right=9;sc.top=12;sc.bottom=-12;sc.near=1;sc.far=70;sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;sun.shadow.radius=4}
-  // ---------- player rig
-  const rig=r3Rigs[W.rig](T,{M,EM,MB,box,cyl,sph,cap,pln,tor,mesh,grp,tex,glow,blob,K,phone,label});scene.add(rig.g);
-  const pShadow=blob(scene,W.rig==='amb'?2.6:1.2,W.rig==='amb'?4.2:1);
-  // ---------- gates: 3 arches with energy field, answer panel, letter badge
-  const fieldMat=c=>K(new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{c:{value:new T.Color(c)},t:{value:0},a:{value:1}},
-    vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform vec3 c;uniform float t;uniform float a;varying vec2 vU;void main(){float e=min(min(vU.x,1.-vU.x),1.-vU.y);float rim=1.-smoothstep(0.,.14,e);float s=.5+.5*sin(vU.y*46.-t*7.);float h=.5+.5*sin(vU.x*9.+t*2.+vU.y*5.);gl_FragColor=vec4(c*(1.2+rim),a*(.10+.16*s*h+.55*rim)*(.45+.55*vU.y));}'}));
-  const gateG=grp(scene);gateG.visible=false;const gates=[];
-  const panelDraw=(c,w,h,l,txt,st)=>{c.clearRect(0,0,w,h);const col=st==='ok'||st==='key'?'#10B981':st==='bad'?'#EF4444':R3_LC[l];
-    c.fillStyle='rgba(8,12,32,.9)';rr(c,6,6,w-12,h-12,34);c.fill();c.lineWidth=10;c.strokeStyle=col;rr(c,6,6,w-12,h-12,34);c.stroke();
-    c.fillStyle=col;rr(c,26,h/2-52,104,104,24);c.fill();c.fillStyle='#fff';c.font='900 70px Inter,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(st==='ok'||st==='key'?'✓':st==='bad'?'✗':'ABC'[l],78,h/2+4);
-    const mw=w-190;let fs=74,lines;const words=String(txt).split(/\s+/);
-    for(;fs>=34;fs-=4){c.font=`800 ${fs}px Inter,system-ui,sans-serif`;lines=[];let ln='';for(const x of words){const s=ln?ln+' '+x:x;if(c.measureText(s).width>mw&&ln){lines.push(ln);ln=x}else ln=s}lines.push(ln);if(lines.length<=2&&lines.every(L=>c.measureText(L).width<=mw))break}
-    if(lines.length>2){lines=lines.slice(0,2);lines[1]+='…'}c.textAlign='left';c.fillStyle='#fff';lines.forEach((L,i)=>c.fillText(L,154,h/2+(i-(lines.length-1)/2)*fs*1.08+3))};
-  for(let l=0;l<3;l++){const g=grp(gateG,laneX(l)),col=R3_LC[l];const mat=M(col,{emissive:col,emissiveIntensity:.9,roughness:.25,metalness:.35}),dark=M('#1E293B',{roughness:.4,metalness:.6});
-    const L=grp(g,-1.02),Rr=grp(g,1.02);[L,Rr].forEach(p=>{mesh(cyl(.13,.15,2.7,12),mat,0,1.35,0,p,true);mesh(box(.5,.18,.5),dark,0,.09,0,p,true);mesh(cyl(.2,.2,.12,14),dark,0,2.72,0,p)});
-    const top=grp(g,0,2.7);const arch=mesh(tor(1.02,.13,Math.PI),mat,0,0,0,top,true);
-    const field=mesh(pln(2.04,3.6),fieldMat(col),0,1.75,-.02,g);
-    const cv=document.createElement('canvas');cv.width=640;cv.height=224;const pt=K(new T.CanvasTexture(cv));pt.colorSpace=T.SRGBColorSpace;pt.anisotropy=8;
-    const panel=mesh(pln(2.2,.77),MB('#fff',{map:pt,transparent:true,toneMapped:false}),0,2.38,.08,g);
-    const badge=mesh(K(new T.CircleGeometry(.34,28)),MB('#fff',{map:label('ABC'[l],128,128,col,'#fff','900 80px Inter,system-ui,sans-serif'),transparent:true,toneMapped:false}),0,3.95,.05,g);
-    const halo=glow(col,3.2,g,0,3.0,-.1,.35);
-    const strip=mesh(pln(R3_LW*.92,60),MB(col,{transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false}),laneX(l),.03,-24,scene);strip.rotation.x=-Math.PI/2;
-    gates.push({g,L,Rr,top,arch,field,cv,pt,panel,badge,halo,mat,strip,col:new T.Color(col),key:''})}
-  // ---------- obstacles (pooled per kind)
-  const pools={low:[],high:[]};
-  const getObs=(k)=>{let m=pools[k].find(x=>!x.userData.used);if(!m){m=k==='low'?W.obsLow():W.obsHigh();m.userData.kind=k;pools[k].push(m);scene.add(m)}m.userData.used=true;return m};
-  // ---------- particles (bounded pool)
-  const PN=phone?120:220,pp=new Float32Array(PN*3),pc=new Float32Array(PN*3),pv=new Float32Array(PN*3),pl=new Float32Array(PN);let pi=0;
-  for(let i=0;i<PN;i++)pp[i*3+1]=-999;
-  const pg=K(new T.BufferGeometry());pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('color',new T.BufferAttribute(pc,3));
-  const pts=new T.Points(pg,K(new T.PointsMaterial({size:.22,map:glowTex,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));pts.frustumCulled=false;scene.add(pts);
-  const tmpC=new T.Color();
-  function burst(x,y,z,cols,n,sp){for(let k=0;k<n;k++){const i=pi++%PN,a=Math.random()*Math.PI*2,e=Math.random()*Math.PI-.3,v=(sp||6)*(.35+Math.random()*.8);
-    pp[i*3]=x;pp[i*3+1]=y;pp[i*3+2]=z;pv[i*3]=Math.cos(a)*Math.cos(e)*v;pv[i*3+1]=Math.abs(Math.sin(e))*v+2;pv[i*3+2]=Math.sin(a)*Math.cos(e)*v*.6;pl[i]=1;
-    tmpC.set(cols[k%cols.length]);pc[i*3]=tmpC.r;pc[i*3+1]=tmpC.g;pc[i*3+2]=tmpC.b}}
-  // ---------- state
-  let lockPr=false,last=performance.now(),camX=0,camRoll=0,fov=60,lastGate=null,ftAvg=16,ftN=0,dead=false,raf2=0;
-  const camP=new T.Vector3(0,3.4,7),look=new T.Vector3(),showV=new T.Vector3(),showL=new T.Vector3();let showK=1,lastVO=0;
-  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;if(cvs._w===w&&cvs._h===h)return;cvs._w=w;cvs._h=h;renderer.setSize(w,h,false);cvs.style.width=w+'px';cvs.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()}
-  function render(R){if(dead)return;if(!host.isConnected){api.dispose();return}resize();
-    const now=performance.now(),dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const rm=runRM(),tt=rm?0:now/1000;
-    const S=(R.dist||0)*R3_ZK,px=laneX(R.x==null?1:R.x),py=Math.max(0,(R.y||0)*.9);
-    for(const s of scrollers)s.o.position.z=wrapZ(s.base,S,s.span,s.near);
-    const gz=R.gate&&(R.phase==='read'||R.phase==='approach'||R.phase==='result')?-(R.gate.z==null?34:R.gate.z)*R3_ZK:null;
-    W.update(S,tt,dt,R,{gz,px,rm});
-    rig.g.position.set(px,py,0);rig.update(R,tt,dt,rm);pShadow.position.x=px;const sh=1/(1+py*.5);pShadow.scale.set((W.rig==='amb'?2.6:1.2)*sh,(W.rig==='amb'?4.2:1)*sh,1);pShadow.material.opacity=sh;
-    // gates
-    const g=R.gate;gateG.visible=gz!=null&&gz<8;
-    if(gateG.visible){gateG.position.z=gz;if(g!==lastGate){lastGate=g;gates.forEach(G=>G.key='')}
-      gates.forEach((G,l)=>{let st='';if(g.res){if(l===g.pick)st=g.res;else if(l===g.ok)st='key'}const key=st+'|'+g.opts[l];
-        if(G.key!==key){G.key=key;panelDraw(G.cv.getContext('2d'),G.cv.width,G.cv.height,l,g.opts[l],st);G.pt.needsUpdate=true}
-        const here=R.lane===l&&!g.res,c=st==='ok'||st==='key'?'#10B981':st==='bad'?'#EF4444':null;G.mat.emissive.set(c||G.col);G.mat.color.set(c||G.col);G.mat.emissiveIntensity=here?1.6+.4*Math.sin(tt*8):st?1.5:.75;
-        G.field.material.uniforms.t.value=tt;G.field.material.uniforms.c.value.set(c||G.col);G.halo.material.color.set(c||G.col);
-        const open=st==='ok'?Math.min(1,(g.t||0)*2.2):0;G.L.position.x=-1.02-open*1.4;G.Rr.position.x=1.02+open*1.4;G.top.position.y=2.7+open*2.4;G.top.scale.setScalar(1+open*.5);
-        G.field.material.uniforms.a.value=(st==='ok'?1-open:1)*(here?1.5:g.res&&!st?.35:1);G.panel.visible=!(st==='ok'&&open>.6);
-        const s=here?1.06:1;G.g.scale.lerp({x:s,y:s,z:s},Math.min(1,dt*10));G.g.position.y=st==='bad'&&!rm?Math.sin((g.t||0)*40)*.04*Math.max(0,1-(g.t||0)*2):0;
-        G.dim=g.res&&!st;G.panel.material.opacity=G.dim?.35:1;G.badge.material.opacity=G.dim?.35:1;G.halo.material.opacity=G.dim?.1:here?.6:.35;
-        G.strip.visible=!g.res&&(R.phase==='read'||R.phase==='approach');G.strip.material.opacity=(R.lane===l?.3:.08)*(W.stripK||1)})}
-    else gates.forEach(G=>G.strip.visible=false);
-    // obstacles
-    for(const k in pools)pools[k].forEach(m=>m.userData.used=false);
-    for(const o of R.objs||[]){if(o.z<-4||o.z>46)continue;const m=o._m&&o._m.userData.kind===o.k&&!o._m.userData.used?o._m:getObs(o.k);m.userData.used=true;o._m=m;
-      m.position.set(laneX(o.lane),0,-o.z*R3_ZK);if(o.hit&&!rm){o._f=(o._f||0)+dt;m.position.y=o._f*4-o._f*o._f*9;m.position.x+=o._f*3*(o.lane>=1?1:-1);m.rotation.z=-o._f*5}else{m.rotation.z=0}
-      if(m.userData.anim)m.userData.anim(tt,o)}
-    for(const k in pools)pools[k].forEach(m=>m.visible=m.userData.used);
-    // particles
-    let alive=0;for(let i=0;i<PN;i++){if(pl[i]<=0)continue;alive++;pl[i]-=dt*1.25;if(pl[i]<=0){pp[i*3+1]=-999;continue}pv[i*3+1]-=12*dt;pp[i*3]+=pv[i*3]*dt;pp[i*3+1]+=pv[i*3+1]*dt;pp[i*3+2]+=pv[i*3+2]*dt+(R.phase==='approach'||R.phase==='result'?(R.sp?R.sp.spd*.5*R3_ZK*dt:0):0)}
-    if(alive||api._pAlive){pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true}api._pAlive=alive;
-    // camera: smooth chase with lean; portrait pulls back
-    const asp=cam.aspect,port=asp<1,C=W.cam,k=1-Math.exp(-dt*(rm?14:6));
-    camX+=(px*(port?.42:.55)-camX)*k;const roll=rm?0:-(R.vx||0)*.012;camRoll+=(roll-camRoll)*k;
-    const tf=(port?C.fovP:C.fov)+(R.phase==='approach'&&!rm?4:0);fov+=(tf-fov)*Math.min(1,dt*3);if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix()}
-    const idle=R.phase==='idle';showK+=((idle?1:0)-showK)*(idle?1:1-Math.exp(-dt*2.2));
-    camP.set(camX,(port?C.yP:C.y)+py*.35,port?C.zP:C.z);look.set(camX*.8,C.ly+py*.25,C.lz);
-    if(showK>.001){const a=(rm?0:Math.sin(now/1000*.25)*.35)+C.show[3],sx=C.show[0],sz=C.show[2];const ox=Math.cos(a)*sx-Math.sin(a)*sz,oz=Math.sin(a)*sx+Math.cos(a)*sz;
-      camP.lerp(showV.set(px+ox,C.show[1],oz),showK);look.lerp(showL.set(px,C.show[4],0),showK)}
-    if(R.shake>0&&!rm){camP.x+=(Math.random()-.5)*.25*R.shake;camP.y+=(Math.random()-.5)*.25*R.shake}
-    cam.position.copy(camP);cam.lookAt(look);cam.rotation.z+=camRoll*(1-showK);
-    const vo=showK>.01&&cam.aspect>1.3?-cvs._w*.2*showK:0;if(vo!==lastVO){lastVO=vo;if(vo)cam.setViewOffset(cvs._w,cvs._h,vo,0,cvs._w,cvs._h);else cam.clearViewOffset()}
-    sun.position.set(px+W.sunP[0],W.sunP[1],W.sunP[2]);sun.target.position.set(px,0,-6);
-    renderer.render(scene,cam);
-    // adaptive pixel ratio (frame time avg over ~40 frames)
-    ftAvg+=(dt*1000-ftAvg)*.05;if(!lockPr&&++ftN>40){ftN=0;let np=pr;if(ftAvg>26&&pr>.6)np=Math.max(.6,pr-.2);else if(ftAvg<15&&pr<prMax)np=Math.min(prMax,pr+.1);if(np!==pr){pr=np;renderer.setPixelRatio(pr);cvs._w=0;resize()}}}
-  const api={ok:true,th,render,
-    burst(l,ok){const x=laneX(l);burst(x,2.2,-2.4,ok?['#34D399','#FDE047','#A7F3D0','#fff']:['#F87171','#FCA5A5'],ok?70:26,ok?7:4);if(rig.react)rig.react(ok)},
-    get pr(){return pr},lockPR(v){prMax=v;pr=v;lockPr=true;renderer.setPixelRatio(v);cvs._w=0;resize()},stats:()=>({alive:api._pAlive||0,pr,ft:Math.round(ftAvg),calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures}),
-    dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf2);scene.traverse(o=>{if(o.geometry)bag.push(o.geometry);if(o.material)[].concat(o.material).forEach(m=>{bag.push(m);for(const k in m)if(m[k]&&m[k].isTexture)bag.push(m[k])})});
-      new Set(bag).forEach(o=>{try{o.dispose()}catch(e){}});renderer.renderLists.dispose();renderer.dispose();try{renderer.forceContextLoss()}catch(e){}cvs.remove();if(R3===api)R3=null;const c=$('#runcv');if(c)c.classList.remove('r3off')}};
-  return api}
-/* ---------- worlds: each returns lights/fog config, camera rig, scenery update and obstacle factories ---------- */
-const r3World={
- hall(T,H){const{scene,M,MB,EM,box,cyl,sph,cap,pln,mesh,grp,tex,rr,glow,label,scroll,rng,phone}=H;
-  scene.background=new T.Color('#D8E4F0');scene.fog=new T.Fog('#D8E4F0',20,92);
-  const HW=6.2,CH=4.6,SP=120;
-  // floor: speckled vinyl tiles + a centre runner band; walls: wainscot, bumper rail, painted upper wall; ceiling tiles
-  const floorT=tex(512,512,(c,w,h)=>{c.fillStyle='#E9EEF5';c.fillRect(0,0,w,h);
-    for(let y=0;y<4;y++)for(let x=0;x<4;x++){c.fillStyle=(x+y)%2?'#E2E8F0':'#EDF1F7';c.fillRect(x*128,y*128,128,128)}
-    for(let i=0;i<6000;i++){c.fillStyle=`rgba(${80+rng()*80|0},${90+rng()*70|0},${120+rng()*70|0},${.06+rng()*.14})`;c.fillRect(rng()*w,rng()*h,2,2)}
-    c.strokeStyle='rgba(100,116,139,.3)';c.lineWidth=2;for(let i=0;i<=4;i++){c.beginPath();c.moveTo(0,i*128);c.lineTo(w,i*128);c.stroke();c.beginPath();c.moveTo(i*128,0);c.lineTo(i*128,h);c.stroke()}
-    [['#22C55E',.06],['#3B82F6',.09],['#F59E0B',.91],['#EC4899',.94]].forEach(([col,x])=>{c.fillStyle=col;c.fillRect(x*w-5,0,10,h)})},1,SP/8);
-  const floor=mesh(pln(HW*2,SP),M('#fff',{map:floorT,roughness:.22,metalness:.05}),0,0,-SP/2+14,scene);floor.rotation.x=-Math.PI/2;floor.receiveShadow=!phone;
-  const wallT=tex(512,256,(c,w,h)=>{let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#F8F5EF');g.addColorStop(.7,'#EFEAE0');c.fillStyle=g;c.fillRect(0,0,w,h);
-    c.fillStyle='rgba(0,0,0,.05)';for(let x=0;x<w;x+=128)c.fillRect(x,0,2,h*.7);
-    g=c.createLinearGradient(0,h*.7,0,h);g.addColorStop(0,'#2DD4BF');g.addColorStop(1,'#0F766E');c.fillStyle=g;c.fillRect(0,h*.72,w,h*.28);c.fillStyle='#F8FAFC';c.fillRect(0,h*.7,w,h*.025);c.fillStyle='rgba(255,255,255,.25)';for(let x=0;x<w;x+=64)c.fillRect(x,h*.74,2,h*.26)},SP/8,1);
-  const wallM=M('#fff',{map:wallT,roughness:.85});
-  [-1,1].forEach(s=>{const wl=mesh(pln(SP,CH),wallM,s*HW,CH/2,-SP/2+14,scene);wl.rotation.y=-s*Math.PI/2;wl.receiveShadow=!phone;
-    const rail=mesh(cyl(.05,.05,SP,8),M('#B45309',{roughness:.35}),s*(HW-.12),1.0,-SP/2+14,scene);rail.rotation.x=Math.PI/2;
-    mesh(box(.06,.14,SP),M('#334155',{roughness:.5}),s*(HW-.03),.07,-SP/2+14,scene)});
-  const ceilT=tex(256,256,(c,w,h)=>{c.fillStyle='#F8FAFC';c.fillRect(0,0,w,h);c.strokeStyle='#CBD5E1';c.lineWidth=4;c.strokeRect(0,0,w,h);for(let i=0;i<900;i++){c.fillStyle='rgba(148,163,184,.25)';c.fillRect(Math.random()*w,Math.random()*h,2,1)}},HW*2/2.4,SP/2.4);
-  const ceil=mesh(pln(HW*2,SP),M('#fff',{map:ceilT,roughness:.9}),0,CH,-SP/2+14,scene);ceil.rotation.x=Math.PI/2;
-  // ceiling light panels
-  const lightM=EM('#FFFFFF',2.6);for(let z=0;z<SP;z+=7){const p=scroll(grp(scene),z,SP);mesh(box(1.4,.06,2.6),lightM,0,CH-.04,0,p);mesh(box(1.6,.04,2.8),M('#94A3B8'),0,CH-.01,0,p);glow('#FFFBEB',3.4,p,0,CH-.35,0,.35)}
-  // doors with room numbers + windows, alternating; set dressing between
-  const doorCols=['#7DD3FC','#C4B5FD','#99F6E4','#FBCFE8'],frameM=M('#475569',{roughness:.5}),glassM=EM('#E0F2FE',.6),kickM=M('#94A3B8',{metalness:.5,roughness:.3});
-  const skyT=tex(256,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#60A5FA');g.addColorStop(.7,'#BFDBFE');g.addColorStop(1,'#DCFCE7');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.8)';[[60,70,40],[170,50,30],[120,110,26]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.arc(x+r,y+6,r*.8,0,7);c.arc(x-r,y+8,r*.7,0,7);c.fill()});
-    c.fillStyle='#86EFAC';c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x+=16)c.lineTo(x,h*.82-Math.sin(x*.04)*10);c.lineTo(w,h);c.fill()});
-  const winM=MB('#fff',{map:skyT});
-  let n=0;
-  for(let z=0;z<SP;z+=10){[-1,1].forEach(s=>{const k=n++;const p=scroll(grp(scene,s*(HW-.02)),z+(s>0?5:0),SP);p.rotation.y=-s*Math.PI/2;
-    if(k%3!==2){// door
-      mesh(box(1.5,2.5,.12),frameM,0,1.25,0,p);const d=mesh(box(1.3,2.35,.1),M(doorCols[k%4],{roughness:.5}),0,1.2,.05,p);mesh(box(.3,.5,.02),glassM,.3,1.65,.06,d);mesh(box(1.3,.3,.02),kickM,0,-1.0,.06,d);
-      mesh(box(.04,.04,.18),kickM,-.5,0,.1,d);
-      mesh(pln(.7,.3),MB('#fff',{map:label(String(400+k*2),256,110,'#1E3A8A','#fff')}),0,2.75,.08,p)}
-    else{// window onto the courtyard
-      mesh(box(3.2,1.9,.1),frameM,0,2.0,0,p);mesh(pln(3.0,1.7),winM,0,2.0,.06,p);mesh(box(.06,1.7,.04),frameM,0,2.0,.08,p);mesh(box(3.0,.06,.04),frameM,0,2.1,.08,p);mesh(box(3.3,.08,.3),M('#E2E8F0'),0,1.02,.15,p)}
-  })}
-  // equipment along the walls (beds, IV poles, linen carts, vitals monitors, chairs, sanitizer)
-  const white=M('#F1F5F9',{roughness:.5}),steel=M('#CBD5E1',{metalness:.7,roughness:.25}),blue=M('#3B82F6',{roughness:.6}),dark=M('#334155',{roughness:.5});
-  const props=[
-    p=>{// bed
-      mesh(box(.95,.12,2.1),steel,0,.6,0,p,true);mesh(box(.9,.16,2.0),white,0,.74,0,p,true);mesh(box(.7,.12,.35),M('#E0F2FE'),0,.88,-.75,p);mesh(box(.92,.06,1.2),M('#93C5FD'),0,.85,.35,p);
-      [-1,1].forEach(a=>{mesh(box(.05,.28,1.0),steel,a*.47,.9,.1,p);[-1,1].forEach(b=>mesh(cyl(.03,.03,.6,6),steel,a*.4,.3,b*.9,p))});mesh(box(.9,.5,.05),steel,0,.95,-1.05,p)},
-    p=>{// IV pole + pump
-      mesh(cyl(.02,.02,2.1,6),steel,0,1.05,0,p,true);mesh(box(.12,.22,.06),M('#E0F2FE',{transparent:true,opacity:.8}),.1,1.95,0,p);mesh(box(.22,.18,.12),dark,0,1.15,.05,p);mesh(box(.14,.06,.01),EM('#34D399',1.2),0,1.18,.115,p);
-      for(let a=0;a<5;a++){const l=mesh(box(.3,.03,.04),steel,0,.06,0,p);l.rotation.y=a*1.256}},
-    p=>{// linen cart
-      mesh(box(.7,1.1,1.1),M('#0EA5E9',{roughness:.5}),0,.7,0,p,true);mesh(box(.72,.05,1.12),steel,0,1.27,0,p);mesh(box(.6,.5,.02),M('#F8FAFC'),0,.75,.56,p)},
-    p=>{// vitals monitor on stand
-      mesh(cyl(.03,.03,1.3,6),steel,0,.65,0,p,true);const sc=mesh(box(.5,.38,.12),dark,0,1.45,0,p,true);
-      mesh(pln(.44,.3),MB('#fff',{map:tex(128,96,(c,w,h)=>{c.fillStyle='#020617';c.fillRect(0,0,w,h);c.strokeStyle='#22C55E';c.lineWidth=3;c.beginPath();for(let x=0;x<w;x++){const y=40+(x%42>18&&x%42<24?(x%42-21)*-10:Math.sin(x*.3)*2);x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.fillStyle='#22C55E';c.font='bold 18px sans-serif';c.fillText('HR 78',6,84);c.fillStyle='#38BDF8';c.fillText('SpO2 97',64,84)}),toneMapped:false}),0,0,.065,sc)},
-    p=>{// row of chairs
-      for(let i=-1;i<=1;i++){mesh(box(.5,.08,.5),blue,0,.46,i*.6,p,true);mesh(box(.08,.5,.5),blue,-.22,.72,i*.6,p);mesh(box(.04,.46,.04),steel,0,.23,i*.6,p)}}];
-  for(let z=0;z<SP;z+=10){[-1,1].forEach((s,j)=>{const p=scroll(grp(scene,s*5.25),z+(s>0?0:5),SP);p.rotation.y=-s*Math.PI/2+Math.PI;props[((z/10)*2+j)%props.length](p);
-    if(j===0){const sn=scroll(grp(scene,-HW+.04),z+2.5,SP);sn.rotation.y=Math.PI/2;mesh(box(.14,.26,.1),white,0,1.4,.05,sn);mesh(box(.08,.05,.08),M('#38BDF8'),0,1.25,.08,sn)}})}
-  // nurses' station: counter with monitors + hanging sign
-  const ns=scroll(grp(scene,-4.6),60,SP);mesh(box(1.4,1.1,5),M('#F8FAFC',{roughness:.4}),0,.55,0,ns,true);mesh(box(1.5,.06,5.1),M('#6366F1',{roughness:.3}),0,1.13,0,ns);mesh(box(.04,.3,5),M('#A5B4FC'),.72,.6,0,ns);
-  for(let i=-1;i<=1;i++){const mo=mesh(box(.08,.4,.6),dark,-.2,1.42,i*1.4,ns);mo.rotation.y=.2;mesh(pln(.55,.35),EM('#38BDF8',.9),.05,0,0,mo).rotation.y=Math.PI/2}
-  mesh(pln(2.4,.5),MB('#fff',{map:label("Nurses' station",512,108,'#0F766E','#fff'),side:T.DoubleSide}),.3,3.2,0,ns).rotation.y=Math.PI/2;
-  // hanging direction signs over the corridor (hidden near a gate so they never cover answers)
-  const signs=['ICU  →','←  4 West','Radiology  →','←  Lab','Burn unit  →','←  Endoscopy'].map(s=>label(s,512,112,'#1E3A8A','#fff'));const hs=[];
-  for(let i=0;i<3;i++){const p=scroll(grp(scene),i*40+20,SP);mesh(cyl(.015,.015,.6,4),steel,-.9,CH-.3,0,p);mesh(cyl(.015,.015,.6,4),steel,.9,CH-.3,0,p);const pl=mesh(pln(2.6,.56),MB('#fff',{map:signs[i*2]}),0,CH-.82,0,p);mesh(box(2.64,.6,.04),M('#1E3A8A'),0,CH-.82,-.03,p);hs.push({p,pl,i})}
-  return{env:['#F8FAFC','#E0E7FF','#C7D2FE','#CBD5E1','#94A3B8'],envPanel:'#FFFFFF',envI:.8,stripK:.55,sky:'#FFFFFF',ground:'#94A3B8',hemiI:1.3,sunC:'#FFF7ED',sunI:1.6,sunP:[3,9,4],rig:'nurse',
-    cam:{fov:58,fovP:72,y:3.1,yP:3.6,z:6.4,zP:8.4,ly:1.35,lz:-10,show:[2.0,1.55,-4.6,0,1.15]},
-    update(S,t,dt,R,o){hs.forEach(h=>{h.p.visible=o.gz==null||Math.abs(h.p.position.z-o.gz)>7;const k=Math.floor((S+h.i*40+20)/SP);h.pl.material.map=signs[(h.i*2+k)%signs.length]})},
-    obsLow(){const p=new T.Group();// crash cart
-      mesh(box(1.25,.8,.75),M('#DC2626',{roughness:.45}),0,.52,0,p,true);for(let i=0;i<3;i++)mesh(box(1.18,.02,.02),M('#7F1D1D'),0,.3+i*.22,.38,p);for(let i=0;i<3;i++)mesh(box(.3,.04,.03),steel,0,.4+i*.22,.39,p);
-      mesh(box(1.3,.06,.8),M('#F1F5F9'),0,.95,0,p);mesh(box(.32,.18,.3),M('#FDE047'),-.35,1.07,0,p);mesh(box(.28,.2,.28),M('#1F2937'),.3,1.08,0,p);
-      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(cyl(.07,.07,.06,10),dark,a*.5,.07,b*.28,p).rotation.z=Math.PI/2);
-      mesh(pln(.42,.42),MB('#fff',{map:label('✚',128,128,'#fff','#DC2626','900 110px sans-serif'),transparent:true}),0,.55,.381,p);return p},
-    obsHigh(){const p=new T.Group();// privacy curtain on a rail: slide under it
-      [-1,1].forEach(a=>{mesh(cyl(.035,.035,2.35,8),steel,a*1.05,1.18,0,p,true);mesh(cyl(.22,.22,.05,12),dark,a*1.05,.03,0,p)});mesh(cyl(.03,.03,2.2,8),steel,0,2.33,0,p).rotation.z=Math.PI/2;
-      const ct=tex(256,128,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);for(let i=0;i<=12;i++)g.addColorStop(i/12,i%2?'#5EEAD4':'#99F6E4');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(15,118,110,.35)';for(let y=10;y<h;y+=26)for(let x=(y/26%2)*13;x<w;x+=26){c.beginPath();c.arc(x,y,4,0,7);c.fill()}});
-      const cg=K2(new T.PlaneGeometry(2.1,1.05,24,1));const pos=cg.attributes.position;for(let i=0;i<pos.count;i++)pos.setZ(i,Math.sin(pos.getX(i)*15)*.05);cg.computeVertexNormals();
-      const cu=mesh(cg,M('#fff',{map:ct,side:T.DoubleSide,roughness:.9}),0,1.78,0,p,true);
-      mesh(pln(1.1,.26),MB('#fff',{map:label('▼ slide',256,60,'#0F172A','#FDE047'),transparent:true}),0,1.42,.08,p);
-      p.userData.anim=(t)=>{cu.rotation.x=Math.sin(t*2)*.04};return p;function K2(g){H.K(g);return g}}}},
- body(T,H){const{scene,M,MB,EM,box,cyl,sph,pln,tor,mesh,grp,tex,glow,label,scroll,rng,phone,K}=H;
-  scene.background=new T.Color('#3B0A12');scene.fog=new T.Fog('#4A0D16',10,74);
-  const R0=6.4,CY=3.1,SP=120;
-  const wallT=tex(512,512,(c,w,h)=>{let g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#7F1D1D');g.addColorStop(.5,'#B91C1C');g.addColorStop(1,'#7F1D1D');c.fillStyle=g;c.fillRect(0,0,w,h);
-    for(let i=0;i<60;i++){c.strokeStyle=`rgba(${120+rng()*80|0},20,40,${.25+rng()*.35})`;c.lineWidth=1+rng()*4;c.beginPath();let x=rng()*w,y=rng()*h;c.moveTo(x,y);for(let k=0;k<8;k++){x+=(rng()-.5)*60;y+=rng()*50;c.lineTo(x,y)}c.stroke()}
-    for(let i=0;i<300;i++){c.fillStyle=`rgba(254,202,202,${rng()*.12})`;c.beginPath();c.ellipse(rng()*w,rng()*h,6+rng()*20,3+rng()*8,rng()*3,0,7);c.fill()}},3,SP/14);
-  const tubeG=K(new T.CylinderGeometry(R0,R0,SP,40,1,true));const tube=mesh(tubeG,M('#fff',{map:wallT,side:T.BackSide,roughness:.35,emissive:'#5B0E16',emissiveIntensity:.45}),0,CY,-SP/2+14,scene);tube.rotation.x=Math.PI/2;
-  // plasma path the runner rides on
-  const pathT=tex(256,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(127,29,29,0)');g.addColorStop(.12,'#9F1239');g.addColorStop(.5,'#E11D48');g.addColorStop(.88,'#9F1239');g.addColorStop(1,'rgba(127,29,29,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
-    c.globalCompositeOperation='lighter';for(let i=0;i<120;i++){c.strokeStyle=`rgba(254,205,211,${.04+rng()*.1})`;c.lineWidth=1+rng()*2;const x=20+rng()*(w-40),y=rng()*h;c.beginPath();c.moveTo(x,y);c.lineTo(x+(rng()-.5)*6,y+20+rng()*60);c.stroke()}},1,SP/12);
-  const path=mesh(pln(10.5,SP),M('#fff',{map:pathT,transparent:true,roughness:.15,metalness:.1,emissive:'#4C0519',emissiveIntensity:.5}),0,0,-SP/2+14,scene);path.rotation.x=-Math.PI/2;path.receiveShadow=!phone;
-  const under=mesh(pln(13,SP),MB('#2A0509'),0,-.05,-SP/2+14,scene);under.rotation.x=-Math.PI/2;
-  // muscular ribs that pulse with the heartbeat
-  const ribM=M('#991B1B',{roughness:.4,emissive:'#450A0A',emissiveIntensity:.6}),ribs=[];
-  for(let z=0;z<SP;z+=9){const r=scroll(mesh(tor(R0-.15,.32),ribM,0,CY,0,scene),z,SP);ribs.push(r)}
-  // branch openings in the vessel wall
-  const holeT=tex(128,128,(c)=>{const g=c.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'#1A0206');g.addColorStop(.7,'#3F060E');g.addColorStop(.86,'#FB7185');g.addColorStop(1,'rgba(251,113,133,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
-  for(let z=0;z<SP;z+=20){const a=(z/20%2?1:-1)*(.9+rng()*.5),p=scroll(grp(scene),z+6,SP);const h=mesh(pln(2.6,2.6),MB('#fff',{map:holeT,transparent:true,depthWrite:false}),Math.sin(a)*(R0-.08),CY-Math.cos(a)*(R0-.08),0,p);h.lookAt(0,CY,h.position.z);}
-  // drifting red cells, platelets, oxygen motes (instanced)
-  const dg=r3Disc(T,K,.5,14);const NC=phone?36:64;const cells=new T.InstancedMesh(dg,M('#DC2626',{roughness:.35,emissive:'#7F1D1D',emissiveIntensity:.35}),NC);scene.add(cells);
-  const cd=[];for(let i=0;i<NC;i++){let a=rng()*Math.PI*2,r=2.6+rng()*3.2;let x=Math.cos(a)*r,y=CY+Math.sin(a)*r;if(Math.abs(x)<3.9&&y<3.3){x=(x<0?-1:1)*(4+rng()*1.5)}cd.push({x,y,z:rng()*SP,sp:.6+rng()*.8,rx:rng()*6,ry:rng()*6,s:.6+rng()*.7})}
-  const NP=phone?24:44;const plat=new T.InstancedMesh(K(new T.IcosahedronGeometry(.13,0)),M('#FDE68A',{emissive:'#F59E0B',emissiveIntensity:.5,roughness:.5}),NP);scene.add(plat);
-  const pd=[];for(let i=0;i<NP;i++){const a=rng()*Math.PI*2,r=1.5+rng()*4.3;let x=Math.cos(a)*r,y=CY+Math.sin(a)*r;if(y<.4)y=.4+rng();pd.push({x,y,z:rng()*SP,sp:.9+rng()*.6,r:rng()*6})}
-  const NO=phone?160:320,op=new Float32Array(NO*3);for(let i=0;i<NO;i++){const a=rng()*Math.PI*2,r=rng()*5.8;op[i*3]=Math.cos(a)*r;op[i*3+1]=Math.max(.2,CY+Math.sin(a)*r);op[i*3+2]=-rng()*SP+14}
-  const og=K(new T.BufferGeometry());og.setAttribute('position',new T.BufferAttribute(op,3));const o2=new T.Points(og,K(new T.PointsMaterial({color:'#BFDBFE',size:.14,map:H.glowTex,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false})));scene.add(o2);
-  const dm=new T.Object3D();
-  // a big white cell patrolling the far wall (set dressing)
-  const wbcM=M('#F5F3FF',{roughness:.7,emissive:'#6D28D9',emissiveIntensity:.08});
-  const wb=scroll(grp(scene,4.2,4.4),70,SP);mesh(r3Lumpy(T,K,.9,.12,7),wbcM,0,0,0,wb);
-  return{env:['#7F1D1D','#F43F5E','#FECDD3','#B91C1C','#450A0A'],envPanel:'#FFE4E6',envI:.55,stripK:1,sky:'#FECDD3',ground:'#450A0A',hemiI:1.1,sunC:'#FFE4E6',sunI:1.5,sunP:[2,9,5],rig:'rbc',
-    cam:{fov:60,fovP:74,y:2.9,yP:3.4,z:6.0,zP:8.0,ly:1.25,lz:-10,show:[1.4,1.7,4.0,0,1.0]},
-    update(S,t,dt,R,o){const beat=Math.pow(Math.max(0,Math.sin(t*2*Math.PI*1.1)),6);const sc=1+beat*.025;tube.scale.set(sc,1,sc);ribs.forEach(r=>r.scale.setScalar(sc));
-      for(let i=0;i<NC;i++){const d=cd[i];const z=((d.z+S*d.sp*1.3+t*4*d.sp)%SP+SP)%SP-(SP-14);dm.position.set(d.x,d.y+Math.sin(t+d.rx)*.2,z);dm.rotation.set(d.rx+t*.6*d.sp,d.ry+t*.4,0);dm.scale.setScalar(d.s);dm.updateMatrix();cells.setMatrixAt(i,dm.matrix)}cells.instanceMatrix.needsUpdate=true;
-      for(let i=0;i<NP;i++){const d=pd[i];const z=((d.z+S*d.sp*1.4+t*5)%SP+SP)%SP-(SP-14);dm.position.set(d.x,d.y,z);dm.rotation.set(d.r+t,d.r*2+t*1.3,0);dm.scale.setScalar(1);dm.updateMatrix();plat.setMatrixAt(i,dm.matrix)}plat.instanceMatrix.needsUpdate=true;
-      o2.position.z=((S*1.5+t*3)%SP);if(o2.position.z>SP-20)o2.position.z-=SP;
-      pathT.offset.y=(S*1.15+t*2)/12;wallT.offset.y=-S/14;wb.position.y=4.4+Math.sin(t*.7)*.3},
-    obsLow(){const p=new T.Group();// cholesterol plaque: jump it
-      const pl=mesh(r3Lumpy(T,K,.75,.18,3),M('#FCD34D',{roughness:.55,emissive:'#B45309',emissiveIntensity:.25}),0,.25,0,p,true);pl.scale.set(1.25,.75,.85);
-      mesh(sph(.9,18,8),M('#9F1239',{roughness:.4}),0,0,0,p).scale.set(1.25,.25,.9);
-      for(let i=0;i<5;i++)mesh(sph(.09+rng()*.07,8,6),M('#FEF3C7',{roughness:.3}),(rng()-.5)*1.2,.55+rng()*.25,(rng()-.5)*.6,p);return p},
-    obsHigh(){const p=new T.Group();// neutrophil hovering at head height: slide under it
-      const c=grp(p,0,2.05);const cell=mesh(r3Lumpy(T,K,.78,.1,5),M('#EDE9FE',{transparent:true,opacity:.82,roughness:.6,emissive:'#7C3AED',emissiveIntensity:.12}),0,0,0,c,true);
-      for(let i=0;i<3;i++)mesh(sph(.22,12,10),M('#7C3AED',{roughness:.4,emissive:'#4C1D95',emissiveIntensity:.4}),(i-1)*.26,Math.sin(i*2)*.08,.05,c);
-      for(let i=0;i<6;i++){const a=i/6*Math.PI*2,f=mesh(cyl(.03,.09,.5,6),M('#DDD6FE'),Math.cos(a)*.8,Math.sin(a)*.8,0,c);f.rotation.z=a-Math.PI/2}
-      mesh(pln(1.1,.26),MB('#fff',{map:label('▼ slide',256,60,'#0F172A','#FDE047'),transparent:true}),0,1.05,.4,p);
-      p.userData.anim=(t)=>{c.position.y=2.05+Math.sin(t*2.2)*.08;c.rotation.z=t*.5;cell.scale.set(1+Math.sin(t*3)*.04,1-Math.sin(t*3)*.04,1)};return p}}},
- city(T,H){const{scene,M,MB,EM,box,cyl,sph,pln,mesh,grp,tex,rr,glow,label,scroll,rng,phone,K}=H;
-  const skyT=tex(32,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1E1B4B');g.addColorStop(.38,'#5B21B6');g.addColorStop(.62,'#DB2777');g.addColorStop(.8,'#FB923C');g.addColorStop(1,'#FDE68A');c.fillStyle=g;c.fillRect(0,0,w,h)});skyT.wrapS=skyT.wrapT=T.ClampToEdgeWrapping;
-  scene.background=new T.Color('#C2577A');const dome=mesh(sph(300,32,16),MB('#fff',{map:skyT,side:T.BackSide,fog:false,depthWrite:false}),0,-40,0,scene);dome.renderOrder=-1;
-  scene.fog=new T.Fog('#B9587F',34,175);
-  const sunS=glow('#FDBA74',70,scene,0,16,-220,.95);glow('#FEF3C7',22,scene,0,16,-219,1);
-  const SP=160;
-  const roadT=tex(512,512,(c,w,h)=>{c.fillStyle='#2B2F3A';c.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=40+rng()*50|0;c.fillStyle=`rgba(${v},${v},${v+8},.5)`;c.fillRect(rng()*w,rng()*h,2,2)}
-    const X=m=>(m+5)/10*w;c.fillStyle='#F1F5F9';[-1.15,1.15].forEach(m=>{c.fillRect(X(m)-4,0,8,h*.45)});c.fillStyle='#FACC15';[-3.5,3.5].forEach(m=>c.fillRect(X(m)-5,0,10,h));
-    c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,X(-4.5),h);c.fillRect(X(4.5),0,w,h)},1,SP/10);
-  const road=mesh(pln(10,SP),M('#fff',{map:roadT,roughness:.75}),0,0,-SP/2+14,scene);road.rotation.x=-Math.PI/2;road.receiveShadow=!phone;
-  const walkT=tex(256,256,(c,w,h)=>{c.fillStyle='#A8A29E';c.fillRect(0,0,w,h);c.strokeStyle='#78716C';c.lineWidth=3;for(let i=0;i<=4;i++){c.beginPath();c.moveTo(0,i*64);c.lineTo(w,i*64);c.stroke();c.beginPath();c.moveTo(i*64,0);c.lineTo(i*64,h);c.stroke()}},1.5,SP/4);
-  [-1,1].forEach(s=>{const wk=mesh(box(4,.18,SP),M('#fff',{map:walkT,roughness:.85}),s*7,.09,-SP/2+14,scene);wk.receiveShadow=!phone;mesh(box(.2,.2,SP),M('#D6D3D1'),s*5.05,.1,-SP/2+14,scene)});
-  // ground beyond the kerbs (plazas) so no sky shows through gaps
-  const gr=mesh(pln(80,SP),M('#3F3A4A',{roughness:.95}),0,-.02,-SP/2+14,scene);gr.rotation.x=-Math.PI/2;
-  // buildings: facade textures with floor bands, lit windows (emissive map) and a storefront at street level; UVs scaled to real size
-  const facade=(v,lit)=>(c,w,h)=>{const pal=[['#4338CA','#312E81'],['#9A3412','#7C2D12'],['#0F766E','#134E4A'],['#475569','#334155'],['#6D28D9','#4C1D95']][v];
-    if(!lit){const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);c.fillStyle=g;c.fillRect(0,0,w,h)}else{c.fillStyle='#000';c.fillRect(0,0,w,h)}
-    const cols=4,rows=6,cw=w/cols,rh=h/rows;for(let r=0;r<rows;r++){if(!lit){c.fillStyle='rgba(255,255,255,.10)';c.fillRect(0,r*rh,w,5)}
-      for(let k=0;k<cols;k++){const on=rng()<.45,x=k*cw+cw*.18,y=r*rh+rh*.22,ww=cw*.64,hh=rh*.58;
-        if(lit){if(on){c.fillStyle=rng()<.7?'#FCD34D':'#F9A8D4';c.fillRect(x,y,ww,hh)}}else{c.fillStyle=on?'#FEF3C7':'#1E1B4B';c.fillRect(x,y,ww,hh);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(x,y,ww,4);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+ww/2-1,y,2,hh)}}}};
-  const bm=[];for(let v=0;v<5;v++)bm.push(M('#fff',{map:tex(256,384,facade(v,false)),emissive:'#fff',emissiveMap:tex(256,384,facade(v,true)),emissiveIntensity:1.25,roughness:.75,metalness:.1}));
-  const shopT=['PHARMACY','CAFÉ','URGENT CARE','BAKERY','BOOKS','DELI'].map((n,i)=>H.label(n,512,96,['#0F766E','#B45309','#DC2626','#7C3AED','#1D4ED8','#BE185D'][i],'#fff'));
-  const roofM=M('#1F2937',{roughness:.9}),acM=M('#94A3B8',{metalness:.5,roughness:.4}),awnM=[M('#F43F5E'),M('#0EA5E9'),M('#F59E0B'),M('#22C55E')],winG=M('#0B1220',{roughness:.1,metalness:.8,emissive:'#FDE68A',emissiveIntensity:.35});
-  for(const s of [-1,1]){let z=0,i=0;while(z<SP){const w=8+rng()*6,h=10+rng()*24,d=10;const g=K(new T.BoxGeometry(d,h,w));const uv=g.attributes.uv;
-      for(let k=0;k<uv.count;k++){const face=Math.floor(k/4);const fw=face<2?w:face<4?d:d;uv.setXY(k,uv.getX(k)*Math.max(1,Math.round(fw/8)),uv.getY(k)*Math.max(1,Math.round(h/9)))}
-      const x0=s*(10.2+d/2+(i%2)*1.5);const p=scroll(grp(scene,x0),z+w/2,SP,30);const bl=mesh(g,bm[(rng()*5)|0],0,h/2+3.2,0,p);g.translate(0,0,0);bl.scale.y=(h-3.2)/h;bl.position.y=3.2+(h-3.2)/2;
-      // storefront at street level
-      const sf=mesh(box(d,3.2,w),M('#E7E5E4',{roughness:.7}),0,1.6,0,p,true);const fx=-s*(d/2+.01);
-      const gl=mesh(pln(w*.8,2.0),winG,fx,1.25,0,p);gl.rotation.y=-s*Math.PI/2;
-      const aw=mesh(box(1.0,.12,w*.85),awnM[i%4],fx-s*.45,2.55,0,p);aw.rotation.z=s*.25;
-      const sg=mesh(pln(Math.min(4,w*.6),.62),MB('#fff',{map:shopT[(i*5+(s>0?3:0))%6]}),fx-s*.02,2.95,0,p);sg.rotation.y=-s*Math.PI/2;
-      mesh(box(d+.3,.4,w+.3),roofM,0,h+.2,0,p);if(rng()<.6)mesh(box(1.4,1,1.4),acM,(rng()-.5)*3,h+.9,(rng()-.5)*3,p);if(rng()<.4){mesh(cyl(.8,.8,1.6,10),M('#78350F'),(rng()-.5)*3,h+1.2,(rng()-.5)*3,p)}
-      if(rng()<.35){mesh(cyl(.04,.04,4,4),acM,0,h+2.2,0,p);glow('#EF4444',1.2,p,0,h+4.2,0,.9)}
-      z+=w+2+rng()*3;i++}}
-  // streetlights with light pools
-  const poleM=M('#475569',{metalness:.6,roughness:.4}),lampM=EM('#FEF3C7',2.4),poolT=tex(128,128,(c)=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(254,215,170,.55)');g.addColorStop(1,'rgba(254,215,170,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
-  for(let z=0;z<SP;z+=20)for(const s of [-1,1]){const p=scroll(grp(scene,s*5.6),z+(s>0?10:0),SP);mesh(cyl(.08,.11,6,8),poleM,0,3,0,p,true);const arm=mesh(box(1.6,.08,.08),poleM,-s*.8,5.95,0,p);mesh(box(.6,.12,.3),lampM,-s*1.5,5.86,0,p);
-    glow('#FDE68A',2.6,p,-s*1.5,5.7,0,.7);const pool=mesh(pln(5,5),MB('#fff',{map:poolT,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),-s*2,.03,0,p);pool.rotation.x=-Math.PI/2}
-  // trees in planters
-  const leafM=M('#15803D',{roughness:.8,flatShading:true}),leafM2=M('#22C55E',{roughness:.8,flatShading:true}),trunkM=M('#78350F');
-  for(let z=5;z<SP;z+=20)for(const s of [-1,1]){const p=scroll(grp(scene,s*7.8),z+(s>0?10:0),SP);mesh(box(1.1,.4,1.1),M('#57534E'),0,.38,0,p);mesh(cyl(.1,.14,1.8,6),trunkM,0,1.3,0,p,true);
-    mesh(K(new T.IcosahedronGeometry(1.1,1)),z%40<20?leafM:leafM2,0,2.8,0,p,true);mesh(K(new T.IcosahedronGeometry(.75,1)),leafM2,.3,3.5,.2,p,true)}
-  // intersections: crosswalk + traffic signal mast arms (signals cycle)
-  const zebT=tex(512,128,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='rgba(241,245,249,.92)';for(let x=8;x<w;x+=46)c.fillRect(x,0,26,h)});
-  const sigs=[];for(let z=0;z<SP;z+=80){const p=scroll(grp(scene),z+40,SP);const cw=mesh(pln(9.6,3),MB('#fff',{map:zebT,transparent:true}),0,.025,0,p);cw.rotation.x=-Math.PI/2;mesh(pln(9.6,.25),MB('#F1F5F9'),0,.025,2,p).rotation.x=-Math.PI/2;
-    for(const s of [-1,1]){mesh(cyl(.12,.14,6.5,8),poleM,s*5.8,3.25,-2,p,true);mesh(box(3.6,.12,.12),poleM,s*4.1,6.2,-2,p);
-      const hd=grp(p,s*2.6,5.6,-2);mesh(box(.42,1.2,.36),M('#111827'),0,0,0,hd);const L=['#EF4444','#F59E0B','#22C55E'].map((col,i)=>({m:mesh(K(new T.CircleGeometry(.13,16)),MB(col),0,.36-i*.36,.19,hd),col}));sigs.push(L)}}
-  // parked cars at the kerb
-  const carCols=['#F43F5E','#0EA5E9','#FACC15','#E2E8F0','#22C55E'];
-  for(let z=0;z<SP;z+=32)for(const s of [-1,1]){if(rng()<.35)continue;const p=scroll(grp(scene,s*4.35),z+(s>0?16:3)+rng()*6,SP);const cm=M(carCols[(rng()*5)|0],{metalness:.4,roughness:.35});
-    mesh(box(1.7,.6,3.8),cm,0,.6,0,p,true);mesh(box(1.5,.5,2),M('#0F172A',{metalness:.6,roughness:.2}),0,1.12,.2,p);mesh(box(1.52,.06,1.9),cm,0,1.39,.2,p);
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(cyl(.33,.33,.25,12),M('#111827'),a*.8,.33,b*1.2,p).rotation.z=Math.PI/2);mesh(box(.3,.12,.04),EM('#EF4444',1.5),-.55,.7,1.91,p);mesh(box(.3,.12,.04),EM('#EF4444',1.5),.55,.7,1.91,p)}
-  return{env:['#1E1B4B','#7C3AED','#F472B6','#FDBA74','#3F3A4A'],envPanel:'#FDE68A',envI:.7,stripK:1.2,sky:'#C4B5FD',ground:'#4C1D95',hemiI:1.25,sunC:'#FFD7A8',sunI:2.1,sunP:[-6,12,-14],rig:'amb',
-    cam:{fov:58,fovP:72,y:4.1,yP:4.8,z:9.0,zP:11.5,ly:1.4,lz:-12,show:[4.8,2.6,-9.8,0,1.2]},
-    update(S,t,dt,R,o){roadT.offset.y=S/10;walkT.offset.y=S/4;const ph=Math.floor((t+S*.05)/4)%3;sigs.forEach(L=>L.forEach((x,i)=>{x.m.material.color.set(i===(2-ph)?x.col:'#1F2937')}))},
-    obsLow(){const p=new T.Group();// sawhorse barricade with amber lamp + cones: jump it
-      const st=tex(256,64,(c,w,h)=>{for(let x=-h;x<w+h;x+=40){c.fillStyle='#F97316';c.beginPath();c.moveTo(x,0);c.lineTo(x+20,0);c.lineTo(x+20+h,h);c.lineTo(x+h,h);c.fill();c.fillStyle='#F8FAFC';c.beginPath();c.moveTo(x+20,0);c.lineTo(x+40,0);c.lineTo(x+40+h,h);c.lineTo(x+20+h,h);c.fill()}});
-      const bm=M('#fff',{map:st,roughness:.5});mesh(box(1.9,.3,.08),bm,0,.85,0,p,true);mesh(box(1.9,.22,.08),bm,0,.45,0,p,true);
-      [-1,1].forEach(a=>{[-1,1].forEach(b=>{const l=mesh(box(.07,1.05,.07),M('#E2E8F0'),a*.8,.5,b*.18,p);l.rotation.x=b*.18})});
-      const lamp=mesh(cyl(.1,.1,.14,10),EM('#F59E0B',2),-.7,1.08,0,p);const lg=glow('#FBBF24',.9,p,-.7,1.08,.05,.9);
-      [-1.05,1.05].forEach(x=>{mesh(K(new T.ConeGeometry(.18,.6,12)),M('#F97316',{roughness:.4}),x,.3,.5,p,true);mesh(cyl(.13,.15,.08,12),M('#F8FAFC'),x,.36,.5,p)});
-      p.userData.anim=(t)=>{const on=runRM()?1:(Math.floor(t*2)%2);lamp.material.emissiveIntensity=on?2.4:.3;lg.material.opacity=on?.9:.1};return p},
-    obsHigh(){const p=new T.Group();// height-restriction bar: slide (duck) under it
-      const st=tex(256,32,(c,w,h)=>{for(let x=-h;x<w+h;x+=32){c.fillStyle='#FACC15';c.fillRect(x,0,16,h);c.fillStyle='#111827';c.fillRect(x+16,0,16,h)}});
-      [-1,1].forEach(a=>mesh(cyl(.09,.09,2.9,8),M('#FACC15',{roughness:.4}),a*1.1,1.45,0,p,true));const bar=mesh(box(2.4,.32,.2),M('#fff',{map:st}),0,2.25,0,p,true);
-      mesh(pln(1.5,.36),MB('#fff',{map:label('LOW CLEARANCE',512,120,'#FACC15','#111827'),transparent:true}),0,2.72,.11,p);
-      mesh(pln(1.1,.26),MB('#fff',{map:label('▼ duck',256,60,'#0F172A','#FDE047'),transparent:true}),0,1.6,.1,p);return p}}}};
-/* geometry helpers: biconcave red-cell disc (Evans–Fung profile) and a lumpy cell body */
-function r3Disc(T,K,R,seg){const pts=[];const n=18;const h=r=>.5*R*Math.sqrt(Math.max(0,1-r*r))*(.207+2.003*r*r-1.123*r*r*r*r);
-  for(let i=0;i<=n;i++){const r=Math.sin(i/n*Math.PI/2);pts.push(new T.Vector2(Math.max(1e-3,r*R),h(r)))}for(let i=n;i>=0;i--){const r=Math.sin(i/n*Math.PI/2);pts.push(new T.Vector2(Math.max(1e-3,r*R),-h(r)))}
-  const g=K(new T.LatheGeometry(pts,seg||24));g.rotateX(Math.PI/2);g.computeVertexNormals();return g}
-function r3Lumpy(T,K,r,amp,seed){const g=K(new T.IcosahedronGeometry(r,3));const p=g.attributes.position,v=new T.Vector3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*7+seed)*Math.sin(v.y*6+seed*2)*Math.sin(v.z*8+seed*.5);v.multiplyScalar(1+n*amp);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
-/* ---------- player rigs: articulated nurse, expressive red cell, ambulance with suspension ---------- */
-const r3Rigs={
- nurse(T,H){const{M,EM,MB,box,cyl,sph,cap,pln,tor,mesh,grp,label}=H;
-  const root=new T.Group(),body=grp(root);const scrub=M('#14B8A6',{roughness:.78}),scrubD=M('#0F9488',{roughness:.8}),skin=M('#E8B08A',{roughness:.55}),hair=M('#3B2416',{roughness:.5}),shoe=M('#F8FAFC',{roughness:.35}),sole=M('#64748B'),dark=M('#1F2937',{roughness:.35,metalness:.4});
-  const hips=grp(body,0,.95);mesh(cap(.16,.14),scrubD,0,0,0,hips,true).scale.set(1.3,1,.9);
-  const torso=grp(hips,0,.06);const chest=mesh(cap(.2,.3),scrub,0,.3,0,torso,true);chest.scale.set(1.22,1,.82);[-1,1].forEach(s=>mesh(sph(.095,12,10),scrub,s*.23,.5,0,torso,true));
-  const vn=mesh(K2(new T.CircleGeometry(.07,3)),skin,0,.55,-.165,torso);vn.rotation.set(Math.PI,0,Math.PI/2);mesh(box(.1,.07,.01),M('#F8FAFC'),.1,.38,-.17,torso);mesh(box(.12,.1,.01),scrubD,-.09,.25,-.17,torso);
-  mesh(pln(.22,.12),MB('#fff',{map:label('RN',128,70,'rgba(0,0,0,0)','#F0FDFA','900 52px Inter,sans-serif'),transparent:true}),0,.42,.165,torso);
-  mesh(cyl(.06,.07,.12,10),skin,0,.62,0,torso);mesh(tor(.13,.02),dark,0,.58,0,torso).rotation.x=Math.PI/2;
-  const head=grp(torso,0,.84);head.scale.setScalar(1.28);mesh(sph(.15),skin,0,0,0,head,true).scale.set(1,1.1,1);const hb=mesh(K2(new T.SphereGeometry(.162,20,14,0,Math.PI)),hair,0,.02,.012,head);hb.scale.set(1.03,1.08,1.05);const ht=mesh(K2(new T.SphereGeometry(.163,20,8,0,Math.PI*2,0,1.05)),hair,0,.03,0,head);ht.scale.set(1.03,1.08,1.04);
-  const fM=M('#1F2937',{roughness:.3});[-1,1].forEach(s=>{mesh(sph(.022,8,6),fM,s*.055,.0,-.138,head);const br=mesh(cap(.008,.03),hair,s*.055,.05,-.142,head);br.rotation.z=Math.PI/2+s*.15});
-  const sm=mesh(K2(new T.TorusGeometry(.035,.009,6,12,Math.PI)),M('#BE185D'),0,-.06,-.14,head);sm.rotation.z=Math.PI;mesh(sph(.018,6,6),skin,0,-.02,-.152,head);
-  [-1,1].forEach(s=>mesh(K2(new T.CircleGeometry(.025,10)),MB('#FDA4AF',{transparent:true,opacity:.6}),s*.085,-.035,-.135,head).rotation.y=Math.PI);
-  [-1,1].forEach(s=>mesh(sph(.035,8,6),skin,s*.15,-.01,0,head));mesh(K2(new T.TorusGeometry(.155,.018,6,24,Math.PI)),M('#F472B6'),0,.06,0,head).rotation.y=Math.PI/2;
-  const bun=grp(head,0,.06,.15);mesh(sph(.07),hair,0,0,0,bun);mesh(tor(.05,.015),M('#F472B6'),0,0,-.02,bun);const tail=grp(bun,0,-.02,.03);mesh(cap(.05,.2),hair,0,-.13,0,tail);mesh(sph(.045,10,8),hair,0,-.27,.01,tail);
-  [-1,1].forEach(s=>{const fr=mesh(cap(.03,.1),hair,s*.12,.03,-.06,head);fr.rotation.x=.2});
-  const arm=s=>{const sh=grp(torso,s*.25,.5);mesh(cap(.075,.1),scrub,0,-.07,0,sh,true);mesh(cap(.055,.12),skin,0,-.2,0,sh);const el=grp(sh,0,-.29);mesh(cap(.05,.17),skin,0,-.12,0,el,true);mesh(sph(.055,10,8),skin,0,-.26,0,el);
-    if(s>0)mesh(box(.07,.03,.06),dark,0,-.18,0,el);return{sh,el}};
-  const leg=s=>{const hp=grp(hips,s*.1,-.05);mesh(cap(.085,.26),scrub,0,-.2,0,hp,true);const kn=grp(hp,0,-.42);mesh(cap(.075,.26),scrub,0,-.18,0,kn,true);const an=grp(kn,0,-.4);
-    const sb=mesh(cap(.065,.13),shoe,0,-.03,-.05,an,true);sb.rotation.x=Math.PI/2;mesh(box(.13,.03,.27),sole,0,-.085,-.05,an);return{hp,kn,an}};
-  const A=[arm(-1),arm(1)],L=[leg(-1),leg(1)];
-  function K2(g){H.K(g);return g}
-  const cur={};const J=(k,v,f)=>{cur[k]=cur[k]==null?v:cur[k]+(v-cur[k])*f;return cur[k]};let react=0,rs=0;
-  return{g:root,react(ok){react=1;rs=ok?1:-1},update(R,t,dt,rm){const f=1-Math.exp(-dt*16),air=(R.y||0)>.05,sl=(R.slide||0)>0;const ph=(R.step||0)*.78,sw=Math.sin(ph);react=Math.max(0,react-dt*1.5);
-    let tx,ty,tz=0,hy=.95,ax=[0,0],ex=[0,0],tx2=[0,0],kx=[0,0],anx=[0,0],tp;
-    if(sl){tx=1.05;hy=.42;tx2=[-1.45,-1.25];kx=[.25,.5];anx=[.3,.3];ax=[-.6,-.4];ex=[-.4,-.4];tp=.4}
-    else if(air){const up=(R.vy||0)>0;tx=-.18;tx2=[-1.1,-.4];kx=[1.6,.9];anx=[.4,.2];ax=[-2.4,-2.0];ex=[-.3,-.5];tp=up?.5:.2}
-    else{tx=-.16;const ks=Math.max(0,-Math.cos(ph));tx2=[sw*.85,-sw*.85];kx=[.2+Math.max(0,-Math.sin(ph+.6))*1.5,.2+Math.max(0,Math.sin(ph+.6))*1.5];anx=[.1,.1];ax=[-sw*.9,sw*.9];ex=[-1.25,-1.25];hy=.95+(rm?0:Math.abs(Math.cos(ph))*.06);tp=sw*.4}
-    if(R.phase==='idle'&&rm){tx=0;tx2=[0,0];kx=[0,0];ax=[0,0];ex=[-.2,-.2];hy=.95}
-    if(react>0&&rs>0&&!air&&!sl){ax[1]=-2.6*react+ax[1]*(1-react);ex[1]=-.2}
-    body.rotation.x=J('bx',tx,f);hips.position.y=J('hy',hy,f);body.rotation.z=J('bz',rm?0:Math.max(-.3,Math.min(.3,-(R.vx||0)*.07)),f);hips.rotation.y=J('hr',rm||air||sl?0:sw*.12,f);torso.rotation.y=J('tr',rm||air||sl?0:-sw*.22,f);
-    for(let i=0;i<2;i++){A[i].sh.rotation.x=J('a'+i,ax[i],f);A[i].sh.rotation.z=J('az'+i,(i?-1:1)*(air?.5:.12),f);A[i].el.rotation.x=J('e'+i,ex[i],f);L[i].hp.rotation.x=J('t'+i,tx2[i],f);L[i].kn.rotation.x=J('k'+i,kx[i],f);L[i].an.rotation.x=J('n'+i,anx[i],f)}
-    tail.rotation.x=J('tp',rm?0:tp+.3,f*0.6);tail.rotation.z=J('tz',rm?0:-(R.vx||0)*.1+Math.sin(ph)*.15,f*.6);
-    if(R.land>0&&!rm)hips.position.y-=R.land*.4}}},
- rbc(T,H){const{M,EM,MB,box,cyl,sph,cap,pln,tor,mesh,grp,K}=H;
-  const root=new T.Group(),bod=grp(root,0,.95),spin=grp(bod);
-  const disc=mesh(r3Disc(T,K,.62,40),M('#E11D48',{roughness:.28,metalness:.05,emissive:'#7F1D1D',emissiveIntensity:.35}),0,0,0,spin,true);
-  const face=grp(bod,0,0,.17);const white=M('#FFFFFF',{roughness:.2}),blk=M('#0F172A',{roughness:.2});
-  const eyes=[-1,1].map(s=>{const e=grp(face,s*.17,.1,0);const w=mesh(sph(.11,16,12),white,0,0,0,e);w.scale.set(1,1.15,.55);const p=mesh(sph(.06,12,10),blk,0,-.01,.05,e);mesh(sph(.02,6,6),white,.02,.02,.1,e);return{e,w,p}});
-  const brows=[-1,1].map(s=>{const b=mesh(cap(.018,.1),M('#7F1D1D'),s*.17,.27,.03,face);b.rotation.z=Math.PI/2;return b});
-  const mouth=mesh(K(new T.TorusGeometry(.085,.022,8,20,Math.PI)),M('#4C0519'),0,-.1,.04,face);mouth.rotation.z=Math.PI;
-  const cheeks=[-1,1].map(s=>{const c=mesh(K(new T.CircleGeometry(.05,14)),MB('#FDA4AF',{transparent:true,opacity:.7}),s*.3,-.06,.03,face);return c});
-  const limbM=M('#BE123C',{roughness:.5}),glove=M('#FFF1F2',{roughness:.4});
-  const arms=[-1,1].map(s=>{const a=grp(bod,s*.6,-.02,0);mesh(cap(.04,.18),limbM,0,-.12,0,a);mesh(sph(.065,10,8),glove,0,-.25,0,a);return a});
-  const legs=[-1,1].map(s=>{const l=grp(bod,s*.18,-.48,0);mesh(cap(.045,.2),limbM,0,-.16,0,l);const sh=mesh(cap(.07,.1),M('#1E293B',{roughness:.4}),0,-.32,-.04,l);sh.rotation.x=Math.PI/2;return l});
-  const o2=grp(root,0,1.0);const oM=M('#93C5FD',{emissive:'#3B82F6',emissiveIntensity:.8,roughness:.3});const mol=[0,1].map(i=>{const m=grp(o2);mesh(sph(.07,10,8),oM,-.06,0,0,m);mesh(sph(.07,10,8),oM,.06,0,0,m);return m});
-  let blink=0,nb=2,react=0,rs=0,flip=0,cur={};const J=(k,v,f)=>{cur[k]=cur[k]==null?v:cur[k]+(v-cur[k])*f;return cur[k]};
-  return{g:root,react(ok){react=1;rs=ok?1:-1},update(R,t,dt,rm){const f=1-Math.exp(-dt*14),air=(R.y||0)>.05,sl=(R.slide||0)>0,ph=(R.step||0)*.85;react=Math.max(0,react-dt*.9);
-    bod.position.y=J('y',sl?.55:.95+(rm||air?0:Math.abs(Math.sin(ph))*.07),f);const sq=sl?.62:R.land>0&&!rm?1-R.land*1.2:1;bod.scale.set(J('sx',sl?1.18:2-sq,f),J('sy',sq,f),1);
-    if(air&&!rm){flip=Math.min(1,flip+dt*1.6)}else flip=0;bod.rotation.x=air&&!rm?-flip*Math.PI*2:J('rx',-.12,f);
-    bod.rotation.z=J('rz',rm?0:Math.max(-.4,Math.min(.4,-(R.vx||0)*.09)),f);spin.rotation.z=rm?0:t*.6;
-    const look=Math.max(-.04,Math.min(.04,(R.vx||0)*.02));eyes.forEach(e=>{e.p.position.x=look;e.p.position.y=-.01+(air?.03:0)});
-    if(!rm){nb-=dt;if(nb<0){blink=.14;nb=2+Math.random()*3}}blink=Math.max(0,blink-dt);eyes.forEach(e=>e.e.scale.y=blink>0?.12:1);
-    const happy=react>0&&rs>0,sad=react>0&&rs<0;mouth.scale.set(happy?1.5:sad?.9:1,happy?1.6:sad?.5:1,1);mouth.rotation.z=sad?0:Math.PI;mouth.position.y=sad?-.16:-.1;
-    brows.forEach((b,i)=>{b.rotation.z=Math.PI/2+(sad?(i?-.45:.45):happy?(i?.2:-.2):0);b.position.y=.27+(happy?.03:0)});
-    legs.forEach((l,i)=>{l.rotation.x=J('l'+i,air?(i?-.8:.6):sl?-1.2:(rm?0:Math.sin(ph+i*Math.PI)*.9),f)});
-    arms.forEach((a,i)=>{a.rotation.z=J('a'+i,(i?1:-1)*(air||happy?-2.2:.5+(rm?0:Math.sin(ph*1+i*Math.PI)*.25)),f);a.rotation.x=J('ax'+i,rm?0:Math.sin(ph+i*Math.PI)*.6,f)});
-    mol.forEach((m,i)=>{const a=(rm?1:t*1.6)+i*Math.PI;m.position.set(Math.cos(a)*.95,Math.sin(a*1.3)*.25+.15,Math.sin(a)*.5);m.rotation.y=a});o2.position.y=bod.position.y}}},
- amb(T,H){const{M,EM,MB,box,cyl,sph,pln,mesh,grp,tex,glow,K}=H;
-  const root=new T.Group(),sus=grp(root),body=grp(sus,0,.42);const white=M('#F8FAFC',{roughness:.35,metalness:.1}),red=M('#DC2626',{roughness:.4}),glass=M('#0F172A',{roughness:.08,metalness:.8}),dark=M('#1F2937',{roughness:.6}),chrome=M('#E2E8F0',{metalness:.9,roughness:.15});
-  const sh=new T.Shape();const w=2.0,h=1.95,r=.22;sh.moveTo(-w/2+r,0);sh.lineTo(w/2-r,0);sh.quadraticCurveTo(w/2,0,w/2,r);sh.lineTo(w/2,h-r);sh.quadraticCurveTo(w/2,h,w/2-r,h);sh.lineTo(-w/2+r,h);sh.quadraticCurveTo(-w/2,h,-w/2,h-r);sh.lineTo(-w/2,r);sh.quadraticCurveTo(-w/2,0,-w/2+r,0);
-  const bx=K(new T.ExtrudeGeometry(sh,{depth:3.1,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:3,curveSegments:6}));bx.translate(0,0,-1.55);
-  mesh(bx,white,0,0,.25,body,true);
-  // cab
-  mesh(box(1.96,1.15,1.2),white,0,.58,-1.95,body,true);const ws=mesh(box(1.8,.55,.05),glass,0,1.38,-2.2,body);ws.rotation.x=-.5;mesh(box(1.97,.5,1.0),white,0,1.3,-1.9,body);
-  mesh(box(1.4,.4,.05),M('#334155',{metalness:.6,roughness:.3}),0,.55,-2.56,body);[-1,1].forEach(s=>{mesh(box(.34,.2,.05),EM('#FEF9C3',2.2),s*.72,.62,-2.57,body);glow('#FEF9C3',1.4,body,s*.72,.62,-2.7,.7);mesh(box(.3,.1,.05),EM('#F59E0B',1.6),s*.72,.4,-2.57,body)});
-  mesh(box(2.1,.22,.2),dark,0,.12,-2.6,body);mesh(pln(1.2,.26),MB('#fff',{map:tex(256,56,(c,w,h)=>{c.fillStyle='#F8FAFC';c.fillRect(0,0,w,h);c.fillStyle='#DC2626';c.font='900 40px Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('AMBULANCE',w/2,h/2+2)})}),0,1.25,-2.39,body).rotation.y=Math.PI;
-  mesh(box(2.04,.16,4.4),red,0,.62,-.4,body);mesh(box(2.06,.1,4.4),M('#FACC15'),0,.48,-.4,body);
-  // rear face (seen by the camera): doors, windows, chevrons, star of life
-  const rearT=tex(512,512,(c,W,Hh)=>{c.fillStyle='#F8FAFC';c.fillRect(0,0,W,Hh);c.fillStyle='#0F172A';c.beginPath();c.roundRect(60,70,170,140,16);c.roundRect(282,70,170,140,16);c.fill();
-    c.fillStyle='rgba(148,163,184,.45)';c.fillRect(70,80,60,40);c.fillRect(292,80,60,40);c.strokeStyle='#CBD5E1';c.lineWidth=6;c.beginPath();c.moveTo(256,30);c.lineTo(256,470);c.stroke();
-    for(let x=-120;x<W;x+=64){c.fillStyle='#DC2626';c.beginPath();c.moveTo(x,Hh);c.lineTo(x+32,Hh);c.lineTo(x+132,Hh-120);c.lineTo(x+100,Hh-120);c.fill();c.fillStyle='#FACC15';c.beginPath();c.moveTo(x+32,Hh);c.lineTo(x+64,Hh);c.lineTo(x+164,Hh-120);c.lineTo(x+132,Hh-120);c.fill()}
-    c.fillStyle='#F8FAFC';c.fillRect(0,Hh-128,W,10);c.save();c.translate(256,290);c.fillStyle='#2563EB';for(let i=0;i<3;i++){c.fillRect(-18,-60,36,120);c.rotate(Math.PI/3)}c.restore();
-    c.fillStyle='#fff';c.fillRect(-3+256,250,6,80);c.fillStyle='#DC2626';c.font='900 46px Inter,sans-serif';c.textAlign='center';c.fillText('AMBULANCE',256,44)});
-  mesh(pln(1.98,1.93),M('#fff',{map:rearT,roughness:.4}),0,1.0,1.87,body);
-  const sideT=tex(512,256,(c,W,Hh)=>{c.fillStyle='#F8FAFC';c.fillRect(0,0,W,Hh);c.fillStyle='#0F172A';c.beginPath();c.roundRect(40,40,120,70,10);c.fill();c.fillStyle='#DC2626';c.font='900 52px Inter,sans-serif';c.textAlign='center';c.fillText('AMBULANCE',320,90);
-    c.save();c.translate(330,170);c.fillStyle='#2563EB';for(let i=0;i<3;i++){c.fillRect(-11,-38,22,76);c.rotate(Math.PI/3)}c.restore()});
-  [-1,1].forEach(s=>{const sp=mesh(pln(3.1,1.6),M('#fff',{map:sideT,roughness:.4}),s*1.065,1.15,.25,body);sp.rotation.y=s*Math.PI/2});
-  // light bar + rear corner beacons
-  mesh(box(1.6,.12,.36),dark,0,2.07,-.9,body);const lights=[];['#EF4444','#3B82F6','#EF4444','#3B82F6'].forEach((col,i)=>{const m=mesh(box(.34,.14,.3),EM(col,2.5),-.57+i*.38,2.18,-.9,body);lights.push({m,g:glow(col,1.6,body,-.57+i*.38,2.22,-.85,.0),col,i})});
-  [[-1,'#EF4444'],[1,'#3B82F6']].forEach(([s,col],i)=>{const m=mesh(box(.22,.16,.08),EM(col,2.5),s*.86,1.98,1.88,body);lights.push({m,g:glow(col,1.5,body,s*.86,1.98,1.95,0),col,i:i*2+1})});
-  [-1,1].forEach(s=>{mesh(box(.2,.36,.06),EM('#EF4444',1.6),s*.88,.4,1.88,body);mesh(box(.16,.12,.06),EM('#FEF3C7',1),s*.88,.14,1.88,body)});
-  mesh(box(2.1,.18,.24),dark,0,-.02,1.95,body);mesh(box(1.4,.06,.3),chrome,0,.1,2.0,body);
-  [-1,1].forEach(s=>{const m=mesh(box(.06,.2,.2),dark,s*1.1,1.6,-1.6,body)});
-  // wheels: tyre + rim + spokes so rotation reads
-  const wheels=[];[[-1,-1.6],[1,-1.6],[-1,1.15],[1,1.15]].forEach(([s,z])=>{const wg=grp(root,s*.95,.42,z);const sp=grp(wg);const t=mesh(cyl(.42,.42,.32,20),M('#111827',{roughness:.85}),0,0,0,sp,true);t.rotation.z=Math.PI/2;
-    const rim=mesh(cyl(.25,.25,.34,14),chrome,0,0,0,sp);rim.rotation.z=Math.PI/2;for(let k=0;k<3;k++){const b=mesh(box(.36,.06,.06),dark,0,0,0,sp);b.rotation.set(k*Math.PI/3,0,Math.PI/2);b.position.x=s*.18}
-    mesh(box(.5,.12,.9),dark,0,.42,0,wg);wheels.push({wg,sp,front:z<0})});
-  let cur={},react=0;const J=(k,v,f)=>{cur[k]=cur[k]==null?v:cur[k]+(v-cur[k])*f;return cur[k]};let lastD=0;
-  return{g:root,react(ok){react=ok?1:-1},update(R,t,dt,rm){const f=1-Math.exp(-dt*10),air=(R.y||0)>.05,sl=(R.slide||0)>0;const d=(R.dist||0)*R3_ZK;let dd=d-lastD;lastD=d;if(dd<0||dd>5)dd=0;
-    wheels.forEach(w=>{if(!rm||R.phase!=='idle')w.sp.rotation.x-=dd/.42;w.wg.rotation.y=w.front?J('st',rm?0:-(R.vx||0)*.12,f):0;w.wg.position.y=.42+(sl?-.08:0)});
-    const bump=rm||air?0:Math.sin(t*13)*.012+Math.sin(t*7.3)*.01;
-    sus.position.y=J('sy',sl?-.32:0,f)+bump;sus.scale.y=J('ss',sl?.78:1,f);sus.rotation.z=J('rz',rm?0:Math.max(-.12,Math.min(.12,(R.vx||0)*.035)),f);
-    root.rotation.y=J('yaw',rm?0:-(R.vx||0)*.05,f);sus.rotation.x=J('px',air?((R.vy||0)>0?.18:-.08):R.land>0&&!rm?-.06:0,f*1.4);
-    const on=Math.floor((rm?0:t)*5)%2;lights.forEach(L=>{const lit=rm?1:(L.i%2===on);L.m.material.emissiveIntensity=lit?3:.15;L.g.material.opacity=lit?(rm?.35:.85):0})}}}};
+
+/* ============================================================================
+   CODE RUN v4 — real 3D renderer (Three.js 0.170.0, dynamic import on demand)
+   Reads the shared RUN game state; falls back to the 2.5D renderer above when
+   WebGL or the import is unavailable. Procedural assets only; no external files.
+   ============================================================================ */
+const RUN3D_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+let RUN3D=null,RUN3D_state='idle';
+const RUN_LANE_HEX=['#6366F1','#EC4899','#14B8A6'],RUN_LANE_HI=['#A5B4FC','#F9A8D4','#5EEAD4'];
+function run3dSupported(){try{if(!window.WebGLRenderingContext)return false;const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
+function runEnsure3D(){
+  const st=$('#runstage');if(!st)return;
+  if(RUN3D&&RUN3D.ready){RUN3D.attach();const h=parseInt(st.style.height)||st.clientHeight;RUN3D.resize(st.clientWidth,h);return}
+  if(RUN3D_state==='loading'||RUN3D_state==='failed')return;
+  if(!run3dSupported()){RUN3D_state='failed';return}
+  RUN3D_state='loading';
+  import(RUN3D_URL).then(THREE=>{
+    if(!$('#runstage')){RUN3D_state='idle';return}
+    try{
+      RUN3D=makeRun3D(THREE);RUN3D.ready=true;RUN3D_state='ready';RUN3D.attach();
+      const s=$('#runstage'),h=parseInt(s.style.height)||s.clientHeight;RUN3D.resize(s.clientWidth,h);
+      RUN3D.setTheme(store.get('runtheme','hall'));
+      if(RUN&&!RUN.over)RUN3D.reset(RUN);else{cancelAnimationFrame(runDrawIdle._r);runDrawIdle()}
+    }catch(e){RUN3D=null;RUN3D_state='failed'}
+  }).catch(()=>{RUN3D=null;RUN3D_state='failed'});
+}
+function makeRun3D(THREE){
+  const LANEW=1.9,ZU=1.3,JUMPU=1.5;                 // world units per lane / per game-z / per game-y
+  const stageEl=()=>document.querySelector('#runstage');
+  const cv=document.createElement('canvas');cv.id='runcv3d';cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.setClearColor(0x05060d,1);
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05060d,15,50);
+  const camera=new THREE.PerspectiveCamera(60,16/9,.1,260);
+  // dark base lighting so neon pops; colored rim lights for the arcade feel
+  const hemi=new THREE.HemisphereLight(0xbcd4ff,0x0a0f1e,.55);scene.add(hemi);
+  const amb=new THREE.AmbientLight(0xffffff,.22);scene.add(amb);
+  const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(4,11,6);scene.add(key);
+  const rimL=new THREE.PointLight(0x6366f1,0,30);rimL.position.set(-5,4,-6);scene.add(rimL);
+  const rimR=new THREE.PointLight(0xec4899,0,30);rimR.position.set(5,4,-10);scene.add(rimR);
+  const DISPOSE=[];const trk=o=>{DISPOSE.push(o);return o};
+  const geoBox=(x,y,z)=>trk(new THREE.BoxGeometry(x,y,z));
+  const mat=(c,o={})=>trk(new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:.1},o)));
+  const emat=(c,i)=>trk(new THREE.MeshStandardMaterial({color:c,emissive:new THREE.Color(c),emissiveIntensity:i==null?1:i,roughness:.4,metalness:.2}));
+  const basic=(c,o={})=>trk(new THREE.MeshBasicMaterial(Object.assign({color:c},o)));
+  const add=new THREE.Color();
+  // groups
+  const decor=new THREE.Group();scene.add(decor);
+  const amg=new THREE.Group();scene.add(amg);
+  const playerG=new THREE.Group();scene.add(playerG);
+  const trailG=new THREE.Group();scene.add(trailG);
+  const gateG=new THREE.Group();scene.add(gateG);gateG.visible=false;
+  const obsG=new THREE.Group();scene.add(obsG);
+  const fxG=new THREE.Group();scene.add(fxG);
+  // ---- shared textures
+  function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return trk(t)}
+  const GLOW=glowTex();
+  const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return trk(t)})();
+  function blob(r){const m=new THREE.Mesh(trk(new THREE.PlaneGeometry(r,r)),trk(new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false})));m.rotation.x=-Math.PI/2;m.position.y=.02;return m}
+  function glowSprite(hex,size){const m=new THREE.Mesh(trk(new THREE.PlaneGeometry(size,size)),trk(new THREE.MeshBasicMaterial({map:GLOW,color:hex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));return m}
+  // ---- floor: dark deck + scrolling neon grid + 2 emissive lane dividers + edge rails
+  const gridTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#0a0f1e';x.fillRect(0,0,256,256);x.strokeStyle='rgba(56,189,248,.5)';x.lineWidth=3;for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(0,i);x.lineTo(256,i);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,14);return trk(t)})();
+  const floorMat=mat(0x0a0f1e,{map:gridTex,roughness:.5,metalness:.4});
+  const floor=new THREE.Mesh(geoBox(LANEW*3,.2,160),floorMat);floor.position.set(0,-.1,-60);scene.add(floor);
+  const divMat=emat(0x38bdf8,1.4);const dividers=[];[-.5,.5].forEach(l=>{const d=new THREE.Mesh(geoBox(.07,.05,160),divMat);d.position.set(l*LANEW,.06,-60);scene.add(d);dividers.push(d)});
+  const railMat=emat(0x38bdf8,1.1);const rails=[];[-1,1].forEach(s=>{const r=new THREE.Mesh(geoBox(.12,.14,160),railMat);r.position.set(s*(LANEW*1.5),.08,-60);scene.add(r);rails.push(r)});
+  // ---- text panels / badges
+  function roundRectC(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function wrapText(c,t,x,y,mw,lh,max,font){c.font=font;const words=String(t).split(' ');let line='',lines=[];for(const w of words){const tst=line?line+' '+w:w;if(c.measureText(tst).width>mw&&line){lines.push(line);line=w}else line=tst}lines.push(line);if(lines.length>max){lines=lines.slice(0,max);lines[max-1]+='…'}lines.forEach((l,i)=>c.fillText(l,x,y+(i-(lines.length-1)/2)*lh))}
+  function panelTexture(letter,text,lane){const W=512,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.clearRect(0,0,W,H);const col=RUN_LANE_HEX[lane];
+    x.fillStyle='rgba(8,11,22,.94)';roundRectC(x,8,8,W-16,H-16,26);x.fill();
+    x.lineWidth=8;x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=18;roundRectC(x,8,8,W-16,H-16,26);x.stroke();x.shadowBlur=0;
+    x.beginPath();x.arc(62,62,40,0,7);x.fillStyle=col;x.fill();x.fillStyle='#fff';x.font='900 50px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(letter,62,64);
+    x.fillStyle='#f8fafc';let fs=48;const fit=f=>{x.font='700 '+f+'px Inter,system-ui,sans-serif';return String(text).split(' ').every(w=>x.measureText(w).width<=W-56)};while(fs>24&&!fit(fs))fs-=2;
+    wrapText(x,text,W/2,H/2+30,W-56,fs*1.16,3,'700 '+fs+'px Inter,system-ui,sans-serif');
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+  function markTexture(sym,hex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.clearRect(0,0,128,128);x.beginPath();x.arc(64,64,56,0,7);x.fillStyle=hex;x.shadowColor=hex;x.shadowBlur=20;x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.font='900 84px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(sym,64,70);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+  // ---- neon gate: posts + top bar + energy field + floating answer panel (high, never occluded) + glow halo
+  const gateArch=[],gatePanel=[],gateField=[],gateBadge=[],gateHalo=[];
+  for(let l=0;l<3;l++){const col=new THREE.Color(RUN_LANE_HEX[l]);
+    const arch=new THREE.Group();arch.position.x=(l-1)*LANEW;gateG.add(arch);gateArch.push(arch);
+    const pm=emat(RUN_LANE_HEX[l],1.1);pm.metalness=.4;
+    [-0.82,0.82].forEach(px=>{const post=new THREE.Mesh(trk(new THREE.CylinderGeometry(.1,.12,3.2,14)),pm);post.position.set(px,1.6,0);arch.add(post);const gs=glowSprite(RUN_LANE_HEX[l],1.1);gs.position.set(px,1.6,0);arch.add(gs)});
+    const top=new THREE.Mesh(trk(new THREE.CylinderGeometry(.11,.11,1.86,14)),pm);top.rotation.z=Math.PI/2;top.position.set(0,3.15,0);arch.add(top);
+    const field=new THREE.Mesh(trk(new THREE.PlaneGeometry(1.55,3)),trk(new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})));field.position.set(0,1.6,0);arch.add(field);gateField.push(field);
+    const halo=glowSprite(RUN_LANE_HEX[l],4.2);halo.position.set(0,1.9,-.05);halo.material.opacity=.5;arch.add(halo);gateHalo.push(halo);
+    const panelMesh=new THREE.Mesh(trk(new THREE.PlaneGeometry(1.7,1)),trk(new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide})));panelMesh.position.set(0,2.72,.05);arch.add(panelMesh);gatePanel.push(panelMesh);
+    const badge=new THREE.Mesh(trk(new THREE.PlaneGeometry(.55,.55)),trk(new THREE.MeshBasicMaterial({transparent:true,depthWrite:false})));badge.position.set(0,3.15,.16);badge.visible=false;arch.add(badge);gateBadge.push(badge);
+  }
+  // ---- obstacle props (in-world; outer lanes only so they never cross the gate panel line) ----------
+  let obsLowPool=[],obsHighPool=[];let obsWard=null;
+  function clearGroup(g){for(let i=g.children.length-1;i>=0;i--)g.remove(g.children[i])}
+  function gurney(prop){const g=new THREE.Group();                         // low → jump
+    const frame=new THREE.Mesh(geoBox(1.1,.14,.66),mat(0xe2e8f0,{metalness:.5,roughness:.3}));frame.position.y=.72;g.add(frame);
+    const pad=new THREE.Mesh(geoBox(1.02,.16,.58),emat(prop,.25));pad.position.y=.83;g.add(pad);
+    [-.45,.45].forEach(x=>[-.24,.24].forEach(z=>{const leg=new THREE.Mesh(geoBox(.07,.72,.07),mat(0x94a3b8,{metalness:.5}));leg.position.set(x,.36,z);g.add(leg);const w=new THREE.Mesh(trk(new THREE.CylinderGeometry(.1,.1,.08,10)),mat(0x1e293b));w.rotation.z=Math.PI/2;w.position.set(x,.08,z);g.add(w)}));
+    g.add(blob(1.5));return g}
+  function cart(prop){const g=new THREE.Group();                            // high → slide (tall IV pole + supply cart)
+    const box=new THREE.Mesh(geoBox(.9,1.0,.6),mat(0xcbd5e1,{metalness:.3,roughness:.4}));box.position.y=.6;g.add(box);
+    for(let i=0;i<3;i++){const dr=new THREE.Mesh(geoBox(.8,.26,.02),emat(prop,.3));dr.position.set(0,.35+i*.3,.31);g.add(dr)}
+    const pole=new THREE.Mesh(trk(new THREE.CylinderGeometry(.04,.04,1.9,10)),mat(0xe2e8f0,{metalness:.6}));pole.position.set(.3,1.5,0);g.add(pole);
+    const bag=new THREE.Mesh(geoBox(.26,.4,.1),emat(0x93c5fd,.5));bag.position.set(.3,2.2,0);g.add(bag);
+    const bar=new THREE.Mesh(geoBox(1.5,.5,.3),emat(prop,.55));bar.position.y=2.0;g.add(bar);                 // slide-under bar height
+    g.add(blob(1.5));return g}
+  function getObs(k){const pool=k==='low'?obsLowPool:obsHighPool;let m=pool.find(o=>!o.visible);if(!m){m=(k==='low'?gurney:cart)(obsWard?obsWard.accent:0x38bdf8);pool.push(m);obsG.add(m)}m.visible=true;return m}
+  function rebuildObs(){obsLowPool=[];obsHighPool=[];clearGroup(obsG)}
+  // ---- nurse (skinnable) --------------------------------------------------
+  let PLY=null,PLY_SKIN=null;
+  function buildNurse(skin){clearGroup(playerG);PLY={legs:[],arms:[]};PLY_SKIN=skin.id;
+    const scrub=mat(parseInt(skin.top.slice(1),16),{roughness:.55}),scrubD=mat(parseInt(skin.dark.slice(1),16),{roughness:.6}),accent=emat(parseInt(skin.accent.slice(1),16),.5),skinC=mat(0xf6c89a,{roughness:.8}),hair=mat(parseInt(skin.hair.slice(1),16),{roughness:.9}),shoe=mat(0xf8fafc,{roughness:.5});
+    const put=(geo,material,x,y,z,parent)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);(parent||playerG).add(m);return m};
+    playerG.add(blob(1.9));
+    const torso=put(trk(new THREE.CylinderGeometry(.33,.42,.98,16)),scrub,0,1.08,0);torso.scale.z=.72;
+    put(geoBox(.78,.3,.58),scrubD,0,1.44,0);                               // shoulder yoke
+    put(geoBox(.2,.12,.6),accent,0,1.0,0);                                 // glowing ID lanyard accent
+    const head=put(trk(new THREE.SphereGeometry(.27,18,14)),skinC,0,1.84,0);
+    const hr=put(trk(new THREE.SphereGeometry(.29,18,12)),hair,0,1.9,-.03);hr.scale.y=.72;
+    const cap=put(trk(new THREE.SphereGeometry(.3,18,10,0,Math.PI*2,0,Math.PI/2)),scrubD,0,1.92,0);          // surgical cap
+    const pony=put(trk(new THREE.CylinderGeometry(.08,.04,.55,8)),hair,0,1.8,-.28);pony.rotation.x=-.5;PLY.pony=pony;
+    [-1,1].forEach(k=>{const leg=new THREE.Group();leg.position.set(k*.16,.64,0);playerG.add(leg);put(trk(new THREE.CylinderGeometry(.14,.11,.64,10)),scrubD,0,-.32,0,leg);put(geoBox(.19,.11,.36),shoe,0,-.62,.08,leg);PLY.legs.push(leg)});
+    [-1,1].forEach(k=>{const arm=new THREE.Group();arm.position.set(k*.44,1.32,0);playerG.add(arm);put(trk(new THREE.CylinderGeometry(.09,.08,.62,10)),scrub,0,-.31,0,arm);put(trk(new THREE.SphereGeometry(.09,10,8)),skinC,0,-.62,0,arm);PLY.arms.push(arm)});
+  }
+  // ---- ward scenery (constant geometry; dressing recolored by chapter) ----
+  const SEG=6,NSEG=12;const segs=[];let wallMats=[],accentMats=[],signMeshes=[],lightMats=[];
+  function buildWard(){clearGroup(decor);segs.length=0;wallMats=[];accentMats=[];signMeshes=[];lightMats=[];
+    for(let i=0;i<NSEG;i++){const s=new THREE.Group();s.position.z=-i*SEG;decor.add(s);segs.push(s);
+      const wm=mat(0x1e293b,{roughness:.85});wallMats.push(wm);const am=emat(0x38bdf8,.8);accentMats.push(am);const lm=emat(0xffffff,1.6);lightMats.push(lm);
+      [-1,1].forEach(side=>{
+        const wall=new THREE.Mesh(geoBox(.25,3.8,SEG),wm);wall.position.set(side*(LANEW*1.5+.18),1.9,-SEG/2);s.add(wall);
+        const strip=new THREE.Mesh(geoBox(.06,.12,SEG*.92),am);strip.position.set(side*(LANEW*1.5+.05),1.5,-SEG/2);s.add(strip);   // neon wall strip
+        const door=new THREE.Mesh(geoBox(.06,2.1,1.5),mat(0x0f172a,{roughness:.3,metalness:.3}));door.position.set(side*(LANEW*1.5+.04),1.15,-SEG/2);s.add(door);
+        const win=new THREE.Mesh(geoBox(.04,.7,1.0),am);win.position.set(side*(LANEW*1.5-.02),1.7,-SEG/2);s.add(win);
+        // bedside monitor (lit)
+        const mon=new THREE.Mesh(geoBox(.05,.5,.7),emat(0x22d3ee,.7));mon.position.set(side*(LANEW*1.5-.06),2.1,-SEG/2+1.4);s.add(mon);
+      });
+      const ceil=new THREE.Mesh(geoBox(LANEW*3+.6,.16,SEG),mat(0x0b1220,{roughness:.9}));ceil.position.set(0,3.85,-SEG/2);s.add(ceil);
+      const light=new THREE.Mesh(geoBox(1.3,.08,.55),lm);light.position.set(0,3.72,-SEG/2);s.add(light);
+      const halo=glowSprite(0xbfdbfe,2.2);halo.position.set(0,3.5,-SEG/2);halo.material.opacity=.35;s.add(halo);
+      // hanging ward sign (chapter name) via canvas texture
+      const signTex=signCanvas('MED-SURG');const sm=new THREE.Mesh(geoBox(1.9,.6,.08),trk(new THREE.MeshBasicMaterial({map:signTex})));sm.position.set(0,3.0,-SEG/2);s.add(sm);sm.userData.tex=signTex;signMeshes.push(sm);
+    }
+  }
+  function signCanvas(text){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,512,160);x.strokeStyle='#38bdf8';x.lineWidth=8;x.strokeRect(10,10,492,140);x.fillStyle='#e0f2fe';x.font='800 72px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,86);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return trk(t)}
+  function applyWard(w){const wall=new THREE.Color(w.wall),acc=new THREE.Color(w.accent),glow=new THREE.Color(w.glow);
+    wallMats.forEach(m=>m.color.copy(wall));accentMats.forEach(m=>{m.color.copy(acc);m.emissive.copy(acc)});
+    divMat.color.copy(acc);divMat.emissive.copy(acc);railMat.color.copy(acc);railMat.emissive.copy(acc);
+    for(const sm of signMeshes){const nc=document.createElement('canvas');nc.width=512;nc.height=160;const x=nc.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,512,160);x.strokeStyle='#'+acc.getHexString();x.lineWidth=8;x.strokeRect(10,10,492,140);x.fillStyle='#e0f2fe';x.font='800 60px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(w.sign,256,86);if(sm.userData.tex)sm.userData.tex.image=nc,sm.userData.tex.needsUpdate=true}
+    scene.fog.color.copy(wall).multiplyScalar(.5);renderer.setClearColor(wall.clone().multiplyScalar(.35).getHex(),1);
+    obsWard=w;rebuildObs()}
+  // ---- fx particles + confetti -------------------------------------------
+  const fxPool=[];let fxActive=0;
+  function fxSprite(){let m=fxPool.find(o=>!o.visible);if(!m){m=new THREE.Mesh(trk(new THREE.PlaneGeometry(.16,.16)),trk(new THREE.MeshBasicMaterial({map:GLOW,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));fxPool.push(m);fxG.add(m)}return m}
+  function burst3d(x,y,z,hex,n){if(runRM())return;const col=new THREE.Color(hex);for(let i=0;i<n;i++){const m=fxSprite();m.visible=true;m.material.color.copy(col);m.material.opacity=1;m.position.set(x,y,z);const a=Math.random()*Math.PI*2,el=Math.random()*Math.PI,sp=2.5+Math.random()*4.5;m.userData.v=new THREE.Vector3(Math.cos(a)*Math.sin(el)*sp,Math.abs(Math.cos(el))*sp+2.5,Math.sin(a)*Math.sin(el)*sp);m.userData.life=1;m.userData.spin=Math.random()*6}fxActive=1}
+  // ---- combo speed trails behind the nurse (intensity scales with the tier) ----
+  const trails=[];for(let i=0;i<2;i++){const t=glowSprite(0x38bdf8,1.2);t.material.opacity=0;t.position.set((i?.5:-.5)*LANEW,1,1.2);trailG.add(t);trails.push(t)}
+  // ---- state --------------------------------------------------------------
+  let W=300,H=300,camX=0,camShake=0,lastGate=null,gateRes=null,curWard=null,partyHue=0;
+  function setSize(w,h){W=w;H=h;renderer.setPixelRatio(Math.min(w<600?1.75:2,window.devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix()}
+  function ensureWard(ch){const w=runWard(ch);if(w!==curWard){curWard=w;applyWard(w)}}
+  function updateGate(R){const g=R.gate;if(!g){gateG.visible=false;lastGate=null;return}
+    if(g!==lastGate){lastGate=g;gateRes=null;
+      for(let l=0;l<3;l++){const tex=panelTexture('ABC'[l],runTxt(g.opts[l]),l);const pm=gatePanel[l];if(pm.material.map)pm.material.map.dispose();pm.material.map=tex;pm.material.needsUpdate=true;pm.visible=true;gateBadge[l].visible=false;
+        const base=new THREE.Color(RUN_LANE_HEX[l]);gateArch[l].traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o!==gatePanel[l]&&o!==gateBadge[l]&&!o.material.map){o.material.color.copy(base);o.material.emissive.copy(base)}});
+        gateField[l].material.color.copy(base);gateField[l].material.opacity=.16;gateHalo[l].material.color.copy(base);gateHalo[l].material.opacity=.5}}
+    if(g.res&&gateRes!==g.res){gateRes=g.res;const green=new THREE.Color(0x10b981),red=new THREE.Color(0xef4444);
+      for(let l=0;l<3;l++){let c=null,sym=null;if(l===g.pick)c=g.res==='ok'?green:red,sym=g.res==='ok'?'✓':'✗';else if(l===g.ok&&g.res==='bad')c=green,sym='✓';
+        if(c){gateArch[l].traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o!==gatePanel[l]&&o!==gateBadge[l]&&!o.material.map){o.material.color.copy(c);o.material.emissive.copy(c)}});gateField[l].material.color.copy(c);gateField[l].material.opacity=.34;gateHalo[l].material.color.copy(c);gateHalo[l].material.opacity=.8;
+          const b=gateBadge[l];if(b.material.map)b.material.map.dispose();b.material.map=markTexture(sym,'#'+c.getHexString());b.material.needsUpdate=true;b.visible=true;gatePanel[l].visible=false;
+          if(l===g.pick)burst3d((l-1)*LANEW,2.4,gateG.position.z,g.res==='ok'?0x34d399:0xf87171,g.res==='ok'?26:16)}
+        else{gateField[l].material.opacity=.06;gateHalo[l].material.opacity=.15}}}
+  }
+  let _last=0;
+  function dtNow(){const n=performance.now();const d=_last?(n-_last)/1000:1/60;_last=n;return Math.max(0,Math.min(.06,d))}
+  const api={ready:false,theme:null,
+    attach(){const st=stageEl();if(!st)return;const c2=st.querySelector('#runcv');if(cv.parentNode!==st){if(c2&&c2.nextSibling)st.insertBefore(cv,c2.nextSibling);else st.appendChild(cv)}cv.style.display='block'},
+    resize(w,h){if(w>0&&h>0)setSize(w,h)},
+    setTheme(th){this.theme=th;if(!segs.length)buildWard();const sk=runSkin();if(PLY_SKIN!==sk.id)buildNurse(sk);
+      const neon={hall:0x6366f1,body:0xec4899,city:0xf59e0b}[th]||0x6366f1;rimL.color.setHex(neon);rimR.color.setHex(neon);camX=0},
+    reset(R){camX=(R.x-1)*LANEW;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;const sk=R.skin||runSkin();if(PLY_SKIN!==sk.id)buildNurse(sk);if(this.theme!==R.th)this.setTheme(R.th);ensureWard(R.ward)},
+    fx(kind){if(runRM())return;const z=gateG.visible?gateG.position.z:-2;if(kind==='ok')burst3d(0,2.3,z,0x34d399,24);else if(kind==='bad')burst3d(0,2.3,z,0xf87171,16);else burst3d(((PLY?playerG.position.x:0)),1,-1,0xf59e0b,14)},
+    frame(R){const rm=runRM();const dt=dtNow();const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
+      const party=!!(R&&R.party)&&!rm;ensureWard(R.ward);
+      const dist=R.dist||0,px=((R.x!=null?R.x:1)-1)*LANEW,step=R.step||0,tier=runTier(R.streak||0).mult;
+      rimL.intensity=(party?1.6:.8);rimR.intensity=(party?1.6:.8);
+      if(party){partyHue=(partyHue+dt*.4)%1;const hc=add.setHSL(partyHue,.8,.6);rimL.color.copy(hc);rimR.color.copy(add.setHSL((partyHue+.5)%1,.8,.6))}
+      gridTex.offset.y=-dist*.5;
+      const wz=(dist*ZU)%SEG;for(let i=0;i<segs.length;i++)segs[i].position.z=-((i*SEG)-wz);
+      // light strobe in party mode
+      if(party)lightMats.forEach((m,i)=>m.emissiveIntensity=1.2+Math.sin(R.t*14+i)*.9);else lightMats.forEach(m=>m.emissiveIntensity=1.6);
+      // ambient confetti (party only)
+      if(party){for(const m of amg.children){m.position.y-=dt*(1.5+m.userData.sp);m.position.z+=dt*4;m.rotation.z+=dt*4;if(m.position.y<0){m.position.y=4+Math.random()*2;m.position.x=(Math.random()*2-1)*LANEW*1.4;m.position.z=-Math.random()*40}}amg.visible=true}
+      else amg.visible=false;
+      // nurse animation
+      const jumpY=(R.y||0)*JUMPU,slide=(R.slide||0)>0;playerG.position.set(px,jumpY,0);
+      const lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.12));playerG.rotation.z=-lean;playerG.rotation.y=lean*.4;
+      const sw=R.y>0?0:Math.sin(step*1.3);if(PLY){PLY.legs[0].rotation.x=R.y>0?.6:sw*.8;PLY.legs[1].rotation.x=R.y>0?-.6:-sw*.8;PLY.arms[0].rotation.x=-sw*.7;PLY.arms[1].rotation.x=sw*.7;if(PLY.pony)PLY.pony.rotation.x=-.5+(rm?0:Math.sin(step*1.3)*.3)}
+      playerG.position.y+=(rm||R.y>0?0:Math.abs(Math.sin(step*1.3))*.08);playerG.scale.set(1,slide?.55:1,1);playerG.rotation.x=slide?.5:0;
+      // combo trails
+      const trailOp=rm?0:Math.max(0,Math.min(.8,(tier-1)*.28))+(R.phase==='approach'?.08:0);trails.forEach((t,i)=>{t.material.opacity=trailOp;t.position.x=px+(i?.4:-.4);t.scale.setScalar(1+(tier-1)*.3);if(party)t.material.color.copy(add.setHSL((partyHue+i*.2)%1,.9,.6))});trailG.visible=trailOp>0;
+      // gate
+      updateGate(R);if(R.gate){gateG.visible=true;gateG.position.z=-(R.gate.z)*ZU;
+        for(let l=0;l<3;l++){const here=Math.round(R.x)===l&&(R.phase==='approach'||R.phase==='read');if(!R.gate.res){const puls=rm?0:Math.sin(R.t*5+l)*.04;gateField[l].material.opacity=(here?.36:.16)+puls;gateHalo[l].material.opacity=(here?.8:.5)+(party?Math.abs(puls)*4:0)}
+          if(gatePanel[l].visible){const wp=gatePanel[l].getWorldPosition(new THREE.Vector3());gatePanel[l].lookAt(camera.position.x,wp.y,camera.position.z)}}}
+      else gateG.visible=false;
+      // obstacles
+      for(const m of obsLowPool)m.visible=false;for(const m of obsHighPool)m.visible=false;
+      for(const o of (R.objs||[])){if(o.z<=.1||o.z>42)continue;const m=getObs(o.k);m.position.set((o.lane-1)*LANEW,0,-(o.z)*ZU)}
+      // fx
+      if(fxActive){let any=false;for(const m of fxPool){if(!m.visible)continue;const v=m.userData.v;m.position.addScaledVector(v,dt);v.y-=9*dt;m.userData.life-=dt*1.35;if(m.userData.life<=0){m.visible=false;continue}any=true;m.material.opacity=Math.max(0,m.userData.life);m.scale.setScalar(.5+m.userData.life*.8);m.lookAt(camera.position)}fxActive=any?1:0}
+      // camera follow + shake
+      camX+=(px*.5-camX)*Math.min(1,dt*7);camShake=Math.max(camShake,R.shake||0);camShake=Math.max(0,camShake-dt*2.5);
+      let sx=0,sy=0;if(camShake>.001&&!rm){sx=(Math.random()-.5)*.3*camShake;sy=(Math.random()-.5)*.3*camShake}
+      camera.position.set(camX+sx,3.05+sy+jumpY*.25,5.4);camera.lookAt(px*.3,1.1,-9);
+      renderer.render(scene,camera)},
+    dispose(){try{for(const o of DISPOSE){o.dispose&&o.dispose()}renderer.dispose();cv.remove()}catch(e){}}
+  };
+  // confetti pool (built once; shown only in party)
+  for(let i=0;i<28;i++){const m=new THREE.Mesh(trk(new THREE.PlaneGeometry(.14,.1)),trk(new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(Math.random(),.9,.6),side:THREE.DoubleSide})));m.position.set((Math.random()*2-1)*LANEW*1.4,Math.random()*4,-Math.random()*40);m.rotation.z=Math.random()*6;m.userData.sp=Math.random()*2;amg.add(m)}amg.visible=false;
+  return api;
+}
 
 /* Spin wheel pool — Ch 21. */
 SW.push(
@@ -8172,6 +8292,280 @@ void main(){
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);
   return {hueAt}})();
 
+/* ---------- Burn Simulator (#burnsim) ----------
+   Lia 12/2 critical: "there should be a burn simulator for this as well." Teaches Parkland + rule of nines by DOING, not quizzing:
+   tap body regions on a rule-of-nines diagram → running %TBSA → enter weight + time of burn + prehospital fluid → the math is laid
+   out step by step with substituted numbers, not just a final answer. Peds toggle swaps to peds rule-of-nines % and 1 mL/kg/hr UO
+   target; weights <30 kg also use the child target. Beginner scaffolding shows every formula; Advanced hides them.
+   "Try a case" loads 5 built-in cases (incl. a delayed-arrival case with prehospital fluid) and compares the user's answer to the
+   correct one with a worked solution. UO feedback: too low → increase rate / on target / too high → consider titrating down.
+   ADR: tap-to-toggle SVG regions (not drag), because ADHD + reduced-motion users; each region is a <button> for keyboard a11y.
+   State in BSIM (closure); persists tap pattern + last inputs to localStorage via store.set('burnsim',…). */
+const BSIM=(()=>{
+  // Adult rule of nines: each region has its chart % (slide S107).
+  // Peds (infant <1 yr) differences: head 18, each leg 13.5 (anterior 6.75 + posterior 6.75 ≈ 7 rounded).
+  // For simplicity the simulator switches the per-region values rather than redrawing the diagram.
+  const ADULT={hA:4.5,hP:4.5,ch:9,ab:9,ub:9,lb:9,raA:4.5,raP:4.5,laA:4.5,laP:4.5,rlA:9,rlP:9,llA:9,llP:9,pe:1};
+  const PEDS ={hA:9,  hP:9,  ch:9,ab:9,ub:9,lb:9,raA:4.5,raP:4.5,laA:4.5,laP:4.5,rlA:6.75,rlP:6.75,llA:6.75,llP:6.75,pe:1};
+  // Region labels for aria + readout.
+  const LAB={hA:'Face & front of head',hP:'Back of head',ch:'Chest',ab:'Abdomen',ub:'Upper back',lb:'Lower back',
+    raA:'Front of right arm',raP:'Back of right arm',laA:'Front of left arm',laP:'Back of left arm',
+    rlA:'Front of right leg',rlP:'Back of right leg',llA:'Front of left leg',llP:'Back of left leg',pe:'Genitalia & perineum'};
+  // Depth options — only partial-thickness and deeper count toward Parkland TBSA.
+  const DEPTHS=[['sup','Superficial (1st · sunburn)',false,'#FBBF24'],
+    ['spart','Superficial partial (2nd · blisters)',true,'#F59E0B'],
+    ['dpart','Deep partial (2nd · dry eschar)',true,'#DC2626'],
+    ['full','Full thickness (3rd · leathery)',true,'#7F1D1D']];
+  const DEPTH_IDX={sup:0,spart:1,dpart:2,full:3};
+  // Default state.
+  const DEF={peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
+  let S=Object.assign({},DEF,store.get('burnsim',{})||{});
+  // Normalize loaded state so bad storage doesn't break.
+  if(!S.sel||typeof S.sel!=='object')S.sel={};
+  if(!DEPTHS.find(d=>d[0]===S.depth))S.depth='spart';
+  const save=()=>store.set('burnsim',S);
+  const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+  const slots=()=>S.peds?PEDS:ADULT;
+  // Running %TBSA — only counts regions whose chosen depth is partial-thickness or deeper.
+  function tbsa(){let t=0;const sl=slots();for(const k in S.sel){const d=S.sel[k];if(!d||!DEPTHS.find(x=>x[0]===d)[2])continue;t+=sl[k]||0}return Math.round(t*10)/10}
+  function countedCount(){let n=0,sup=0;for(const k in S.sel){const d=S.sel[k];if(!d)continue;if(DEPTHS.find(x=>x[0]===d)[2])n++;else sup++}return{n,sup}}
+  // Child-target rule: user toggle OR weight <30 kg.
+  function pedsTarget(){return S.peds||(S.wkg>0&&S.wkg<30)}
+  function uoTarget(){return pedsTarget()?1:0.5}
+  function uoRate(){return +(S.wkg*uoTarget()).toFixed(1)}
+  // Time arithmetic. burnMin = minutes AGO the burn happened; cap at 8 hr for the simulator.
+  function elapsed(){return Math.max(0,Math.min(8*60,S.burnMin))}
+  function hrsLeft(){return Math.max(0.25,8-elapsed()/60)}
+  // Parkland math.
+  function park(){const T=tbsa(),kg=S.wkg,eh=elapsed()/60,left=hrsLeft(),ph=S.prehosp||0;
+    const total=4*kg*T;const half=total/2;const firstDue=Math.max(0,half-ph);const rate1=left>0?firstDue/left:0;const rate2=half/16;
+    return {T,kg,eh,left,ph,total,half,firstDue,rate1,rate2}}
+  function uoFB(){if(S.uo==null||!S.wkg)return null;const tgt=uoRate();const u=+S.uo;
+    const low=tgt*0.8,hi=tgt*1.3;
+    if(u<low)return {k:'low',msg:`Urine output ${fmt(u)} mL/hr is BELOW the target (${fmt(tgt)} mL/hr).`,
+      fix:`Hypovolemia: titrate the LR rate UP, then recheck in 1 hr.`,cls:'warn'};
+    if(u>hi)return {k:'hi',msg:`Urine output ${fmt(u)} mL/hr is ABOVE the target (${fmt(tgt)} mL/hr).`,
+      fix:`Over-resuscitation risk (edema, overload). Consider titrating the LR rate DOWN, then recheck.`,cls:'warn'};
+    return {k:'ok',msg:`Urine output ${fmt(u)} mL/hr is ON TARGET (${fmt(tgt)} mL/hr).`,
+      fix:`Keep the current rate. Trend HR, BP, LOC with it; urine output drives the next titration.`,cls:'ok'};}
+
+  // Body regions — split anterior view into two half-bodies so the student can pick FRONT and BACK independently.
+  // Coordinates picked for a 440x300 viewBox. Each entry: [key, cx/cy/rx/ry (ellipse), pathData? use ellipse for simplicity].
+  // We use circle + rects to keep it simple and legible. Front body is the LEFT half; back body is the RIGHT half, mirrored labels.
+  const FRONT=[
+    ['hA',{el:[80,34,22,22]}],['ch',{rc:[54,60,52,38]}],['ab',{rc:[54,100,52,38]}],
+    ['raA',{rc:[22,62,24,76]}],['laA',{rc:[114,62,24,76]}],
+    ['rlA',{rc:[54,142,24,110]}],['llA',{rc:[82,142,24,110]}],
+    ['pe',{rc:[72,138,16,8]}]];
+  const BACK=[
+    ['hP',{el:[360,34,22,22]}],['ub',{rc:[334,60,52,38]}],['lb',{rc:[334,100,52,38]}],
+    ['raP',{rc:[302,62,24,76]}],['laP',{rc:[394,62,24,76]}],
+    ['rlP',{rc:[334,142,24,110]}],['llP',{rc:[362,142,24,110]}]];
+
+  function colorFor(k){const d=S.sel[k];if(!d)return'';const row=DEPTHS.find(x=>x[0]===d);return row?row[3]:''}
+  function alphaFor(k){const d=S.sel[k];return d?'0.85':'0.12'}
+  function regionSVG(k,geom){const fill=colorFor(k);const sel=!!S.sel[k];
+    const ariaLabel=`${LAB[k]} — ${slots()[k]}%${sel?` · marked ${DEPTHS.find(x=>x[0]===S.sel[k])[1]}`:' · tap to burn'}`;
+    const common=`class="bsim-zone${sel?' bsim-on':''}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${esc(ariaLabel)}" data-k="${k}" style="fill:${fill||'var(--surface3)'};fill-opacity:${alphaFor(k)}"`;
+    if(geom.el){const[cx,cy,rx,ry]=geom.el;return `<ellipse cx=${cx} cy=${cy} rx=${rx} ry=${ry} ${common}/>`}
+    const[x,y,w,h]=geom.rc;return `<rect x=${x} y=${y} width=${w} height=${h} rx=5 ${common}/>`;
+  }
+  function pctLabel(k,geom){const p=slots()[k];const cx=geom.el?geom.el[0]:geom.rc[0]+geom.rc[2]/2;const cy=geom.el?geom.el[1]:geom.rc[1]+geom.rc[3]/2;
+    return `<text class=bsim-pct x=${cx} y=${cy+3} aria-hidden=true>${p}%</text>`}
+  function bodySVG(){
+    const t=`<text class=bsim-ttl x=80 y=16 aria-hidden=true>FRONT</text><text class=bsim-ttl x=360 y=16 aria-hidden=true>BACK</text>`;
+    const front=FRONT.map(([k,g])=>regionSVG(k,g)+pctLabel(k,g)).join('');
+    const back=BACK.map(([k,g])=>regionSVG(k,g)+pctLabel(k,g)).join('');
+    return `<svg viewBox="0 0 440 300" class=bsim-body aria-label="Rule of nines body diagram" role=img>${t}${front}${back}</svg>`}
+
+  // -------- Cases (built-in). Delivered by "Try a case" button. --------
+  const CASES=[
+    {id:'c1',title:'80 kg · 40% TBSA · straight-in',brief:'Adult 80 kg with partial- and full-thickness burns totaling 40% TBSA. Burned 30 min ago. No prehospital fluid.',
+      set:{peds:false,wkg:80,wlb:false,burnMin:30,prehosp:0,sel:{ch:'dpart',ab:'dpart',raA:'spart',laA:'spart',rlA:'spart',llA:'spart',ub:'dpart'},depth:'spart'},
+      tbsa:40,note:'Classic board scenario. Count only the partial- and deeper burns.'},
+    {id:'c2',title:'65 kg · 25% TBSA · 1 hr out',brief:'Adult 65 kg, 25% TBSA partial-thickness, burned 1 hr ago, arrives now. No prehospital fluid.',
+      set:{peds:false,wkg:65,wlb:false,burnMin:60,prehosp:0,sel:{ch:'spart',ab:'spart',raA:'spart',ub:'dpart'},depth:'spart'},
+      tbsa:25,note:'Subtract elapsed hr from the first-8-hr window.'},
+    {id:'c3',title:'90 kg · 32% TBSA · with prehospital fluid',brief:'Adult 90 kg, 32% TBSA, burned 2 hr ago, EMS already infused 1,500 mL LR before arrival.',
+      set:{peds:false,wkg:90,wlb:false,burnMin:120,prehosp:1500,sel:{ch:'dpart',ab:'dpart',raA:'dpart',laA:'dpart',rlA:'spart'},depth:'dpart'},
+      tbsa:32,note:'Subtract prehospital 1,500 mL from the first-8-hr half before dividing by hours remaining.'},
+    {id:'c4',title:'Child 20 kg · 15% TBSA',brief:'Child 20 kg, 15% TBSA (peds chart; weight is <30 kg so UO target is 1 mL/kg/hr). Burned 20 min ago. No prehospital fluid.',
+      set:{peds:true,wkg:20,wlb:false,burnMin:20,prehosp:0,sel:{ab:'spart',ch:'spart'},depth:'spart'},
+      tbsa:18,note:'Peds flip: head counts 18%, each leg 13.5%. Target urine output = 1 mL/kg/hr (= 20 mL/hr).'},
+    {id:'c5',title:'70 kg · 50% TBSA · DELAYED (late arrival, prehospital fluid)',brief:'Adult 70 kg, 50% TBSA, burned 4 hr ago, EMS infused 2,000 mL LR before arrival. Only 4 hr remain in the first window.',
+      set:{peds:false,wkg:70,wlb:false,burnMin:240,prehosp:2000,sel:{ch:'full',ab:'full',raA:'dpart',laA:'dpart',rlA:'dpart',llA:'dpart',ub:'full'},depth:'dpart'},
+      tbsa:50,note:'Late-arrival trap: do NOT divide by 8. Divide (half − prehospital) by HOURS LEFT (= 4 hr).'}
+  ];
+  function loadCase(id){const c=CASES.find(x=>x.id===id);if(!c)return;S=Object.assign({},DEF,c.set,{level:S.level,caseId:id,uo:null});save();route()}
+
+  // -------- Views --------
+  function header(){const sum=countedCount();const t=tbsa();
+    return `<div class=bsim-head>
+      <div class=bsim-htitle><span class="pill c21">Ch 21 · Burn Simulator</span><h1>🔥 Burn simulator — tap · weigh · time · math</h1>
+        <p>Learn Parkland by doing. Tap body regions → pick depth → enter weight + time + prehospital fluid. The math appears step by step, with the numbers substituted — not just a final answer.</p></div>
+      <div class=bsim-live aria-live=polite>
+        <div class=bsim-lv><em id=bsim_tb>${fmt(t)}</em><small>%TBSA (counted)</small></div>
+        <div class=bsim-lv><em>${sum.n}</em><small>partial+ regions</small></div>
+        ${sum.sup?`<div class=bsim-lv warn><em>${sum.sup}</em><small>superficial<br>(NOT counted)</small></div>`:''}
+      </div>
+    </div>`}
+
+  function controls(){
+    const showForm=S.level==='beg';
+    return `<div class=bsim-ctrls>
+      <label class=bsim-tog><input type=checkbox id=bsim_peds ${S.peds?'checked':''} onchange="BSIM.setPeds(this.checked)"><span></span><b>Peds chart</b><small>(head 18, each leg 13.5; UO 1 mL/kg/hr)</small></label>
+      <label class=bsim-tog><input type=checkbox id=bsim_adv ${S.level==='adv'?'checked':''} onchange="BSIM.setLevel(this.checked?'adv':'beg')"><span></span><b>Advanced</b><small>(hide formulas · harder)</small></label>
+      <button class="btn" onclick="BSIM.reset()" title="Clear tapped regions and inputs">↺ Reset</button>
+      <button class="btn primary" onclick="BSIM.caseMenu()">🩺 Try a case</button>
+    </div>`}
+
+  function depthLegend(){
+    return `<div class=bsim-depth role=radiogroup aria-label="Burn depth for next tap">
+      <b>Next tap marks:</b>
+      ${DEPTHS.map(([k,l,counted,c])=>`<label class="bsim-dp${S.depth===k?' on':''}" style="--dc:${c}"><input type=radio name=bsim_depth value="${k}" ${S.depth===k?'checked':''} onchange="BSIM.setDepth('${k}')"><span class=bsim-sw></span><em>${esc(l)}</em>${counted?'<i class=ok>counted</i>':'<i class=warn>NOT counted</i>'}</label>`).join('')}
+    </div>`}
+
+  function regionsList(){const k=Object.keys(S.sel);if(!k.length)return '<p class=bsim-empty>No regions marked yet. Tap a body region to start, or tap <b>🩺 Try a case</b>.</p>';
+    const sl=slots();
+    return `<ul class=bsim-list>${k.map(key=>{const d=S.sel[key];const row=DEPTHS.find(x=>x[0]===d);const counted=row[2];
+      return `<li class="bsim-li${counted?'':' sup'}"><b>${esc(LAB[key])}</b><span>${sl[key]}% · ${esc(row[1])}${counted?'':' <i>(not counted)</i>'}</span>
+        <button class="bsim-clr" onclick="BSIM.clear('${key}')" aria-label="Clear ${esc(LAB[key])}">✕</button></li>`}).join('')}</ul>`}
+
+  function inputs(){
+    const kg=S.wkg;const lb=Math.round(kg*2.2);
+    return `<div class=bsim-ins>
+      <label class=bsim-in><span>Weight</span>
+        <span class=bsim-ig><input id=bsim_w type=number step=0.1 min=1 value="${kg}" oninput="BSIM.setWkg(this.value)" aria-label="Weight in kilograms"><em>kg</em></span>
+        <small>${kg} kg ≈ ${lb} lb${pedsTarget()?' · <b class=warn>child-target UO</b>':''}</small>
+      </label>
+      <label class=bsim-in><span>Time since burn</span>
+        <span class=bsim-ig><input id=bsim_t type=number step=5 min=0 max=480 value="${S.burnMin}" oninput="BSIM.setBurnMin(this.value)" aria-label="Minutes since the burn"><em>min</em></span>
+        <small>${(S.burnMin/60).toFixed(2)} hr ago · <b>${hrsLeft().toFixed(2)} hr</b> left in first window</small>
+        <div class=bsim-chips>
+          <button class=bsim-chip onclick="BSIM.setBurnMin(0)">Now</button>
+          <button class=bsim-chip onclick="BSIM.setBurnMin(30)">30 min</button>
+          <button class=bsim-chip onclick="BSIM.setBurnMin(60)">1 hr</button>
+          <button class=bsim-chip onclick="BSIM.setBurnMin(120)">2 hr</button>
+          <button class=bsim-chip onclick="BSIM.setBurnMin(240)">4 hr</button>
+        </div>
+      </label>
+      <label class=bsim-in><span>Prehospital fluid already given</span>
+        <span class=bsim-ig><input id=bsim_ph type=number step=50 min=0 value="${S.prehosp}" oninput="BSIM.setPrehosp(this.value)" aria-label="Prehospital fluid in mL"><em>mL LR</em></span>
+        <small>Subtracted from the first-8-hr half</small>
+      </label>
+    </div>`}
+
+  // Step-by-step math with substituted numbers, not just answers.
+  function mathOut(){
+    const p=park();const adv=S.level==='adv';
+    if(!p.kg||p.T<=0)return '<div class=bsim-out bsim-wait><b>Awaiting inputs.</b> Tap burned regions and set a weight to compute Parkland.</div>';
+    const uoT=uoRate();
+    return `<div class=bsim-out>
+      <h3>Parkland math — step by step</h3>
+      <div class=bsim-formula>${adv?'<b>Advanced mode:</b> formulas hidden. Try to work it from the substituted numbers alone.':'<b>Formula:</b> <code>4 mL × kg × %TBSA = 24-hr total LR</code>, then split: HALF in the first 8 hr <u>from the burn</u>, HALF over the next 16 hr. Target UO adult 0.5 mL/kg/hr, child or &lt;30 kg 1 mL/kg/hr.'}</div>
+      <ol class=bsim-math>
+        <li><b>24-hr total LR.</b> <span>4 mL × <b>${p.kg}</b> kg × <b>${fmt(p.T)}</b>% = <b>${fmt(p.total)} mL</b></span></li>
+        <li><b>First-8-hr half.</b> <span>${fmt(p.total)} ÷ 2 = <b>${fmt(p.half)} mL</b></span></li>
+        ${p.ph>0?`<li><b>Subtract prehospital fluid.</b> <span>${fmt(p.half)} − <b>${fmt(p.ph)}</b> mL = <b>${fmt(p.firstDue)} mL</b> still due in the first window</span></li>`:'<li class=bsim-dim><b>Subtract prehospital fluid.</b> <span>0 mL given → no subtraction</span></li>'}
+        <li><b>Hours LEFT in the first window.</b> <span>8 hr − <b>${fmt(p.eh)}</b> hr elapsed = <b>${fmt(p.left)} hr</b> remaining</span></li>
+        <li><b>Current rate.</b> <span>${fmt(p.firstDue)} mL ÷ <b>${fmt(p.left)}</b> hr = <b>${fmt(Math.round(p.rate1))} mL/hr</b> right now</span></li>
+        <li><b>Next-16-hr rate.</b> <span>${fmt(p.half)} ÷ 16 = <b>${fmt(Math.round(p.rate2))} mL/hr</b></span></li>
+        <li><b>Urine output target.</b> <span>${pedsTarget()?'1':'0.5'} mL/kg/hr × <b>${p.kg}</b> kg = <b>${fmt(uoT)} mL/hr</b>${pedsTarget()?' <i>(child or &lt;30 kg target)</i>':' <i>(adult target)</i>'}</span></li>
+      </ol>
+      ${p.eh>=7.9?'<div class=bsim-trap><b>Window about to close.</b> With less than 6 min left in the first window, a huge mL/hr rate is unsafe. Clinical teams often re-split the remaining fluid over the acute phase; the formula calculation above assumes the burn is within 8 hr.</div>':''}
+      ${adv?'':`<div class=bsim-trap><b>Timing trap.</b> Dividing by 8 instead of <b>${fmt(p.left)}</b> gives <b>${fmt(Math.round(p.firstDue/8))} mL/hr</b>, which delivers the first half late.</div>`}
+    </div>`}
+
+  function uoPanel(){
+    const p=park();if(!p.kg||p.T<=0)return '';
+    const tgt=uoRate();const fb=uoFB();
+    return `<div class=bsim-uo>
+      <h3>How is the client doing? (urine output feedback)</h3>
+      <label class=bsim-in bsim-uoi><span>Current urine output</span>
+        <span class=bsim-ig><input id=bsim_uo type=number step=1 min=0 value="${S.uo==null?'':S.uo}" oninput="BSIM.setUO(this.value)" aria-label="Current measured urine output in mL per hour"><em>mL/hr</em></span>
+        <small>Target for THIS client = <b>${fmt(tgt)} mL/hr</b> (${pedsTarget()?'1':'0.5'} × ${p.kg})</small>
+      </label>
+      ${fb?`<div class="bsim-fb ${fb.cls}"><b>${fb.k==='low'?'↓':fb.k==='hi'?'↑':'✓'}</b><div><p>${fb.msg}</p><p><b>${fb.fix}</b></p></div></div>`:'<div class=bsim-fb bsim-wait>Enter a measured urine output to see titration guidance.</div>'}
+    </div>`}
+
+  function caseCheck(){
+    if(!S.caseId)return '';
+    const c=CASES.find(x=>x.id===S.caseId);if(!c)return '';
+    const p=park();const T=tbsa();const okTbsa=Math.abs(T-c.tbsa)<=0.5;
+    return `<div class="bsim-case ${okTbsa?'ok':'warn'}">
+      <b>Case loaded: ${esc(c.title)}</b>
+      <p>${esc(c.brief)}</p>
+      <p><b>Expected %TBSA:</b> ${fmt(c.tbsa)}% · <b>Your tapped %TBSA:</b> ${fmt(T)}% ${okTbsa?'✓':'(check which regions you included)'}</p>
+      <p><b>Expected Parkland:</b> 4 × ${c.set.wkg} × ${fmt(c.tbsa)} = <b>${fmt(4*c.set.wkg*c.tbsa)} mL</b> over 24 hr; first-8-hr half = <b>${fmt(2*c.set.wkg*c.tbsa)} mL</b>${c.set.prehosp?` − ${fmt(c.set.prehosp)} prehospital = <b>${fmt(2*c.set.wkg*c.tbsa-c.set.prehosp)} mL</b> owed; ÷ <b>${fmt(Math.max(0.25,8-c.set.burnMin/60))} hr</b> left = <b>${fmt(Math.round((2*c.set.wkg*c.tbsa-c.set.prehosp)/Math.max(0.25,8-c.set.burnMin/60)))} mL/hr</b>`:`; ÷ <b>${fmt(Math.max(0.25,8-c.set.burnMin/60))} hr</b> left = <b>${fmt(Math.round(2*c.set.wkg*c.tbsa/Math.max(0.25,8-c.set.burnMin/60)))} mL/hr</b>`} now.</p>
+      <p class=bsim-note><b>Teaching point:</b> ${esc(c.note)}</p>
+      <button class=btn onclick="BSIM.clearCase()">Clear case & keep my values</button>
+    </div>`}
+
+  function view(){
+    return `${header()}
+      ${controls()}
+      <div class=bsim-grid>
+        <div class=card>
+          <h3>1. Mark burned regions on the body</h3>
+          ${depthLegend()}
+          ${bodySVG()}
+          <div class=bsim-key><span>Tap a region (or press Enter when focused) to apply the chosen depth. Tap again to clear.</span></div>
+          ${regionsList()}
+        </div>
+        <div class=card>
+          <h3>2. Enter weight, time of burn, prehospital fluid</h3>
+          ${inputs()}
+          <h3>3. Parkland math + urine output target</h3>
+          ${mathOut()}
+          ${uoPanel()}
+          ${caseCheck()}
+        </div>
+      </div>`}
+
+  // -------- Event wiring (after render) --------
+  function after(){
+    // Click/keyboard on SVG regions.
+    const svg=document.querySelector('.bsim-body');
+    if(svg){const handle=(e,k)=>{e.preventDefault();toggleRegion(k)};
+      svg.querySelectorAll('.bsim-zone').forEach(el=>{
+        const k=el.dataset.k;
+        el.addEventListener('click',e=>handle(e,k));
+        el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')handle(e,k)});
+      });
+    }
+  }
+
+  // -------- Mutators --------
+  function toggleRegion(k){if(!LAB[k])return;if(S.sel[k])delete S.sel[k];else S.sel[k]=S.depth;save();if(typeof Gx!=='undefined')Gx.award(1,1,null);route()}
+  function clearRegion(k){delete S.sel[k];save();route()}
+  function reset(){S=Object.assign({},DEF,{level:S.level,peds:S.peds});save();route()}
+  function setPeds(v){S.peds=!!v;save();route()}
+  function setLevel(v){S.level=v==='adv'?'adv':'beg';save();route()}
+  function setDepth(v){if(!DEPTH_IDX.hasOwnProperty(v))return;S.depth=v;save();
+    const el=document.querySelector('.bsim-depth');if(el)el.outerHTML=depthLegend();after()}
+  function setWkg(v){const n=parseFloat(v);if(isNaN(n)||n<=0)return;S.wkg=n;save();repaintSide()}
+  function setBurnMin(v){const n=Math.max(0,Math.min(480,parseInt(v)||0));S.burnMin=n;save();repaintSide();const el=document.getElementById('bsim_t');if(el)el.value=n}
+  function setPrehosp(v){const n=Math.max(0,parseInt(v)||0);S.prehosp=n;save();repaintSide()}
+  function setUO(v){const n=v===''?null:+v;S.uo=n;save();repaintSide()}
+  function clearCase(){S.caseId=null;save();repaintSide()}
+  // Full re-render but preserve focus on the input the user is typing in.
+  function repaintSide(){const focus=document.activeElement;const id=focus&&focus.id;const pos=focus&&typeof focus.selectionStart==='number'?focus.selectionStart:null;
+    route();if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true});if(pos!=null&&e.setSelectionRange){try{e.setSelectionRange(pos,pos)}catch{}}}}}
+
+  function caseMenu(){const host=document.querySelector('.bsim-case-menu');if(host){host.remove();return}
+    const div=document.createElement('div');div.className='bsim-case-menu';
+    div.innerHTML=`<div class=bsim-case-h><b>Try a case</b><button class=btn onclick="BSIM.caseMenu()">Close</button></div>
+      <div class=bsim-case-grid>${CASES.map(c=>`<button class=bsim-case-card onclick="BSIM.loadCase('${c.id}')"><b>${esc(c.title)}</b><small>${esc(c.brief)}</small></button>`).join('')}</div>`;
+    document.querySelector('.wrap').prepend(div);div.scrollIntoView({behavior:'smooth',block:'start'})}
+
+  return {view,after,toggleRegion,clear:clearRegion,reset,setPeds,setLevel,setDepth,setWkg,setBurnMin,setPrehosp,setUO,caseMenu,loadCase,clearCase,
+    // test hooks
+    _tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES}
+})();
+
+VIEWS.burnsim=()=>BSIM.view();
+VIEWS.burnsim.after=()=>BSIM.after();
+
 /* mod_content.js — optional content source adapter (exam-content-server).
  *
  * Default: OFF. The lab uses its bundled pools (ADR-3) and never touches the
@@ -11227,6 +11621,29 @@ MEDS.filter(c=>c.ch==='51').forEach(c=>XQ.push(...c.basics,...c.hard,...c.hg));
 VIEWS.more=()=>{const sec=[...document.querySelectorAll('nav.rail button[data-v]')].map(b=>({v:b.dataset.v,l:b.title,ic:b.querySelector('svg').outerHTML}));
   return `<div class=sec-h><h2>All sections</h2><p>Every part of the lab.</p></div>
   <div class=moregrid>${sec.map(x=>`<button class=moretile onclick="location.hash='${x.v}'">${x.ic}<span>${esc(x.l)}</span></button>`).join('')}</div>`};
+
+/* ---------- Burn Simulator nav tile (KEEP LIST safe: APPEND only, template.html owned by another agent) ----------
+   Lia 12/2 critical: new interactive Burn Simulator (#burnsim). Template.html is owned by another agent so we inject the rail
+   button at runtime (mod_install.js uses the same pattern). The #more view auto-picks it up because it reads nav.rail buttons
+   by data-v. aria-current gets synced on hash change and on initial load.
+   ADR: insert BEFORE the "Rest" sep so Burn Sim ends the Last-minute / Clinical-judgment flow rather than appearing under Rest.
+   Trade-off: tile appears a microtask after load (route() runs before this). No existing nav item is removed, reordered or renamed. */
+(function(){
+  function addBurnSim(){
+    const rail=document.querySelector('nav.rail');if(!rail||typeof rail.querySelector!=='function')return;
+    if(rail.querySelector('button[data-v=burnsim]'))return;
+    const btn=document.createElement('button');
+    btn.title='Burn simulator';btn.dataset.v='burnsim';btn.setAttribute('onclick',"location.hash='burnsim'");
+    btn.innerHTML=`<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 aria-hidden=true><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-4 2-5-.5 2 .5 3 2 3 0-2-1-4 0-6z"/><path d="M8 20c1 .7 2 1 4 1s3-.3 4-1"/></svg><span>Burn sim</span>`;
+    const seps=rail.querySelectorAll('.sep');const restSep=seps[seps.length-1];
+    if(restSep)rail.insertBefore(btn,restSep);else rail.appendChild(btn);
+    const cur=(location.hash.slice(1)||'home').split('-')[0];
+    btn.setAttribute('aria-current',cur==='burnsim'?'page':'false');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBurnSim);else addBurnSim();
+  // Sync aria-current on hash change (app.js only syncs buttons already in the DOM at route() time, which is fine once we're inserted).
+})();
+
 
 /* Break reminder counts ALL study time (Lia 12/2): visible time in any section except Home/Break accumulates; 25 min → nudge. Visiting #break resets. */
 let STUDY_MS=0,STUDY_T=Date.now();
