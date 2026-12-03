@@ -4084,40 +4084,46 @@ function makeRun3D(THREE){
   let PLY=null,PLY_SKIN=null;
   function buildNurse(skin,accessory){clearGroup(playerG);PLY={legs:[],arms:[]};const acc=accessory||RUN_ACCESSORIES[0];PLY_SKIN=skin.id+'|'+acc.id;
     const accHex=parseInt(skin.accent.slice(1),16);
-    const scrub=mat(parseInt(skin.top.slice(1),16),{roughness:.5,metalness:.08}),scrubD=mat(parseInt(skin.dark.slice(1),16),{roughness:.55}),accent=emat(accHex,.9),skinC=mat(0xf6c89a,{roughness:.75}),hair=mat(parseInt(skin.hair.slice(1),16),{roughness:.85}),shoe=mat(0xf8fafc,{roughness:.5}),shoeGlow=emat(accHex,.7),eye=basic(0x14213d);
+    const scrub=mat(parseInt(skin.top.slice(1),16),{roughness:.5,metalness:.08}),scrubD=mat(parseInt(skin.dark.slice(1),16),{roughness:.55}),accent=emat(accHex,.9),skinC=mat(0xf6c89a,{roughness:.75}),hair=mat(parseInt(skin.hair.slice(1),16),{roughness:.85}),shoe=mat(0xf8fafc,{roughness:.5}),shoeGlow=emat(accHex,.7);
     const put=(geo,material,x,y,z,parent)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);(parent||playerG).add(m);return m};
     playerG.add(blob(1.9));
-    // soft neon back-glow so the character pops against the dark track instead of reading as a flat gray primitive
+    // NOTE on camera framing: the chase-cam sits behind the runner (camera.position z=+5.4, looking
+    // toward z=-9, the direction of travel) — the same "back view" the 2.5D renderer already uses. So
+    // the camera-facing side of the head (+z) is the BACK of the head, never the face. An earlier pass
+    // put eyes/a mouth there, which read as a face stitched onto the back of the skull — removed below.
     const aura=new THREE.Mesh(trk(new THREE.SphereGeometry(.6,14,10)),trk(new THREE.MeshBasicMaterial({color:accHex,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending})));aura.position.set(0,1.3,-.14);aura.scale.set(1,1.35,.55);playerG.add(aura);
-    // mascot proportions (chibi-leaning head:body ratio, rounder shoulders) — a friendlier, more "designed"
-    // character read instead of an adult-proportioned primitive mannequin, closer to a cute 3D mascot.
-    const torso=put(trk(new THREE.CylinderGeometry(.33,.42,.96,18)),scrub,0,1.06,0);torso.scale.z=.76;
-    const yoke=put(trk(new THREE.SphereGeometry(.46,18,10)),accent,0,1.44,-.02);yoke.scale.set(1,.42,.72);              // rounded, glowing shoulder cap (was a flat box)
-    put(geoBox(.2,.12,.62),accent,0,1.0,0);                                 // glowing ID lanyard accent
-    const head=put(trk(new THREE.SphereGeometry(.38,22,18)),skinC,0,1.94,0); // bigger, rounder head: chibi/mascot read, not an adult-scaled primitive
-    const hr=put(trk(new THREE.SphereGeometry(.4,18,12)),hair,0,2.0,-.04);hr.scale.y=.68;
-    const cap=put(trk(new THREE.SphereGeometry(.41,18,10,0,Math.PI*2,0,Math.PI/2)),scrubD,0,2.02,0);
-    const capTrim=put(trk(new THREE.TorusGeometry(.41,.03,8,20,Math.PI)),accent,0,1.89,0);capTrim.rotation.x=Math.PI/2;        // glowing cap trim band
-    // face: big friendly eyes, a smile and rosy cheeks on the camera-facing side (the camera trails the
-    // runner, so this is the side actually seen — matching the 2D renderer's own "back view" framing)
-    [-1,1].forEach(k=>put(trk(new THREE.SphereGeometry(.05,10,8)),eye,k*.13,1.95,.33));
-    put(trk(new THREE.TorusGeometry(.09,.016,8,14,Math.PI*.82)),eye,0,1.85,.36).rotation.z=Math.PI;
-    [-1,1].forEach(k=>put(trk(new THREE.SphereGeometry(.055,8,8)),trk(new THREE.MeshBasicMaterial({color:0xfca5a5,transparent:true,opacity:.55})),k*.24,1.88,.3));
-    const pony=put(trk(new THREE.CylinderGeometry(.1,.05,.58,8)),hair,0,1.9,-.32);pony.rotation.x=-.5;PLY.pony=pony;
-    [-1,1].forEach(k=>{const leg=new THREE.Group();leg.position.set(k*.16,.64,0);playerG.add(leg);put(trk(new THREE.CylinderGeometry(.14,.11,.64,10)),scrubD,0,-.32,0,leg);put(geoBox(.19,.11,.36),shoe,0,-.62,.08,leg);put(geoBox(.2,.04,.37),shoeGlow,0,-.78,.08,leg);PLY.legs.push(leg)});
-    [-1,1].forEach(k=>{const arm=new THREE.Group();arm.position.set(k*.44,1.32,0);playerG.add(arm);put(trk(new THREE.CylinderGeometry(.09,.08,.62,10)),scrub,0,-.31,0,arm);put(trk(new THREE.CylinderGeometry(.095,.095,.06,10)),accent,0,-.58,0,arm);put(trk(new THREE.SphereGeometry(.09,10,8)),skinC,0,-.62,0,arm);PLY.arms.push(arm)});
+    // mascot proportions: capsules (round ends, no flat faces) instead of the previous cylinder+box
+    // limbs, for a genuinely soft/rounded silhouette rather than a recolored block figure.
+    const torso=put(trk(new THREE.CapsuleGeometry(.34,.5,4,14)),scrub,0,1.14,0);
+    const yoke=put(trk(new THREE.SphereGeometry(.46,18,10)),accent,0,1.5,-.02);yoke.scale.set(1,.42,.72);               // rounded, glowing shoulder cap
+    const head=put(trk(new THREE.SphereGeometry(.38,22,18)),skinC,0,1.98,0);                                           // bigger, rounder head: chibi/mascot proportion
+    const hr=put(trk(new THREE.SphereGeometry(.4,18,12)),hair,0,2.04,-.04);hr.scale.y=.68;
+    const cap=put(trk(new THREE.SphereGeometry(.41,18,10,0,Math.PI*2,0,Math.PI/2)),scrubD,0,2.06,0);
+    const capTrim=put(trk(new THREE.TorusGeometry(.41,.03,8,20,Math.PI)),accent,0,1.93,0);capTrim.rotation.x=Math.PI/2;  // glowing cap trim band
+    const pony=put(trk(new THREE.CapsuleGeometry(.07,.42,4,8)),hair,0,1.9,-.34);pony.rotation.x=-.9;PLY.pony=pony;
+    [-1,1].forEach(k=>{const leg=new THREE.Group();leg.position.set(k*.16,.64,0);playerG.add(leg);                     // hip height matches the torso's base so there's no gap/float
+      put(trk(new THREE.CapsuleGeometry(.13,.38,4,8)),scrubD,0,-.32,0,leg);                                            // spans hip (0) down to the ground (-.64)
+      put(trk(new THREE.SphereGeometry(.15,12,8)),shoe,0,-.58,.07,leg).scale.set(1,.72,1.35);                          // rounded shoe (was a flat box), sits right at the floor
+      put(trk(new THREE.SphereGeometry(.16,10,6)),shoeGlow,0,-.68,.07,leg).scale.set(1,.18,1.3);                       // glowing sole, flattened under the shoe
+      PLY.legs.push(leg)});
+    [-1,1].forEach(k=>{const arm=new THREE.Group();arm.position.set(k*.44,1.4,0);playerG.add(arm);
+      put(trk(new THREE.CapsuleGeometry(.085,.42,4,8)),scrub,0,-.3,0,arm);
+      put(trk(new THREE.SphereGeometry(.09,10,8)),skinC,0,-.58,0,arm);
+      PLY.arms.push(arm)});
     // ---- accessory: a real geometry change, not a recolor --------------
     if(acc.id==='stetho'){
       const tube=mat(0x1f2937,{roughness:.5});
-      put(trk(new THREE.TorusGeometry(.22,.025,8,20,Math.PI*1.15)),tube,0,1.58,.14).rotation.set(Math.PI/2,0,Math.PI*.1);
-      [-.12,.12].forEach(x=>put(trk(new THREE.CylinderGeometry(.02,.02,.3,8)),tube,x,1.36,.26));
-      put(trk(new THREE.CylinderGeometry(.07,.07,.05,12)),accent,0,1.2,.3);                                                   // chest piece, glows in the skin's accent
+      put(trk(new THREE.TorusGeometry(.22,.025,8,20,Math.PI*1.15)),tube,0,1.66,.12).rotation.set(Math.PI/2,0,Math.PI*.1);
+      [-.12,.12].forEach(x=>put(trk(new THREE.CylinderGeometry(.02,.02,.3,8)),tube,x,1.44,.22));
+      put(trk(new THREE.CylinderGeometry(.07,.07,.05,12)),accent,0,1.28,.26);                                          // chest piece
     }else if(acc.id==='glasses'){
+      // worn pushed up on the hair, not on a face — the only orientation that reads correctly
+      // from a back-view-only camera (glasses perched on top of the head, as people actually do).
       const frame=mat(0x111827,{roughness:.4,metalness:.3});
-      [-1,1].forEach(k=>put(trk(new THREE.TorusGeometry(.075,.012,8,16)),frame,k*.11,1.9,.29).rotation.y=0);
-      put(geoBox(.06,.012,.02),frame,0,1.9,.29);
+      [-1,1].forEach(k=>put(trk(new THREE.TorusGeometry(.09,.014,8,16)),frame,k*.13,2.18,-.1));
+      put(trk(new THREE.CylinderGeometry(.012,.012,.09,6)),frame,0,2.18,-.1).rotation.z=Math.PI/2;
     }else if(acc.id==='badge'){
-      put(trk(new THREE.CylinderGeometry(.08,.08,.02,16)),emat(0xf59e0b,.9),.22,1.24,.3).rotation.x=Math.PI/2;                // gold pin on the chest
+      put(trk(new THREE.CylinderGeometry(.08,.08,.02,16)),emat(0xf59e0b,.9),.22,1.32,.24).rotation.x=Math.PI/2;         // gold pin on the chest
     }
   }
   // ---- ward scenery (constant geometry; dressing recolored by chapter) ----
