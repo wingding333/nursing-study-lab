@@ -22,6 +22,7 @@ const SET=(()=>{
     breakMin:()=>String(store.get('breakMin',5)),
     goal:()=>String(typeof Gx!=='undefined'?Gx.S.goal:25),
     party:()=>!!store.get('runparty',false),
+    guard:()=>typeof LabGuard!=='undefined'?LabGuard.isOn():true,
     landing:()=>store.get('landing','home')};
   const set={
     intrOn:v=>{typeof Intr!=='undefined'?Intr.setOn(v):store.set('intrOn',v)},
@@ -34,6 +35,7 @@ const SET=(()=>{
     breakMin:v=>store.set('breakMin',Number(v)),
     goal:v=>{if(typeof Gx!=='undefined'){Gx.S.goal=Number(v);store.set('gx',Gx.S);if(Gx.paintChip)Gx.paintChip()}},
     party:v=>store.set('runparty',v),
+    guard:v=>{typeof LabGuard!=='undefined'?LabGuard.set(v):store.set('guard',v?'on':'off')},
     landing:v=>store.set('landing',v)};
   const IC={
     bell:'<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0"/>',
@@ -68,7 +70,8 @@ const SET=(()=>{
     ${group('target','Goals & sound',
       row('Daily goal','Questions per day.',seg('goal',[['15','15'],['25','25'],['40','40']],'Daily goal'))+
       row('Sound','Game and break audio.',sw('sound','Sound'))+
-      row('Code Run party mode','Confetti and color bursts on streaks.',sw('party','Code Run party mode')))}
+      row('Code Run party mode','Confetti and color bursts on streaks.',sw('party','Code Run party mode'))+
+      row('Copy protection','Blocks selecting, copying and right-click on study content. Deters casual copying only.',sw('guard','Copy protection')))}
     ${group('home','Start-up',
       row('Open the lab on','',`<select class=st-sel data-k=landing aria-label="Default section">${LAND.map(([v,l])=>`<option value=${v}${get.landing()===v?' selected':''}>${l}</option>`).join('')}</select>`))}
     ${group('reset','Progress',
