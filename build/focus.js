@@ -10,7 +10,7 @@ const Gx=(()=>{
   function pop(host,text,cls){if(S.calm||!host)return;const r=host.getBoundingClientRect();const el=document.createElement('div');el.className='xppop '+(cls||'');el.textContent=text;
     el.style.left='50%';el.style.bottom=(innerWidth<760?92:28)+(cls==='combo'?44:0)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
   function award(s,m,host){const full=s>=m;const pts=Math.round(5+15*(m?s/m:0));const before=level();
-    S.xp+=pts;const k=today();S.daily[k]=(S.daily[k]||0)+1;if(!S.days.includes(k))S.days.push(k);
+    S.xp+=pts;const k=today();S.daily[k]=(S.daily[k]||0)+1;S.xpd=S.xpd||{};S.xpd[k]=(S.xpd[k]||0)+pts;if(!S.days.includes(k))S.days.push(k);
     combo=full?combo+1:0;save();
     pop(host,`+${pts} XP`,full?'ok':'');if(combo>=3)setTimeout(()=>pop(host,`🔥 ${combo} in a row`,'combo'),260);
     if(level()>before)setTimeout(()=>toastBig(`Level ${level()}!`,'You\'re climbing. Keep the streak alive.'),500);
@@ -18,11 +18,11 @@ const Gx=(()=>{
     if(!active)active=Date.now();if(!breakShown&&Date.now()-active>25*60e3){breakShown=true;breakNudge()}
     paintChip()}
   function toastBig(t,s){if(S.calm)return;const el=document.createElement('div');el.className='bigtoast';el.innerHTML=`<b>${esc(t)}</b><span>${esc(s)}</span>`;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
-  function breakNudge(){const el=document.createElement('div');el.className='breaknudge';el.innerHTML=`<b>25 minutes of focus.</b><span>A 5-minute break helps it stick.</span><button class="btn primary" onclick="this.parentNode.remove();location.hash='break'">Take a break</button><button class=btn onclick="this.parentNode.remove()">Keep going</button>`;document.body.appendChild(el)}
+  function breakNudge(){if(typeof breakNudgeUI==='function')return breakNudgeUI();const el=document.createElement('div');el.className='breaknudge';el.innerHTML=`<b>25 minutes of focus.</b><span>A 5-minute break helps it stick.</span><button class="btn primary" onclick="this.parentNode.remove();location.hash='break'">Take a break</button><button class=btn onclick="this.parentNode.remove()">Keep going</button>`;document.body.appendChild(el)}
   function paintChip(){const c=document.getElementById('gxchip');if(c)c.innerHTML=`<span class=lv>Lv ${level()}</span><span>🔥 ${streak()}</span>`}
   function setCalm(v){S.calm=v;save();document.documentElement.classList.toggle('calm',v)}
   function setGoal(n){S.goal=n;save();route()}
-  return {award,level,lvlPct,todayN,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},nudge(){if(!breakShown){breakShown=true;breakNudge()}},combo:()=>combo}})();
+  return {award,level,lvlPct,todayN,xpToday:()=>(S.xpd||{})[today()]||0,streak,paintChip,setCalm,setGoal,get S(){return S},resetActive(){active=Date.now();breakShown=false},nudge(){if(!breakShown){breakShown=true;breakNudge()}},combo:()=>combo}})();
 
 /* ---------- Smart "up next" ---------- */
 function missedIds(pool){return pool.filter(q=>QRES[q.id]&&QRES[q.id][0]<QRES[q.id][1]).map(q=>q.id)}
@@ -54,9 +54,7 @@ function spEnd(host){clearInterval(SP.timer);const p=SP.m?Math.round(100*SP.s/SP
   host.innerHTML=`<div class="card sp-end"><div class=sp-trophy>${p>=80?'🏆':p>=60?'⭐':'💪'}</div><h2>${SP.n} answered · ${p}%</h2><p>Longest streak: <b>${SP.best}</b> · Level ${Gx.level()} · 🔥 ${Gx.streak()}-day streak</p>
   <div class=qbtns><button class="btn primary" onclick="location.hash='break'">Take a 5-min break</button><button class=btn onclick="sprintStart(${SP.min},'all')">Another sprint</button><button class=btn onclick="location.hash='home'">Home</button></div></div>`;SP=null}
 
-/* ---------- Break ---------- */
-VIEWS.break=()=>`<div class=brk><div class=brk-orb><span id=brkt>5:00</span></div><h2>Break time</h2><p>Stand up, drink water, look at something far away. Breathe in as the circle grows, out as it shrinks.</p><button class=btn onclick="location.hash='home'">I'm back</button></div>`;
-VIEWS.break.after=()=>{const end=Date.now()+300e3;const t=setInterval(()=>{const el=$('#brkt');if(!el){clearInterval(t);return}const l=Math.max(0,end-Date.now());el.textContent=`${Math.floor(l/60e3)}:${String(Math.floor(l/1e3)%60).padStart(2,'0')}`;if(!l){clearInterval(t);el.textContent='Ready'}},500);Gx.resetActive()};
+/* ---------- Break: view lives in mod_break.js (break-time experience, backlog #1) ---------- */
 
 /* ---------- Rapid fire (90 s) ---------- */
 let RFS=null;
