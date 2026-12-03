@@ -1,0 +1,96 @@
+/* ---------- Glossary · tap-a-term popover · search groups (backlog #11) ---------- */
+.gl-t{cursor:help;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:4px;transition:background .15s var(--ease),text-decoration-color .15s var(--ease)}
+.gl-t:hover,.gl-t[aria-expanded=true]{background:var(--accent-weak);text-decoration-color:var(--accent)}
+.gl-t:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}
+.gl-pop{position:fixed;z-index:200;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px 10px;
+  box-shadow:0 18px 48px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.08);font-size:14px;line-height:1.5;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:var(--ax) top;
+  transition:opacity .16s var(--ease),transform .18s var(--ease)}
+.gl-pop.up{transform:translateY(4px) scale(.98);transform-origin:var(--ax) bottom}
+.gl-pop.in{opacity:1;transform:none}
+.gl-pop::before{content:"";position:absolute;left:calc(var(--ax) - 7px);top:-7px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--line-strong);border-top:1px solid var(--line-strong);transform:rotate(45deg);border-radius:3px 0 0 0}
+.gl-pop.up::before{top:auto;bottom:-7px;transform:rotate(225deg)}
+.gl-pop-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.gl-pop-h b{font-size:15px;letter-spacing:-.01em}
+.gl-pop p{margin:4px 0;color:var(--ink2)}
+.gl-x{margin-left:auto;border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:8px;font-size:13px;cursor:pointer;flex:none}
+.gl-x:hover{background:var(--surface2);color:var(--ink)}
+.gl-pills{display:inline-flex;gap:4px;flex-wrap:wrap}
+.gl-pills .pill{font-size:11px;padding:1px 7px}
+.gl-why{font-size:13px;background:var(--accent-weak);border-radius:10px;padding:8px 10px;color:var(--ink2)}
+.gl-why b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.gl-more{border:0;background:transparent;color:var(--accent);font-weight:600;font-size:13px;padding:6px 0 2px;cursor:pointer}
+.gl-more:hover{text-decoration:underline}
+
+/* view */
+.gl-head .gl-demo{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.gl-bar{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:5;padding:14px}
+.gl-find{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:0 12px;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.gl-find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
+.gl-find svg{width:18px;height:18px;color:var(--muted);flex:none}
+.gl-find input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:11px 0;outline:none}
+.gl-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gl-row{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.gl-chips{display:flex;gap:6px;flex-wrap:wrap}
+.gl-chips button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s var(--ease)}
+.gl-chips button:hover{border-color:var(--accent)}
+.gl-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gl-chips button.c50[aria-pressed=true]{background:var(--c50);border-color:var(--c50)}
+.gl-chips button.c51[aria-pressed=true]{background:var(--c51);border-color:var(--c51)}
+.gl-chips button.c21[aria-pressed=true]{background:var(--c21);border-color:var(--c21)}
+[data-theme=dark] .gl-chips button[class^=c][aria-pressed=true]{color:#0B0A14}
+.gl-tools{display:flex;align-items:center;gap:14px;margin-left:auto}
+.gl-toggle{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.gl-toggle input{accent-color:var(--accent);width:16px;height:16px}
+.gl-sbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.gl-sbtn svg{width:15px;height:15px}
+.gl-sbtn kbd{font:11px var(--mono);color:var(--muted);border:1px solid var(--line-strong);border-radius:5px;padding:0 5px}
+.gl-az{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 6px}
+.gl-az button{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.gl-az button:hover:not(:disabled){background:var(--accent-weak);color:var(--accent)}
+.gl-az button:disabled{color:var(--faint);opacity:.45;cursor:default}
+.gl-sec{scroll-margin-top:150px}
+.gl-letter{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.gl-letter::after{content:"";flex:1;height:1px;background:var(--line)}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-1);scroll-margin-top:160px;
+  animation:glIn .38s var(--ease) both;animation-delay:var(--d);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.gl-card:hover{border-color:var(--line-strong);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.gl-card header{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-bottom:4px}
+.gl-card h4{margin:0;font-size:16px;letter-spacing:-.01em}
+.gl-card p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.55}
+.gl-card .gl-why{margin-top:8px}
+.gl-card mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.gl-aka{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.gl-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring),var(--sh-2);animation:glFlash 1.2s var(--ease) 2}
+.gl-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px}
+.gl-empty span{color:var(--muted)}
+@keyframes glIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes glFlash{50%{box-shadow:0 0 0 7px var(--accent-weak),var(--sh-2)}}
+
+/* single question opened from search */
+.gl-qx-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gl-qx-t{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.gl-qx-t:hover{text-decoration:underline}
+
+/* grouped search results (extends ui.js #sres) */
+.sr-g{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 12px 4px}
+.sr-g:first-child{padding-top:6px}
+.sr-g span{font-weight:500;letter-spacing:0;text-transform:none}
+.sr-it.act{background:var(--accent-weak);box-shadow:inset 3px 0 0 var(--accent)}
+.pill.sr-term{background:var(--accent-weak);color:var(--accent)}
+
+@media (max-width:720px){
+  .gl-bar{position:static;padding:12px;border-radius:14px;gap:10px}
+  .gl-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .gl-chips::-webkit-scrollbar{display:none}
+  .gl-chips button{flex:none}
+  .gl-tools{margin-left:0;width:100%;justify-content:space-between}
+  .gl-sbtn kbd{display:none}
+  .gl-grid{grid-template-columns:1fr}
+  .gl-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 4px;padding:0;max-width:100%;position:sticky;top:0;z-index:5;background:var(--bg);-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+  .gl-az::-webkit-scrollbar{display:none}
+  .gl-az button{flex:none;width:30px;height:34px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.gl-card,.gl-card.flash{animation:none}.gl-pop{transition:none}}
+html.calm .gl-card,html.calm .gl-card.flash{animation:none}
+html.calm .gl-pop{transition:none}
