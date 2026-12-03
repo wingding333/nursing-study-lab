@@ -41,4 +41,6 @@ const norm=s=>new Set(s.replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9 
 const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem)]);
 let near=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;const a=all[i][2],b=all[j][2];let inter=0;a.forEach(w=>{if(b.has(w))inter++});const jac=inter/(a.size+b.size-inter);if(jac>0.42){near++;console.log('NEAR',all[i][1],all[j][1],jac.toFixed(2))}}
 console.log('near-dup pairs',near);
+// lint: unquoted numeric SVG attr directly before "/>" parses as e.g. "3/" (invalid) — 12/3
+{const fs=require('fs'),path=require('path'),d=path.join(__dirname,'..','build');let n=0;for(const f of fs.readdirSync(d).filter(f=>/\.(js|html|css)$/.test(f))){const s=fs.readFileSync(path.join(d,f),'utf8');const m=s.match(/=[0-9.]+\/>/g);if(m){n+=m.length;console.log('SVG-ATTR-SLASH',f,m.length)}}console.log('svg attr-slash lint',n)}
 process.exit(0);
