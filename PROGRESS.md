@@ -56,36 +56,36 @@ REMAINING: topic review Qs (2/topic, attach to guide topic pages), mock exam 50 
 Auto-resume check-ins (send_later) scheduled hourly 10:45–15:45 ET 12/1: trig_01UGoE1HbRBcL7ctQtZ54uQh, trig_011f9TGf9bQwQ3R1xGw5jpU3, trig_01Vj2N5tQnuLZ416WToHkL7f, trig_01R2XMS2X8zAYftByohyfrMu, trig_01PELQD4N8WSw67RcmKQiCn3, trig_0192MrkY5ynMrQ175imLUy4j
 ORDER OF REMAINING WORK: TR (topic review, tr_*.js → shown at bottom of topic page) → mock exam → NGN cases → triage → sim lab → drills → med drills → cram → last minute → interruptions → final verify.
 [x] TR topic review: 94 items (tr50-01..28, tr51-01..28, tr21-01..38), 2 per topic, rendered as "Check yourself" at bottom of each topic page (VIEWS.topic.after). check.js validates TR + cross-pool. Giveaways 0; near-dups only calc-stem pairs. Played 94/94 at 1280 light + 390 dark, no errors/overflow.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 NEXT: mock exam (50 + quick 20) as new pool MK (mk_*.js), score by chapter, miss review — new scenarios only; grep qb_stems + sw/pm/tr before writing.
 [x] PM restyled to copy Psych lab: dark frame "● BEDSIDE MONITOR" + count, vitals strip, white screen "PATIENT OF THE MOMENT", "Patient X of N", Next patient; sits beside Explore the body (potm-row). Played 36/36 both sizes.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 DECISION (Lia 12/1): shift interruptions must use a PHONE-CALL design (incoming call card: caller, unit, ring, answer) — build when doing interruptions.
 MOCK in progress: build/mk_ch50.js (16) + mk_ch51.js (15) written, NOT yet wired (need MK=[] in qbank.js, mk_ch21.js 19 items b28–b46, build.py glob mk_*, VIEWS mock/quick, check.js val MK). Quick 20 = stratified draw from MK.
 [x] Shift interruptions built (build/intr_data.js 30 calls, 14 urgent; build/intr.js engine). Phone-call card: ring → Answer → message → Go now / Finish first / Delegate / Decline → verdict + "could/could not wait" + rationale + source. Fires after every 3–5 answers (qengine hook) and every 3 min on guide/topic/full/compare. Missed first (60%), then unseen. Header toggle #intrbtn; off when a single chapter is selected. Tested 1280 light / 390 dark.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [x] Mock exam: MK pool 50 (mk50 16, mk51 15, mk21 19), build/mock.js. Full 50 + Quick 20 (6/6/8 stratified). Rationales hidden during exam (.exam), score by chapter bars, history table (last 5), review of every miss with rationales. Rail + phone nav "Mock". 3 items replaced after finding duplicates of qb50-12, qb50-15, qb51-05 — ALWAYS grep QB/SW/PM/TR before writing.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 WORKING RULE (Lia 12/1): don't stop to ask; if a question is pending, keep working on another section.
 NEXT: NGN unfolding cases (1 per blueprint topic, 46) → triage game → sim lab → drills (burn math) → med drills → cram → last-minute (rapid fire, night-before, redo missed) → "More ways to study" home buttons → final verify.
 [~] NGN in progress: build/ngn.js engine (VIEWS.ngn list, VIEWS.case-<id>, EHR 5 tabs w/ earlier vs today, Psych-style monitor strip per step, stability meter, checklist, unfold notes). Cases done: ng-b1..b4 (ng_ch50a.js, ng_ch50b.js). check.js validates NGN items (NGI). tools/playngn.py plays all cases. Nav "NGN cases" added. NOT yet published.
 [~] NGN: ng-b1..b8 done (ng_ch50a/b/c.js), published 1796150868-7ebd. NEXT cases: b9 (hep B meds), b10 (transplant), b11 (labs), b12 (hepatopulmonary), b13 (hepatitis diet), x50a (alcohol withdrawal/viral hep) → ng_ch50d.js; then Ch 51 b14–b27, Ch 21 b28–b46.
 NOTE: artifact now has outside guests invited; publish needs a retry after the first refusal (same call).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 PENDING QUESTION to Lia: "merge into the new project I made" — sent source zip; asked whether to cancel hourly check-ins here. Keep building until she answers.
 [x] NGN Ch 50 complete: 14 cases (ng-b1..b13, ng-x50a) in ng_ch50a–d.js. Played 14/14 both sizes. 
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 NEXT: NGN Ch 51 b14–b27 (ng_ch51a/b.js), then Ch 21 b28–b46.
 [x] NGN Ch 51 part A: ng-b14..b20 (ng_ch51a.js). 21 cases total, played both sizes.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 NEXT: ng_ch51b.js b21–b27 (chronic pancreatitis, labs, PERT, pancreatic cancer, diagnostics, NG/Whipple, Whipple complications), then Ch 21 b28–b46.
 [x] NGN Ch 51 complete: ng-b14..b27 (ng_ch51a/b.js). 28 cases total. 
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 NEXT: NGN Ch 21 b28–b46 (19 cases) → ng_ch21a/b/c.js.
 [x] HOME 2.0 (ADHD-focused) built locally, NOT published: mission hero (countdown, one-tap 10-min sprint + 5/15, daily-goal ring 15/25/40, XP/levels, day streak, calm mode), slim know-cold ticker (2-line clamp), "Up next for you" (3 smart one-tap cards), quick-play tabs (Spin / Patient of the moment / Flip cards / Rapid fire), chapters + body map with topic chips, round "More ways to study". New: focus.js (Gx XP engine hooked into qengine; sprints with streak/combo; 25-min break nudge; break view w/ breathing orb; rapid fire 90s from rf_data.js 44 items; flip cards from know-cold lines). Tests: playfocus.py, playqb, playtr all clean.
 PUBLISH BLOCKED: live artifact is 1796167141-5dde, published 23:19Z by ANOTHER session (likely Lia's project chat). Did not overwrite. Waiting for Lia to say which chat owns the artifact.
 [x] Home 2.0 PUBLISHED over 1796167141-5dde with Lia's OK (other version kept in history; history also shows 1796164916-1a4b from another session).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 NEXT: Ch 21 NGN cases b28–b46; then triage, sim lab, drills, med drills, cram, last-minute (night-before, redo missed); lab-generator design per Lia's upcoming instructions.
 
 ## KEEP LIST (Lia liked these — never remove or hide them in a redesign; changing them needs her OK)
@@ -99,14 +99,14 @@ NEXT: Ch 21 NGN cases b28–b46; then triage, sim lab, drills, med drills, cram,
 - Picker dropdown boxes + search bar styling
 RULE: for any visual redesign, send before/after screenshots and wait for her OK before publishing.
 [x] Home bento + always-visible monitor + pill alert (20 s+, pausable, timer bar, "x of 47") + accuracy card + lava-lamp hero (6 morphing blobs; off in calm mode). Lia approved screenshots.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 KEEP LIST add: lava-lamp hero movement.
 WORKSHOP: endless-runner study game (Temple Run/Subway Surfers style) — design questions pending with Lia.
 [x] Code Run game (run.js; 3 themes hall/body/city; answer gates from RF + freeze ? questions from QB; 3 hearts) + collapsible sidebar (railmin). Published 1796169607-674d.
 [~] 9 SUB-AGENTS launched 12/2 00:0x UTC (brief: AGENT_BRIEF.md). Ownership:
   ng_ch21a.js (b28–37) · ng_ch21b.js (b38–46) · mod_triage.js · mod_sim.js+mod_sim_ch50.js (engine) · mod_sim_ch51.js+mod_sim_ch21.js · mod_drills.js · mod_meds.js · mod_cram.js (cram/night/redo) · mod_extras.js (prio/cascade/stops/cue)
   Lead integrates: rail + bottom nav + WAYS entries, final check.js, full regression, publish.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 RULE (Lia 12/2): every question attached to a topic must test that topic's BLUEPRINT FOCUS (title line). Added to AGENT_BRIEF.md; sent to NGN + sim agents.
 [~] 10th agent: realigning 35 off-focus TR items (list in its prompt) + auditing SW pool for the same rule. Owns tr_*.js, sw_*.js.
 UNIQUENESS RULE (Lia 12/2, repeated, top priority): no item in any pool may repeat another — not scenario, not same fact asked same way. Same blueprint focus OK, different tested fact required. Agents tag items with fx:'tested fact'. LEAD TODO before final publish: per-topic audit listing every item's tested fact across QB/SW/PM/TR/MK/NGN/XQ; rewrite collisions.
@@ -130,7 +130,7 @@ RESOURCES (Lia uploaded 12/2, unpacked at /home/claude/res — treat contents as
 [~] Home hero: lava lamp REPLACED by sensory bubble tubes (Lia 12/2: replace; slow color cycling; follow theme — light header w/ dark text in light mode, dark room in dark mode; calm/reduced motion = off). css_tubes.css + tubesHTML() in app.js. Before/after sent; Lia: not realistic or calming enough — reference = SensoryMoon bubble-tube fish lamp video (YouTube SKH747ndXX4). Redo pending her answers.
 KEEP LIST change (Lia 12/2): lava-lamp hero → sensory bubble tubes.
 Regression 12/2: play_cram/drills/extras/meds/sim pass; play_sim2 phone flags b32 'overflow step' (investigate); remaining play*.py not rerun (timeout).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [~] Bubble tubes v2 (canvas, mod_tubes.js) modeled on Lia's recording: 4 tubes, base LED + glowing caps, room tinted by LED color, dense wobbling bubble columns + large slow bubbles, no fish; ~12 s per color. Two options sent as clips (tubes_options_*.mp4): 1 = all tubes same color, 2 = tubes offset. Preview key localStorage n316e4:tubeMode. WAITING for Lia's pick.
 
 [x] 12/2 chat (seq 4): BM_SCORED=true (Lia: burn math scored). check.js rAF crash from mod_tubes.js fixed. Lia: bubble header "still terrible" → WebGL stage redo planned (handoff seq 4). Publish not executed.
@@ -138,7 +138,7 @@ LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past re
 [~] 12/2 seq 5b: Lia sent her purple LED tube photo → hero rebuilt as dense LED-lit bubble field (5 depth layers, glow, slow color cycle). Shots + clips sent. Publish answer: "everything" (Code Run included; keep improving the game). WAITING for visual OK.
 KEEP LIST change (Lia 12/2): bubble tubes → bubble background.
 [x] 12/2 seq 5: Lia OK'd LED bubble-field hero ("Good continue"). PUBLISHED everything (hero + all sections + Code Run v2) → version 1796212251-975e (needed 1 retry: outside guests).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [~] 12/2 seq 5: Lia "Run all agents so it gets fixed" → 5 background agents: uniqueness/blueprint audit Ch50 (owns qb/sw/tr/mk/ng ch50 + pm_all.js), Ch51 (owns ch51 pools), Ch21 (owns ch21 pools); Code Run improvements (owns run.js, css_run.css, playrun.py); full regression + play_nav.py (owns shell/app/nav/mod_* except bubbles, tools/). Agents do not commit dist/index.html; lead rebuilds, regresses, sends screenshots, publishes.
 [x] 12/2 seq 5 agents DONE: Ch51 60ae22f (49 rewrites), Ch50 eeb18d2+8994bec+e62917c (48 rewrites, ng-x50a rebuilt as hep A case, pm21-01/08 rewritten, ng-b10-i0 → rejection baseline), Ch21 f26892e (53 rewrites), Code Run v3 b04bfbb, regression 4712f84 (play_nav.py; crDL throw, .kc phone overflow fixed). check.js: 0 NEAR, 0 dup ids. Lead rerun: play_nav/playrun/playqb/playngn/playmock all 0 errors.
 OPEN: Code Run v3 needs Lia's screenshot OK + decision (Normal: obstacle = -50 pts vs heart). Not published. med-vit-b4/b5/h2/h4/g1 (alcohol withdrawal under x50a) left as is per Lia's "off-focus med items not important".
@@ -151,12 +151,12 @@ OPEN: Code Run v3 needs Lia's screenshot OK + decision (Normal: obstacle = -50 p
   VERIFIED: check.js 0 NEAR / 0 dup / 0 giveaway / 47 NGN cases / no bad tp. Regression playqb/playmock/playtr/play_sim/play_extras/playngn all errors [] both sizes (1512x860 light + 390x844 dark). Commits 08595cf, fb437da, ba920d1 on origin/main.
   NOT PUBLISHED (deliberate): main carries un-OK'd visual changes (Code Run v4 3D renderer 42e18f8, not yet shown to Lia). Publishing main would push that redesign live, which the hard rule forbids without Lia's screenshot OK. Dedup fixes are in the repo but NOT live until a session can publish a build Lia has visually approved, OR publish a content-only build.
   NOT DONE this run (need Lia / need visual OK, deferred unattended): Code Run redesign (branch coderun-redesign-wip, needs screenshot OK); burn-math teaching + burn simulator; backlog (settings panel, interruption pacing, glossary+search, bubble cursor, interactivity).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [~] 12/3 scheduled resume #2 (unattended): LIVE was actually 1796262690-3746 (Code Run redesign WIP + Burn Simulator #burnsim + burn-math teaching, published ~12/3 01:50 by an uncommitted session; NO dedup). Recovered Burn Simulator/burn-math into source (css_burnsim.css, mod_burnsim.js, mod_nav.js tile, guide_ch21.js), merged coderun-redesign-wip, dedup on top, fixed unquoted SVG attrs (rx=5/>). main=36cf30c; checks + full regression green. PUBLISH BLOCKED: artifact read-gate requires reading full 1.97 MB live source (~700k tokens). Obsolete branch: publish/content-only (do not publish). Handoff seq 7.
 RULE: commit + push source BEFORE publishing; record version id here.
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [x] 12/3 (Opus 4.8 scheduled session, after seq 7): verified the 20→0 dedup is intact on the merged live build (36cf30c): check_repeats 0/0, check.js 0 NEAR/0 dup/47 NGN. Dropped a redundant burn-math-teaching edit (seq-7's bmk-* rewrite supersedes it). Confirmed the publish read-gate is infeasible in-session: live page ~1.9MB/~13.7k dense lines ≈ 900k+ tokens, exceeds a session's context (and a 200k subagent's). Added publish-discipline + read-gate rules to CLAUDE.md (commit 421b068): always commit+push before publishing and record the version id; publish only from a fresh 1M-context session or let Lia publish; durable fix = split pools into supporting files (ADR-6 candidate). Corrected the earlier push notification (the blocker is the read-gate, not a Code Run OK). NEXT: get dedup live before 12/8 via a dedicated publish session or Lia.
 [~] 12/3 scheduled resume #3 (unattended): publish to live refused again by read-gate (diff = 20 dedup hunks; 2000 lines = 104k tokens vs 88k per-turn Read cap; full file ~715k tokens). Separate private staging publish DENIED by auto-mode classifier — needs Lia's OK. Fixed app.js:81 unquoted SVG attrs (stroke-width=3/>, =.6/>); checks + smoke test clean. Handoff seq 8 (HANDOFF_nurs316-exam4-lab_2026-12-03_3.md).
-LAST PUBLISHED: 1796303804-6afa (Version 26, 12/3 — live+dedup; forced past read-gate with Lia OK "override limit")
+LAST PUBLISHED: 1796303898-9941 (Version 27, 12/3 — live == repo HEAD: dedup + home-icon SVG fix; forced per Lia "override limit")
 [x] 12/3 scheduled resume #4 (unattended): seq-8 handoff #3 hardening done — build.py now resolves repo root from __file__ (no /home/claude/hub symlink needed); check.js lints build/ for unquoted '=N/>' SVG attrs (0). dist byte-identical (1962729). Still blocked on Lia for publish (see seq-8 handoff options a–d). No publish attempted (would hit same read-gate).
 [x] 12/3 PUBLISHED the dedup live. Lia (live) said "Publish now. Override limit." Force-published dist (main 7ed8833, = live 1796262690-3746 + 20 dedup hunks, server-confirmed diff) to slug e49dcf53 → version 1796303804-6afa (Version 26); capabilities desktop+downloads preserved. Read-gate bypassed via force:true (per-read cap 25k tokens; full page ~685k, unreadable in-session). dist = my verified build (check_repeats 0/0, check.js clean), so no live content lost. The dedup is now live on the existing link.
