@@ -17,7 +17,7 @@
 /* full-screen colour flash */
 .run-flashfx{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;border-radius:20px}
 .run-flashfx.ok{background:radial-gradient(circle at 50% 60%,rgba(16,185,129,.55),rgba(16,185,129,0) 70%)}
-.run-flashfx.bad{background:radial-gradient(circle at 50% 60%,rgba(239,68,68,.6),rgba(239,68,68,0) 70%)}
+.run-flashfx.bad{background:radial-gradient(ellipse at 50% 50%,rgba(239,68,68,0) 42%,rgba(239,68,68,.35) 70%,rgba(185,28,28,.8) 100%)}
 .run-flashfx.hit{background:radial-gradient(circle at 50% 60%,rgba(245,158,11,.5),rgba(245,158,11,0) 70%)}
 .run-flashfx.go{animation:runflash .32s ease-out}
 @keyframes runflash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
@@ -124,3 +124,18 @@
 }
 html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none}
 @media (prefers-reduced-motion:reduce){.ro-opt,.rl{transition:none}.rl.here{transform:none}}
+
+/* v5 HUD: glass pills; phone = fixed 2-row grid so hearts / boss meter / score / combo never wrap into each other */
+.run-hearts{padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.run-prog .rp-bar,.run-combo{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.run-score{padding:3px 10px;border-radius:999px;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.run-prog small{white-space:nowrap}
+@media (max-width:600px){
+  .run-hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"h p s m z" "c c c c c";align-items:center;column-gap:5px;row-gap:5px;flex-wrap:nowrap}
+  .run-hearts{grid-area:h;padding:3px 6px;gap:1px}.run-hearts i{font-size:14px}
+  .run-prog{grid-area:p}.run-prog .rp-bar{padding:3px 6px;gap:3px}.run-prog .rp-bar i{width:8px;height:5px}.run-prog small{font-size:10.5px}
+  .run-score{grid-area:s;font-size:14px;padding:2px 8px}
+  #runmutebtn{grid-area:m}#runpz{grid-area:z}
+  .run-combo{grid-area:c;justify-self:center}
+}
+.run-score:empty{display:none}

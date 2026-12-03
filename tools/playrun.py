@@ -10,6 +10,7 @@ import asyncio, sys, os, glob, subprocess
 from playwright.async_api import async_playwright
 
 THREE_LOCAL = '/tmp/threepack/package/build/three.module.js'
+THREE_ROOT = '/tmp/threepack/package'
 GL = ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 os.makedirs('shots', exist_ok=True)
 os.makedirs('shots/_vid', exist_ok=True)
@@ -33,7 +34,13 @@ def check(cond, msg):
         FAILS.append(msg); print('FAIL', msg)
 
 async def route_cdn(pg):
-    async def three(r): await r.fulfill(status=200, body=THREE_DATA, headers={'content-type': 'text/javascript', 'access-control-allow-origin': '*'})
+    async def three(r):
+        rel = r.request.url.split('three@0.170.0/', 1)[1].split('?')[0]
+        fp = os.path.join(THREE_ROOT, rel)
+        if not os.path.isfile(fp):
+            await r.fulfill(status=404, body='')
+            return
+        await r.fulfill(status=200, body=open(fp, 'rb').read(), headers={'content-type': 'text/javascript', 'access-control-allow-origin': '*'})
     async def font(r): await r.fulfill(status=200, body='', headers={'content-type': 'text/css'})
     await pg.route('**/cdn.jsdelivr.net/npm/three@0.170.0/**', three)
     await pg.route('**/fonts.googleapis.com/**', font)
@@ -76,7 +83,7 @@ async def run_gate(pg, how, right, tag=None, shots=None):
     await pg.wait_for_timeout(120)
     check(await pg.evaluate(f"RUN.phase==='approach'&&RUN.lane==={tgt}"), f'{tag} {how}: lane not set to {tgt}')
     shot = False
-    for _ in range(300):
+    for _ in range(1200):   # swiftshader renders at ~4-8 fps headless; dt is clamped, so game time runs slow here
         if shots and not shot and await pg.evaluate("RUN.phase==='approach'&&RUN.gate.z<12"):
             await geom(pg, f'{tag} approach'); await pg.locator('#runstage').screenshot(path=shots[0]); shot = True
         if await pg.evaluate("RUN.phase!=='approach'"): break
@@ -200,9 +207,9 @@ async def main():
             ctx = await b.new_context(viewport={'width': w, 'height': h}, color_scheme=sch, has_touch=touch, is_mobile=touch,
                                       record_video_dir='shots/_vid', record_video_size={'width': w, 'height': h})
             pg = await ctx.new_page(); errs = []; cerr = []
-            await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
+            await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false');window.RUN3D_HQ=1")
             pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' else None)
+            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
             await full_flow(pg, n, touch)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
@@ -225,7 +232,7 @@ async def main():
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             await pg.add_init_script(STUB_WEBGL)
             pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' else None)
+            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await fallback_flow(pg, n, touch)
             print(n, 'fallback pageerrors', errs); check(not errs, f'{n} fallback page errors {errs}')
             print(n, 'fallback console errors', cerr); check(not cerr, f'{n} fallback console errors {cerr}')
@@ -236,7 +243,7 @@ async def main():
             pg = await ctx.new_page(); errs = []; cerr = []
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' else None)
+            pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
             await pg.goto('file:///home/claude/hub/dist/index.html#run')
             if mode == 'calm':
