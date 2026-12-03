@@ -27,12 +27,20 @@ const RUN_SKINS=[
 function runBestMax(){const b=store.get('runbest',{});const v=Object.values(b).map(Number).filter(n=>!isNaN(n));return v.length?Math.max(0,...v):0}
 function runSkinUnlocked(s){return (s.need||0)<=runBestMax()}
 function runSkin(){const id=store.get('runskin','teal');const s=RUN_SKINS.find(x=>x.id===id);return (s&&runSkinUnlocked(s))?s:RUN_SKINS[0]}
+/* ----- a second, independent customization axis: accessories actually change the model (not just a recolor) ----- */
+const RUN_ACCESSORIES=[
+  {id:'none',name:'No accessory',ic:'—',need:0},
+  {id:'stetho',name:'Stethoscope',ic:'🩺',need:0},
+  {id:'glasses',name:'Glasses',ic:'👓',need:800},
+  {id:'badge',name:'Gold pin',ic:'🏅',need:2000}];
+function runAccUnlocked(a){return (a.need||0)<=runBestMax()}
+function runAccessory(){const id=store.get('runaccessory','none');const a=RUN_ACCESSORIES.find(x=>x.id===id);return (a&&runAccUnlocked(a))?a:RUN_ACCESSORIES[0]}
 /* ----- hospital ward dressing, themed by the chapter of the current gate (track geometry stays constant) ----- */
 const RUN_WARDS={
-  '50':{name:'Liver ward',wall:0x1e3a5f,accent:0xf59e0b,glow:0xfbbf24,sign:'HEPATOLOGY'},
-  '51':{name:'Biliary / Pancreas',wall:0x134e4a,accent:0x2dd4bf,glow:0x5eead4,sign:'ENDOSCOPY'},
-  '21':{name:'Burn ICU',wall:0x3b1d1d,accent:0xf97316,glow:0xfb923c,sign:'BURN UNIT'}};
-const RUN_WARD_DEF={name:'Med-Surg',wall:0x1e293b,accent:0x38bdf8,glow:0x7dd3fc,sign:'MED-SURG'};
+  '50':{name:'Liver ward',wall:0x1e3a5f,accent:0xf59e0b,glow:0xfbbf24,sign:'HEPATOLOGY',code:'LIVER'},
+  '51':{name:'Biliary / Pancreas',wall:0x134e4a,accent:0x2dd4bf,glow:0x5eead4,sign:'ENDOSCOPY',code:'GI'},
+  '21':{name:'Burn ICU',wall:0x3b1d1d,accent:0xf97316,glow:0xfb923c,sign:'BURN UNIT',code:'BURN'}};
+const RUN_WARD_DEF={name:'Med-Surg',wall:0x1e293b,accent:0x38bdf8,glow:0x7dd3fc,sign:'MED-SURG',code:'MS'};
 function runWard(ch){return RUN_WARDS[ch]||RUN_WARD_DEF}
 /* ----- combo tiers: escalating multiplier + speed ramp, reset on wrong/obstacle ----- */
 const RUN_TIERS=[{at:0,mult:1,name:''},{at:3,mult:2,name:'Nice'},{at:6,mult:3,name:'Hot streak'},{at:10,mult:4,name:'On fire'},{at:15,mult:5,name:'Unstoppable'}];
@@ -73,6 +81,7 @@ VIEWS.run=()=>{const th=store.get('runtheme','hall'),sp=store.get('runspeed','ch
   <div class=run-setup><div class=run-pick role=group aria-label="World">${Object.entries(RUN_THEMES).map(([k,t])=>`<button class="run-th${th===k?' on':''}" aria-pressed="${th===k}" onclick="store.set('runtheme','${k}');route()"><i>${t.ic}</i><b>${t.name}</b><small>Best ${best[k]||0}</small></button>`).join('')}</div>
    <div class=run-speed role=group aria-label="Speed">${Object.entries(RUN_SPEEDS).map(([k,v])=>`<button class="${sp===k?'on':''}" aria-pressed="${sp===k}" onclick="store.set('runspeed','${k}');route()"><b>${v.name}</b><small>${v.sub}</small></button>`).join('')}</div>
    <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
+   <div class=run-skins role=group aria-label="Accessory">${(()=>{const acc=runAccessory();return `<span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}`})()}</div>
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">🎉 Party mode<small>${party?'On · extra juice':'Off'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button></div></div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
@@ -99,8 +108,8 @@ function runQPool(){const qb=QB.filter(q=>{const t=TOPIC(q.tp);return t&&inFilte
 function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[store.get('runspeed','chill')]||RUN_SPEEDS.chill;
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
   if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}cancelAnimationFrame(runDrawIdle._r);
-  const party=runParty()&&!runRM(),skin=runSkin();
-  RUN={th,T:RUN_THEMES[th],sp,party,skin,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,gN:0,gOK:0,qN:0,qOK:0,
+  const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
+  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,gN:0,gOK:0,qN:0,qOK:0,
     missRF:[],missQ:[],rfOrder:shuffle(runPool().map((_,i)=>i)),rfi:0,qpool:runQPool(),qi:0,last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
   ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
@@ -486,21 +495,50 @@ function makeRun3D(THREE){
     g.add(blob(1.5));return g}
   function getObs(k){const pool=k==='low'?obsLowPool:obsHighPool;let m=pool.find(o=>!o.visible);if(!m){m=(k==='low'?gurney:cart)(obsWard?obsWard.accent:0x38bdf8);pool.push(m);obsG.add(m)}m.visible=true;return m}
   function rebuildObs(){obsLowPool=[];obsHighPool=[];clearGroup(obsG)}
-  // ---- nurse (skinnable) --------------------------------------------------
+  // ---- nurse (skinnable + accessorized) -----------------------------------
+  // Two independent customization axes: scrub-color SKIN (existing) and a
+  // geometry-changing ACCESSORY (stethoscope / glasses / gold pin / none).
+  // The model itself also gets a neon-arcade pass here (bigger stylized head,
+  // a simple face, emissive trim and a soft back-glow aura) instead of being
+  // a flat recolor of the 2D sprite.
   let PLY=null,PLY_SKIN=null;
-  function buildNurse(skin){clearGroup(playerG);PLY={legs:[],arms:[]};PLY_SKIN=skin.id;
-    const scrub=mat(parseInt(skin.top.slice(1),16),{roughness:.55}),scrubD=mat(parseInt(skin.dark.slice(1),16),{roughness:.6}),accent=emat(parseInt(skin.accent.slice(1),16),.5),skinC=mat(0xf6c89a,{roughness:.8}),hair=mat(parseInt(skin.hair.slice(1),16),{roughness:.9}),shoe=mat(0xf8fafc,{roughness:.5});
+  function buildNurse(skin,accessory){clearGroup(playerG);PLY={legs:[],arms:[]};const acc=accessory||RUN_ACCESSORIES[0];PLY_SKIN=skin.id+'|'+acc.id;
+    const accHex=parseInt(skin.accent.slice(1),16);
+    const scrub=mat(parseInt(skin.top.slice(1),16),{roughness:.5,metalness:.08}),scrubD=mat(parseInt(skin.dark.slice(1),16),{roughness:.55}),accent=emat(accHex,.9),skinC=mat(0xf6c89a,{roughness:.75}),hair=mat(parseInt(skin.hair.slice(1),16),{roughness:.85}),shoe=mat(0xf8fafc,{roughness:.5}),shoeGlow=emat(accHex,.7),eye=basic(0x14213d);
     const put=(geo,material,x,y,z,parent)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);(parent||playerG).add(m);return m};
     playerG.add(blob(1.9));
-    const torso=put(trk(new THREE.CylinderGeometry(.33,.42,.98,16)),scrub,0,1.08,0);torso.scale.z=.72;
-    put(geoBox(.78,.3,.58),scrubD,0,1.44,0);                               // shoulder yoke
-    put(geoBox(.2,.12,.6),accent,0,1.0,0);                                 // glowing ID lanyard accent
-    const head=put(trk(new THREE.SphereGeometry(.27,18,14)),skinC,0,1.84,0);
-    const hr=put(trk(new THREE.SphereGeometry(.29,18,12)),hair,0,1.9,-.03);hr.scale.y=.72;
-    const cap=put(trk(new THREE.SphereGeometry(.3,18,10,0,Math.PI*2,0,Math.PI/2)),scrubD,0,1.92,0);          // surgical cap
-    const pony=put(trk(new THREE.CylinderGeometry(.08,.04,.55,8)),hair,0,1.8,-.28);pony.rotation.x=-.5;PLY.pony=pony;
-    [-1,1].forEach(k=>{const leg=new THREE.Group();leg.position.set(k*.16,.64,0);playerG.add(leg);put(trk(new THREE.CylinderGeometry(.14,.11,.64,10)),scrubD,0,-.32,0,leg);put(geoBox(.19,.11,.36),shoe,0,-.62,.08,leg);PLY.legs.push(leg)});
-    [-1,1].forEach(k=>{const arm=new THREE.Group();arm.position.set(k*.44,1.32,0);playerG.add(arm);put(trk(new THREE.CylinderGeometry(.09,.08,.62,10)),scrub,0,-.31,0,arm);put(trk(new THREE.SphereGeometry(.09,10,8)),skinC,0,-.62,0,arm);PLY.arms.push(arm)});
+    // soft neon back-glow so the character pops against the dark track instead of reading as a flat gray primitive
+    const aura=new THREE.Mesh(trk(new THREE.SphereGeometry(.6,14,10)),trk(new THREE.MeshBasicMaterial({color:accHex,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending})));aura.position.set(0,1.3,-.14);aura.scale.set(1,1.35,.55);playerG.add(aura);
+    // mascot proportions (chibi-leaning head:body ratio, rounder shoulders) — a friendlier, more "designed"
+    // character read instead of an adult-proportioned primitive mannequin, closer to a cute 3D mascot.
+    const torso=put(trk(new THREE.CylinderGeometry(.33,.42,.96,18)),scrub,0,1.06,0);torso.scale.z=.76;
+    const yoke=put(trk(new THREE.SphereGeometry(.46,18,10)),accent,0,1.44,-.02);yoke.scale.set(1,.42,.72);              // rounded, glowing shoulder cap (was a flat box)
+    put(geoBox(.2,.12,.62),accent,0,1.0,0);                                 // glowing ID lanyard accent
+    const head=put(trk(new THREE.SphereGeometry(.38,22,18)),skinC,0,1.94,0); // bigger, rounder head: chibi/mascot read, not an adult-scaled primitive
+    const hr=put(trk(new THREE.SphereGeometry(.4,18,12)),hair,0,2.0,-.04);hr.scale.y=.68;
+    const cap=put(trk(new THREE.SphereGeometry(.41,18,10,0,Math.PI*2,0,Math.PI/2)),scrubD,0,2.02,0);
+    const capTrim=put(trk(new THREE.TorusGeometry(.41,.03,8,20,Math.PI)),accent,0,1.89,0);capTrim.rotation.x=Math.PI/2;        // glowing cap trim band
+    // face: big friendly eyes, a smile and rosy cheeks on the camera-facing side (the camera trails the
+    // runner, so this is the side actually seen — matching the 2D renderer's own "back view" framing)
+    [-1,1].forEach(k=>put(trk(new THREE.SphereGeometry(.05,10,8)),eye,k*.13,1.95,.33));
+    put(trk(new THREE.TorusGeometry(.09,.016,8,14,Math.PI*.82)),eye,0,1.85,.36).rotation.z=Math.PI;
+    [-1,1].forEach(k=>put(trk(new THREE.SphereGeometry(.055,8,8)),trk(new THREE.MeshBasicMaterial({color:0xfca5a5,transparent:true,opacity:.55})),k*.24,1.88,.3));
+    const pony=put(trk(new THREE.CylinderGeometry(.1,.05,.58,8)),hair,0,1.9,-.32);pony.rotation.x=-.5;PLY.pony=pony;
+    [-1,1].forEach(k=>{const leg=new THREE.Group();leg.position.set(k*.16,.64,0);playerG.add(leg);put(trk(new THREE.CylinderGeometry(.14,.11,.64,10)),scrubD,0,-.32,0,leg);put(geoBox(.19,.11,.36),shoe,0,-.62,.08,leg);put(geoBox(.2,.04,.37),shoeGlow,0,-.78,.08,leg);PLY.legs.push(leg)});
+    [-1,1].forEach(k=>{const arm=new THREE.Group();arm.position.set(k*.44,1.32,0);playerG.add(arm);put(trk(new THREE.CylinderGeometry(.09,.08,.62,10)),scrub,0,-.31,0,arm);put(trk(new THREE.CylinderGeometry(.095,.095,.06,10)),accent,0,-.58,0,arm);put(trk(new THREE.SphereGeometry(.09,10,8)),skinC,0,-.62,0,arm);PLY.arms.push(arm)});
+    // ---- accessory: a real geometry change, not a recolor --------------
+    if(acc.id==='stetho'){
+      const tube=mat(0x1f2937,{roughness:.5});
+      put(trk(new THREE.TorusGeometry(.22,.025,8,20,Math.PI*1.15)),tube,0,1.58,.14).rotation.set(Math.PI/2,0,Math.PI*.1);
+      [-.12,.12].forEach(x=>put(trk(new THREE.CylinderGeometry(.02,.02,.3,8)),tube,x,1.36,.26));
+      put(trk(new THREE.CylinderGeometry(.07,.07,.05,12)),accent,0,1.2,.3);                                                   // chest piece, glows in the skin's accent
+    }else if(acc.id==='glasses'){
+      const frame=mat(0x111827,{roughness:.4,metalness:.3});
+      [-1,1].forEach(k=>put(trk(new THREE.TorusGeometry(.075,.012,8,16)),frame,k*.11,1.9,.29).rotation.y=0);
+      put(geoBox(.06,.012,.02),frame,0,1.9,.29);
+    }else if(acc.id==='badge'){
+      put(trk(new THREE.CylinderGeometry(.08,.08,.02,16)),emat(0xf59e0b,.9),.22,1.24,.3).rotation.x=Math.PI/2;                // gold pin on the chest
+    }
   }
   // ---- ward scenery (constant geometry; dressing recolored by chapter) ----
   const SEG=6,NSEG=12;const segs=[];let wallMats=[],accentMats=[],signMeshes=[],lightMats=[];
@@ -518,15 +556,29 @@ function makeRun3D(THREE){
       const ceil=new THREE.Mesh(geoBox(LANEW*3+.6,.16,SEG),mat(0x0b1220,{roughness:.9}));ceil.position.set(0,3.85,-SEG/2);s.add(ceil);
       const light=new THREE.Mesh(geoBox(1.3,.08,.55),lm);light.position.set(0,3.72,-SEG/2);s.add(light);
       const halo=glowSprite(0xbfdbfe,2.2);halo.position.set(0,3.5,-SEG/2);halo.material.opacity=.35;s.add(halo);
-      // hanging ward sign (chapter name) via canvas texture
-      const signTex=signCanvas('MED-SURG');const sm=new THREE.Mesh(geoBox(1.9,.6,.08),trk(new THREE.MeshBasicMaterial({map:signTex})));sm.position.set(0,3.0,-SEG/2);s.add(sm);sm.userData.tex=signTex;signMeshes.push(sm);
+      // ward cue: a SMALL floating icon badge, tucked to one side near the ceiling —
+      // not a wide plank of large text centered in the running lane (that read as a
+      // word flying straight at the player while they're trying to read the gate).
+      // Shown on every other segment only, to halve how often it recurs.
+      if(i%2===0){
+        const side=(i/2)%2?1:-1;
+        const nc=document.createElement('canvas');nc.width=nc.height=160;wardIconDraw(nc,'MS','38bdf8');
+        const iconTex=trk(new THREE.CanvasTexture(nc));iconTex.colorSpace=THREE.SRGBColorSpace;
+        const sm=new THREE.Mesh(trk(new THREE.PlaneGeometry(.6,.6)),trk(new THREE.MeshBasicMaterial({map:iconTex,transparent:true,depthWrite:false})));
+        sm.position.set(side*(LANEW*1.35),3.05,-SEG/2);sm.userData.tex=iconTex;sm.userData.baseY=3.05;sm.userData.phase=i*1.7;
+        s.add(sm);signMeshes.push(sm);
+      }
     }
   }
-  function signCanvas(text){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,512,160);x.strokeStyle='#38bdf8';x.lineWidth=8;x.strokeRect(10,10,492,140);x.fillStyle='#e0f2fe';x.font='800 72px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,86);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return trk(t)}
+  function wardIconDraw(nc,code,hexStr){const x=nc.getContext('2d');x.clearRect(0,0,160,160);
+    x.beginPath();x.arc(80,80,68,0,7);x.fillStyle='#0b1220';x.fill();
+    x.lineWidth=6;x.strokeStyle='#'+hexStr;x.shadowColor='#'+hexStr;x.shadowBlur=14;x.beginPath();x.arc(80,80,65,0,7);x.stroke();x.shadowBlur=0;
+    x.fillStyle='#e0f2fe';x.textAlign='center';x.textBaseline='middle';let fs=46;const fit=f=>{x.font='800 '+f+'px Inter,system-ui,sans-serif';return x.measureText(code).width<=116};while(fs>16&&!fit(fs))fs-=2;
+    x.font='800 '+fs+'px Inter,system-ui,sans-serif';x.fillText(code,80,84)}
   function applyWard(w){const wall=new THREE.Color(w.wall),acc=new THREE.Color(w.accent),glow=new THREE.Color(w.glow);
     wallMats.forEach(m=>m.color.copy(wall));accentMats.forEach(m=>{m.color.copy(acc);m.emissive.copy(acc)});
     divMat.color.copy(acc);divMat.emissive.copy(acc);railMat.color.copy(acc);railMat.emissive.copy(acc);
-    for(const sm of signMeshes){const nc=document.createElement('canvas');nc.width=512;nc.height=160;const x=nc.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,512,160);x.strokeStyle='#'+acc.getHexString();x.lineWidth=8;x.strokeRect(10,10,492,140);x.fillStyle='#e0f2fe';x.font='800 60px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(w.sign,256,86);if(sm.userData.tex)sm.userData.tex.image=nc,sm.userData.tex.needsUpdate=true}
+    for(const sm of signMeshes){const nc=document.createElement('canvas');nc.width=nc.height=160;wardIconDraw(nc,w.code,acc.getHexString());if(sm.userData.tex)sm.userData.tex.image=nc,sm.userData.tex.needsUpdate=true}
     scene.fog.color.copy(wall).multiplyScalar(.5);renderer.setClearColor(wall.clone().multiplyScalar(.35).getHex(),1);
     obsWard=w;rebuildObs()}
   // ---- fx particles + confetti -------------------------------------------
@@ -556,9 +608,9 @@ function makeRun3D(THREE){
   const api={ready:false,theme:null,
     attach(){const st=stageEl();if(!st)return;const c2=st.querySelector('#runcv');if(cv.parentNode!==st){if(c2&&c2.nextSibling)st.insertBefore(cv,c2.nextSibling);else st.appendChild(cv)}cv.style.display='block'},
     resize(w,h){if(w>0&&h>0)setSize(w,h)},
-    setTheme(th){this.theme=th;if(!segs.length)buildWard();const sk=runSkin();if(PLY_SKIN!==sk.id)buildNurse(sk);
+    setTheme(th){this.theme=th;if(!segs.length)buildWard();const sk=runSkin(),ac=runAccessory();if(PLY_SKIN!==sk.id+'|'+ac.id)buildNurse(sk,ac);
       const neon={hall:0x6366f1,body:0xec4899,city:0xf59e0b}[th]||0x6366f1;rimL.color.setHex(neon);rimR.color.setHex(neon);camX=0},
-    reset(R){camX=(R.x-1)*LANEW;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;const sk=R.skin||runSkin();if(PLY_SKIN!==sk.id)buildNurse(sk);if(this.theme!==R.th)this.setTheme(R.th);ensureWard(R.ward)},
+    reset(R){camX=(R.x-1)*LANEW;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;const sk=R.skin||runSkin(),ac=R.accessory||runAccessory();if(PLY_SKIN!==sk.id+'|'+ac.id)buildNurse(sk,ac);if(this.theme!==R.th)this.setTheme(R.th);ensureWard(R.ward)},
     fx(kind){if(runRM())return;const z=gateG.visible?gateG.position.z:-2;if(kind==='ok')burst3d(0,2.3,z,0x34d399,24);else if(kind==='bad')burst3d(0,2.3,z,0xf87171,16);else burst3d(((PLY?playerG.position.x:0)),1,-1,0xf59e0b,14)},
     frame(R){const rm=runRM();const dt=dtNow();const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
       const party=!!(R&&R.party)&&!rm;ensureWard(R.ward);
@@ -567,6 +619,8 @@ function makeRun3D(THREE){
       if(party){partyHue=(partyHue+dt*.4)%1;const hc=add.setHSL(partyHue,.8,.6);rimL.color.copy(hc);rimR.color.copy(add.setHSL((partyHue+.5)%1,.8,.6))}
       gridTex.offset.y=-dist*.5;
       const wz=(dist*ZU)%SEG;for(let i=0;i<segs.length;i++)segs[i].position.z=-((i*SEG)-wz);
+      // ward icon: gentle float, not a scroll/fly — off entirely under reduced motion, per the calm-mode rule
+      if(rm)signMeshes.forEach(sm=>sm.position.y=sm.userData.baseY);else signMeshes.forEach(sm=>sm.position.y=sm.userData.baseY+Math.sin((R.t||0)*1.4+sm.userData.phase)*.07);
       // light strobe in party mode
       if(party)lightMats.forEach((m,i)=>m.emissiveIntensity=1.2+Math.sin(R.t*14+i)*.9);else lightMats.forEach(m=>m.emissiveIntensity=1.6);
       // ambient confetti (party only)

@@ -7,6 +7,7 @@
 .run-row-lab{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
 .run-skin{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font:inherit}
 .run-skin .sk-sw{width:30px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.run-skin .acc-ic{font-style:normal;font-size:20px;line-height:1}
 .run-skin small{font-size:11px;color:var(--ink2)}
 .run-skin.on{border-color:var(--accent);background:var(--accent-weak)}
 .run-skin.lock{opacity:.55;cursor:not-allowed}
