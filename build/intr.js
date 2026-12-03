@@ -7,13 +7,24 @@ const Intr=(()=>{
     pacu:['PACU','#14B8A6','M4 18h16M6 18V9h12v9M9 12h6'],pharmacy:['Pharmacy','#EC4899','M7 14l7-7a3.5 3.5 0 0 1 5 5l-7 7a3.5 3.5 0 0 1-5-5zM10.5 10.5l3 3'],
     ed:['Emergency dept','#DC2626','M12 5v14M5 12h14']};
   const CH={go:'Go now',finish:'Finish my task first',delegate:'Delegate',decline:'Decline'};
-  let on=store.get('intrOn',true),count=0,next=3+Math.floor(Math.random()*3),open=false,timer=null;
+  /* Pacing (backlog #5): 'low' (default) = roughly half as often as the original cadence; 'normal' = original (every 3-5 answers, 3 min reading). */
+  const pace=()=>store.get('intrPace','low')==='normal'?'normal':'low';
+  const gap=()=>pace()==='normal'?3+Math.floor(Math.random()*3):7+Math.floor(Math.random()*4);
+  const readMs=()=>pace()==='normal'?180000:360000;
+  let on=store.get('intrOn',true),count=0,next=gap(),open=false,timer=null;
   let seen=new Set(store.get('intrSeen',[])),miss=new Set(store.get('intrMiss',[]));
-  const active=()=>on&&filter==='all'&&INTR.length>0;
-  function pick(){const m=INTR.filter(x=>miss.has(x.id));if(m.length&&Math.random()<.6)return m[Math.floor(Math.random()*m.length)];
-    let u=INTR.filter(x=>!seen.has(x.id));if(!u.length){seen=new Set();store.set('intrSeen',[]);u=INTR}return u[Math.floor(Math.random()*u.length)]}
+  const active=()=>on&&INTR.length>0;
+  /* Section-specific content (backlog #3): chapter of an item comes from its src ("Ch 50 S14"); active chapter from the 1-chapter filter, then the route (guide-ch21, topic-<id>, any arg starting with a chapter number). */
+  const itemCh=it=>{const m=String(it.src||'').match(/Ch\s*(\d+)/);return m?m[1]:null};
+  function activeCh(){const h=location.hash.slice(1)||'home',i=h.indexOf('-'),v=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);
+    if(v==='topic'&&typeof G!=='undefined'){const t=G.find(x=>x.id===a);if(t)return t.ch}
+    let m=a.match(/^(?:ch)?(50|51|21)(?!\d)/);if(m)return m[1];
+    if(typeof filter!=='undefined'&&filter!=='all')return filter;return null}
+  const poolFor=ch=>{const c=ch?INTR.filter(x=>itemCh(x)===ch):[];return c.length?c:INTR};
+  function pick(){const P=poolFor(activeCh());const m=P.filter(x=>miss.has(x.id));if(m.length&&Math.random()<.6)return m[Math.floor(Math.random()*m.length)];
+    let u=P.filter(x=>!seen.has(x.id));if(!u.length){P.forEach(x=>seen.delete(x.id));store.set('intrSeen',[...seen]);u=P}return u[Math.floor(Math.random()*u.length)]}
   function icon(k){const d=KIND[k]||KIND.coworker;return `<svg viewBox="0 0 24 24" width=30 height=30 fill=none stroke="#fff" stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${d[2]}"/></svg>`}
-  function ring(it){if(open)return;open=true;const k=KIND[it.kind]||KIND.coworker;
+  function ring(it){if(open)return;open=true;try{window.LabAudio&&window.LabAudio.onInterrupt&&window.LabAudio.onInterrupt(it)}catch(e){}const k=KIND[it.kind]||KIND.coworker;
     const ov=document.createElement('div');ov.className='callov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Incoming call');
     ov.innerHTML=`<div class=callcard style="--k:${k[1]}"><div class=call-top><span class=call-live>● INCOMING CALL</span><span class=call-shift>Shift interruption</span></div>
       <div class=call-ava><span class=rg></span><span class="rg r2"></span><span class=ava>${icon(it.kind)}</span></div>
@@ -31,11 +42,14 @@ const Intr=(()=>{
       <button class="btn primary call-close" id=callclose>Back to work</button>`;
     const cl=ov.querySelector('#callclose');cl.focus();cl.onclick=()=>{ov.remove();open=false}}
   function fire(){if(!active()||open)return;ring(pick())}
-  function tick(){if(!active())return;count++;if(count>=next){count=0;next=3+Math.floor(Math.random()*3);setTimeout(fire,900)}}
-  function readTimer(){clearInterval(timer);timer=setInterval(()=>{const v=(location.hash.slice(1)||'home').split('-')[0];if(['guide','topic','full','compare'].includes(v)&&document.visibilityState==='visible')fire()},180000)}
-  function paint(){const b=document.getElementById('intrbtn');if(!b)return;const single=filter!=='all';
-    b.disabled=single;b.setAttribute('aria-pressed',String(on&&!single));
-    b.innerHTML=`<span class=idot></span><span class=lg>Interruptions: </span>${single?'off (1 chapter)':on?'on':'off'}`}
-  function toggle(){on=!on;store.set('intrOn',on);paint();if(on)readTimer()}
+  function tick(){if(!active())return;count++;if(count>=next){count=0;next=gap();setTimeout(fire,900)}}
+  function readTimer(){clearInterval(timer);timer=setInterval(()=>{const v=(location.hash.slice(1)||'home').split('-')[0];if(['guide','topic','full','compare'].includes(v)&&document.visibilityState==='visible')fire()},readMs())}
+  function paint(){const b=document.getElementById('intrbtn');if(!b)return;const ch=activeCh();
+    b.disabled=false;b.setAttribute('aria-pressed',String(on));
+    b.innerHTML=`<span class=idot></span><span class=lg>Interruptions: </span>${on?(ch&&poolFor(ch)!==INTR?'on · Ch '+ch:'on'):'off'}`}
+  function setOn(v){on=!!v;store.set('intrOn',on);count=0;next=gap();paint();clearInterval(timer);if(on)readTimer()}
+  function toggle(){setOn(!on)}
+  function setPace(p){store.set('intrPace',p==='normal'?'normal':'low');count=0;next=gap();if(on)readTimer()}
+  if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('hashchange',paint);
   readTimer();
-  return {tick,fire,paint,toggle,active,seen:()=>seen.size,total:()=>INTR.length}})();
+  return {tick,fire,paint,toggle,setOn,setPace,pace,active,activeCh,poolFor,isOn:()=>on,seen:()=>seen.size,total:()=>INTR.length}})();
