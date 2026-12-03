@@ -90,3 +90,17 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 .sim-resrow div{background:var(--surface2);border-radius:12px;padding:10px}.sim-resrow b{display:block;font-size:20px}.sim-resrow small{color:var(--muted);font-size:12px}
 .sim-resbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sim-mon,.sim-mon .bmon-strip,.sim-mon .bm-vit{overflow:hidden;max-width:100%}.sim-mon svg.bm-ecg{overflow:hidden;contain:paint}
+
+/* Difficulty levels */
+.sim-lv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px}
+.sim-lv button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 16px;font:650 13.5px var(--body);cursor:pointer}
+.sim-lv button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sim-lv button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sim-lvtx{flex:1;min-width:220px;font-size:12.5px;color:var(--muted);padding-left:6px}
+.sim-lvpill{margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--surface3);color:var(--ink2)}
+.sim-lvpill.guided{background:var(--ok-bg);color:var(--ok)}
+.sim-lvpill.challenge{background:var(--crit-bg);color:var(--crit)}
+.sim-opt.out{opacity:.45;text-decoration:line-through}
+.sim-v.hint{background:var(--accent-weak);border-left:4px solid var(--accent);color:var(--ink)}
+.sim-chip.lock{border-style:dashed;opacity:.9}
+@media(max-width:760px){.sim-lvtx{flex-basis:100%;padding-left:2px}.sim-lv button{flex:1}}
