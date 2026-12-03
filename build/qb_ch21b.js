@@ -30,11 +30,10 @@ ans:14080,tol:0,unit:'mL',hint:'Enter a whole number.',
 steps:`<ol><li>Parkland: 4 mL × kg × %TBSA</li><li>4 × 88 = 352</li><li>352 × 40 = <b>14,080 mL</b> over 24 hours</li><li>Half (7,040 mL) in the first 8 hours post-burn; 7,040 mL over the next 16 hours</li></ol>`,
 st:"Write the formula before you plug in numbers.",src:"Ch 21 S147"},
 
-{id:'qb21-32',tp:'b38',fmt:'num',fx:'Parkland uses only partial- and full-thickness %TBSA (superficial excluded) before calculating the first-8-hour rate',
-stem:`<p>Mr. Achterberg weighs 198 lb. His burn map shows <b>32% partial- and full-thickness</b> burns plus <b>12% superficial</b> (sunburn-like) redness on his back. Fluids are started at the scene at the time of the burn.</p><p>Using the Parkland formula, what rate (mL/hr) should run for the <b>first 8 hours</b>?</p>`,
-ans:720,tol:0,unit:'mL/hr',hint:'Round to the nearest whole number.',
-steps:`<ol><li>198 lb ÷ 2.2 = 90 kg</li><li>Count only partial + full thickness: 32% (the 12% superficial is not counted <b class=std>Std</b>)</li><li>4 × 90 × 32 = 11,520 mL/24 hr</li><li>First half = 5,760 mL over 8 hours</li><li>5,760 ÷ 8 = <b>720 mL/hr</b></li></ol>`,
-st:"Drop the superficial percentage before you multiply.",src:"Ch 21 S147 (Std)"},
+{id:'qb21-32',tp:'b38',fmt:'mc',fx:'Second 24 hours of burn resuscitation: as capillary leak slows, plans add colloid (albumin) and D5W to replace evaporative loss instead of continuing high-volume crystalloid',
+stem:`<p>Mr. Achterberg is 24 hours into burn fluid resuscitation. His first-day crystalloid has run per protocol and his urine output is at goal.</p><p>Which change should the nurse anticipate for the second 24 hours?</p>`,
+o:[["A shift toward colloid such as albumin plus D5W for evaporative losses",1,"After the first day the capillary leak slows, so plans typically add colloid (albumin) and D5W to replace ongoing evaporative loss instead of continuing large-volume crystalloid."],["Doubling the crystalloid infusion rate for another full 24 hours",0,"High-volume crystalloid is not simply continued once the capillary leak begins to close."],["Switching entirely to oral fluids immediately",0,"Oral intake advances as tolerated but does not replace IV resuscitation at 24 h in a major burn."],["Stopping all IV fluids once 24 hours have passed",0,"Fluids continue; the composition changes, it is not stopped."]],
+st:"Day one is crystalloid; the second 24 h add colloid and D5W.",src:"Ch 21 S147 (Std)"},
 
 {id:'qb21-33',tp:'b38',fmt:'mx',
 stem:`<p>A nurse is tracking fluid shifts in Mr. Abara, 36, who has a 45% TBSA burn.</p><p>For each finding, specify when it is most expected.</p>`,
@@ -43,7 +42,7 @@ rows:[["Rising hematocrit from hemoconcentration",0,"Plasma leaks into the inter
 st:"Leak first (edema, ↑Hct, low CO), then return (diuresis, ↓Na).",src:"Ch 21 S118–119"},
 
 /* ---------- #39 Rule of 9s ---------- */
-{id:'qb21-34',tp:'b39',fmt:'num',
+{id:'qb21-34',tp:'b39',fmt:'num',fx:'Rule of Nines: the trunk (chest + abdomen) plus one whole arm and one anterior leg total 36%; the superficial face sunburn is dropped',
 stem:`<p>Using the adult Rule of Nines chart (head 9, chest 9, abdomen 9, upper back 9, lower back 9, each arm 9, each leg anterior 9 and posterior 9, perineum 1), calculate the %TBSA for Mr. Kofi:</p><ul><li>Partial-thickness burns to the entire chest and abdomen</li><li>Full-thickness burns to the entire right arm</li><li>Partial-thickness burn to the front of the right leg</li><li>Superficial (first-degree) sunburn of the face</li></ul>`,
 ans:36,tol:0,unit:'% TBSA',hint:'Enter a whole number.',
 steps:`<ol><li>Chest 9 + abdomen 9 = 18</li><li>Entire right arm = 9</li><li>Anterior right leg = 9</li><li>Face sunburn is superficial → <b>not counted</b></li><li>18 + 9 + 9 = <b>36%</b></li></ol>`,

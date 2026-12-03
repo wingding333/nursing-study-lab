@@ -34,7 +34,7 @@ st:"Know the slide's lab list (WBC, ALP, AST, LDH, bilirubin), and anything outs
 
 /* ---------- #15 Chronic cholecystitis with biliary obstruction ---------- */
 {id:'qb51-04',tp:'b15',fmt:'hl',fx:'Which obstruction findings excess bilirubin explains (icterus, itch, clay stool, dark urine) vs bile-salt or vitamin K effects',
-stem:`<p>Mr. Delacroix-Hume, 60, has chronic cholecystitis with a stone in the common bile duct. The nurse knows total bilirubin is the priority lab. <b>Click to highlight the findings that excess circulating bilirubin explains.</b></p>`,
+stem:`<p>Mr. Delacroix-Hume, 60, has chronic cholecystitis with a stone in the common bile duct. <b>Click to highlight the findings that excess circulating bilirubin explains.</b></p>`,
 p:["Assessment: ",["yellow sclerae",1,"Icterus is bilirubin deposited in the sclera."],", ",["itching over his arms and back",1,"Pruritus comes from bilirubin and bile salts in the skin; the professor ties itching to excess bilirubin (S89–90)."],", ",["clay-colored stools",1,"No bilirubin reaches the gut to color the stool (S15, S89–90)."],", ",["dark, frothy urine",1,"Conjugated bilirubin is excreted by the kidneys (S89–90)."],", ",["greasy stools that float",0,"Steatorrhea comes from missing bile for fat absorption (S15), not from bilirubin itself."],", ",["new bruises on both forearms",0,"Bruising reflects poor vitamin K absorption without bile <b class=std>Std</b>, not bilirubin."],", and ",["belching after meals",0,"Eructation is a gallbladder GI symptom unrelated to bilirubin."],"."],
 st:"Ask of each cue: is bilirubin the pigment behind it?",src:"Ch 51 S15, S89–90"},
 

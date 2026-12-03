@@ -30,10 +30,10 @@ rows:[["Weight down 0.6 kg since yesterday",0,"Gradual weight loss is the goal o
 st:"For a drug-monitoring matrix, separate the intended effect (weight, girth) from the dangerous extreme of the same effect (low Na⁺, orthostasis).",src:"Ch 50 S28, S38"},
 
 /* ---------- #2 Hepatitis C transmission ---------- */
-{id:'qb50-04',fx:'HCV risk factors: 1945–1965 birth cohort, transfusion before 1992, hemodialysis, incarceration',tp:'b2',fmt:'sata',
+{id:'qb50-04',fx:'HCV risk recognition across many histories: hemodialysis, incarceration, shared drug paraphernalia, unsterile tattoo and perinatal exposure (vs hepatitis A and E exposures)',tp:'b2',fmt:'sata',
 stem:`<p>A nurse at a community screening event reviews the histories of several adults.</p><p>Which clients should the nurse identify as having a risk factor for hepatitis C? <b>Select all that apply.</b></p>`,
-o:[["A 66-year-old born in 1960",1,"Adults born from 1945 to 1965 (baby boomers) are a listed HCV risk group."],
-["A 41-year-old who received a blood transfusion in 1989",1,"Blood, blood products, or organ transplants received <b>before 1992</b> are a listed HCV risk."],
+o:[["A 27-year-old who got a tattoo at an unlicensed shop",1,"Tattoos or piercings done with unsterile or shared equipment are a listed HCV risk."],
+["A 2-month-old infant born to a mother with hepatitis C",1,"Perinatal transmission from an HCV-positive mother to the newborn is a listed route."],
 ["A 29-year-old who ate raw oysters on a recent trip",0,"Shellfish from contaminated water is a <b>hepatitis A</b> risk (fecal-oral), not HCV."],
 ["A 58-year-old who receives hemodialysis three times weekly",1,"Hemodialysis is a listed HCV risk."],
 ["A 35-year-old who works as a line cook",0,"Food handlers are linked to <b>hepatitis A</b> transmission."],

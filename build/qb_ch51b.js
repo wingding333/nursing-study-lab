@@ -99,10 +99,10 @@ o:[["\"It's mainly used to track the cancer after it's diagnosed.\"",1,"CA 19-9 
 ["\"It's used to decide which chemotherapy drugs you'll receive.\"",0,"That isn't its stated purpose."]],
 st:"Diagnosis vs monitoring: CA 19-9 is for monitoring.",src:"Ch 51 S65"},
 
-{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Amylase and lipase are increased in pancreatic cancer too, not only pancreatitis (S65)',
-stem:`<p>Ms. Ruiz-Ortega, 69, has jaundice and a 6 kg weight loss. She does not drink alcohol. Lipase 240 U/L (0 to 160 U/L); amylase 118 U/L (23 to 85 U/L). She asks, “Does that mean I have pancreatitis?”</p><p>Which response is accurate?</p>`,
-o:[["“They can also rise with a pancreatic tumor, so more tests are needed.”",1,"S65: amylase, lipase, alkaline phosphatase and bilirubin are all increased in pancreatic cancer."],["“Yes, enzymes this high confirm acute pancreatitis by themselves.”",0,"Elevated enzymes are not specific to pancreatitis; her jaundice and weight loss need a work-up."],["“These are liver tests, so they only reflect your jaundice.”",0,"Amylase and lipase are pancreatic enzymes."],["“They rise only after heavy alcohol use, so the lab is wrong.”",0,"Many causes raise these enzymes, including a tumor."]],
-st:"Same enzymes, different disease.",src:"Ch 51 S65"},
+{id:'qb51-36',tp:'b25',fmt:'mc',fx:'Amylase and lipase are nonspecific: they also rise in renal failure, bowel ischemia and salivary disease, so an elevation supports but cannot confirm a diagnosis',
+stem:`<p>Ms. Ruiz-Ortega, 69, has jaundice and a 6 kg weight loss. She does not drink alcohol. Lipase 240 U/L (0 to 160 U/L); amylase 118 U/L (23 to 85 U/L). She asks, “Does a high level pin down exactly what is wrong?”</p><p>Which response is accurate?</p>`,
+o:[["“Other conditions also raise these enzymes, so they can't confirm a cause”",1,"Amylase and lipase rise with renal failure, bowel ischemia, salivary disease and pancreatic tumors, so an elevation is nonspecific; her jaundice and weight loss still need a full work-up."],["“Yes, enzymes this high confirm acute pancreatitis by themselves.”",0,"Elevated enzymes are not specific to pancreatitis."],["“These are liver tests, so they only reflect your jaundice.”",0,"Amylase and lipase are pancreatic enzymes, not liver tests."],["“They rise only after heavy alcohol use, so the lab is wrong.”",0,"Many causes raise these enzymes, not only alcohol."]],
+st:"A high amylase or lipase is nonspecific; it cannot name the cause.",src:"Ch 51 S65 (Std)"},
 
 /* ---------- #26 NG tube maintenance ---------- */
 {id:'qb51-37',tp:'b26',fmt:'mc',fx:'No NG drainage with distention → check connections and placement, flush per order',
