@@ -169,3 +169,5 @@ LAST PUBLISHED: 1796329020-180a (Version 29)
 LAST PUBLISHED: 1796334801-6423 (Version 30, 12/3 — main b5de336: Code Run v5, break experience, settings, glossary+search; Lia OK'd screenshots)
 [x] 12/3 round 2 landed on main (NOT PUBLISHED, awaiting Lia's screenshot OK): Interactive modes 2098fa2 (drag-order, diagram hotspots, matching, branching cases), burn simulator Learn mode + Sim lab Guided/Standard/Challenge b6dc1d3 (fixed 4 mislabeled %TBSA presets), home glass squircle tiles + footer f783230, lab copy deterrents + security plan/ADR-5 8ad9a82, settings guard toggle 6b46e0d. Full play*.py serial regression green (play_cram phone flaked once on seeded-localStorage reload, passes on rerun). Review: ih-bili-q1 vs sim-b18-c2 fx overlap 0.44 (limit 0.45). Server (server/) still has no answer protection — Studio only per Lia.
 LAST PUBLISHED: 1796334801-6423 (Version 30)
+
+LAST PUBLISHED: 1796368909-9b25 (Version 31, 12/4 07:21 UTC, source 5c18fdf: Code Run v6, whole-lab game bank, round 2. Lia: "publish without checking with me". Real-device fps unverified.)
