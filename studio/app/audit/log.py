@@ -78,9 +78,10 @@ def append(conn: Connection, tenant_id: str, *, actor: str, action: str, resourc
 def verify_chain(conn: Connection, tenant_id: str) -> list[bytes]:
     """Recompute the whole chain. Returns the hashes in order; raises on the first break."""
     prev, hashes = GENESIS, []
-    rows = conn.execution_options(stream_results=True).execute(text(
+    # per-statement option: Connection.execution_options would leave the whole connection streaming
+    rows = conn.execute(text(
         "SELECT seq,ts,actor,action,resource,decision,result,detail,prev_hash,hash FROM audit_log "
-        "WHERE tenant_id=:t ORDER BY seq"), {"t": str(tenant_id)})
+        "WHERE tenant_id=:t ORDER BY seq"), {"t": str(tenant_id)}, execution_options={"stream_results": True})
     for r in rows:
         if bytes(r.prev_hash) != prev:
             raise AuditError(f"chain broken before seq {r.seq}")

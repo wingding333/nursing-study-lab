@@ -26,6 +26,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from app import lifecycle
 from app.ai.model import LocalModel, ModelError
 from app.audit import log as audit
 from app.auth import service as auth
@@ -351,6 +352,16 @@ def create_app(settings: Settings, engine: Engine, ring: KeyRing, model: LocalMo
                 "WHERE d.collection_id=:c ORDER BY v.created_at DESC"), {"c": collection_id})
             return [{"version_id": str(r.id), "title": r.title, "fmt": r.fmt, "chunks": r.chunks,
                      "created_at": r.created_at.isoformat()} for r in rows]
+
+    @app.post("/api/versions/{version_id}/delete")
+    def delete_document(version_id: uuid.UUID, body: In, who=Depends(user)):
+        lifecycle.delete_document(engine, settings, user_id=who.user_id, version_id=str(version_id))
+        return {}
+
+    @app.get("/api/me/export")
+    def export_me(who=Depends(user)):
+        limiter.check(("export", who.user_id), 5)
+        return lifecycle.export_own_data(engine, settings, user_id=who.user_id)
 
     # --- generation and review -----------------------------------------------------------------
     @app.post("/api/versions/{version_id}/generate")

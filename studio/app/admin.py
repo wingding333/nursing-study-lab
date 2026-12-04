@@ -9,6 +9,8 @@
 
 Sender side (no database):
   python -m app.admin keygen --out FILE
+  python -m app.admin backup --out FILE | verify-backup --file FILE | purge
+  python -m app.admin restore --file FILE   (needs STUDIO_DATABASE_URL_MIGRATE)
   python -m app.admin send --key FILE --sender NAME --collection UUID --url URL FILE
       (API credential from STUDIO_IMPORT_TOKEN, recipient from STUDIO_SERVER_ID)
 """
@@ -25,6 +27,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from sqlalchemy import text
 
+from app import backup, lifecycle
 from app.audit import log as audit
 from app.auth import service as auth
 from app.config import Settings, load_settings
@@ -118,6 +121,7 @@ def main(argv: list[str] | None = None) -> None:
     for name, flags in (("init", ["--owner"]), ("reissue", ["--user"]), ("rotate-key", []),
                         ("add-sender", ["--sender", "--public-key", "--collection"]),
                         ("revoke-sender", ["--sender"]), ("importer", ["--name"]), ("keygen", ["--out"]),
+                        ("backup", ["--out"]), ("verify-backup", ["--file"]), ("restore", ["--file"]), ("purge", []),
                         ("send", ["--key", "--sender", "--collection", "--url"])):
         command = sub.add_parser(name)
         for flag in flags:
@@ -145,6 +149,16 @@ def main(argv: list[str] | None = None) -> None:
         print("new key id:", KeyRing(settings.kek_dir, "document").create_key())
     elif a.cmd == "add-sender":
         add_sender(engine, settings, a.sender, a.public_key, a.collection)
+    elif a.cmd == "backup":
+        print("backup id:", backup.create(engine, settings, Path(a.out)))
+    elif a.cmd == "verify-backup":
+        data = backup.read(settings, Path(a.file))
+        print("authentic; rows:", sum(map(len, data["tables"].values())), "files:", len(data["files"]))
+    elif a.cmd == "restore":
+        backup.restore(make_engine(os.environ["STUDIO_DATABASE_URL_MIGRATE"]), settings, Path(a.file))
+        print("restored")
+    elif a.cmd == "purge":
+        print("rows removed:", lifecycle.purge_expired(engine, settings))
     elif a.cmd == "revoke-sender":
         revoke_sender(engine, settings, a.sender)
     else:
