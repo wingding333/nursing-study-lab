@@ -69,8 +69,8 @@ hot:[
  qs:[
   {z:'cystic',q:'A gallstone lodges in the duct that leaves the gallbladder. She has pain after a fatty meal, but bilirubin and liver enzymes stay normal. Where is it?',
    why:'The cystic duct drains only the gallbladder. Blocking it causes colic or gallbladder inflammation, but bile from the liver still reaches the intestine, so there is no jaundice.',fx:'stone location by effect: cystic duct blockage gives colic without jaundice'},
-  {z:'cbd',q:'A stone blocks the duct that carries bile from both the liver and the gallbladder. Expect jaundice, dark urine and clay-colored stools. Where is it?',
-   why:'The common bile duct is the final shared pathway. Blocking it stops all bile outflow, so conjugated bilirubin backs into the blood and urine while stool loses its pigment.',fx:'common bile duct blockage gives jaundice, dark urine and clay stools'},
+  {z:'cbd',q:'Labs show a rising direct (conjugated) bilirubin and alkaline phosphatase, and the plan is ERCP stone extraction. The stone sits in the shared duct below where the cystic duct joins. Where is it?',
+   why:'The common bile duct carries bile from both the liver and the gallbladder. A stone there causes a cholestatic lab pattern (direct bilirubin and alkaline phosphatase up) and is reached by ERCP through the ampulla.',fx:'locating a stone below the cystic duct junction from cholestatic labs (direct bilirubin, ALP)'},
   {z:'ampulla',q:'One stone sits at the shared opening into the duodenum. Bile and pancreatic juice both back up and lipase rises. Where?',
    why:'At the ampulla of Vater the bile duct and the pancreatic duct usually meet, so one stone can cause cholestasis and gallstone pancreatitis together.',fx:'ampulla stone blocks bile and pancreatic outflow together'},
   {z:'pancreas',q:'A tumor in the head of this organ squeezes the bile duct as it passes through, causing painless jaundice. Which organ?',
