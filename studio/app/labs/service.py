@@ -1,7 +1,7 @@
 """Lab generation from one parsed document version with the local model, then human review.
 
 The caller passes an already authenticated user id (authentication itself is not built); this module
-checks that the user is an active owner. Chunks are selected in document order after authorisation;
+checks role and collection membership. Chunks are selected in document order after authorisation;
 there are no embeddings or similarity search yet.
 
 Grounding check: every question needs a quote that appears verbatim (whitespace-normalised) in a chunk
@@ -20,6 +20,7 @@ from sqlalchemy.engine import Engine
 
 from app.ai.model import LocalModel
 from app.audit import log as audit
+from app.authz import READERS, STAFF, require
 from app.db import tenant_tx
 
 QTYPES = ("mc", "msel", "case", "short", "flashcard")
@@ -62,12 +63,6 @@ SYSTEM = (
 
 class LabError(Exception):
     pass
-
-
-def _require_owner(conn: Connection, user_id: str) -> None:
-    if not conn.execute(text("SELECT 1 FROM users WHERE id=:u AND role='owner' AND active"),
-                        {"u": user_id}).scalar():
-        raise PermissionError("owner role required")
 
 
 def _norm(s: str) -> str:
@@ -134,7 +129,7 @@ def generate(engine: Engine, tenant: str, model: LocalModel, *, user_id: str, co
     if qtype not in QTYPES or not 1 <= count <= MAX_QUESTIONS:
         raise LabError("bad request")
     with tenant_tx(engine, tenant) as conn:
-        _require_owner(conn, user_id)
+        require(conn, user_id, STAFF, collection_id)
         rows = conn.execute(text(
             "SELECT c.id, c.text FROM chunks c "
             "JOIN document_versions v ON v.tenant_id=c.tenant_id AND v.id=c.version_id "
@@ -162,7 +157,7 @@ def generate(engine: Engine, tenant: str, model: LocalModel, *, user_id: str, co
 
     created, rejected = [], []
     with tenant_tx(engine, tenant) as conn:
-        _require_owner(conn, user_id)  # may have been revoked while the model ran
+        require(conn, user_id, STAFF, collection_id)  # may have been revoked while the model ran
         seen = {_norm(s).lower() for s in conn.execute(
             text("SELECT stem FROM questions WHERE collection_id=:c"), {"c": collection_id}).scalars()}
         for raw in reply["questions"]:
@@ -196,7 +191,12 @@ def generate(engine: Engine, tenant: str, model: LocalModel, *, user_id: str, co
 def review(engine: Engine, tenant: str, *, user_id: str, question_id: str, approve: bool) -> None:
     status = "approved" if approve else "rejected"
     with tenant_tx(engine, tenant) as conn:
-        _require_owner(conn, user_id)
+        require(conn, user_id, STAFF)
+        collection = conn.execute(text("SELECT collection_id FROM questions WHERE id=:q"),
+                                  {"q": question_id}).scalar()
+        if collection is None:
+            raise LabError("no pending question with that id")
+        require(conn, user_id, STAFF, str(collection))
         changed = conn.execute(text(
             "UPDATE questions SET review_status=:s, reviewed_by=:u WHERE id=:q AND review_status='pending_review'"),
             {"s": status, "u": user_id, "q": question_id}).rowcount
@@ -209,7 +209,7 @@ def review(engine: Engine, tenant: str, *, user_id: str, question_id: str, appro
 def lab(engine: Engine, tenant: str, *, user_id: str, collection_id: str) -> list[dict]:
     """Approved questions only. Answer keys, explanations and evidence quotes are not selected."""
     with tenant_tx(engine, tenant) as conn:
-        _require_owner(conn, user_id)
+        require(conn, user_id, READERS, collection_id)
         rows = conn.execute(text(
             "SELECT id, qtype, stem, options, difficulty, objective FROM questions "
             "WHERE collection_id=:c AND review_status='approved' ORDER BY created_at, id"),
