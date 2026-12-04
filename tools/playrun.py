@@ -64,6 +64,7 @@ async def wait_phase(pg, ph, ms=12000):
     return False
 
 async def run_gate(pg, how, right, tag=None, shots=None):
+    gn0 = await pg.evaluate("RUN.gN")
     ok = await pg.evaluate("RUN.gate.ok"); tgt = ok if right else (ok + 1) % 3
     if how == 'key':
         cur = await pg.evaluate("RUN.lane")
@@ -90,7 +91,8 @@ async def run_gate(pg, how, right, tag=None, shots=None):
             await geom(pg, f'{tag} approach'); await pg.locator('#runstage').screenshot(path=shots[0]); shot = True
         if await pg.evaluate("RUN.phase!=='approach'"): break
         await pg.wait_for_timeout(40)
-    check(await pg.evaluate("RUN.phase==='result'||RUN.over"), f'{tag} gate never resolved')
+    st = await pg.evaluate("[RUN.phase,RUN.paused,RUN.gate&&RUN.gate.z,document.hidden]")
+    check(await pg.evaluate(f"RUN.gN>{gn0}||RUN.over"), f'{tag} gate never resolved {st}')
     await pg.wait_for_timeout(260)
     await geom(pg, f'{tag} feedback')
     if shots and len(shots) > 1:
@@ -173,7 +175,7 @@ async def full_flow(pg, n, touch):
     check(nm >= 2, f'{n} summary lists {nm} misses (expected >=2)')
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_summary_{n}.png'); await geom(pg, f'{n} summary')
     # Review these: replay only the misses, no hearts lost (starts at 5)
-    await pg.click('text=Review these'); await pg.wait_for_timeout(300)
+    await pg.click('text=Retry missed'); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN.review&&RUN.qTotal==" + str(nm)), f'{n} review queue size')
     for i in range(nm + 2):
         if await pg.evaluate("RUN.over"): break

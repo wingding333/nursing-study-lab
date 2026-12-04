@@ -117,7 +117,7 @@ function runGateOK(q){if(q.fmt!=='mc'||!q.o||q.o.length<3||q.o.filter(o=>o[1]).l
   return st.length<=RUN_GATE_STEM&&!/\b(above|exhibit|chart|following table)\b/i.test(st)&&q.o.every(o=>runTxt(o[0]).length<=RUN_GATE_OPT&&!/<(table|ul|div|img|svg)/i.test(o[0])&&!/\b(all|none|both) of (the|these)\b/i.test(o[0]))}
 /* NGN items only make sense with their case chart, so the chart travels with the item (collapsed) */
 function runChart(c,i){const E=c.ehr,notes=E.notes.filter(n=>!n[3]).map(n=>[n[0],n[1]]);for(let k=1;k<=i;k++){const u=c.unfold&&c.unfold[k];if(u)notes.push([u[0],u[1]])}
-  return `<details class=run-chart open><summary>Patient chart · ${esc(c.who)}</summary><div>${notes.map(n=>`<p><b>${esc(n[0])}</b> ${n[1]}</p>`).join('')}<p><b>History</b></p>${E.hp}
+  return `<details class=run-chart open><summary>Patient chart · ${esc(c.who)}</summary><div>${notes.map(n=>`<p><b>${esc(n[0])}</b> ${n[1]}</p>`).join('')}${E.hp}
   <div class=tablewrap><table class=t><tr><th>Time</th><th>Temp</th><th>HR</th><th>RR</th><th>BP</th><th>SpO₂</th><th>Pain</th></tr>${E.vs.map(v=>`<tr>${v.map(x=>`<td>${esc(String(x))}</td>`).join('')}</tr>`).join('')}</table></div>
   <div class=tablewrap><table class=t><tr><th>Lab (reference)</th><th>${esc(E.labcols[0])}</th><th>${esc(E.labcols[1])}</th></tr>${E.labs.map(l=>`<tr><td>${esc(l[0])} (${esc(l[1])})</td><td>${esc(l[2])}</td><td>${esc(l[3])}${l[4]?' '+l[4]:''}</td></tr>`).join('')}</table></div>
   <p><b>Orders</b></p><ul>${E.orders.map(o=>`<li>${o}</li>`).join('')}</ul></div></details>`}
@@ -840,7 +840,7 @@ function makeRun3D(THREE,AD){
           else{G.sign.scale.setScalar(l===R.gate.pick?1.04:.92);if(R.gate.res==='ok'&&l===R.gate.pick)G.field.scale.y=Math.max(.02,1-(R.gate.t||0)*4)}
           G.decal.visible=gz>3&&!R.gate.res});
         // fade the arch out as the camera passes through it
-        gateG.visible=gateG.position.z<3}
+        gateG.visible=gateG.position.z<.4}
       else gateG.visible=false;
       for(const k in pools)for(const m of pools[k])m.visible=false;
       for(const o of (R.objs||[])){if(o.z<=.1||o.z>40||o.got)continue;const m=getObs(worldKey,o.k);m.position.set((o.lane-1)*LANEW,0,-(o.z)*ZU);if(m.userData.spin){m.userData.spin.rotation.y=rm?0:t*2.2;m.userData.spin.position.y=1.15+(rm?0:Math.sin(t*3)*.08)}}
