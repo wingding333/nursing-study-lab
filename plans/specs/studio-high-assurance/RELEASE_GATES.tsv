@@ -1,0 +1,15 @@
+Gate	Required evidence	Acceptance
+G01	Threat model, classification, SSP, topology, profile	Owner and reviewer approve; no unknown trust boundaries
+G02	53B tailored high baseline, 53A assessment plan, ASVS/AISVS versioned controls	Each applicable control maps to actual evidence; exceptions independently reviewed
+G03	Boot measurements, firmware inventory, VM confinement results	Unapproved boot denied sensitive key release where implemented; parser escape tests pass
+G04	Network policy, capture logs, egress and route tests	No unauthorized outbound traffic including DNS; DB/model/admin unavailable to clients
+G05	IdP config, hardware key enrollment, revocation and recovery exercises	Privileged phishing resistance, no downgrade, stolen-device revocation, dual custody verified
+G06	Crypto inventory, active CMVP certs and approved-mode evidence if required	Exact operating environment verified; wrong key/tampered ciphertext fails closed
+G07	Authorization matrix, real DB role tests, tenant boundary tests	No unauthorized data, cache, job, export or retrieval access
+G08	Signed import fixtures and malicious file corpus	Unauthorized/replayed/tampered inputs rejected; valid malicious files confined
+G09	AI adversarial corpus and reviewed exam sample	No unauthorized retrieval or tool access; citations grounded; keys not prematurely disclosed
+G10	SBOM, vulnerability scan, SLSA provenance, signed offline update drill	Tampered/unknown/rollback artifacts rejected; no unsupported L3 claim
+G11	Audit integrity, incident response and backup restore evidence	Recovery objectives met; logs contain no sensitive payloads
+G12	Independent source review, infrastructure/app/AI penetration report and retest	No unresolved high/critical issues; lower risk approved by owner
+G13	ISO ISMS external audit and scoped certificate if mandatory; product evaluation if contracted	Actual certificate and scope independently checked; no self-certification
+G14	Final signed deployment record, privacy approval, rollback procedure	No sensitive production until applicable gates pass; failure blocks release

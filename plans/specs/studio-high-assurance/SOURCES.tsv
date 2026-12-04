@@ -1,0 +1,25 @@
+Reference	Official URL
+OWASP ASVS	https://asvs.owasp.org/
+OWASP certification policy	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x04-Assessment_and_Certification.md
+ISO 27001	https://www.iso.org/standard/27001
+ANAB accreditation	https://anab.ansi.org/accreditation/iso-iec-27001-information-security/
+NIST SSDF	https://csrc.nist.gov/pubs/sp/800/218/final
+HHS HIPAA certification FAQ	https://www.hhs.gov/hipaa/for-professionals/faq/are-we-required-to-certify-our-organizations-compliance-with-the-standards/index.html
+HHS Security Rule	https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html
+OWASP uploads	https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+OWASP RAG	https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html
+OWASP password storage	https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+PostgreSQL RLS	https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+pgvector	https://github.com/pgvector/pgvector
+FastAPI security	https://fastapi.tiangolo.com/tutorial/security/
+llama.cpp	https://github.com/ggml-org/llama.cpp
+Zero trust architecture	https://csrc.nist.gov/pubs/sp/800/207/final	Trust architecture
+High control baseline	https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final	High-impact baseline and tailoring
+Control assessment	https://csrc.nist.gov/pubs/sp/800/53/a/r5/final	Independent assessment procedures
+Digital authentication	https://pages.nist.gov/800-63-4/sp800-63b.html	AAL3 and hardware credentials
+Validated cryptography	https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules	Verify module certificates and environments
+AI security verification	https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs	AI Level 3 target
+RAG security	https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html	Retrieval authorization and untrusted data
+Build provenance	https://slsa.dev/spec/v1.0/levels	Build L3 target; verify current stable version
+Artifact signing	https://github.com/sigstore/cosign	Offline verification tooling; assess crypto profile compatibility
+Common Criteria overview	https://www.commoncriteriaportal.org/	Product evaluation scheme and scope
