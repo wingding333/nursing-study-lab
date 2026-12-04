@@ -171,3 +171,5 @@ LAST PUBLISHED: 1796334801-6423 (Version 30, 12/3 — main b5de336: Code Run v5,
 LAST PUBLISHED: 1796334801-6423 (Version 30)
 
 LAST PUBLISHED: 1796368909-9b25 (Version 31, 12/4 07:21 UTC, source 5c18fdf: Code Run v6, whole-lab game bank, round 2. Lia: "publish without checking with me". Real-device fps unverified.)
+[x] 12/4 ~09:00 scheduled resume (unattended): seq-10 list verified closed (V31 live, Studio slices landed, SECURITY-2 landed). Reworded ih-bili-q1 → cholestatic-lab localization (bebbd6c); checks 0/0, node smoke errors [] both sizes. NOT published (needs force; unattended). Python Playwright missing in this container. Handoff seq 11.
+LAST PUBLISHED: 1796368909-9b25 (Version 31; main bebbd6c adds only the ih-bili-q1 reword, unpublished)
