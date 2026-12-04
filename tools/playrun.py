@@ -1,4 +1,4 @@
-"""Code Run v4 regression. Tests BOTH renderers:
+"""Code Run v6 regression. Tests BOTH renderers:
  - 3D (Three.js 0.170.0 via dynamic import; CDN routed to a locally unpacked three.module.js), and
  - the 2.5D canvas fallback (WebGL stubbed out so the import never fires).
 Plays every phase (read, keyboard/tap/swipe/click lanes, correct + wrong feedback, combo, boss, pause on hidden tab,
@@ -24,6 +24,8 @@ ANS = """()=>{const r=document.querySelector('#runqq .q');if(!r)return;const o=[
 GEOM = """()=>{const st=document.querySelector('#runstage').getBoundingClientRect();const bad=[];
  for(const s of ['.run-rcard','#runlanes','#runflash','.run-card','.run-qcard','.run-hud']){const e=document.querySelector(s);if(!e||e.closest('[hidden]')||e.hidden)continue;
   const r=e.getBoundingClientRect();if(r.width===0)continue;if(r.left<st.left-1||r.right>st.right+1||r.top<st.top-1||r.bottom>st.bottom+1)bad.push(s+' outside stage');}
+ const cvb=document.querySelector('#runcv').getBoundingClientRect();for(const s of ['#runlanes','#runflash']){const e=document.querySelector(s);if(e&&!e.hidden&&e.getBoundingClientRect().top<cvb.bottom-2)bad.push(s+' covers the playfield')}
+ document.querySelectorAll('#runlanes:not([hidden]) .rl').forEach(b=>{if(b.scrollHeight>b.clientHeight+2)bad.push('answer card text clipped')});
  document.querySelectorAll('#runlanes:not([hidden]) .rl').forEach(b=>{if(parseFloat(getComputedStyle(b).fontSize)<12)bad.push('lane text <12px')});
  if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal overflow');return bad}"""
 FAILS = []
@@ -120,7 +122,7 @@ async def full_flow(pg, n, touch):
     check(await pg.evaluate("RUN.hearts===5"), f'{n} did not start with 5 hearts')
     check(await pg.evaluate("RUN.phase==='read'&&!document.querySelector('#runread').hidden"), f'{n} read card missing')
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_read_{n}.png'); await geom(pg, f'{n} read')
-    await pg.evaluate("RUN.sp=RUN_SPEEDS.chill")  # no obstacles -> deterministic lane checks
+    await pg.evaluate("RUN.sp=RUN_SPEEDS.chill;RUN.noToken=true")  # no obstacles -> deterministic lane checks
     await run_gate(pg, 'key', True, f'{n} g1', [f'shots/run3d_approach_{n}.png', f'shots/run3d_fb_ok_{n}.png'])
     await run_gate(pg, 'letter', False, f'{n} g2', None)
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_fb_bad_{n}.png')
@@ -151,6 +153,19 @@ async def full_flow(pg, n, touch):
     await wait_phase(pg, 'result'); await pg.wait_for_timeout(200)
     if await pg.evaluate("RUN.wait"): await pg.keyboard.press('Enter')
     await wait_phase(pg, 'read')
+    # ? token: collecting it pauses for a full question; no heart at stake; run resumes
+    await pg.evaluate("RUN.sp=RUN_SPEEDS.chill")
+    hb = await pg.evaluate("RUN.hearts")
+    await pg.click('.run-rgo .btn'); await pg.evaluate("RUN.objs.push({k:'q',lane:RUN.lane,z:1.5})")
+    check(await wait_phase(pg, 'token'), f'{n} token did not open a question')
+    await pg.locator('#runstage').screenshot(path=f'shots/run3d_token_{n}.png'); await geom(pg, f'{n} token')
+    await pg.evaluate(ANS); await pg.click('#runqq .sub'); await pg.click('#runqq .run-qnext .btn')
+    check(await pg.evaluate(f"RUN.phase==='approach'&&RUN.hearts==={hb}&&RUN.tN===1"), f'{n} token resume/heart rule')
+    await wait_phase(pg, 'result'); await pg.wait_for_timeout(200)
+    if await pg.evaluate("RUN.wait"): await pg.keyboard.press('Enter')
+    await wait_phase(pg, 'read')
+    # whole-lab bank: chapter filter respected, no repeats until exhausted
+    check(await pg.evaluate("(()=>{const f=filter;filter='51';store.set('runseen',{});const g=runPool(),s=new Set();let ok=g.length>0&&g.every(x=>x[3]==='51');for(let i=0;i<g.length;i++)s.add(runTake('g')[6].id);ok=ok&&s.size===g.length&&!!runTake('g');filter=f;return ok})()"), f'{n} bank filter/no-repeat')
     # end run via pause menu -> summary
     await pg.keyboard.press('Escape'); await pg.click('#runpause >> text=End run'); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN.over&&!document.querySelector('#runover').hidden"), f'{n} summary not shown')
@@ -173,6 +188,7 @@ async def full_flow(pg, n, touch):
     await pg.evaluate("store.set('runparty',true);store.set('runtheme','body');store.set('runspeed','fast');route()"); await pg.wait_for_timeout(300)
     await pg.click('#runstartbtn'); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN.party===true"), f'{n} party mode not active')
+    await pg.evaluate("RUN.noToken=true")
     for g in range(6):
         if await pg.evaluate("RUN.over"): break
         if await pg.evaluate("RUN.phase==='boss'"): await boss(pg, f'{n} party'); continue
@@ -190,6 +206,7 @@ async def fallback_flow(pg, n, touch):
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_fallback_{n}.png'); await geom(pg, f'{n} fallback setup')
     await pg.click('#runstartbtn'); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN.hearts===5"), f'{n} fallback not 5 hearts')
+    await pg.evaluate("RUN.noToken=true")
     await run_gate(pg, 'key', True, f'{n} fb g1')
     await run_gate(pg, 'letter', False, f'{n} fb g2')
     check(await pg.evaluate("RUN.hearts===4"), f'{n} fallback heart rule')
@@ -251,6 +268,7 @@ async def main():
             await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runparty',true);route()"); await pg.wait_for_timeout(400)
             await pg.click('#runstartbtn'); await pg.wait_for_timeout(200)
             check(await pg.evaluate("runRM()"), f'{mode}: runRM false')
+            await pg.evaluate("RUN.noToken=true")
             check(await pg.evaluate("RUN.party===false"), f'{mode}: party not damped under reduced motion')
             await run_gate(pg, 'key', True, mode); await run_gate(pg, 'letter', False, mode, [f'shots/run3d_{mode}.png', f'shots/run3d_fb_{mode}.png'])
             check(await pg.evaluate("RFX.parts.length===0&&RUN.shake===0"), f'{mode}: particles/shake present')
