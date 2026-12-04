@@ -39,6 +39,7 @@ class Settings:
     parser_output_bytes: int = 8 * 1024 * 1024
     allow_no_netns: bool = False               # dev escape hatch; production must be False
     secure_cookies: bool = True
+    allow_immediate_reveal: bool = False       # exams reveal keys only after finishing unless set
 
     @property
     def quarantine_dir(self) -> Path:
@@ -62,4 +63,5 @@ def load_settings() -> Settings:
         llama_url=os.environ.get("STUDIO_LLAMA_URL", "http://127.0.0.1:8080"),
         max_upload_bytes=_int("STUDIO_MAX_UPLOAD_BYTES", 25 * 1024 * 1024),
         allow_no_netns=os.environ.get("STUDIO_ALLOW_NO_NETNS", "0") == "1",
+        allow_immediate_reveal=os.environ.get("STUDIO_IMMEDIATE_REVEAL", "0") == "1",
     )
