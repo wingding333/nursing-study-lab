@@ -1,0 +1,37 @@
+:root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --ink: #17202a; --muted: #5a6675;
+  --line: #d5dae1; --accent: #1f5fbf; --on-accent: #fff; --good: #146c43; --bad: #b02a37; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11151b; --card: #1a2029; --ink: #e8ecf1; --muted: #a3adba; --line: #313a47;
+    --accent: #8ab4f8; --on-accent: #0c1a30; --good: #75d6a0; --bad: #ff9ca5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .75rem 1rem;
+  background: var(--card); border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-left: auto; }
+main, footer, #message { max-width: 46rem; margin: 1rem auto; padding: 0 1rem; }
+footer { color: var(--muted); font-size: .85rem; }
+h1 { font-size: 1.4rem; margin: .5rem 0; }
+h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem;
+  margin: 0 0 1rem; overflow-wrap: anywhere; animation: rise .2s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { section { animation: none; } }
+button, input, select, textarea { font: inherit; color: inherit; border: 1px solid var(--line);
+  border-radius: 8px; padding: .5rem .75rem; background: var(--card); max-width: 100%; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+label.option { display: flex; gap: .6rem; padding: .5rem; border: 1px solid var(--line); border-radius: 8px;
+  margin: .4rem 0; }
+label.field { display: block; margin: .5rem 0; }
+textarea { width: 100%; min-height: 6rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+.muted { color: var(--muted); }
+.good { color: var(--good); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+blockquote { margin: .5rem 0; padding-left: .75rem; border-left: 3px solid var(--line); }
+.code { font-family: ui-monospace, monospace; user-select: all; }
+#message { color: var(--bad); }
+progress { width: 100%; }

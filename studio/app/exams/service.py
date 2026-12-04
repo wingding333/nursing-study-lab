@@ -66,7 +66,8 @@ def _own_exam(conn: Connection, user_id: str, exam_id: str, *, lock: bool = Fals
     require(conn, user_id, READERS)
     row = conn.execute(text(
         "SELECT *, status='finished' OR coalesce(deadline < now(), false) AS closed, "
-        "greatest(0, extract(epoch FROM deadline - now()))::int AS seconds_left "
+        "CASE WHEN deadline IS NOT NULL THEN greatest(0, extract(epoch FROM deadline - now()))::int END "
+        "AS seconds_left "
         "FROM exams WHERE id=:e AND user_id=:u" + (" FOR UPDATE" if lock else "")),
         {"e": exam_id, "u": user_id}).one_or_none()
     if row is None:

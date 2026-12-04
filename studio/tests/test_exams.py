@@ -151,3 +151,11 @@ def test_immediate_reveal_is_a_server_policy(w):
 def test_flashcards(w):
     (card,) = exams.flashcards(w.e, w.s, user_id=w.student, collection_id=w.collection)
     assert card["back"] == "BACK"
+
+
+def test_seconds_left_only_for_timed_exams(w):
+    def left(exam):
+        return exams.view(w.e, w.s, user_id=w.student, exam_id=exam)["seconds_left"]
+
+    assert left(begin(w)) is None
+    assert 55 <= left(begin(w, time_limit_seconds=60)) <= 60
