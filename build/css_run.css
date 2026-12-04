@@ -241,3 +241,6 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 .run-stage.run-max{position:fixed;inset:0;z-index:1000;border-radius:0}
 .run-stage:fullscreen{border-radius:0}
 .run-stage:fullscreen #runcv3d,.run-stage.run-max #runcv3d{border-radius:0}
+/* character options + soft cinematic vignette on the playfield (not over the answer dock) */
+.sk-tone{width:28px;height:20px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.run-stage::after{content:'';position:absolute;left:0;right:0;top:0;bottom:var(--dock,0px);pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 52%,rgba(19,36,61,0) 56%,rgba(19,36,61,.3) 100%)}

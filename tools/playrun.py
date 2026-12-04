@@ -312,6 +312,19 @@ async def power_flow(pg, n):
     await pg.screenshot(path=f'shots/run3d_max_{n}.png')
     await pg.evaluate("runFull();RUN.over=true;store.set('runvol',1);route()")
 
+async def look_flow(pg, n):
+    """Every character choice builds and renders in 3D without errors."""
+    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.evaluate("store.set('runtheme','hall');route()"); check(await wait3d(pg), f'{n} look: 3D not ready')
+    for i, (tone, hair, build) in enumerate([('deep', 'bun', 'broad'), ('tan', 'short', 'slim'), ('light', 'pony', 'std')]):
+        await pg.evaluate(f"store.set('runlook',{{tone:'{tone}',hair:'{hair}',build:'{build}'}});route()"); await pg.wait_for_timeout(1500)
+        check(await pg.evaluate(f"runLook().tone==='{tone}'&&runLook().hair==='{hair}'"), f'{n} look not applied')
+        await pg.locator('#runstage').scroll_into_view_if_needed()
+        await pg.locator('#runstage').screenshot(path=f'shots/run3d_look{i}_{n}.png')
+        await pg.evaluate("runStart();RUN.noToken=true;runGo();RUN.step=2.2;RUN.gate.z=20"); await pg.wait_for_timeout(700)
+        await pg.locator('#runstage').screenshot(path=f'shots/run3d_look{i}run_{n}.png')
+        await pg.evaluate("RUN.over=true;route()")
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=GL)
@@ -327,6 +340,7 @@ async def main():
             await full_flow(pg, n, touch)
             await extras_flow(pg, n)
             await power_flow(pg, n)
+            await look_flow(pg, n)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
             print(n, '3D console errors', cerr); check(not cerr, f'{n} 3D console errors {cerr}')
             vid = pg.video
