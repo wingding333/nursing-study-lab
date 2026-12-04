@@ -280,6 +280,38 @@ async def extras_flow(pg, n):
     check(await pg.evaluate("runImpLoad().sets.length===0&&runPool().length>0"), f'{n} corrupt storage not tolerated')
     await pg.evaluate("localStorage.removeItem('n316e4:runimport')")
 
+async def power_flow(pg, n):
+    """Hint Beacon, Extra Shield, volume and fullscreen."""
+    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runvol',1);route()"); await pg.wait_for_timeout(500)
+    await pg.evaluate("runStart();RUN.noToken=true;RUN.noCoins=true")
+    # collect both pickups by running through them
+    for k in ['hint', 'shield']:
+        await pg.evaluate(f"if(RUN.phase==='read')runGo();RUN.gate.z=34;RUN.objs.push({{k:'{k}',lane:RUN.lane,z:1.6}})")
+        await pg.wait_for_function("RUN.hints+RUN.shield>=" + ('1' if k == 'hint' else '2'), timeout=15000)
+    check(await pg.evaluate("RUN.hints===1&&RUN.shield===1&&RUN.hearts===5"), f'{n} pickups')
+    await pg.evaluate("runUseHint()")
+    check(await pg.evaluate("RUN.gate.out!=null&&RUN.gate.out!==RUN.gate.ok&&RUN.hints===0&&document.querySelectorAll('#runlanes .rl.out').length===1"), f'{n} hint must rule out exactly one wrong answer')
+    await pg.locator('#runstage').screenshot(path=f'shots/run3d_power_{n}.png'); await geom(pg, f'{n} power')
+    await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
+    check(await pg.evaluate("RUN.hearts===5&&RUN.shield===0&&RUN.missRF.length===1&&RUN.streak===0"), f'{n} shield rule')
+    await pg.evaluate("runContinue();RUN.lane=(RUN.gate.ok+1)%3;runGo();RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
+    check(await pg.evaluate("RUN.hearts===4"), f'{n} unshielded wrong answer must cost a heart')
+    await pg.evaluate("runContinue();runPause(true)")
+    await pg.fill('#runvol2', '30')
+    check(await pg.evaluate("Math.abs(runAudio.volume-.3)<.001&&store.get('runvol')===0.3"), f'{n} volume')
+    await pg.evaluate("runPause(false)")
+    await pg.click('#runfs'); await pg.wait_for_timeout(500)
+    check(await pg.evaluate("runIsFull()&&document.querySelector('#runstage').clientHeight>=innerHeight-2"), f'{n} fullscreen')
+    await geom(pg, f'{n} fullscreen')
+    await pg.click('#runfs'); await pg.wait_for_timeout(500)
+    check(await pg.evaluate("!runIsFull()"), f'{n} leave fullscreen')
+    # fallback path when the Fullscreen API is refused
+    await pg.evaluate("document.querySelector('#runstage').requestFullscreen=()=>Promise.reject(new Error('no'));runFull()"); await pg.wait_for_timeout(300)
+    check(await pg.evaluate("document.querySelector('#runstage').classList.contains('run-max')"), f'{n} fullscreen fallback')
+    await pg.screenshot(path=f'shots/run3d_max_{n}.png')
+    await pg.evaluate("runFull();RUN.over=true;store.set('runvol',1);route()")
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=GL)
@@ -294,6 +326,7 @@ async def main():
             await route_cdn(pg)
             await full_flow(pg, n, touch)
             await extras_flow(pg, n)
+            await power_flow(pg, n)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
             print(n, '3D console errors', cerr); check(not cerr, f'{n} 3D console errors {cerr}')
             vid = pg.video

@@ -51,16 +51,19 @@ const runParty=()=>store.get('runparty',false);
 function runFlash(kind){if(runRM())return;const el=$('#runflashfx');if(!el)return;el.className='run-flashfx '+kind;el.style.display='block';
   void el.offsetWidth;el.classList.add('go');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('go');el.style.display='none'},kind==='ok'?260:360)}
 /* ----- WebAudio: synthesized SFX + optional music loop, mute toggle; starts suspended until the Start gesture ----- */
-const runAudio=(()=>{let ctx=null,master=null,mg=null,mt=null,muted=null,party=false;
+const runAudio=(()=>{let ctx=null,master=null,mg=null,mt=null,muted=null,party=false,vol=null;
+  const getVol=()=>{if(vol==null){const v=+store.get('runvol',1);vol=v>=0&&v<=1?v:1}return vol},level=()=>isMuted()?0:.5*getVol();
   const isMuted=()=>{if(muted==null)muted=store.get('runmute',false);return muted};
-  function ensure(){if(ctx)return ctx;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=isMuted()?0:.5;master.connect(ctx.destination);mg=ctx.createGain();mg.gain.value=0;mg.connect(master)}catch(e){ctx=null}return ctx}
+  function ensure(){if(ctx)return ctx;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=level();master.connect(ctx.destination);mg=ctx.createGain();mg.gain.value=0;mg.connect(master)}catch(e){ctx=null}return ctx}
   function tone(f,dur,type,vol,when){const t=when||ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.3,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03)}
   return{
     resume(){ensure();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})},
     get muted(){return isMuted()},
+    get volume(){return getVol()},
+    setVolume(v){vol=Math.max(0,Math.min(1,+v||0));store.set('runvol',vol);if(master&&ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.05);return vol},
     setParty(p){party=!!p},
     toggleMute(){return this.setMuted(!isMuted())},
-    setMuted(m){muted=!!m;store.set('runmute',muted);if(master&&ctx)master.gain.setTargetAtTime(muted?0:.5,ctx.currentTime,.05);if(muted)this.music(false);return muted},
+    setMuted(m){muted=!!m;store.set('runmute',muted);if(master&&ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.05);if(muted)this.music(false);return muted},
     sfx(name){if(!ensure()||isMuted()||ctx.state!=='running')return;const n=ctx.currentTime;
       if(name==='correct'){tone(660,.12,'triangle',.3,n);tone(990,.16,'triangle',.26,n+.08);tone(1320,.22,'sine',.2,n+.17)}
       else if(name==='wrong'){tone(233,.18,'sawtooth',.26,n);tone(155,.3,'sawtooth',.22,n+.05)}
@@ -77,6 +80,25 @@ const runAudio=(()=>{let ctx=null,master=null,mg=null,mt=null,muted=null,party=f
         const b=ctx.createOscillator(),bg=ctx.createGain();b.type='sine';b.frequency.value=f/2;bg.gain.setValueAtTime(.001,t);bg.gain.exponentialRampToValueAtTime(.2,t+.02);bg.gain.exponentialRampToValueAtTime(.001,t+.5);b.connect(bg);bg.connect(mg);b.start(t);b.stop(t+.52);i++};
       beat();mt=setInterval(beat,60000/bpm)}
   }})();
+const runVolUI=id=>`<label class=run-vol for=${id}>Volume <input type=range id=${id} min=0 max=100 step=5 value=${Math.round(runAudio.volume*100)} oninput="runAudio.resume();runAudio.setVolume(this.value/100)"></label>`;
+/* fullscreen: real Fullscreen API where allowed, otherwise (iPhone Safari, sandboxed frames) the stage is pinned over the page */
+const runIsFull=()=>{const st=$('#runstage');return !!st&&(document.fullscreenElement===st||st.classList.contains('run-max'))};
+function runFull(){const st=$('#runstage');if(!st)return;const done=()=>{runSize();runDock();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)};
+  if(st.classList.contains('run-max')){st.classList.remove('run-max');return done()}
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
+  const max=()=>{st.classList.add('run-max');done()};
+  if(st.requestFullscreen)st.requestFullscreen().catch(max);else max()}
+document.addEventListener('fullscreenchange',()=>{if(!$('#runstage'))return;runSize();runDock();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)});
+/* ----- power-ups -----
+   Hint Beacon (max 2 held): press H / the button to rule out ONE wrong answer on the current gate; two choices remain. A hinted correct answer scores half.
+   Extra Shield (max 1 held): absorbs the next heart that a wrong gate or boss answer would cost. The answer still counts as wrong (streak, stats, review).
+   Obstacles never cost hearts, so the shield is not used on them. */
+const RUN_HINT_MAX=2;
+function runUseHint(){const R=RUN;if(!R||R.over||R.paused||!R.hints||!R.gate||R.gate.out!=null||(R.phase!=='read'&&R.phase!=='approach'))return;const g=R.gate;
+  const wrong=g.opts.map((_,i)=>i).filter(i=>i!==g.ok);g.out=wrong[Math.floor(Math.random()*wrong.length)];R.hints--;R.hN++;runPaintOut();runHud();runToast('Hint: one wrong answer ruled out',1400)}
+function runPaintOut(){const R=RUN;if(!R||!R.gate)return;const o=R.gate.out;document.querySelectorAll('.ro-opt').forEach((b,i)=>b.classList.toggle('out',i===o));document.querySelectorAll('#runlanes .rl').forEach((b,i)=>b.classList.toggle('out',i===o))}
+/* returns true when the shield took the hit */
+function runLoseHeart(R){if(R.shield){R.shield=0;runToast('Shield used · no heart lost',1600);return true}R.hearts--;R.heartPulse='loss';return false}
 const runTxt=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get('runspeed','chill');const best=store.get('runbest',{});const sk=store.get('runskin','teal');const party=runParty(),mute=runAudio.muted,acc=runAccessory();
   const ART={hall:'#dbe7ee,#9fd3d6',body:'#b52a45,#4a0a1c',city:'#6aa6e0,#ffd9a0'};
@@ -88,10 +110,13 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
    <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
-    <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button></div></details>${runImpPanel()}</div>
+    <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
+   <p class=small><b>Power-ups.</b> 💡 Hint Beacon (hold 2): press H to rule out one wrong answer; a hinted correct answer scores half. 🛡️ Extra Shield (hold 1): your next wrong gate or boss answer keeps its heart.</p></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
    <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
+   <div class=run-power id=runpower></div>
+   <button class=run-fs id=runfs onclick="runFull()" aria-label="Toggle fullscreen">⛶</button>
    <div class=run-lanes id=runlanes hidden></div>
    <div class=run-toast id=runtoast hidden></div>
    <div class=run-fb id=runflash hidden role=status aria-live=polite></div>
@@ -100,11 +125,11 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
      <button class="btn primary big run-go" id=runstartbtn onclick="runStart()">▶ Start run</button><small class=run-keys>▲ jump · ▼ slide · P pause</small></div></div>
    <div class=run-read id=runread hidden></div>
    <div class=run-q id=runq hidden></div>
-   <div class=run-over id=runpause hidden><div class=run-card><h2>Paused</h2><p>Press P or Esc to resume.</p><div class=qbtns><button class="btn primary big" onclick="runPause(false)">Resume</button><button class=btn onclick="runEnd()">End run · see summary</button></div></div></div>
+   <div class=run-over id=runpause hidden><div class=run-card><h2>Paused</h2><p>Press P or Esc to resume.</p>${runVolUI('runvol2')}<p><button class=btn onclick="runFull()">⛶ Fullscreen on/off</button></p><div class=qbtns><button class="btn primary big" onclick="runPause(false)">Resume</button><button class=btn onclick="runEnd()">End run · see summary</button></div></div></div>
   </div>
   <div class=run-pad><button onpointerdown="runPad('L')" aria-label="Move left">◀</button><button onpointerdown="runPad('U')">▲ Jump</button><button onpointerdown="runPad('D')">▼ Slide</button><button onpointerdown="runPad('R')" aria-label="Move right">▶</button></div>`};
 VIEWS.run.after=()=>{if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}RUN=null;runAudio.music(false);runSize();runEnsure3D();runDrawIdle()};
-function runSize(){const cv=$('#runcv');if(!cv)return;const st=$('#runstage');const w=st.clientWidth;const h=Math.round(w<600?Math.max(520,Math.min(640,innerHeight*.72)):Math.min(660,Math.max(480,innerHeight*.74)));
+function runSize(){const cv=$('#runcv');if(!cv)return;const st=$('#runstage');const w=st.clientWidth;const full=document.fullscreenElement===st||st.classList.contains('run-max');const h=full?innerHeight:Math.round(w<600?Math.max(520,Math.min(640,innerHeight*.72)):Math.min(660,Math.max(480,innerHeight*.74)));
   const dock=RUN&&!RUN.over?(RUN.dockH||(w<600?152:128)):0,vh=h-dock;st.classList.toggle('running',!!dock);st.style.setProperty('--dock',dock+'px');
   const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=vh*dpr;cv.style.height=vh+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);cv._w=w;cv._h=vh;if(run3dOn())RUN3D.resize(w,vh)}
 window.addEventListener('resize',()=>{if(!$('#runcv'))return;runSize();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)});
@@ -221,7 +246,7 @@ function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[st
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
   if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}cancelAnimationFrame(runDrawIdle._r);
   const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
-  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
+  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,hints:0,shield:0,hN:0,hOK:0,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
     missRF:[],missQ:[],again:[],last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
   ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
@@ -236,24 +261,25 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
   else{if(R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone){R.bossDone=true;return runBoss()}R.bossDone=false;
     const due=R.again.findIndex(a=>a.at<=R.gN);it=due>=0?R.again.splice(due,1)[0].it:runTake('g');if(!it)return runEnd()}
   const opts=shuffle([it[1],...shuffle(it[2]).slice(0,2)]);R.gate={it,opts,ok:opts.indexOf(it[1]),z:null,res:null,pick:null,t:0};R.phase='read';R.lane=1;R.ward=(it&&it[3])||R.ward;runHud();
-  const rd=$('#runread');rd.hidden=false;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
+  const rd=$('#runread');rd.hidden=false;R.hudNeed=1;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
   rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">${runChLab(it[3])}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
    <div class=run-ropts>${opts.map((o,i)=>`<button class="ro-opt l${i}${i===R.lane?' sel':''}" onclick="runPickLane(${i})" aria-label="Lane ${'ABC'[i]}: ${esc(o)}"><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>
-   <div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button><small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
+   <div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button>${R.hints?`<button class="btn run-hintbtn" onclick="runUseHint()">💡 Use hint (${R.hints})</button>`:''}<small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
   const b=rd.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+d));document.querySelectorAll('.ro-opt').forEach((b,k)=>b.classList.toggle('sel',k===R.lane));const g=$('#rgolane');if(g)g.textContent='ABC'[R.lane];
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runPickLane(i){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){R.lane=i;runGo();return}if(R.phase==='approach'){R.lane=i;runLanesPaint()}}
 function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;
-  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS%2===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
-  $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
+  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS%2===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});
+  if(!R.review&&!R.noToken){const m=R.gN%RUN_BOSS,k=m===2&&R.hints<RUN_HINT_MAX?'hint':m===4&&!R.shield?'shield':null;if(k)R.objs.push({k,lane:Math.random()<.5?0:2,z:20})}R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
+  $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runPaintOut();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
 /* size the answer dock to this gate's text so nothing is clipped and nothing covers the playfield */
 function runDock(){const R=RUN,L=$('#runlanes');if(!R||!L||L.hidden)return;const min=$('#runstage').clientWidth<600?152:128;L.style.height='auto';const need=Math.ceil(L.scrollHeight)+3;L.style.height='';
   R.dockH=Math.max(min,need);runSize();runRender(R)}
 function runFbFit(){const R=RUN,fb=$('#runflash'),st=$('#runstage');if(!R||!fb||fb.hidden)return;const need=Math.min(Math.round(st.clientHeight*.5),Math.ceil(fb.scrollHeight)+22);
   if(need>(R.dockH||0)){R.dockH=Math.max(need,st.clientWidth<600?152:128);runSize();runRender(R)}}
 function runLanesPaint(){const R=RUN,L=$('#runlanes');if(!R||!R.gate||!L||L.hidden||R._lp===R.lane)return;R._lp=R.lane;
-  L.innerHTML=`<div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`}
+  L.innerHTML=`<div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`;runPaintOut()}
 /* ? token: pauses the run for a full NCLEX-style item. Bonus only: +200 if right, no heart at stake. */
 function runToken(){const R=RUN,q=runTake('q');if(!q)return;R.phase='token';const box=$('#runq');box.hidden=false;$('#runlanes').hidden=true;runAudio.sfx('heart');
   box.innerHTML=`<div class="run-qcard tok" role=dialog aria-label="Token question"><div class=run-qh><b tabindex=-1><i class=run-coin>?</i> Token question</b><small>Run is paused. Right: +200. No hearts at stake.</small></div><div id=runqq></div></div>`;box.scrollTop=0;box.querySelector('.run-qh b').focus({preventScroll:true});
@@ -262,10 +288,10 @@ function runToken(){const R=RUN,q=runTake('q');if(!q)return;R.phase='token';cons
     b.querySelector('button').onclick=()=>{box.hidden=true;R.phase='approach';R.inv=0;$('#runlanes').hidden=false;R._lp=-1;runLanesPaint();R.last=performance.now()};$('#runqq').appendChild(b)}})}
 function runTally(R,ch,ok){if(!ch)return;const c=R.ch[ch]||(R.ch[ch]=[0,0]);c[1]++;if(ok)c[0]++}
 function runBoss(q){const R=RUN;q=q||runTake('q');if(!q){R.bossDone=true;return runNextGate()}R.phase='boss';const bt=TOPIC(q.tp);if(bt&&bt.ch)R.ward=bt.ch;runHud();const box=$('#runq');box.hidden=false;
-  const rule=R.review?'Review question · no hearts at stake.':`Right: +1 heart (max ${RUN_HEARTS}) and +300. Wrong: −1 heart.`;
+  const rule=R.review?'Review question · no hearts at stake.':`Right: +1 heart (max ${RUN_HEARTS}) and +300. Wrong: −1 heart${R.shield?' (your shield takes it)':''}.`;
   box.innerHTML=`<div class=run-qcard role=dialog aria-label="Boss question"><div class=run-qh><b tabindex=-1>👑 Boss question</b><small>${rule}</small></div><div id=runqq></div></div>`;box.scrollTop=0;
   box.querySelector('.run-qh b').focus({preventScroll:true});
-  renderQ(q,$('#runqq'),{onDone:(s,m)=>{if(!runAlive(R))return;R.qN++;const ok=s>=m;runTally(R,bt&&bt.ch,ok);if(ok){R.qOK++;R.score+=300;if(!R.review&&R.hearts<RUN_HEARTS){R.hearts=Math.min(RUN_HEARTS,R.hearts+1);R.heartPulse='gain';runAudio.sfx('heart')}runFx('ok');runFlash('ok');runAudio.sfx('correct')}else{R.missQ.push(q);if(!R.review){R.hearts--;R.heartPulse='loss';R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.18}runFx('bad');runFlash('bad');runAudio.sfx('wrong')}runHud();
+  renderQ(q,$('#runqq'),{onDone:(s,m)=>{if(!runAlive(R))return;R.qN++;const ok=s>=m;runTally(R,bt&&bt.ch,ok);if(ok){R.qOK++;R.score+=300;if(!R.review&&R.hearts<RUN_HEARTS){R.hearts=Math.min(RUN_HEARTS,R.hearts+1);R.heartPulse='gain';runAudio.sfx('heart')}runFx('ok');runFlash('ok');runAudio.sfx('correct')}else{R.missQ.push(q);if(!R.review){runLoseHeart(R);R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.18}runFx('bad');runFlash('bad');runAudio.sfx('wrong')}runHud();
     const b=document.createElement('div');b.className='pager run-qnext';const dead=R.hearts<=0;b.innerHTML=`<span class=small>${ok?'Boss cleared.':'Read the rationale, then continue.'}</span><button class="btn primary">${dead?'See summary':'Keep running →'}</button>`;
     b.querySelector('button').onclick=()=>{box.hidden=true;if(R.hearts<=0)return runEnd();runNextGate()};$('#runqq').appendChild(b)}})}
 function runPause(force){const R=RUN;if(!R||R.over||R.phase==='boss'||R.phase==='token')return;R.paused=force!=null?!!force:!R.paused;const p=$('#runpause');if(!p)return;p.hidden=!R.paused;
@@ -275,7 +301,9 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
   if(e.metaKey||e.ctrlKey||e.altKey||(tg&&tg.closest&&(tg.closest('#runq')||tg.matches('input,select,textarea'))))return;
   const key=e.key,lk=key.length===1?key.toLowerCase():key;
   if(lk==='p'||key==='Escape'){if(R.phase!=='boss'&&R.phase!=='token'){e.preventDefault();runPause()}return}
-  if(R.paused)return;const abc={a:0,b:1,c:2,'1':0,'2':1,'3':2}[lk];
+  if(lk==='f'){e.preventDefault();runFull();return}
+  if(R.paused)return;if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
+  const abc={a:0,b:1,c:2,'1':0,'2':1,'3':2}[lk];
   if(R.phase==='read'){if(abc!=null){e.preventDefault();runPickLane(abc)}else if(key==='ArrowLeft'||key==='ArrowRight'||key==='ArrowUp'||key==='ArrowDown'){e.preventDefault();runSel(key==='ArrowLeft'||key==='ArrowUp'?-1:1)}
     else if(key===' '||key==='Enter'){if(tg&&tg.classList&&tg.classList.contains('ro-opt'))return;e.preventDefault();runGo()}return}
   if(R.phase==='result'){if(R.wait&&(key===' '||key==='Enter')){e.preventDefault();runContinue()}return}
@@ -301,6 +329,7 @@ function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,
     cg.className='run-combo t'+ti+(tier.mult>1?' hot':'');cg.innerHTML=`<b>🔥 ${R.streak}</b><span class=cg-bar><i style="width:${Math.round(pct*100)}%"></i></span><em>×${tier.mult}${tier.name?' '+tier.name:''}</em>`}
     else cg.hidden=true}
   const sc=$('#runscore');if(sc){const target=Math.floor(R.score);if(rm){R.scoreShown=target;sc.textContent=target}else{sc.dataset.t=target;if(!sc._roll)runScoreRoll()}}
+  const pw=$('#runpower');if(pw){pw.innerHTML=(R.hints?`<button onclick="runUseHint()" aria-label="Use hint, ${R.hints} held">💡 Hint ×${R.hints}</button>`:'')+(R.shield?'<span role=img aria-label="Extra shield held">🛡️ Shield</span>':'')}
   const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊'}
 function runScoreRoll(){const sc=$('#runscore');if(!sc){return}const step=()=>{const sc2=$('#runscore');if(!sc2){return}const t=+sc2.dataset.t||0;const cur=+(sc2.textContent.replace(/[^\d]/g,''))||0;if(cur===t){sc2._roll=0;return}const d=t-cur,n=cur+Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/6));sc2.textContent=(Math.sign(d)>0?Math.min(n,t):Math.max(n,t));sc2._roll=requestAnimationFrame(step)};sc._roll=requestAnimationFrame(step)}
 function runToast(html,ms){const f=$('#runtoast');if(!f)return;f.hidden=false;f.innerHTML=html;clearTimeout(f._t);f._t=setTimeout(()=>{f.hidden=true},ms||1100)}
@@ -308,13 +337,13 @@ function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R
   R.score=Math.max(0,R.score-50);runToast('Bumped a cart · −50 points, streak reset');runFx('hit');runFlash('hit');runAudio.sfx('obstacle');runHud()}
 function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane;const ok=g.pick===g.ok;g.res=ok?'ok':'bad';g.t=0;runTally(R,g.it[3],ok);$('#runlanes').hidden=true;
   const cv=$('#runcv'),pc=runProj(g.pick,1.6,cv._w,cv._h),fb=$('#runflash');fb.hidden=false;
-  if(ok){R.gOK++;const prevTier=runTier(R.streak);R.streak++;R.best=Math.max(R.best,R.streak);const tier=runTier(R.streak),mult=tier.mult;R.score+=100*mult;
+  if(ok){R.gOK++;const prevTier=runTier(R.streak);R.streak++;R.best=Math.max(R.best,R.streak);const tier=runTier(R.streak),mult=tier.mult,pts=(g.out!=null?50:100)*mult;R.score+=pts;if(g.out!=null)R.hOK++;
     if(!runRM()&&!run3dOn()){burst(pc.x,pc.y-90,'#34D399',26,220);burst(pc.x,pc.y-90,'#FDE047',12,180)}runFx('ok');runFlash('ok');runAudio.sfx('correct');
     if(tier!==prevTier&&tier.mult>1){runToast(`🔥 ${tier.name} · ×${tier.mult}`,1000);runAudio.sfx('combo')}
-    fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${100*mult}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
+    fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     setTimeout(()=>{if(runAlive(R)&&R.phase==='result'&&R.gate===g)runNextGate()},1150)}
-  else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){R.hearts--;R.heartPulse='loss';R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
+  else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){g.shielded=runLoseHeart(R);R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
@@ -336,11 +365,12 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
   const wasAir=R.y>0;R.vy-=28*dt;R.y=Math.max(0,R.y+R.vy*dt);if(R.y===0){R.vy=Math.max(0,R.vy);if(wasAir)R.land=.18}
   R.slide=Math.max(0,R.slide-dt);R.inv=Math.max(0,R.inv-dt);R.shake=Math.max(0,R.shake-dt);R.land=Math.max(0,R.land-dt);
   if(R.phase==='approach'){const g=R.gate;
-    if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>o.k==='q'&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7);const n=R.objs[R.objs.length-1];R.coins=R.coins.filter(c=>c.lane!==n.lane||Math.abs(c.z-n.z)>=2.2)}
+    if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>(o.k==='q'||o.k==='hint'||o.k==='shield')&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7);const n=R.objs[R.objs.length-1];R.coins=R.coins.filter(c=>c.lane!==n.lane||Math.abs(c.z-n.z)>=2.2)}
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
     runCoins(R,g,dz,pl);
     for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
-      if(o.k==='q'){o.hit=o.got=true;runRender(R);runToken();return}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
+      if(o.k==='q'){o.hit=o.got=true;runRender(R);runToken();return}
+      if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
   else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz}
   runRender(R)}
@@ -363,7 +393,7 @@ function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFr
   const firstN=R.gN+R.qN+R.tN,firstOK=R.gOK+R.qOK+R.tOK,first=firstN?Math.round(firstOK/firstN*100):0;
   const chRows=Object.keys(R.ch).sort().map(c=>{const [k,n]=R.ch[c],p=Math.round(k/n*100);return `<div class=run-chr><span class="pill c${c}">${runChLab(c)}</span><span class=run-chb><i style="width:${p}%"></i></span><b>${k}/${n}</b></div>`}).join('');
   o.innerHTML=`<div class="run-card wide run-sum" role=dialog aria-label="Run summary"><small class=run-sum-k>${head}</small><h2>${nb?'🏆 New best · ':''}${sc} <small>points</small></h2>
-  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.coinN}</b><small>Coins</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
+  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.coinN}</b><small>Coins</small></div><div><b>${R.hOK}/${R.hN}</b><small>Hinted right</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
   ${chRows?`<h3 class=run-mh>By chapter</h3><div class=run-chs>${chRows}</div>`:''}
   ${nm?`<h3 class=run-mh>Missed (${nm})</h3><ol class=run-miss>${miss}</ol>`:`<p class=run-clean>${firstN?'No misses this run.':'No questions answered yet.'}</p>`}
   <div class=qbtns>${nm?`<button class="btn primary big" onclick="runStart(true)">Retry missed (${nm})</button>`:''}<button class="btn${nm?'':' primary big'}" onclick="runStart()">Play again</button><button class=btn onclick="route()">Menu</button><button class=btn onclick="location.hash='home'">Home</button></div></div>`;
@@ -396,7 +426,7 @@ function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate
   const player=()=>{drewP=true;shadow(c,pp.x,pp.y,u*.55*(1-Math.min(.6,R.y*.12)),u*.13);if(!(R.inv>0&&Math.floor(R.inv*10)%2))drawPlayer(c,R,pp.x,pp.y-R.y*u*.6,u,rm)};
   for(const k of [...(R.coins||[])].sort((a,b)=>b.z-a.z)){if(k.z<.4||k.z>40)continue;const p=runProj(k.lane,k.z,W,H),r=120*p.s*(H/560)*.2;c.fillStyle='#FFC247';c.strokeStyle='#B87400';c.lineWidth=Math.max(1,r*.22);c.beginPath();c.arc(p.x,p.y-r*3,r,0,7);c.fill();c.stroke()}
   for(const o of items){if(o.z<.3||o.z>46)continue;if(!drewP&&o.z<1.2)player();if(o.k==='gate'){drawGate(c,o.z,W,H,R,t);continue}const p=runProj(o.lane,o.z,W,H);const uu=120*p.s*(H/560);
-    shadow(c,p.x,p.y,uu*.7,uu*.16);if(o.k==='q'){if(!o.got){c.fillStyle='#FFC247';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.fillStyle='#13243D';c.font=`900 ${uu*.55}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p.x,p.y-uu)}}else if(o.k==='low')obsLow(c,th,p.x,p.y,uu,t);else obsHigh(c,th,p.x,p.y,uu,t)}
+    shadow(c,p.x,p.y,uu*.7,uu*.16);if(o.k==='q'){if(!o.got){c.fillStyle='#FFC247';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.fillStyle='#13243D';c.font=`900 ${uu*.55}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p.x,p.y-uu)}}else if(o.k==='hint'||o.k==='shield'){if(!o.got){c.fillStyle=o.k==='hint'?'#7FE7FF':'#2979EA';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.font=`${uu*.5}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText(o.k==='hint'?'💡':'🛡️',p.x,p.y-uu)}}else if(o.k==='low')obsLow(c,th,p.x,p.y,uu,t);else obsHigh(c,th,p.x,p.y,uu,t)}
   if(!drewP)player();
   if(moving&&!rm){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.5;c.globalAlpha=.22;for(let i=0;i<16;i++){const a=(i*137.5)%360*Math.PI/180,r0=W*.22+((R.t*700+i*97)%(W*.6));c.beginPath();c.moveTo(W/2+Math.cos(a)*r0,hz+Math.sin(a)*r0*.6);c.lineTo(W/2+Math.cos(a)*(r0+50),hz+Math.sin(a)*(r0+50)*.6);c.stroke()}c.globalAlpha=1}
   if(!rm&&RFX.parts.length){const dt=1/60;RFX.parts=RFX.parts.filter(q=>q.life>0);for(const q of RFX.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=520*dt;q.life-=dt*1.6;c.globalAlpha=Math.max(0,q.life);c.fillStyle=q.col;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}c.globalAlpha=1}
@@ -840,6 +870,11 @@ function makeRun3D(THREE,AD){
   function makeObs(th,k){const g=new THREE.Group();
     if(k==='q'){const s=G3(g,0,1.15,0);M(s,cyl(.55,.55,.16,36),mat(0xffc247,.28,.55,{emissive:0xb87400,emissiveIntensity:.45}),0,0,0,{r:[Math.PI/2,0,0],line:true});M(s,tor(.55,.07,Math.PI*2,36),mat(0xffe09a,.2,.7),0,0,0);
       [1,-1].forEach(d=>M(s,plane(.78,.78),basic({map:qTex,transparent:true,toneMapped:false}),0,0,d*.095,{r:[0,d>0?0:Math.PI,0],nc:true}));g.userData.spin=s}
+    else if(k==='hint'){const s=G3(g,0,1.15,0);const lampM=mat(0x7fe7ff,.2,0,{emissive:0x22b8e0,emissiveIntensity:.7});M(s,sph(.36,24),lampM,0,.12,0,{line:true});M(s,cyl(.17,.17,.2,18),chrome,0,-.27,0,{line:true});M(s,sph(.11,12),P.dark,0,-.42,0,{s:[1,.6,1]});
+      [-.8,0,.8].forEach(a=>M(s,box(.06,.2,.06),P.gold,Math.sin(a)*.62,.12+Math.cos(a)*.62,0,{r:[0,0,-a]}));g.userData.spin=s;s.userData.still=1}
+    else if(k==='shield'){const s=G3(g,0,1.15,0);const sg=geo('shieldg',()=>{const h=new THREE.Shape();h.moveTo(0,-.62);h.bezierCurveTo(-.4,-.42,-.55,-.1,-.52,.4);h.quadraticCurveTo(-.25,.42,0,.58);h.quadraticCurveTo(.25,.42,.52,.4);h.bezierCurveTo(.55,-.1,.4,-.42,0,-.62);
+        return new THREE.ExtrudeGeometry(h,{depth:.1,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2}).translate(0,0,-.05)});M(s,sg,mat(0x2979ea,.25,.4,{emissive:0x0d3f8a,emissiveIntensity:.5}),0,0,0,{line:true});
+      [1,-1].forEach(d=>{M(s,box(.14,.46,.04),P.white,0,0,d*.12);M(s,box(.46,.14,.04),P.white,0,0,d*.12)});g.userData.spin=s;s.userData.still=1}
     else if(k==='low'){
       if(th==='hall'){M(g,rbox(1.4,.5,.72,.1),mat(0x2979ea,.5),0,.55,0,{line:true});M(g,rbox(1.46,.1,.78,.04),chrome,0,.85,0,{line:true});M(g,box(1.4,.14,.02),hazM,0,.6,.37);
         M(g,rbox(.5,.2,.4,.08),P.white,-.35,1.0,0,{line:true});M(g,rbox(.36,.24,.3,.07),P.coral,.34,1.02,0,{line:true});[-.55,.55].forEach(x=>[-.25,.25].forEach(z=>wheel(g,x,.14,z,.1)))}
@@ -933,7 +968,7 @@ function makeRun3D(THREE,AD){
       else gateG.visible=false;
       drawCoins(R.coins||[],t,rm);
       for(const k in pools)for(const m of pools[k])m.visible=false;
-      for(const o of (R.objs||[])){if(o.z<=.1||o.z>40||o.got)continue;const m=getObs(worldKey,o.k);m.position.set((o.lane-1)*LANEW,0,-(o.z)*ZU);if(m.userData.spin){m.userData.spin.rotation.y=rm?0:t*2.2;m.userData.spin.position.y=1.15+(rm?0:Math.sin(t*3)*.08)}}
+      for(const o of (R.objs||[])){if(o.z<=.1||o.z>40||o.got)continue;const m=getObs(worldKey,o.k);m.position.set((o.lane-1)*LANEW,0,-(o.z)*ZU);if(m.userData.spin){m.userData.spin.rotation.y=rm?0:m.userData.spin.userData.still?Math.sin(t*2)*.5:t*2.2;m.userData.spin.position.y=1.15+(rm?0:Math.sin(t*3)*.08)}}
       if(fxActive){let any=false;for(const m of fxPool){if(!m.visible)continue;const v=m.userData.v;m.position.addScaledVector(v,dt);v.y-=9*dt;m.userData.life-=dt*1.5;if(m.userData.life<=0){m.visible=false;continue}any=true;m.material.opacity=m.userData.life;m.quaternion.copy(camera.quaternion)}fxActive=any?1:0}
       if(party){for(const m of amg.children){m.position.y-=dt*(1.5+m.userData.sp);m.position.z+=dt*4;m.rotation.z+=dt*4;if(m.position.y<0){m.position.y=4+Math.random()*2;m.position.z=-Math.random()*30}}}amg.visible=party;
       camX+=(px*.6-camX)*Math.min(1,dt*7);camShake=Math.max(camShake,rm?0:(R.shake||0)*.6);camShake=Math.max(0,camShake-dt*2.2);fovKick=Math.max(0,fovKick-dt*9);

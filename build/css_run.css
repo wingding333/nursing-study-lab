@@ -228,3 +228,16 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 .run-impsets li{display:flex;gap:8px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
 .run-impsrc{display:flex;flex-wrap:wrap;gap:8px}
 .pill.cmy{background:var(--accent-weak)}
+/* power-ups, volume, fullscreen */
+.run-power{position:absolute;left:10px;top:54px;z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.run-power button,.run-power span{min-height:36px;display:inline-flex;align-items:center;padding:0 10px;border-radius:12px;border:2px solid #fff;background:#13243D;color:#fff;font-weight:800;font-size:13px}
+.run-power button{cursor:pointer;border-color:#FFC247}
+.run-stage:not(.running) .run-power{display:none}
+.run-fs{position:absolute;right:10px;top:54px;z-index:5;width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.9);color:#13243D;font-size:20px;cursor:pointer}
+.run-stage:not(.running) .run-fs{top:10px}
+.ro-opt.out,.run-lanes .rl.out{opacity:.45;text-decoration:line-through}
+.run-vol{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;min-height:44px}
+.run-vol input{width:140px;accent-color:#087E8B}
+.run-stage.run-max{position:fixed;inset:0;z-index:1000;border-radius:0}
+.run-stage:fullscreen{border-radius:0}
+.run-stage:fullscreen #runcv3d,.run-stage.run-max #runcv3d{border-radius:0}
