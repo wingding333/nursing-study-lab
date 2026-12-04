@@ -9,6 +9,17 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# Self-reported authenticator model IDs, names from github.com/passkeydeveloper/passkey-authenticator-aaguids
+BUILTIN_AAGUIDS = frozenset({
+    "08987058-cadc-4b81-b6e1-30de50dcbe96",    # Windows Hello
+    "9ddd1817-af5a-4672-a2b9-3e3dd95000a9",    # Windows Hello
+    "6028b017-b1d4-4c02-b4b3-afcdafc96bb2",    # Windows Hello
+    "fbfc3007-154e-4ecc-8c0b-6e020557d7bd",    # Apple Passwords (synced)
+    "dd4ec289-e01d-41c9-bb89-70fa845d4bf2",    # iCloud Keychain, managed (synced)
+    "adce0002-35bc-c60a-648b-0b25f1f05503",    # Chrome on Mac (browser profile, Touch ID)
+    "771b48fd-d3d4-4f74-9232-fc157ab0507a",    # Edge on Mac (browser profile, Touch ID)
+})
+
 
 def _int(name: str, default: int) -> int:
     return int(os.environ.get(name, default))
@@ -22,6 +33,7 @@ class Settings:
     rp_id: str = "studio.lan"                  # WebAuthn relying party id
     rp_name: str = "Private Study Lab"
     origin: str = "https://studio.lan"         # exact expected WebAuthn origin
+    allowed_aaguids: frozenset[str] = BUILTIN_AAGUIDS  # not settable from the environment
     data_dir: Path = Path("/var/lib/studio")
     kek_dir: Path = Path("/var/lib/studio/keys")
     audit_checkpoint_dir: Path = Path("/var/lib/studio/audit-checkpoints")

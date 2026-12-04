@@ -64,7 +64,8 @@ async function register(code) {
   options.excludeCredentials = [];
   const c = await navigator.credentials.create({ publicKey: options });
   await api("/api/auth/register/complete", { code, challenge_id, credential: {
-    id: c.id, rawId: toB64(c.rawId), type: c.type, response: {
+    id: c.id, rawId: toB64(c.rawId), type: c.type, authenticatorAttachment: c.authenticatorAttachment, response: {
+      transports: c.response.getTransports(),
       clientDataJSON: toB64(c.response.clientDataJSON),
       attestationObject: toB64(c.response.attestationObject) } } });
 }
@@ -75,7 +76,7 @@ async function login() {
   options.allowCredentials = [];
   const c = await navigator.credentials.get({ publicKey: options });
   await api("/api/auth/login/complete", { challenge_id, credential: {
-    id: c.id, rawId: toB64(c.rawId), type: c.type, response: {
+    id: c.id, rawId: toB64(c.rawId), type: c.type, authenticatorAttachment: c.authenticatorAttachment, response: {
       clientDataJSON: toB64(c.response.clientDataJSON),
       authenticatorData: toB64(c.response.authenticatorData),
       signature: toB64(c.response.signature) } } });
@@ -112,7 +113,7 @@ function drawNav() {
 async function welcome() {
   const code = el("input", { id: "code", autocomplete: "off", size: 44 });
   return [el("h1", { text: "Sign in" }),
-    el("section", {}, el("p", { text: "Use the passkey you registered for this server." }),
+    el("section", {}, el("p", { text: "Use the passkey you registered for this server. Only Touch ID on a Mac or Windows Hello is accepted; security keys and phones are not." }),
       action("Sign in with passkey", login, "primary")),
     el("section", {}, el("h2", { text: "First time here" }),
       el("label", { class: "field", for: "code", text: "Registration code" }), code,

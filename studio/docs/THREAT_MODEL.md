@@ -14,7 +14,7 @@ subprocess → PostgreSQL → local llama.cpp on loopback → human review → b
 |---|---|---|
 | Malicious file | type checks, isolated parser with CPU/memory/time limits, netns | parser library flaws; no malware scanning; `STUDIO_ALLOW_NO_NETNS` must stay off |
 | Document prompt injection | model has no tools; strict schema; exact-quote evidence; human review | reviewer may approve wrong content |
-| Stolen credential | passkeys, idle/absolute expiry, revocation, rate limits, sender signature | a stolen unlocked device or session |
+| Stolen credential | passkeys, idle/absolute expiry, revocation, rate limits, sender signature | a stolen unlocked device or session; the built-in-authenticator rule relies on unverified client values (AUTHENTICATORS.md); synced Apple passkeys |
 | Cross-user / cross-tenant access | authorization in the action's transaction; FORCED RLS; composite foreign keys | database superuser bypasses RLS |
 | Scraping | server-side keys, reveal policy, rate limits | authorized users can copy what they see |
 | Replay | import ID uniqueness, short envelope lifetime; kept after document deletion | none known |

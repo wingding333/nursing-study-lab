@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 from app.auth import service as auth
 from app.authz import require
-from app.config import Settings
+from app.config import BUILTIN_AAGUIDS, Settings
 from app.db import make_engine, tenant_tx
 from tests.authenticator import Passkey
 
@@ -60,6 +60,60 @@ def test_code_is_single_use_and_expires(env):
     sql(e, s, "UPDATE registration_codes SET expires_at = now() - interval '1 second'")
     with pytest.raises(auth.AuthError):
         auth.register_begin(e, s, other)
+
+
+@pytest.mark.parametrize("aaguid", sorted(BUILTIN_AAGUIDS))
+def test_every_builtin_model_registers_and_signs_in(env, aaguid):
+    e, s, _, code = env
+    login(e, s, register(e, s, code, Passkey(aaguid=aaguid)))
+
+
+def test_synced_apple_passkey_is_accepted(env):
+    """Documented limit: backup flags set and "hybrid" listed, as iCloud Keychain does."""
+    e, s, _, code = env
+    key = Passkey(aaguid="fbfc3007-154e-4ecc-8c0b-6e020557d7bd", transports=("internal", "hybrid"))
+    register(e, s, code, key, flags=0x5D)
+    login(e, s, key, flags=0x1D)
+
+
+@pytest.mark.parametrize("kw", [
+    {"attachment": "cross-platform"}, {"attachment": None},
+    {"transports": ("usb",)}, {"transports": ("internal", "nfc")}, {"transports": ("hybrid",)}, {"transports": ()},
+    {"aaguid": "00000000-0000-0000-0000-000000000000"},
+    {"aaguid": "ea9b8d66-4d01-1d21-3ce4-b6b48cb575d4"},   # Google Password Manager
+])
+def test_registration_rejects_other_authenticators(env, kw):
+    e, s, _, code = env
+    with pytest.raises(auth.AuthError):
+        register(e, s, code, Passkey(**kw))
+    register(e, s, code)  # the refused attempt did not use up the invite
+
+
+@pytest.mark.parametrize("attachment", ["cross-platform", None])
+def test_login_rejects_non_platform_attachment(env, attachment):
+    e, s, _, code = env
+    key = register(e, s, code)
+    key.attachment = attachment
+    with pytest.raises(auth.AuthError):
+        login(e, s, key)
+
+
+@pytest.mark.parametrize("value", ["NULL", "'00000000-0000-0000-0000-000000000000'"])
+def test_login_rejects_credential_registered_outside_policy(env, value):
+    e, s, _, code = env
+    key = register(e, s, code)
+    sql(e, s, f"UPDATE webauthn_credentials SET aaguid = {value}")
+    with pytest.raises(auth.AuthError):
+        login(e, s, key)
+
+
+def test_options_ask_for_the_built_in_authenticator(env):
+    e, s, _, code = env
+    options = auth.register_begin(e, s, code)["options"]
+    assert options["authenticatorSelection"]["authenticatorAttachment"] == "platform"
+    assert options["authenticatorSelection"]["userVerification"] == "required"
+    assert options["hints"] == ["client-device"] and options["attestation"] == "direct"
+    assert auth.login_begin(e, s)["options"]["hints"] == ["client-device"]
 
 
 @pytest.mark.parametrize("kw", [{"origin": "https://evil.example"}, {"flags": 0x41}])

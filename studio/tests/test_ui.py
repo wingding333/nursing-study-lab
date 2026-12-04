@@ -49,7 +49,9 @@ def live(pg, tmp_path):
         port = s.getsockname()[1]
     origin = f"http://localhost:{port}"
     settings = Settings(database_url_app=pg["app"], tenant_id=str(uuid.uuid4()), data_dir=tmp_path / "data",
-                        kek_dir=tmp_path / "keys", rp_id="localhost", origin=origin)
+                        kek_dir=tmp_path / "keys", rp_id="localhost", origin=origin,
+                        # Chromium's virtual authenticator reports this test-only model ID
+                        allowed_aaguids=frozenset({"01020304-0506-0708-0102-030405060708"}))
     engine = make_engine(pg["app"])
     code = admin.init(engine, settings, "synthetic-owner")
     with serve(model_reply) as (model_url, _):

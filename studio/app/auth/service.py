@@ -1,12 +1,17 @@
 """Invite-only passkey (WebAuthn) registration and login, sessions, importer credentials.
 
+Only Mac (Touch ID) and Windows (Windows Hello) built-in authenticators are accepted: see
+`_require_builtin` and docs/AUTHENTICATORS.md. This is a policy filter on what the client reports,
+not proof of hardware.
+
 Signature and attestation parsing is done by the `webauthn` library. User verification is required.
 Login is usernameless (discoverable credentials), so it does not reveal which accounts exist.
 Registration codes, session tokens, CSRF tokens and importer secrets are 256-bit random values and
 only their SHA-256 is stored. Challenges are deleted on first use, whether or not it succeeds.
 
-Not enforced: authenticator attestation, so a software passkey is accepted. Hardware-key and AAL
-requirements (release gate G05) are NOT ASSESSED.
+Not enforced: attestation trust. No root certificates are checked, so software that imitates an
+allowed authenticator is accepted. Hardware-key and AAL requirements (release gate G05) are NOT
+ASSESSED.
 """
 from __future__ import annotations
 
@@ -20,7 +25,8 @@ from dataclasses import dataclass
 import webauthn
 from sqlalchemy import Connection, text
 from sqlalchemy.engine import Engine
-from webauthn.helpers.structs import (AuthenticatorSelectionCriteria, PublicKeyCredentialDescriptor,
+from webauthn.helpers.structs import (AttestationConveyancePreference, AuthenticatorAttachment,
+                                      AuthenticatorSelectionCriteria, PublicKeyCredentialHint,
                                       ResidentKeyRequirement, UserVerificationRequirement)
 
 from app.audit import log as audit
@@ -146,6 +152,22 @@ def _code_user(conn: Connection, code: str):
     return row
 
 
+def _require_builtin(credential: dict, *, registering: bool) -> None:
+    """Reject responses the browser reports as coming from a security key or another device.
+
+    Both values are outside the signed data, so a modified client can send anything.
+    """
+    if credential.get("authenticatorAttachment") != "platform":
+        raise AuthError
+    if registering:
+        response = credential.get("response")
+        transports = response.get("transports") if isinstance(response, dict) else None
+        # "hybrid" is also listed by synced Apple passkeys; "internal" must be there
+        if (not isinstance(transports, list) or "internal" not in transports
+                or any(t not in ("internal", "hybrid") for t in transports)):
+            raise AuthError
+
+
 def register_begin(engine: Engine, settings: Settings, code: str) -> dict:
     tenant = settings.tenant_id
     with tenant_tx(engine, tenant) as conn:
@@ -153,7 +175,9 @@ def register_begin(engine: Engine, settings: Settings, code: str) -> dict:
         cid, value = _challenge(conn, tenant, str(user.user_id), "register")
     options = webauthn.generate_registration_options(
         rp_id=settings.rp_id, rp_name=settings.rp_name, user_id=user.user_id.bytes, user_name=user.username,
-        challenge=value, authenticator_selection=AuthenticatorSelectionCriteria(
+        challenge=value, attestation=AttestationConveyancePreference.DIRECT,  # so the AAGUID is not zeroed
+        hints=[PublicKeyCredentialHint.CLIENT_DEVICE], authenticator_selection=AuthenticatorSelectionCriteria(
+            authenticator_attachment=AuthenticatorAttachment.PLATFORM,
             resident_key=ResidentKeyRequirement.REQUIRED, user_verification=UserVerificationRequirement.REQUIRED))
     return {"challenge_id": cid, "options": json.loads(webauthn.options_to_json(options))}
 
@@ -171,14 +195,17 @@ def register_complete(engine: Engine, settings: Settings, code: str, challenge_i
                 expected_rp_id=settings.rp_id, expected_origin=settings.origin, require_user_verification=True)
         except Exception:
             raise AuthError from None
+        _require_builtin(credential, registering=True)
+        if result.aaguid not in settings.allowed_aaguids:
+            raise AuthError
         if not conn.execute(text("UPDATE registration_codes SET used=true WHERE id=:i AND NOT used"),
                             {"i": user.code_id}).rowcount:
             raise AuthError
         if not conn.execute(text(
-                "INSERT INTO webauthn_credentials(tenant_id,user_id,credential_id,public_key,sign_count) "
-                "VALUES (:t,:u,:c,:k,:n) ON CONFLICT (tenant_id, credential_id) DO NOTHING"),
+                "INSERT INTO webauthn_credentials(tenant_id,user_id,credential_id,public_key,sign_count,aaguid) "
+                "VALUES (:t,:u,:c,:k,:n,:a) ON CONFLICT (tenant_id, credential_id) DO NOTHING"),
                 {"t": tenant, "u": user.user_id, "c": result.credential_id,
-                 "k": result.credential_public_key, "n": result.sign_count}).rowcount:
+                 "k": result.credential_public_key, "n": result.sign_count, "a": result.aaguid}).rowcount:
             raise AuthError
         _audit(conn, tenant, f"user:{user.user_id}", "auth.register", f"user:{user.user_id}")
 
@@ -188,7 +215,9 @@ def login_begin(engine: Engine, settings: Settings) -> dict:
         cid, value = _challenge(conn, settings.tenant_id, None, "login")
     options = webauthn.generate_authentication_options(
         rp_id=settings.rp_id, challenge=value, user_verification=UserVerificationRequirement.REQUIRED)
-    return {"challenge_id": cid, "options": json.loads(webauthn.options_to_json(options))}
+    public_key = json.loads(webauthn.options_to_json(options))
+    public_key["hints"] = ["client-device"]  # the library has no parameter for this on login
+    return {"challenge_id": cid, "options": public_key}
 
 
 def login_complete(engine: Engine, settings: Settings, challenge_id: str, credential: dict) -> tuple[str, str]:
@@ -199,13 +228,14 @@ def login_complete(engine: Engine, settings: Settings, challenge_id: str, creden
         raw_id = webauthn.base64url_to_bytes(credential["rawId"])
     except Exception:
         raise AuthError from None
+    _require_builtin(credential, registering=False)
     with tenant_tx(engine, tenant) as conn:
         row = conn.execute(text(
-            "SELECT c.id, c.user_id, c.public_key, c.sign_count FROM webauthn_credentials c "
+            "SELECT c.id, c.user_id, c.public_key, c.sign_count, c.aaguid FROM webauthn_credentials c "
             "JOIN users u ON u.tenant_id=c.tenant_id AND u.id=c.user_id "
             "WHERE c.credential_id=:c AND u.active AND u.role <> 'importer' FOR UPDATE OF c"),
             {"c": raw_id}).one_or_none()
-        if row is None:
+        if row is None or str(row.aaguid) not in settings.allowed_aaguids:
             raise AuthError
         try:
             result = webauthn.verify_authentication_response(
