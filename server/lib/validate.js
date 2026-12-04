@@ -10,6 +10,7 @@
 
 const JACCARD_MAX = 0.42;
 const STEM_MIN = 12; // words
+export const MAX_ITEMS = 3000; // the duplicate check is quadratic
 
 function words(s) {
   return String(s || "")

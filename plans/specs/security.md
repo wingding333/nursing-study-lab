@@ -47,7 +47,20 @@ The deterrents stop casual copy, paste, print and save. They do not stop copying
 
 ## Studio plan (real protection)
 
-Status of `server/` today (read from the repo): `index.js`, `lib/store.js`, `lib/validate.js`, `scripts/import-lab-pools.mjs`, `scripts/validate-all.mjs`, `data/courses.json`, `data/exams/`. It is an Express file-store with these routes: `GET /api/health`, `GET /api/courses`, `GET /api/exams/:examId`, `GET /api/exams/:examId/pools/:pool`, `POST /api/validate`. Gaps for protection: it returns full exams **including answers and rationales** to anyone, CORS defaults to `*`, there is no authentication, no rate limiting and no answer-checking route. A `copyguard-app/` scaffold is mentioned in earlier handoffs but is **not in this repository**; do not assume it exists.
+### Status of `server/` (items 1-4 implemented; usage in `server/README.md`)
+
+| Item | Implemented | Not done |
+|---|---|---|
+| 1 Answer-free payload | allowlisted public view; per-token option and row order; unknown shapes withheld | NGN unfolding case containers are not served; highlight segments and drop-down positions keep authored order; stems and exhibits are sent as authored |
+| 2 Server grading | `POST /api/exams/:examId/answers` for mc, sata, mx, mxm, cloze, bow, hl, num; parity test against `build/qengine.js` | no attempt limit: after one answer reveals the key, a resubmission scores full marks. No client adapter |
+| 3 Rate limiting | per IP, per token (content, answers), minimum answer interval; logs by token id | no detection of a token walking every item; counters are in memory; log is stdout only |
+| 4 Auth | expiring, revocable, hashed opaque tokens; student and owner roles; exact-origin CORS; `/api/validate` owner only | no sign-in flow, MFA or TLS; tokens are bearer secrets managed by command line |
+
+Items 5-7 are not started. The import script is still a stub and `server/data` holds sample items only.
+
+This server does not meet the requirements in `plans/specs/studio-high-assurance/HIGH_ASSURANCE.md` (identity, mTLS, validated cryptography, domain isolation, audit domain and supply chain controls among them), and no compliance or certification is claimed. How it relates to the separate `studio/` code is not decided here.
+
+The original plan follows. Where it differs from the table: tokens replace the client-supplied `sessionId`.
 
 1. **Answer-free payload.** Public routes return items without `answer`, `rationale`, `cite` and any `fx` tag; only ids, stems, options and item type. Needs a `publicView(item)` function in `server/lib/store.js` and the two read routes switched to it. Option order should be shuffled server-side per session so an option index leaks nothing.
 2. **Server-side answer resolution.** New `POST /api/exams/:examId/answers` taking `{itemId, response, sessionId}`; the server grades and returns correctness plus rationale for that item only, after the student has answered. Matrix, bowtie, highlight and calculation items need grading functions that mirror `build/qengine.js` (check how each type is scored there before porting). Never return the answer for an item before a response is posted.
