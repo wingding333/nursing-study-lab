@@ -154,7 +154,13 @@ async function home() {
     action(e.closed ? "Review" : "Resume", () => go(exam, e.id))));
   return [el("h1", { text: "Study" }),
     cards.length ? cards : el("section", { text: "No collections are shared with you yet." }),
-    past.length ? [el("h1", { text: "Your exams" }), past] : null];
+    past.length ? [el("h1", { text: "Your exams" }), past] : null,
+    action("Download my data", async () => {
+      const data = await api("/api/me/export");
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+      el("a", { href: url, download: "my-study-data.json" }).click();
+      URL.revokeObjectURL(url);
+    })];
 }
 
 function answerControls(q) {
@@ -274,7 +280,12 @@ async function library(collection) {
         if (!out.created.length) fail(new Error(out.status === "insufficient_evidence"
           ? "The source did not support questions of this type."
           : `No usable drafts. ${out.rejected.length} failed validation.`));
-      }, "primary")), note);
+      }, "primary")), note,
+      me.role === "owner" && action("Delete document", async () => {
+        if (!confirm(`Delete ${d.title}, its questions and all answers to them? This cannot be undone.`)) return;
+        await api(`/api/versions/${d.version_id}/delete`, {});
+        await go(library, collection);
+      }));
   });
   const drafts = pending.map((q) => {
     const names = new Map(q.options.map((o) => [o.id, o.text]));

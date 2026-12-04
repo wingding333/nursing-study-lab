@@ -166,6 +166,14 @@ def test_browser_journey(live):
         button(student, "Study").click()
         expect(student.get_by_text("2 of 2 answered, 2 points")).to_be_visible()
         shot(student, "home-dark-phone")
+        with student.expect_download() as download:
+            button(student, "Download my data").click()
+        assert len(json.loads(open(download.value.path()).read())["exams"]) == 1
+        button(owner, "Study").click()
+        button(owner, "Library and review").click()
+        owner.once("dialog", lambda d: d.accept())
+        button(owner, "Delete document").click()
+        expect(owner.get_by_text("No documents yet.")).to_be_visible()
         button(student, "Sign out").click()
         button(student, "Sign in with passkey").click()
         expect(student.get_by_role("heading", name="Study", exact=True)).to_be_visible()
