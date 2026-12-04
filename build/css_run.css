@@ -214,3 +214,17 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 .run-chart summary{cursor:pointer;font-weight:800;padding:8px 0}
 .run-chart>div{max-height:220px;overflow:auto;padding-bottom:8px}
 .run-mon{font-size:13.5px;background:var(--accent-weak);border-radius:10px;padding:8px 10px}
+/* phone: Start above the fold */
+.run-go-top{display:none}
+@media (max-width:600px){.run-go-top{display:block;min-height:52px;font:900 19px Inter,system-ui,sans-serif;color:#13243D;background:#FF4D61;border:0;border-radius:16px;box-shadow:0 5px 0 #a92437;margin-bottom:5px;cursor:pointer}}
+/* question import */
+.run-imp p{margin:6px 0}
+.run-implab{display:block;font-weight:700;font-size:13px;margin:8px 0 3px}
+.run-imp input:not([type=file]),.run-imp textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.run-impeg,.run-imp code{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.run-impeg{background:var(--accent-weak);border-radius:10px;padding:8px 10px;margin:6px 0}
+.run-improw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.run-improw input{max-width:100%;min-width:0}
+.run-impsets{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.run-impsets li{display:flex;gap:8px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
+.run-impsrc{display:flex;flex-wrap:wrap;gap:8px}
+.pill.cmy{background:var(--accent-weak)}

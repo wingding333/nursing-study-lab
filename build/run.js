@@ -66,6 +66,7 @@ const runAudio=(()=>{let ctx=null,master=null,mg=null,mt=null,muted=null,party=f
       else if(name==='wrong'){tone(233,.18,'sawtooth',.26,n);tone(155,.3,'sawtooth',.22,n+.05)}
       else if(name==='obstacle'){tone(110,.16,'square',.3,n);tone(82,.22,'square',.24,n+.04)}
       else if(name==='heart'){tone(880,.1,'sine',.28,n);tone(1318,.18,'sine',.24,n+.08)}
+      else if(name==='coin'){tone(1245,.06,'sine',.12,n);tone(1660,.09,'sine',.1,n+.04)}
       else if(name==='combo'){tone(523,.08,'triangle',.26,n);tone(784,.1,'triangle',.26,n+.07);tone(1046,.16,'triangle',.24,n+.14)}
       else if(name==='start'){tone(392,.1,'triangle',.26,n);tone(587,.14,'triangle',.24,n+.08)}},
     music(on){if(!ensure()||ctx.state!=='running')return;
@@ -81,12 +82,13 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
   const ART={hall:'#dbe7ee,#9fd3d6',body:'#b52a45,#4a0a1c',city:'#6aa6e0,#ffd9a0'};
   return `<div class=sec-h><h2>Code Run</h2><p>Read each question at your own pace, then steer into the lane with the right answer. Every ${RUN_BOSS}th gate is a boss question; gold ? tokens open a bonus question. Draws from the whole lab: ${runPool().length} gate and ${runQPool().length} token/boss questions in this filter. Five hearts, lost only for wrong answers.</p></div>
   <div class=run-setup><div class=run-pick role=group aria-label="World">${Object.entries(RUN_THEMES).map(([k,t])=>`<button class="run-th${th===k?' on':''}" data-th=${k} aria-pressed="${th===k}" onclick="store.set('runtheme','${k}');route()"><span class=th-art style="--g:${ART[k]}"><i>${t.ic}</i></span><b>${t.name}</b><small>Best ${best[k]||0}</small></button>`).join('')}</div>
+   <button class="run-go run-go-top" id=rungotop onclick="runStart()">▶ Start run</button>
    <div class=run-speed role=group aria-label="Speed">${Object.entries(RUN_SPEEDS).map(([k,v])=>`<button class="${sp===k?'on':''}" aria-pressed="${sp===k}" onclick="store.set('runspeed','${k}');route()"><b>${v.name}</b><small>${v.sub}</small></button>`).join('')}</div>
    <details class=run-more${store.get('runmore',false)?' open':''} ontoggle="store.set('runmore',this.open)"><summary>Outfit, sound and effects</summary>
    <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
    <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
-    <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button></div></details></div>
+    <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button></div></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
    <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
@@ -131,8 +133,85 @@ function runBank(){if(RUN_BANK)return RUN_BANK;const gates=[],qs=[],seen=new Set
   if(typeof NGN!=='undefined')NGN.forEach(c=>{const t=TOPIC(c.tp);if(!t)return;c.items.forEach((q,i)=>{const id=c.id+'-i'+i;qs.push({q:Object.assign({},q,{id,tp:c.tp,stem:runChart(c,i)+q.stem}),ch:t.ch})})});
   return RUN_BANK={gates,qs}}
 function runBankCounts(){const B=runBank(),o={};for(const ch of CH_ORDER){const g=B.gates.filter(x=>x[3]===ch).length,q=B.qs.filter(x=>x.ch===ch).length;o[ch]={gate:g,tokenBoss:q,total:g+q}}return o}
-const runPool=()=>runBank().gates.filter(r=>filter==='all'||r[3]===filter);
-const runQPool=()=>runBank().qs.filter(x=>filter==='all'||x.ch===filter).map(x=>x.q);
+function runPool(){const imp=runImpGates(),src=imp.length?runSrc():'lab',f=r=>filter==='all'||r[3]===filter;const mine=imp.filter(f);
+  if(src==='mine'&&mine.length)return mine;const lab=runBank().gates.filter(f);return src==='lab'?lab:lab.concat(mine)}
+const runQPool=()=>runSrc()==='mine'&&runImpGates().some(r=>filter==='all'||r[3]===filter)?[]:runBank().qs.filter(x=>filter==='all'||x.ch===filter).map(x=>x.q);
+/* ----- imported questions: parsed from JSON / CSV / TXT / pasted text, validated, kept only in localStorage (n316e4:runimport).
+   Imported text is never treated as HTML: it is stored raw and escaped at every render. Built-in pools are never touched. ----- */
+const RUN_IMP_KEY='n316e4:runimport',RUN_IMP={q:220,o:90,why:500,src:80,perSet:200,total:600,chars:200000};
+function runImpLoad(){try{const d=JSON.parse(localStorage.getItem(RUN_IMP_KEY));if(d&&d.v===1&&Array.isArray(d.sets))
+  return{v:1,sets:d.sets.filter(x=>x&&typeof x.id==='string'&&/^s[a-z0-9]+$/.test(x.id)&&Array.isArray(x.items)).map(x=>({id:x.id,name:String(x.name),items:x.items.map(i=>runImpCheck(i).item).filter(Boolean)}))}}catch(e){}return{v:1,sets:[]}}
+function runImpSave(d){try{localStorage.setItem(RUN_IMP_KEY,JSON.stringify(d));return true}catch(e){return false}}
+const runClean=v=>(typeof v==='string'||typeof v==='number')?String(v).replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim():'';
+/* one raw record {q,a,w[],ch,why,src} -> {item} or {err} */
+function runImpCheck(r){if(!r||typeof r!=='object')return{err:'not a question record'};
+  const q=runClean(r.q),a=runClean(r.a),w=(Array.isArray(r.w)?r.w:[]).map(runClean).filter(Boolean),why=runClean(r.why),src=runClean(r.src);
+  let ch=runClean(r.ch).replace(/^ch(apter)?\.?\s*/i,'');if(!['50','51','21'].includes(ch))ch='my';
+  if(!q)return{err:'missing question text'};if(!a)return{err:'no correct answer marked'};if(w.length<2)return{err:'needs at least 2 wrong answers'};if(w.length>7)return{err:'more than 7 wrong answers'};
+  if(q.length>RUN_IMP.q)return{err:`question longer than ${RUN_IMP.q} characters`};if([a,...w].some(o=>o.length>RUN_IMP.o))return{err:`an answer is longer than ${RUN_IMP.o} characters`};
+  if(new Set([a,...w].map(x=>x.toLowerCase())).size!==w.length+1)return{err:'duplicate answers'};
+  return{item:{q,a,w,ch,why:why.slice(0,RUN_IMP.why),src:src.slice(0,RUN_IMP.src)}}}
+function runFromObj(o){if(!o||typeof o!=='object')return null;const r={q:o.q??o.question??o.stem,why:o.why??o.rationale??o.explanation,src:o.src??o.source,ch:o.ch??o.chapter};
+  if(Array.isArray(o.options)){const opts=o.options.map(runClean);let k=o.answer??o.correct;
+    if(typeof k!=='number'){const t=runClean(k);let i=opts.indexOf(t);if(i<0&&/^[a-h]$/i.test(t))i=t.toLowerCase().charCodeAt(0)-97;k=i}
+    r.a=opts[k];r.w=opts.filter((_,i)=>i!==k)}
+  else{r.a=o.answer??o.correct;r.w=o.wrong??o.distractors}return r}
+function runCSVRows(t){const rows=[];let row=[],cell='',inq=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(inq){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else inq=false}else cell+=c}
+    else if(c==='"'&&!cell.trim()){inq=true;cell=''}else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}if(inq)throw new Error('CSV has an unclosed quote');return rows.filter(r=>r.some(c=>c.trim()))}
+function runFromCSV(t){const rows=runCSVRows(t);if(!rows.length)return[];const h=rows[0].map(x=>x.trim().toLowerCase());
+  if(h.includes('question')){const at=n=>h.indexOf(n);return rows.slice(1).map(r=>({q:r[at('question')],a:r[at('answer')>=0?at('answer'):at('correct')],w:h.map((n,i)=>/^(wrong|distractor)/.test(n)?r[i]:'').filter(x=>x&&x.trim()),ch:r[at('chapter')],why:r[at('rationale')],src:r[at('source')]}))}
+  return rows.map(r=>({q:r[0],a:r[1],w:r.slice(2)}))}
+/* TXT: blank-line separated blocks (question, then "A) ..." options with * on the right one or an "Answer: B" line), or one "question | correct | wrong | wrong" per line */
+function runFromText(t){const out=[];for(const block of t.replace(/\r/g,'').split(/\n\s*\n/)){const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)continue;
+    if(lines.every(l=>l.split('|').length>=4)){lines.forEach(l=>{const c=l.split('|');out.push({q:c[0],a:c[1],w:c.slice(2)})});continue}
+    const r={q:'',w:[]},opts=[];let key=null;
+    for(const l of lines){let m;if((m=l.match(/^(answer|correct)\s*[:=]\s*(.+)$/i)))key=m[2].trim();else if((m=l.match(/^(why|rationale|explanation)\s*:\s*(.*)$/i)))r.why=m[2];
+      else if((m=l.match(/^(chapter|ch)\s*:\s*(.*)$/i)))r.ch=m[2];else if((m=l.match(/^source\s*:\s*(.*)$/i)))r.src=m[1];
+      else if((m=l.match(/^(\*)?\s*(?:([A-Ha-h])[).]|[-•])\s+(.*?)\s*(\*)?$/)))opts.push({id:(m[2]||'').toLowerCase(),t:m[3],ok:!!(m[1]||m[4])});
+      else if(!opts.length)r.q+=(r.q?' ':'')+l.replace(/^(q(uestion)?\s*[:.]|\d+[).])\s*/i,'');else opts[opts.length-1].t+=' '+l}
+    let ok=opts.filter(o=>o.ok);if(!ok.length&&key){const k=key.toLowerCase().replace(/[).]$/,'');ok=opts.filter(o=>o.id===k||o.t.toLowerCase()===k)}
+    if(ok.length===1){r.a=ok[0].t;r.w=opts.filter(o=>o!==ok[0]).map(o=>o.t)}else r.w=opts.map(o=>o.t);out.push(r)}return out}
+function runImpParse(text){const t=String(text||'').replace(/^\uFEFF/,'').trim();if(!t)return{items:[],errors:['Nothing to import.']};
+  if(t.length>RUN_IMP.chars)return{items:[],errors:['Input is larger than 200,000 characters.']};
+  let raw,fmt;try{if(t[0]==='['||t[0]==='{'){fmt='JSON';const j=JSON.parse(t),list=Array.isArray(j)?j:j&&j.questions;if(!Array.isArray(list))throw new Error('expected an array or {"questions":[…]}');raw=list.map(runFromObj)}
+    else{const first=t.split('\n')[0].toLowerCase(),csvHead=first.includes(',')&&/(^|,)\s*"?question"?\s*(,|$)/.test(first),txt=/^\s*(\*\s*)?(?:[A-Ha-h][).]|[-•])\s+/m.test(t)||t.split('\n')[0].split('|').length>=4;
+      if(!csvHead&&txt){fmt='Text';raw=runFromText(t)}else{fmt='CSV';raw=runFromCSV(t)}}}catch(e){return{items:[],errors:['Could not read the input: '+e.message]}}
+  const items=[],errors=[];raw.forEach((r,i)=>{const c=runImpCheck(r);if(c.item)items.push(c.item);else errors.push(`Question ${i+1}: ${c.err}.`)});
+  if(items.length>RUN_IMP.perSet){errors.push(`Only the first ${RUN_IMP.perSet} questions were kept.`);items.length=RUN_IMP.perSet}
+  if(!items.length&&!errors.length)errors.push('No questions found.');return{items,errors,fmt}}
+function runImpAdd(name,text){const p=runImpParse(text);if(!p.items.length)return Object.assign(p,{added:0});const d=runImpLoad(),have=d.sets.reduce((n,x)=>n+x.items.length,0);
+  if(have+p.items.length>RUN_IMP.total)return{added:0,errors:[`Limit is ${RUN_IMP.total} imported questions. Remove a set first.`]};
+  d.sets.push({id:'s'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),name:runClean(name).slice(0,60)||`My set ${d.sets.length+1}`,items:p.items});
+  if(!runImpSave(d))return{added:0,errors:['Storage is full or blocked; nothing was saved.']};RUN_BANK=null;return Object.assign(p,{added:p.items.length})}
+function runImpRemove(id){const d=runImpLoad();d.sets=d.sets.filter(x=>x.id!==id);runImpSave(d);if(!d.sets.length)store.set('runsrc','both');RUN_BANK=null;route()}
+function runImpGates(){const out=[];runImpLoad().sets.forEach(set=>set.items.forEach((x,i)=>out.push([x.q,x.a,x.w,x.ch,x.src||set.name,x.why,{id:`imp-${set.id}-${i}`,rat:{},imp:true}])));return out}
+function runImpFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const msg=$('#runimpmsg');if(f.size>RUN_IMP.chars*2){msg.textContent='File is too large.';return}
+  const rd=new FileReader();rd.onload=()=>{$('#runimptext').value=String(rd.result);if(!$('#runimpname').value)$('#runimpname').value=f.name.replace(/\.[^.]+$/,'');msg.textContent='File loaded. Press Import to check it.'};rd.onerror=()=>{msg.textContent='Could not read that file.'};rd.readAsText(f)}
+function runImpGo(){const r=runImpAdd($('#runimpname').value,$('#runimptext').value);const skip=r.errors.slice(0,5).join(' ')+(r.errors.length>5?` (+${r.errors.length-5} more)`:'');
+  const text=r.added?`Imported ${r.added} question${r.added>1?'s':''} (${r.fmt}).${r.errors.length?' Skipped: '+skip:''}`:'Nothing imported. '+skip;
+  if(r.added){RUN_IMP_MSG=text;route()}else $('#runimpmsg').textContent=text}
+let RUN_IMP_MSG='';
+const runChLab=c=>c==='my'?'Imported':'Ch '+c;
+const runSrc=()=>store.get('runsrc','both');
+function runImpPanel(){const d=runImpLoad(),n=d.sets.reduce((a,x)=>a+x.items.length,0),src=runSrc(),msg=RUN_IMP_MSG;RUN_IMP_MSG='';
+  return `<details class="run-more run-imp"${store.get('runimpopen',false)||msg?' open':''} ontoggle="store.set('runimpopen',this.open)"><summary>My questions${n?` (${n})`:''}</summary>
+   <p class=small>Paste text or load a .json, .csv or .txt file. Each question needs one correct answer and at least two wrong ones.</p>
+   <pre class=run-impeg>Which finding is expected?
+A) First answer *
+B) Second answer
+C) Third answer
+Why: optional rationale
+Chapter: 50</pre>
+   <p class=small>CSV: <code>question,answer,wrong1,wrong2,chapter,rationale</code>. JSON: <code>[{"question":"…","answer":"…","wrong":["…","…"]}]</code></p>
+   <label class=run-implab for=runimpname>Set name</label><input id=runimpname maxlength=60>
+   <label class=run-implab for=runimptext>Questions</label><textarea id=runimptext rows=6 spellcheck=false></textarea>
+   <div class=run-improw><input type=file id=runimpfile aria-label="Question file" accept=".json,.csv,.txt,text/plain,text/csv,application/json" onchange="runImpFile(this)"><button class="btn primary" id=runimpbtn onclick="runImpGo()">Import</button></div>
+   <p id=runimpmsg role=status aria-live=polite class=small>${esc(msg)}</p>
+   ${d.sets.length?`<ul class=run-impsets>${d.sets.map(x=>`<li><span><b>${esc(x.name)}</b> · ${x.items.length}</span><button class=btn onclick="runImpRemove('${x.id}')" aria-label="Remove ${esc(x.name)}">Remove</button></li>`).join('')}</ul>
+   <div class=run-impsrc role=group aria-label="Question source">${[['both','Lab + mine'],['mine','Mine only'],['lab','Lab only']].map(([k,l])=>`<button class="run-toggle${src===k?' on':''}" aria-pressed="${src===k}" onclick="store.set('runsrc','${k}');route()">${l}</button>`).join('')}</div>
+   <p class=small>Questions without a chapter appear under the All filter.</p>`:''}</details>`}
 /* random draw without repeats until the (chapter-filtered) pool is used up; remembered across runs */
 function runTake(kind){const pool=kind==='g'?runPool():runQPool();if(!pool.length)return null;const id=x=>kind==='g'?x[6].id:x.id;
   const all=store.get('runseen',{});let seen=new Set(all[kind]||[]),fresh=pool.filter(x=>!seen.has(id(x)));
@@ -142,23 +221,23 @@ function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[st
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
   if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}cancelAnimationFrame(runDrawIdle._r);
   const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
-  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
+  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
     missRF:[],missQ:[],again:[],last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
   ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
   runEnsure3D();runSize();if(run3dOn())RUN3D.reset(RUN);
   runHud();runNextGate();RUN.raf=requestAnimationFrame(runLoop);
-  const sr=$('#runstage').getBoundingClientRect(),nav=document.querySelector('nav.bottom'),nb=nav&&nav.offsetParent?nav.offsetHeight:0,pad=document.querySelector('.run-pad'),ph=pad&&pad.offsetParent?pad.offsetHeight+10:0;
-  if(sr.top<0||sr.bottom+ph>innerHeight-nb)window.scrollBy(0,sr.top-8)}
+  // the page scrolls inside <main>, not the window: bring the whole stage into view
+  $('#runstage').scrollIntoView({block:'start',behavior:'instant'})}
 function runAlive(R){return R&&RUN===R&&!R.over&&$('#runcv')}
-function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runflash').hidden=true;R.objs=[];R.gate=null;R.wait=false;R.nextObs=1e9;
+function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runflash').hidden=true;R.objs=[];R.coins=[];R.nextCoin=0;R.gate=null;R.wait=false;R.nextObs=1e9;
   let it;
   if(R.review){const nx=R.queue.shift();if(!nx)return runEnd();R.qDone=R.qTotal-R.queue.length;if(nx.k==='q')return runBoss(nx.q);it=nx.it}
   else{if(R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone){R.bossDone=true;return runBoss()}R.bossDone=false;
     const due=R.again.findIndex(a=>a.at<=R.gN);it=due>=0?R.again.splice(due,1)[0].it:runTake('g');if(!it)return runEnd()}
   const opts=shuffle([it[1],...shuffle(it[2]).slice(0,2)]);R.gate={it,opts,ok:opts.indexOf(it[1]),z:null,res:null,pick:null,t:0};R.phase='read';R.lane=1;R.ward=(it&&it[3])||R.ward;runHud();
   const rd=$('#runread');rd.hidden=false;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
-  rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">Ch ${it[3]}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
+  rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">${runChLab(it[3])}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
    <div class=run-ropts>${opts.map((o,i)=>`<button class="ro-opt l${i}${i===R.lane?' sel':''}" onclick="runPickLane(${i})" aria-label="Lane ${'ABC'[i]}: ${esc(o)}"><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>
    <div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button><small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
   const b=rd.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
@@ -166,7 +245,7 @@ function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runPickLane(i){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){R.lane=i;runGo();return}if(R.phase==='approach'){R.lane=i;runLanesPaint()}}
 function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;
-  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS%2===1)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
+  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS%2===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
   $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
 /* size the answer dock to this gate's text so nothing is clipped and nothing covers the playfield */
 function runDock(){const R=RUN,L=$('#runlanes');if(!R||!L||L.hidden)return;const min=$('#runstage').clientWidth<600?152:128;L.style.height='auto';const need=Math.ceil(L.scrollHeight)+3;L.style.height='';
@@ -182,7 +261,7 @@ function runToken(){const R=RUN,q=runTake('q');if(!q)return;R.phase='token';cons
     const b=document.createElement('div');b.className='pager run-qnext';b.innerHTML=`<span class=small>${ok?'+200 points.':'Read the rationale, then continue.'}</span><button class="btn primary">Back to the run →</button>`;
     b.querySelector('button').onclick=()=>{box.hidden=true;R.phase='approach';R.inv=0;$('#runlanes').hidden=false;R._lp=-1;runLanesPaint();R.last=performance.now()};$('#runqq').appendChild(b)}})}
 function runTally(R,ch,ok){if(!ch)return;const c=R.ch[ch]||(R.ch[ch]=[0,0]);c[1]++;if(ok)c[0]++}
-function runBoss(q){const R=RUN;q=q||runTake('q');if(!q)return runNextGate();R.phase='boss';const bt=TOPIC(q.tp);if(bt&&bt.ch)R.ward=bt.ch;runHud();const box=$('#runq');box.hidden=false;
+function runBoss(q){const R=RUN;q=q||runTake('q');if(!q){R.bossDone=true;return runNextGate()}R.phase='boss';const bt=TOPIC(q.tp);if(bt&&bt.ch)R.ward=bt.ch;runHud();const box=$('#runq');box.hidden=false;
   const rule=R.review?'Review question · no hearts at stake.':`Right: +1 heart (max ${RUN_HEARTS}) and +300. Wrong: −1 heart.`;
   box.innerHTML=`<div class=run-qcard role=dialog aria-label="Boss question"><div class=run-qh><b tabindex=-1>👑 Boss question</b><small>${rule}</small></div><div id=runqq></div></div>`;box.scrollTop=0;
   box.querySelector('.run-qh b').focus({preventScroll:true});
@@ -235,11 +314,16 @@ function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${100*mult}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     setTimeout(()=>{if(runAlive(R)&&R.phase==='result'&&R.gate===g)runNextGate()},1150)}
   else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){R.hearts--;R.heartPulse='loss';R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
 function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();runNextGate()}
+/* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
+function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;runAudio.sfx('coin');runHud()}}
+  R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
+  if(g&&!R.noCoins&&R.t>=R.nextCoin&&g.z>=22){const lane=Math.floor(Math.random()*3),z0=Math.max(9,g.z-22);
+    for(let i=0;i<5;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+1.4}}
 function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=true;return}R.raf=requestAnimationFrame(runLoop);
   const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;return}const rm=runRM();
   // hit-stop: briefly freeze forward travel after a wrong answer / obstacle for punch (off in reduced motion)
@@ -252,12 +336,13 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
   const wasAir=R.y>0;R.vy-=28*dt;R.y=Math.max(0,R.y+R.vy*dt);if(R.y===0){R.vy=Math.max(0,R.vy);if(wasAir)R.land=.18}
   R.slide=Math.max(0,R.slide-dt);R.inv=Math.max(0,R.inv-dt);R.shake=Math.max(0,R.shake-dt);R.land=Math.max(0,R.land-dt);
   if(R.phase==='approach'){const g=R.gate;
-    if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>o.k==='q'&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7)}
+    if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>o.k==='q'&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7);const n=R.objs[R.objs.length-1];R.coins=R.coins.filter(c=>c.lane!==n.lane||Math.abs(c.z-n.z)>=2.2)}
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
+    runCoins(R,g,dz,pl);
     for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
       if(o.k==='q'){o.hit=o.got=true;runRender(R);runToken();return}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
-  else if(R.phase==='result'&&R.gate){R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz}
+  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz}
   runRender(R)}
 function runAnsOf(q){try{
   if(q.o){const c=q.o.filter(o=>o[1]);return{a:c.map(o=>runTxt(o[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
@@ -272,13 +357,13 @@ function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFr
   ['#runlanes','#runq','#runread','#runflash','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;
   const head=R.review?(nm?'Review done':'Review done · all correct'):R.hearts<=0?'Out of hearts':'Run ended';
-  const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">Ch ${m.it[3]}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')?'':'Ch '+m.it[3]+' '}${esc(m.it[4])}</small></li>`).join('')
+  const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">${runChLab(m.it[3])}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')||m.it[6].imp?'':'Ch '+m.it[3]+' '}${esc(m.it[4])}</small></li>`).join('')
     +R.missQ.map(q=>{const a=runAnsOf(q),t=TOPIC(q.tp),s=runTxt(q.stem);return `<li><span class="pill ${t?CH[t.ch].cls:''}">Question${t?' · Ch '+t.ch:''}</span><b>${esc(s.length>220?s.slice(0,217)+'…':s)}</b>${a.a?`<span>Answer: <b>${esc(a.a.length>260?a.a.slice(0,257)+'…':a.a)}</b></span>`:''}${a.w?`<small>Why: ${esc(a.w)}</small>`:''}${q.src?`<small>Source: ${esc(q.src)}</small>`:''}</li>`}).join('');
   const o=$('#runover');o.hidden=false;o.classList.add('sum');o.classList.remove('menu');runSize();if(run3dOn())RUN3D.frame(R);else runDraw(R);
   const firstN=R.gN+R.qN+R.tN,firstOK=R.gOK+R.qOK+R.tOK,first=firstN?Math.round(firstOK/firstN*100):0;
-  const chRows=Object.keys(R.ch).sort().map(c=>{const [k,n]=R.ch[c],p=Math.round(k/n*100);return `<div class=run-chr><span class="pill c${c}">Ch ${c}</span><span class=run-chb><i style="width:${p}%"></i></span><b>${k}/${n}</b></div>`}).join('');
+  const chRows=Object.keys(R.ch).sort().map(c=>{const [k,n]=R.ch[c],p=Math.round(k/n*100);return `<div class=run-chr><span class="pill c${c}">${runChLab(c)}</span><span class=run-chb><i style="width:${p}%"></i></span><b>${k}/${n}</b></div>`}).join('');
   o.innerHTML=`<div class="run-card wide run-sum" role=dialog aria-label="Run summary"><small class=run-sum-k>${head}</small><h2>${nb?'🏆 New best · ':''}${sc} <small>points</small></h2>
-  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
+  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.coinN}</b><small>Coins</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
   ${chRows?`<h3 class=run-mh>By chapter</h3><div class=run-chs>${chRows}</div>`:''}
   ${nm?`<h3 class=run-mh>Missed (${nm})</h3><ol class=run-miss>${miss}</ol>`:`<p class=run-clean>${firstN?'No misses this run.':'No questions answered yet.'}</p>`}
   <div class=qbtns>${nm?`<button class="btn primary big" onclick="runStart(true)">Retry missed (${nm})</button>`:''}<button class="btn${nm?'':' primary big'}" onclick="runStart()">Play again</button><button class=btn onclick="route()">Menu</button><button class=btn onclick="location.hash='home'">Home</button></div></div>`;
@@ -309,6 +394,7 @@ function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate
   const items=[...(R.objs||[])];if(R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result'))items.push({k:'gate',z:R.gate.z});items.sort((a,b)=>b.z-a.z);
   const pp=runProj(R.x,1.2,W,H),u=120*pp.s*(H/560);let drewP=false;
   const player=()=>{drewP=true;shadow(c,pp.x,pp.y,u*.55*(1-Math.min(.6,R.y*.12)),u*.13);if(!(R.inv>0&&Math.floor(R.inv*10)%2))drawPlayer(c,R,pp.x,pp.y-R.y*u*.6,u,rm)};
+  for(const k of [...(R.coins||[])].sort((a,b)=>b.z-a.z)){if(k.z<.4||k.z>40)continue;const p=runProj(k.lane,k.z,W,H),r=120*p.s*(H/560)*.2;c.fillStyle='#FFC247';c.strokeStyle='#B87400';c.lineWidth=Math.max(1,r*.22);c.beginPath();c.arc(p.x,p.y-r*3,r,0,7);c.fill();c.stroke()}
   for(const o of items){if(o.z<.3||o.z>46)continue;if(!drewP&&o.z<1.2)player();if(o.k==='gate'){drawGate(c,o.z,W,H,R,t);continue}const p=runProj(o.lane,o.z,W,H);const uu=120*p.s*(H/560);
     shadow(c,p.x,p.y,uu*.7,uu*.16);if(o.k==='q'){if(!o.got){c.fillStyle='#FFC247';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.fillStyle='#13243D';c.font=`900 ${uu*.55}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p.x,p.y-uu)}}else if(o.k==='low')obsLow(c,th,p.x,p.y,uu,t);else obsHigh(c,th,p.x,p.y,uu,t)}
   if(!drewP)player();
@@ -765,6 +851,9 @@ function makeRun3D(THREE,AD){
         if(th==='city')M(g,rbox(1.3,.34,.04,.012,1),P.dark,0,1.86,.1);downArrow(g,1.86,.13);[-.7,.7].forEach(x=>M(g,sph(.1,14),glowM(0xff4d61,.8),x,2.27,0))}}
     g.traverse(o=>{if(o.isMesh)o.userData.keep=1});return g}
   function getObs(th,k){const key=th+k;const pool=pools[key]||(pools[key]=[]);let m=pool.find(o=>!o.visible);if(!m){m=makeObs(th,k);pool.push(m);obsG.add(m)}m.visible=true;return m}
+  const coinGeo=trk(new THREE.CylinderGeometry(.3,.3,.08,22).rotateX(Math.PI/2));
+  const coinIM=new THREE.InstancedMesh(coinGeo,mat(0xffc247,.28,.6,{emissive:0xb87400,emissiveIntensity:.55}),48);coinIM.frustumCulled=false;coinIM.count=0;scene.add(coinIM);
+  function drawCoins(list,t,rm){let n=0;_s.setScalar(1);for(const c of list){if(n>=48||c.z>40)continue;_e.set(0,rm?.3:Math.sin(t*3+n*.7)*.8,0);_q.setFromEuler(_e);_v.set((c.lane-1)*LANEW,.8+n%5*.04,-c.z*ZU);_m.compose(_v,_q,_s);coinIM.setMatrixAt(n++,_m)}coinIM.count=n;coinIM.instanceMatrix.needsUpdate=true}
   /* ============================== particles ============================== */
   const fxG=new THREE.Group();scene.add(fxG);const fxPool=[];let fxActive=0;
   function burst3d(x,y,z,hex,n,spd){if(runRM()||lowPower)return;const col=C(hex);for(let i=0;i<n;i++){let m=fxPool.find(o=>!o.visible);if(!m){if(fxPool.length>90)return;m=new THREE.Mesh(plane(.16,.16),basic({map:GLOW,transparent:true,depthWrite:false,toneMapped:false}));fxPool.push(m);fxG.add(m)}
@@ -822,7 +911,7 @@ function makeRun3D(THREE,AD){
     // still image of a world with its hero, used for the menu's world cards
     preview(th){if(previews[th])return previews[th];const keep=this.theme,w=Wd,h=Hd;setWorld(th);buildHero(worldKey,runSkin(),runAccessory());pose({t:0,step:0,dist:0,y:0},0,true,false);playerG.position.set(0,0,0);playerG.rotation.set(0,Math.PI,0);playerG.visible=true;
       const vis=[gateG.visible,obsG.visible,strip.visible];gateG.visible=obsG.visible=strip.visible=false;renderer.setPixelRatio(1);renderer.setSize(360,220,false);camera.aspect=360/220;camera.clearViewOffset();camera.fov=42;camera.updateProjectionMatrix();camera.position.set(2.1,2.5,5);camera.lookAt(0,1.15,0);
-      scrollWorld(th==='hall'?2:5,0,0,true);renderer.render(scene,camera);previews[th]=cv.toDataURL('image/jpeg',.86);[gateG.visible,obsG.visible,strip.visible]=vis;setSize(w,h);if(keep){this.theme=null;this.setTheme(keep)}return previews[th]},
+      coinIM.count=0;scrollWorld(th==='hall'?2:5,0,0,true);renderer.render(scene,camera);previews[th]=cv.toDataURL('image/jpeg',.86);[gateG.visible,obsG.visible,strip.visible]=vis;setSize(w,h);if(keep){this.theme=null;this.setTheme(keep)}return previews[th]},
     fx(kind){const rm=runRM();const z=gateG.visible?gateG.position.z+.5:-2;if(kind==='ok'){if(!rm)fovKick=2.5;burst3d(playerG.position.x,2.2,z,0xffc247,18)}
       else if(kind==='bad'){if(!rm)camShake=Math.max(camShake,.25);burst3d(playerG.position.x,2,z,0xff4d61,8)}else{if(!rm)camShake=Math.max(camShake,.2);burst3d(playerG.position.x,1,-.8,0xffc247,10)}},
     frame(R){const rm=runRM();const dt=dtNow();perf(dt);const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
@@ -842,6 +931,7 @@ function makeRun3D(THREE,AD){
         // fade the arch out as the camera passes through it
         gateG.visible=gateG.position.z<.4}
       else gateG.visible=false;
+      drawCoins(R.coins||[],t,rm);
       for(const k in pools)for(const m of pools[k])m.visible=false;
       for(const o of (R.objs||[])){if(o.z<=.1||o.z>40||o.got)continue;const m=getObs(worldKey,o.k);m.position.set((o.lane-1)*LANEW,0,-(o.z)*ZU);if(m.userData.spin){m.userData.spin.rotation.y=rm?0:t*2.2;m.userData.spin.position.y=1.15+(rm?0:Math.sin(t*3)*.08)}}
       if(fxActive){let any=false;for(const m of fxPool){if(!m.visible)continue;const v=m.userData.v;m.position.addScaledVector(v,dt);v.y-=9*dt;m.userData.life-=dt*1.5;if(m.userData.life<=0){m.visible=false;continue}any=true;m.material.opacity=m.userData.life;m.quaternion.copy(camera.quaternion)}fxActive=any?1:0}

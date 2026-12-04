@@ -218,6 +218,68 @@ async def fallback_flow(pg, n, touch):
 STUB_WEBGL = """const _gc=HTMLCanvasElement.prototype.getContext;
 HTMLCanvasElement.prototype.getContext=function(t,...a){if(typeof t==='string'&&t.indexOf('webgl')>=0)return null;return _gc.call(this,t,...a)};"""
 
+async def extras_flow(pg, n):
+    """Coin trails, question import (all formats, validation, escaping, removal) and phone Start placement."""
+    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.evaluate("localStorage.removeItem('n316e4:runimport');store.set('runsrc','both');store.set('runtheme','hall');store.set('runspeed','chill');store.set('runimpopen',false);route()")
+    await pg.wait_for_timeout(600)
+    if n == 'phone':
+        r = await pg.locator('#rungotop').bounding_box()
+        nav = await pg.evaluate("(()=>{const n=document.querySelector('nav.bottom');return n&&n.offsetParent!==undefined?n.getBoundingClientRect().top:innerHeight})()")
+        check(bool(r) and r['y'] + r['height'] <= min(nav, 844), f'{n} Start run below the fold {r} nav {nav}')
+        await pg.screenshot(path=f'shots/run3d_fold_{n}.png')
+    if n == 'phone':
+        await pg.click('#rungotop'); await pg.wait_for_timeout(500)
+        top = await pg.evaluate("document.querySelector('#runstage').getBoundingClientRect().top")
+        check(-1 <= top <= 140, f'{n} Start did not bring the stage into view (top {top})')
+        await pg.evaluate("RUN.over=true;route();window.scrollTo({top:0,behavior:'instant'})")
+    builtin = await pg.evaluate("[QB.length,RF.length,XQ.length]")
+    # coins
+    await pg.evaluate("runStart();RUN.noToken=true")
+    await pg.evaluate("runGo()"); await pg.wait_for_timeout(300)
+    check(await pg.evaluate("RUN.coins.length>0&&RUN.coins.every(c=>c.z<RUN.gate.z-4)"), f'{n} no coin trail, or coins reach the gate')
+    await pg.locator('#runstage').screenshot(path=f'shots/run3d_coins_{n}.png'); await geom(pg, f'{n} coins')
+    before = await pg.evaluate("(()=>{RUN.noCoins=true;RUN.coins=[{lane:RUN.lane,z:1.6}];return [RUN.score,RUN.hearts,RUN.streak,RUN.coinN]})()")
+    await pg.wait_for_function("RUN.coinN>0", timeout=15000)
+    after = await pg.evaluate("[RUN.score,RUN.hearts,RUN.streak,RUN.coinN]")
+    check(after == [before[0] + 10, before[1], before[2], before[3] + 1], f'{n} coin rule {before} {after}')
+    await pg.evaluate("RUN.over=true;route()")
+    # import: formats + validation
+    res = await pg.evaluate('''(()=>{const J=JSON.stringify([{question:"J q?",answer:"yes",wrong:["no","maybe"]},{question:"J2",options:["a1","b1","c1"],answer:"B",chapter:51},{question:"bad",answer:"x",wrong:["y"]}]);
+      const C='question,answer,wrong1,wrong2,chapter,rationale\\n"Comma, quoted ""q""?",one,two,three,50,because';
+      const T='1. Text q?\\nA) right *\\nB) w1\\nC) w2\\nWhy: r\\n\\n2) Second?\\nA. x\\nB. y\\nC. z\\nAnswer: C';
+      const P='pipe q | right | w1 | w2';
+      return [J,C,T,P,'{oops','hello'].map(x=>{const r=runImpParse(x);return [r.items.length,r.errors.length,r.items.map(i=>i.a+'|'+i.ch)]})})()''')
+    check(res[0][:2] == [2, 1] and res[0][2] == ['yes|my', 'b1|51'], f'{n} JSON import {res[0]}')
+    check(res[1][:2] == [1, 0] and res[1][2] == ['one|50'], f'{n} CSV import {res[1]}')
+    check(res[2][:2] == [2, 0] and res[2][2] == ['right|my', 'z|my'], f'{n} TXT import {res[2]}')
+    check(res[3][:2] == [1, 0], f'{n} pipe import {res[3]}')
+    check(res[4][0] == 0 and res[4][1] > 0 and res[5][0] == 0 and res[5][1] > 0, f'{n} bad input accepted {res[4:]}')
+    # pasted hostile text through the UI, then play it
+    await pg.click('.run-imp summary')
+    evil = '<img src=x onerror="window.__xss=1">?'
+    await pg.fill('#runimpname', '<b onclick=x>set</b>')
+    await pg.fill('#runimptext', evil + '\nA) <script>window.__xss=1</script> *\nB) "><svg onload=window.__xss=1>\nC) plain\nWhy: <i>why</i>')
+    await pg.click('#runimpbtn'); await pg.wait_for_timeout(300)
+    check('Imported 1' in await pg.inner_text('#runimpmsg'), f'{n} import message')
+    await pg.locator('.run-imp').screenshot(path=f'shots/run3d_import_{n}.png')
+    check(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{n} import panel overflow')
+    await pg.reload(); await pg.wait_for_timeout(600)
+    check(await pg.evaluate("runImpLoad().sets.length===1"), f'{n} import not persisted')
+    await pg.evaluate("store.set('runsrc','mine');route();runStart()"); await pg.wait_for_timeout(300)
+    check(await pg.evaluate("RUN.gate.it[6].imp===true"), f'{n} imported item not drawn')
+    await pg.locator('#runstage').screenshot(path=f'shots/run3d_import_read_{n}.png')
+    await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;runGo();RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
+    await pg.evaluate("runEnd()"); await pg.wait_for_timeout(300)
+    check(await pg.evaluate("!window.__xss&&!document.querySelector('#runstage img, #runstage script, #runstage .run-card svg')"), f'{n} imported markup executed or rendered')
+    check(evil in await pg.inner_text('#runover'), f'{n} imported text not shown literally')
+    await pg.evaluate("route()"); await pg.click('.run-impsets button'); await pg.wait_for_timeout(300)
+    check(await pg.evaluate("runImpLoad().sets.length===0&&runSrc()==='both'"), f'{n} remove set')
+    check(await pg.evaluate("[QB.length,RF.length,XQ.length]") == builtin, f'{n} built-in pools changed')
+    await pg.evaluate("localStorage.setItem('n316e4:runimport','{broken');route()")
+    check(await pg.evaluate("runImpLoad().sets.length===0&&runPool().length>0"), f'{n} corrupt storage not tolerated')
+    await pg.evaluate("localStorage.removeItem('n316e4:runimport')")
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=GL)
@@ -231,6 +293,7 @@ async def main():
             pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
             await full_flow(pg, n, touch)
+            await extras_flow(pg, n)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
             print(n, '3D console errors', cerr); check(not cerr, f'{n} 3D console errors {cerr}')
             vid = pg.video
