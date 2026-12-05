@@ -179,3 +179,5 @@ LAST PUBLISHED: 1796368909-9b25 (Version 31; main bebbd6c adds only the ih-bili-
 LAST PUBLISHED: 1796410019-5c08 (Version 32, 12/4 18:47 UTC, source 42c2f06: coins, import, Hint Beacon, Extra Shield, volume, fullscreen, characters, phone Start. Lia chose "publish when tests pass".)
 
 LAST PUBLISHED: 1796466262-2c57 (Version 33, 12/5 10:24 UTC, source bdedd46: Code Run pacing, app accessibility/overflow fixes. Lia: "PUBLISH bypass rules" (no before/after screenshots). Phone playrun import-persistence check failing; see handoff seq 16.)
+
+[12/5 seq 17] Scheduled resume: G04 doc, Code Run a11y labels, sim focus + play_sim2 fix, server import-lab-pools (dry run 793/1121, real import not run), CI + tools/test_all.sh (12/12 pass), playrun phone flake fixed (file:// localStorage loss → local http). Branch lbc/cool-volta-b2n441; NOT published (live still V33).
