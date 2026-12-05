@@ -88,6 +88,20 @@ A student client fetches `/api/exams/<examId>` and posts answers back for gradin
 }
 ```
 
+### Import the lab's pools
+
+```bash
+node scripts/import-lab-pools.mjs nurs316-exam4 --dry-run   # counts per pool + every failure, writes nothing
+node scripts/import-lab-pools.mjs nurs316-exam4             # writes data/exams/nurs316-exam4.json if it all validates
+```
+
+Options: `--build DIR` (default `../build`), `--out DATA_DIR` (default `DATA_DIR` or `data/`), `--force` (write even with problems).
+
+- Loads `qb_`, `sw_`, `pm_`, `tr_`, `mk_`, `ng_*.js` and `guide_ch*.js` with `node:vm` in a fresh context that holds only the empty pool arrays (no `require`, `process`, DOM or timers; 2 s timeout). UI modules never run. XQ takes the medication drills only (`mod_meds_c*.js`, run with the `MD` helper literal cut out of `mod_meds.js`); the other XQ items are built inside UI modules and are not imported.
+- Topics come from the guides (`id`, `ch`, `title` → `blueprintFocus`). Items keep the lab shape; `tp` becomes `topic`. A PM monitor strip becomes a `Monitor` exhibit. Each NGN case step becomes one item `<caseId>-i<k>` (the ids `tools/check.js` uses) with the case chart as exhibits (notes unfold up to that step; history, vitals, labs, orders). Case debriefs (`check`, `outcome`) are not copied.
+- Every item is checked on its own with `validateExam`; failing items are left out and listed. The file is written only if the whole exam then passes (near-duplicate stems included), so `npm run validate` agrees.
+- Course, title, date and chapter titles are kept from an existing file with the same id. The output contains answers; students only see it through the allowlisted public view.
+
 Validation (extends `tools/check.js`): no duplicate ids, no near-duplicate stems (Jaccard > 0.42), every item has an `fx` tag and a `topic` (or `tp`) that exists in the exam, stems of at least 12 words, an id the API accepts, a recognised shape and a gradable answer key. The exam `id` must match its filename and every listed exam must exist.
 
 ## Sharing this as a desktop app vs a cloud service
