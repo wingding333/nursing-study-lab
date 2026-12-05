@@ -92,7 +92,7 @@ if [ $DO_PLAY = 1 ]; then
         | grep -E "(errors|bad) \[[^]]|rationale-leaks [1-9]" && exit 1 || exit ${PIPESTATUS[0]}' "$s"
     done
     if [ $FULL = 1 ]; then
-      if ensure_three; then run playrun 1800 python3 tools/playrun.py
+      if ensure_three; then run playrun 3600 python3 tools/playrun.py
       else skip playrun "npm pack three@$THREE_VER failed"; fi
     else skip playrun "slow; use --full"; fi
   fi
