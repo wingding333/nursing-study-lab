@@ -44,6 +44,40 @@ async def step(pg,key,i,wrong,shots,n):
             await pg.fill('.sim-in','99999');await pg.click('#simchk')
         await pg.fill('.sim-in',str(s['ans']));await pg.click('#simchk')
     return k
+async def kbd(b):
+    """Keyboard focus stays on the moved item after sort/order re-render (Space/Enter select or place, Arrow keys move)."""
+    pg=await b.new_page(viewport={'width':1512,'height':860});fails=[]
+    await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:simLevel','\"challenge\"')")
+    await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
+    for kind in ['sort','order']:
+        mid,si=await pg.evaluate(f"(()=>{{for(const m of SIM){{const i=m.steps.findIndex(s=>s.kind==='{kind}');if(i>=0)return [m.id,i]}}}})()")
+        await pg.evaluate(f"SIMS=null;location.hash='{mid}'");await pg.wait_for_timeout(150)
+        await pg.evaluate(f"SIMS.i={si};simPaint(simCur())");await pg.wait_for_timeout(50)
+        fi="(document.activeElement&&document.activeElement.classList.contains('sim-chip'))?(document.activeElement.dataset.it||document.activeElement.dataset.i):null"
+        where="(()=>{const a=document.activeElement;return a.closest('.sim-tray')?'tray':a.closest('.sim-bucket')?'b'+a.closest('.sim-bucket').dataset.b:a.closest('.sim-seq')?'seq'+a.dataset.q:'none'})()"
+        it=await pg.evaluate("document.querySelector('.sim-tray .sim-chip').dataset.i")
+        await pg.focus('.sim-tray .sim-chip');await pg.keyboard.press('Space')
+        if await pg.evaluate(fi)!=it:fails.append(f'{kind}: focus lost after Space')
+        if kind=='sort':
+            await pg.keyboard.press('ArrowRight')
+            if await pg.evaluate(fi)!=it or await pg.evaluate(where)!='b0':fails.append(f'sort: ArrowRight did not move+focus ({await pg.evaluate(where)})')
+            await pg.keyboard.press('ArrowRight');w=await pg.evaluate(where)
+            if await pg.evaluate(fi)!=it or w not in('b1','b0'):fails.append(f'sort: 2nd ArrowRight ({w})')
+            await pg.keyboard.press('ArrowLeft');await pg.keyboard.press('ArrowLeft');await pg.keyboard.press('ArrowLeft')
+            if await pg.evaluate(fi)!=it or await pg.evaluate(where)!='tray':fails.append(f'sort: ArrowLeft back to tray ({await pg.evaluate(where)})')
+            await pg.keyboard.press('Space');await pg.focus('.sim-bucket[data-b="0"]');await pg.keyboard.press('Enter')
+            if await pg.evaluate(fi)!=it or await pg.evaluate(where)!='b0':fails.append(f'sort: bucket Enter did not focus placed item ({await pg.evaluate(where)})')
+        else:
+            if await pg.evaluate(where)!='seq0':fails.append(f'order: Space did not place in slot 1 ({await pg.evaluate(where)})')
+            it2=await pg.evaluate("document.querySelector('.sim-tray .sim-chip').dataset.i")
+            await pg.focus('.sim-tray .sim-chip');await pg.keyboard.press('Enter')
+            await pg.keyboard.press('ArrowUp')
+            if await pg.evaluate(fi)!=it2 or await pg.evaluate(where)!='seq0':fails.append(f'order: ArrowUp did not move+focus ({await pg.evaluate(where)})')
+            await pg.keyboard.press('ArrowDown')
+            if await pg.evaluate(fi)!=it2 or await pg.evaluate(where)!='seq1':fails.append(f'order: ArrowDown ({await pg.evaluate(where)})')
+            await pg.keyboard.press('Space')
+            if await pg.evaluate(fi)!=it2 or await pg.evaluate(where)!='tray':fails.append(f'order: Space remove did not keep focus ({await pg.evaluate(where)})')
+    await pg.close();return fails
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -82,5 +116,7 @@ async def main():
                 if await pg.evaluate(OVF):bad.append(('filter',f,'overflow'))
             await pg.evaluate("setFilter('all')")
             print(n,'modules',len(keys),'done',done,'kinds',sorted(seen),'bad',bad,'errors',errs);await pg.close()
+        kf=await kbd(b);print('KEYBOARD FAILS',kf)
         await b.close()
+        sys.exit(1 if kf else 0)
 asyncio.run(main())

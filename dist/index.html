@@ -4380,8 +4380,8 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    <button class="run-go run-go-top" id=rungotop onclick="runStart()">▶ Start run</button>
    <div class=run-speed role=group aria-label="Speed">${Object.entries(RUN_SPEEDS).map(([k,v])=>`<button class="${sp===k?'on':''}" aria-pressed="${sp===k}" onclick="store.set('runspeed','${k}');route()"><b>${v.name}</b><small>${v.sub}</small></button>`).join('')}</div>
    <details class=run-more${store.get('runmore',false)?' open':''} ontoggle="store.set('runmore',this.open)"><summary>Character, sound and effects</summary>
-   <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
-   <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
+   <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" aria-label="${esc(s.name)}${lock?`, locked: reach best ${s.need} to unlock`:''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
+   <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" aria-label="Accessory: ${esc(a.name)}${lock?`, locked: reach best ${a.need} to unlock`:''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
    ${runLookUI()}
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
@@ -5632,7 +5632,7 @@ o:[["“I'll sleep flat so the fluid spreads out and stops pressing.”",1,"Lyin
 st:"Find the plan that puts more pressure on the diaphragm.",src:"Ch 50 S26, S35, S40"},
 
 /* ===== Ch 51 ===== */
-{id:'pm51-01',tp:'b22',fmt:'mc',mon:{who:'Mr. Castle, 55',dx:'Acute pancreatitis day 2',hr:108,bp:'110/68',spo2:96,rr:20,t:'37.8 °C (100.0 °F)'},
+{id:'pm51-01',fx:'Chvostek sign with tingling and Ca 6.9 in pancreatitis: notify, anticipate IV calcium',tp:'b22',fmt:'mc',mon:{who:'Mr. Castle, 55',dx:'Acute pancreatitis day 2',hr:108,bp:'110/68',spo2:96,rr:20,t:'37.8 °C (100.0 °F)'},
 stem:`<p>Mr. Castle reports tingling around his mouth and in his fingers. His calcium is 6.9 mg/dL (9.0 to 10.5 mg/dL), and his face twitches when the nurse taps in front of his ear.</p><p>Which action is the priority?</p>`,
 o:[["Notify the provider; anticipate IV calcium",1,"<b class=std>Std</b> Fat necrosis binds calcium; a positive Chvostek sign with symptoms means tetany and dysrhythmia risk."],["Offer dairy products with his next meal",0,"He's NPO, and dietary calcium is far too slow."],["Recheck the calcium level tomorrow",0,"Too slow for symptomatic hypocalcemia."],["Give his PRN morphine for comfort",0,"Doesn't treat the hypocalcemia."]],
 st:"A symptomatic electrolyte imbalance means act now.",src:"Ch 51 S27–28 (Std)"},
@@ -5640,43 +5640,43 @@ st:"A symptomatic electrolyte imbalance means act now.",src:"Ch 51 S27–28 (Std
 stem:`<p>Ms. Dunbar lies flat on her back and rates her epigastric pain, which bores through to her back, as 9/10. Her IV opioid was given 10 minutes ago.</p><p>Which nursing action best supports her comfort now?</p>`,
 o:[["Help her sit up and lean forward, or side-lie with knees flexed",1,"Pancreatic pain is typically worse lying supine and eased by leaning forward or drawing the knees up, which reduces tension on the inflamed pancreas while the opioid takes effect."],["Keep her flat and still to avoid stimulating the pancreas",0,"The supine position worsens this pain; moving into a comfort position is appropriate."],["Place her in reverse Trendelenburg with the legs raised",0,"This does not relieve pancreatic pain and is not the described position of comfort."],["Have her lie on her back with both legs extended straight",0,"Lying flat with the legs out is the position that worsens pancreatic pain."]],
 st:"Flat makes pancreatic pain worse; forward or knees-up eases it.",src:"Ch 51 S30–32"},
-{id:'pm51-03',tp:'b20',fmt:'mc',mon:{who:'Mr. Ames, 63',dx:'Pancreatitis on PCA morphine',hr:62,bp:'104/62',spo2:87,rr:8,t:'37.0 °C (98.6 °F)',alarm:['spo2','rr']},
+{id:'pm51-03',fx:'PCA-by-proxy oversedation: stop PCA, stimulate, prepare naloxone',tp:'b20',fmt:'mc',mon:{who:'Mr. Ames, 63',dx:'Pancreatitis on PCA morphine',hr:62,bp:'104/62',spo2:87,rr:8,t:'37.0 °C (98.6 °F)',alarm:['spo2','rr']},
 stem:`<p>Mr. Ames is difficult to arouse. His family has been pressing the PCA button "so he stays comfortable."</p><p>Which action comes first?</p>`,
 o:[["Stop the PCA, stimulate him, prepare naloxone",1,"<b class=std>Std</b> Opioid-induced respiratory depression; PCA by proxy is unsafe. Stop the source, support breathing, reverse per protocol."],["Teach the family not to press the button",0,"Necessary, but only after the emergency is managed."],["Increase his maintenance IV fluid rate",0,"Doesn't treat respiratory depression."],["Document the RR and recheck in 30 minutes",0,"An unsafe delay with RR 8 and SpO₂ 87%."]],
 st:"RR 8 + sedation = stop the opioid now.",src:"Ch 51 S37 (Std)"},
-{id:'pm51-04',tp:'b27',fmt:'mc',mon:{who:'Ms. Greer, 66',dx:'Whipple POD 1',hr:128,bp:'86/50',spo2:95,rr:24,t:'36.4 °C (97.5 °F)',alarm:['hr','bp']},
+{id:'pm51-04',fx:'JP drain 180 mL frank blood in 1 h with pallor and restlessness = hemorrhage: call surgeon or RRT, prepare fluids and blood',tp:'b27',fmt:'mc',mon:{who:'Ms. Greer, 66',dx:'Whipple POD 1',hr:128,bp:'86/50',spo2:95,rr:24,t:'36.4 °C (97.5 °F)',alarm:['hr','bp']},
 stem:`<p>Ms. Greer's JP drain output rose to 180 mL of frank blood in the past hour. She is pale and restless.</p><p>Which action is the priority?</p>`,
 o:[["Call the surgeon or RRT; prepare fluid and blood",1,"Frank blood with increased output plus hypotension and tachycardia = hemorrhage, an early Whipple complication."],["Milk the JP tubing to keep it from clotting",0,"Doesn't address the hemorrhage."],["Raise her to high Fowler's position",0,"Upright positioning worsens hypotension."],["Recheck vital signs again in 1 hour",0,"Far too slow for active bleeding."]],
 st:"Frank blood + shock vitals = hemorrhage.",src:"Ch 51 S70, S72, S74"},
-{id:'pm51-05',tp:'b27',fmt:'mc',mon:{who:'Mr. Yoon, 70',dx:'Whipple POD 2',hr:104,bp:'136/78',spo2:96,rr:22,t:'37.3 °C (99.1 °F)'},
+{id:'pm51-05',fx:'post-op glucose 412 with drowsiness and dry mucosa: notify, give insulin per protocol',tp:'b27',fmt:'mc',mon:{who:'Mr. Yoon, 70',dx:'Whipple POD 2',hr:104,bp:'136/78',spo2:96,rr:22,t:'37.3 °C (99.1 °F)'},
 stem:`<p>Mr. Yoon's capillary glucose is 412 mg/dL (74 to 106 mg/dL). He is drowsy and has dry mucous membranes.</p><p>Which action should the nurse take?</p>`,
 o:[["Notify the provider; give insulin per protocol",1,"Unstable diabetes is a listed Whipple complication; check glucose often and treat."],["Encourage him to drink water for dryness",0,"He may be NPO, and fluids alone won't correct this glucose."],["Recheck the glucose in 4 hours",0,"Too slow at 412 mg/dL with drowsiness."],["Give his pancreatic enzymes now",0,"Enzymes don't lower glucose."]],
 st:"A Whipple removes part of the insulin source.",src:"Ch 51 S73–74"},
-{id:'pm51-06',tp:'b24',fmt:'mc',mon:{who:'Ms. Pike, 71',dx:'Pancreatic cancer',hr:124,bp:'102/66',spo2:86,rr:32,t:'37.2 °C (99.0 °F)',alarm:['spo2','rr','hr']},
+{id:'pm51-06',fx:'sudden pleuritic chest pain and dyspnea after 2 days of calf swelling = pulmonary embolism',tp:'b24',fmt:'mc',mon:{who:'Ms. Pike, 71',dx:'Pancreatic cancer',hr:124,bp:'102/66',spo2:86,rr:32,t:'37.2 °C (99.0 °F)',alarm:['spo2','rr','hr']},
 stem:`<p>Ms. Pike suddenly reports sharp chest pain and says she can't catch her breath. Her left calf has been swollen for 2 days.</p><p>Which complication should the nurse suspect?</p>`,
 o:[["Pulmonary embolism",1,"VTE is a common complication of pancreatic cancer (hypercoagulable state); calf swelling followed by sudden dyspnea and chest pain suggests PE."],["Acute pancreatitis flare",0,"Doesn't explain sudden hypoxemia with calf swelling."],["Anxiety about prognosis",0,"A dangerous assumption with SpO₂ 86%."],["Community pneumonia",0,"Onset too sudden; the calf finding points to a clot."]],
 st:"Cancer + calf + sudden dyspnea = PE.",src:"Ch 51 S58, S62"},
-{id:'pm51-07',tp:'b15',fmt:'mc',mon:{who:'Mr. Doane, 74',dx:'Gallstones, chronic obstruction',hr:118,bp:'86/50',spo2:94,rr:24,t:'39.4 °C (102.9 °F)',alarm:['t','hr','bp']},
+{id:'pm51-07',fx:'RUQ pain, jaundice, high fever and new confusion = cholangitis with sepsis (Reynolds pentad features)',tp:'b15',fmt:'mc',mon:{who:'Mr. Doane, 74',dx:'Gallstones, chronic obstruction',hr:118,bp:'86/50',spo2:94,rr:24,t:'39.4 °C (102.9 °F)',alarm:['t','hr','bp']},
 stem:`<p>Mr. Doane has RUQ pain, jaundice, high fever and new confusion.</p><p>Which interpretation is most accurate?</p>`,
 o:[["Cholangitis with sepsis; report",1,"<b class=std>Std</b> Fever, jaundice and RUQ pain with confusion and hypotension indicate an infected, obstructed duct with sepsis, an emergency needing decompression."],["Uncomplicated biliary colic",0,"Colic lacks high fever, jaundice and shock."],["Expected chronic cholecystitis",0,"Shock and confusion aren't expected."],["Hepatic encephalopathy",0,"Fever, jaundice and shock point to biliary sepsis."]],
 st:"Obstruction + fever + shock = biliary sepsis.",src:"Ch 51 S15–16 (Std)"},
-{id:'pm51-08',tp:'b17',fmt:'mc',mon:{who:'Ms. Avery, 44',dx:'Lap chole yesterday (phone call)',hr:'—',bp:'—',spo2:'—',rr:'—',t:'38.8 °C (101.8 °F)',alarm:['t']},
+{id:'pm51-08',fx:'post-discharge worsening pain, fever and jaundice after biliary surgery: go to the ED now',tp:'b17',fmt:'mc',mon:{who:'Ms. Avery, 44',dx:'Lap chole yesterday (phone call)',hr:'—',bp:'—',spo2:'—',rr:'—',t:'38.8 °C (101.8 °F)',alarm:['t']},
 stem:`<p>Ms. Avery calls the day after discharge. Her abdominal pain is getting worse, not better, she has a fever, and her husband says her eyes look yellow.</p><p>Which instruction should the nurse give?</p>`,
 o:[["\"Go to the emergency department now.\"",1,"<b class=std>Std</b> Worsening pain, fever and jaundice after lap chole suggest a bile leak or duct injury; complications are uncommon but serious."],["\"Walk more to help the gas move.\"",0,"Walking helps CO₂ shoulder pain only."],["\"Take acetaminophen; call next week.\"",0,"Delays urgent evaluation."],["\"This is post-cholecystectomy syndrome.\"",0,"PCS occurs weeks to months later, without fever and jaundice."]],
 st:"Worsening + fever + jaundice after surgery = come in.",src:"Ch 51 S21, S23 (Std)"},
-{id:'pm51-09',tp:'b20',fmt:'mc',mon:{who:'Mr. Faulk, 50',dx:'Acute pancreatitis day 3',hr:124,bp:'108/64',spo2:88,rr:32,t:'38.1 °C (100.6 °F)',alarm:['spo2','rr','hr']},
+{id:'pm51-09',fx:'new bilateral crackles and accessory muscle use in pancreatitis = ARDS: escalate O2 and notify',tp:'b20',fmt:'mc',mon:{who:'Mr. Faulk, 50',dx:'Acute pancreatitis day 3',hr:124,bp:'108/64',spo2:88,rr:32,t:'38.1 °C (100.6 °F)',alarm:['spo2','rr','hr']},
 stem:`<p>On 4 L/min nasal cannula, Mr. Faulk has new bilateral crackles and is using his accessory muscles.</p><p>Which complication should the nurse suspect, and what comes first?</p>`,
 o:[["ARDS: increase O₂ support and notify now",1,"ARDS is a listed pulmonary complication; worsening respiratory status is the priority."],["Effusion: wait for morning imaging",0,"His respiratory failure is imminent; waiting is unsafe."],["Anxiety: give PRN lorazepam",0,"Sedation could worsen hypoventilation."],["Overload: stop all IV fluids now",0,"Not a nursing decision without an order."]],
 st:"Pancreatitis + worsening breathing = act now.",src:"Ch 51 S35, S91–92"},
-{id:'pm51-10',tp:'b21',fmt:'mc',mon:{who:'Ms. Juarez, 58',dx:'Chronic pancreatitis, new insulin',hr:110,bp:'128/80',spo2:97,rr:18,t:'36.7 °C (98.1 °F)'},
+{id:'pm51-10',fx:'alert hypoglycemia (52) after skipped lunch: 15 g fast carbs, recheck in 15 minutes',tp:'b21',fmt:'mc',mon:{who:'Ms. Juarez, 58',dx:'Chronic pancreatitis, new insulin',hr:110,bp:'128/80',spo2:97,rr:18,t:'36.7 °C (98.1 °F)'},
 stem:`<p>Ms. Juarez took her insulin but skipped lunch. She is shaky and diaphoretic; her glucose is 52 mg/dL (74 to 106 mg/dL). She is alert and can swallow.</p><p>Which action comes first?</p>`,
 o:[["Give 15 g fast carbs; recheck in 15 min",1,"<b class=std>Std</b> The rule of 15 for a conscious client with hypoglycemia. Her endocrine pancreatic loss now requires insulin."],["Give her scheduled pancreatic enzymes",0,"Enzymes don't raise glucose."],["Hold all of her insulin from now on",0,"Not a nursing decision."],["Notify the provider and wait for orders",0,"Treat the hypoglycemia first, then notify."]],
 st:"Conscious hypoglycemia: 15 g, recheck in 15.",src:"Ch 51 S49–50 (Std)"},
-{id:'pm51-11',tp:'b26',fmt:'mc',mon:{who:'Mr. Baird, 67',dx:'Whipple POD 1, NG to suction',hr:120,bp:'94/58',spo2:96,rr:22,t:'36.8 °C (98.2 °F)',alarm:['hr']},
+{id:'pm51-11',fx:'NG output turning to 300 mL bright red blood in 1 h: notify surgeon immediately',tp:'b26',fmt:'mc',mon:{who:'Mr. Baird, 67',dx:'Whipple POD 1, NG to suction',hr:120,bp:'94/58',spo2:96,rr:22,t:'36.8 °C (98.2 °F)',alarm:['hr']},
 stem:`<p>Mr. Baird's NG output changed from dark green to 300 mL of bright red blood in the past hour.</p><p>Which action is the priority?</p>`,
 o:[["Notify the surgeon immediately",1,"Bright red, increasing NG output with tachycardia = GI or anastomotic hemorrhage."],["Irrigate the NG to check patency",0,"Delays escalating active bleeding."],["Clamp the NG to slow the loss",0,"Masks the bleeding and stops decompression."],["Increase the suction pressure",0,"Not indicated and may injure the anastomosis."]],
 st:"A color and volume change in NG output = report.",src:"Ch 51 S70–72"},
-{id:'pm51-12',tp:'b19',fmt:'mc',mon:{who:'Mrs. Lamb, 53',dx:'Biliary colic in the ED',hr:126,bp:'84/50',spo2:96,rr:24,t:'37.0 °C (98.6 °F)',alarm:['hr','bp']},
+{id:'pm51-12',fx:'ash-gray, diaphoretic during biliary colic with sinus tach only: stay, keep flat, call RRT',tp:'b19',fmt:'mc',mon:{who:'Mrs. Lamb, 53',dx:'Biliary colic in the ED',hr:126,bp:'84/50',spo2:96,rr:24,t:'37.0 °C (98.6 °F)',alarm:['hr','bp']},
 stem:`<p>Mrs. Lamb is ash-gray and diaphoretic during a severe colic episode. Her ECG shows sinus tachycardia only.</p><p>Which nursing action best follows the slide's priority sequence?</p>`,
 o:[["Stay with her, keep her flat, call the RRT",1,"Assess for shock, notify the RRT, stay with the client, HOB flat if shock."],["Leave to request an ultrasound order",0,"Leaving an unstable client is unsafe."],["Give her oral pain medication",0,"The oral route is inappropriate in shock."],["Sit her upright to ease the pain",0,"Upright positioning worsens hypotension."]],
 st:"Follow the slide's shock sequence.",src:"Ch 51 S24"},
@@ -5686,27 +5686,27 @@ st:"Follow the slide's shock sequence.",src:"Ch 51 S24"},
 stem:`<p>Mr. Eaton's lactated Ringer's is running at the calculated Parkland rate, with a protocol to titrate to a urine output of 0.5 mL/kg/hr. His last three hourly outputs were 110, 125 and 120 mL, and his urine is pale yellow. Lungs are clear.</p><p>Which action should the nurse take?</p>`,
 o:[["Lower the LR rate per the titration protocol",1,"<b class=std>Std</b> Parkland sets the starting rate; fluid is titrated to urine output. About 35 mL/hr is his goal, so 110 to 125 mL/hr means he is receiving more than he needs, which adds to edema."],["Keep the full Parkland rate for the first 8 hours",0,"<b class=std>Std</b> The calculated rate is not fixed; it is adjusted to his response."],["Stop the IV fluids until the output falls",0,"He is still in the capillary-leak phase and needs ongoing resuscitation."],["Give IV furosemide to keep up the diuresis",0,"Diuretics are not used to manage burn resuscitation output."]],
 st:"Titrate both ways: too little output → more fluid; far above goal → less.",src:"Ch 21 S118, S147 (Std)"},
-{id:'pm21-02',tp:'b45',fmt:'mc',mon:{who:'Ms. Tate, 37',dx:'Circumferential forearm burn',hr:110,bp:'118/72',spo2:97,rr:20,t:'37.0 °C (98.6 °F)'},
+{id:'pm21-02',fx:'circumferential full-thickness forearm burn with weak pulse, cap refill 5 s, numb fingers: notify for escharotomy',tp:'b45',fmt:'mc',mon:{who:'Ms. Tate, 37',dx:'Circumferential forearm burn',hr:110,bp:'118/72',spo2:97,rr:20,t:'37.0 °C (98.6 °F)'},
 stem:`<p>Ms. Tate has a full-thickness circumferential burn of the left forearm. Her radial pulse is now weak, capillary refill is 5 seconds, and her fingers are cool and numb.</p><p>Which action is the priority?</p>`,
 o:[["Notify the provider now; possible escharotomy",1,"<b class=std>Std</b> Inelastic eschar plus edema is compressing circulation (compartment syndrome)."],["Elevate the arm and recheck in 4 hours",0,"Far too slow for lost perfusion."],["Apply a snug compression wrap",0,"Adds to the compression."],["Give pain medication and monitor",0,"Doesn't restore circulation."]],
 st:"Circumferential full-thickness burn + lost pulses = emergency.",src:"Ch 21 S114 (Std)"},
-{id:'pm21-03',tp:'b34',fmt:'sata',mon:{who:'Mr. Lyle, 34',dx:'High-voltage electrical burn',hr:124,bp:'130/78',spo2:97,rr:22,t:'37.1 °C (98.8 °F)',alarm:['hr']},
+{id:'pm21-03',fx:'electrical burn with dark red-brown urine and dysrhythmia: cardiac monitoring, report myoglobinuria, higher urine goal, compartment checks',tp:'b34',fmt:'sata',mon:{who:'Mr. Lyle, 34',dx:'High-voltage electrical burn',hr:124,bp:'130/78',spo2:97,rr:22,t:'37.1 °C (98.8 °F)',alarm:['hr']},
 stem:`<p>Mr. Lyle has small entry and exit wounds. His urine is dark red-brown and his heart rhythm is irregular.</p><p>Which actions are indicated? <b>Select all that apply.</b></p>`,
 o:[["Continuous cardiac monitoring",1,"<b class=std>Std</b> Dysrhythmias are common after electrical injury."],["Report the dark urine (possible myoglobinuria)",1,"<b class=std>Std</b> Muscle breakdown risks AKI."],["Expect fluids titrated to a higher urine goal",1,"<b class=std>Std</b> Higher urine flow flushes myoglobin."],["Judge severity by the size of the skin wounds",0,"The iceberg effect: internal damage exceeds what's visible."],["Assess the limbs for compartment syndrome",1,"<b class=std>Std</b> Deep tissue injury and swelling."],["Plan discharge home after wound care",0,"Not safe with these findings."]],
 st:"Electrical injury = what you can't see.",src:"Ch 21 S130 (Std)"},
-{id:'pm21-04',tp:'b40',fmt:'mc',mon:{who:'Ms. Rios, 45',dx:'TEN, 38% BSA',hr:126,bp:'90/56',spo2:95,rr:24,t:'35.3 °C (95.5 °F)',alarm:['hr','bp','t']},
+{id:'pm21-04',fx:'TEN on a burn unit: fluids, warming, sterile handling, protective isolation',tp:'b40',fmt:'mc',mon:{who:'Ms. Rios, 45',dx:'TEN, 38% BSA',hr:126,bp:'90/56',spo2:95,rr:24,t:'35.3 °C (95.5 °F)',alarm:['hr','bp','t']},
 stem:`<p>Ms. Rios was admitted to the burn unit with TEN. She is shivering, and her skin is sloughing over her back.</p><p>Which plan reflects priority care?</p>`,
 o:[["Fluids, warming, sterile handling, isolation",1,"Supportive care: fluid and electrolyte correction, temperature stabilization and infection prevention; TEN is managed in burn units with sterile handling and reverse isolation."],["Restart the suspected drug at a lower dose",0,"The culprit drug is never restarted."],["Cool baths to calm the skin inflammation",0,"She's already hypothermic at 35.3 °C."],["Skip back assessment to spare her pain",0,"Assess the areas that are hard to see, including her back."]],
 st:"TEN = treat like a major burn.",src:"Ch 21 S174"},
-{id:'pm21-05',tp:'b30',fmt:'mc',mon:{who:'Mr. Booker, 76',dx:'Stage 4 sacral pressure injury',hr:116,bp:'102/60',spo2:95,rr:22,t:'38.9 °C (102.0 °F)',alarm:['t','hr']},
+{id:'pm21-05',fx:'soft bone on probing plus new confusion in a deep wound: report osteomyelitis and sepsis',tp:'b30',fmt:'mc',mon:{who:'Mr. Booker, 76',dx:'Stage 4 sacral pressure injury',hr:116,bp:'102/60',spo2:95,rr:22,t:'38.9 °C (102.0 °F)',alarm:['t','hr']},
 stem:`<p>The bone at the base of Mr. Booker's wound feels soft to the probe. He is newly confused.</p><p>Which action should the nurse take?</p>`,
 o:[["Report possible osteomyelitis and sepsis now",1,"Evaluate for osteomyelitis if bone is exposed or soft; fever, tachycardia and new confusion suggest systemic infection."],["Increase dressing changes to twice a day",0,"Doesn't address the systemic infection."],["Pack the wound loosely with dry gauze",0,"Not indicated and delays escalation."],["Document and reassess the wound next week",0,"Far too slow."]],
 st:"Soft bone + systemic signs = urgent.",src:"Ch 21 S33, S50"},
-{id:'pm21-06',tp:'b43',fmt:'mc',mon:{who:'Ms. Hale, 41',dx:'45% TBSA burn, day 5',hr:132,bp:'88/50',spo2:93,rr:30,t:'35.8 °C (96.4 °F)',alarm:['hr','bp','rr','t']},
+{id:'pm21-06',fx:'burn client with hyperglycemia, thrombocytopenia and rising fluid needs = probable sepsis: notify',tp:'b43',fmt:'mc',mon:{who:'Ms. Hale, 41',dx:'45% TBSA burn, day 5',hr:132,bp:'88/50',spo2:93,rr:30,t:'35.8 °C (96.4 °F)',alarm:['hr','bp','rr','t']},
 stem:`<p>Ms. Hale's glucose is 284 mg/dL and platelets are 68,000/mm³. She needs more IV fluid to keep her urine output at goal.</p><p>How should the nurse interpret this?</p>`,
 o:[["Probable burn sepsis; notify immediately",1,"Temperature instability, tachycardia, tachypnea, hypotension, rising fluid needs, hyperglycemia and thrombocytopenia are the listed sepsis signs."],["Expected hypermetabolism from the burn",0,"Doesn't explain shock and low platelets."],["Fluid overload during remobilization",0,"She's hypotensive with rising fluid needs, not overloaded."],["An expected response to burn pain",0,"Pain doesn't explain this cluster."]],
 st:"A cluster of systemic cues = sepsis.",src:"Ch 21 S146"},
-{id:'pm21-07',tp:'b37',fmt:'mc',mon:{who:'Mr. Nash, 58',dx:'Smoke exposure, COHb 46%',hr:128,bp:'92/56',spo2:98,rr:8,t:'36.5 °C (97.7 °F)',alarm:['rr','hr']},
+{id:'pm21-07',fx:'unresponsive with seizure after house fire = severe CO poisoning: airway, 100% O2, hyperbaric',tp:'b37',fmt:'mc',mon:{who:'Mr. Nash, 58',dx:'Smoke exposure, COHb 46%',hr:128,bp:'92/56',spo2:98,rr:8,t:'36.5 °C (97.7 °F)',alarm:['rr','hr']},
 stem:`<p>Mr. Nash was found unconscious in a burning house. He is unresponsive and had a seizure en route.</p><p>Which classification and plan fit?</p>`,
 o:[["Severe CO poisoning: airway, 100% O₂, hyperbaric",1,"41–60% = severe (coma, convulsions, cardiopulmonary instability). <b class=std>Std</b> 100% O₂ and hyperbaric therapy."],["Mild CO poisoning: oxygen by nasal cannula",0,"46% is severe, not mild."],["Normal oxygenation, given SpO₂ of 98%",0,"Pulse oximetry is falsely reassuring in CO poisoning."],["Moderate CO poisoning: observe on the floor",0,"His level and seizure make it severe."]],
 st:"COHb band → severity → plan.",src:"Ch 21 S138 (Std)"},
@@ -5714,19 +5714,19 @@ st:"COHb band → severity → plan.",src:"Ch 21 S138 (Std)"},
 stem:`<p>Ms. Kerr was pulled from a smoke-filled, closed house fire. Her voice is clear with no stridor or drooling and she has only small hand burns. She is confused and reports a pounding headache and nausea. Her SpO₂ reads 100% on room air.</p><p>Which explanation best fits her findings?</p>`,
 o:[["Carbon monoxide bound to hemoglobin reads as oxygen on the oximeter",1,"<b class=std>Std</b> Carboxyhemoglobin absorbs light like oxyhemoglobin, so the SpO₂ reads falsely normal while tissues stay hypoxic. Headache, confusion and nausea are classic CO cues after an enclosed-space fire. Treat with high-flow 100% oxygen and draw a carboxyhemoglobin level or ABG co-oximetry."],["Upper airway edema is narrowing and obstructing her trachea",0,"Upper airway edema shows hoarseness, stridor, drooling or trouble swallowing; she has none, and it would not raise the SpO₂ reading."],["Her small hand burns are triggering a systemic inflammatory response",0,"Minor hand burns do not explain confusion and headache and would not alter the SpO₂ reading."],["She is anxious and hyperventilating after the rescue",0,"Anxiety does not cause a falsely high SpO₂ with confusion after smoke exposure; CO must be ruled out first."]],
 st:"A normal or high SpO₂ after an enclosed-space fire does not rule out hypoxia: suspect CO.",src:"Ch 21 S120, S145 (Std)"},
-{id:'pm21-09',tp:'b31',fmt:'mc',mon:{who:'Mr. Ford, 62',dx:'Post-op day 6 laparotomy',hr:104,bp:'130/80',spo2:96,rr:22,t:'37.6 °C (99.7 °F)'},
+{id:'pm21-09',fx:'dehiscence after coughing: moist sterile saline dressing, knees flexed, call surgeon',tp:'b31',fmt:'mc',mon:{who:'Mr. Ford, 62',dx:'Post-op day 6 laparotomy',hr:104,bp:'130/80',spo2:96,rr:22,t:'37.6 °C (99.7 °F)'},
 stem:`<p>After coughing, Mr. Ford says "something gave way." There is a sudden gush of serosanguineous drainage, and the incision edges are separating.</p><p>Which action is the priority?</p>`,
 o:[["Moist sterile dressing, knees flexed, call surgeon",1,"A sudden increase in serosanguineous drainage precedes dehiscence. <b class=std>Std</b> Protect the wound and reduce tension."],["Walk him to the hall to relieve the pressure",0,"Activity increases tension on the wound."],["Apply a dry pressure dressing; reassess tomorrow",0,"Delays urgent surgical evaluation."],["Pack the open wound tightly with gauze",0,"Not appropriate for dehiscence."]],
 st:"Dehiscence: protect, position, call.",src:"Ch 21 S28, S47 (Std)"},
-{id:'pm21-10',tp:'b40',fmt:'mc',mon:{who:'Ms. Paige, 59',dx:'Leg cellulitis on oral antibiotics',hr:118,bp:'96/58',spo2:95,rr:24,t:'39.1 °C (102.4 °F)',alarm:['t','hr']},
+{id:'pm21-10',fx:'cellulitis spreading above the knee with lymphangitic streaks and lightheadedness: notify for IV antibiotics (sepsis)',tp:'b40',fmt:'mc',mon:{who:'Ms. Paige, 59',dx:'Leg cellulitis on oral antibiotics',hr:118,bp:'96/58',spo2:95,rr:24,t:'39.1 °C (102.4 °F)',alarm:['t','hr']},
 stem:`<p>Ms. Paige's redness has spread above the knee, with red streaks toward the groin. She feels lightheaded.</p><p>Which interpretation and action are correct?</p>`,
 o:[["Spread with possible sepsis; notify for IV antibiotics",1,"Cellulitis can extend to the lymph nodes and blood; systemic signs require escalation."],["Expected course; continue the oral antibiotics",0,"Systemic signs mean the oral therapy is failing."],["Apply ice, elevate the leg, recheck tomorrow",0,"Inadequate for spreading infection with systemic signs."],["Contact dermatitis from the dressing tape",0,"Doesn't fit fever, streaking and hypotension."]],
 st:"Local infection + systemic signs = escalate.",src:"Ch 21 S76"},
-{id:'pm21-11',tp:'b40',fmt:'mc',mon:{who:'Mr. Reyes, 74',dx:'Herpes zoster, day 2',hr:88,bp:'138/84',spo2:97,rr:18,t:'37.4 °C (99.3 °F)'},
+{id:'pm21-11',fx:'zoster on forehead and nose tip (Hutchinson sign) with eye pain: urgent eye evaluation',tp:'b40',fmt:'mc',mon:{who:'Mr. Reyes, 74',dx:'Herpes zoster, day 2',hr:88,bp:'138/84',spo2:97,rr:18,t:'37.4 °C (99.3 °F)'},
 stem:`<p>Mr. Reyes's vesicles are on his forehead and the tip of his nose. He reports eye pain and blurred vision.</p><p>Which action is the priority?</p>`,
 o:[["Arrange an urgent eye evaluation",1,"Zoster can involve the trigeminal nerve and the eye; eye infection is a listed complication. <b class=std>Std</b> Lesions on the tip of the nose suggest eye involvement."],["Apply calamine lotion to the eyelid",0,"Calamine isn't used on or near the eye."],["Wait until the vesicles crust over",0,"Delay risks his vision."],["Give the Shingrix vaccine today",0,"Prevention, not treatment of active zoster."]],
 st:"Zoster near the eye = urgent.",src:"Ch 21 S83 (Std)"},
-{id:'pm21-12',tp:'b35',fmt:'mc',mon:{who:'Ms. Cole, 33',dx:'IV antibiotic started 10 min ago',hr:132,bp:'82/48',spo2:90,rr:28,t:'37.0 °C (98.6 °F)',alarm:['hr','bp','spo2']},
+{id:'pm21-12',fx:'anaphylaxis during infusion (hives, throat tightness, wheeze): stop infusion, give epinephrine',tp:'b35',fmt:'mc',mon:{who:'Ms. Cole, 33',dx:'IV antibiotic started 10 min ago',hr:132,bp:'82/48',spo2:90,rr:28,t:'37.0 °C (98.6 °F)',alarm:['hr','bp','spo2']},
 stem:`<p>Ms. Cole has spreading hives, throat tightness and wheezing.</p><p>Which action comes first?</p>`,
 o:[["Stop the infusion; give epinephrine",1,"Urticaria is a histamine reaction to an allergen. <b class=std>Std</b> With airway and circulatory compromise this is anaphylaxis: remove the trigger and give epinephrine."],["Give oral diphenhydramine; observe",0,"Too slow for anaphylaxis with hypotension."],["Apply cool compresses to the hives",0,"Comfort only; doesn't treat airway compromise."],["Slow the infusion to half the rate",0,"The trigger must be stopped, not slowed."]],
 st:"Hives + airway + hypotension = anaphylaxis.",src:"Ch 21 S52, S56 (Std)"}
@@ -5735,7 +5735,7 @@ st:"Hives + airway + hypotension = anaphylaxis.",src:"Ch 21 S52, S56 (Std)"}
 /* Quiz bank Ch 21, part A (#28–#36). */
 QB.push(
 /* ---------- #28 Pressure injury staging ---------- */
-{id:'qb21-01',tp:'b28',fmt:'mx',
+{id:'qb21-01',fx:'NPIAP staging of six wounds: nonblanchable red = Stage 1, exposed tendon = Stage 4, maroon intact skin = deep-tissue injury',tp:'b28',fmt:'mx',
 stem:`<p>A wound care nurse is reviewing photos and notes for six clients.</p><p>For each wound, specify the stage.</p>`,
 cols:['Stage 1','Stage 2','Stage 3','Stage 4','Unstageable','Deep-tissue injury'],rowHead:'Wound description',
 rows:[["Intact skin over the coccyx, red, does not blanch with pressure",0,"Nonblanchable erythema of intact skin is Stage 1."],
@@ -5746,7 +5746,7 @@ rows:[["Intact skin over the coccyx, red, does not blanch with pressure",0,"Nonb
 ["Intact skin over the heel with a persistent maroon discoloration",5,"Purple or maroon discoloration of intact skin indicates suspected deep-tissue injury; Stage 1 is specifically not purple or maroon."]],
 st:"Stage by the deepest tissue you can see; if you can't see the base, it's unstageable.",src:"Ch 21 S20–24"},
 
-{id:'qb21-02',tp:'b28',fmt:'mc',
+{id:'qb21-02',fx:'Stage 1 in dark skin: intact skin darker than surrounding and not changing with pressure (no purple/maroon)',tp:'b28',fmt:'mc',
 stem:`<p>Mr. Asante, 79, has darkly pigmented skin and limited mobility. Over his sacrum the skin is intact and a deeper brown than the surrounding skin. The color does not change when pressed, and there is no purple or maroon tone.</p><p>How should the nurse document this finding?</p>`,
 o:[["Stage 1 pressure injury",1,"In dark skin, Stage 1 appears as a color that <b>differs from surrounding tissue</b> on intact skin; nonblanching confirms it. The absence of purple or maroon rules out deep-tissue injury."],
 ["Stage 2 pressure injury",0,"Stage 2 requires loss of skin with exposed dermis; his skin is intact."],
@@ -5754,7 +5754,7 @@ o:[["Stage 1 pressure injury",1,"In dark skin, Stage 1 appears as a color that <
 ["Normal pigmentation variation",0,"Nonblanching discoloration over a bony prominence in an immobile client is a pressure injury, not normal variation."]],
 st:"Dark-skin Stage 1 = color difference + intact + nonblanching.",src:"Ch 21 S20"},
 
-{id:'qb21-03',tp:'b28',fmt:'mc',
+{id:'qb21-03',fx:'base fully covered by slough = unstageable (depth cannot be judged)',tp:'b28',fmt:'mc',
 stem:`<p>Ms. Lucero, 84, has a sacral wound. The entire base is covered by yellow-tan slough, and the nurse cannot see how deep it goes.</p><p>Which documentation is accurate?</p>`,
 o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</b> When slough or eschar covers the base, depth can't be determined, so it is documented as unstageable."],
 ["Stage 2 pressure injury with yellow drainage",0,"Stage 2 has a viable pink or red bed <b>without slough</b>."],
@@ -5763,7 +5763,7 @@ o:[["Unstageable pressure injury, base obscured by slough",1,"<b class=std>Std</
 st:"Don't guess depth. If the base is hidden, the stage is hidden.",src:"Ch 21 S22, S24"},
 
 /* ---------- #29 Preventing skin breakdown ---------- */
-{id:'qb21-04',tp:'b29',fmt:'sata',
+{id:'qb21-04',fx:'Braden 11 prevention bundle: 30-degree lateral tilt q2h, HOB at or below 30, float heels, pressure-redistribution surface',tp:'b29',fmt:'sata',
 stem:`<p>Mr. Whitlock, 82, has a Braden score of 11. He is incontinent of urine, eats about half his meals, and stays in bed.</p><p>Which interventions should the nurse include? <b>Select all that apply.</b></p>`,
 o:[["Reposition at least every 2 hours using a 30° lateral tilt",1,"Turn at least q2h, at a 30° tilt rather than 90°."],
 ["Keep the head of the bed at or below 30° unless contraindicated",1,"This prevents shear."],
@@ -5782,7 +5782,7 @@ o:[["Pulling him up in bed by sliding him across the sheet",1,"Dragging a client
 ["Changing his wet brief right away and patting the skin dry",0,"Prompt changes and patting dry are part of the skin bundle (S11)."]],
 st:"'Requires intervention' = find the action that causes friction or shear.",src:"Ch 21 S6, S10–11"},
 
-{id:'qb21-06',tp:'b29',fmt:'mx',
+{id:'qb21-06',fx:'mechanism of each prevention action: low HOB and lift sheet reduce shear, floating heels reduces pressure, barrier cream manages moisture',tp:'b29',fmt:'mx',
 stem:`<p>A nurse is teaching a new graduate how each prevention action works.</p><p>For each action, specify its main purpose.</p>`,
 cols:['Reduces pressure','Reduces shear or friction','Manages moisture'],rowHead:'Action',
 rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide while skin stays put, which is shear."],
@@ -5794,7 +5794,7 @@ rows:[["Keeping the HOB at 30° or lower",1,"Higher HOB makes the body slide whi
 st:"Link each intervention to the mechanism it blocks.",src:"Ch 21 S5–6, S10–11"},
 
 /* ---------- #30 Non-healing wound plan ---------- */
-{id:'qb21-07',tp:'b30',fmt:'mc',
+{id:'qb21-07',fx:'long-term high-dose corticosteroid (prednisone) as the healing-impairing factor in a stalled pressure injury',tp:'b30',fmt:'mc',
 stem:`<p>Mr. Faulkner, 66, has a Stage 3 sacral pressure injury that hasn't changed size in 4 weeks. History: COPD treated with prednisone 40 mg daily for 6 months, hypertension controlled with lisinopril, and a remote appendectomy.</p><p>Which factor is most likely impairing healing?</p>`,
 o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are a listed systemic cause of impaired cellular proliferation and healing."],
 ["Lisinopril for hypertension",0,"ACE inhibitors aren't on the impaired-healing list."],
@@ -5802,7 +5802,7 @@ o:[["Long-term high-dose prednisone",1,"Prolonged high-dose corticosteroids are 
 ["Controlled blood pressure",0,"Controlled BP supports perfusion."]],
 st:"Scan the history for items on the professor's impaired-healing list.",src:"Ch 21 S101–103"},
 
-{id:'qb21-08',tp:'b30',fmt:'sata',
+{id:'qb21-08',fx:'non-healing Stage 4 with palpable bone: wound specialist, RDN and prealbumin, report bone for osteomyelitis workup, weekly measurement',tp:'b30',fmt:'sata',
 stem:`<p>Ms. Penrose, 71, has a Stage 4 ischial pressure injury with bone palpable at the base. It has not improved in 6 weeks.</p><p>Which actions should the nurse include in the plan? <b>Select all that apply.</b></p>`,
 o:[["Consult the certified wound care specialist",1,"Key team member for improving tissue integrity."],
 ["Request an RDN consult and check prealbumin",1,"Optimize nutrition; prealbumin, albumin and total protein are the listed labs."],
@@ -5813,7 +5813,7 @@ o:[["Consult the certified wound care specialist",1,"Key team member for improvi
 ["Discuss adjuvant therapy with the wound team once osteomyelitis is addressed",1,"Adjuvant therapies are part of the plan for non-healing wounds (S31). <b class=std>Std</b> NPWT is not placed over untreated osteomyelitis, so the bone is evaluated first."]],
 st:"A non-healing plan means find the cause, add expertise, consider adjuvants, and don't over-culture.",src:"Ch 21 S29, S31–33, S48"},
 
-{id:'qb21-09',tp:'b30',fmt:'mx',
+{id:'qb21-09',fx:'debridement choice: infected necrosis = surgical, client preference/small = autolytic, anticoagulated = enzymatic, stable dry heel eschar = leave intact',tp:'b30',fmt:'mx',
 stem:`<p>A wound care team is choosing debridement for four clients.</p><p>For each situation, specify the most appropriate approach.</p>`,
 cols:['Autolytic','Enzymatic','Surgical (sharp)','Leave intact'],rowHead:'Client situation',
 rows:[["Stable client with an infected wound full of devitalized tissue",2,"Sharp debridement fits wounds with devitalized tissue and infection."],
@@ -5823,7 +5823,7 @@ rows:[["Stable client with an infected wound full of devitalized tissue",2,"Shar
 st:"Match the method to its stated use and contraindications.",src:"Ch 21 S32, S35–36"},
 
 /* ---------- #31 Slow healing: improvement ---------- */
-{id:'qb21-10',tp:'b31',fmt:'mx',
+{id:'qb21-10',fx:'secondary-intention trending: beefy red granulation and shrinking size improve; deeper, more drainage, dusky friable granulation deteriorate',tp:'b31',fmt:'mx',
 stem:`<p>Mr. Ochoa, 60, has a wound healing by secondary intention. The nurse compares this week's findings to last week's.</p><p>For each finding, specify whether it indicates <b>improvement</b> or <b>deterioration</b>.</p>`,
 cols:['Improvement','Deterioration'],rowHead:'Finding',
 rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy granulation is beefy red, moist and slightly spongy."],
@@ -5834,7 +5834,7 @@ rows:[["Granulation changed from pale pink to beefy red and moist",0,"Healthy gr
 ["Granulation now dusky and friable",1,"A change in the color or texture of granulation is reportable."]],
 st:"Compare to the client's last measurement, not to a perfect wound.",src:"Ch 21 S27–28, S44, S51"},
 
-{id:'qb21-11',tp:'b31',fmt:'mc',
+{id:'qb21-11',fx:'redness, warmth, mild swelling and soreness at an approximated afebrile incision = expected inflammatory phase',tp:'b31',fmt:'mc',
 stem:`<p>Two days after a deep laceration was sutured, Ms. Reinholt, 34, reports that the area is red, warm, slightly swollen and sore. She is afebrile and the edges are approximated with no drainage.</p><p>How should the nurse interpret these findings?</p>`,
 o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5 days and normally brings local edema, pain, erythema and warmth."],
 ["Early wound infection needing antibiotics",0,"Without fever, purulent drainage, fluctuance or spreading redness, these are expected findings."],
@@ -5842,7 +5842,7 @@ o:[["Expected inflammatory-phase findings",1,"The inflammatory phase lasts 3–5
 ["Maturation-phase scar formation",0,"Maturation begins around 3 weeks."]],
 st:"Timeline first: redness and warmth on day 2 are expected.",src:"Ch 21 S96, S98"},
 
-{id:'qb21-12',tp:'b31',fmt:'cloze',
+{id:'qb21-12',fx:'greenish-blue fruity pus = Pseudomonas; sudden serosanguineous gush from incision = impending dehiscence',tp:'b31',fmt:'cloze',
 stem:`<p>A nurse is reviewing wound drainage findings with a student.</p>`,
 s:'Greenish-blue pus with a fruity odor suggests {0}. A sudden increase in serosanguineous drainage from a sutured incision warns of {1}.',
 b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = Pseudomonas."],["Staphylococcus",0,"Staph = creamy yellow pus."],["Proteus",0,"Proteus = beige pus with a fishy odor."]],
@@ -5850,12 +5850,12 @@ b:[[["Pseudomonas",1,"Greenish-blue, dressing-staining pus with a fruity odor = 
 st:"Drainage table: color plus odor names the organism.",src:"Ch 21 S28"},
 
 /* ---------- #32 Inhalation symptoms ---------- */
-{id:'qb21-13',tp:'b32',fmt:'hl',
+{id:'qb21-13',fx:'inhalation injury cues: hoarseness, soot in nares and sputum, singed nasal hair, drooling or painful swallowing',tp:'b32',fmt:'hl',
 stem:`<p>Mr. Darko, 45, was pulled from a burning apartment after 15 minutes inside. He has burns on both forearms.</p><p><b>Click to highlight the findings that suggest inhalation injury.</b></p>`,
 p:["ED 2215: Alert, anxious. Speaking in a",["hoarse voice",1,"Hoarseness indicates upper airway edema."],". Nurse notes",["black soot in the nares and on the tongue",1,"Soot in the mouth, nose or throat signals smoke inhalation even when the skin burn looks minor."],"and",["singed nasal hairs",1,"<b class=std>Std</b> A classic inhalation sign."],". Coughing up",["dark, sooty sputum",1,"<b class=std>Std</b> Carbonaceous sputum shows smoke reached the airway."],". Forearms:",["blistered, moist, very painful",0,"Superficial partial-thickness skin burns, not an inhalation sign."],".",["Drooling, says it hurts to swallow",1,"Drooling and difficulty swallowing are listed airway-injury cues."],". BP 142/88 mm Hg,",["HR 112/min",0,"Tachycardia is nonspecific (pain, anxiety, fluid shift)."],"."],
 st:"Inhalation cues live above the shoulders: voice, soot, swallowing, sputum.",src:"Ch 21 S132, S145"},
 
-{id:'qb21-14',tp:'b32',fmt:'mc',
+{id:'qb21-14',fx:'wheezes that disappear while work of breathing rises = impending airway obstruction, intubate now',tp:'b32',fmt:'mc',
 stem:`<p>Ms. Ferrante, 38, was rescued from a house fire 40 minutes ago. Her voice is hoarse and the nurse heard expiratory wheezes on arrival.</p><p>Which finding now indicates the most urgent need for intubation?</p>`,
 o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When narrowing becomes severe, air can't move and the wheezes disappear. That signals airway obstruction and warrants immediate intubation."],
 ["She is now coughing up thick, dark, sooty sputum",0,"A sign of inhalation injury, but not the most urgent change."],
@@ -5863,13 +5863,13 @@ o:[["Earlier wheezes are now absent and her breathing effort is rising",1,"When 
 ["She has partial-thickness burns across her chin and neck",0,"Facial burns raise suspicion of airway edema but don't indicate obstruction now."]],
 st:"In airway burns, silence isn't improvement; it can mean obstruction.",src:"Ch 21 S145"},
 
-{id:'qb21-15',tp:'b32',fmt:'sata',
+{id:'qb21-15',fx:'screening a closed-room kitchen burn for inhalation injury: soot, hoarseness, dyspnea, cough or stridor, drooling or dysphagia',tp:'b32',fmt:'sata',
 stem:`<p>Mr. Novak, 52, has a small partial-thickness burn on his hand from a kitchen fire in a closed room.</p><p>Which assessments should the nurse perform to screen for inhalation injury? <b>Select all that apply.</b></p>`,
 o:[["Inspect the mouth, nose and throat for soot",1,"Even when the burn seems minor, assess for soot."],["Listen for hoarseness",1,"A listed cue."],["Ask about shortness of breath",1,"A listed cue."],["Listen for cough and stridor",1,"Listed cues."],["Observe for drooling or difficulty swallowing",1,"Listed cues."],["Check capillary refill in the burned hand only",0,"Useful for the hand, but not an inhalation screen."]],
 st:"A minor skin burn can hide a major airway injury.",src:"Ch 21 S132, S145"},
 
 /* ---------- #33 Burn priorities ---------- */
-{id:'qb21-16',tp:'b33',fmt:'mc',
+{id:'qb21-16',fx:'hoarse, sooty gasoline-burn client: airway first (early intubation) ahead of fluids, warming and pain',tp:'b33',fmt:'mc',
 stem:`<p>Mr. Halvorsen, 41, arrives at the ED with full-thickness burns to his chest and arms from a gasoline fire. He is hoarse and has soot around his mouth. BP 104/68 mm Hg, HR 124/min, T 35.9 °C (96.6 °F). He rates his pain 9/10.</p><p>Which action is the nurse's <b>first</b> priority?</p>`,
 o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase priority #1 is securing the airway. Hoarseness and soot signal impending airway edema."],
 ["Start lactated Ringer's by the Parkland formula",0,"Circulation is priority #2."],
@@ -5877,19 +5877,19 @@ o:[["Secure the airway and prepare for early intubation",1,"Emergent-phase prior
 ["Give IV morphine for his pain",0,"Comfort is priority #4."]],
 st:"Emergent phase: airway → circulation → temperature → analgesia → emotional support.",src:"Ch 21 S144"},
 
-{id:'qb21-17',tp:'b33',fmt:'sata',
+{id:'qb21-17',fx:'emergent-phase priorities: airway, fluid resuscitation, temperature, analgesia, emotional support',tp:'b33',fmt:'sata',
 stem:`<p>A nurse is planning care for Ms. Iwata, 33, during the emergent phase after a 40% TBSA burn.</p><p>Which are priorities during this phase? <b>Select all that apply.</b></p>`,
 o:[["Maintaining a patent airway",1,"Emergent priority."],["Supporting circulation with fluid resuscitation",1,"Emergent priority."],["Maintaining body temperature",1,"Emergent priority."],["Providing analgesics for comfort",1,"Emergent priority."],["Providing emotional support",1,"Emergent priority."],["Beginning a resistive exercise program",0,"Rehabilitative phase."],["Teaching her to perform her own dressing changes",0,"Self-care teaching belongs to later phases; the professor's SATA marks self-ADLs as not a priority."]],
 st:"Emergent = keep them alive and comfortable; function comes later.",src:"Ch 21 S144, S191–192"},
 
-{id:'qb21-18',tp:'b33',fmt:'mx',
+{id:'qb21-18',fx:'burn phase emphasis: emergent = fluids and airway, acute = wound care, infection, nutrition, pain; rehab = contractures and long-term adjustment',tp:'b33',fmt:'mx',
 stem:`<p>A nurse is organizing burn care by phase.</p><p>For each focus, specify the phase in which it is the main emphasis.</p>`,
 cols:['Emergent','Acute','Rehabilitative'],rowHead:'Focus',
 rows:[["Fluid resuscitation and airway support",0,"Emergent (resuscitation) phase."],["Wound care and infection prevention until wound closure",1,"The acute phase runs from about 36–48 hr until wound closure."],["Preventing contractures and returning to work and family roles",2,"Rehabilitative phase: from closure to highest function."],["Nutrition for hypermetabolism and pain control during dressing changes",1,"Acute phase focus."],["Psychosocial adjustment that may take years",2,"Rehabilitation may take years or a lifetime."]],
 st:"Anchor each phase to its start and end point.",src:"Ch 21 S143–144, S149–151"},
 
 /* ---------- #34 Risk factors for burns ---------- */
-{id:'qb21-19',tp:'b34',fmt:'sata',
+{id:'qb21-19',fx:'burn prevention teaching at a senior center: water heater below 120 F, test detectors, no smoking in bed or after sleep aids',tp:'b34',fmt:'sata',
 stem:`<p>A community health nurse is teaching burn prevention at a senior center.</p><p>Which statements by participants indicate understanding? <b>Select all that apply.</b></p>`,
 o:[["\"I'll set my water heater below 120 degrees.\"",1,"Below 120°F (49°C)."],["\"I'll test my smoke and CO detectors every 6 months.\"",1,"Ensure detectors work every 6 months."],["\"I won't smoke in bed or after taking my sleeping pill.\"",1,"Never smoke in bed or when taking drugs that induce sleep."],["\"Lighter fluid on a slow charcoal fire speeds things up safely.\"",0,"Never add flammable substances to an open flame."],["\"My family has a meeting place outside if there's a fire.\"",1,"A planned escape route with a meeting place."],["\"A space heater is safe next to my bed if I keep the door closed.\"",0,"Space heaters are used with extreme caution and away from bedding."]],
 st:"Prevention statements: water temp, detectors, smoking, accelerants, escape plan.",src:"Ch 21 S142"},
@@ -5909,7 +5909,7 @@ rows:[["Pool maintenance worker who mixes chlorine and acid products",0,"Pool ch
 st:"Ask what the person touches every day; the exposure names the risk.",src:"Ch 21 S127–134, S141"},
 
 /* ---------- #35 Skin inflammation recognition ---------- */
-{id:'qb21-22',tp:'b35',fmt:'mx',
+{id:'qb21-22',fx:'rash differentiation: lichenified itchy creases = atopic, trunk-first macules = drug eruption, welts = urticaria, straight border = contact',tp:'b35',fmt:'mx',
 stem:`<p>A dermatology clinic nurse is triaging four clients.</p><p>For each presentation, specify the most likely condition.</p>`,
 cols:['Contact dermatitis','Atopic dermatitis','Drug eruption','Urticaria'],rowHead:'Presentation',
 rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knees; lines under the eyes",1,"Lichenification, extreme itch, antecubital/popliteal distribution and Dennie-Morgan lines are atopic dermatitis."],
@@ -5918,7 +5918,7 @@ rows:[["Thickened, intensely itchy skin in the elbow creases and behind the knee
 ["Itchy rash with a sharp straight border exactly where a new watch band sits",0,"Geometric margins matching contact are contact dermatitis."]],
 st:"Distribution + timing identify the dermatitis.",src:"Ch 21 S52, S59–61"},
 
-{id:'qb21-23',tp:'b35',fmt:'mc',
+{id:'qb21-23',fx:'earlobe rash from costume earrings = nickel allergic contact dermatitis',tp:'b35',fmt:'mc',
 stem:`<p>Ms. Kaplan, 27, has an itchy, weeping rash confined to both earlobes since she started wearing new costume earrings.</p><p>Which allergen should the nurse suspect?</p>`,
 o:[["Nickel",1,"Nickel allergy presents on the earlobes."],["Hair dye",0,"Hair product allergy affects the scalp."],["Toothpaste",0,"Mouthwash/toothpaste allergy is perioral."],["Rubber in shoes",0,"Shoe/rubber allergy affects the dorsum of the feet."]],
 st:"Contact dermatitis maps to the contact site.",src:"Ch 21 S59"},
@@ -5935,12 +5935,12 @@ o:[["Thickened skin with exaggerated skin lines (lichenification)",1,"Lichenific
 st:"Acute eczema is wet (vesicles, weeping); chronic eczema is thick, dry and cracked.",src:"Ch 21 S58–59"},
 
 /* ---------- #36 Chronic wound plan ---------- */
-{id:'qb21-25',tp:'b36',fmt:'sata',
+{id:'qb21-25',fx:'chronic Stage 3 dressing change: nonpharmacologic pain relief first, saline periwound cleansing, report necrotic tissue',tp:'b36',fmt:'sata',
 stem:`<p>Ms. Gruber, 77, has a chronic Stage 3 pressure injury. The nurse is preparing her dressing change.</p><p>Which actions follow best practice? <b>Select all that apply.</b></p>`,
 o:[["Use nonpharmacologic pain relief measures as the first-line strategy",1,"Nonpharmacologic pain management is first-line."],["Gently cleanse the skin around the wound with normal saline",1,"Cleanse surrounding skin gently with normal saline."],["Assess and report necrotic tissue and exudate amount",1,"Assess and report to the provider."],["Choose the dressing with the certified wound care nurse",1,"Select dressings with the wound care nurse based on assessment and goals."],["Use a standardized measurement method",1,"So all professionals use the same approach."],["Scrub the wound bed firmly to remove debris",0,"Aggressive scrubbing damages granulation tissue."]],
 st:"Best-practice list from slides 32–33 is the answer key.",src:"Ch 21 S32–33"},
 
-{id:'qb21-26',tp:'b36',fmt:'mc',
+{id:'qb21-26',fx:'permanent pacemaker = finding to report before electrical stimulation wound therapy',tp:'b36',fmt:'mc',
 stem:`<p>Mr. Harlan, 69, has a chronic venous wound on his lower leg. Electrical stimulation therapy is being considered.</p><p>Which finding in his history should the nurse report before therapy begins?</p>`,
 o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a pacemaker, a wound over the heart, or skin cancer involving the wound."],
 ["Type 2 diabetes",0,"Diabetes impairs healing but doesn't contraindicate e-stim."],
@@ -5948,7 +5948,7 @@ o:[["Permanent pacemaker",1,"Electrical stimulation isn't used in clients with a
 ["Allergy to penicillin",0,"Not relevant to e-stim."]],
 st:"Know the three e-stim contraindications.",src:"Ch 21 S37"},
 
-{id:'qb21-27',tp:'b36',fmt:'mc',
+{id:'qb21-27',fx:'discharge wound care without home health: client or caregiver return-demonstrates the dressing change',tp:'b36',fmt:'mc',
 stem:`<p>Ms. Yeboah, 58, is going home with a wound requiring daily dressing changes. She declined home health services; her son will help.</p><p>Which action should the nurse take before discharge?</p>`,
 o:[["Have Ms. Yeboah or her son demonstrate the dressing change",1,"Without home care, the client or caregiver demonstrates the dressing change."],
 ["Give her a printed handout and the clinic phone number",0,"A handout alone doesn't verify competence."],
@@ -5968,13 +5968,13 @@ o:[["“His level is below the mild range and can reflect his smoking.”",1,"Mi
 ["“At 7% he needs hyperbaric oxygen to prevent brain injury.”",0,"Hyperbaric O₂ is considered for severe poisoning <b class=std>Std</b>, not an asymptomatic 7%."]],
 st:"Read COHb against the severity bands and the client's smoking history.",src:"Ch 21 S136–137 (Std)"},
 
-{id:'qb21-29',tp:'b37',fmt:'mx',
+{id:'qb21-29',fx:'COHb severity bands: 15% mild, 32% moderate, 52% severe, 70% fatal range',tp:'b37',fmt:'mx',
 stem:`<p>A nurse is reviewing carboxyhemoglobin (COHb) levels for four fire victims.</p><p>For each level, specify the severity.</p>`,
 cols:['Mild','Moderate','Severe','Fatal'],rowHead:'COHb',
 rows:[["15%",0,"11–20% = mild: headache, ↓cerebral function, ↓visual acuity, slight breathlessness."],["32%",1,"21–40% = moderate: confusion, tinnitus, vertigo, ↓BP, irregular HR, ST depression."],["52%",2,"41–60% = severe: coma, convulsions, cardiopulmonary instability."],["70%",3,"61–80% = fatal."]],
 st:"Remember 20-40-60-80 as the upper cut-offs.",src:"Ch 21 S136–138"},
 
-{id:'qb21-30',tp:'b37',fmt:'mc',
+{id:'qb21-30',fx:'burning polyurethane foam, initial tachycardia/tachypnea then bradycardia, bradypnea, confusion = cyanide poisoning',tp:'b37',fmt:'mc',
 stem:`<p>Ms. Petit, 47, was in a house fire where a polyurethane foam couch burned. On arrival she was tachycardic and tachypneic; now HR has fallen to 48/min and RR to 8/min. She is confused and flushed.</p><p>Which poisoning should the nurse suspect?</p>`,
 o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea and tachycardia followed by bradypnea and bradycardia are the slide's pattern."],
 ["Carbon monoxide only",0,"CO shares headache and confusion, but the fast-then-slow pattern after burning foam points to cyanide."],
@@ -5983,7 +5983,7 @@ o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea 
 st:"Material clue (foam, wool, silk) + fast-then-slow vitals = cyanide.",src:"Ch 21 S139"},
 
 /* ---------- #38 Fluid resuscitation ---------- */
-{id:'qb21-31',tp:'b38',fmt:'num',
+{id:'qb21-31',fx:'Parkland calculation: 4 mL x 88 kg x 40% TBSA = 14,080 mL in 24 hours',tp:'b38',fmt:'num',
 stem:`<p>Mr. Esposito weighs 88 kg and has partial- and full-thickness burns over 40% TBSA.</p><p>Using the Parkland formula, how many mL of fluid should he receive in the <b>first 24 hours</b>?</p>`,
 ans:14080,tol:0,unit:'mL',hint:'Enter a whole number.',
 steps:`<ol><li>Parkland: 4 mL × kg × %TBSA</li><li>4 × 88 = 352</li><li>352 × 40 = <b>14,080 mL</b> over 24 hours</li><li>Half (7,040 mL) in the first 8 hours post-burn; 7,040 mL over the next 16 hours</li></ol>`,
@@ -5994,7 +5994,7 @@ stem:`<p>Mr. Achterberg is 24 hours into burn fluid resuscitation. His first-day
 o:[["A shift toward colloid such as albumin plus D5W for evaporative losses",1,"After the first day the capillary leak slows, so plans typically add colloid (albumin) and D5W to replace ongoing evaporative loss instead of continuing large-volume crystalloid."],["Doubling the crystalloid infusion rate for another full 24 hours",0,"High-volume crystalloid is not simply continued once the capillary leak begins to close."],["Switching entirely to oral fluids immediately",0,"Oral intake advances as tolerated but does not replace IV resuscitation at 24 h in a major burn."],["Stopping all IV fluids once 24 hours have passed",0,"Fluids continue; the composition changes, it is not stopped."]],
 st:"Day one is crystalloid; the second 24 h add colloid and D5W.",src:"Ch 21 S147 (Std)"},
 
-{id:'qb21-33',tp:'b38',fmt:'mx',
+{id:'qb21-33',fx:'fluid-shift timing: hemoconcentration, edema, tachycardia in first 24 h; diuresis and hyponatremia at 48-72 h remobilization',tp:'b38',fmt:'mx',
 stem:`<p>A nurse is tracking fluid shifts in Mr. Abara, 36, who has a 45% TBSA burn.</p><p>For each finding, specify when it is most expected.</p>`,
 cols:['First 24 hours (capillary leak)','48–72 hours (fluid remobilization)'],rowHead:'Finding',
 rows:[["Rising hematocrit from hemoconcentration",0,"Plasma leaks into the interstitium, so blood concentrates."],["Large increase in urine output (diuresis)",1,"Edema fluid returns to the vessels and kidney flow rises."],["Generalized edema forming",0,"Third spacing during capillary leak."],["Serum sodium 129 mEq/L (136 to 145 mEq/L)",1,"Hyponatremia develops during remobilization."],["Tachycardia with low cardiac output",0,"Hypovolemia from the initial fluid shift."]],
@@ -6020,13 +6020,13 @@ steps:`<ol><li>Front of head and neck = 9 ÷ 2 = 4.5 <b class=std>Std</b></li><l
 st:"Front only = half the nine.",src:"Ch 21 S107–108 (Std)"},
 
 /* ---------- #40 Blistery rash ---------- */
-{id:'qb21-37',tp:'b40',fmt:'mx',
+{id:'qb21-37',fx:'blister look-alikes: dermatomal chest pain = zoster, lip vesicles = HSV, linear streaks = contact, fever then sloughing = SJS/TEN',tp:'b40',fmt:'mx',
 stem:`<p>Four people come to urgent care with blisters.</p><p>Match each description to the rash it fits best.</p>`,
 cols:['Herpes simplex','Herpes zoster','Contact dermatitis','SJS/TEN'],rowHead:'Presentation',
 rows:[["Burning pain on the left chest for 2 days, now a band of vesicles stopping at the midline",1,"Pain precedes a unilateral dermatomal eruption: zoster."],["Grouped vesicles on a red base at the lip corner, same place as last winter",0,"Grouped vesicles on an erythematous base recurring in the same spot: simplex."],["Linear streaks of vesicles on both forearms after clearing brush",2,"Plant allergy classically shows linear streaks: contact dermatitis."],["Fever, then widespread blistering with peeling skin and burning eyes 10 days after starting allopurinol",3,"Drug-triggered blistering with mucosal and eye involvement: SJS/TEN."]],
 st:"Pattern (band, cluster, streak, sheet) + history identify the blister.",src:"Ch 21 S59, S81, S83, S171–174"},
 
-{id:'qb21-38',tp:'b40',fmt:'mc',
+{id:'qb21-38',fx:'new lamotrigine + blistering rash, mouth sores, burning eyes = SJS: hold drug and notify first',tp:'b40',fmt:'mc',
 stem:`<p>Ms. Albrecht, 34, started lamotrigine 2 weeks ago. She now has a spreading blistering rash, painful mouth sores, and says, "My eyes feel like they're burning."</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Hold the lamotrigine and notify the provider immediately",1,"Lamotrigine is a listed SJS/TEN trigger. The first nursing action is to STOP the suspected drug."],
 ["Apply a cool compress and recheck in 4 hours",0,"Delaying lets the reaction progress."],
@@ -6068,13 +6068,13 @@ o:[["Joint pain or morning stiffness in his fingers",1,"<b class=std>Std</b> Pso
 st:"Nails plus psoriasis: ask about the joints.",src:"Ch 21 S63–66 (Std)"},
 
 /* ---------- #42 Burn classifications ---------- */
-{id:'qb21-43',tp:'b42',fmt:'mx',
+{id:'qb21-43',fx:'burn depth from appearance: dry pink = superficial, moist blistered = superficial partial, less moist = deep partial, white leathery = full, black with bone = fourth degree',tp:'b42',fmt:'mx',
 stem:`<p>A burn nurse is assessing five burned areas.</p><p>For each description, specify the depth.</p>`,
 cols:['Superficial','Superficial partial','Deep partial','Full thickness','Fourth degree'],rowHead:'Description',
 rows:[["Dry, pink, painful, no blisters",0,"Superficial: dry pink-red, painful, no blisters."],["Moist, red, blanching, blistered and extremely painful",1,"Superficial partial: moist, red, blanching, blistering, much pain."],["Less moist, less blanching, rare blisters, soft dry eschar, some pain",2,"Deep partial thickness."],["White, leathery, painless with hard inelastic eschar",3,"Full thickness: any color, no pain, hard eschar."],["Black, with exposed tendon and bone",4,"Fourth degree: into muscle, tendon, bone."]],
 st:"Pain and blisters peak at superficial partial and disappear at full thickness.",src:"Ch 21 S111, S114, S116"},
 
-{id:'qb21-44',tp:'b42',fmt:'mc',
+{id:'qb21-44',fx:'white, leathery, insensate center of a scald = full thickness (nerve endings destroyed)',tp:'b42',fmt:'mc',
 stem:`<p>Ms. Duval, 50, has a scald burn on her thigh. The outer area is red, moist and blistered and she says it is excruciating. The center is white and leathery, and she does not feel the nurse touch it.</p><p>How should the nurse interpret the center?</p>`,
 o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness burns are painless because nerves are destroyed; a painful partial-thickness rim often surrounds them."],
 ["A superficial burn that is healing",0,"Superficial burns are pink, dry and painful."],
@@ -6082,7 +6082,7 @@ o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness 
 ["Expected numbness from the scald cooling",0,"Loss of sensation signals depth, not cooling."]],
 st:"Painless in a painful burn = deepest area.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-45',tp:'b42',fmt:'cloze',
+{id:'qb21-45',fx:'healing time: superficial partial about 2 weeks; full thickness requires grafting',tp:'b42',fmt:'cloze',
 stem:`<p>A nurse is explaining burn healing to the family of Mr. Kerr, 58.</p>`,
 s:'A superficial partial-thickness burn usually heals in about {0}, while a full-thickness burn {1}.',
 b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."],["2 days",0,"Too short."],["6 months",0,"Far too long for superficial partial thickness."]],
@@ -6090,12 +6090,12 @@ b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."
 st:"Depth predicts healing route: regrowth versus graft.",src:"Ch 21 S105, S110–111, S114"},
 
 /* ---------- #43 Priority interventions: burns ---------- */
-{id:'qb21-46',tp:'b43',fmt:'sata',
+{id:'qb21-46',fx:'burn sepsis cues on day 6: rising fluid needs, new ileus, hyperglycemia, thrombocytopenia, leukopenia',tp:'b43',fmt:'sata',
 stem:`<p>Mr. Ansah, 44, is on day 6 after a 35% TBSA burn.</p><p>Which findings should the nurse recognize as possible signs of infection or sepsis? <b>Select all that apply.</b></p>`,
 o:[["Increasing IV fluid needs to keep urine output at goal",1,"Listed sepsis cue."],["New paralytic ileus",1,"GI dysfunction is listed."],["Glucose 236 mg/dL in a client without diabetes",1,"Hyperglycemia is listed."],["Platelets 88,000/mm³",1,"Thrombocytopenia is listed."],["WBC 3,200/mm³",1,"A WBC change above <b>or below</b> normal is listed."],["Metabolic acidosis on ABG",1,"Listed."],["Steady urine output with stable vital signs",0,"Stability doesn't suggest sepsis."]],
 st:"Burn sepsis cues are systemic: fluids, GI, glucose, platelets, WBC either way, acidosis.",src:"Ch 21 S146"},
 
-{id:'qb21-47',tp:'b43',fmt:'mc',
+{id:'qb21-47',fx:'Curling ulcer prophylaxis in a ventilated major burn: IV PPI plus early enteral feeding',tp:'b43',fmt:'mc',
 stem:`<p>Ms. Choi, 39, has a 42% TBSA burn and is mechanically ventilated. The nurse reviews new prescriptions.</p><p>Which prescription addresses a burn-specific GI risk?</p>`,
 o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with ventilation and over 30% TBSA; they're prevented with H2 blockers, PPIs and early enteral feeding."],
 ["Delay all feeding for 7 days to rest the gut",0,"Early enteral feeding is protective."],
@@ -6103,7 +6103,7 @@ o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with
 ["Daily stool softener only",0,"Doesn't address stress ulcers."]],
 st:"Burn over 30% TBSA = stress ulcer prophylaxis + early enteral feeds.",src:"Ch 21 S121, S148"},
 
-{id:'qb21-48',tp:'b43',fmt:'mc',
+{id:'qb21-48',fx:'acute-phase hypermetabolism with weight loss: high-calorie meals plus 2-3 snacks; PEG if intake stays low',tp:'b43',fmt:'mc',
 stem:`<p>Mr. Batista, 29, is in the acute phase after a 30% TBSA burn. He has lost 4 kg and eats about 40% of his meals.</p><p>Which plan best meets his nutritional needs?</p>`,
 o:[["High-calorie diet, 3 meals + 2–3 snacks; PEG if intake stays low",1,"High calorie, may need PEG, 3 meals with 2–3 snacks. Hypermetabolism raises calorie and O₂ needs."],
 ["Low-protein diet to protect his kidneys from overload",0,"Burn clients need high protein and calories."],
@@ -6126,7 +6126,7 @@ o:[["“It goes deep into the dermis, but some dermis is left.”",1,"Deep parti
 ["“It went through all of the skin into the fat.”",0,"Destruction of the entire skin into fat is full thickness (S114)."]],
 st:"Name the deepest layer reached; that names the depth.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-51',tp:'b44',fmt:'mc',
+{id:'qb21-51',fx:'deep partial-thickness healing time: 2 to 6 weeks, sometimes grafted',tp:'b44',fmt:'mc',
 stem:`<p>Mr. Osei, 46, has a deep partial-thickness burn on his hand. He asks how long it will take to heal.</p><p>Which response is accurate?</p>`,
 o:[["\"Usually 2 to 6 weeks, and sometimes a skin graft is needed.\"",1,"Deep partial: 2–6 weeks; scar, contraction, limited re-epithelialization; may need grafting."],
 ["\"About 1 week; the top layer will peel.\"",0,"Superficial burns."],
@@ -6142,7 +6142,7 @@ a:[["Keep him NPO and insert an NG tube to low suction as prescribed",1,"<b clas
 m:[["Bowel sounds and abdominal girth",1,"These show whether motility is returning."],["NG drainage amount and character",1,"<b class=std>Std</b> Tracks decompression and fluid loss; coffee-ground drainage would point to a stress ulcer."],["Pain at the burn sites",0,"Important, but it does not track the ileus."],["Pupil size",0,"Not related to this problem."],["Skin turgor over burned areas",0,"Not valid on burned, edematous skin."]],
 st:"Day 1 to 3 major burn + silent belly = compensatory ileus: decompress and trend.",src:"Ch 21 S121, S124–125, S146 (Std)"},
 
-{id:'qb21-53',tp:'b45',fmt:'sata',
+{id:'qb21-53',fx:'expected emergent compensatory responses: tachycardia, cool pale extremities, hypoactive bowel, hyperglycemia, low concentrated urine',tp:'b45',fmt:'sata',
 stem:`<p>Ms. Patel, 40, is 18 hours after a 60% TBSA burn.</p><p>Which findings are expected compensatory responses in the first 2 to 3 days? <b>Select all that apply.</b></p>`,
 o:[["Increased heart rate",1,"Sympathetic stress response."],["Pale, cool extremities with slow capillary refill",1,"Vasoconstriction."],["Decreased bowel sounds",1,"Slowed GI motility."],["Elevated blood glucose",1,"Glycogen release from the liver."],["Decreased urine output with high specific gravity",1,"Fluid conservation."],["Bradycardia",0,"Compensation raises heart rate."],["Warm, flushed extremities",0,"Compensation vasoconstricts the skin."]],
 st:"Compensation = sympathetic: fast heart, cool skin, slow gut, high glucose, low urine.",src:"Ch 21 S124–125"},
@@ -6164,7 +6164,7 @@ o:[["Knowledge of skin indications and access to care",1,"S165 names these two a
 ["Skin color and the total number of moles",0,"Biological traits, not social determinants."]],
 st:"SDOH: does the person know what to look for, and can they reach care?",src:"Ch 21 S165"},
 
-{id:'qb21-56',tp:'b46',fmt:'mc',
+{id:'qb21-56',fx:'melanoma self-exam emphasis in dark skin: soles, palms (acral sites)',tp:'b46',fmt:'mc',
 stem:`<p>A nurse is teaching skin self-examination to Ms. Adeyemi, 50, who has dark skin.</p><p>Where should the nurse emphasize checking for melanoma?</p>`,
 o:[["Soles of the feet and palms of the hands",1,"In dark-skinned people, melanoma commonly appears on the soles and palms."],
 ["Only sun-exposed areas such as the face",0,"Melanoma can occur anywhere."],
@@ -7187,15 +7187,15 @@ st:"Every device is a pressure point: look under it and pad it.",src:"Ch 21 S8, 
 o:[["Drying the wound bed impairs cell growth and slows healing",1,"Desiccation is a local cause of impaired healing (S101–103); moisture-retentive dressings support it (S39)."],["Air exposure is allowed only for full-thickness wounds",0,"No such rule exists; drying impairs healing at any depth."],["Open wounds must always be packed with dry gauze",0,"Dry gauze also desiccates and damages granulation."],["The wound needs surgical debridement before any dressing",0,"His base is clean; there is no necrotic tissue to remove."]],
 st:"Moist, not wet, not dry.",src:"Ch 21 S39, S101–103"},
 
-{id:'mk21-04',tp:'b31',fmt:'hl',stem:`<p>The nurse is reviewing this week's wound note for Mr. Pratt, 63, whose sacral wound is healing by secondary intention.</p><p><b>Click to highlight the findings that should be reported.</b></p>`,
+{id:'mk21-04',fx:'wound findings to report: granulation turning pale and dull, increasing size, new fishy odor',tp:'b31',fmt:'hl',stem:`<p>The nurse is reviewing this week's wound note for Mr. Pratt, 63, whose sacral wound is healing by secondary intention.</p><p><b>Click to highlight the findings that should be reported.</b></p>`,
 p:["Wound",["edges show new pink epithelium advancing inward",0,"Epithelialization from the edges = improvement."],". Granulation tissue",["has changed from beefy red to pale and dull",1,"A change in color or texture of granulation must be reported."],". Measurement",["4.8 × 3.9 cm, up from 4.0 × 3.2 cm last week",1,"A sudden increase in size must be reported."],". Exudate",["now has a fishy odor",1,"A change in exudate odor must be reported; a fishy odor suggests Proteus."],". Exudate volume",["slightly less than last week",0,"Decreasing exudate is an improvement."],". Periwound skin intact."],
 st:"Improvement = edges, contraction, less exudate. Report = size up, granulation change, exudate change.",src:"Ch 21 S27–28, S44, S51"},
 
-{id:'mk21-05',tp:'b32',fmt:'mc',stem:`<p>Mr. Quinlan, 38, was rescued from an enclosed-space fire. He has singed nasal hair, soot in his sputum and a hoarse voice. SpO₂ is 98% on 100% non-rebreather.</p><p>Which prescription should the nurse question?</p>`,
+{id:'mk21-05',fx:'inhalation injury with normal SpO2: question delaying intubation until SpO2 drops (SpO2 unreliable with CO)',tp:'b32',fmt:'mc',stem:`<p>Mr. Quinlan, 38, was rescued from an enclosed-space fire. He has singed nasal hair, soot in his sputum and a hoarse voice. SpO₂ is 98% on 100% non-rebreather.</p><p>Which prescription should the nurse question?</p>`,
 o:[["\"Reassess airway in 4 hours; intubate if SpO₂ is below 90%.\"",1,"With inhalation signs, intubate when injury is suspected; don't wait for hypoxia. Airway edema can close the airway before SpO₂ drops."],["\"Keep the head of the bed elevated at all times.\"",0,"Upright positioning is appropriate."],["\"Continue 100% oxygen by non-rebreather mask.\"",0,"Appropriate until CO is excluded."],["\"Obtain a carboxyhemoglobin level on arrival.\"",0,"Appropriate after a closed-space fire."]],
 st:"Inhalation injury: secure the airway before the numbers fall.",src:"Ch 21 S120, S140, S145"},
 
-{id:'mk21-06',tp:'b33',fmt:'mc',stem:`<p>Ms. Reinholt, 45, is in the emergent phase after a 30% TBSA burn. Her airway is secure, fluids are running, she is warmed and her pain is controlled. She is crying and asks whether her children can see her.</p><p>Which emergent-phase priority does the nurse address now?</p>`,
+{id:'mk21-06',fx:'emotional support as the remaining emergent-phase priority once airway, fluids, warmth and pain are handled',tp:'b33',fmt:'mc',stem:`<p>Ms. Reinholt, 45, is in the emergent phase after a 30% TBSA burn. Her airway is secure, fluids are running, she is warmed and her pain is controlled. She is crying and asks whether her children can see her.</p><p>Which emergent-phase priority does the nurse address now?</p>`,
 o:[["Emotional support",1,"The fifth emergent priority after airway, circulation, temperature and comfort."],["Early range-of-motion exercises",0,"Rehabilitation focus."],["Teaching scar management",0,"Later phase."],["Increasing protein intake",0,"Not the issue she raises."]],
 st:"Work the list in order; she's at step 5.",src:"Ch 21 S143–144"},
 
@@ -7207,11 +7207,11 @@ st:"Chemical burns: time on skin = depth of injury.",src:"Ch 21 S127–134, S141
 o:[["Airborne contact dermatitis",1,"Airborne allergens such as paint or ragweed cause a generalized contact dermatitis (S59)."],["Drug eruption",0,"Drug eruptions follow a new drug and start on the trunk, moving distally (S61)."],["Atopic dermatitis",0,"Atopic dermatitis favors the flexures with lichenification (S60) and isn't tied to a single exposure."],["Urticaria",0,"Hives are transient edematous wheals (S52), not a persistent eruption."]],
 st:"Contact dermatitis follows the allergen: airborne = everywhere it landed.",src:"Ch 21 S52, S59–61"},
 
-{id:'mk21-09',tp:'b36',fmt:'mc',stem:`<p>A nursing student is caring for Mr. Hale, 79, who has peripheral arterial disease and a stable, hard, dry eschar on his heel with no redness or drainage.</p><p>Which action by the student requires intervention?</p>`,
+{id:'mk21-09',fx:'stable dry heel eschar in PAD: do not soften or remove it (student error requiring intervention)',tp:'b36',fmt:'mc',stem:`<p>A nursing student is caring for Mr. Hale, 79, who has peripheral arterial disease and a stable, hard, dry eschar on his heel with no redness or drainage.</p><p>Which action by the student requires intervention?</p>`,
 o:[["Starting to soften and remove the heel eschar",1,"Avoid disturbing stable, hard, dry eschar on heels and limbs unless infection is anticipated; it acts as a natural cover."],["Floating his heels off the bed",0,"Offloading is appropriate."],["Cleansing the surrounding skin gently with normal saline",0,"Appropriate."],["Asking him to rate his pain before care",0,"Pain assessment is part of best practice."]],
 st:"Stable heel eschar = leave it alone.",src:"Ch 21 S32–33"},
 
-{id:'mk21-10',tp:'b37',fmt:'bow',stem:`<p>Mr. Lacey, 52, ran a gas generator in his closed garage during a power outage. He has a throbbing headache, nausea and dizziness. No burns. COHb is 18%.</p><p><b>Complete the diagram.</b></p>`,
+{id:'mk21-10',fx:'COHb 18% from a generator in a closed garage = mild CO poisoning: 100% O2 by non-rebreather, upright; monitor repeat COHb and neuro status',tp:'b37',fmt:'bow',stem:`<p>Mr. Lacey, 52, ran a gas generator in his closed garage during a power outage. He has a throbbing headache, nausea and dizziness. No burns. COHb is 18%.</p><p><b>Complete the diagram.</b></p>`,
 c:[["Mild carbon monoxide poisoning",1,"COHb 11–20% = mild."],["Moderate carbon monoxide poisoning",0,"Moderate is 21–40%."],["Cyanide toxicity",0,"Cyanide comes from burning wool, silk or polyurethane."],["Inhalation burn of the upper airway",0,"No fire, soot or hoarseness."]],
 a:[["Give 100% oxygen by non-rebreather",1,"<b class=std>Std</b> High-flow oxygen displaces CO from hemoglobin."],["Sit him upright",1,"Upright + O₂."],["Rely on SpO₂ to guide oxygen",0,"Pulse oximetry reads COHb as saturated."],["Give a sedative for anxiety",0,"Masks neuro changes."],["Prepare immediate escharotomy",0,"No burns."]],
 m:[["Repeat COHb level",1,"Tracks clearance."],["Mental status and neuro checks",1,"Worsening confusion means worsening hypoxia."],["Abdominal girth",0,"Unrelated."],["Hourly blood glucose",0,"Not indicated."],["Wound exudate",0,"No wound."]],
@@ -7235,11 +7235,11 @@ st:"Ask about heat first: a shaped blister after heat is a burn.",src:"Ch 21 S59
 o:[["Elbows, knees, scalp and lower back",1,"<b class=std>Std</b> Plaque psoriasis, the most common type (S66), favors the elbows, knees, scalp and lower back."],["Antecubital and popliteal fossae",0,"Flexural creases are the classic sites of atopic dermatitis (S60)."],["Earlobes and the tops of the feet",0,"These match contact dermatitis from nickel or shoes (S59)."],["A band along one side of the chest",0,"A unilateral band describes herpes zoster (S83)."]],
 st:"Psoriasis: outside of the joints; atopic eczema: inside of the joints.",src:"Ch 21 S59–60, S66, S83"},
 
-{id:'mk21-15',tp:'b42',fmt:'mc',stem:`<p>Mr. Ferraro's family asks why his full-thickness burn needs a skin graft when his partial-thickness burns will heal on their own.</p><p>Which explanation is accurate?</p>`,
+{id:'mk21-15',fx:'why full thickness needs grafting: dermal appendages that regenerate skin are destroyed',tp:'b42',fmt:'mc',stem:`<p>Mr. Ferraro's family asks why his full-thickness burn needs a skin graft when his partial-thickness burns will heal on their own.</p><p>Which explanation is accurate?</p>`,
 o:[["The structures that regrow skin were destroyed",1,"<b class=std>Std</b> Full thickness destroys the dermis and its appendages (hair follicles, glands) that re-epithelialize partial burns, so grafting is needed."],["Full-thickness burns are always infected",0,"Not the reason."],["Grafts reduce pain in full-thickness burns",0,"These burns are painless."],["Grafts are only cosmetic",0,"They're needed for closure."]],
 st:"Healing needs the dermis.",src:"Ch 21 S104–117 (Std)"},
 
-{id:'mk21-16',tp:'b43',fmt:'sata',stem:`<p>The nurse is caring for Ms. Navarro-Price, 40, with a 35% TBSA burn on day 3.</p><p>Which tasks can be delegated to assistive personnel? <b>Select all that apply.</b></p>`,
+{id:'mk21-16',fx:'delegation to AP on burn day 3: empty and record urine output, calorie counts, meal setup',tp:'b43',fmt:'sata',stem:`<p>The nurse is caring for Ms. Navarro-Price, 40, with a 35% TBSA burn on day 3.</p><p>Which tasks can be delegated to assistive personnel? <b>Select all that apply.</b></p>`,
 o:[["Empty and record the hourly urine output",1,"Measurement and recording are within AP scope; the RN interprets."],["Record calorie counts for each meal and snack",1,"Data collection for her high-calorie plan."],["Help her with meal setup and snacks",1,"Within AP scope."],["Titrate IV fluids to urine output",0,"RN decision."],["Assess wounds for signs of infection",0,"Assessment stays with the RN."],["Give IV opioid before a dressing change",0,"IV medication administration is RN scope."]],
 st:"Measure and assist = AP; assess, titrate and medicate = RN.",src:"Ch 21 S154–157 (delegation Std)"},
 
@@ -7247,11 +7247,11 @@ st:"Measure and assist = AP; assess, titrate and medicate = RN.",src:"Ch 21 S154
 o:[["“It hurts even when air from the vent blows on it.”",1,"Superficial partial burns are very painful (S111); <b class=std>Std</b> exposed, intact nerve endings make even air movement hurt."],["“I can't feel anything when you touch the middle.”",0,"Loss of sensation suggests full thickness (S114)."],["“It only aches a little, like an old bruise.”",0,"Dull, milder pain fits deep partial thickness (S114)."],["“The skin feels dry and stiff, like leather.”",0,"Dry, leathery skin describes full-thickness eschar (S114)."]],
 st:"Blisters + intact nerves = maximum pain.",src:"Ch 21 S111, S114"},
 
-{id:'mk21-18',tp:'b45',fmt:'mc',stem:`<p>Mr. Kowalczyk, 50, is on day 4 after a 55% TBSA burn. His NG aspirate is now coffee-ground and his hemoglobin dropped from 12.8 to 10.9 g/dL (14 to 18 g/dL).</p><p>Which complication does the nurse suspect?</p>`,
+{id:'mk21-18',fx:'coffee-ground NG aspirate and Hgb drop on burn day 4 = stress-related GI ulceration (Curling ulcer)',tp:'b45',fmt:'mc',stem:`<p>Mr. Kowalczyk, 50, is on day 4 after a 55% TBSA burn. His NG aspirate is now coffee-ground and his hemoglobin dropped from 12.8 to 10.9 g/dL (14 to 18 g/dL).</p><p>Which complication does the nurse suspect?</p>`,
 o:[["Stress-related GI ulceration",1,"GI ulcers are a listed complication of burns over 30% TBSA; H2 blockers/PPIs and early enteral feeding are used to prevent them."],["Expected hemodilution from fluid remobilization",0,"Doesn't explain coffee-ground aspirate."],["Paralytic ileus",0,"Causes absent bowel sounds and distention, not blood."],["Hypermetabolic weight loss",0,"Doesn't cause GI bleeding."]],
 st:"Big burn + GI blood = stress ulcer.",src:"Ch 21 S121"},
 
-{id:'mk21-19',tp:'b46',fmt:'cloze',stem:`<p>The nurse is teaching Mr. Haverford, 61, the ABCDEs of melanoma.</p>`,
+{id:'mk21-19',fx:'melanoma ABCDE: D = diameter over 6 mm, E = evolving',tp:'b46',fmt:'cloze',stem:`<p>The nurse is teaching Mr. Haverford, 61, the ABCDEs of melanoma.</p>`,
 s:'"D" means a diameter larger than {0}, and "E" means {1}.',
 b:[[["6 mm",1,"<b class=std>Std</b> Diameter over 6 mm."],["2 mm",0,"Too small."],["12 mm",0,"Too large a threshold."]],
 [["the lesion is evolving or changing",1,"Evolving: changes in size, shape or color; sudden change, itching or bleeding is suspicious."],["the lesion is elevated",0,"Not the ABCDE letter."],["the edges are even",0,"Even borders are reassuring."]]],
@@ -14302,10 +14302,16 @@ function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0,hin
       simStepDone((lv==='guided'?tries<=2:tries===1&&!hints)?1:0,1)}
     else{btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
 
-/* sort: tap an item, then tap a bucket */
+/* Keyboard focus survives re-render (12/5): paint() rebuilds the list, so the focused element is lost.
+   simRefocus restores focus to the moved item (by selector), else to the same control id, without scrolling. */
+function simRefocus(b,had,sel,id){if(!had)return;const el=(sel&&b.querySelector(sel))||(id&&b.querySelector('#'+id));if(el&&!el.disabled)el.focus({preventScroll:true})}
+const simKeyDir=k=>k==='ArrowRight'||k==='ArrowDown'?1:k==='ArrowLeft'||k==='ArrowUp'?-1:0;
+
+/* sort: tap an item, then tap a bucket. Keyboard: Space/Enter selects; Arrow keys move an item between tray and boxes. */
 function simSort(s,b){const lv=simLevel();const st={sel:null,where:{},checked:false,first:null,locked:new Set(),hinted:new Set(),note:''};const ord=shuffle(s.items.map((x,i)=>i));
   if(lv==='guided'&&SIMS.i===0&&ord.length>1){const i=ord[0];st.where[i]=s.items[i][1];st.locked.add(i);st.note=`<div class="sim-v hint"><b>Started for you:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`}
-  const paint=()=>{const chip=i=>{const w=st.where[i];const cls=st.checked&&w!=null?(s.items[i][1]===w?' ok':' no'):'';
+  const paint=(mv)=>{const ae=document.activeElement,had=b.contains(ae),fi=mv!=null?mv:(had&&ae.classList.contains('sim-chip')?+ae.dataset.i:null),fid=had?ae.id:'';
+    const chip=i=>{const w=st.where[i];const cls=st.checked&&w!=null?(s.items[i][1]===w?' ok':' no'):'';
       return `<button class="sim-chip${st.sel===i?' sel':''}${cls}${st.locked.has(i)?' lock':''}" data-i=${i} aria-pressed=${st.sel===i}>${s.items[i][0]}</button>`};
     const tray=ord.filter(i=>st.where[i]==null);
     b.innerHTML=`<div class=sim-tray>${tray.length?tray.map(chip).join(''):'<span class=small>All items placed.</span>'}</div>
@@ -14313,9 +14319,12 @@ function simSort(s,b){const lv=simLevel();const st={sel:null,where:{},checked:fa
     <div class=sim-buckets style="--n:${Math.min(s.buckets.length,3)}">${s.buckets.map((bk,bi)=>`<div class=sim-bucket data-b=${bi} role=button tabindex=0><div class=sim-bh>${bk}</div><div class=sim-bin>${ord.filter(i=>st.where[i]===bi).map(chip).join('')}</div></div>`).join('')}</div>
     <div class=sim-act><button class="btn primary" id=simchk ${tray.length?'disabled':''}>Check</button>${st.checked&&ord.some(i=>s.items[i][1]!==st.where[i])?'<button class=btn id=simfix>Move the wrong ones back</button>':''}${lv!=='challenge'&&ord.some(i=>s.items[i][1]!==st.where[i])?`<button class=btn id=simhint type=button>Hint: place one for me${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
     b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;const z=c.closest('.sim-bucket');if(st.locked.has(i))return;
-      if(z&&st.sel!=null&&st.sel!==i){st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint();return}
-      if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint()});
-    b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint()};z.onclick=go;z.onkeydown=e=>{if(e.target===z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
+      if(z&&st.sel!=null&&st.sel!==i){const mv=st.sel;st.where[mv]=+z.dataset.b;st.sel=null;st.checked=false;paint(mv);return}
+      if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint(i)});
+    b.querySelectorAll('.sim-chip').forEach(c=>c.onkeydown=e=>{const d=simKeyDir(e.key);if(!d)return;const i=+c.dataset.i;e.preventDefault();
+      if(st.locked.has(i)||(st.checked&&s.items[i][1]===st.where[i]))return;const w=st.where[i]==null?-1:st.where[i];const nw=Math.max(-1,Math.min(s.buckets.length-1,w+d));if(nw===w)return;
+      if(nw<0)delete st.where[i];else st.where[i]=nw;st.sel=null;st.checked=false;paint(i)});
+    b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;const mv=st.sel;st.where[mv]=+z.dataset.b;st.sel=null;st.checked=false;paint(mv)};z.onclick=go;z.onkeydown=e=>{if(e.target===z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
     const hb=$('#simhint');if(hb)hb.onclick=()=>{const miss=ord.filter(i=>s.items[i][1]!==st.where[i]);if(!miss.length)return;const i=miss[Math.floor(Math.random()*miss.length)];
       st.where[i]=s.items[i][1];st.locked.add(i);st.hinted.add(i);st.sel=null;st.checked=false;paint();$('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`};
     if(st.note&&!st.checked&&!$('#simfb').innerHTML)$('#simfb').innerHTML=st.note;
@@ -14324,20 +14333,23 @@ function simSort(s,b){const lv=simLevel();const st={sel:null,where:{},checked:fa
       if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,ord.length,true)}else if(st.first==null){st.first=credit;simStepDone(credit,ord.length)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===ord.length?'ok':'no'}"><b>${right} of ${ord.length} placed correctly${right===ord.length&&right>credit?' now':''}.</b>${right<ord.length?' Wrong items are marked red; read why below, then move them back and retry.':''}</div>
       <div class=sim-rats>${s.items.map((it,i)=>{const ok=it[1]===st.where[i];return `<div class="sim-rat ${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span><div><b>${it[0]}</b> → ${s.buckets[it[1]]}. ${it[2]}</div></div>`}).join('')}</div>`;paint()};
-    const fx=$('#simfix');if(fx)fx.onclick=()=>{ord.forEach(i=>{if(s.items[i][1]!==st.where[i])delete st.where[i]});st.checked=false;paint()}};
+    const fx=$('#simfix');if(fx)fx.onclick=()=>{ord.forEach(i=>{if(s.items[i][1]!==st.where[i])delete st.where[i]});st.checked=false;paint()};
+    simRefocus(b,had,fi!=null?`.sim-chip[data-i="${fi}"]`:'',fid);if(had&&!b.contains(document.activeElement)){const f=b.querySelector('.sim-tray .sim-chip,#simchk:not([disabled])');if(f)f.focus({preventScroll:true})}};
   paint()}
 
-/* order: tap items to build the sequence */
+/* order: tap items to build the sequence. Keyboard: Space/Enter places/removes; Arrow keys move a placed item up/down the sequence. */
 function simOrder(s,b){const lv=simLevel();const n=s.items.length;let ord=shuffle(s.items.map((x,i)=>i));if(n>1&&ord.every((x,i)=>x===i))ord=ord.slice(1).concat(ord[0]);
   const st={seq:[],checked:false,first:null,lock:0,hinted:new Set()};
   if(lv==='guided'&&SIMS.i===0&&n>1){st.seq=[0];st.lock=1}
-  const paint=()=>{const pool=ord.filter(i=>!st.seq.includes(i));
+  const paint=(mv)=>{const ae=document.activeElement,had=b.contains(ae),fi=mv!=null?mv:(had&&ae.classList.contains('sim-chip')?+(ae.dataset.it||ae.dataset.i):null),fid=had?ae.id:'';const pool=ord.filter(i=>!st.seq.includes(i));
     b.innerHTML=`<div class=sim-seq>${Array.from({length:n},(_,k)=>{const i=st.seq[k];const cls=st.checked&&i!=null?(i===k?' ok':' no'):'';
-      return `<div class="sim-slot${i!=null?' full':''}${cls}"><span class=sim-num>${k+1}</span>${i!=null?`<button class="sim-chip${k<st.lock?' lock':''}" data-q=${k}>${s.items[i][0]}</button>`:'<span class=small>tap an item below</span>'}</div>`}).join('')}</div>
+      return `<div class="sim-slot${i!=null?' full':''}${cls}"><span class=sim-num>${k+1}</span>${i!=null?`<button class="sim-chip${k<st.lock?' lock':''}" data-q=${k} data-it=${i}>${s.items[i][0]}</button>`:'<span class=small>tap an item below</span>'}</div>`}).join('')}</div>
     <div class=sim-tray>${pool.map(i=>`<button class=sim-chip data-i=${i}>${s.items[i][0]}</button>`).join('')||'<span class=small>All items placed.</span>'}</div>
     <div class=sim-act><button class="btn primary" id=simchk ${pool.length?'disabled':''}>Check order</button>${st.checked&&st.seq.some((i,k)=>i!==k)?'<button class=btn id=simfix>Clear wrong positions</button>':''}${st.seq.length>st.lock&&!st.checked?'<button class=btn id=simclr>Clear</button>':''}${lv!=='challenge'&&st.seq.length<n?`<button class=btn id=simhint type=button>Hint: place the next one${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
-    b.querySelectorAll('.sim-tray .sim-chip').forEach(c=>c.onclick=()=>{st.seq.push(+c.dataset.i);st.checked=false;paint()});
-    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>c.onclick=()=>{const k=+c.dataset.q;if(k<st.lock)return;if(st.checked&&st.seq[k]===k)return;st.seq.splice(k,1);st.checked=false;paint()});
+    b.querySelectorAll('.sim-tray .sim-chip').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;st.seq.push(i);st.checked=false;paint(i)});
+    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>{c.onclick=()=>{const k=+c.dataset.q;if(k<st.lock)return;if(st.checked&&st.seq[k]===k)return;const i=st.seq[k];st.seq.splice(k,1);st.checked=false;paint(i)};
+      c.onkeydown=e=>{const d=simKeyDir(e.key);if(!d)return;e.preventDefault();const k=+c.dataset.q,j=k+d;if(k<st.lock||j<st.lock||j>=st.seq.length||(st.checked&&(st.seq[k]===k||st.seq[j]===j)))return;
+        const i=st.seq[k];st.seq[k]=st.seq[j];st.seq[j]=i;st.checked=false;paint(i)}});
     const cl=$('#simclr');if(cl)cl.onclick=()=>{st.seq=st.seq.slice(0,st.lock);paint()};
     const hb=$('#simhint');if(hb)hb.onclick=()=>{let p=0;while(p<st.seq.length&&st.seq[p]===p)p++;st.seq=st.seq.slice(0,p);const nx=st.seq.length;if(nx>=n)return;st.seq.push(nx);st.lock=st.seq.length;st.hinted.add(nx);st.checked=false;paint();
       $('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> step ${nx+1} is <b>${s.items[nx][0]}</b>. ${s.items[nx][1]}</div>`};
@@ -14347,7 +14359,8 @@ function simOrder(s,b){const lv=simLevel();const n=s.items.length;let ord=shuffl
       if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,n,true)}else if(st.first==null){st.first=credit;simStepDone(credit,n)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===n?'ok':'no'}"><b>${right} of ${n} in the correct position.</b>${right<n?' Correct order and reasons below.':''}</div>
       <ol class=sim-rats>${s.items.map((it,k)=>`<li class="sim-rat ${st.seq[k]===k?'ok':'no'}"><div><b>${it[0]}</b> — ${it[1]}</div></li>`).join('')}</ol>`;paint()};
-    const fx=$('#simfix');if(fx)fx.onclick=()=>{let keep=[];for(let k=0;k<st.seq.length;k++){if(st.seq[k]===k)keep.push(k);else break}st.seq=keep;st.checked=false;paint()}};
+    const fx=$('#simfix');if(fx)fx.onclick=()=>{let keep=[];for(let k=0;k<st.seq.length;k++){if(st.seq[k]===k)keep.push(k);else break}st.seq=keep;st.checked=false;paint()};
+    simRefocus(b,had,fi!=null?`.sim-seq .sim-chip[data-it="${fi}"],.sim-tray .sim-chip[data-i="${fi}"]`:'',fid);if(had&&!b.contains(document.activeElement)){const f=b.querySelector('.sim-tray .sim-chip,#simchk:not([disabled])');if(f)f.focus({preventScroll:true})}};
   paint()}
 
 /* calc. Guided: 3 tries, a miss reveals the worked setup, any correct try earns credit.
