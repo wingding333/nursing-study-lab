@@ -19,19 +19,24 @@ async def step(pg,key,i,wrong,shots,n):
         await pg.evaluate("(()=>{const s=SIM.find(x=>x.id===SIMS.id).steps[SIMS.i];[...document.querySelectorAll('.sim-opt')].find(b=>s.options[+b.dataset.i][1]).click()})()")
     elif k=='sort':
         items=s['items']
-        order=list(range(len(items)))
-        for j in order:
-            tgt=(items[j][1]+1)%len(s['buckets']) if (wrong and j==0) else items[j][1]
+        # Guided level pre-places one random item as a locked chip on step 1; it cannot be moved, so the
+        # deliberate wrong placement must target the first item that is still in the tray (not item 0).
+        tray=await pg.evaluate("[...document.querySelectorAll('.sim-tray .sim-chip')].map(c=>+c.dataset.i)")
+        wj=min(tray) if tray else None
+        for j in tray:
+            tgt=(items[j][1]+1)%len(s['buckets']) if (wrong and j==wj) else items[j][1]
             await pg.click(f'.sim-chip[data-i="{j}"]');await pg.click(f'.sim-bucket[data-b="{tgt}"] .sim-bh')
         await pg.click('#simchk')
-        if wrong:
+        if wrong and wj is not None:
             if shots:await pg.screenshot(path=f'shots/sim2_sortwrong_{n}.png',full_page=True)
-            await pg.click('#simfix');await pg.click('.sim-chip[data-i="0"]');await pg.click(f'.sim-bucket[data-b="{items[0][1]}"] .sim-bh');await pg.click('#simchk')
+            await pg.click('#simfix');await pg.click(f'.sim-chip[data-i="{wj}"]');await pg.click(f'.sim-bucket[data-b="{items[wj][1]}"] .sim-bh');await pg.click('#simchk')
     elif k=='order':
-        if wrong:
-            await pg.click('.sim-tray .sim-chip[data-i="1"]')
-            for j in range(len(s['items'])):
-                if j!=1:await pg.click(f'.sim-tray .sim-chip[data-i="{j}"]')
+        # Guided level pre-places step 1 (locked) on the first step, so start the wrong sequence after the locked prefix.
+        lock=await pg.evaluate("document.querySelectorAll('.sim-seq .sim-chip').length")
+        if wrong and len(s['items'])-lock>=2:
+            await pg.click(f'.sim-tray .sim-chip[data-i="{lock+1}"]')
+            for j in range(lock,len(s['items'])):
+                if j!=lock+1:await pg.click(f'.sim-tray .sim-chip[data-i="{j}"]')
             await pg.click('#simchk');await pg.click('#simfix')
         while await pg.query_selector('.sim-tray .sim-chip'):
             filled=await pg.evaluate("document.querySelectorAll('.sim-seq .sim-chip').length")

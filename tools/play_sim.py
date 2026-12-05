@@ -81,6 +81,7 @@ async def main():
             await pg.evaluate("setFilter('all')")
             print(n,'modules',len(keys),'done',done,'kinds',sorted(seen),'bad',bad,'errors',errs);await pg.close()
         await levels(b)
+        await focuscheck(b)
         await b.close()
     print('LEVEL FAILS',LFAILS)
     sys.exit(1 if LFAILS else 0)
@@ -171,5 +172,46 @@ async def levels(b):
                 lck(c and c[0]==want,f'{n} {lv} calc wrong-then-right credit {c} want {want}')
             lck(not await pg.evaluate(OVF),f'{n} {lv} overflow in module')
             lck(not errs,f'{n} {lv} errors {errs[:2]}');await pg.close()
+AE="(()=>{const a=document.activeElement;return a&&a!==document.body?{tag:a.tagName,id:a.id,i:a.dataset.i??null,q:a.dataset.q??null,b:(a.closest('.sim-bucket')||{dataset:{}}).dataset.b??null,tray:!!a.closest('.sim-tray'),seq:!!a.closest('.sim-seq'),sel:a.classList.contains('sel'),txt:a.textContent}:null})()"
+async def focuscheck(b):
+    """Keyboard focus survives sort/order re-renders (Space/Enter select+place, arrow keys move); both sizes."""
+    for w,h,sch,n in [(1512,860,'light','desk'),(390,844,'dark','phone')]:
+        pg=await b.new_page(viewport={'width':w,'height':h},color_scheme=sch);errs=[]
+        await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:simLevel','\\"challenge\\"')")
+        pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
+        await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
+        # SORT
+        key,i=await pg.evaluate(FIND,'sort');await at_step(pg,key,i)
+        nb=await pg.evaluate("SIM.find(x=>x.id===SIMS.id).steps[SIMS.i].buckets.length")
+        j=await pg.evaluate("(()=>{const c=document.querySelector('.sim-tray .sim-chip');c.focus();return +c.dataset.i})()")
+        await pg.keyboard.press('Space');a=await pg.evaluate(AE)
+        lck(a and a['i']==str(j) and a['sel'],f'{n} sort: focus lost after Space select {a}')
+        await pg.evaluate("document.querySelector('.sim-bucket[data-b=\"0\"]').focus()");await pg.keyboard.press('Enter');a=await pg.evaluate(AE)
+        lck(a and a['i']==str(j) and a['b']=='0',f'{n} sort: focus not on placed item after Enter {a}')
+        if nb>1:
+            await pg.keyboard.press('ArrowRight');a=await pg.evaluate(AE)
+            lck(a and a['i']==str(j) and a['b']=='1',f'{n} sort: ArrowRight did not move+keep focus {a}')
+            await pg.keyboard.press('ArrowLeft');a=await pg.evaluate(AE)
+            lck(a and a['i']==str(j) and a['b']=='0',f'{n} sort: ArrowLeft did not move+keep focus {a}')
+        # ORDER
+        key,i=await pg.evaluate(FIND,'order');await at_step(pg,key,i)
+        ni=await pg.evaluate("SIM.find(x=>x.id===SIMS.id).steps[SIMS.i].items.length")
+        await pg.evaluate("document.querySelector('.sim-tray .sim-chip').focus()")
+        for k in range(ni):
+            await pg.keyboard.press('Enter');a=await pg.evaluate(AE)
+            want_tray=k<ni-1
+            lck(a and (a['tray'] if want_tray else (a['seq'] or a['id']=='simchk')),f'{n} order: focus lost after placing {k+1}/{ni} {a}')
+            if not a:break
+        await pg.evaluate("document.querySelector('.sim-seq .sim-chip[data-q=\"1\"]').focus()")
+        t1=(await pg.evaluate(AE))['txt']
+        await pg.keyboard.press('ArrowUp');a=await pg.evaluate(AE)
+        lck(a and a['q']=='0' and a['txt']==t1,f'{n} order: ArrowUp did not move+keep focus {a}')
+        await pg.keyboard.press('ArrowDown');a=await pg.evaluate(AE)
+        lck(a and a['q']=='1' and a['txt']==t1,f'{n} order: ArrowDown did not move+keep focus {a}')
+        await pg.evaluate("document.querySelector('.sim-seq .sim-chip[data-q=\"1\"]').click()");a=await pg.evaluate(AE)
+        lck(a and a['tray'] and a['txt']==t1,f'{n} order: focus not on item returned to tray {a}')
+        lck(not errs,f'{n} focus errors {errs[:2]}')
+        print(n,'focuscheck done');await pg.close()
 asyncio.run(main())
 
