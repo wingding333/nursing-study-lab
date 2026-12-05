@@ -9,13 +9,13 @@ o:[["“His level is below the mild range and can reflect his smoking.”",1,"Mi
 ["“At 7% he needs hyperbaric oxygen to prevent brain injury.”",0,"Hyperbaric O₂ is considered for severe poisoning <b class=std>Std</b>, not an asymptomatic 7%."]],
 st:"Read COHb against the severity bands and the client's smoking history.",src:"Ch 21 S136–137 (Std)"},
 
-{id:'qb21-29',tp:'b37',fmt:'mx',
+{id:'qb21-29',fx:'COHb severity bands: 15% mild, 32% moderate, 52% severe, 70% fatal range',tp:'b37',fmt:'mx',
 stem:`<p>A nurse is reviewing carboxyhemoglobin (COHb) levels for four fire victims.</p><p>For each level, specify the severity.</p>`,
 cols:['Mild','Moderate','Severe','Fatal'],rowHead:'COHb',
 rows:[["15%",0,"11–20% = mild: headache, ↓cerebral function, ↓visual acuity, slight breathlessness."],["32%",1,"21–40% = moderate: confusion, tinnitus, vertigo, ↓BP, irregular HR, ST depression."],["52%",2,"41–60% = severe: coma, convulsions, cardiopulmonary instability."],["70%",3,"61–80% = fatal."]],
 st:"Remember 20-40-60-80 as the upper cut-offs.",src:"Ch 21 S136–138"},
 
-{id:'qb21-30',tp:'b37',fmt:'mc',
+{id:'qb21-30',fx:'burning polyurethane foam, initial tachycardia/tachypnea then bradycardia, bradypnea, confusion = cyanide poisoning',tp:'b37',fmt:'mc',
 stem:`<p>Ms. Petit, 47, was in a house fire where a polyurethane foam couch burned. On arrival she was tachycardic and tachypneic; now HR has fallen to 48/min and RR to 8/min. She is confused and flushed.</p><p>Which poisoning should the nurse suspect?</p>`,
 o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea and tachycardia followed by bradypnea and bradycardia are the slide's pattern."],
 ["Carbon monoxide only",0,"CO shares headache and confusion, but the fast-then-slow pattern after burning foam points to cyanide."],
@@ -24,7 +24,7 @@ o:[["Cyanide",1,"Burning polyurethane, wool or silk releases cyanide; tachypnea 
 st:"Material clue (foam, wool, silk) + fast-then-slow vitals = cyanide.",src:"Ch 21 S139"},
 
 /* ---------- #38 Fluid resuscitation ---------- */
-{id:'qb21-31',tp:'b38',fmt:'num',
+{id:'qb21-31',fx:'Parkland calculation: 4 mL x 88 kg x 40% TBSA = 14,080 mL in 24 hours',tp:'b38',fmt:'num',
 stem:`<p>Mr. Esposito weighs 88 kg and has partial- and full-thickness burns over 40% TBSA.</p><p>Using the Parkland formula, how many mL of fluid should he receive in the <b>first 24 hours</b>?</p>`,
 ans:14080,tol:0,unit:'mL',hint:'Enter a whole number.',
 steps:`<ol><li>Parkland: 4 mL × kg × %TBSA</li><li>4 × 88 = 352</li><li>352 × 40 = <b>14,080 mL</b> over 24 hours</li><li>Half (7,040 mL) in the first 8 hours post-burn; 7,040 mL over the next 16 hours</li></ol>`,
@@ -35,7 +35,7 @@ stem:`<p>Mr. Achterberg is 24 hours into burn fluid resuscitation. His first-day
 o:[["A shift toward colloid such as albumin plus D5W for evaporative losses",1,"After the first day the capillary leak slows, so plans typically add colloid (albumin) and D5W to replace ongoing evaporative loss instead of continuing large-volume crystalloid."],["Doubling the crystalloid infusion rate for another full 24 hours",0,"High-volume crystalloid is not simply continued once the capillary leak begins to close."],["Switching entirely to oral fluids immediately",0,"Oral intake advances as tolerated but does not replace IV resuscitation at 24 h in a major burn."],["Stopping all IV fluids once 24 hours have passed",0,"Fluids continue; the composition changes, it is not stopped."]],
 st:"Day one is crystalloid; the second 24 h add colloid and D5W.",src:"Ch 21 S147 (Std)"},
 
-{id:'qb21-33',tp:'b38',fmt:'mx',
+{id:'qb21-33',fx:'fluid-shift timing: hemoconcentration, edema, tachycardia in first 24 h; diuresis and hyponatremia at 48-72 h remobilization',tp:'b38',fmt:'mx',
 stem:`<p>A nurse is tracking fluid shifts in Mr. Abara, 36, who has a 45% TBSA burn.</p><p>For each finding, specify when it is most expected.</p>`,
 cols:['First 24 hours (capillary leak)','48–72 hours (fluid remobilization)'],rowHead:'Finding',
 rows:[["Rising hematocrit from hemoconcentration",0,"Plasma leaks into the interstitium, so blood concentrates."],["Large increase in urine output (diuresis)",1,"Edema fluid returns to the vessels and kidney flow rises."],["Generalized edema forming",0,"Third spacing during capillary leak."],["Serum sodium 129 mEq/L (136 to 145 mEq/L)",1,"Hyponatremia develops during remobilization."],["Tachycardia with low cardiac output",0,"Hypovolemia from the initial fluid shift."]],
@@ -61,13 +61,13 @@ steps:`<ol><li>Front of head and neck = 9 ÷ 2 = 4.5 <b class=std>Std</b></li><l
 st:"Front only = half the nine.",src:"Ch 21 S107–108 (Std)"},
 
 /* ---------- #40 Blistery rash ---------- */
-{id:'qb21-37',tp:'b40',fmt:'mx',
+{id:'qb21-37',fx:'blister look-alikes: dermatomal chest pain = zoster, lip vesicles = HSV, linear streaks = contact, fever then sloughing = SJS/TEN',tp:'b40',fmt:'mx',
 stem:`<p>Four people come to urgent care with blisters.</p><p>Match each description to the rash it fits best.</p>`,
 cols:['Herpes simplex','Herpes zoster','Contact dermatitis','SJS/TEN'],rowHead:'Presentation',
 rows:[["Burning pain on the left chest for 2 days, now a band of vesicles stopping at the midline",1,"Pain precedes a unilateral dermatomal eruption: zoster."],["Grouped vesicles on a red base at the lip corner, same place as last winter",0,"Grouped vesicles on an erythematous base recurring in the same spot: simplex."],["Linear streaks of vesicles on both forearms after clearing brush",2,"Plant allergy classically shows linear streaks: contact dermatitis."],["Fever, then widespread blistering with peeling skin and burning eyes 10 days after starting allopurinol",3,"Drug-triggered blistering with mucosal and eye involvement: SJS/TEN."]],
 st:"Pattern (band, cluster, streak, sheet) + history identify the blister.",src:"Ch 21 S59, S81, S83, S171–174"},
 
-{id:'qb21-38',tp:'b40',fmt:'mc',
+{id:'qb21-38',fx:'new lamotrigine + blistering rash, mouth sores, burning eyes = SJS: hold drug and notify first',tp:'b40',fmt:'mc',
 stem:`<p>Ms. Albrecht, 34, started lamotrigine 2 weeks ago. She now has a spreading blistering rash, painful mouth sores, and says, "My eyes feel like they're burning."</p><p>Which action should the nurse take <b>first</b>?</p>`,
 o:[["Hold the lamotrigine and notify the provider immediately",1,"Lamotrigine is a listed SJS/TEN trigger. The first nursing action is to STOP the suspected drug."],
 ["Apply a cool compress and recheck in 4 hours",0,"Delaying lets the reaction progress."],
@@ -109,13 +109,13 @@ o:[["Joint pain or morning stiffness in his fingers",1,"<b class=std>Std</b> Pso
 st:"Nails plus psoriasis: ask about the joints.",src:"Ch 21 S63–66 (Std)"},
 
 /* ---------- #42 Burn classifications ---------- */
-{id:'qb21-43',tp:'b42',fmt:'mx',
+{id:'qb21-43',fx:'burn depth from appearance: dry pink = superficial, moist blistered = superficial partial, less moist = deep partial, white leathery = full, black with bone = fourth degree',tp:'b42',fmt:'mx',
 stem:`<p>A burn nurse is assessing five burned areas.</p><p>For each description, specify the depth.</p>`,
 cols:['Superficial','Superficial partial','Deep partial','Full thickness','Fourth degree'],rowHead:'Description',
 rows:[["Dry, pink, painful, no blisters",0,"Superficial: dry pink-red, painful, no blisters."],["Moist, red, blanching, blistered and extremely painful",1,"Superficial partial: moist, red, blanching, blistering, much pain."],["Less moist, less blanching, rare blisters, soft dry eschar, some pain",2,"Deep partial thickness."],["White, leathery, painless with hard inelastic eschar",3,"Full thickness: any color, no pain, hard eschar."],["Black, with exposed tendon and bone",4,"Fourth degree: into muscle, tendon, bone."]],
 st:"Pain and blisters peak at superficial partial and disappear at full thickness.",src:"Ch 21 S111, S114, S116"},
 
-{id:'qb21-44',tp:'b42',fmt:'mc',
+{id:'qb21-44',fx:'white, leathery, insensate center of a scald = full thickness (nerve endings destroyed)',tp:'b42',fmt:'mc',
 stem:`<p>Ms. Duval, 50, has a scald burn on her thigh. The outer area is red, moist and blistered and she says it is excruciating. The center is white and leathery, and she does not feel the nurse touch it.</p><p>How should the nurse interpret the center?</p>`,
 o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness burns are painless because nerves are destroyed; a painful partial-thickness rim often surrounds them."],
 ["A superficial burn that is healing",0,"Superficial burns are pink, dry and painful."],
@@ -123,7 +123,7 @@ o:[["A full-thickness area where nerve endings are destroyed",1,"Full-thickness 
 ["Expected numbness from the scald cooling",0,"Loss of sensation signals depth, not cooling."]],
 st:"Painless in a painful burn = deepest area.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-45',tp:'b42',fmt:'cloze',
+{id:'qb21-45',fx:'healing time: superficial partial about 2 weeks; full thickness requires grafting',tp:'b42',fmt:'cloze',
 stem:`<p>A nurse is explaining burn healing to the family of Mr. Kerr, 58.</p>`,
 s:'A superficial partial-thickness burn usually heals in about {0}, while a full-thickness burn {1}.',
 b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."],["2 days",0,"Too short."],["6 months",0,"Far too long for superficial partial thickness."]],
@@ -131,12 +131,12 @@ b:[[["2 weeks",1,"About 2 weeks (figure: 10–21 days) by re-epithelialization."
 st:"Depth predicts healing route: regrowth versus graft.",src:"Ch 21 S105, S110–111, S114"},
 
 /* ---------- #43 Priority interventions: burns ---------- */
-{id:'qb21-46',tp:'b43',fmt:'sata',
+{id:'qb21-46',fx:'burn sepsis cues on day 6: rising fluid needs, new ileus, hyperglycemia, thrombocytopenia, leukopenia',tp:'b43',fmt:'sata',
 stem:`<p>Mr. Ansah, 44, is on day 6 after a 35% TBSA burn.</p><p>Which findings should the nurse recognize as possible signs of infection or sepsis? <b>Select all that apply.</b></p>`,
 o:[["Increasing IV fluid needs to keep urine output at goal",1,"Listed sepsis cue."],["New paralytic ileus",1,"GI dysfunction is listed."],["Glucose 236 mg/dL in a client without diabetes",1,"Hyperglycemia is listed."],["Platelets 88,000/mm³",1,"Thrombocytopenia is listed."],["WBC 3,200/mm³",1,"A WBC change above <b>or below</b> normal is listed."],["Metabolic acidosis on ABG",1,"Listed."],["Steady urine output with stable vital signs",0,"Stability doesn't suggest sepsis."]],
 st:"Burn sepsis cues are systemic: fluids, GI, glucose, platelets, WBC either way, acidosis.",src:"Ch 21 S146"},
 
-{id:'qb21-47',tp:'b43',fmt:'mc',
+{id:'qb21-47',fx:'Curling ulcer prophylaxis in a ventilated major burn: IV PPI plus early enteral feeding',tp:'b43',fmt:'mc',
 stem:`<p>Ms. Choi, 39, has a 42% TBSA burn and is mechanically ventilated. The nurse reviews new prescriptions.</p><p>Which prescription addresses a burn-specific GI risk?</p>`,
 o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with ventilation and over 30% TBSA; they're prevented with H2 blockers, PPIs and early enteral feeding."],
 ["Delay all feeding for 7 days to rest the gut",0,"Early enteral feeding is protective."],
@@ -144,7 +144,7 @@ o:[["Pantoprazole IV daily with early enteral feeding",1,"Ulcers are a risk with
 ["Daily stool softener only",0,"Doesn't address stress ulcers."]],
 st:"Burn over 30% TBSA = stress ulcer prophylaxis + early enteral feeds.",src:"Ch 21 S121, S148"},
 
-{id:'qb21-48',tp:'b43',fmt:'mc',
+{id:'qb21-48',fx:'acute-phase hypermetabolism with weight loss: high-calorie meals plus 2-3 snacks; PEG if intake stays low',tp:'b43',fmt:'mc',
 stem:`<p>Mr. Batista, 29, is in the acute phase after a 30% TBSA burn. He has lost 4 kg and eats about 40% of his meals.</p><p>Which plan best meets his nutritional needs?</p>`,
 o:[["High-calorie diet, 3 meals + 2–3 snacks; PEG if intake stays low",1,"High calorie, may need PEG, 3 meals with 2–3 snacks. Hypermetabolism raises calorie and O₂ needs."],
 ["Low-protein diet to protect his kidneys from overload",0,"Burn clients need high protein and calories."],
@@ -167,7 +167,7 @@ o:[["“It goes deep into the dermis, but some dermis is left.”",1,"Deep parti
 ["“It went through all of the skin into the fat.”",0,"Destruction of the entire skin into fat is full thickness (S114)."]],
 st:"Name the deepest layer reached; that names the depth.",src:"Ch 21 S111, S114"},
 
-{id:'qb21-51',tp:'b44',fmt:'mc',
+{id:'qb21-51',fx:'deep partial-thickness healing time: 2 to 6 weeks, sometimes grafted',tp:'b44',fmt:'mc',
 stem:`<p>Mr. Osei, 46, has a deep partial-thickness burn on his hand. He asks how long it will take to heal.</p><p>Which response is accurate?</p>`,
 o:[["\"Usually 2 to 6 weeks, and sometimes a skin graft is needed.\"",1,"Deep partial: 2–6 weeks; scar, contraction, limited re-epithelialization; may need grafting."],
 ["\"About 1 week; the top layer will peel.\"",0,"Superficial burns."],
@@ -183,7 +183,7 @@ a:[["Keep him NPO and insert an NG tube to low suction as prescribed",1,"<b clas
 m:[["Bowel sounds and abdominal girth",1,"These show whether motility is returning."],["NG drainage amount and character",1,"<b class=std>Std</b> Tracks decompression and fluid loss; coffee-ground drainage would point to a stress ulcer."],["Pain at the burn sites",0,"Important, but it does not track the ileus."],["Pupil size",0,"Not related to this problem."],["Skin turgor over burned areas",0,"Not valid on burned, edematous skin."]],
 st:"Day 1 to 3 major burn + silent belly = compensatory ileus: decompress and trend.",src:"Ch 21 S121, S124–125, S146 (Std)"},
 
-{id:'qb21-53',tp:'b45',fmt:'sata',
+{id:'qb21-53',fx:'expected emergent compensatory responses: tachycardia, cool pale extremities, hypoactive bowel, hyperglycemia, low concentrated urine',tp:'b45',fmt:'sata',
 stem:`<p>Ms. Patel, 40, is 18 hours after a 60% TBSA burn.</p><p>Which findings are expected compensatory responses in the first 2 to 3 days? <b>Select all that apply.</b></p>`,
 o:[["Increased heart rate",1,"Sympathetic stress response."],["Pale, cool extremities with slow capillary refill",1,"Vasoconstriction."],["Decreased bowel sounds",1,"Slowed GI motility."],["Elevated blood glucose",1,"Glycogen release from the liver."],["Decreased urine output with high specific gravity",1,"Fluid conservation."],["Bradycardia",0,"Compensation raises heart rate."],["Warm, flushed extremities",0,"Compensation vasoconstricts the skin."]],
 st:"Compensation = sympathetic: fast heart, cool skin, slow gut, high glucose, low urine.",src:"Ch 21 S124–125"},
@@ -205,7 +205,7 @@ o:[["Knowledge of skin indications and access to care",1,"S165 names these two a
 ["Skin color and the total number of moles",0,"Biological traits, not social determinants."]],
 st:"SDOH: does the person know what to look for, and can they reach care?",src:"Ch 21 S165"},
 
-{id:'qb21-56',tp:'b46',fmt:'mc',
+{id:'qb21-56',fx:'melanoma self-exam emphasis in dark skin: soles, palms (acral sites)',tp:'b46',fmt:'mc',
 stem:`<p>A nurse is teaching skin self-examination to Ms. Adeyemi, 50, who has dark skin.</p><p>Where should the nurse emphasize checking for melanoma?</p>`,
 o:[["Soles of the feet and palms of the hands",1,"In dark-skinned people, melanoma commonly appears on the soles and palms."],
 ["Only sun-exposed areas such as the face",0,"Melanoma can occur anywhere."],
