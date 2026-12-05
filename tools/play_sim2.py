@@ -1,4 +1,6 @@
-import asyncio,sys
+import asyncio,sys,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('shots',exist_ok=True)
+URL='file://'+os.path.join(ROOT,'dist/index.html')
 from playwright.async_api import async_playwright
 ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(o.length){o[0].click();if(o[2]&&!r.querySelector('.box:not(:empty)'))o[2].click();return}
@@ -14,21 +16,25 @@ async def step(pg,key,i,wrong,shots,n):
             await pg.evaluate("(()=>{const s=SIM.find(x=>x.id===SIMS.id).steps[SIMS.i];const b=[...document.querySelectorAll('.sim-opt')].find(b=>!s.options[+b.dataset.i][1]);b.click()})()")
         await pg.evaluate("(()=>{const s=SIM.find(x=>x.id===SIMS.id).steps[SIMS.i];[...document.querySelectorAll('.sim-opt')].find(b=>s.options[+b.dataset.i][1]).click()})()")
     elif k=='sort':
+        # Guided level (default here) pre-places and locks one item on a module's first step; never target a locked chip.
         items=s['items']
-        order=list(range(len(items)))
-        for j in order:
-            tgt=(items[j][1]+1)%len(s['buckets']) if (wrong and j==0) else items[j][1]
+        locked=set(await pg.evaluate("[...document.querySelectorAll('.sim-chip.lock')].map(c=>+c.dataset.i)"))
+        free=[j for j in range(len(items)) if j not in locked]
+        wj=free[0] if (wrong and free) else None
+        for j in free:
+            tgt=(items[j][1]+1)%len(s['buckets']) if j==wj else items[j][1]
             await pg.click(f'.sim-chip[data-i="{j}"]');await pg.click(f'.sim-bucket[data-b="{tgt}"] .sim-bh')
         await pg.click('#simchk')
-        if wrong:
+        if wj is not None:
             if shots:await pg.screenshot(path=f'shots/sim2_sortwrong_{n}.png',full_page=True)
-            await pg.click('#simfix');await pg.click('.sim-chip[data-i="0"]');await pg.click(f'.sim-bucket[data-b="{items[0][1]}"] .sim-bh');await pg.click('#simchk')
+            await pg.click('#simfix');await pg.click(f'.sim-chip[data-i="{wj}"]');await pg.click(f'.sim-bucket[data-b="{items[wj][1]}"] .sim-bh');await pg.click('#simchk')
     elif k=='order':
+        # Guided level locks slot 1 on a module's first step; build the wrong sequence from the tray only.
         if wrong:
-            await pg.click('.sim-tray .sim-chip[data-i="1"]')
-            for j in range(len(s['items'])):
-                if j!=1:await pg.click(f'.sim-tray .sim-chip[data-i="{j}"]')
-            await pg.click('#simchk');await pg.click('#simfix')
+            tray=await pg.evaluate("[...document.querySelectorAll('.sim-tray .sim-chip')].map(c=>+c.dataset.i).sort((a,b)=>a-b)")
+            if len(tray)>1:
+                for j in tray[1:]+tray[:1]:await pg.click(f'.sim-tray .sim-chip[data-i="{j}"]')
+                await pg.click('#simchk');await pg.click('#simfix')
         while await pg.query_selector('.sim-tray .sim-chip'):
             filled=await pg.evaluate("document.querySelectorAll('.sim-seq .sim-chip').length")
             await pg.click(f'.sim-tray .sim-chip[data-i="{filled}"]')
@@ -46,7 +52,7 @@ async def main():
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#sim');await pg.wait_for_timeout(400)
+            await pg.goto(URL+'#sim');await pg.wait_for_timeout(400)
             if await pg.evaluate(OVF):errs.append('overflow home')
             await pg.screenshot(path=f'shots/sim2_home_{n}.png',full_page=True)
             keys=await pg.evaluate("SIM.filter(m=>+m.tp.slice(1)>=14).map(m=>m.id.replace(/^sim-/,''))");bad=[];seen=set()
@@ -68,7 +74,7 @@ async def main():
                     await pg.click('#simnext button');await pg.wait_for_timeout(40)
                 if not await pg.query_selector('.sim-res'):bad.append((key,'no result'))
                 if mi==0:await pg.screenshot(path=f'shots/sim2_result_{n}.png',full_page=True)
-            await pg.goto('file:///home/claude/hub/dist/index.html#sim');await pg.wait_for_timeout(300)
+            await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'shots/sim2_home_done_{n}.png',full_page=True)
             done=await pg.evaluate("Object.keys(store.get('simdone',{})).length")
             for f in ['50','51','21']:
