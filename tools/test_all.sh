@@ -83,8 +83,13 @@ if [ $DO_PLAY = 1 ]; then
     skip playwright "python playwright not installed (pip install -r studio/requirements-dev.txt)"
   else
     mkdir -p "$REPO/shots"
-    for s in play_run_pacing play_nav playqb playngn playmock playintr play_sim; do
+    for s in play_run_pacing play_nav play_sim; do      # these exit 1 on failure
       run "$s" 600 python3 "tools/$s.py"
+    done
+    # these always exit 0 and only print results: fail on a non-empty `errors [..]` / `bad [..]` or a rationale leak
+    for s in playqb playngn playmock playintr; do
+      run "$s" 600 bash -c 'set -o pipefail; python3 "tools/$0.py" 2>&1 | tee /dev/stderr \
+        | grep -E "(errors|bad) \[[^]]|rationale-leaks [1-9]" && exit 1 || exit ${PIPESTATUS[0]}' "$s"
     done
     if [ $FULL = 1 ]; then
       if ensure_three; then run playrun 1800 python3 tools/playrun.py

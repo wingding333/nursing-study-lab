@@ -26,6 +26,19 @@ npm run validate                    # check all exams (CI-friendly)
 
 Numbers must be plain digits. The process exits at startup if the config is invalid or the content tree is unreadable, and drains requests on SIGTERM.
 
+## Repo-wide tests and CI
+
+`tools/test_all.sh` (from the repo root) runs everything and prints a PASS/FAIL table; exit code 1 on any failure:
+lab build + `check.js`, this server's `npm test`, studio `pytest` (starts its own Postgres 16 from
+`/usr/lib/postgresql/16/bin`; as root it needs a `pgtest` user), and the fast lab Playwright checks
+(`play_run_pacing`, `play_nav`, `playqb`, `playngn`, `playmock`, `playintr`, `play_sim`). `--full` adds the slow
+`playrun.py` and fetches `three@0.170.0` into `/tmp/threepack`. The script creates the `/home/claude/hub` symlink the
+Playwright scripts expect. Skip parts with `--no-lab`, `--no-server`, `--no-studio`, `--no-play`; logs go to
+`/tmp/test_all_logs/`.
+
+`.github/workflows/ci.yml` runs the same as separate jobs (`lab`, `server`, `studio`, `playwright`) on push to `main`
+and on pull requests; a manual run can turn the Playwright job off or add `--full`.
+
 ## Deploy
 
 ```bash
