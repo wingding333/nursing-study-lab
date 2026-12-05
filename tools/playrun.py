@@ -6,7 +6,8 @@ obstacle = -50 pts not a heart, end-run summary, Review these) at 1512x860 light
 and calm. Saves screenshots to shots/run3d_*.png and short clips to shots/run3d_<n>.webm/.mp4.
 Fails (exit 1) on any page error, console error, horizontal overflow, overlay outside the stage, stuck state, small lane text,
 or a broken heart/score rule. Run from repo root. Needs three@0.170.0 unpacked at THREE_LOCAL (npm pack three@0.170.0)."""
-import asyncio, sys, os, glob, subprocess
+import asyncio, sys, os, glob, subprocess, threading, functools
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.async_api import async_playwright
 
 THREE_LOCAL = '/tmp/threepack/package/build/three.module.js'
@@ -29,6 +30,19 @@ GEOM = """()=>{const st=document.querySelector('#runstage').getBoundingClientRec
  document.querySelectorAll('#runlanes:not([hidden]) .rl').forEach(b=>{if(parseFloat(getComputedStyle(b).fontSize)<12)bad.push('lane text <12px')});
  if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal overflow');return bad}"""
 FAILS = []
+
+# Serve the repo over http://127.0.0.1 instead of file://. Under file://, this headless Chrome intermittently gave a page a
+# stale or disconnected localStorage view across reloads/new pages (import-then-reload lost the set ~1 run in 3; a reload
+# could show only the keys from the first load while another page saw them all). Same steps over http: 0 of 8 failed.
+class _Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        if self.path.split('?')[0] == '/favicon.ico':   # browser auto-request (no icon under file://); a 404 is a console error
+            self.send_response(204); self.end_headers(); return
+        super().do_GET()
+_SRV = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(_Quiet, directory='/home/claude/hub'))
+threading.Thread(target=_SRV.serve_forever, daemon=True).start()
+BASE = f'http://127.0.0.1:{_SRV.server_address[1]}'
 THREE_DATA = open(THREE_LOCAL).read()
 
 def check(cond, msg):
@@ -40,6 +54,35 @@ async def guarded(flow, n):
         await flow()
     except Exception as e:
         check(False, f'{n} flow aborted: {str(e).splitlines()[0][:200]}')
+
+async def probe_storage(pg, expr, tries=5):
+    """Evaluate expr in fresh second pages of the same context (the server's /tools/ listing: same origin) until truthy."""
+    v = None
+    for _ in range(tries):
+        pr = await pg.context.new_page()
+        try:
+            await pr.goto(BASE + '/tools/', wait_until='domcontentloaded')
+            v = await pr.evaluate(expr)
+        finally:
+            await pr.close()
+        if v: break
+        await pg.wait_for_timeout(300)
+    return v
+
+async def reload_until(pg, n, expr, store_expr, tries=4):
+    """Harness guard, not an app check (backup; seen only under file://, which this script no longer uses). A reloaded
+    document sometimes came up with a STALE localStorage view: e.g. after goto -> reload -> import -> reload, the page
+    still listed only the keys from the very first load for 10+ s, while a second page of the same context (the browser-side
+    store) had every key and a second reload saw them all. So: reload; if the page does not see the value but the
+    browser-side store does, reload again. If the store itself lacks the value, the app did not persist it and we stop."""
+    for i in range(tries):
+        await pg.reload(wait_until='load')
+        await pg.wait_for_function("typeof runImpLoad==='function'&&!!document.querySelector('#runstage')", timeout=30000)
+        await pg.wait_for_timeout(600)
+        if await pg.evaluate(expr): return True
+        if not await probe_storage(pg, store_expr, 2): return False
+        print(f'{n}: reloaded page shows a stale localStorage view (attempt {i + 1}); reloading again')
+    return False
 
 async def route_cdn(pg):
     async def three(r):
@@ -121,7 +164,7 @@ async def boss(pg, tag, shot=None):
 
 async def full_flow(pg, n, touch):
     """Comprehensive flow in the 3D renderer (CDN routed)."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(BASE + '/dist/index.html#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','normal');store.set('runskin','teal');store.set('runparty',false);route()")
     check(await wait3d(pg), f'{n} 3D renderer never became ready')
     check(await pg.evaluate("!!document.querySelector('#runcv3d')"), f'{n} 3D canvas missing')
@@ -209,7 +252,7 @@ async def full_flow(pg, n, touch):
 
 async def fallback_flow(pg, n, touch):
     """WebGL stubbed out -> 3D import never fires -> 2.5D canvas fallback must carry the game."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(BASE + '/dist/index.html#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');route()"); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN3D_state==='failed'&&!run3dOn()"), f'{n} fallback: 3D should be unavailable')
     check(await pg.evaluate("!document.querySelector('#runcv3d')"), f'{n} fallback: 3D canvas should not exist')
@@ -228,7 +271,7 @@ HTMLCanvasElement.prototype.getContext=function(t,...a){if(typeof t==='string'&&
 
 async def extras_flow(pg, n):
     """Coin trails, question import (all formats, validation, escaping, removal) and phone Start placement."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(BASE + '/dist/index.html#run')
     await pg.evaluate("localStorage.removeItem('n316e4:runimport');store.set('runsrc','both');store.set('runtheme','hall');store.set('runspeed','chill');store.set('runimpopen',false);route()")
     await pg.wait_for_timeout(600)
     if n == 'phone':
@@ -272,12 +315,12 @@ async def extras_flow(pg, n):
     check('Imported 1' in await pg.inner_text('#runimpmsg'), f'{n} import message')
     await pg.locator('.run-imp').screenshot(path=f'shots/run3d_import_{n}.png')
     check(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{n} import panel overflow')
-    # the save is synchronous, but confirm it reached storage before reloading, and wait for the app to boot after
+    # the app saved synchronously; confirm another page of this context sees it (browser-side store) before reloading
     saved = await pg.evaluate("(localStorage.getItem('n316e4:runimport')||'').length")
     check(saved > 0, f'{n} import not written to storage before reload')
-    await pg.reload(wait_until='load')
-    await pg.wait_for_function("typeof runImpLoad==='function'&&!!document.querySelector('#runstage')", timeout=30000)
-    await pg.wait_for_timeout(600)
+    seen = await probe_storage(pg, "(localStorage.getItem('n316e4:runimport')||'').length")
+    check(seen == saved, f'{n} import never reached browser storage ({seen} of {saved} chars)')
+    await reload_until(pg, n, "runImpLoad().sets.length===1", "!!localStorage.getItem('n316e4:runimport')")
     got = await pg.evaluate("[runImpLoad().sets.length,(localStorage.getItem('n316e4:runimport')||'').length,location.href,document.title]")
     check(got[0] == 1, f'{n} import not persisted {got} (saved {saved} chars)')
     await pg.evaluate("store.set('runsrc','mine');route();runStart()"); await pg.wait_for_timeout(300)
@@ -300,7 +343,7 @@ async def extras_flow(pg, n):
 
 async def power_flow(pg, n):
     """Hint Beacon, Extra Shield, volume and fullscreen."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(BASE + '/dist/index.html#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runvol',1);route()"); await pg.wait_for_timeout(500)
     await pg.evaluate("runStart();RUN.noToken=true;RUN.noCoins=true")
     # collect both pickups by running through them
@@ -333,7 +376,7 @@ async def power_flow(pg, n):
 
 async def look_flow(pg, n):
     """Every character choice builds and renders in 3D without errors."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(BASE + '/dist/index.html#run')
     await pg.evaluate("store.set('runtheme','hall');route()"); check(await wait3d(pg), f'{n} look: 3D not ready')
     for i, (tone, hair, build) in enumerate([('deep', 'bun', 'broad'), ('tan', 'short', 'slim'), ('light', 'pony', 'std')]):
         await pg.evaluate(f"store.set('runlook',{{tone:'{tone}',hair:'{hair}',build:'{build}'}});route()"); await pg.wait_for_timeout(1500)
@@ -392,7 +435,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
-            await pg.goto('file:///home/claude/hub/dist/index.html#run')
+            await pg.goto(BASE + '/dist/index.html#run')
             if mode == 'calm':
                 await pg.evaluate("document.documentElement.classList.add('calm')")
             await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runparty',true);route()"); await pg.wait_for_timeout(400)
