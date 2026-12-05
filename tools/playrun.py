@@ -5,7 +5,8 @@ Plays every phase (read, keyboard/tap/swipe/click lanes, correct + wrong feedbac
 obstacle = -50 pts not a heart, end-run summary, Review these) at 1512x860 light and 390x844 dark, plus reduced-motion
 and calm. Saves screenshots to shots/run3d_*.png and short clips to shots/run3d_<n>.webm/.mp4.
 Fails (exit 1) on any page error, console error, horizontal overflow, overlay outside the stage, stuck state, small lane text,
-or a broken heart/score rule. Run from repo root. Needs three@0.170.0 unpacked at THREE_LOCAL (npm pack three@0.170.0)."""
+or a broken heart/score rule. Run from repo root. Needs three@0.170.0 unpacked at THREE_LOCAL (npm pack three@0.170.0).
+dist/ is served from /home/claude/hub/dist over a throwaway http://127.0.0.1 server (see PAGE). Filters: PLAYRUN_ONLY, PLAYRUN_FLOWS."""
 import asyncio, sys, os, glob, subprocess, threading, functools, http.server
 from playwright.async_api import async_playwright
 
@@ -34,7 +35,12 @@ FAILS = []
 # import-persistence check fail at random; over http the same flow lost 0 of 30. Override with PLAYRUN_PAGE.
 def _serve(root):
     class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a): pass
+        def do_GET(self):
+            if self.path.split('?')[0] == '/favicon.ico':  # the artifact host supplies the icon; file:// never asked
+                self.send_response(204); self.end_headers(); return
+            super().do_GET()
+        def log_message(self, fmt, *a):
+            if len(a) > 1 and str(a[1]) == '404': print('http 404', a[0])
     h = functools.partial(Quiet, directory=root)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
