@@ -4,9 +4,8 @@
 # Postgres stays on the free plan (expires 30 days after creation — see docs/OPERATIONS.md's Backup/
 # Restore sections; nothing here automates renewing it).
 #
-# Scheduled backup is NOT included here (Lia didn't ask for it this round) — it needs its own paid
-# Private Service (another ~$7/mo). The commented block at the bottom adds it with no other changes;
-# until then, run `python -m app.admin backup --out FILE` by hand on whatever cadence you choose.
+# Scheduled backup is NOT included here, and a separate backup service cannot read this disk (see the
+# note at the bottom). Run `python -m app.admin backup --out FILE` by hand on whatever cadence you choose.
 #
 # NOT deployed anywhere this was written (no Docker daemon, no Render account in that sandbox) —
 # `docker compose config`-style validation isn't available for Render's own format, so treat the first

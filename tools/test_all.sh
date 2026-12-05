@@ -12,6 +12,7 @@
 #   PG_BIN      Postgres 16 bin dir (default /usr/lib/postgresql/16/bin; studio/tests/conftest.py
 #               hardcodes this path, so the override only affects the availability check)
 #   PLAY_CHROME Chrome binary for play_nav.py/playqb.py (they hardcode /usr/bin/google-chrome)
+#   TEST_ALL_STRICT=1  treat "Postgres unavailable" skips as failures (set in CI)
 #
 # Playwright smoke notes: play_nav.py and playqb.py hardcode file:///home/claude/hub/dist/index.html
 # (and /home/claude/hub/shots/). If /home/claude/hub does not exist this script symlinks it to the repo.
@@ -26,7 +27,7 @@ while [ $# -gt 0 ]; do
     --fast) FAST=1 ;;
     --only) ONLY="${2:-}"; shift ;;
     --only=*) ONLY="${1#--only=}" ;;
-    -h|--help) sed -n 2,19p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,20p "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -37,8 +38,13 @@ want() { [ -z "$ONLY" ] || [ "$ONLY" = "$1" ]; }
 NAMES=(); RESULTS=(); TIMES=(); FAILED=0
 LOGDIR="$(mktemp -d "${TMPDIR:-/tmp}/test_all.XXXXXX")"
 
-record() { NAMES+=("$1"); RESULTS+=("$2"); TIMES+=("$3"); [ "$2" = FAIL ] && FAILED=1; return 0; }
+record() { NAMES+=("$1"); RESULTS+=("$2"); TIMES+=("$3"); case "$2" in FAIL*) FAILED=1 ;; esac; return 0; }
 skip() { echo "== SKIP $1: $2"; record "$1" "SKIP ($2)" "-"; }
+# env_skip: a skip caused by a missing environment piece; a failure under TEST_ALL_STRICT=1
+env_skip() {
+  if [ "${TEST_ALL_STRICT:-0}" = 1 ]; then echo "== FAIL $1: $2 (TEST_ALL_STRICT=1)"; record "$1" "FAIL ($2)" "-"
+  else skip "$1" "$2"; fi
+}
 
 # run NAME CMD...  — runs in a subshell, tees to a log, records PASS/FAIL with duration
 run() {
@@ -149,9 +155,9 @@ if want studio; then
   if [ $FAST -eq 1 ]; then
     skip "studio: pytest" "--fast"
   elif [ ! -x "$PG_BIN/initdb" ] || [ ! -x "$PG_BIN/pg_ctl" ]; then
-    skip "studio: pytest" "Postgres 16 not found at $PG_BIN (studio/tests/conftest.py needs initdb + pg_ctl there)"
+    env_skip "studio: pytest" "Postgres 16 not found at $PG_BIN (studio/tests/conftest.py needs initdb + pg_ctl there)"
   elif [ "$(id -u)" -eq 0 ] && ! id pgtest >/dev/null 2>&1 && ! useradd -M -r -s /usr/sbin/nologin pgtest; then
-    skip "studio: pytest" "running as root and could not create user pgtest (conftest runs initdb as pgtest)"
+    env_skip "studio: pytest" "running as root and could not create user pgtest (conftest runs initdb as pgtest)"
   else
     run "studio: pytest" studio_tests
   fi

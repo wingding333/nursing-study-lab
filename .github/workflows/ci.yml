@@ -1,0 +1,85 @@
+# Same checks as tools/test_all.sh, one job per component. Each job calls the script with --only.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    # build + dist drift check + check.js + Playwright smoke (play_nav.py, playqb.py, play_run_pacing.py).
+    # play_nav.py / playqb.py hardcode file:///home/claude/hub/dist/index.html and /usr/bin/google-chrome
+    # (preinstalled on GitHub's Ubuntu images); test_all.sh symlinks /home/claude/hub to the checkout.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Link /home/claude/hub to the checkout
+        run: |
+          sudo mkdir -p /home/claude
+          sudo ln -sfn "$GITHUB_WORKSPACE" /home/claude/hub
+      - run: tools/test_all.sh --only lab
+
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: tools/test_all.sh --only server
+
+  studio:
+    # studio/tests/conftest.py starts its own throwaway Postgres 16 from /usr/lib/postgresql/16/bin
+    # (initdb + pg_ctl on port 54329) instead of connecting to an existing server, so a `services:`
+    # postgres container would not be used. The job installs the Postgres 16 binaries instead.
+    # The runner user is non-root, so conftest runs initdb directly (no pgtest user needed).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TEST_ALL_STRICT: "1"   # missing Postgres fails the job instead of skipping
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            studio/requirements.txt
+            studio/requirements-dev.txt
+      - name: Install Postgres 16 binaries
+        run: |
+          if [ ! -x /usr/lib/postgresql/16/bin/initdb ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-16
+          fi
+          sudo systemctl stop postgresql || true
+      - name: Install studio requirements
+        run: |
+          python -m pip install -r studio/requirements.txt -r studio/requirements-dev.txt
+          python -m playwright install --with-deps chromium   # tests/test_ui.py
+      - run: tools/test_all.sh --only studio
+        env:
+          STUDIO_PY: python
