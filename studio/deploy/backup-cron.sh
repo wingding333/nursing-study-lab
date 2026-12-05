@@ -28,8 +28,13 @@ python -m app.admin verify-backup --file "$FILE" || { echo "verify-backup failed
 # bucket URL without a valid signature/credential will just fail the curl call, which is logged below,
 # not silently skipped).
 if [ -n "${BACKUP_DEST_URL:-}" ]; then
-  curl -fsS --retry 3 -T "$FILE" "${BACKUP_DEST_URL%/}/$(basename "$FILE")"
-  echo "uploaded to ${BACKUP_DEST_URL%/}/$(basename "$FILE")"
+  # a presigned URL (has a query string) names one object and is signed: use it unchanged
+  case "$BACKUP_DEST_URL" in
+    *\?*) DEST="$BACKUP_DEST_URL" ;;
+    *) DEST="${BACKUP_DEST_URL%/}/$(basename "$FILE")" ;;
+  esac
+  curl -fsS --retry 3 -T "$FILE" "$DEST"
+  echo "uploaded $(basename "$FILE")"
   rm -f "$FILE"   # nothing to keep locally once it's off-host and this host's disk may not persist anyway
 fi
 

@@ -2,15 +2,37 @@
 from __future__ import annotations
 
 import ipaddress
+import logging
 import os
 
 import uvicorn
+from sqlalchemy import text
+from sqlalchemy.engine import Engine
 
 from app.ai.model import LocalModel
 from app.api import create_app
-from app.config import load_settings
-from app.crypto.envelope_enc import KeyRing
-from app.db import make_engine
+from app.config import Settings, load_settings
+from app.crypto.envelope_enc import CryptoError, KeyRing
+from app.db import make_engine, tenant_tx
+from app.parsing import sandbox
+
+log = logging.getLogger("studio")
+
+
+def ensure_document_key(engine: Engine, settings: Settings, ring: KeyRing) -> None:
+    """Create the first document key on a fresh install, so the server can start before `admin init`
+    (on a managed host `init` can only run inside the already-running service). If anything encrypted
+    is on record and the key is gone, refuse: a new key would hide the loss."""
+    if (ring.dir / "current").exists():
+        return
+    with tenant_tx(engine, settings.tenant_id) as conn:
+        if conn.execute(text("SELECT to_regclass('imports')")).scalar() is None:
+            log.warning("database is not migrated yet; run `alembic upgrade head`")
+            return
+        if conn.execute(text("SELECT EXISTS (SELECT 1 FROM document_versions) OR "
+                             "EXISTS (SELECT 1 FROM imports WHERE status='quarantined')")).scalar():
+            raise CryptoError("document key missing but documents exist; restore the key directory")
+    ring.create_key()
 
 
 def main() -> None:
@@ -29,8 +51,14 @@ def main() -> None:
         raise SystemExit("refusing to listen beyond loopback without STUDIO_TLS_CERT and STUDIO_TLS_KEY "
                           "(or STUDIO_TRUST_PROXY_TLS=1 on a platform that terminates TLS for you)")
     ring = KeyRing(settings.kek_dir, "document")
-    ring.current_id()
-    app = create_app(settings, make_engine(settings.database_url_app), ring, LocalModel(settings.llama_url))
+    engine = make_engine(settings.database_url_app)
+    ensure_document_key(engine, settings, ring)
+    try:
+        sandbox.isolation_prefix(settings)
+    except sandbox.ParseError:
+        log.warning("parser isolation is unavailable on this host: uploads will stay quarantined")
+    model = LocalModel(settings.llama_url, allow_private=settings.llama_allow_private)
+    app = create_app(settings, engine, ring, model)
     # Render (and similar platforms) inject PORT and expect the container to bind to it; STUDIO_PORT
     # wins if set explicitly (e.g. the self-hosted Docker Compose path, which always sets it to 8443).
     port = int(os.environ.get("STUDIO_PORT") or os.environ.get("PORT", "8443"))

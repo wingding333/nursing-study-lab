@@ -20,10 +20,10 @@ export function parseOrigins(value = "") {
   });
 }
 
-function int(env, key, fallback) {
+function int(env, key, fallback, max = Number.MAX_SAFE_INTEGER) {
   if (env[key] === undefined || env[key] === "") return fallback;
   const n = Number(env[key]);
-  if (!Number.isInteger(n) || n < 0) throw new Error(`${key} must be a non-negative integer`);
+  if (!/^\d+$/.test(env[key]) || n > max) throw new Error(`${key} must be a whole number from 0 to ${max}`);
   return n;
 }
 
@@ -32,7 +32,7 @@ export function loadConfig(env = process.env) {
     throw new Error("SHUFFLE_SECRET must be at least 32 characters");
   return {
     host: env.HOST || "127.0.0.1",
-    port: int(env, "PORT", 8788),
+    port: int(env, "PORT", 8788, 65535),
     origins: parseOrigins(env.CLIENT_ORIGIN),
     tokensFile: tokensFile(env),
     dataDir: env.DATA_DIR || join(SERVER, "data"),

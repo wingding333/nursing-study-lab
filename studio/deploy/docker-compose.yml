@@ -75,6 +75,7 @@ services:
       STUDIO_KEK_DIR: /var/lib/studio/keys
       STUDIO_AUDIT_DIR: /var/lib/studio/audit-checkpoints
       STUDIO_LLAMA_URL: http://model:8080
+      STUDIO_LLAMA_ALLOW_PRIVATE: "1"   # `model` is a service name on the internal network
     volumes:
       - studio_data:/var/lib/studio
       - ${STUDIO_TLS_DIR:?set in .env, directory holding fullchain.pem and privkey.pem}:/etc/studio/tls:ro
@@ -92,8 +93,6 @@ services:
       dockerfile: deploy/Dockerfile
     restart: unless-stopped
     depends_on: [db]
-    user: root   # backup-loop.sh/backup-cron.sh need to write studio_backups; the app image's default
-                  # non-root `studio` user already owns /var/lib/studio, so this only affects this service
     entrypoint: ["/usr/local/bin/backup-loop.sh"]
     environment:
       STUDIO_DATABASE_URL_APP: postgresql+psycopg://studio_app:${APP_PASSWORD:?set in .env}@db:5432/studio

@@ -4,13 +4,12 @@ import { rateLimit } from "express-rate-limit";
 import { createStore, getPool, findItem } from "./lib/store.js";
 import { validateExam, MAX_ITEMS } from "./lib/validate.js";
 import { publicExam, publicPool, publicItem, viewOrders } from "./lib/publicView.js";
-import { normalise } from "./lib/items.js";
+import { normalise, ITEM_ID } from "./lib/items.js";
 import { grade, BadResponse } from "./lib/grade.js";
 import { verifyToken } from "./lib/auth.js";
 
 const EXAM_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const POOL_KEY = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
-const ITEM_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
 const fail = (res, status, error) => res.status(status).json({ error });
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -65,6 +64,7 @@ export function createApp(config, { log = (entry) => console.log(JSON.stringify(
     const m = /^Bearer ([A-Za-z0-9_-]{20,128})$/.exec(req.get("authorization") || "");
     const auth = m && (await verifyToken(config.tokensFile, m[1]));
     if (!auth) {
+      log({ event: "auth_failed", ip: req.ip, path: req.originalUrl.split("?")[0].slice(0, 200) });
       res.set("WWW-Authenticate", "Bearer");
       return fail(res, 401, "authentication required");
     }
@@ -80,7 +80,9 @@ export function createApp(config, { log = (entry) => console.log(JSON.stringify(
   const loadExam = wrap(async (req, res, next) => {
     const { examId } = req.params;
     req.exam = EXAM_ID.test(examId) ? await store.getExam(examId) : null;
-    if (!req.exam) return fail(res, 404, "exam not found");
+    // a file not yet listed in courses.json is a draft: owner only
+    if (!req.exam || (req.auth.role !== "owner" && !(await store.isPublished(examId))))
+      return fail(res, 404, "exam not found");
     next();
   });
   const scope = (req) => `${req.auth.id}|${req.params.examId}`;

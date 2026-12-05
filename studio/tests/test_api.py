@@ -188,3 +188,14 @@ def test_static_routes_ignore_client_input(site):
         assert b.get(path).content == plain
     for path in ("/../config.py", "/%2e%2e/config.py", "/config.py"):
         assert b.get(path).status_code == 404
+
+
+def test_anonymous_limit_holds_when_the_client_address_is_forged(site):
+    """Behind a proxy the client address comes from a header the client can influence."""
+    from fastapi.testclient import TestClient
+    codes = []
+    for i in range(130):
+        c = TestClient(site.app, base_url=site.settings.origin, client=(f"10.9.{i // 250}.{i % 250}", 1))
+        codes.append(c.post("/api/auth/register/begin", json={"code": "guess"},
+                            headers={"Origin": site.settings.origin}).status_code)
+    assert codes[0] == 401 and codes[-1] == 429

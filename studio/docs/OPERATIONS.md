@@ -15,9 +15,11 @@ session that wrote it. Treat the first `up` on real hardware as a trial run, not
    OUTPUT_DIR HOSTNAME` makes a self-signed cert — every device will need to be told to trust it
    manually, and passkeys are fussier about this than ordinary browsing (test sign-in from each device).
    For anything reachable from the open internet, use a real CA-issued cert instead (e.g. Let's
-   Encrypt/certbot against your actual domain).
+   Encrypt/certbot against your actual domain). The app runs as uid 10001, which must be able to read
+   the TLS key (for example `chown 10001 privkey.pem`).
 2. `./deploy/render-db-roles.sh deploy/.env` — fills `db_roles.sql`'s password placeholders; Postgres's
-   own init-script mechanism does not do variable substitution.
+   own init-script mechanism does not do variable substitution. Passwords may use only
+   `A-Z a-z 0-9 . _ ~ + = -`. Delete `db_roles.rendered.sql` after the database's first boot.
 3. `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build`
 4. `docker compose -f deploy/docker-compose.yml exec app alembic upgrade head`
 5. `docker compose -f deploy/docker-compose.yml exec app python -m app.admin init --owner NAME`
@@ -39,22 +41,37 @@ service, Starter, the isolated local-AI model server) + a free Postgres database
 per-second: ~$7/mo (`studio`) + ~$0.25-0.30/mo (1GB disk) + ~$7/mo (`studio-model`) ≈ $14.30/mo.
 - The disk means `STUDIO_KEK_DIR`/`STUDIO_AUDIT_DIR` (encryption + audit-signing keys) survive a
   restart — this was the point of paying instead of staying free.
-- `studio-model` means the local-AI "labs" question-generation feature works — `STUDIO_LLAMA_HOSTPORT`
-  is wired to it via `fromService`.
-- Content upload/import (the signed-envelope pipeline) isn't Render-specific — it works the same on any
-  deploy target, free or paid.
-- Scheduled backup is NOT included (not asked for this round) — it needs its own ~$7/mo Private
-  Service; the commented block at the bottom of `render.yaml` adds it with no other changes. Until
-  then, run `python -m app.admin backup --out FILE` by hand on your own cadence; see the Backup section
-  below either way.
-- Free Postgres still expires 30 days after creation — plan a restore (see Restore drill) before then;
-  nothing here renews it automatically.
-Connect the repo in the Render dashboard, point the Blueprint path at `studio/deploy/render.yaml` (it's
-not at the repo root, since this repo also holds the unrelated study-lab artifact), then set the
-`sync: false` env vars it lists (`STUDIO_TENANT_ID`, `MODEL_URL`) before the first deploy.
+- `studio-model` is a private service with no public URL. See "Not known to work" below before relying
+  on it.
+- Content upload/import uses the signed-envelope pipeline; see "Not known to work" for parsing.
+- There is no scheduled backup, and a separate backup service cannot be added: a Render disk is
+  readable only by its own service.
+- The free Postgres expires 30 days after creation, has no backups, and is deleted 14 days after that
+  unless upgraded. Upgrade it before storing anything you cannot lose.
 
-NOT deployed anywhere this was written — same caveat as the Docker Compose path above: treat the first
-real deploy as a trial run.
+First deploy:
+1. In the Render dashboard create a Blueprint from the repo, path `studio/deploy/render.yaml`.
+2. Enter `STUDIO_TENANT_ID` (`python3 -c "import uuid; print(uuid.uuid4())"`, keep a copy), `MODEL_URL`
+   (https link to a small `.gguf`) and `MODEL_SHA256` (may be left empty, which skips the check).
+3. The pre-deploy command creates the database role and tables. The server creates its first key.
+4. Open the `studio` service's Shell and run `python -m app.admin init --owner NAME`.
+5. Check the `studio` log for "parser isolation is unavailable".
+
+Backup by hand, from that Shell: `python -m app.admin backup --out /var/lib/studio/backup.bak`, then
+`verify-backup`, then copy the archive and `/var/lib/studio/keys/{document,backup}` off Render. Keep
+the keys apart from the archive. An archive left only on the same disk is not a backup.
+
+Not known to work (nothing has been deployed):
+- Parsing needs to create a network namespace. Container hosts often forbid this; uploads then stay
+  quarantined, with no retry command. Do not set `STUDIO_ALLOW_NO_NETNS` without accepting that a
+  hostile file's parser would have network access and could read the keys.
+- A Starter instance is small. A model may not fit in its memory, download before Render's port scan
+  gives up, or answer within the 120 s limit.
+- The parser's 1 GB address-space limit exceeds the instance's memory.
+- Whether the mounted disk is writable by the image's non-root user.
+- Render's documentation is inconsistent on whether `dockerfilePath`/`dockerContext` are relative to
+  `rootDir`. If the build cannot find the Dockerfile, prefix both with `studio/`.
+- The model image tag is not pinned, and `/app/llama-server` has not been checked in it.
 
 ## Setup — manual (no Docker)
 1. PostgreSQL 16: run `deploy/db_roles.sql` as superuser with real passwords.

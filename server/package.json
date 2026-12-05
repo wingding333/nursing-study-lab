@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=20" },
   "description": "Portable store-and-serve API for study-lab exam content. New exam = new data file.",
   "scripts": {
     "start": "node index.js",

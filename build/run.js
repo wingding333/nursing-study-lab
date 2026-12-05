@@ -16,6 +16,8 @@ const RUN_THEMES={
   city:{name:'Ambulance city run',ic:'🚑',player:'amb'}};
 let RUN=null,RUN_LAST=null;
 const RUN_BOSS=5,RUN_HEARTS=5;
+/* pacing, in game seconds (counted by the loop, so pause stops them): running after a correct answer, after Continue, and the heads-up before a ? question */
+const RUN_BREAK=4,RUN_BREAK_MISS=2.5,RUN_WARN=1.5;
 const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2}};
 const runRM=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ----- progression: unlockable nurse scrub skins (persist n316e4:runskin), chosen on the pre-run card ----- */
@@ -279,7 +281,7 @@ function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runPickLane(i){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){R.lane=i;runGo();return}if(R.phase==='approach'){R.lane=i;runLanesPaint()}}
 function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;
-  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS%2===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});
+  if(!R.review&&!R.noToken&&R.gN%RUN_BOSS===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});
   if(!R.review&&!R.noToken){const m=R.gN%RUN_BOSS,k=m===2&&R.hints<RUN_HINT_MAX?'hint':m===4&&!R.shield?'shield':null;if(k)R.objs.push({k,lane:Math.random()<.5?0:2,z:20})}R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
   $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runPaintOut();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
 /* size the answer dock to this gate's text so nothing is clipped and nothing covers the playfield */
@@ -350,13 +352,16 @@ function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane
     if(!runRM()&&!run3dOn()){burst(pc.x,pc.y-90,'#34D399',26,220);burst(pc.x,pc.y-90,'#FDE047',12,180)}runFx('ok');runFlash('ok');runAudio.sfx('correct');
     if(tier!==prevTier&&tier.mult>1){runToast(`🔥 ${tier.name} · ×${tier.mult}`,1000);runAudio.sfx('combo')}
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
-    setTimeout(()=>{if(runAlive(R)&&R.phase==='result'&&R.gate===g)runNextGate()},1150)}
+    if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK*1000)}
   else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){g.shielded=runLoseHeart(R);R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
     fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
-function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();runNextGate()}
+function runBossNext(R){return !R.review&&R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone}
+/* after Continue the run goes on for a short break; the loop opens the next question */
+function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();R.gate.t=RUN_BREAK-RUN_BREAK_MISS;$('#runflash').hidden=true;
+  if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK_MISS*1000)}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
 function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
@@ -365,7 +370,7 @@ function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&
 function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=true;return}R.raf=requestAnimationFrame(runLoop);
   const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;return}const rm=runRM();
   // hit-stop: briefly freeze forward travel after a wrong answer / obstacle for punch (off in reduced motion)
-  R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0;
+  R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0||R.phase==='tokwarn';
   const combo=runTier(R.streak).mult,ramp=(combo-1)*2.4;                       // gentle speed ramp with the combo
   let spd=R.phase==='approach'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
   if(frozen)spd*=.06;R.t+=dt;const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
@@ -378,10 +383,11 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
     runCoins(R,g,dz,pl);
     for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
-      if(o.k==='q'){o.hit=o.got=true;runRender(R);runToken();return}
+      if(o.k==='q'){o.hit=o.got=true;R.phase='tokwarn';R.warn=RUN_WARN;runToast('? Token question coming up',RUN_WARN*1000);runRender(R);return}
       if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
-  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz}
+  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runNextGate();return}}
+  else if(R.phase==='tokwarn'){R.warn-=dt;if(R.warn<=0){runToken();return}}
   runRender(R)}
 function runAnsOf(q){try{
   if(q.o){const c=q.o.filter(o=>o[1]);return{a:c.map(o=>runTxt(o[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}

@@ -30,17 +30,21 @@ const Intr=(()=>{
       <div class=call-ava><span class=rg></span><span class="rg r2"></span><span class=ava>${icon(it.kind)}</span></div>
       <div class=call-from>${esc(it.from)}</div><div class=call-unit>${esc(it.unit)}</div>${k[0]!==it.from?`<div class=call-kind>${k[0]}</div>`:''}
       <div class=call-body id=callbody><div class=call-btns><button class="cbtn ans" id=callans aria-label="Answer"><svg viewBox="0 0 24 24" width=26 height=26 fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></button></div><div class=call-hint>Answer</div></div></div>`;
+    const back=document.activeElement;
+    ov.close=()=>{ov.remove();open=false;if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true})};
+    ov.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();ov.close();return}if(e.key!=='Tab')return;const f=[...ov.querySelectorAll('button')];if(!f.length)return;const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
     document.body.appendChild(ov);const b=ov.querySelector('#callans');b.focus();
     b.onclick=()=>{const body=ov.querySelector('#callbody');ov.querySelector('.callcard').classList.add('live');
       body.innerHTML=`<div class=call-msg>“${esc(it.msg)}”</div><div class=call-q>What do you do?</div><div class=call-opts>${Object.keys(CH).map(c=>`<button class="copt" data-c=${c}>${CH[c]}</button>`).join('')}</div>`;
-      body.querySelectorAll('.copt').forEach(x=>x.onclick=()=>answer(it,x.dataset.c,ov))}}
+      body.querySelectorAll('.copt').forEach(x=>x.onclick=()=>answer(it,x.dataset.c,ov));body.querySelector('.copt').focus()}}
   function answer(it,c,ov){const ok=c===it.best;seen.add(it.id);store.set('intrSeen',[...seen]);ok?miss.delete(it.id):miss.add(it.id);store.set('intrMiss',[...miss]);
     const body=ov.querySelector('#callbody');
     body.innerHTML=`<div class="call-verdict ${ok?'ok':'no'}">${ok?'✓ Good call':'✗ Not the best call'}</div>
       <div class="call-wait ${it.urgent?'nw':'w'}">${it.urgent?'This one could not wait':'This one could wait'}</div>
       <div class=call-why><p><b>You chose “${CH[c]}”:</b> ${it.why[c]}</p>${ok?'':`<p><b>Best: “${CH[it.best]}”:</b> ${it.why[it.best]}</p>`}<p class=call-src>Source: ${esc(it.src)}</p></div>
       <button class="btn primary call-close" id=callclose>Back to work</button>`;
-    const cl=ov.querySelector('#callclose');cl.focus();cl.onclick=()=>{ov.remove();open=false}}
+    const cl=ov.querySelector('#callclose');cl.focus();cl.onclick=()=>ov.close()}
   function fire(){if(!active()||open)return;ring(pick())}
   function tick(){if(!active())return;count++;if(count>=next){count=0;next=gap();setTimeout(fire,900)}}
   function readTimer(){clearInterval(timer);timer=setInterval(()=>{const v=(location.hash.slice(1)||'home').split('-')[0];if(['guide','topic','full','compare'].includes(v)&&document.visibilityState==='visible')fire()},readMs())}

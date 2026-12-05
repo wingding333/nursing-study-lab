@@ -4,6 +4,8 @@
 // mapped onto it. Anything unrecognised returns null and is never served.
 
 const isText = (v) => typeof v === "string";
+export const ITEM_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+
 const options = (a) => Array.isArray(a) && a.length > 0 && a.every((o) => Array.isArray(o) && isText(o[0]));
 
 export function normalise(it) {

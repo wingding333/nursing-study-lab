@@ -13,19 +13,22 @@ FROM base AS runtime
 # curl: used by deploy/backup-cron.sh to upload a verified backup to BACKUP_DEST_URL on a platform
 # with no persistent disk (see deploy/render.yaml's `backup` service).
 RUN apt-get update && apt-get install -y --no-install-recommends libpq5 curl && rm -rf /var/lib/apt/lists/* \
-    && useradd -m -u 10001 -s /usr/sbin/nologin studio
+    && useradd -m -u 10001 -s /bin/sh studio && install -d -m 700 -o studio -g studio /home/studio/.ssh
 COPY --from=build /install /usr/local
 WORKDIR /app
 COPY app ./app
 COPY migrations ./migrations
 COPY alembic.ini ./alembic.ini
 COPY deploy/db_roles.sql ./deploy/db_roles.sql
+# used by the compose `backup` service
+COPY --chmod=755 deploy/backup-cron.sh deploy/backup-loop.sh /usr/local/bin/
 
-# Data/key/audit directories are bind-mounted volumes at runtime (see docker-compose.yml); this just
+# Data/key/audit directories are mounted volumes at runtime (see docker-compose.yml); this just
 # makes sure the directory exists with the right owner before the app tries to write into it.
-RUN mkdir -p /var/lib/studio/keys /var/lib/studio/audit-checkpoints /var/lib/studio/quarantine /var/lib/studio/blobs \
-    && chown -R studio:studio /var/lib/studio /app
+RUN mkdir -p /var/lib/studio/keys /var/lib/studio/audit-checkpoints /var/lib/studio/quarantine /var/lib/studio/blobs /var/lib/studio-backups \
+    && chown -R studio:studio /var/lib/studio /var/lib/studio-backups /app
 USER studio
 
 EXPOSE 8443
-ENTRYPOINT ["python", "-m", "app.serve"]
+# CMD only (no fixed entry command), so a pre-deploy command can replace it
+CMD ["python", "-m", "app.serve"]

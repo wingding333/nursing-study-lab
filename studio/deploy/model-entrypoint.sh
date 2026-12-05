@@ -10,6 +10,11 @@ set -eu
 mkdir -p /models
 if [ ! -f /models/model.gguf ]; then
   echo "fetching model from MODEL_URL..."
-  curl -fSL --retry 3 -o /models/model.gguf "$MODEL_URL"
+  # download beside the target so an interrupted transfer is never loaded as a model
+  curl -fSL --proto '=https' --proto-redir '=https' --retry 3 -o /models/model.part "$MODEL_URL"
+  if [ -n "${MODEL_SHA256:-}" ]; then
+    echo "$MODEL_SHA256  /models/model.part" | sha256sum -c - || { rm -f /models/model.part; exit 1; }
+  fi
+  mv /models/model.part /models/model.gguf
 fi
 exec /app/llama-server -m /models/model.gguf --host 0.0.0.0 --port "${PORT:-8080}"

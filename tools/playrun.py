@@ -100,7 +100,9 @@ async def run_gate(pg, how, right, tag=None, shots=None):
     if not right:
         check(await pg.evaluate("RUN.wait===true"), f'{tag} wrong answer did not wait for Continue')
         await pg.keyboard.press('Enter')
-    await pg.wait_for_timeout(1300 if right else 200)
+    for _ in range(600):
+        if await pg.evaluate("RUN.over||RUN.phase!=='result'"): break
+        await pg.wait_for_timeout(50)
 
 async def boss(pg, tag, shot=None):
     check(await pg.evaluate("RUN.phase==='boss'"), f'{tag} expected boss')
@@ -154,7 +156,7 @@ async def full_flow(pg, n, touch):
     check(await pg.evaluate(f"RUN.score<={sc0}"), f'{n} obstacle did not deduct points')
     await wait_phase(pg, 'result'); await pg.wait_for_timeout(200)
     if await pg.evaluate("RUN.wait"): await pg.keyboard.press('Enter')
-    await wait_phase(pg, 'read')
+    await wait_phase(pg, 'read', 40000)
     # ? token: collecting it pauses for a full question; no heart at stake; run resumes
     await pg.evaluate("RUN.sp=RUN_SPEEDS.chill")
     hb = await pg.evaluate("RUN.hearts")
@@ -295,7 +297,8 @@ async def power_flow(pg, n):
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_power_{n}.png'); await geom(pg, f'{n} power')
     await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
     check(await pg.evaluate("RUN.hearts===5&&RUN.shield===0&&RUN.missRF.length===1&&RUN.streak===0"), f'{n} shield rule')
-    await pg.evaluate("runContinue();RUN.lane=(RUN.gate.ok+1)%3;runGo();RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
+    await pg.evaluate("runContinue()"); await pg.wait_for_function("RUN.phase==='read'", timeout=60000)
+    await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;runGo();RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
     check(await pg.evaluate("RUN.hearts===4"), f'{n} unshielded wrong answer must cost a heart')
     await pg.evaluate("runContinue();runPause(true)")
     await pg.fill('#runvol2', '30')

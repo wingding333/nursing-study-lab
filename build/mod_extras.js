@@ -276,10 +276,10 @@ const XCUE=[
 
 /* ---------- Shared engine ---------- */
 const XMODES={
-  prio:{t:'Priorities',ic:'⇅',col:'#EA580C',d:'Tap 4 actions, findings or clients in priority order. ABCs, Maslow, acute over chronic, safety.',unit:'rounds'},
+  prio:{t:'Priorities',ic:'⇅',col:'#C2410C',d:'Tap 4 actions, findings or clients in priority order. ABCs, Maslow, acute over chronic, safety.',unit:'rounds'},
   cascade:{t:'Cascades',ic:'⛓',col:'#7C3AED',d:'Start from the IF. Tap the cards in order to build the THEN chain. One card is a decoy.',unit:'chains'},
   stops:{t:'Hard stops',ic:'✋',col:'#DC2626',d:'Swipe or tap: Safe to do, or a Hard stop you never do. Instant rationale.',unit:'cards'},
-  cue:{t:'Cue match',ic:'🎯',col:'#0891B2',d:'Tap a cue, then the condition it points to. Six pairs per round.',unit:'rounds'}};
+  cue:{t:'Cue match',ic:'🎯',col:'#0E7490',d:'Tap a cue, then the condition it points to. Six pairs per round.',unit:'rounds'}};
 let XS=null;
 const xBest=()=>store.get('xbest',{});
 function xPool(m){const src=m==='prio'?XPRIO:m==='cascade'?XCASC:m==='stops'?XSTOP.map(r=>({id:r[0],ch:r[1],tp:r[2],r})):XCUE;

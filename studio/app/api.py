@@ -219,6 +219,9 @@ def create_app(settings: Settings, engine: Engine, ring: KeyRing, model: LocalMo
 
     def anonymous(request: Request) -> None:
         same_origin(request)
+        # the global cap comes first: behind a proxy the address can be forged, and this also bounds
+        # how many per-address entries and login challenges anyone can create
+        limiter.check(("auth", "*"), 120)
         limiter.check(("auth", client(request)), 20)
 
     def user(request: Request) -> auth.Principal:

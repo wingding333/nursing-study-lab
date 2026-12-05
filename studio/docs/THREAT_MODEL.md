@@ -8,7 +8,7 @@ KEKs; audit log; backups.
 
 ## Trust boundaries and flows
 sender machine → (HTTPS, signed envelope + bearer credential) → API → encrypted quarantine → parser
-subprocess → PostgreSQL → local llama.cpp on loopback → human review → browser (passkey session).
+subprocess → PostgreSQL → local llama.cpp (loopback, or a private network when enabled: DECISIONS.md) → human review → browser (passkey session).
 
 | Threat | Mitigation in code | Residual risk |
 |---|---|---|
@@ -21,6 +21,8 @@ subprocess → PostgreSQL → local llama.cpp on loopback → human review → b
 | Disk theft | per-object AES-256-GCM for files and backups | database rows are plaintext: needs disk and swap encryption; software KEKs on the same host |
 | Log tampering | hash chain, signed checkpoints | checkpoints are not shipped off host |
 | Dependency compromise | hash-pinned `supply/requirements.lock`, SBOM | builds are not signed; no provenance (SLSA L3 not met) |
+| Forged client address behind a proxy | global cap on anonymous sign-in requests | one client can exhaust the cap and delay others' sign-in; per-address limits are advisory there |
+| Unauthenticated large upload | body size cap | `/api/imports` buffers up to ~33 MB before checking the credential |
 | Server compromise / insider | least-privilege DB role | full read of plaintext rows and local keys |
 
 ## Not built

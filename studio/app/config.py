@@ -6,8 +6,15 @@ docs/decisions_unknowns.md). A request can never choose its tenant.
 from __future__ import annotations
 
 import os
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from sqlalchemy.engine import make_url
+
+from app.db import driver_url
+
+APP_ROLE = "studio_app"  # the runtime role the migrations grant to
 
 # Self-reported authenticator model IDs, names from github.com/passkeydeveloper/passkey-authenticator-aaguids
 BUILTIN_AAGUIDS = frozenset({
@@ -38,6 +45,7 @@ class Settings:
     kek_dir: Path = Path("/var/lib/studio/keys")
     audit_checkpoint_dir: Path = Path("/var/lib/studio/audit-checkpoints")
     llama_url: str = "http://127.0.0.1:8080"
+    llama_allow_private: bool = False          # model on a private network instead of loopback
     session_idle_seconds: int = 15 * 60
     session_absolute_seconds: int = 8 * 3600
     max_upload_bytes: int = 25 * 1024 * 1024
@@ -62,6 +70,23 @@ class Settings:
         return self.data_dir / "blobs"
 
 
+def _database_url() -> str:
+    """With STUDIO_APP_DB_PASSWORD set, the URL only supplies host and database: the server logs in as
+    the restricted runtime role, never as the provider's owner account."""
+    url = os.environ["STUDIO_DATABASE_URL_APP"]
+    password = os.environ.get("STUDIO_APP_DB_PASSWORD")
+    if not password:
+        return url
+    return make_url(driver_url(url)).set(username=APP_ROLE, password=password).render_as_string(hide_password=False)
+
+
+def _tenant_id() -> str:
+    try:
+        return str(uuid.UUID(os.environ.get("STUDIO_TENANT_ID", "")))
+    except ValueError:
+        raise SystemExit("STUDIO_TENANT_ID must be set to a UUID") from None
+
+
 def load_settings() -> Settings:
     # RENDER_EXTERNAL_HOSTNAME/RENDER_EXTERNAL_URL are injected automatically by Render for a web
     # service (https://render.com/docs/environment-variables) — if STUDIO_RP_ID/STUDIO_ORIGIN aren't
@@ -70,8 +95,8 @@ def load_settings() -> Settings:
     # explicit STUDIO_RP_ID/STUDIO_ORIGIN, e.g. for a custom domain, always takes precedence.
     render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
     return Settings(
-        database_url_app=os.environ["STUDIO_DATABASE_URL_APP"],
-        tenant_id=os.environ["STUDIO_TENANT_ID"],
+        database_url_app=_database_url(),
+        tenant_id=_tenant_id(),
         server_id=os.environ.get("STUDIO_SERVER_ID", "studio-local"),
         rp_id=os.environ.get("STUDIO_RP_ID") or render_host or "studio.lan",
         origin=os.environ.get("STUDIO_ORIGIN") or (f"https://{render_host}" if render_host else "https://studio.lan"),
@@ -83,6 +108,7 @@ def load_settings() -> Settings:
         # (a full URL) wins if both happen to be set.
         llama_url=os.environ.get("STUDIO_LLAMA_URL") or
                   (f"http://{h}" if (h := os.environ.get("STUDIO_LLAMA_HOSTPORT")) else "http://127.0.0.1:8080"),
+        llama_allow_private=os.environ.get("STUDIO_LLAMA_ALLOW_PRIVATE", "0") == "1",
         max_upload_bytes=_int("STUDIO_MAX_UPLOAD_BYTES", 25 * 1024 * 1024),
         allow_no_netns=os.environ.get("STUDIO_ALLOW_NO_NETNS", "0") == "1",
         allow_immediate_reveal=os.environ.get("STUDIO_IMMEDIATE_REVEAL", "0") == "1",

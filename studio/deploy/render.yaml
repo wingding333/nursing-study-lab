@@ -1,5 +1,5 @@
-# Render Blueprint — PAID (Starter), as chosen 12/5: keys persist across restarts and the local-AI
-# "labs" question-generation feature works. Real total, billed per-second: ~$7/mo `studio` (Starter web)
+# Render Blueprint — PAID (Starter), as chosen 12/5: keys persist across restarts, with a private
+# local-AI service for question generation (not yet shown to work: docs/OPERATIONS.md). Real total, billed per-second: ~$7/mo `studio` (Starter web)
 # + ~$0.25-0.30/mo for a 1GB disk + ~$7/mo `studio-model` (Starter private service) ≈ $14.30/mo.
 # Postgres stays on the free plan (expires 30 days after creation — see docs/OPERATIONS.md's Backup/
 # Restore sections; nothing here automates renewing it).
@@ -36,6 +36,8 @@ services:
                        # (a Hugging Face "resolve/main/..." link works). Fetched into ephemeral storage
                        # at every boot — see model-entrypoint.sh's comment on the cold-start cost of
                        # that; it stays this way unless this service also gets a disk later.
+      - key: MODEL_SHA256
+        sync: false   # the file's published SHA-256; the download is rejected if it differs
 
   - type: web
     name: studio
@@ -45,9 +47,12 @@ services:
     dockerContext: .
     dockerfilePath: deploy/Dockerfile
     healthCheckPath: /healthz
+    preDeployCommand: python -m app.provision   # creates the restricted DB role, then migrates
     envVars:
-      - key: STUDIO_DATABASE_URL_APP
+      - key: STUDIO_DATABASE_URL_APP   # host and database only; the login is studio_app, below
         fromDatabase: { name: studio-db, property: connectionString }
+      - key: STUDIO_APP_DB_PASSWORD
+        generateValue: true
       - key: STUDIO_DATABASE_URL_MIGRATE
         fromDatabase: { name: studio-db, property: connectionString }
       - key: STUDIO_TENANT_ID
@@ -68,6 +73,8 @@ services:
       # isn't set explicitly.
       - key: STUDIO_LLAMA_HOSTPORT   # app/config.py turns "host:port" into "http://host:port"
         fromService: { type: pserv, name: studio-model, property: hostport }
+      - key: STUDIO_LLAMA_ALLOW_PRIVATE   # the model is not on loopback here; see docs/DECISIONS.md
+        value: "1"
       - key: STUDIO_DATA_DIR
         value: /var/lib/studio
       - key: STUDIO_KEK_DIR
@@ -80,31 +87,7 @@ services:
       sizeGB: 1                    # ~$0.25-0.30/mo at Render's per-GB disk rate; raise later if needed
                                     # (disks can grow but not shrink)
 
-# --- Optional: scheduled backup (needs its own paid Private Service, ~$7/mo more) ---------------------
-# Uncomment to add automatic daily backups with retention (deploy/backup-cron.sh + backup-loop.sh).
-# Without this, run `python -m app.admin backup --out FILE` by hand (see docs/OPERATIONS.md).
-#
-#   - type: pserv
-#     name: studio-backup
-#     plan: starter
-#     runtime: docker
-#     rootDir: studio
-#     dockerContext: .
-#     dockerfilePath: deploy/Dockerfile
-#     dockerCommand: /usr/local/bin/backup-loop.sh
-#     envVars:
-#       - key: STUDIO_DATABASE_URL_APP
-#         fromDatabase: { name: studio-db, property: connectionString }
-#       - key: STUDIO_TENANT_ID
-#         sync: false
-#       - key: STUDIO_DATA_DIR
-#         value: /var/lib/studio
-#       - key: STUDIO_KEK_DIR
-#         value: /var/lib/studio/keys
-#       - key: STUDIO_AUDIT_DIR
-#         value: /var/lib/studio/audit-checkpoints
-#       - key: BACKUP_RETENTION_DAYS
-#         value: "30"
-#       - key: BACKUP_DEST_URL
-#         sync: false   # a presigned PUT URL (S3/R2/B2) — this service has no disk of its own either,
-#                        # so upload off-host rather than keeping files locally
+# --- No scheduled backup ------------------------------------------------------------------------------
+# A Render disk is readable only by the one service it is attached to, so a separate backup service
+# cannot reach the encryption keys or document files. Back up by hand from the `studio` service's shell
+# and copy the archive and both key directories off Render (docs/OPERATIONS.md).

@@ -12,7 +12,7 @@
 #crflagbtn[aria-pressed=true]{background:var(--accent-weak);color:var(--accent);border-color:var(--accent)}
 .crlegend{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .crl{display:inline-block;font:750 10px/1.5 var(--body);letter-spacing:.06em;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px;white-space:nowrap}
-.crP{background:#DC2626;color:#fff}.crA{background:#EA580C;color:#fff}.crH{background:#7C3AED;color:#fff}.crX{background:#059669;color:#fff}.crT{background:#DB2777;color:#fff}.crM{background:var(--accent);color:var(--on-accent)}
+.crP{background:#DC2626;color:#fff}.crA{background:#C2410C;color:#fff}.crH{background:#7C3AED;color:#fff}.crX{background:#047857;color:#fff}.crT{background:#DB2777;color:#fff}.crM{background:var(--accent);color:var(--on-accent)}
 .crch{display:flex;flex-direction:column;gap:10px;scroll-margin-top:110px}
 .crjump{display:flex;flex-wrap:wrap;gap:5px}
 .crj{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:40px;min-height:32px;padding:0 8px;font:650 12px var(--mono);color:var(--cc)}

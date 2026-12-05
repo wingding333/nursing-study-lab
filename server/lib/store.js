@@ -18,8 +18,17 @@ const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "data")
 
 export function createStore(root = DEFAULT_ROOT) {
   const readJSON = async (path) => JSON.parse(await readFile(path, "utf8"));
+  const listCourses = () => readJSON(join(root, "courses.json"));
   return {
-    listCourses: () => readJSON(join(root, "courses.json")),
+    listCourses,
+    async isPublished(examId) {
+      return (await listCourses()).some((c) => Array.isArray(c.exams) && c.exams.includes(examId));
+    },
+    // throws if the content tree cannot be read (used at startup)
+    async check() {
+      if (!Array.isArray(await listCourses())) throw new Error("courses.json must be an array");
+      await readdir(join(root, "exams"));
+    },
     async getExam(examId) {
       // matched against the on-disk listing before use (no path traversal)
       const files = await readdir(join(root, "exams"));

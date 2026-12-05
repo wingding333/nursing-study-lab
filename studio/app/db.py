@@ -14,8 +14,14 @@ from sqlalchemy import Connection, create_engine, text
 from sqlalchemy.engine import Engine
 
 
+def driver_url(url: str) -> str:
+    """Managed providers hand out `postgresql://`, which SQLAlchemy maps to a driver we do not ship."""
+    scheme, sep, rest = url.partition("://")
+    return f"postgresql+psycopg://{rest}" if sep and scheme in ("postgres", "postgresql") else url
+
+
 def make_engine(url: str, **kw) -> Engine:
-    return create_engine(url, pool_size=kw.pop("pool_size", 5), max_overflow=kw.pop("max_overflow", 5),
+    return create_engine(driver_url(url), pool_size=kw.pop("pool_size", 5), max_overflow=kw.pop("max_overflow", 5),
                          pool_pre_ping=True, future=True, **kw)
 
 
