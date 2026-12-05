@@ -115,52 +115,72 @@ function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0,hin
       simStepDone((lv==='guided'?tries<=2:tries===1&&!hints)?1:0,1)}
     else{btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
 
-/* sort: tap an item, then tap a bucket */
+/* Keyboard focus survives re-renders: each paint() replaces the step markup, which drops focus to <body>.
+   simFocus(b,had,sels) refocuses the first selector that still matches (the moved item first, then fallbacks),
+   but only when focus was inside the step before the repaint (mouse users are not yanked around). */
+function simFocus(b,had,sels){if(!had)return;for(const q of sels){const el=q&&b.querySelector(q);if(el&&!el.disabled){el.focus({preventScroll:false});return}}}
+const simHad=b=>{const a=document.activeElement;return !!a&&(b.contains(a)||a===document.body)};
+
+/* sort: tap an item, then tap a bucket. Keyboard: Enter/Space selects an item and places it in a focused box;
+   arrow keys move a placed item to the previous/next box. Focus follows the moved item. */
 function simSort(s,b){const lv=simLevel();const st={sel:null,where:{},checked:false,first:null,locked:new Set(),hinted:new Set(),note:''};const ord=shuffle(s.items.map((x,i)=>i));
   if(lv==='guided'&&SIMS.i===0&&ord.length>1){const i=ord[0];st.where[i]=s.items[i][1];st.locked.add(i);st.note=`<div class="sim-v hint"><b>Started for you:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`}
-  const paint=()=>{const chip=i=>{const w=st.where[i];const cls=st.checked&&w!=null?(s.items[i][1]===w?' ok':' no'):'';
+  let fo=[];
+  const paint=()=>{const had=simHad(b),want=fo;fo=[];const chip=i=>{const w=st.where[i];const cls=st.checked&&w!=null?(s.items[i][1]===w?' ok':' no'):'';
       return `<button class="sim-chip${st.sel===i?' sel':''}${cls}${st.locked.has(i)?' lock':''}" data-i=${i} aria-pressed=${st.sel===i}>${s.items[i][0]}</button>`};
     const tray=ord.filter(i=>st.where[i]==null);
     b.innerHTML=`<div class=sim-tray>${tray.length?tray.map(chip).join(''):'<span class=small>All items placed.</span>'}</div>
-    <p class="small sim-hint">${st.sel!=null?'Now tap a box to place it.':'Tap an item, then tap the box it belongs in. Tap a placed item to move it.'}</p>
+    <p class="small sim-hint">${st.sel!=null?'Now tap a box to place it.':'Tap an item, then tap the box it belongs in. Tap a placed item to move it. Keyboard: arrow keys move a placed item between boxes.'}</p>
     <div class=sim-buckets style="--n:${Math.min(s.buckets.length,3)}">${s.buckets.map((bk,bi)=>`<div class=sim-bucket data-b=${bi} role=button tabindex=0><div class=sim-bh>${bk}</div><div class=sim-bin>${ord.filter(i=>st.where[i]===bi).map(chip).join('')}</div></div>`).join('')}</div>
     <div class=sim-act><button class="btn primary" id=simchk ${tray.length?'disabled':''}>Check</button>${st.checked&&ord.some(i=>s.items[i][1]!==st.where[i])?'<button class=btn id=simfix>Move the wrong ones back</button>':''}${lv!=='challenge'&&ord.some(i=>s.items[i][1]!==st.where[i])?`<button class=btn id=simhint type=button>Hint: place one for me${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
     b.querySelectorAll('.sim-chip').forEach(c=>c.onclick=e=>{e.stopPropagation();const i=+c.dataset.i;const z=c.closest('.sim-bucket');if(st.locked.has(i))return;
-      if(z&&st.sel!=null&&st.sel!==i){st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint();return}
-      if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;paint()});
-    b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;st.where[st.sel]=+z.dataset.b;st.sel=null;st.checked=false;paint()};z.onclick=go;z.onkeydown=e=>{if(e.target===z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
+      if(z&&st.sel!=null&&st.sel!==i){const m=st.sel;st.where[m]=+z.dataset.b;st.sel=null;st.checked=false;fo=[`.sim-chip[data-i="${m}"]`];paint();return}
+      if(st.checked&&s.items[i][1]===st.where[i])return;st.sel=st.sel===i?null:i;fo=[`.sim-chip[data-i="${i}"]`];paint()});
+    b.querySelectorAll('.sim-bucket .sim-chip').forEach(c=>c.onkeydown=e=>{const i=+c.dataset.i,nb=s.buckets.length;const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+      if(!d||nb<2||st.locked.has(i)||st.where[i]==null||(st.checked&&s.items[i][1]===st.where[i]))return;e.preventDefault();
+      st.where[i]=(st.where[i]+d+nb)%nb;st.sel=null;st.checked=false;fo=[`.sim-chip[data-i="${i}"]`];paint()});
+    b.querySelectorAll('.sim-bucket').forEach(z=>{const go=()=>{if(st.sel==null)return;const m=st.sel;st.where[m]=+z.dataset.b;st.sel=null;st.checked=false;fo=[`.sim-chip[data-i="${m}"]`];paint()};z.onclick=go;z.onkeydown=e=>{if(e.target===z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
     const hb=$('#simhint');if(hb)hb.onclick=()=>{const miss=ord.filter(i=>s.items[i][1]!==st.where[i]);if(!miss.length)return;const i=miss[Math.floor(Math.random()*miss.length)];
-      st.where[i]=s.items[i][1];st.locked.add(i);st.hinted.add(i);st.sel=null;st.checked=false;paint();$('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`};
+      st.where[i]=s.items[i][1];st.locked.add(i);st.hinted.add(i);st.sel=null;st.checked=false;fo=['#simhint','.sim-tray .sim-chip','#simchk'];paint();$('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> ${s.items[i][0]} → ${s.buckets[s.items[i][1]]}. ${s.items[i][2]}</div>`};
     if(st.note&&!st.checked&&!$('#simfb').innerHTML)$('#simfb').innerHTML=st.note;
     const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=ord.filter(i=>s.items[i][1]===st.where[i]).length;
       const credit=lv==='standard'?Math.max(0,right-st.hinted.size):right;
       if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,ord.length,true)}else if(st.first==null){st.first=credit;simStepDone(credit,ord.length)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===ord.length?'ok':'no'}"><b>${right} of ${ord.length} placed correctly${right===ord.length&&right>credit?' now':''}.</b>${right<ord.length?' Wrong items are marked red; read why below, then move them back and retry.':''}</div>
-      <div class=sim-rats>${s.items.map((it,i)=>{const ok=it[1]===st.where[i];return `<div class="sim-rat ${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span><div><b>${it[0]}</b> → ${s.buckets[it[1]]}. ${it[2]}</div></div>`}).join('')}</div>`;paint()};
-    const fx=$('#simfix');if(fx)fx.onclick=()=>{ord.forEach(i=>{if(s.items[i][1]!==st.where[i])delete st.where[i]});st.checked=false;paint()}};
+      <div class=sim-rats>${s.items.map((it,i)=>{const ok=it[1]===st.where[i];return `<div class="sim-rat ${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span><div><b>${it[0]}</b> → ${s.buckets[it[1]]}. ${it[2]}</div></div>`}).join('')}</div>`;fo=['#simfix','#simchk'];paint()};
+    const fx=$('#simfix');if(fx)fx.onclick=()=>{ord.forEach(i=>{if(s.items[i][1]!==st.where[i])delete st.where[i]});st.checked=false;fo=['.sim-tray .sim-chip','#simchk'];paint()};
+    simFocus(b,had,want)};
   paint()}
 
-/* order: tap items to build the sequence */
+/* order: tap items to build the sequence. Keyboard: arrow keys on a placed item swap it with the slot above/below
+   (locked slots stay put). Focus follows the moved item; after placing from the tray it moves to the next tray item. */
 function simOrder(s,b){const lv=simLevel();const n=s.items.length;let ord=shuffle(s.items.map((x,i)=>i));if(n>1&&ord.every((x,i)=>x===i))ord=ord.slice(1).concat(ord[0]);
   const st={seq:[],checked:false,first:null,lock:0,hinted:new Set()};
   if(lv==='guided'&&SIMS.i===0&&n>1){st.seq=[0];st.lock=1}
-  const paint=()=>{const pool=ord.filter(i=>!st.seq.includes(i));
+  let fo=[];
+  const paint=()=>{const had=simHad(b),want=fo;fo=[];const pool=ord.filter(i=>!st.seq.includes(i));
     b.innerHTML=`<div class=sim-seq>${Array.from({length:n},(_,k)=>{const i=st.seq[k];const cls=st.checked&&i!=null?(i===k?' ok':' no'):'';
       return `<div class="sim-slot${i!=null?' full':''}${cls}"><span class=sim-num>${k+1}</span>${i!=null?`<button class="sim-chip${k<st.lock?' lock':''}" data-q=${k}>${s.items[i][0]}</button>`:'<span class=small>tap an item below</span>'}</div>`}).join('')}</div>
     <div class=sim-tray>${pool.map(i=>`<button class=sim-chip data-i=${i}>${s.items[i][0]}</button>`).join('')||'<span class=small>All items placed.</span>'}</div>
     <div class=sim-act><button class="btn primary" id=simchk ${pool.length?'disabled':''}>Check order</button>${st.checked&&st.seq.some((i,k)=>i!==k)?'<button class=btn id=simfix>Clear wrong positions</button>':''}${st.seq.length>st.lock&&!st.checked?'<button class=btn id=simclr>Clear</button>':''}${lv!=='challenge'&&st.seq.length<n?`<button class=btn id=simhint type=button>Hint: place the next one${lv==='standard'?' (forfeits its credit)':''}</button>`:''}</div>`;
-    b.querySelectorAll('.sim-tray .sim-chip').forEach(c=>c.onclick=()=>{st.seq.push(+c.dataset.i);st.checked=false;paint()});
-    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>c.onclick=()=>{const k=+c.dataset.q;if(k<st.lock)return;if(st.checked&&st.seq[k]===k)return;st.seq.splice(k,1);st.checked=false;paint()});
-    const cl=$('#simclr');if(cl)cl.onclick=()=>{st.seq=st.seq.slice(0,st.lock);paint()};
-    const hb=$('#simhint');if(hb)hb.onclick=()=>{let p=0;while(p<st.seq.length&&st.seq[p]===p)p++;st.seq=st.seq.slice(0,p);const nx=st.seq.length;if(nx>=n)return;st.seq.push(nx);st.lock=st.seq.length;st.hinted.add(nx);st.checked=false;paint();
+    b.querySelectorAll('.sim-tray .sim-chip').forEach((c,j)=>c.onclick=()=>{const i=+c.dataset.i;st.seq.push(i);st.checked=false;const rest=pool.filter(x=>x!==i);
+      fo=[rest.length?`.sim-tray .sim-chip[data-i="${rest[Math.min(j,rest.length-1)]}"]`:'',`.sim-seq .sim-chip[data-q="${st.seq.length-1}"]`,'#simchk'];paint()});
+    b.querySelectorAll('.sim-seq .sim-chip').forEach(c=>{c.onclick=()=>{const k=+c.dataset.q;if(k<st.lock)return;if(st.checked&&st.seq[k]===k)return;const i=st.seq[k];st.seq.splice(k,1);st.checked=false;
+      fo=[`.sim-tray .sim-chip[data-i="${i}"]`];paint()};
+      c.onkeydown=e=>{const k=+c.dataset.q;const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;const t=k+d;
+        if(k<st.lock||t<st.lock||t>=st.seq.length){e.preventDefault();return}e.preventDefault();
+        [st.seq[k],st.seq[t]]=[st.seq[t],st.seq[k]];st.checked=false;fo=[`.sim-seq .sim-chip[data-q="${t}"]`];paint()}});
+    const cl=$('#simclr');if(cl)cl.onclick=()=>{st.seq=st.seq.slice(0,st.lock);fo=['.sim-tray .sim-chip'];paint()};
+    const hb=$('#simhint');if(hb)hb.onclick=()=>{let p=0;while(p<st.seq.length&&st.seq[p]===p)p++;st.seq=st.seq.slice(0,p);const nx=st.seq.length;if(nx>=n)return;st.seq.push(nx);st.lock=st.seq.length;st.hinted.add(nx);st.checked=false;fo=['#simhint','.sim-tray .sim-chip','#simchk'];paint();
       $('#simfb').innerHTML=`<div class="sim-v hint"><b>Hint:</b> step ${nx+1} is <b>${s.items[nx][0]}</b>. ${s.items[nx][1]}</div>`};
     if(lv==='guided'&&SIMS.i===0&&st.lock===1&&!st.checked&&!$('#simfb').innerHTML)$('#simfb').innerHTML=`<div class="sim-v hint"><b>Started for you:</b> step 1 is <b>${s.items[0][0]}</b>. ${s.items[0][1]}</div>`;
     const ck=$('#simchk');if(ck)ck.onclick=()=>{st.checked=true;const right=st.seq.filter((i,k)=>i===k).length;
       const credit=lv==='standard'?Math.max(0,right-st.hinted.size):right;
       if(lv==='guided'){st.first=Math.max(st.first||0,credit);simStepDone(st.first,n,true)}else if(st.first==null){st.first=credit;simStepDone(credit,n)}
       $('#simfb').innerHTML=`<div class="sim-v ${right===n?'ok':'no'}"><b>${right} of ${n} in the correct position.</b>${right<n?' Correct order and reasons below.':''}</div>
-      <ol class=sim-rats>${s.items.map((it,k)=>`<li class="sim-rat ${st.seq[k]===k?'ok':'no'}"><div><b>${it[0]}</b> — ${it[1]}</div></li>`).join('')}</ol>`;paint()};
-    const fx=$('#simfix');if(fx)fx.onclick=()=>{let keep=[];for(let k=0;k<st.seq.length;k++){if(st.seq[k]===k)keep.push(k);else break}st.seq=keep;st.checked=false;paint()}};
+      <ol class=sim-rats>${s.items.map((it,k)=>`<li class="sim-rat ${st.seq[k]===k?'ok':'no'}"><div><b>${it[0]}</b> — ${it[1]}</div></li>`).join('')}</ol>`;fo=['#simfix','#simchk'];paint()};
+    const fx=$('#simfix');if(fx)fx.onclick=()=>{let keep=[];for(let k=0;k<st.seq.length;k++){if(st.seq[k]===k)keep.push(k);else break}st.seq=keep;st.checked=false;fo=['.sim-tray .sim-chip','#simchk'];paint()};
+    simFocus(b,had,want)};
   paint()}
 
 /* calc. Guided: 3 tries, a miss reveals the worked setup, any correct try earns credit.

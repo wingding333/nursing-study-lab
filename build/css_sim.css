@@ -104,3 +104,4 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 .sim-v.hint{background:var(--accent-weak);border-left:4px solid var(--accent);color:var(--ink)}
 .sim-chip.lock{border-style:dashed;opacity:.9}
 @media(max-width:760px){.sim-lvtx{flex-basis:100%;padding-left:2px}.sim-lv button{flex:1}}
+.sim-chip:focus-visible,.sim-bucket:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

@@ -1,0 +1,117 @@
+# CI: lab build+check, server tests, studio tests, optional Playwright regressions.
+# Local equivalent: tools/test_all.sh  (see server/README.md "Repo-wide tests and CI").
+# Actions are pinned to full commit SHAs (tag in the trailing comment).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      playwright:
+        description: Run the Playwright regression job
+        type: boolean
+        default: true
+      full:
+        description: Also run the slow tools/playrun.py (Code Run 3D)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    name: lab build + check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: python3 tools/build.py
+      - run: node tools/check.js
+
+  server:
+    name: server (node --test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run validate
+
+  studio:
+    name: studio (pytest + Postgres 16)
+    # No `services: postgres` container: studio/tests/conftest.py runs its own throwaway cluster with
+    # /usr/lib/postgresql/16/bin/initdb + pg_ctl on port 54329 (non-root runner, so no `pgtest` user needed).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: studio/requirements*.txt
+      - name: Postgres 16 binaries
+        run: |
+          if [ ! -x /usr/lib/postgresql/16/bin/initdb ]; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-16
+          fi
+          /usr/lib/postgresql/16/bin/initdb --version
+      - run: pip install -r studio/requirements.txt -r studio/requirements-dev.txt
+      - name: Chromium for tests/test_ui.py
+        run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q
+        working-directory: studio
+
+  playwright:
+    name: lab Playwright regressions
+    if: github.event_name != 'workflow_dispatch' || inputs.playwright
+    needs: lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Playwright (python) + Chromium
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+          test -x /usr/bin/google-chrome   # most play*.py launch this binary directly
+      - name: Run lab checks + Playwright (tools/test_all.sh creates the /home/claude/hub symlink)
+        env:
+          TEST_LOG_DIR: ${{ runner.temp }}/test_logs
+        run: tools/test_all.sh --no-server --no-studio ${{ inputs.full && '--full' || '' }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-logs-and-shots
+          path: |
+            ${{ runner.temp }}/test_logs
+            shots/
+          retention-days: 7
