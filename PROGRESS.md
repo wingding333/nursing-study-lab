@@ -177,3 +177,5 @@ LAST PUBLISHED: 1796368909-9b25 (Version 31; main bebbd6c adds only the ih-bili-
 [!] 12/4 ~10:15: Studio task finished/blocked; disabling trig_01Si4YjbWNdyumqAZEgdkEvx was DENIED by the permission classifier. Later firings of that task: change nothing, publish nothing, ask Lia to switch it off. Handoff seq 12.
 
 LAST PUBLISHED: 1796410019-5c08 (Version 32, 12/4 18:47 UTC, source 42c2f06: coins, import, Hint Beacon, Extra Shield, volume, fullscreen, characters, phone Start. Lia chose "publish when tests pass".)
+
+LAST PUBLISHED: 1796466262-2c57 (Version 33, 12/5 10:24 UTC, source bdedd46: Code Run pacing, app accessibility/overflow fixes. Lia: "PUBLISH bypass rules" (no before/after screenshots). Phone playrun import-persistence check failing; see handoff seq 16.)
