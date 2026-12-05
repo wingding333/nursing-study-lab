@@ -33,20 +33,25 @@ The `backup` service (same compose file) runs `deploy/backup-cron.sh` once a day
 `BACKUP_RETENTION_DAYS` (default 30). This closes the "nothing schedules or expires backups" gap
 below — but it only manages the on-host copies; see the Backup section for what it still does not do.
 
-## Setup — Render (free tier)
-`deploy/render.yaml` deploys the app + a free Postgres database only — Render's free plan doesn't offer
-Private Service, Background Worker, or Cron Job, so the isolated local-AI model server and the
-scheduled backup job are NOT part of the free deploy; both are commented out at the bottom of that
-file, ready to uncomment once/if you move `studio-model` and `studio-backup` to Starter. On free:
-- No local AI "labs" question generation — `STUDIO_LLAMA_URL` is unset; everything else works.
-- No automatic backups — run `python -m app.admin backup --out FILE` by hand on your own cadence; see
-  the Backup section below either way.
-- No persistent disk — `STUDIO_KEK_DIR`/`STUDIO_AUDIT_DIR` (encryption + audit-signing keys) do not
-  survive a restart on free. A $1/GB-month Render Disk fixes this (commented block in the file).
-- Free Postgres expires 30 days after creation — plan a restore (see Restore drill) before then.
+## Setup — Render (paid, Starter — chosen 12/5)
+`deploy/render.yaml` deploys: `studio` (web, Starter, with a 1GB disk) + `studio-model` (private
+service, Starter, the isolated local-AI model server) + a free Postgres database. Real cost, billed
+per-second: ~$7/mo (`studio`) + ~$0.25-0.30/mo (1GB disk) + ~$7/mo (`studio-model`) ≈ $14.30/mo.
+- The disk means `STUDIO_KEK_DIR`/`STUDIO_AUDIT_DIR` (encryption + audit-signing keys) survive a
+  restart — this was the point of paying instead of staying free.
+- `studio-model` means the local-AI "labs" question-generation feature works — `STUDIO_LLAMA_HOSTPORT`
+  is wired to it via `fromService`.
+- Content upload/import (the signed-envelope pipeline) isn't Render-specific — it works the same on any
+  deploy target, free or paid.
+- Scheduled backup is NOT included (not asked for this round) — it needs its own ~$7/mo Private
+  Service; the commented block at the bottom of `render.yaml` adds it with no other changes. Until
+  then, run `python -m app.admin backup --out FILE` by hand on your own cadence; see the Backup section
+  below either way.
+- Free Postgres still expires 30 days after creation — plan a restore (see Restore drill) before then;
+  nothing here renews it automatically.
 Connect the repo in the Render dashboard, point the Blueprint path at `studio/deploy/render.yaml` (it's
 not at the repo root, since this repo also holds the unrelated study-lab artifact), then set the
-`sync: false` env vars it lists (`STUDIO_TENANT_ID`, etc.) before the first deploy.
+`sync: false` env vars it lists (`STUDIO_TENANT_ID`, `MODEL_URL`) before the first deploy.
 
 NOT deployed anywhere this was written — same caveat as the Docker Compose path above: treat the first
 real deploy as a trial run.

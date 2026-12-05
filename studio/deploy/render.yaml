@@ -1,26 +1,16 @@
-# Render Blueprint — FREE TIER, as chosen. Render's free plan only offers two of the pieces Studio
-# needs: Web Service and Postgres. Private Service, Background Worker, and Cron Job (what a properly
-# isolated model server and an automated backup schedule would need) are paid-plan only — confirmed
-# directly against Render's docs, not assumed. So this file deploys only what's actually possible at
-# $0: the app itself (auth, exams, grading, audit, encryption, RLS, deletion/export) against a free
-# Postgres. Two real things are cut, not faked as working:
+# Render Blueprint — PAID (Starter), as chosen 12/5: keys persist across restarts and the local-AI
+# "labs" question-generation feature works. Real total, billed per-second: ~$7/mo `studio` (Starter web)
+# + ~$0.25-0.30/mo for a 1GB disk + ~$7/mo `studio-model` (Starter private service) ≈ $14.30/mo.
+# Postgres stays on the free plan (expires 30 days after creation — see docs/OPERATIONS.md's Backup/
+# Restore sections; nothing here automates renewing it).
 #
-# 1. No local AI model server (the "labs" grounded-question-generation feature). Running even a small
-#    local LLM needs more RAM than a free instance has, and the only way to isolate it on Render's
-#    private network is a paid Private Service. Everything else — passkeys, exams, grading, audit log,
-#    deletion/export, backup/restore — works without it. STUDIO_LLAMA_URL is left unset; the one
-#    feature that calls it will return a clear error instead of crashing anything else.
-# 2. No automatic backup schedule. A recurring job needs a paid Background Worker or Cron Job. On
-#    free, run `python -m app.admin backup --out FILE` by hand (Render's Shell tab, if your plan
-#    includes it, or locally against the same DATABASE_URL) on whatever cadence you manage yourself —
-#    see docs/OPERATIONS.md's Backup section for the full procedure either way.
+# Scheduled backup is NOT included here (Lia didn't ask for it this round) — it needs its own paid
+# Private Service (another ~$7/mo). The commented block at the bottom adds it with no other changes;
+# until then, run `python -m app.admin backup --out FILE` by hand on whatever cadence you choose.
 #
-# Upgrading studio-model (deploy/model.Dockerfile) and studio-backup to Starter unlocks both, with no
-# other changes — see the commented-out block at the bottom of this file.
-#
-# NOT deployed anywhere this was written (no Docker daemon in that sandbox) — `docker compose config`-
-# style validation isn't available for Render's own format, so treat the first real deploy as a trial
-# run same as the self-hosted Docker Compose path.
+# NOT deployed anywhere this was written (no Docker daemon, no Render account in that sandbox) —
+# `docker compose config`-style validation isn't available for Render's own format, so treat the first
+# real deploy as a trial run, same as the self-hosted Docker Compose path.
 
 databases:
   - name: studio-db
@@ -29,12 +19,29 @@ databases:
     ipAllowList: []   # no public access; only Render services in this blueprint can reach it
 
 services:
+  - type: pserv          # private service: no public URL, reachable only from other services in this
+                          # Render project — the Render-native version of the Docker-compose "internal"
+                          # network used for the self-hosted path. Not available on Free (confirmed
+                          # against Render's docs) — this is one of the two things the paid plan buys.
+    name: studio-model
+    plan: starter
+    runtime: docker
+    rootDir: studio        # this repo also holds the unrelated claude.ai study-lab artifact; rootDir
+                            # scopes dockerContext/dockerfilePath to studio/ instead of the repo root
+    dockerContext: .
+    dockerfilePath: deploy/model.Dockerfile
+    envVars:
+      - key: MODEL_URL
+        sync: false   # set in the Render dashboard: a direct download URL for your chosen .gguf file
+                       # (a Hugging Face "resolve/main/..." link works). Fetched into ephemeral storage
+                       # at every boot — see model-entrypoint.sh's comment on the cold-start cost of
+                       # that; it stays this way unless this service also gets a disk later.
+
   - type: web
     name: studio
-    plan: free
+    plan: starter
     runtime: docker
-    rootDir: studio               # this repo also holds the unrelated claude.ai study-lab artifact;
-                                    # rootDir scopes every path below to studio/ instead of the repo root
+    rootDir: studio
     dockerContext: .
     dockerfilePath: deploy/Dockerfile
     healthCheckPath: /healthz
@@ -57,35 +64,25 @@ services:
         value: "1"   # Render terminates TLS at its edge and reaches this container over its own
                       # private network with no other path in — see app/serve.py's comment on why
                       # that's the one case it's safe to set.
+      # No STUDIO_PORT: Render injects PORT itself and app/serve.py now binds to it when STUDIO_PORT
+      # isn't set explicitly.
+      - key: STUDIO_LLAMA_HOSTPORT   # app/config.py turns "host:port" into "http://host:port"
+        fromService: { type: pserv, name: studio-model, property: hostport }
       - key: STUDIO_DATA_DIR
         value: /var/lib/studio
       - key: STUDIO_KEK_DIR
         value: /var/lib/studio/keys
       - key: STUDIO_AUDIT_DIR
         value: /var/lib/studio/audit-checkpoints
-    # No persistent disk on the free plan: STUDIO_KEK_DIR/STUDIO_AUDIT_DIR are wiped on every restart,
-    # which means losing the envelope-encryption and audit-signing keys each time. That's a real problem
-    # for a system whose whole point is auditable, encrypted, recoverable data — not hidden here. A
-    # $1/GB-month Render Disk (far short of a paid-plan bill) fixes this; see the commented block below.
+    disk:
+      name: studio-data
+      mountPath: /var/lib/studio   # covers STUDIO_DATA_DIR/STUDIO_KEK_DIR/STUDIO_AUDIT_DIR, all under it
+      sizeGB: 1                    # ~$0.25-0.30/mo at Render's per-GB disk rate; raise later if needed
+                                    # (disks can grow but not shrink)
 
-# --- Everything below needs Starter or higher (pserv/background-worker/cron aren't on Free) ----------
-# Uncomment to restore: the isolated local-AI model server (deploy/model.Dockerfile,
-# deploy/model-entrypoint.sh — writes a fresh file, untouched from when this was first drafted) and the
-# scheduled backup service (deploy/backup-cron.sh + backup-loop.sh), plus a real persistent disk on
-# `studio` so keys survive a restart. Also add `STUDIO_LLAMA_HOSTPORT: {fromService: {type: pserv,
-# name: studio-model, property: hostport}}` back to `studio`'s envVars (app/config.py already handles
-# it — see its comment on STUDIO_LLAMA_HOSTPORT vs STUDIO_LLAMA_URL).
-#
-#   - type: pserv
-#     name: studio-model
-#     plan: starter
-#     runtime: docker
-#     rootDir: studio
-#     dockerContext: .
-#     dockerfilePath: deploy/model.Dockerfile
-#     envVars:
-#       - key: MODEL_URL
-#         sync: false   # a direct download URL for your chosen .gguf file
+# --- Optional: scheduled backup (needs its own paid Private Service, ~$7/mo more) ---------------------
+# Uncomment to add automatic daily backups with retention (deploy/backup-cron.sh + backup-loop.sh).
+# Without this, run `python -m app.admin backup --out FILE` by hand (see docs/OPERATIONS.md).
 #
 #   - type: pserv
 #     name: studio-backup
@@ -109,5 +106,5 @@ services:
 #       - key: BACKUP_RETENTION_DAYS
 #         value: "30"
 #       - key: BACKUP_DEST_URL
-#         sync: false   # a presigned PUT URL (S3/R2/B2) — a paid pserv/worker still has no disk that
-#                        # survives a redeploy, so upload off-host rather than keeping files locally
+#         sync: false   # a presigned PUT URL (S3/R2/B2) — this service has no disk of its own either,
+#                        # so upload off-host rather than keeping files locally
