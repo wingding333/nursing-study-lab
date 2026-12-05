@@ -178,7 +178,13 @@ def create_app(settings: Settings, engine: Engine, ring: KeyRing, model: LocalMo
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
-        if request.headers.get("host", "").lower() != host:
+        # /healthz is exempt from the host check: a platform health-checker (e.g. Render) probes the
+        # service over its own internal address and may not send the exact configured Host header.
+        # It returns no information beyond liveness, so widening it to any Host is not a meaningful
+        # weakening of the anti host-header-injection control below.
+        if request.url.path == "/healthz":
+            response = await call_next(request)
+        elif request.headers.get("host", "").lower() != host:
             response = JSONResponse({"error": "unknown host"}, 421)
         else:
             response = await call_next(request)
@@ -223,6 +229,14 @@ def create_app(settings: Settings, engine: Engine, ring: KeyRing, model: LocalMo
             if not who.csrf_ok(request.headers.get("x-csrf-token", "")):
                 raise HTTPException(403, "bad csrf token")
         return who
+
+    # --- health --------------------------------------------------------------------------------
+    @app.get("/healthz")
+    def healthz():
+        # Liveness only (process is up and serving), not readiness (DB/model reachable): a platform
+        # restarting the whole container on a transient DB hiccup is worse than briefly serving 503s
+        # from the routes that actually need the DB. No auth, no tenant data, nothing sensitive.
+        return JSONResponse({"status": "ok"}, 200)
 
     # --- static UI -----------------------------------------------------------------------------
     def static(path: Path):

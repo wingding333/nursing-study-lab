@@ -63,16 +63,26 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    # RENDER_EXTERNAL_HOSTNAME/RENDER_EXTERNAL_URL are injected automatically by Render for a web
+    # service (https://render.com/docs/environment-variables) — if STUDIO_RP_ID/STUDIO_ORIGIN aren't
+    # set explicitly, fall back to them so a Render deploy doesn't need to hand-enter its own public
+    # hostname into render.yaml (which can't self-reference a service's own auto-injected value). An
+    # explicit STUDIO_RP_ID/STUDIO_ORIGIN, e.g. for a custom domain, always takes precedence.
+    render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
     return Settings(
         database_url_app=os.environ["STUDIO_DATABASE_URL_APP"],
         tenant_id=os.environ["STUDIO_TENANT_ID"],
         server_id=os.environ.get("STUDIO_SERVER_ID", "studio-local"),
-        rp_id=os.environ.get("STUDIO_RP_ID", "studio.lan"),
-        origin=os.environ.get("STUDIO_ORIGIN", "https://studio.lan"),
+        rp_id=os.environ.get("STUDIO_RP_ID") or render_host or "studio.lan",
+        origin=os.environ.get("STUDIO_ORIGIN") or (f"https://{render_host}" if render_host else "https://studio.lan"),
         data_dir=Path(os.environ.get("STUDIO_DATA_DIR", "/var/lib/studio")),
         kek_dir=Path(os.environ.get("STUDIO_KEK_DIR", "/var/lib/studio/keys")),
         audit_checkpoint_dir=Path(os.environ.get("STUDIO_AUDIT_DIR", "/var/lib/studio/audit-checkpoints")),
-        llama_url=os.environ.get("STUDIO_LLAMA_URL", "http://127.0.0.1:8080"),
+        # STUDIO_LLAMA_HOSTPORT is for a Render fromService wiring (property: hostport gives "host:port"
+        # with no scheme, and render.yaml can't prefix it with "http://" inline) — STUDIO_LLAMA_URL
+        # (a full URL) wins if both happen to be set.
+        llama_url=os.environ.get("STUDIO_LLAMA_URL") or
+                  (f"http://{h}" if (h := os.environ.get("STUDIO_LLAMA_HOSTPORT")) else "http://127.0.0.1:8080"),
         max_upload_bytes=_int("STUDIO_MAX_UPLOAD_BYTES", 25 * 1024 * 1024),
         allow_no_netns=os.environ.get("STUDIO_ALLOW_NO_NETNS", "0") == "1",
         allow_immediate_reveal=os.environ.get("STUDIO_IMMEDIATE_REVEAL", "0") == "1",

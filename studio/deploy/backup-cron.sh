@@ -20,8 +20,23 @@ mkdir -p "$OUT_DIR"
 python -m app.admin backup --out "$FILE"
 python -m app.admin verify-backup --file "$FILE" || { echo "verify-backup failed for $FILE, deleting it" >&2; rm -f "$FILE"; exit 1; }
 
-# Delete anything past the retention window. Uses mtime, not the filename timestamp, so a restored or
-# touched file doesn't get kept past its actual age by accident.
+# BACKUP_DEST_URL: for a platform with no persistent disk on this service (e.g. Render's free tier —
+# see deploy/render.yaml), upload the verified file with a plain HTTP PUT instead of (or as well as)
+# keeping it on local disk, since local retention is pointless on storage that's wiped on every
+# restart. Works with any URL that accepts a PUT of the raw bytes (a presigned S3/R2/B2 URL is the
+# usual fit — generate one with your provider's CLI/console and put it in BACKUP_DEST_URL; a bare
+# bucket URL without a valid signature/credential will just fail the curl call, which is logged below,
+# not silently skipped).
+if [ -n "${BACKUP_DEST_URL:-}" ]; then
+  curl -fsS --retry 3 -T "$FILE" "${BACKUP_DEST_URL%/}/$(basename "$FILE")"
+  echo "uploaded to ${BACKUP_DEST_URL%/}/$(basename "$FILE")"
+  rm -f "$FILE"   # nothing to keep locally once it's off-host and this host's disk may not persist anyway
+fi
+
+# Local retention: only meaningful when this host's disk actually persists across restarts (the
+# self-hosted Docker Compose path). Uses mtime, not the filename timestamp, so a restored or touched
+# file doesn't get kept past its actual age by accident. A no-op if BACKUP_DEST_URL already removed
+# everything above.
 find "$OUT_DIR" -maxdepth 1 -name 'studio-*.bak' -mtime "+${RETENTION_DAYS}" -print -delete
 
 echo "backup ok: $FILE (retention: ${RETENTION_DAYS}d)"

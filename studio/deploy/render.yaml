@@ -1,0 +1,113 @@
+# Render Blueprint — FREE TIER, as chosen. Render's free plan only offers two of the pieces Studio
+# needs: Web Service and Postgres. Private Service, Background Worker, and Cron Job (what a properly
+# isolated model server and an automated backup schedule would need) are paid-plan only — confirmed
+# directly against Render's docs, not assumed. So this file deploys only what's actually possible at
+# $0: the app itself (auth, exams, grading, audit, encryption, RLS, deletion/export) against a free
+# Postgres. Two real things are cut, not faked as working:
+#
+# 1. No local AI model server (the "labs" grounded-question-generation feature). Running even a small
+#    local LLM needs more RAM than a free instance has, and the only way to isolate it on Render's
+#    private network is a paid Private Service. Everything else — passkeys, exams, grading, audit log,
+#    deletion/export, backup/restore — works without it. STUDIO_LLAMA_URL is left unset; the one
+#    feature that calls it will return a clear error instead of crashing anything else.
+# 2. No automatic backup schedule. A recurring job needs a paid Background Worker or Cron Job. On
+#    free, run `python -m app.admin backup --out FILE` by hand (Render's Shell tab, if your plan
+#    includes it, or locally against the same DATABASE_URL) on whatever cadence you manage yourself —
+#    see docs/OPERATIONS.md's Backup section for the full procedure either way.
+#
+# Upgrading studio-model (deploy/model.Dockerfile) and studio-backup to Starter unlocks both, with no
+# other changes — see the commented-out block at the bottom of this file.
+#
+# NOT deployed anywhere this was written (no Docker daemon in that sandbox) — `docker compose config`-
+# style validation isn't available for Render's own format, so treat the first real deploy as a trial
+# run same as the self-hosted Docker Compose path.
+
+databases:
+  - name: studio-db
+    plan: free
+    postgresqlMajorVersion: "16"
+    ipAllowList: []   # no public access; only Render services in this blueprint can reach it
+
+services:
+  - type: web
+    name: studio
+    plan: free
+    runtime: docker
+    rootDir: studio               # this repo also holds the unrelated claude.ai study-lab artifact;
+                                    # rootDir scopes every path below to studio/ instead of the repo root
+    dockerContext: .
+    dockerfilePath: deploy/Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: STUDIO_DATABASE_URL_APP
+        fromDatabase: { name: studio-db, property: connectionString }
+      - key: STUDIO_DATABASE_URL_MIGRATE
+        fromDatabase: { name: studio-db, property: connectionString }
+      - key: STUDIO_TENANT_ID
+        sync: false   # set once in the dashboard: python3 -c "import uuid; print(uuid.uuid4())"
+      - key: STUDIO_SERVER_ID
+        value: studio-render
+      # No STUDIO_RP_ID/STUDIO_ORIGIN: a service can't fromService-reference its own auto-injected
+      # RENDER_EXTERNAL_HOSTNAME/RENDER_EXTERNAL_URL, so app/config.py falls back to
+      # RENDER_EXTERNAL_HOSTNAME directly when these aren't set. Set them explicitly only for a custom
+      # domain later.
+      - key: STUDIO_BIND
+        value: 0.0.0.0
+      - key: STUDIO_TRUST_PROXY_TLS
+        value: "1"   # Render terminates TLS at its edge and reaches this container over its own
+                      # private network with no other path in — see app/serve.py's comment on why
+                      # that's the one case it's safe to set.
+      - key: STUDIO_DATA_DIR
+        value: /var/lib/studio
+      - key: STUDIO_KEK_DIR
+        value: /var/lib/studio/keys
+      - key: STUDIO_AUDIT_DIR
+        value: /var/lib/studio/audit-checkpoints
+    # No persistent disk on the free plan: STUDIO_KEK_DIR/STUDIO_AUDIT_DIR are wiped on every restart,
+    # which means losing the envelope-encryption and audit-signing keys each time. That's a real problem
+    # for a system whose whole point is auditable, encrypted, recoverable data — not hidden here. A
+    # $1/GB-month Render Disk (far short of a paid-plan bill) fixes this; see the commented block below.
+
+# --- Everything below needs Starter or higher (pserv/background-worker/cron aren't on Free) ----------
+# Uncomment to restore: the isolated local-AI model server (deploy/model.Dockerfile,
+# deploy/model-entrypoint.sh — writes a fresh file, untouched from when this was first drafted) and the
+# scheduled backup service (deploy/backup-cron.sh + backup-loop.sh), plus a real persistent disk on
+# `studio` so keys survive a restart. Also add `STUDIO_LLAMA_HOSTPORT: {fromService: {type: pserv,
+# name: studio-model, property: hostport}}` back to `studio`'s envVars (app/config.py already handles
+# it — see its comment on STUDIO_LLAMA_HOSTPORT vs STUDIO_LLAMA_URL).
+#
+#   - type: pserv
+#     name: studio-model
+#     plan: starter
+#     runtime: docker
+#     rootDir: studio
+#     dockerContext: .
+#     dockerfilePath: deploy/model.Dockerfile
+#     envVars:
+#       - key: MODEL_URL
+#         sync: false   # a direct download URL for your chosen .gguf file
+#
+#   - type: pserv
+#     name: studio-backup
+#     plan: starter
+#     runtime: docker
+#     rootDir: studio
+#     dockerContext: .
+#     dockerfilePath: deploy/Dockerfile
+#     dockerCommand: /usr/local/bin/backup-loop.sh
+#     envVars:
+#       - key: STUDIO_DATABASE_URL_APP
+#         fromDatabase: { name: studio-db, property: connectionString }
+#       - key: STUDIO_TENANT_ID
+#         sync: false
+#       - key: STUDIO_DATA_DIR
+#         value: /var/lib/studio
+#       - key: STUDIO_KEK_DIR
+#         value: /var/lib/studio/keys
+#       - key: STUDIO_AUDIT_DIR
+#         value: /var/lib/studio/audit-checkpoints
+#       - key: BACKUP_RETENTION_DAYS
+#         value: "30"
+#       - key: BACKUP_DEST_URL
+#         sync: false   # a presigned PUT URL (S3/R2/B2) — a paid pserv/worker still has no disk that
+#                        # survives a redeploy, so upload off-host rather than keeping files locally

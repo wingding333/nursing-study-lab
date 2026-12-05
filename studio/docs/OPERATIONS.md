@@ -33,6 +33,24 @@ The `backup` service (same compose file) runs `deploy/backup-cron.sh` once a day
 `BACKUP_RETENTION_DAYS` (default 30). This closes the "nothing schedules or expires backups" gap
 below — but it only manages the on-host copies; see the Backup section for what it still does not do.
 
+## Setup — Render (free tier)
+`deploy/render.yaml` deploys the app + a free Postgres database only — Render's free plan doesn't offer
+Private Service, Background Worker, or Cron Job, so the isolated local-AI model server and the
+scheduled backup job are NOT part of the free deploy; both are commented out at the bottom of that
+file, ready to uncomment once/if you move `studio-model` and `studio-backup` to Starter. On free:
+- No local AI "labs" question generation — `STUDIO_LLAMA_URL` is unset; everything else works.
+- No automatic backups — run `python -m app.admin backup --out FILE` by hand on your own cadence; see
+  the Backup section below either way.
+- No persistent disk — `STUDIO_KEK_DIR`/`STUDIO_AUDIT_DIR` (encryption + audit-signing keys) do not
+  survive a restart on free. A $1/GB-month Render Disk fixes this (commented block in the file).
+- Free Postgres expires 30 days after creation — plan a restore (see Restore drill) before then.
+Connect the repo in the Render dashboard, point the Blueprint path at `studio/deploy/render.yaml` (it's
+not at the repo root, since this repo also holds the unrelated study-lab artifact), then set the
+`sync: false` env vars it lists (`STUDIO_TENANT_ID`, etc.) before the first deploy.
+
+NOT deployed anywhere this was written — same caveat as the Docker Compose path above: treat the first
+real deploy as a trial run.
+
 ## Setup — manual (no Docker)
 1. PostgreSQL 16: run `deploy/db_roles.sql` as superuser with real passwords.
 2. `pip install --require-hashes -r supply/requirements.lock`

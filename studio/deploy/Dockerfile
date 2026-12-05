@@ -10,7 +10,9 @@ COPY supply/requirements.lock ./requirements.lock
 RUN pip install --no-cache-dir --require-hashes -r requirements.lock --prefix=/install
 
 FROM base AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends libpq5 && rm -rf /var/lib/apt/lists/* \
+# curl: used by deploy/backup-cron.sh to upload a verified backup to BACKUP_DEST_URL on a platform
+# with no persistent disk (see deploy/render.yaml's `backup` service).
+RUN apt-get update && apt-get install -y --no-install-recommends libpq5 curl && rm -rf /var/lib/apt/lists/* \
     && useradd -m -u 10001 -s /usr/sbin/nologin studio
 COPY --from=build /install /usr/local
 WORKDIR /app
