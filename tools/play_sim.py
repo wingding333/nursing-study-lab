@@ -177,7 +177,7 @@ async def focuscheck(b):
     """Keyboard focus survives sort/order re-renders (Space/Enter select+place, arrow keys move); both sizes."""
     for w,h,sch,n in [(1512,860,'light','desk'),(390,844,'dark','phone')]:
         pg=await b.new_page(viewport={'width':w,'height':h},color_scheme=sch);errs=[]
-        await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:simLevel','\\"challenge\\"')")
+        await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:simLevel','\"challenge\"')")
         pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
         await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
