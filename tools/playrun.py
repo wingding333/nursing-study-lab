@@ -35,6 +35,12 @@ def check(cond, msg):
     if not cond:
         FAILS.append(msg); print('FAIL', msg)
 
+async def guarded(flow, n):
+    try:
+        await flow()
+    except Exception as e:
+        check(False, f'{n} flow aborted: {str(e).splitlines()[0][:200]}')
+
 async def route_cdn(pg):
     async def three(r):
         rel = r.request.url.split('three@0.170.0/', 1)[1].split('?')[0]
@@ -266,8 +272,14 @@ async def extras_flow(pg, n):
     check('Imported 1' in await pg.inner_text('#runimpmsg'), f'{n} import message')
     await pg.locator('.run-imp').screenshot(path=f'shots/run3d_import_{n}.png')
     check(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{n} import panel overflow')
-    await pg.reload(); await pg.wait_for_timeout(600)
-    check(await pg.evaluate("runImpLoad().sets.length===1"), f'{n} import not persisted')
+    # the save is synchronous, but confirm it reached storage before reloading, and wait for the app to boot after
+    saved = await pg.evaluate("(localStorage.getItem('n316e4:runimport')||'').length")
+    check(saved > 0, f'{n} import not written to storage before reload')
+    await pg.reload(wait_until='load')
+    await pg.wait_for_function("typeof runImpLoad==='function'&&!!document.querySelector('#runstage')", timeout=30000)
+    await pg.wait_for_timeout(600)
+    got = await pg.evaluate("[runImpLoad().sets.length,(localStorage.getItem('n316e4:runimport')||'').length,location.href,document.title]")
+    check(got[0] == 1, f'{n} import not persisted {got} (saved {saved} chars)')
     await pg.evaluate("store.set('runsrc','mine');route();runStart()"); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN.gate.it[6].imp===true"), f'{n} imported item not drawn')
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_import_read_{n}.png')
@@ -275,7 +287,11 @@ async def extras_flow(pg, n):
     await pg.evaluate("runEnd()"); await pg.wait_for_timeout(300)
     check(await pg.evaluate("!window.__xss&&!document.querySelector('#runstage img, #runstage script, #runstage .run-card svg')"), f'{n} imported markup executed or rendered')
     check(evil in await pg.inner_text('#runover'), f'{n} imported text not shown literally')
-    await pg.evaluate("route()"); await pg.click('.run-impsets button'); await pg.wait_for_timeout(300)
+    await pg.evaluate("RUN.over=true;route()")
+    if await pg.locator('.run-impsets button').count():
+        await pg.click('.run-impsets button'); await pg.wait_for_timeout(300)
+    else:
+        check(False, f'{n} no imported set to remove')
     check(await pg.evaluate("runImpLoad().sets.length===0&&runSrc()==='both'"), f'{n} remove set')
     check(await pg.evaluate("[QB.length,RF.length,XQ.length]") == builtin, f'{n} built-in pools changed')
     await pg.evaluate("localStorage.setItem('n316e4:runimport','{broken');route()")
@@ -340,10 +356,9 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
-            await full_flow(pg, n, touch)
-            await extras_flow(pg, n)
-            await power_flow(pg, n)
-            await look_flow(pg, n)
+            # each flow starts from a fresh goto; a timeout in one is recorded and the rest still run
+            for flow in (lambda: full_flow(pg, n, touch), lambda: extras_flow(pg, n), lambda: power_flow(pg, n), lambda: look_flow(pg, n)):
+                await guarded(flow, n)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
             print(n, '3D console errors', cerr); check(not cerr, f'{n} 3D console errors {cerr}')
             vid = pg.video
