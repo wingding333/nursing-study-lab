@@ -29,6 +29,9 @@ GEOM = """()=>{const st=document.querySelector('#runstage').getBoundingClientRec
  document.querySelectorAll('#runlanes:not([hidden]) .rl').forEach(b=>{if(parseFloat(getComputedStyle(b).fontSize)<12)bad.push('lane text <12px')});
  if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal overflow');return bad}"""
 FAILS = []
+# Optional filters: PLAYRUN_ONLY=phone|desk, PLAYRUN_FLOWS=full,extras,power,look,fallback,rm (default: all)
+ONLY = os.environ.get('PLAYRUN_ONLY', '')
+FLOWS = set(os.environ.get('PLAYRUN_FLOWS', 'full,extras,power,look,fallback,rm').split(','))
 THREE_DATA = open(THREE_LOCAL).read()
 
 def check(cond, msg):
@@ -332,6 +335,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=GL)
         for w, h, sch, n, touch in [(1512, 860, 'light', 'desk', False), (390, 844, 'dark', 'phone', True)]:
+            if ONLY and n != ONLY: continue
             # ---- 3D pass (records a clip)
             ctx = await b.new_context(viewport={'width': w, 'height': h}, color_scheme=sch, has_touch=touch, is_mobile=touch,
                                       record_video_dir='shots/_vid', record_video_size={'width': w, 'height': h})
@@ -340,10 +344,10 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
-            await full_flow(pg, n, touch)
-            await extras_flow(pg, n)
-            await power_flow(pg, n)
-            await look_flow(pg, n)
+            if 'full' in FLOWS: await full_flow(pg, n, touch)
+            if 'extras' in FLOWS: await extras_flow(pg, n)
+            if 'power' in FLOWS: await power_flow(pg, n)
+            if 'look' in FLOWS: await look_flow(pg, n)
             print(n, '3D pageerrors', errs); check(not errs, f'{n} 3D page errors {errs}')
             print(n, '3D console errors', cerr); check(not cerr, f'{n} 3D console errors {cerr}')
             vid = pg.video
@@ -358,6 +362,7 @@ async def main():
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 except Exception as e:
                     print('video save failed', e)
+            if 'fallback' not in FLOWS: continue
             # ---- fallback pass (WebGL stubbed)
             ctx = await b.new_context(viewport={'width': w, 'height': h}, color_scheme=sch, has_touch=touch, is_mobile=touch)
             pg = await ctx.new_page(); errs = []; cerr = []
@@ -370,7 +375,7 @@ async def main():
             print(n, 'fallback console errors', cerr); check(not cerr, f'{n} fallback console errors {cerr}')
             await ctx.close()
         # ---- reduced motion + calm: still playable, no particles/shake (3D routed)
-        for mode in ['reduce', 'calm']:
+        for mode in (['reduce', 'calm'] if 'rm' in FLOWS else []):
             ctx = await b.new_context(viewport={'width': 1512, 'height': 860}, reduced_motion='reduce' if mode == 'reduce' else 'no-preference')
             pg = await ctx.new_page(); errs = []; cerr = []
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")

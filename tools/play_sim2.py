@@ -1,5 +1,9 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+URL='file://'+os.path.join(ROOT,'dist','index.html')
+os.makedirs(os.path.join(ROOT,'shots'),exist_ok=True);os.chdir(ROOT)
 ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(o.length){o[0].click();if(o[2]&&!r.querySelector('.box:not(:empty)'))o[2].click();return}
  r.querySelectorAll('tr[data-r]').forEach(t=>t.querySelector('.cell').click());r.querySelectorAll('.dd').forEach(s=>{s.selectedIndex=1;s.dispatchEvent(new Event('change'))});
@@ -46,7 +50,7 @@ async def main():
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#sim');await pg.wait_for_timeout(400)
+            await pg.goto(URL+'#sim');await pg.wait_for_timeout(400)
             if await pg.evaluate(OVF):errs.append('overflow home')
             await pg.screenshot(path=f'shots/sim2_home_{n}.png',full_page=True)
             keys=await pg.evaluate("SIM.filter(m=>+m.tp.slice(1)>=14).map(m=>m.id.replace(/^sim-/,''))");bad=[];seen=set()
@@ -68,7 +72,7 @@ async def main():
                     await pg.click('#simnext button');await pg.wait_for_timeout(40)
                 if not await pg.query_selector('.sim-res'):bad.append((key,'no result'))
                 if mi==0:await pg.screenshot(path=f'shots/sim2_result_{n}.png',full_page=True)
-            await pg.goto('file:///home/claude/hub/dist/index.html#sim');await pg.wait_for_timeout(300)
+            await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'shots/sim2_home_done_{n}.png',full_page=True)
             done=await pg.evaluate("Object.keys(store.get('simdone',{})).length")
             for f in ['50','51','21']:
