@@ -1,0 +1,124 @@
+# Studio, self-hosted. Three containers: Postgres (db), a local llama.cpp model server (model), and the
+# app itself. `db` and `model` are NOT published to the host network at all — the app reaches them only
+# over the internal `backend` network, which has no route out to the `frontend` network the app's TLS
+# port is published on. This is the concrete version of RELEASE_GATES.tsv's G04 requirement ("DB/model/
+# admin unavailable to clients") for a single-machine deployment; it does not by itself satisfy G04's full
+# evidence requirement (network policy docs, capture logs, egress/route tests), which still needs doing
+# against whatever host actually runs this.
+#
+# Quick start:
+#   cp deploy/.env.example deploy/.env            # fill in real passwords/paths
+#   ./deploy/render-db-roles.sh deploy/.env       # fills {{MIGRATOR_PASSWORD}}/{{APP_PASSWORD}} -> db_roles.rendered.sql
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#   docker compose -f deploy/docker-compose.yml exec app alembic upgrade head
+#   docker compose -f deploy/docker-compose.yml exec app python -m app.admin init --owner "Lia"
+#
+# This file has not been run here (no Docker daemon in this sandbox) — verify the full `up` cycle,
+# including the migration and admin-init steps, on the machine that will actually host it before
+# relying on it.
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${PG_SUPERUSER_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Postgres's docker-entrypoint-initdb.d does NOT substitute {{PLACEHOLDER}} tokens in .sql files —
+      # db_roles.sql ships with them literal. render-db-roles.sh fills them with the real passwords from
+      # .env and writes db_roles.rendered.sql (gitignored), which is what actually gets mounted here.
+      - ./db_roles.rendered.sql:/docker-entrypoint-initdb.d/01-db_roles.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No `ports:` entry — not reachable from the host or the `frontend` network, only from `app` on
+    # `backend`.
+
+  model:
+    # Replace with the actual llama.cpp server image/tag you use; placeholder here since this project
+    # has not pinned one. Mount your chosen GGUF model file read-only.
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: ["-m", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080"]
+    volumes:
+      - ${STUDIO_MODEL_PATH:?set in .env, path to a .gguf file}:/models/model.gguf:ro
+    networks: [backend]
+    # No `ports:` entry — loopback-only from the app's point of view, matching app/ai/model.py's own
+    # comment ("Loopback only; there is no cloud fallback").
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      model:
+        condition: service_started
+    environment:
+      STUDIO_DATABASE_URL_APP: postgresql+psycopg://studio_app:${APP_PASSWORD:?set in .env}@db:5432/studio
+      STUDIO_DATABASE_URL_MIGRATE: postgresql+psycopg://studio_migrator:${MIGRATOR_PASSWORD:?set in .env}@db:5432/studio
+      STUDIO_TENANT_ID: ${STUDIO_TENANT_ID:?set in .env, a UUID you generate once and keep}
+      STUDIO_SERVER_ID: ${STUDIO_SERVER_ID:-studio-local}
+      STUDIO_RP_ID: ${STUDIO_RP_ID:?set in .env, e.g. studio.example.org}
+      STUDIO_ORIGIN: ${STUDIO_ORIGIN:?set in .env, e.g. https://studio.example.org}
+      STUDIO_BIND: 0.0.0.0
+      STUDIO_PORT: "8443"
+      STUDIO_TLS_CERT: /etc/studio/tls/fullchain.pem
+      STUDIO_TLS_KEY: /etc/studio/tls/privkey.pem
+      STUDIO_DATA_DIR: /var/lib/studio
+      STUDIO_KEK_DIR: /var/lib/studio/keys
+      STUDIO_AUDIT_DIR: /var/lib/studio/audit-checkpoints
+      STUDIO_LLAMA_URL: http://model:8080
+    volumes:
+      - studio_data:/var/lib/studio
+      - ${STUDIO_TLS_DIR:?set in .env, directory holding fullchain.pem and privkey.pem}:/etc/studio/tls:ro
+    networks: [backend, frontend]
+    ports:
+      - "${STUDIO_PUBLISHED_PORT:-8443}:8443"   # the only container port published to the host
+
+  # Runs the nightly backup + retention script inside the app's own image/dependencies, so it can call
+  # `python -m app.admin backup` with the same environment the app uses. Fills the gap OPERATIONS.md
+  # names directly: "Nothing schedules or expires backups: set a retention period and delete old
+  # archives yourself." See backup-cron.sh for the retention logic and backup-timer.cron for the schedule.
+  backup:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on: [db]
+    user: root   # backup-loop.sh/backup-cron.sh need to write studio_backups; the app image's default
+                  # non-root `studio` user already owns /var/lib/studio, so this only affects this service
+    entrypoint: ["/usr/local/bin/backup-loop.sh"]
+    environment:
+      STUDIO_DATABASE_URL_APP: postgresql+psycopg://studio_app:${APP_PASSWORD:?set in .env}@db:5432/studio
+      STUDIO_TENANT_ID: ${STUDIO_TENANT_ID:?set in .env}
+      STUDIO_DATA_DIR: /var/lib/studio
+      STUDIO_KEK_DIR: /var/lib/studio/keys
+      STUDIO_AUDIT_DIR: /var/lib/studio/audit-checkpoints
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      - studio_data:/var/lib/studio
+      - studio_backups:/var/lib/studio-backups   # offline-copy target; see OPERATIONS.md on moving this off-host
+      - ./backup-cron.sh:/usr/local/bin/backup-cron.sh:ro
+      - ./backup-loop.sh:/usr/local/bin/backup-loop.sh:ro
+    networks: [backend]
+    # This container still needs libpq/psycopg + the app package to invoke `python -m app.admin backup`,
+    # hence reusing the app Dockerfile rather than a bare cron image. Scripts are bind-mounted read-only
+    # rather than copied into the image so a schedule/retention tweak doesn't need a rebuild.
+
+networks:
+  backend:
+    internal: true   # no route to the outside world at all — db and model are unreachable from anywhere
+                      # except containers on this network
+  frontend: {}        # only `app` is attached here, and only its published TLS port leaves the host
+
+volumes:
+  pgdata:
+  studio_data:
+  studio_backups:
