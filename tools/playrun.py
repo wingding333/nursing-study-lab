@@ -6,7 +6,7 @@ obstacle = -50 pts not a heart, end-run summary, Review these) at 1512x860 light
 and calm. Saves screenshots to shots/run3d_*.png and short clips to shots/run3d_<n>.webm/.mp4.
 Fails (exit 1) on any page error, console error, horizontal overflow, overlay outside the stage, stuck state, small lane text,
 or a broken heart/score rule. Run from repo root. Needs three@0.170.0 unpacked at THREE_LOCAL (npm pack three@0.170.0)."""
-import asyncio, sys, os, glob, subprocess
+import asyncio, sys, os, glob, subprocess, threading, functools, http.server
 from playwright.async_api import async_playwright
 
 THREE_LOCAL = '/tmp/threepack/package/build/three.module.js'
@@ -29,6 +29,17 @@ GEOM = """()=>{const st=document.querySelector('#runstage').getBoundingClientRec
  document.querySelectorAll('#runlanes:not([hidden]) .rl').forEach(b=>{if(parseFloat(getComputedStyle(b).fontSize)<12)bad.push('lane text <12px')});
  if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal overflow');return bad}"""
 FAILS = []
+# Serve dist/ over http://127.0.0.1 instead of file://. Headless Chromium intermittently (~20% per reload, measured 12/5)
+# drops ALL file:// localStorage across pg.reload() in a fresh context (sessionStorage survives), which made the
+# import-persistence check fail at random; over http the same flow lost 0 of 30. Override with PLAYRUN_PAGE.
+def _serve(root):
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Quiet, directory=root)
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+PAGE = os.environ.get('PLAYRUN_PAGE') or _serve('/home/claude/hub/dist')
 # Optional filters: PLAYRUN_ONLY=phone|desk, PLAYRUN_FLOWS=full,extras,power,look,fallback,rm (default: all)
 ONLY = os.environ.get('PLAYRUN_ONLY', '')
 FLOWS = set(os.environ.get('PLAYRUN_FLOWS', 'full,extras,power,look,fallback,rm').split(','))
@@ -118,7 +129,7 @@ async def boss(pg, tag, shot=None):
 
 async def full_flow(pg, n, touch):
     """Comprehensive flow in the 3D renderer (CDN routed)."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(PAGE + '#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','normal');store.set('runskin','teal');store.set('runparty',false);route()")
     check(await wait3d(pg), f'{n} 3D renderer never became ready')
     check(await pg.evaluate("!!document.querySelector('#runcv3d')"), f'{n} 3D canvas missing')
@@ -206,7 +217,7 @@ async def full_flow(pg, n, touch):
 
 async def fallback_flow(pg, n, touch):
     """WebGL stubbed out -> 3D import never fires -> 2.5D canvas fallback must carry the game."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(PAGE + '#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');route()"); await pg.wait_for_timeout(300)
     check(await pg.evaluate("RUN3D_state==='failed'&&!run3dOn()"), f'{n} fallback: 3D should be unavailable')
     check(await pg.evaluate("!document.querySelector('#runcv3d')"), f'{n} fallback: 3D canvas should not exist')
@@ -225,7 +236,7 @@ HTMLCanvasElement.prototype.getContext=function(t,...a){if(typeof t==='string'&&
 
 async def extras_flow(pg, n):
     """Coin trails, question import (all formats, validation, escaping, removal) and phone Start placement."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(PAGE + '#run')
     await pg.evaluate("localStorage.removeItem('n316e4:runimport');store.set('runsrc','both');store.set('runtheme','hall');store.set('runspeed','chill');store.set('runimpopen',false);route()")
     await pg.wait_for_timeout(600)
     if n == 'phone':
@@ -287,7 +298,7 @@ async def extras_flow(pg, n):
 
 async def power_flow(pg, n):
     """Hint Beacon, Extra Shield, volume and fullscreen."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(PAGE + '#run')
     await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runvol',1);route()"); await pg.wait_for_timeout(500)
     await pg.evaluate("runStart();RUN.noToken=true;RUN.noCoins=true")
     # collect both pickups by running through them
@@ -320,7 +331,7 @@ async def power_flow(pg, n):
 
 async def look_flow(pg, n):
     """Every character choice builds and renders in 3D without errors."""
-    await pg.goto('file:///home/claude/hub/dist/index.html#run')
+    await pg.goto(PAGE + '#run')
     await pg.evaluate("store.set('runtheme','hall');route()"); check(await wait3d(pg), f'{n} look: 3D not ready')
     for i, (tone, hair, build) in enumerate([('deep', 'bun', 'broad'), ('tan', 'short', 'slim'), ('light', 'pony', 'std')]):
         await pg.evaluate(f"store.set('runlook',{{tone:'{tone}',hair:'{hair}',build:'{build}'}});route()"); await pg.wait_for_timeout(1500)
@@ -382,7 +393,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: cerr.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await route_cdn(pg)
-            await pg.goto('file:///home/claude/hub/dist/index.html#run')
+            await pg.goto(PAGE + '#run')
             if mode == 'calm':
                 await pg.evaluate("document.documentElement.classList.add('calm')")
             await pg.evaluate("store.set('runtheme','hall');store.set('runspeed','chill');store.set('runparty',true);route()"); await pg.wait_for_timeout(400)
