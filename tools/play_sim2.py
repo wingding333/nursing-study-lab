@@ -1,6 +1,10 @@
 import asyncio,sys,os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('shots',exist_ok=True)
-URL='file://'+os.path.join(ROOT,'dist/index.html')
+import http.server,threading,functools
+_H=functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.path.join(ROOT,'dist'))
+_H.log_message=lambda *a,**k:None
+_SRV=http.server.ThreadingHTTPServer(('127.0.0.1',0),_H);threading.Thread(target=_SRV.serve_forever,daemon=True).start()
+URL='http://127.0.0.1:%d/index.html'%_SRV.server_address[1]
 from playwright.async_api import async_playwright
 ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(o.length){o[0].click();if(o[2]&&!r.querySelector('.box:not(:empty)'))o[2].click();return}

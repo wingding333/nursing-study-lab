@@ -63,30 +63,129 @@ VIEWS.sim=(arg)=>{if(arg){const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(
    :`<div class=card><p>No sim modules for this chapter yet.</p></div>`}`};
 
 /* ---------- RUN ---------- */
-function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:0,st:[],ck:[],qi:0};
-  const ch=t?t.ch:'';const nx=simNext(m);
-  return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a>${t?`<span class="pill ${CH[ch].cls}">${esc(CH[ch].name)} · ${esc(label(t))}</span>`:''}<span class=pill style="--rc:${(SIMREG[m.region]||{}).c}">${esc(simRegName(m.region))}</span></div>
-  <h1 class=sim-title>${esc(m.title)}</h1><p class=sim-intro>${m.intro||''}</p>
-  ${simLevelBar()}
-  <div class=sim-prog><div class=sim-dots id=simdots></div><span id=simprogtx class=small></span></div>
-  <div id=simstage></div>
+/* Premium sim-room UI (12/6 reference direction): lit hospital-room scene (SVG), frosted-glass HUD panels, live bedside monitor (canvas ring buffers,
+   reacts to correct/wrong actions), equipment panel, briefing + objectives + roles, Team Communication bar, Focus and Low-distraction toggles.
+   One rAF loop (SIMLOOP) runs only while #simmon is in the DOM; it stops itself on route change, so nothing leaks. */
+const SIMROLES=[['Team Lead','Nursing Student (You)',['pick','vitals']],['Primary Nurse','Student 2',['sort']],['Medication Nurse','Student 3',['calc']],['Documentation','Student 4',['order']]];
+const SIMSAY=['Introduce yourself and verify two patient identifiers.','Starting a focused assessment now.','SBAR to provider: situation, background, assessment, request.','Reassessing after the intervention.'];
+const SIMNORM={hr:78,spo2:97,rr:16,sys:118,dia:72};
+const simTxt=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const simFocus=()=>!!store.get('simFocus',false), simLow=()=>!!store.get('simLow',false)||document.documentElement.classList.contains('calm');
+function simPt(m){const intro=simTxt(m.intro);const vm=m.steps.find(s=>s.mon);const mon=vm&&vm.mon;
+  let name='',age='';const r=intro.match(/^((?:Mr|Mrs|Ms|Mx|Dr)\.?\s+[\w'’\-]+),?\s*(\d{1,3})?/);
+  if(mon&&mon.who){const w=mon.who.split(',');name=w[0].trim();age=(w[1]||'').trim()}else if(r){name=r[1];age=r[2]||''}
+  const sent=intro.split(/(?<=[.?!])\s+/);
+  return {name:name||'Simulated client',age:age?age+' years':'Age per scenario',hx:mon&&mon.dx?mon.dx:(sent[0]||'').slice(0,90),pres:(sent.slice(name?1:0).join(' ')||intro).slice(0,200)}}
+function simObjs(m){return m.steps.map(s=>{const t=simTxt(s.prompt);let f=t.split(/(?<=[.?!])\s/)[0];if(f.length>64)f=f.slice(0,61).replace(/\s+\S*$/,'')+'…';return f})}
+function simVitBase(m,i){const s=m.steps[i];const mon=(s&&s.mon)||(m.steps.find(x=>x.mon)||{}).mon;
+  if(!mon)return {...SIMNORM};const bp=String(mon.bp||'').split('/');return {hr:+mon.hr||78,spo2:+mon.spo2||97,rr:+mon.rr||16,sys:+bp[0]||118,dia:+bp[1]||72}}
+function simRoomSVG(m){return `<svg class=simscene viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden=true focusable=false>
+ <defs><linearGradient id=smw x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="var(--surface2)"/><stop offset=1 stop-color="var(--surface3)"/></linearGradient>
+ <linearGradient id=smf x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="var(--surface3)"/><stop offset=1 stop-color="var(--line-strong)"/></linearGradient>
+ <radialGradient id=sml cx=.5 cy=0 r=.9><stop offset=0 stop-color="var(--surface)" stop-opacity=".95"/><stop offset=1 stop-color="var(--surface)" stop-opacity="0"/></radialGradient>
+ <radialGradient id=smg cx=.5 cy=.5 r=.5><stop offset=0 stop-color="var(--accent)" stop-opacity=".35"/><stop offset=1 stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs>
+ <rect width=1200 height=640 fill="url(#smw)"/><rect y=470 width=1200 height=170 fill="url(#smf)"/><rect y=466 width=1200 height=6 fill="var(--line-strong)" opacity=".6"/>
+ <g class=smlights><rect x=120 y=14 width=260 height=16 rx=8 fill="var(--surface)"/><rect x=470 y=14 width=260 height=16 rx=8 fill="var(--surface)"/><rect x=820 y=14 width=260 height=16 rx=8 fill="var(--surface)"/>
+  <ellipse cx=250 cy=120 rx=260 ry=190 fill="url(#sml)"/><ellipse cx=600 cy=120 rx=260 ry=190 fill="url(#sml)"/><ellipse cx=950 cy=120 rx=260 ry=190 fill="url(#sml)"/></g>
+ <g opacity=.5>${Array.from({length:9},(_,i)=>`<rect x=${70+i*14} y=70 width=10 height=250 rx=3 fill="var(--surface)"/>`).join('')}</g>
+ <ellipse cx=860 cy=470 rx=300 ry=70 fill="url(#smg)"/>
+ <g class=smbed><rect x=640 y=396 width=470 height=26 rx=8 fill="var(--faint)" opacity=".55"/><rect x=654 y=420 width=14 height=56 fill="var(--faint)" opacity=".5"/><rect x=1082 y=420 width=14 height=56 fill="var(--faint)" opacity=".5"/>
+  <rect x=650 y=352 width=450 height=52 rx=16 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=1070 y=300 width=34 height=104 rx=10 fill="var(--faint)" opacity=".55"/>
+  <ellipse cx=760 cy=336 rx=44 ry=22 fill="var(--surface)" stroke="var(--line-strong)"/><circle cx=760 cy=326 r=22 fill="var(--ink)" opacity=".2"/><path d="M788 340 C840 322 930 330 1060 346 L1060 372 L788 372Z" fill="var(--accent)" opacity=".22"/>
+  <path d="M740 346 C790 318 880 322 1060 340" fill=none stroke="var(--ink)" stroke-opacity=.12 stroke-width=14 stroke-linecap=round/></g>
+ <g class=smiv><rect x=588 y=120 width=6 height=356 rx=3 fill="var(--faint)" opacity=".7"/><rect x=560 y=120 width=62 height=5 rx=2 fill="var(--faint)" opacity=".7"/>
+  <rect x=566 y=128 width=22 height=44 rx=7 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=568 y=146 width=18 height=24 rx=5 fill="var(--accent)" opacity=".35"/><path d="M577 172V232L640 340" fill=none stroke="var(--line-strong)" stroke-width="2"/>
+  <circle class=smdrip cx=577 cy=182 r=3 fill="var(--accent)"/></g>
+ <g opacity=.55><rect x=60 y=392 width=210 height=74 rx=10 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=72 y=404 width=186 height=8 rx=4 fill="var(--line-strong)"/><rect x=72 y=424 width=186 height=8 rx=4 fill="var(--line-strong)"/><rect x=72 y=444 width=186 height=8 rx=4 fill="var(--line-strong)"/></g></svg>`}
+function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:0,st:[],ck:[],qi:0,el:0,paused:false,spike:0,glow:0,say:'',v:null};
+  const ch=t?t.ch:'';const nx=simNext(m);const pt=simPt(m);const reg=simRegName(m.region);const vent=m.region==='lungs';
+  const fo=simFocus(),lo=simLow();
+  const roles=SIMROLES.map((r,i)=>`<div class="simrole" data-k="${r[2].join(' ')}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+  const equip=vent?`<div class="simeq glass"><h4>Ventilator <small>A/C VC · illustrative</small></h4><div class=simeq-g><span><small>Vt</small>450 mL</span><span><small>RR set</small>14</span><span><small>FiO₂</small>0.40</span><span><small>PEEP</small>5 cmH₂O</span></div></div>`
+   :`<div class="simeq glass"><h4>Infusion pump <small>Channel 1 · illustrative</small></h4><div class=simeq-g><span><small>Rate</small>75 mL/h</span><span><small>Status</small><i class=simrun></i>Running</span><span><small>Line</small>Primed</span></div></div>`;
+  return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a></div>
+  <div class="simroom${fo?' focus':''}${lo?' lowd':''}" id=simroom>${simRoomSVG(m)}
+  <div class=simhud>
+   <div class="simtop glass"><span class=simbrand><svg width=22 height=22 viewBox="0 0 24 24" aria-hidden=true><rect x=9 y=2 width=6 height=20 rx=2 fill="var(--accent)"/><rect x=2 y=9 width=20 height=6 rx=2 fill="var(--accent)"/></svg><b>Medical Simulation</b><em>Sim Lab</em></span>
+    <span class=simchips>${t?`<span class="pill ${CH[ch].cls}">${esc(CH[ch].name)} · ${esc(label(t))}</span>`:''}<span class=pill style="--rc:${(SIMREG[m.region]||{}).c}">${esc(reg)}</span></span>
+    <span class=simtimer><svg width=20 height=20 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 aria-hidden=true><circle cx=12 cy=13 r=8 /><path d="M12 9v4l3 2M9 2h6"/></svg><b id=simclock>00:00</b><small>Scenario time</small><button type=button class="simpause" id=simpausebtn aria-label="Pause scenario" onclick="simPause()">❚❚</button></span>
+    <span class=simmode><span class="simlvchip ${simLevel()}">${SIMLVI[simLevel()][0]} mode</span><span class=simxp title="Level progress"><b id=simlv></b><i><u id=simxpb></u></i></span></span></div>
+   <div class=simmain>
+    <div class="simcol simcolL"><div class="simbrief glass"><h3>Scenario</h3><h2 class=sim-title>${esc(m.title)}</h2>
+      <dl><div><dt>Patient</dt><dd>${esc(pt.name)}</dd></div><div><dt>Age</dt><dd>${esc(pt.age)}</dd></div><div><dt>Hx</dt><dd>${esc(pt.hx)}</dd></div></dl><p class=simpres><b>Presenting:</b> ${esc(pt.pres)}</p>
+      <details class=simfull><summary>Full scenario</summary><p class=sim-intro>${m.intro||''}</p></details></div>
+     <div class="simroles glass"><h4>Role assignments</h4>${roles}</div>
+     <div class="simmodes glass"><h4>Modes</h4><button type=button class="simtog${fo?' on':''}" id=simfocusb role=switch aria-checked="${fo}" onclick="simToggle('Focus')"><span><b>Focus mode</b><small>Hides side panels. One task at a time.</small></span><i></i></button>
+      <button type=button class="simtog${lo?' on':''}" id=simlowb role=switch aria-checked="${lo}" onclick="simToggle('Low')"><span><b>Low-distraction mode</b><small>Stops animation and flashing alarms.</small></span><i></i></button>${simLevelBar()}</div></div>
+    <div class="simcol simcolC"><div class="simpips glass"><div class=sim-dots id=simdots></div><span id=simprogtx class=small></span></div>
+     <div class=simstagewrap><div id=simstage></div><div class=simpausev id=simpausev hidden><b>Paused</b><span>Timer and monitor are stopped.</span><button type=button class="btn primary" onclick="simPause()">Resume</button></div></div></div>
+    <div class="simcol simcolR"><div class="simmonc glass" id=simmonc><div class=simmonh><span>● BEDSIDE MONITOR</span><span class=simal id=simal hidden>ALARM</span></div><canvas id=simmon width=360 height=200 role=img aria-label="Live bedside monitor"></canvas><p class=sr id=simmonsr aria-live=off></p></div>
+     ${equip}
+     <div class="simobj glass"><h4>Scenario objectives <span id=simobjn></span></h4><div class=simbar2><i id=simobjb></i></div><ul id=simobjl></ul></div></div>
+   </div>
+   <div class="simcomm glass"><b class=simcomm-h>Team communication</b><div class=simsay role=group aria-label="Spoken prompts">${SIMSAY.map((x,i)=>`<button type=button class=simsayb aria-pressed=false onclick="simSay(${i})">${x}</button>`).join('')}</div>
+    <div class=simsayout id=simsayout aria-live=polite></div><span class=simcommbtns><button type=button class=btn onclick="simPause()">Pause</button><button type=button class="btn primary" id=simnextb onclick="simNextBtn()">Next step →</button></span></div>
+  </div></div>
   <div class=sim-foot><button class=btn onclick="simRestart()">Restart module</button>${nx?`<button class=btn onclick="SIMS=null;location.hash='sim-${simKey(nx)}'">Next module →</button>`:''}</div>`}
+function simToggle(w){const k='sim'+w;const v=!store.get(k,false);store.set(k,v);const r=$('#simroom');if(!r)return;
+  r.classList.toggle(w==='Focus'?'focus':'lowd',w==='Focus'?v:simLow());const b=$(w==='Focus'?'#simfocusb':'#simlowb');if(b){b.classList.toggle('on',v);b.setAttribute('aria-checked',v)}}
+function simPause(){if(!SIMS)return;SIMS.paused=!SIMS.paused;const v=$('#simpausev'),st=$('#simstage'),b=$('#simpausebtn');if(v)v.hidden=!SIMS.paused;if(st)st.inert=SIMS.paused;if(b){b.textContent=SIMS.paused?'▶':'❚❚';b.setAttribute('aria-label',SIMS.paused?'Resume scenario':'Pause scenario')}}
+function simSay(i){const out=$('#simsayout');if(!out)return;document.querySelectorAll('.simsayb').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const rep=['Team: Verified. Wristband and chart match.','Team: Ready. Reporting findings as you go.','Provider: Listening. Give me your recommendation.','Team: Reassessment logged.'][i];out.innerHTML=`<span><b>You:</b> ${esc(SIMSAY[i])}</span> <span class=simrep>${rep}</span>`}
+function simNextBtn(){const b=document.querySelector('#simnext .btn.primary');if(b)b.click();else{const s=$('#simnext');if(s)s.scrollIntoView({block:'nearest'})}}
+function simReact(good){if(!SIMS)return;if(good<0)SIMS.spike=1;else SIMS.glow=1}
+function simHud(){const m=simCur();if(!m||!$('#simroom'))return;const o=simObjs(m),n=m.steps.length;const done=m.steps.filter((x,i)=>SIMS.st[i]!=null).length;
+  const l=$('#simobjl');if(l)l.innerHTML=o.map((x,i)=>`<li class="${SIMS.st[i]!=null?'ok':i===SIMS.i?'cur':''}"><span class=cb>${SIMS.st[i]!=null?'✓':''}</span>${esc(x)}</li>`).join('')+`<li class="${SIMS.i>=n+(m.check||[]).length?'ok':SIMS.i>=n?'cur':''}"><span class=cb>${SIMS.i>=n+(m.check||[]).length?'✓':''}</span>Check yourself questions</li>`;
+  const c=$('#simobjn');if(c)c.textContent=done+' / '+n+' complete';const bb=$('#simobjb');if(bb)bb.style.width=(100*done/Math.max(1,n))+'%';
+  document.querySelectorAll('.simrole').forEach(r=>{const k=(SIMS.i<n?m.steps[SIMS.i].kind:'pick');r.classList.toggle('on',r.dataset.k.split(' ').includes(k))});
+  const lv=$('#simlv');if(lv&&typeof Gx!=='undefined'){lv.textContent='Lv '+Gx.level();const x=$('#simxpb');if(x)x.style.width=Gx.lvlPct()+'%'}
+  const nb=$('#simnextb');if(nb)nb.disabled=!document.querySelector('#simnext .btn.primary')}
+/* live monitor: ring buffers per trace, phase accumulators so rate changes stay smooth */
+let SIMLOOP=0;
+function simLoopStart(){cancelAnimationFrame(SIMLOOP);const cv=$('#simmon');if(!cv)return;const m=simCur();if(!m)return;const ctx=cv.getContext('2d');
+  const N=240,SW=5;let last=performance.now(),acc=0,ph=0,rph=0,gap=0,sx=0,lastLo=0,cw=0;const buf=[0,1,2,3].map(()=>new Float32Array(N));let ptr=0;
+  const V=SIMS.v||(SIMS.v={...simVitBase(m,SIMS.i)}),S0=SIMS;const cols=['#22C55E','#38BDF8','#F87171','#FACC15'];const gs=(x,c,w)=>Math.exp(-((x-c)/w)*((x-c)/w));
+  const frame=now=>{if(cv!==$('#simmon')||!cv.isConnected||!SIMS||SIMS.id!==m.id){SIMLOOP=0;return}SIMLOOP=requestAnimationFrame(frame);
+    const dt=Math.min(.1,(now-last)/1000);last=now;const low=simLow();
+    if(!SIMS.paused){SIMS.el+=dt;SIMS.spike=Math.max(0,SIMS.spike-dt/8);SIMS.glow=Math.max(0,SIMS.glow-dt/1.2)}
+    const clk=$('#simclock');if(clk){const sec=Math.floor(SIMS.el),tx=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(clk.textContent!==tx)clk.textContent=tx}
+    const doneN=SIMS.st.filter(x=>x&&x[0]>=x[1]).length,p=Math.min(1,doneN/Math.max(1,m.steps.length));const b=simVitBase(m,Math.min(SIMS.i,m.steps.length-1)),sp=SIMS.spike;
+    const T={hr:b.hr+(SIMNORM.hr-b.hr)*.55*p+16*sp,spo2:b.spo2+(SIMNORM.spo2-b.spo2)*.6*p-3*sp,rr:b.rr+(SIMNORM.rr-b.rr)*.5*p+4*sp,sys:b.sys+(SIMNORM.sys-b.sys)*.5*p+10*sp,dia:b.dia+(SIMNORM.dia-b.dia)*.5*p+5*sp};
+    const k=SIMS.paused?0:Math.min(1,dt*1.6);for(const q in T)V[q]+=(T[q]-V[q])*k;
+    const alarm=V.spo2<90||V.hr>=120||V.hr<=45||V.sys<90;
+    if(!low&&!SIMS.paused){acc+=dt/SW*N;let n=Math.floor(acc);acc-=n;n=Math.min(n,N);const ds=SW/N;
+      while(n-->0){ph=(ph+ds*V.hr/60)%1;rph=(rph+ds*V.rr/60)%1;const e=.12*gs(ph,.15,.03)-.1*gs(ph,.27,.008)+gs(ph,.3,.011)-.2*gs(ph,.33,.01)+.26*gs(ph,.58,.05);
+        const pp=(ph+.88)%1,pl=gs(pp,.2,.09)+.28*gs(pp,.45,.07),ab=gs(pp,.18,.08)+.18*gs(pp,.42,.06),rs=Math.sin(rph*6.283);
+        buf[0][ptr]=e;buf[1][ptr]=pl;buf[2][ptr]=ab;buf[3][ptr]=rs;ptr=(ptr+1)%N;gap=ptr}}
+    if(now-lastLo<(low?500:30)&&cw)return;lastLo=now;
+    const dpr=Math.min(devicePixelRatio||1,1.25),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}cw=cv.width;
+    const W=cv.width,H=cv.height,tw=W*.66,rh=H/4;ctx.fillStyle='#04070c';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(120,160,200,.07)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<tw;x+=tw/12){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<=H;y+=rh/2){ctx.moveTo(0,y);ctx.lineTo(tw,y)}ctx.stroke();
+    const amp=[.38,.36,.38,.3],base=[.62,.85,.85,.5];const vals=[Math.round(V.hr),Math.round(V.spo2),Math.round(V.sys)+'/'+Math.round(V.dia),Math.round(V.rr)],labs=['HR','SpO₂','BP','RR'];
+    for(let r=0;r<4;r++){const y0=r*rh;ctx.strokeStyle=cols[r];ctx.lineWidth=Math.max(1.5,dpr*1.4);ctx.beginPath();let pen=false;
+      for(let i=0;i<N;i++){const idx=(gap+i)%N;const x=i/N*tw;if(i>N-9){pen=false;continue}const y=y0+rh*(base[r]-buf[r][idx]*amp[r]);if(!pen){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y)}ctx.stroke();
+      ctx.fillStyle=cols[r];ctx.font=`700 ${Math.round(rh*.2)}px system-ui,sans-serif`;ctx.textAlign='left';ctx.fillText(labs[r],tw+W*.03,y0+rh*.34);
+      ctx.font=`700 ${Math.round(rh*(r===2?.42:.55))}px system-ui,sans-serif`;ctx.textAlign='right';ctx.fillText(vals[r],W-W*.03,y0+rh*.88)}
+    ctx.strokeStyle=alarm?(low||Math.floor(now/450)%2?'#EF4444':'rgba(239,68,68,.2)'):SIMS.glow>0?`rgba(34,197,94,${SIMS.glow})`:'rgba(120,160,200,.18)';ctx.lineWidth=3;ctx.strokeRect(1.5,1.5,W-3,H-3);
+    const al=$('#simal');if(al&&al.hidden===alarm)al.hidden=!alarm;
+    if(now-sx>1500){sx=now;const sr=$('#simmonsr');if(sr)sr.textContent=`HR ${Math.round(V.hr)}, SpO2 ${Math.round(V.spo2)} percent, BP ${Math.round(V.sys)} over ${Math.round(V.dia)}, RR ${Math.round(V.rr)}`}};
+  SIMLOOP=requestAnimationFrame(frame)}
 function simNext(m){const ms=simMods();const i=ms.indexOf(m);return i>=0?ms[i+1]:null}
-VIEWS.sim.after=(arg)=>{if(!arg)return;const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(m)simPaint(m)};
+VIEWS.sim.after=(arg)=>{if(!arg){cancelAnimationFrame(SIMLOOP);SIMLOOP=0;return}const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(m){simPaint(m);simPause();simPause();simLoopStart()}};
 function simCur(){return SIM.find(x=>SIMS&&x.id===SIMS.id)}
 function simRestart(){const m=simCur();SIMS=null;if(m){route()}}
-function simPaintProg(m){const n=m.steps.length,c=(m.check||[]).length,tot=n+c+1;const pos=SIMS.i;
+function simPaintProg(m){simHud();const n=m.steps.length,c=(m.check||[]).length,tot=n+c+1;const pos=SIMS.i;
   const lab=i=>i<n?(SIMKIND[m.steps[i].kind]||'Step'):i<n+c?'Check '+(i-n+1):'Result';
-  $('#simdots').innerHTML=Array.from({length:tot},(_,i)=>`<span class="sd${i<pos?' past':''}${i===pos?' cur':''}${i>=n&&i<n+c?' ck':''}${i===tot-1?' end':''}" title="${lab(i)}"></span>`).join('');
+  $('#simdots').innerHTML=Array.from({length:tot},(_,i)=>`<span class="sd${i<pos?' past':''}${i===pos?' cur':''}${i>=n&&i<n+c?' ck':''}${i===tot-1?' end':''}" title="${lab(i)}">${i===tot-1?'★':i+1}</span>`).join('');
   $('#simprogtx').textContent=pos<n?`Step ${pos+1} of ${n} · ${lab(pos)}`:pos<n+c?`Check yourself ${pos-n+1} of ${c}`:'Result'}
 function simPaint(m){if(!$('#simstage'))return;simPaintProg(m);const n=m.steps.length,c=(m.check||[]).length,h=$('#simstage');
   if(SIMS.i<n)return simStep(m,m.steps[SIMS.i],h);
   if(SIMS.i<n+c){const k=SIMS.i-n;h.innerHTML=`<div class=sim-ckh><b>Check yourself</b><span class=small>Question ${k+1} of ${c}</span></div><div id=simq></div><div class=sim-next id=simnext></div>`;
-    renderQ(m.check[k],$('#simq'),{counter:`Check ${k+1}/${c}`,onDone:(s,mx)=>{SIMS.ck[k]=[s,mx];$('#simnext').innerHTML=`<button class="btn primary" onclick="simAdv()">${k+1<c?'Next question':'See result'} →</button>`}});return}
+    renderQ(m.check[k],$('#simq'),{counter:`Check ${k+1}/${c}`,onDone:(s,mx)=>{SIMS.ck[k]=[s,mx];simReact(s>=mx?1:-1);simHud();$('#simnext').innerHTML=`<button class="btn primary" onclick="simAdv()">${k+1<c?'Next question':'See result'} →</button>`}});return}
   simResult(m,h)}
 function simAdv(){const m=simCur();if(!m)return;SIMS.i++;simPaint(m);const s=$('.sim-prog');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}
 function simStepDone(ok,max,raise){const m=simCur();const i=SIMS.i;if(SIMS.st[i]==null){SIMS.st[i]=[ok,max];if(typeof Gx!=='undefined')Gx.award(ok,max,null)}else if(raise&&ok>SIMS.st[i][0])SIMS.st[i]=[ok,max];
-  const nx=$('#simnext');if(nx)nx.innerHTML=`<button class="btn primary" onclick="simAdv()">${i+1<m.steps.length?'Next step':'Check yourself'} →</button>`}
+  simReact(ok>=max?1:-1);const nx=$('#simnext');if(nx)nx.innerHTML=`<button class="btn primary" onclick="simAdv()">${i+1<m.steps.length?'Next step':'Check yourself'} →</button>`;simHud()}
 
 function simStep(m,s,h){const k=s.kind;
   h.innerHTML=`<div class="card sim-step k-${k}"><div class=sim-kind><span>${SIMKIND[k]||k}</span><span class="sim-lvpill ${simLevel()}">${SIMLVI[simLevel()][0]}</span></div><div class=sim-prompt>${s.prompt}</div><div id=simbody></div><div id=simfb class=sim-fb></div><div class=sim-next id=simnext></div></div>`;
@@ -113,7 +212,7 @@ function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0,hin
       fb.innerHTML=`<div class="sim-v ok"><b>Correct${tries>1?' (after '+tries+' tries)':''}.</b> ${o[2]}</div>`+
        `<details class=sim-why><summary>Why the other choices are wrong</summary>${s.options.filter(x=>!x[1]).map(x=>`<p><b>${x[0]}</b> — ${x[2]}</p>`).join('')}</details>`;
       simStepDone((lv==='guided'?tries<=2:tries===1&&!hints)?1:0,1)}
-    else{btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
+    else{simReact(-1);btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
 
 /* Keyboard focus survives re-render (12/5): paint() rebuilds the list, so the focused element is lost.
    simRefocus restores focus to the moved item (by selector), else to the same control id, without scrolling. */
