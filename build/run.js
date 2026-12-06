@@ -382,7 +382,7 @@ function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,
     cg.className='run-combo t'+ti+(tier.mult>1?' hot':'');cg.innerHTML=`<b>🔥 ${R.streak}</b><span class=cg-bar><i style="width:${Math.round(pct*100)}%"></i></span><em>×${tier.mult}${tier.name?' '+tier.name:''}</em>`}
     else cg.hidden=true}
   const sc=$('#runscore');if(sc){const target=Math.floor(R.score);if(rm){R.scoreShown=target;sc.textContent=target}else{sc.dataset.t=target;if(!sc._roll)runScoreRoll()}}
-  const pw=$('#runpower');if(pw){pw.innerHTML=(R.hints?`<button onclick="runUseHint()" aria-label="Use hint, ${R.hints} held">💡 Hint ×${R.hints}</button>`:'')+(R.shield?'<span role=img aria-label="Extra shield held">🛡️ Shield</span>':'')}
+  const pw=$('#runpower');if(pw){pw.innerHTML=(R.hints?`<button onclick="runUseHint()" aria-label="Use hint, ${R.hints} held">💡 Hint ×${R.hints}</button>`:'')+(R.shield?'<span role=img aria-label="Extra shield held">🛡️ Shield</span>':'')+(R.seg&&R.seg.mag>0?'<span role=img aria-label="Coin magnet active">🧲 Magnet</span>':'')}
   const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊';runPanels()}
 function runScoreRoll(){const sc=$('#runscore');if(!sc){return}const step=()=>{const sc2=$('#runscore');if(!sc2){return}const t=+sc2.dataset.t||0;const cur=+(sc2.textContent.replace(/[^\d]/g,''))||0;if(cur===t){sc2._roll=0;return}const d=t-cur,n=cur+Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/6));sc2.textContent=(Math.sign(d)>0?Math.min(n,t):Math.max(n,t));sc2._roll=requestAnimationFrame(step)};sc._roll=requestAnimationFrame(step)}
 function runToast(html,ms){const f=$('#runtoast');if(!f)return;f.hidden=false;f.innerHTML=html;clearTimeout(f._t);f._t=setTimeout(()=>{f.hidden=true},ms||1100)}
@@ -411,21 +411,50 @@ function runHitCheck(R,pl){for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.l
   if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return true}}return false}
 /* ----- running segment between questions: lane-dodging stretch with coins (+10) and obstacles (−50, none on Chill), then the next gate -----
    Length: RUN_SPEEDS[speed].seg game seconds (Chill 10, Normal 8, Fast 6). Coins and obstacles stop spawning RUN_SEG_STOP s before the end. */
-function runSegStart(){const R=RUN;if(!R||R.over)return;$('#runstage').classList.add('segrun');R.phase='run';R.seg={t:0,dur:R.sp.seg,c:0,sh:-1,lane:Math.floor(Math.random()*3)};R.nextCoin=R.t+.3;R.nextObs=R.sp.obs&&!R.review?R.t+1.4:1e9;
+function runSegStart(){const R=RUN;if(!R||R.over)return;$('#runstage').classList.add('segrun');R.phase='run';R.seg={t:0,dur:R.sp.seg,c:0,sh:-1,lane:1,chain:0,best:0,mag:0,tr:[],ev:runSegPlan(Math.random,R.review?0:R.sp.obs,R.sp.seg,R.sp.spd*.5),i:0,dn:0};R.nextCoin=1e9;R.nextObs=1e9;
   $('#runflash').hidden=true;$('#runlanes').hidden=true;const sg=$('#runseg'),L=R.gate&&R.gate.it;
-  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
+  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-chain id=rsch aria-hidden=true hidden></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
    <div class=rs-bar aria-hidden=true><i id=rsbar></i><em>🚪 Code room</em></div>
    <div class=rs-recap>${L?`Last answer: <b>${esc(L[1])}</b>`:''}</div>
-   <small class=rs-rule>Collect coins (+10 each) · jump low obstacles, slide under high ones (−50 if hit) · hearts are lost only for wrong answers</small>`;
+   <small class=rs-rule>Collect coins (+10 each) · jump low obstacles, slide under high ones (−50 if hit) · clean dodges build a chain, 3 in a row starts a coin magnet · hearts are lost only for wrong answers</small>`;
   if(runBossNext(R))runToast('👑 Boss question after this run',2200);runHud()}
 function runSegSkip(){const R=RUN;if(!R||R.over||R.paused||R.phase!=='run')return;R.seg=null;runNextGate()}
-function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=S.dur-S.t,pl=Math.round(R.x);
+/* Segment plan (pure, seeded by the caller's rnd so tests are deterministic): a list of timed events {t, coins:[lane...]} or {t, obs:[{k,lane,off}]} (off = seconds after t).
+   Safety invariants (asserted by tools/test_run_segplan.js): no obstacles on Chill / review; every obstacle row leaves at least one lane free at its own time;
+   two obstacles never sit within 0.85 s of each other unless they share a time (a wall, which keeps a free lane) or the same lane (a jump/slide combo, which is 0.9 s apart);
+   rows are at least 0.95 s apart; nothing spawns after dur-RUN_SEG_STOP and every obstacle reaches the player at least 0.4 s before the segment ends (at the nominal speed v). */
+/*PLAN-BEGIN*/
+function runSegPlan(rnd,lv,dur,v){const ev=[],end=dur-RUN_SEG_STOP,fl=30/v,pick=n=>Math.floor(rnd()*n),kind=()=>rnd()<.45?'high':'low';
+  for(let t=.3;t<end;){const n=5+pick(3),zig=rnd()<.35,lanes=[];let l=pick(3);
+    for(let i=0;i<n;i++){if(zig&&i&&i%4===0)l+=l===0?1:l===2?-1:(rnd()<.5?-1:1);lanes.push(l)}
+    ev.push({t,coins:lanes});t+=(n*1.4+2.4)/v}
+  if(lv>0)for(let t=1.4;t<=end;){const r=rnd(),items=[];let foot=0,free=-1;
+    if(r<(lv===2?.3:.15)){free=pick(3);for(let l=0;l<3;l++)if(l!==free)items.push({k:kind(),lane:l,off:0})}
+    else if(r<(lv===2?.3:.15)+.18&&dur>=8){const l=pick(3),a=kind();items.push({k:a,lane:l,off:0},{k:a==='high'?'low':'high',lane:l,off:.9});foot=.9}
+    else if(r<(lv===2?.3:.15)+.36){const l=pick(3),m=l===0?1:l===2?1:(rnd()<.5?0:2);items.push({k:kind(),lane:l,off:0},{k:kind(),lane:m,off:.9});foot=.9}
+    else items.push({k:kind(),lane:pick(3),off:0});
+    if(t+fl+foot>dur-.4){if(foot===0&&free<0)break;t+=.4;continue}
+    ev.push({t,obs:items});if(free>=0)ev.push({t,coins:[free,free,free,free]});t+=foot+(lv===2?.95:1.5)}
+  return ev.sort((a,b)=>a.t-b.t)}
+/*PLAN-END*/
+const RUN_DODGE=['🧼 Clean dodge','🩺 Smooth move','💉 Sharp reflex','🧤 Safe handling'];
+function runSegChain(R,S,n){S.chain=n;S.best=Math.max(S.best,n);const e=$('#rsch');if(e){e.hidden=!n;e.textContent=n?`⛓ Chain ×${n}`:''}}
+function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=S.dur-S.t,pl=Math.round(R.x),rm=runRM();
   if(R.gate)R.gate.z-=dz;for(const o of R.objs)o.z-=dz;
-  if(rem>RUN_SEG_STOP){
-    if(R.t>=R.nextCoin){const lane=Math.random()<.65?S.lane:Math.floor(Math.random()*3);S.lane=lane;const z0=30,n=5+Math.floor(Math.random()*3);
-      for(let i=0;i<n;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+(n*1.4+2.4)/(dz/Math.max(dt,.001))}
-    if(R.t>=R.nextObs){const lane=Math.floor(Math.random()*3),high=Math.random()<.45,z=30;if(!R.coins.some(c=>c.lane===lane&&Math.abs(c.z-z)<2.4)){R.objs.push({k:high?'high':'low',lane,z});R.nextObs=R.t+(R.sp.obs===2?.95:1.5)}else R.nextObs=R.t+.2}}
-  runCoins(R,null,dz,pl);if(runHitCheck(R,pl))return true;R.objs=R.objs.filter(o=>o.z>.3);
+  const v=Math.max(8,S.v||R.sp.spd*.5);
+  while(S.i<S.ev.length&&S.ev[S.i].t<=S.t){const e=S.ev[S.i++];
+    if(e.obs){for(const q of e.obs){const z=30+q.off*v;R.objs.push({k:q.k,lane:q.lane,z});R.coins=R.coins.filter(c=>c.lane!==q.lane||Math.abs(c.z-z)>=2.4)}}
+    else{const id=S.tr.length,tr={n:0,g:0};S.tr.push(tr);e.coins.forEach((lane,i)=>{const z=30+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2)){R.coins.push({lane,z,tid:id});tr.n++}})}}
+  if(S.mag>0){S.mag=Math.max(0,S.mag-dt);if(S.mag===0)runHud()}
+  runCoins(R,null,dz,pl);if(runHitCheck(R,pl))return true;
+  for(const o of R.objs){if((o.k!=='low'&&o.k!=='high')||o.clr)continue;
+    if(o.hit){o.clr=true;if(S.chain)runSegChain(R,S,0);continue}
+    if(o.z>=.5)continue;o.clr=true;
+    if(o.lane===pl){const n=S.chain+1;runSegChain(R,S,n);S.dn++;let b=15;R.score+=b;
+      if(n%3===0){S.mag=5;b+=30;R.score+=30;runToast(`🧲 Supply magnet · chain ×${n} · +${b} · coins pull in for 5 s`,1700);runAudio.sfx('combo');if(!rm)runFx('ok');runHud()}
+      else{runToast(`${RUN_DODGE[S.dn%RUN_DODGE.length]} · +${b}`,900);runAudio.sfx('coin')}}
+    else if(Math.abs(R.x-o.lane)<1.2){R.score+=10;runToast('😮 Close call · +10',800);runAudio.sfx('coin')}}
+  R.objs=R.objs.filter(o=>o.z>.3);
   const sec=Math.max(0,Math.ceil(rem));if(S.sh!==sec){S.sh=sec;const a=$('#rst'),c=$('#rsc');if(a)a.textContent=sec;if(c)c.textContent=S.c}
   const b=$('#rsbar');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,S.t/S.dur))})`;const c2=$('#rsc');if(c2&&+c2.textContent!==S.c)c2.textContent=S.c;
   if(!(R.hitstop>0)&&dz>0&&dt>0){const v=dz/dt;S.v=S.v?S.v+(v-S.v)*.25:v}S.dz=rem*(S.v||0);   /* code-room door distance: reaches 0 (the player) exactly when the segment ends; visual only, never hit-tested */
@@ -434,7 +463,7 @@ function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=
 function runDoorState(R,rm){const S=R&&R.seg;if(!S||R.phase!=='run'||!S.v||S.dz==null||S.dz>46)return null;const rem=Math.max(0,S.dur-S.t);let o=Math.max(0,Math.min(1,(1.1-rem)/.9));o=rm?(rem<.6?1:0):o*o*(3-2*o);
   return {z:S.dz,open:o,rem,fl:rm?1:.55+.45*Math.sin((R.t||0)*9)}}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
-function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
+function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&(c.lane===pl||(R.seg&&R.seg.mag>0&&Math.abs(c.lane-pl)===1))&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg){R.seg.c++;const t=c.tid!=null&&R.seg.tr[c.tid];if(t&&++t.g===t.n&&t.n>=5){R.score+=25;runToast('💊 Full trail · +25',900);runAudio.sfx('heart')}}runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
   if(g&&!R.noCoins&&R.t>=R.nextCoin&&g.z>=22){const lane=Math.floor(Math.random()*3),z0=Math.max(9,g.z-22);
     for(let i=0;i<5;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+1.4}}
@@ -444,6 +473,7 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
   R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0||R.phase==='tokwarn';
   const combo=runTier(R.streak).mult,ramp=(combo-1)*2.4;                       // gentle speed ramp with the combo
   let spd=R.phase==='approach'||R.phase==='run'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
+  if(R.phase==='run'&&R.seg&&!rm)spd*=1+.1*Math.min(1,R.seg.t/R.seg.dur);   /* gentle speed ramp inside a segment (visual pace only; segment length is game seconds) */
   if(frozen)spd*=.06;R.t+=dt;{const sc=R.t|0;if(sc!==R._ck){R._ck=sc;const c=$('#runclock');if(c)c.textContent=String(sc/60|0).padStart(2,'0')+':'+String(sc%60).padStart(2,'0')}}const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
   // critically damped spring toward target lane (smooth, no overshoot); stiffer when reduced motion
   const k=rm?420:190,d=2*Math.sqrt(k);R.vx+=(k*(R.lane-R.x)-d*R.vx)*dt;R.x+=R.vx*dt;if(Math.abs(R.lane-R.x)<.002&&Math.abs(R.vx)<.01){R.x=R.lane;R.vx=0}
@@ -458,7 +488,14 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
   else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runSegStart();return}}
   else if(R.phase==='run'){if(runSegStep(R,dt,dz))return}
   else if(R.phase==='tokwarn'){R.warn-=dt;if(R.warn<=0){runToken();return}}
-  runRender(R)}
+  runHudFade(R);runRender(R)}
+/* fade the side HUD cards while a gate sign or the CODE ROOM door is close, so they never cover it (opacity only; CSS .nearsign) */
+const RUN_FADE_G=18,RUN_FADE_D=28;
+function runHudFade(R){const st=$('#runstage');if(!st)return;let near=false;const S=R.seg;
+  if(R.phase==='approach'&&R.gate&&R.gate.z!=null)near=R.gate.z<RUN_FADE_G;
+  else if(R.phase==='result'&&R.gate&&R.gate.z!=null)near=R.gate.z>.3;
+  else if(R.phase==='run'&&S&&S.v&&S.dz!=null)near=S.dz<RUN_FADE_D;
+  if(near!==!!R._nsign){R._nsign=near;st.classList.toggle('nearsign',near)}}
 function runAnsOf(q){try{
   if(q.o){const c=q.o.filter(o=>o[1]);return{a:c.map(o=>runTxt(o[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.fmt==='num')return{a:`${q.ans} ${q.unit||''}`,w:runTxt(q.hint||q.st)};
@@ -467,7 +504,7 @@ function runAnsOf(q){try{
   if(q.p){const c=q.p.filter(x=>typeof x!=='string'&&x[1]);return{a:c.map(x=>runTxt(x[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.rows){return{a:q.rows.map(r=>runTxt(r[0])+': '+[].concat(r[1]).map(i=>q.cols[i]).join(', ')).join('; '),w:runTxt(q.st)}}
   }catch(e){}return{a:'',w:runTxt(q.st)}}
-function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
+function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun','nearsign')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
   const best=store.get('runbest',{});const sc=Math.floor(R.score);const nb=!R.review&&sc>(best[R.th]||0);if(nb){best[R.th]=sc;store.set('runbest',best)}
   ['#runlanes','#runq','#runread','#runflash','#runseg','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;

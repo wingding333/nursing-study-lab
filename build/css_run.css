@@ -355,3 +355,9 @@ html.calm .run-streak{display:none!important}
  .run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}
 }
 @media (max-width:600px){.run-power{top:auto;bottom:calc(var(--dock,152px) + 6px);left:8px;flex-direction:row;flex-wrap:wrap}.run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}}
+/* Fun pass: chain chip in the segment bar; side HUD cards fade while a gate sign or the CODE ROOM door is close (opacity only, never intercepts input) */
+.run-seg .rs-chain{font-weight:800;color:#FFC247}
+.run-side,.run-mon{transition:opacity .35s ease}
+.run-stage.nearsign .run-side,.run-stage.nearsign .run-mon,.run-stage.nearsign .ck-card{opacity:.06;pointer-events:none}
+html.calm .run-side,html.calm .run-mon{transition:none}
+@media (prefers-reduced-motion:reduce){.run-side,.run-mon{transition:none}}
