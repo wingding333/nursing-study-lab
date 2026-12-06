@@ -24,11 +24,11 @@ const BSIM=(()=>{
     ['full','Full thickness (3rd · leathery)',true,'#7F1D1D']];
   const DEPTH_IDX={sup:0,spart:1,dpart:2,full:3};
   // Default state.
-  const DEF={tab:'learn',lmode:'worked',peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
+  const DEF={tab:'sim',lmode:'worked',focus:false,peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
   let S=Object.assign({},DEF,store.get('burnsim',{})||{});
   // Normalize loaded state so bad storage doesn't break.
   if(!S.sel||typeof S.sel!=='object')S.sel={};
-  if(S.tab!=='sandbox')S.tab='learn';if(S.lmode!=='try')S.lmode='worked';
+  if(S.tab!=='sandbox'&&S.tab!=='learn')S.tab='sim';if(S.lmode!=='try')S.lmode='worked';
   if(!DEPTHS.find(d=>d[0]===S.depth))S.depth='spart';
   const save=()=>store.set('burnsim',S);
   const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -214,14 +214,15 @@ const BSIM=(()=>{
       <button class=btn onclick="BSIM.clearCase()">Clear case & keep my values</button>
     </div>`}
 
-  function tabs(){const l=S.tab==='learn';
-    return `<div class=bl-tabs role=tablist aria-label="Burn simulator mode"><button role=tab aria-selected="${l}" class="${l?'on':''}" onclick="BSIM.setTab('learn')">📘 Learn the math<small>step by step</small></button><button role=tab aria-selected="${!l}" class="${!l?'on':''}" onclick="BSIM.setTab('sandbox')">🧪 Free sandbox<small>tap · weigh · time</small></button></div>`}
-  function learnView(){return `${header(true)}${tabs()}
+  function tabs(){const t=S.tab;const B=(k,ic,l,sm)=>`<button role=tab aria-selected="${t===k}" class="${t===k?'on':''}" onclick="BSIM.setTab('${k}')">${ic} ${l}<small>${sm}</small></button>`;
+    return `<div class=bl-tabs role=tablist aria-label="Burn simulator mode">${B('sim','🏥','Run the scenario','5 objectives')}${B('learn','📘','Learn the math','step by step')}${B('sandbox','🧪','Free sandbox','tap · weigh · time')}</div>`}
+  function learnView(){return `${sceneHTML()}${tabs()}
       <div class=bsim-ctrls><label class=bsim-tog><input type=checkbox id=bsim_adv ${S.level==='adv'?'checked':''} onchange="BSIM.setLevel(this.checked?'adv':'beg')"><span></span><b>Advanced</b><small>(hide formulas)</small></label></div>
       <div id=bl-root class=bl-root></div>`}
   function view(){
     if(S.tab==='learn')return learnView();
-    return `${header()}${tabs()}
+    if(S.tab==='sim')return `${sceneHTML()}${tabs()}${simView()}`;
+    return `${sceneHTML()}${header()}${tabs()}
       ${controls()}
       <div class=bsim-grid>
         <div class=card>
@@ -403,7 +404,7 @@ const BSIM=(()=>{
       }
     }
     root.innerHTML=head+patientCard(pt)+stepper(L,spec)+stage;
-    wireLearn(spec);
+    wireLearn(spec);brief();
   }
   function wireLearn(spec){const L=LRN,root=document.getElementById('bl-root');if(!root)return;
     const nxt=root.querySelector('#bl-next');if(nxt)nxt.onclick=()=>{L.i++;paintLearn();scrollStep()};
@@ -433,12 +434,247 @@ const BSIM=(()=>{
   }
   function setLMode(m){S.lmode=m==='try'?'try':'worked';save();const L=ensureLRN();L.i=0;L.tries={};L.first={};L.shown={};L.assisted={};L.vals={};route()}
   function nextPatient(seed){newPatient(seed);route()}
-  function setTab(t){S.tab=t==='sandbox'?'sandbox':'learn';save();route()}
+  function setTab(t){S.tab=t==='sandbox'?'sandbox':t==='learn'?'learn':'sim';save();route()}
+
+  // ======================================================================
+  // SCENE + LIVE SCENARIO (rebuilt 12/6 to Lia's reference direction: premium sim-lab HUD).
+  // Scene = layered CSS/SVG burn-unit (ceiling lights, bed + patient silhouette, IV pole, pump) with frosted-glass HUD panels:
+  // top bar (scenario chip, timer + pause, team/mode chip, Focus toggle, XP), briefing + objectives (x/5), live monitor (canvas).
+  // The Parkland/%TBSA arithmetic is the SAME engine as Learn mode (genPatient + stepsFor diag), so every miss is still named.
+  // PERF ADR: one small canvas (ECG + pleth) drawn incrementally at <=30 fps with zero per-frame allocation; one 1 Hz interval
+  // for the clock/vitals text. Both stop themselves when the stage leaves the DOM. Focus mode / calm / reduced-motion: no rAF,
+  // no CSS animation (monitor redraws once a second).
+  // ======================================================================
+  const lowMo=()=>!!S.focus||document.documentElement.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  const ART=`<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" focusable=false>
+<defs><linearGradient id=bsw x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3a5276"/><stop offset=1 stop-color="#1a2a45"/></linearGradient>
+<linearGradient id=bsf x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3b4d6b"/><stop offset=1 stop-color="#0d1626"/></linearGradient>
+<linearGradient id=bsc x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e0efff" stop-opacity=".5"/><stop offset=1 stop-color="#dbeafe" stop-opacity="0"/></linearGradient>
+<linearGradient id=bsm x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e2e8f0"/><stop offset=1 stop-color="#94a3b8"/></linearGradient>
+<linearGradient id=bsb x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#9db4d3"/><stop offset=1 stop-color="#5b7396"/></linearGradient>
+<radialGradient id=bsg><stop offset=0 stop-color="#fff" stop-opacity=".6"/><stop offset=1 stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id=bsbl x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=7 /></filter></defs>
+<rect width=1200 height=340 fill="url(#bsw)"/><rect y=330 width=1200 height=130 fill="url(#bsf)"/>
+<g filter="url(#bsbl)" opacity=".7"><rect x=30 y=120 width=150 height=210 rx=10 fill="#33506f"/><rect x=210 y=150 width=110 height=180 rx=10 fill="#2a4560"/><rect x=60 y=60 width=240 height=44 rx=8 fill="#3b6b86" opacity=".55"/></g>
+<g opacity=".16" stroke="#bfdbfe" stroke-width=2>${[...Array(9)].map((_,i)=>`<line x1=1010 x2=1170 y1=${70+i*14} y2=${70+i*14}/>`).join('')}</g>
+<g><polygon points="150,0 330,0 300,16 180,16" fill="#eef5ff"/><polygon points="500,0 720,0 686,16 534,16" fill="#eef5ff"/><polygon points="880,0 1060,0 1030,16 910,16" fill="#eef5ff"/></g>
+<g><polygon points="180,16 300,16 470,330 20,330" fill="url(#bsc)" opacity=".6"/><polygon points="534,16 686,16 880,330 340,330" fill="url(#bsc)" opacity=".75"/><polygon points="910,16 1030,16 1180,330 760,330" fill="url(#bsc)" opacity=".5"/></g>
+<ellipse cx=610 cy=360 rx=300 ry=26 fill="url(#bsg)" opacity=".35"/><ellipse cx=745 cy=420 rx=300 ry=22 fill="#000" opacity=".45" filter="url(#bsbl)"/>
+<g transform="translate(75,0)"><g stroke="#94a3b8" stroke-width=5 stroke-linecap=round><line x1=420 y1=70 x2=420 y2=404 /><line x1=380 y1=96 x2=460 y2=96 /><line x1=380 y1=404 x2=460 y2=404 /></g>
+<rect x=392 y=100 width=34 height=64 rx=9 fill="#e0efff" opacity=".78"/><rect x=394 y=132 width=30 height=30 rx=8 fill="#93c5fd" opacity=".7"/><text x=409 y=122 font-size=11 font-weight=700 fill="#1e3a5f" text-anchor=middle font-family="sans-serif">LR</text>
+<rect x=402 y=170 width=14 height=24 rx=4 fill="#cfe3ff" opacity=".7"/><circle class=bs-drop cx=409 cy=176 r=2.4 fill="#93c5fd"/>
+<path d="M409 194 C409 270 470 262 540 300" fill=none stroke="#bcd7ff" stroke-width=2.4 opacity=".75"/>
+<rect x=388 y=214 width=62 height=54 rx=8 fill="#16233a" stroke="#3b82f6" stroke-opacity=".5"/><rect x=396 y=222 width=46 height=18 rx=3 fill="#0b1324"/><rect x=398 y=224 width=24 height=3 fill="#22d3ee"/><circle cx=438 cy=256 r=3 fill="#34d399"/>
+</g>
+<rect x=520 y=336 width=500 height=18 rx=4 fill="#334155"/><rect x=530 y=354 width=10 height=50 fill="#475569"/><rect x=990 y=354 width=10 height=50 fill="#475569"/>
+<rect x=510 y=240 width=16 height=114 rx=6 fill="#475569"/><rect x=1000 y=270 width=14 height=84 rx=6 fill="#475569"/>
+<rect x=528 y=300 width=476 height=38 rx=12 fill="url(#bsm)"/>
+<ellipse cx=590 cy=292 rx=58 ry=16 fill="#e8eef7"/>
+<circle cx=588 cy=268 r=26 fill="#34435c"/><circle cx=588 cy=268 r=26 fill=none stroke="#7dd3fc" stroke-opacity=".5" stroke-width=2/>
+<path d="M630 296 Q720 232 820 258 Q930 278 1000 300 L1000 312 L630 312 Z" fill="url(#bsb)"/><path d="M650 290 Q720 246 810 262" fill=none stroke="#fff" stroke-opacity=".28" stroke-width=3 stroke-linecap=round />
+<g stroke="#94a3b8" stroke-width=4 stroke-linecap=round><line x1=640 y1=288 x2=960 y2=288 /><line x1=660 y1=288 x2=660 y2=326 /><line x1=800 y1=288 x2=800 y2=326 /><line x1=950 y1=288 x2=950 y2=326 /></g>
+</svg>`;
+  const SIMDEF=()=>({seed:0,pt:null,t:0,paused:false,xp:0,acts:{},obj:[0,0,0,0,0],flags:0,pump:0,cath:false,hour:0,
+    hr:0,sbp:0,spo:92,uo:null,tick:0,sb:{},sbFirst:{},sbOpts:null,tOk:false,totOk:false,rateOk:false,tTry:0,rTry:0,log:[],tab:'act',warnedAbc:false});
+  let SC=null,TM=0,RAF=0,MON={x:0,last:0,ph:0,y1:0,y2:0};
+  function newSim(seed){const sd=seed!=null?seed>>>0:(Math.floor(Math.random()*1e9)+1);SC=SIMDEF();SC.seed=sd;SC.pt=genPatient(sd);
+    const pk=SC.pt.peds;SC.hr=pk?138:122;SC.sbp=pk?92:106;SC.spo=92;SC.sbOpts=buildSBAR(SC.pt,sd);logIt('Patient arrives. '+(pk?'Child':'Adult')+' '+SC.pt.kg+' kg, burned '+hrTxt(SC.pt.burnMin)+' ago. Work the five objectives.');return SC}
+  function ensureSim(){if(!SC)newSim();return SC}
+  function logIt(m,cls){SC.log.unshift({m,cls:cls||''});if(SC.log.length>7)SC.log.length=7}
+  const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function award(n,why){SC.xp+=n;logIt('+'+n+' XP · '+why,'xp')}
+  function doneN(){return SC.obj.reduce((a,b)=>a+(b?1:0),0)}
+  function setObj(i,why){if(SC.obj[i])return;SC.obj[i]=1;award(25,why);if(doneN()===5)logIt('All five objectives complete.','xp')}
+  // Nursing actions: [id, label, correct, effect text]. Wrong ones raise a safety flag with the reason.
+  const ACTS=[
+    ['o2','Assess airway · 100% humidified O2',1,'Airway and breathing first (ABC). Burns with smoke or facial involvement can swell the airway within hours; give 100% O2.'],
+    ['iv','Start 2 large-bore IVs',1,'Large-bore access for LR. Use unburned skin when possible.'],
+    ['strip','Remove clothing and jewelry · stop the burning',1,'Remove items before swelling traps them; stop the burning process first.'],
+    ['cover','Cover with dry sterile sheet · keep warm',1,'Dry sterile cover limits pain and heat loss; burned skin cannot regulate temperature.'],
+    ['foley','Insert indwelling urinary catheter',1,'Hourly urine output is the bedside check for the fluid rate.'],
+    ['pain','IV opioid for pain, small titrated doses',1,'IV route is reliable in burns; oral and IM absorption is poor with fluid shifts.'],
+    ['ice','Apply ice packs to the burns',0,'Ice causes hypothermia and more tissue injury. Cool running water only for minor, small burns.'],
+    ['bolus','Give a 1 L normal saline bolus now',0,'Burn fluid is LR from the Parkland calculation, titrated hourly to urine output, not a large bolus.'],
+    ['abx','Start prophylactic IV antibiotics',0,'Routine prophylactic antibiotics are not given in the emergent phase.']];
+  function buildSBAR(pt,sd){const E=pt.E,r=mulberry(sd^0x9e3779b9),kg=pt.kg;
+    const t=hrTxt(pt.burnMin);const tAlt=E.Tall!==E.T?E.Tall:E.T+9;
+    const G={S:['Situation',[
+        [`${kg} kg ${pt.peds?'child':'adult'}, ${fmt(E.T)}% TBSA partial/full-thickness burns, ${t} ago; needs fluid orders`,1,'Correct: states who, the counted %TBSA and the time of burn.'],
+        [`${kg} kg ${pt.peds?'child':'adult'}, ${fmt(tAlt)}% TBSA burns, ${t} ago; needs fluid orders`,0,'This %TBSA is not the counted total; recount partial and full thickness only.'],
+        [`${kg} kg ${pt.peds?'child':'adult'} with burns, stable, no urgent needs`,0,'Burns of this size are an emergency; do not under-call urgency.']]],
+      B:['Background',[
+        [`EMS fluid: ${pt.ph>0?fmt(pt.ph)+' mL LR':'none'}; airway, allergies and tetanus status checked`,1,'Correct: prehospital fluid changes the first-window volume.'],
+        ['Past history only; mechanism and prior fluids not known',0,'Prehospital fluid and mechanism drive the calculation. Ask EMS.'],
+        ['Insurance details and family contacts',0,'Not what the provider needs for fluid orders.']]],
+      A:['Assessment',[
+        [`Parkland 24-hr total ${fmt(E.total)} mL LR; ${fmt(Math.round(E.rate1))} mL/hr now; UO target ${fmt(E.uoT)} mL/hr`,1,'Correct: hours left, not 8, and the UO target for this weight.'],
+        [`Needs ${fmt(Math.round(E.due/8))} mL/hr now (still due divided by 8 hr); UO target ${fmt(E.uoT)} mL/hr`,0,'The 8-hr clock started at the burn; divide by hours left.'],
+        [`Needs ${fmt(Math.round(2*kg*E.T))} mL over 24 hr (2 mL/kg/%); UO target ${fmt(E.uoT)} mL/hr`,0,'This course tests Parkland at 4 mL/kg/%TBSA.']]],
+      R:['Recommendation',[
+        [`LR at ${fmt(Math.round(E.rate1))} mL/hr titrated to hourly UO; pain orders; burn-center transfer`,1,'Correct: fluid order, titration to urine output, analgesia, transfer.'],
+        ['1 L normal saline bolus, then reassess',0,'LR by calculation and titration, not an NS bolus.'],
+        ['Hold fluids until the wounds are debrided',0,'Fluids start now; delay worsens shock.']]]};
+    for(const k in G){const a=G[k][1].map((o,i)=>[o,i]);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=a[i];a[i]=a[j];a[j]=x}G[k][1]=a.map(x=>x[0])}
+    return G}
+  // ---- painting ----
+  const $i=id=>document.getElementById(id);
+  function brief(){const el=$i('bs-bc');if(!el)return;
+    if(S.tab==='sim'){const SCx=ensureSim(),pt=SCx.pt;const n=doneN();
+      const OB=['Priority actions: airway and O2, 2 IVs, strip and stop the burn','Count %TBSA (partial and full thickness only)','Set the Parkland total and rate now','SBAR the provider with the right numbers','Reassess: urine output on target'];
+      el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>🔥</span><div><small>Scenario</small><b>Burn resuscitation</b></div></div>
+        <div class=bs-pt><span>${pt.peds?'Child':'Adult'} · ${pt.lb?fmt(pt.lb)+' lb ('+pt.kg+' kg)':pt.kg+' kg'}</span><span>Burned ${hrTxt(pt.burnMin)} ago</span><span>EMS fluid ${pt.ph>0?fmt(pt.ph)+' mL':'none'}</span></div>
+        <div class=bs-ob-h><b>Objectives</b><span>${n} / 5 complete</span></div><div class=bs-prog role=progressbar aria-valuemin=0 aria-valuemax=5 aria-valuenow="${n}"><i style="width:${n*20}%"></i></div>
+        <ul class=bs-ob>${OB.map((o,i)=>`<li class="${SCx.obj[i]?'on':''}"><span class=bs-ck aria-hidden=true>${SCx.obj[i]?'✓':''}</span>${o}</li>`).join('')}</ul>
+        <div class=bs-roles><span class=you>Role: Primary RN (you)</span><span>Provider: on call</span><span>Recorder: Student 2</span></div>`;
+    }else if(S.tab==='learn'){const L=ensureLRN(),spec=stepsFor(L.pt);
+      el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>📘</span><div><small>Practice</small><b>Parkland, six steps</b></div></div>
+        <p class=bs-p>Count %TBSA, 24-hr total, first-8-hr half and hours left, subtract EMS fluid, hourly rates, urine-output target. Every miss is named.</p>
+        <div class=bs-pips aria-label="Step ${Math.min(L.i+1,6)} of 6">${spec.map((s,i)=>`<i class="${i<L.i?'d':i===L.i?'c':''}"></i>`).join('')}</div><small class=bs-pipt>Step ${Math.min(L.i+1,6)} of 6</small>`;
+    }else el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>🧪</span><div><small>Sandbox</small><b>Tap · weigh · time</b></div></div>
+        <p class=bs-p>Mark regions on the chart, set weight, time and EMS fluid. The math appears with your numbers substituted.</p>
+        <div class=bs-pt><span><b>${fmt(tbsa())}%</b> TBSA counted</span><span>${fmt(S.wkg)} kg</span></div>`;
+    const sc=$i('bs-scn');if(sc)sc.textContent=S.tab==='sim'?'Burn resuscitation':S.tab==='learn'?'Parkland practice':'Free sandbox'}
+  function vitals(){const el=$i('bs-mon');if(!el)return;const sim=SC&&S.tab==='sim'?SC:null;
+    const j=sim?(sim.tick%3)-1:0;
+    const hr=sim?sim.hr+j:'--',spo=sim?Math.min(100,sim.spo+(sim.tick%4===0?1:0)):'--',bp=sim?(sim.sbp+j*2)+'/'+(sim.sbp-38+j):'--/--';
+    $i('bs-hr').textContent=hr;$i('bs-spo').textContent=spo;$i('bs-bp').textContent=bp;
+    $i('bs-uo').textContent=sim&&sim.cath&&sim.uo!=null?sim.uo:'--';$i('bs-pump').textContent=sim&&sim.pump?fmt(sim.pump):'off';
+    const lo=sim&&sim.spo<94;$i('bs-spo').parentNode.classList.toggle('al',!!lo);const hh=sim&&sim.hr>115;$i('bs-hr').parentNode.classList.toggle('al',!!hh);
+    const ux=sim&&sim.cath&&sim.uo!=null?sim.uo/uoTargetOf(sim.pt):1;$i('bs-uo').parentNode.classList.toggle('al',ux<0.8||ux>1.2)}
+  const uoTargetOf=pt=>pt.E.uoT;
+  function timerPaint(){const t=$i('bs-time');if(t&&SC)t.textContent=fmtT(SC.t);const x=$i('bs-xp');if(x&&SC)x.textContent=SC.xp}
+  const gs=(x,m,w)=>{const d=(x-m)/w;return Math.exp(-d*d)};
+  const ecgY=p=>0.12*gs(p,.15,.04)-0.1*gs(p,.27,.012)+gs(p,.30,.012)-0.2*gs(p,.33,.014)+0.25*gs(p,.55,.06);
+  const plY=p=>gs(p,.4,.12)+0.35*gs(p,.64,.1);
+  function drawMon(n,reset){const cv=$i('bs-cv');if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+    const hr=SC&&S.tab==='sim'?SC.hr:84,per=60/hr,pps=W/4,amp=SC&&S.tab==='sim'?Math.max(.35,Math.min(1,(SC.spo-80)/18)):1;
+    if(reset){c.clearRect(0,0,W,H);MON.x=0;MON.y1=H*.4;MON.y2=H*.9}
+    c.lineWidth=2;c.lineJoin='round';
+    for(let i=0;i<n;i++){const x0=MON.x,x1=x0+1;MON.ph=(MON.ph+1/pps/per)%1;
+      const ye=H*.42-ecgY(MON.ph)*H*.3,yp=H*.94-plY(MON.ph)*H*.3*amp;
+      if(x1>=W){MON.x=0;MON.y1=ye;MON.y2=yp;continue}
+      c.clearRect(x1,0,8,H);
+      c.strokeStyle='#4ade80';c.beginPath();c.moveTo(x0,MON.y1);c.lineTo(x1,ye);c.stroke();
+      c.strokeStyle='#22d3ee';c.beginPath();c.moveTo(x0,MON.y2);c.lineTo(x1,yp);c.stroke();
+      MON.x=x1;MON.y1=ye;MON.y2=yp}}
+  function frame(t){const cv=$i('bs-cv');if(!cv||!cv.isConnected||lowMo()){RAF=0;return}
+    RAF=requestAnimationFrame(frame);const dt=t-MON.last;if(dt<33)return;MON.last=t;drawMon(Math.max(1,Math.min(10,Math.round(dt/1000*cv.width/4))),false)}
+  function startScene(){
+    if(TM){clearInterval(TM);TM=0}if(RAF){cancelAnimationFrame(RAF);RAF=0}
+    const st=$i('bs-stage');if(!st)return;
+    st.classList.toggle('bs-focus',lowMo());
+    drawMon(0,true);drawMon(480,false);
+    if(!lowMo()){MON.last=performance.now();RAF=requestAnimationFrame(frame)}
+    brief();vitals();timerPaint();
+    TM=setInterval(()=>{const s=$i('bs-stage');if(!s||!s.isConnected){clearInterval(TM);TM=0;return}
+      if(document.hidden)return;
+      if(SC&&S.tab==='sim'&&!SC.paused&&doneN()<5)SC.t++;
+      if(SC)SC.tick++;timerPaint();vitals();
+      if(lowMo()){drawMon(0,true);drawMon(480,false)}},1000)}
+  function setFocus(v){S.focus=!!v;save();const b=$i('bs-focus');if(b)b.setAttribute('aria-pressed',S.focus);startScene()}
+  function togglePause(){if(!SC)return;SC.paused=!SC.paused;const st=$i('bs-stage');st.classList.toggle('bs-paused',SC.paused);const b=$i('bs-pause');b.textContent=SC.paused?'▶':'❚❚';b.setAttribute('aria-label',SC.paused?'Resume scenario':'Pause scenario');
+    const m=$i('bs-bar');if(m)m.classList.toggle('dis',SC.paused)}
+  function sceneHTML(){const sim=S.tab==='sim';
+    return `<section class="bs-stage${lowMo()?' bs-focus':''}${sim?' bs-sim-on':''}" id=bs-stage aria-label="Burn unit simulation">
+    <div class=bs-art aria-hidden=true>${ART}</div>
+    <header class="bs-top bs-glass"><span class=bs-logo aria-hidden=true>+</span><b class=bs-name>Burn Unit Simulation</b>
+      <span class="bs-chip bs-scn">Scenario: <b id=bs-scn></b></span>
+      <span class="bs-timer"><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true><circle cx=12 cy=13 r=8 fill=none stroke=currentColor stroke-width=2 /><path d="M12 9v4l3 2M9 2h6" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round /></svg><b id=bs-time>00:00</b><small>Target 10 min</small><button class=bs-pb id=bs-pause aria-label="Pause scenario">❚❚</button></span>
+      <button class=bs-chip id=bs-mode aria-label="Switch guided and exam mode">Team: RN Cohort · ${S.level==='adv'?'Exam':'Guided'}</button>
+      <button class=bs-chip id=bs-focus aria-pressed="${!!S.focus}" title="Low-distraction: stops animation">Focus mode</button>
+      <span class=bs-xp>XP <b id=bs-xp>0</b></span></header>
+    <div class=bs-body><aside class="bs-glass bs-brief" aria-label="Scenario briefing"><div id=bs-bc></div></aside><div class=bs-mid aria-hidden=true></div>
+      <aside class="bs-glass bs-monp" id=bs-mon aria-label="Bedside monitor"><div class=bs-mh><span>BEDSIDE MONITOR</span><span class=bs-live>LIVE</span></div>
+        <canvas id=bs-cv width=480 height=120 aria-hidden=true></canvas>
+        <div class=bs-vs><div class="v hr"><small>HR</small><b id=bs-hr>--</b></div><div class="v sp"><small>SpO2 %</small><b id=bs-spo>--</b></div><div class="v bp"><small>BP</small><b id=bs-bp>--</b></div><div class="v uo"><small>UO mL/hr</small><b id=bs-uo>--</b></div></div>
+        <div class=bs-pumpr>LR pump <b id=bs-pump>off</b> mL/hr</div></aside></div></section>`}
+  // ---- live scenario panels ----
+  function simView(){const SCx=ensureSim(),pt=SCx.pt,E=pt.E,adv=S.level==='adv';
+    return `<div class=bs-sim>
+    <div class=bs-cols>
+      <section class="card bs-card" aria-label="Burn chart"><h3>Burn chart · case #${SCx.seed}</h3>
+        <div class=bs-chartw>${bodySVGx(pt.sel,pt.peds,true)}</div>
+        <ul class=bl-regs>${Object.keys(pt.sel).map(k=>{const row=DEPTHS.find(x=>x[0]===pt.sel[k]);return `<li class="${row[2]?'':'sup'}"><b>${esc(LAB[k])}</b> ${slots2(pt)[k]}% · ${esc(row[1])}${row[2]?'':' <i>(not counted)</i>'}</li>`}).join('')}</ul>
+        <label class=bs-f><span>1. %TBSA to count</span><span class=bsim-ig><input id=bs-t type=number inputmode=decimal step=any aria-label="Counted percent TBSA"><em>%</em></span></label>
+        ${adv?'':`<small class=bs-hint>Partial and full thickness only. ${pt.peds?'Peds chart (head 18, legs 13.5 each).':'Adult rule of nines.'}</small>`}
+        <div class=bs-act><button class="btn primary" id=bs-ct>Check %TBSA</button></div><div id=bs-ft class=bs-fbk aria-live=polite></div></section>
+      <section class="card bs-card" aria-label="Fluid orders"><h3>Fluid orders · LR</h3>
+        <label class=bs-f><span>2. 24-hr total LR</span><span class=bsim-ig><input id=bs-tot type=number inputmode=decimal step=any aria-label="24 hour total in mL"><em>mL</em></span></label>
+        <label class=bs-f><span>3. Rate now (first window)</span><span class=bsim-ig><input id=bs-rt type=number inputmode=decimal step=any aria-label="Rate now in mL per hour"><em>mL/hr</em></span></label>
+        ${adv?'':`<small class=bs-hint>4 mL × kg × %TBSA. Half in the first 8 hr counted from the BURN, minus EMS fluid, ÷ hours left. Weight ${pt.lb?fmt(pt.lb)+' lb ÷ 2.2 = '+pt.kg+' kg':pt.kg+' kg'}.</small>`}
+        <div class=bs-act><button class="btn primary" id=bs-go>Start LR at this rate</button></div><div id=bs-fr class=bs-fbk aria-live=polite></div>
+        <h3 class=bs-h3>Reassess · titrate</h3>
+        <div class=bs-act><button class=btn id=bs-up>+10%</button><button class=btn id=bs-dn>−10%</button><button class="btn primary" id=bs-re>Reassess in 1 hr</button></div>
+        <div id=bs-fu class=bs-fbk aria-live=polite></div></section>
+    </div>
+    <div class="bs-bar bs-glass" id=bs-bar></div>
+    <section class="card bs-card bs-feed" aria-label="Event log"><h3>Event log</h3><ol id=bs-log></ol><div id=bs-win></div></section></div>`}
+  function barPaint(){const el=$i('bs-bar');if(!el)return;const S0=SC;
+    const tabs=`<div class=bs-bt role=tablist><button role=tab aria-selected="${S0.tab==='act'}" data-t=act>Nursing actions</button><button role=tab aria-selected="${S0.tab==='sbar'}" data-t=sbar>Team communication · SBAR</button><span class=bs-flags>Safety flags <b>${S0.flags}</b></span></div>`;
+    let body='';
+    if(S0.tab==='act')body=`<div class=bs-chips>${ACTS.map(a=>{const d=S0.acts[a[0]];return `<button class="bs-act-b${d?(a[2]?' ok':' no'):''}" data-a="${a[0]}" aria-pressed="${!!d}" ${d?'disabled':''}><span aria-hidden=true>${d?(a[2]?'✓':'✕'):'○'}</span>${a[1]}</button>`}).join('')}</div>`;
+    else body=`<div class=bs-sbar>${Object.keys(S0.sbOpts).map(k=>{const g=S0.sbOpts[k];const pick=S0.sb[k];return `<div class=bs-sg><b>${k} · ${g[0]}</b>${g[1].map((o,i)=>`<button class="bs-sbo${pick===i?(o[1]?' ok':' no'):''}" data-k="${k}" data-i="${i}" ${S0.sb[k]!=null&&g[1][S0.sb[k]][1]?'disabled':''}>${esc(o[0])}</button>`).join('')}${pick!=null?`<small class="bs-sr ${g[1][pick][1]?'ok':'no'}">${esc(g[1][pick][2])}</small>`:''}</div>`}).join('')}</div>`;
+    el.innerHTML=tabs+body;
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SC.tab=b.dataset.t;barPaint()});
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>doAct(b.dataset.a));
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>doSbar(b.dataset.k,+b.dataset.i))}
+  function logPaint(){const el=$i('bs-log');if(!el)return;el.innerHTML=SC.log.map(l=>`<li class="${l.cls}">${l.m}</li>`).join('');
+    const w=$i('bs-win');if(w)w.innerHTML=doneN()===5?`<div class="bs-winc"><b>Scenario complete · ${SC.xp} XP</b><p>Time ${fmtT(SC.t)} · safety flags ${SC.flags}. ${SC.flags?'Review the flagged actions.':'No unsafe actions.'}</p><button class="btn primary" id=bs-new>New patient</button></div>`:'';
+    const nb=$i('bs-new');if(nb)nb.onclick=()=>nextSim()}
+  function refresh(){brief();vitals();timerPaint();barPaint();logPaint()}
+  function doAct(id){const a=ACTS.find(x=>x[0]===id);if(!a||SC.acts[id]||SC.paused)return;SC.acts[id]=1;
+    if(a[2]){award(a[0]==='o2'||a[0]==='iv'||a[0]==='strip'?10:8,a[1]);logIt(a[3]);
+      if(id==='o2'){SC.spo=98;SC.hr=Math.max(70,SC.hr-3)}if(id==='pain')SC.hr=Math.max(70,SC.hr-6);if(id==='foley')SC.cath=true;
+      if(SC.acts.o2&&SC.acts.iv&&SC.acts.strip)setObj(0,'Priority actions complete')}
+    else{SC.flags++;logIt('Unsafe: '+a[1]+'. '+a[3],'bad');if(id==='ice')SC.hr=Math.min(150,SC.hr+8)}
+    refresh()}
+  function doSbar(k,i){if(SC.paused)return;const g=SC.sbOpts[k][1];if(SC.sb[k]!=null&&g[SC.sb[k]][1])return;SC.sb[k]=i;
+    if(g[i][1]){if(SC.sbFirst[k]==null){SC.sbFirst[k]=1}award(SC.sbFirst[k]===1&&!SC.sbBad?.[k]?8:4,'SBAR '+k+' correct');if(typeof Gx!=='undefined'&&!SC.sbBad?.[k])Gx.award(1,1,null);
+      if(['S','B','A','R'].every(x=>SC.sb[x]!=null&&SC.sbOpts[x][1][SC.sb[x]][1]))setObj(3,'SBAR complete')}
+    else{SC.sbBad=SC.sbBad||{};SC.sbBad[k]=1;SC.sbFirst[k]=0}
+    barPaint();brief();timerPaint();logPaint()}
+  function checkT(){const pt=SC.pt;const v=parseFloat($i('bs-t').value);const f=$i('bs-ft');if(isNaN(v)){f.innerHTML='<div class=bl-no>Enter a number first.</div>';return}
+    SC.tTry++;const r=stepsFor(pt)[0].diag({v})[0];
+    if(r.ok){f.innerHTML='<div class=bl-ok><b>Correct.</b> '+fmt(pt.E.T)+'% counted.</div>';if(!SC.tOk){SC.tOk=true;if(SC.tTry===1&&typeof Gx!=='undefined')Gx.award(1,1,null);setObj(1,'%TBSA counted'+(SC.tTry===1?' first try':''))}}
+    else f.innerHTML='<div class=bl-no>'+r.msg+'</div>';refresh()}
+  function startLR(){const pt=SC.pt,E=pt.E,f=$i('bs-fr');const tot=parseFloat($i('bs-tot').value),rt=parseFloat($i('bs-rt').value);
+    if(isNaN(tot)||isNaN(rt)||rt<0){f.innerHTML='<div class=bl-no>Enter the total and the rate first.</div>';return}
+    SC.rTry++;const sp=stepsFor(pt);const d1=sp[1].diag({v:tot})[0],d2=sp[4].diag({r1:rt,r2:E.rate2}).find(x=>x.field==='r1');
+    SC.pump=Math.round(rt);if(!SC.acts.o2&&!SC.warnedAbc){SC.warnedAbc=true;logIt('Airway and breathing come before fluids (ABC). LR is running; secure the airway now.','bad')}
+    f.innerHTML=(d1.ok?'<div class=bl-ok><b>24-hr total correct.</b></div>':'<div class=bl-no>'+d1.msg+'</div>')+(d2.ok?'<div class=bl-ok><b>Rate correct.</b> Pump set to '+fmt(SC.pump)+' mL/hr.</div>':'<div class=bl-no>'+d2.msg+' The pump runs at the rate you entered; watch the urine output.</div>');
+    logIt('LR started at '+fmt(SC.pump)+' mL/hr.');
+    if(d1.ok&&d2.ok&&!SC.rateOk){SC.rateOk=true;if(SC.rTry===1&&typeof Gx!=='undefined')Gx.award(1,1,null);setObj(2,'Parkland rate set'+(SC.rTry===1?' first try':''))}
+    refresh()}
+  function titrate(pct){if(!SC.pump){$i('bs-fu').innerHTML='<div class=bl-no>Start the LR first.</div>';return}
+    SC.pump=Math.max(1,Math.round(SC.pump*(1+pct/100)));logIt('Rate titrated '+(pct>0?'up':'down')+' 10% to '+fmt(SC.pump)+' mL/hr.');refresh()}
+  function reassess(){const f=$i('bs-fu'),pt=SC.pt,E=pt.E;
+    if(!SC.cath){f.innerHTML='<div class=bl-no>No hourly urine output without a catheter. Insert the Foley (nursing actions).</div>';return}
+    SC.hour++;const a=SC.pump>0?SC.pump/E.rate1:0;const ratio=SC.pump>0?Math.pow(a,1.5):0.2;
+    SC.uo=Math.round(E.uoT*ratio);const m=Math.min(1,a);
+    const base=pt.peds?138:122,bs=pt.peds?92:106;
+    SC.hr=Math.round(base-26*m-(SC.acts.pain?6:0)+(SC.pump?0:6)+(a>1.3?4:0));SC.sbp=Math.round(bs+16*m);
+    if(a>1.3)SC.spo=Math.max(88,SC.spo-3);
+    let k,msg;if(ratio<0.8){k='low';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is BELOW target ${fmt(E.uoT)}. HR ${SC.hr}, BP ${SC.sbp}. Hypovolemia: titrate the LR rate UP (about 10%) and recheck.`}
+    else if(ratio>1.2){k='hi';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is ABOVE target ${fmt(E.uoT)}. Over-resuscitation risk (edema, overload${a>1.3?', SpO2 falling':''}). Titrate the LR rate DOWN about 10% and recheck.`}
+    else{k='ok';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is ON TARGET (${fmt(E.uoT)} mL/hr). HR ${SC.hr}, BP ${SC.sbp}. Keep the rate; trend HR, BP and LOC.`}
+    f.innerHTML=`<div class="${k==='ok'?'bl-ok':'bl-no'}">${msg}</div>`;logIt(msg,k==='ok'?'':'bad');
+    if(k==='ok')setObj(4,'Reassessment: urine output on target');refresh()}
+  function nextSim(seed){newSim(seed);route()}
+  function wireSim(){ensureSim();const g=(i,fn)=>{const e=$i(i);if(e)e.onclick=fn};
+    g('bs-ct',checkT);g('bs-go',startLR);g('bs-up',()=>titrate(10));g('bs-dn',()=>titrate(-10));g('bs-re',reassess);
+    ['bs-t','bs-tot','bs-rt'].forEach(i=>{const e=$i(i);if(e)e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();(i==='bs-t'?checkT:startLR)()}}});
+    barPaint();logPaint();const st=$i('bs-stage');if(st&&SC.paused){st.classList.add('bs-paused');const b=$i('bs-pause');b.textContent='▶'}}
+  function wireScene(){const p=$i('bs-pause');if(p)p.onclick=()=>{if(S.tab==='sim')togglePause()};const f=$i('bs-focus');if(f)f.onclick=()=>setFocus(!S.focus);
+    const m=$i('bs-mode');if(m)m.onclick=()=>setLevel(S.level==='adv'?'beg':'adv')}
+
 
   // -------- Event wiring (after render) --------
   function after(){
     // Click/keyboard on SVG regions.
-    if(S.tab==='learn'){paintLearn();return}
+    wireScene();
+    if(S.tab==='learn'){paintLearn();startScene();return}
+    if(S.tab==='sim'){wireSim();startScene();return}
+    startScene();
     const svg=document.querySelector('.bsim-body:not(.bsim-ro)');
     if(svg){const handle=(e,k)=>{e.preventDefault();toggleRegion(k)};
       svg.querySelectorAll('.bsim-zone').forEach(el=>{
@@ -455,6 +691,7 @@ const BSIM=(()=>{
   function reset(){S=Object.assign({},DEF,{level:S.level,peds:S.peds,tab:S.tab,lmode:S.lmode});save();route()}
   function setPeds(v){S.peds=!!v;save();route()}
   function setLevel(v){S.level=v==='adv'?'adv':'beg';save();route()}
+  function setFocusPub(v){setFocus(v)}
   function setDepth(v){if(!DEPTH_IDX.hasOwnProperty(v))return;S.depth=v;save();
     const el=document.querySelector('.bsim-depth');if(el)el.outerHTML=depthLegend();after()}
   function setWkg(v){const n=parseFloat(v);if(isNaN(n)||n<=0)return;S.wkg=n;save();repaintSide()}
@@ -474,7 +711,7 @@ const BSIM=(()=>{
 
   return {setTab,setLMode,nextPatient,view,after,toggleRegion,clear:clearRegion,reset,setPeds,setLevel,setDepth,setWkg,setBurnMin,setPrehosp,setUO,caseMenu,loadCase,clearCase,
     // test hooks
-    _gen:genPatient,_goto:(i)=>{const L=ensureLRN();L.i=i;L.tries={};L.vals={};paintLearn()},_steps:stepsFor,_lrn:()=>LRN,_tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES}
+    _gen:genPatient,_goto:(i)=>{const L=ensureLRN();L.i=i;L.tries={};L.vals={};paintLearn()},_steps:stepsFor,_lrn:()=>LRN,_tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES,setFocus,newSim:nextSim,_sim:()=>SC,_acts:ACTS}
 })();
 
 VIEWS.burnsim=()=>BSIM.view();
