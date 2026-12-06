@@ -193,3 +193,5 @@ LAST PUBLISHED (live slug e49dcf53): 1796466262-2c57 (Version 33). PREVIEW V34: 
   - CLAUDE.md read-gate note corrected (~1.15M tokens; 1M session not enough).
   - NOT published: the preview artifact (AZTQ...) was published in an earlier session, so updating it hits the same read-gate (2.5 MB page). Chose not to create a 3rd URL for citation/range-only changes. dist at 1cee667 is the newest build.
 LAST PUBLISHED (live slug e49dcf53): 1796466262-2c57 (Version 33). PREVIEW V34: AZTQNBDQGY3XPcY7o64Gbd v2 1796557341-d78e from dbe23df. Unpublished newer build: 1cee667.
+
+LAST PUBLISHED (live slug e49dcf53): 1796560091-d821 (Version 34, 12/6 12:28 UTC, source b74340d: 200 original MKX mock questions, per-chapter + combined, fact-checked). publish_files with base_version 1796466262-2c57 worked (retry once after the outside-guests refusal); no full-page Read was needed. Preview artifact AZTQNBDQGY3XPcY7o64Gbd is now superseded.
