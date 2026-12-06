@@ -27,18 +27,18 @@ URL = f'http://127.0.0.1:{srv.server_address[1]}/{os.path.basename(html)}#run'
 VIEW = {'desk': dict(viewport={'width': 1512, 'height': 860}, device_scale_factor=2),
         'phone': dict(viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True)}
 INIT = """
-localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:runtheme',JSON.stringify(%s));localStorage.setItem('n316e4:runspeed',JSON.stringify('normal'));localStorage.setItem('n316e4:runmute','true');
+localStorage.setItem('n316e4:intrOn','false');localStorage.setItem('n316e4:runtheme',JSON.stringify(%s));localStorage.setItem('n316e4:runspeed',JSON.stringify('normal'));localStorage.setItem('n316e4:runmute','true');localStorage.setItem('n316e4:runq',JSON.stringify('__Q__'));
 window.__f=[];window.__lt=[];window.__rt=[];
 (function s(){let l=0;function k(t){if(l)window.__f.push(t-l);l=t;requestAnimationFrame(k)}requestAnimationFrame(k)})();
 try{new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push(e.duration))).observe({entryTypes:['longtask']})}catch(e){}
 %s
 """
 NO3D = "const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){if(/webgl/.test(t))return null;return gc.call(this,t,...a)};"
-BOT = """(()=>{if(window.__bot)return;window.__bot=setInterval(()=>{const R=window.RUN;if(!R||R.over){window.runStart();return}
+BOT = """(()=>{if(window.__bot)return;window.__bot=setInterval(()=>{const R=RUN;if(!R||R.over){window.runStart();return}
  if(R.phase==='read')window.runGo();
  else if(R.phase==='approach'&&R.gate)R.lane=R.gate.ok;
  else if(R.phase==='boss'||R.phase==='token'){const q=document.querySelector('#runq');if(q)q.hidden=true;R.bossDone=true;R.phase='approach';window.runNextGate()}
- else if(R.phase==='run'){/* running segment: collect coins by lane, dodge obstacles by jump */const o=(R.objs||[]).filter(o=>o.z>0&&o.z<9&&o.lane===Math.round(R.x))[0];if(o&&R.y===0&&R.vy===0&&o.k!=='high')window.runKey&&window.runKey('U')}
+ else if(R.phase==='run'){if(R.seg&&!R.seg._s){R.seg._s=1;window.__segs=(window.__segs||0)+1}/* running segment: collect coins by lane, dodge obstacles by jump */const o=(R.objs||[]).filter(o=>o.z>0&&o.z<9&&o.lane===Math.round(R.x))[0];if(o&&R.y===0&&R.vy===0&&o.k!=='high')window.runKey&&window.runKey('U')}
  if(R.wait)window.runContinue()},120)})()"""
 WRAP = """(()=>{const o=window.runLoop;window.runLoop=function(n){const a=performance.now();const r=o.apply(this,arguments);window.__rt.push(performance.now()-a);return r}})()"""
 def pct(a, p): a = sorted(a); return a[min(len(a) - 1, int(len(a) * p))] if a else 0
@@ -54,7 +54,7 @@ async def one(p, cfg):
         else: await r.fulfill(status=404, body='')
     await pg.route('**/cdn.jsdelivr.net/npm/three@0.170.0/**', three)
     await pg.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, body='', headers={'content-type': 'text/css'}))
-    await pg.add_init_script(INIT % (json.dumps(th), NO3D if mode == '2d' else ''))
+    await pg.add_init_script(INIT.replace('__Q__', os.environ.get('RUNQ', 'auto')) % (json.dumps(th), NO3D if mode == '2d' else ''))
     await pg.goto(URL); await pg.wait_for_timeout(800)
     if mode == '3d':
         for _ in range(100):
@@ -63,7 +63,7 @@ async def one(p, cfg):
         else: print(cfg, '3D never became ready'); await b.close(); return None
     await pg.evaluate("runStart()"); await pg.evaluate(WRAP); await pg.evaluate(BOT)
     await pg.wait_for_timeout(2500)
-    snap = "(()=>{const m=performance.memory||{};const i=window.RUN3D&&RUN3D.info?RUN3D.info():null;return{heap:m.usedJSHeapSize||0,dom:document.getElementsByTagName('*').length,geo:i?i.geo:null,tex:i?i.tex:null,prog:i?i.prog:null,calls:i?i.calls:null,tri:i?i.tri:null,q:window.RUN3D&&RUN3D.quality?RUN3D.quality():null}})()"
+    snap = "(()=>{const m=performance.memory||{};const i=(typeof RUN3D!=='undefined'&&RUN3D&&RUN3D.info)?RUN3D.info():null;return{heap:m.usedJSHeapSize||0,dom:document.getElementsByTagName('*').length,geo:i?i.geo:null,tex:i?i.tex:null,prog:i?i.prog:null,calls:i?i.calls:null,tri:i?i.tri:null,q:typeof RQ!=='undefined'?RQ.lv:null,gfps:typeof RQ!=='undefined'?RQ.fps:null,is3d:run3dOn(),segs:window.__segs||0,pr:i?i.pr:null}})()"
     await pg.evaluate("window.__f.length=0;window.__lt.length=0;window.__rt.length=0")
     s0 = await pg.evaluate(snap); heaps = []
     for i in range(secs // 5):
@@ -76,7 +76,7 @@ async def one(p, cfg):
     r = dict(cfg=cfg, fps=round(len(f) / tot, 1), p50=round(pct(f, .5), 1), p95=round(pct(f, .95), 1), max=round(max(f or [0]), 1),
              js_ms_avg=round(sum(rt) / max(1, len(rt)), 2), js_ms_p95=round(pct(rt, .95), 2), game_frames=len(rt), longtasks=len(lt), lt_max=round(max(lt or [0]), 0),
              heap_mb=[round(s0['heap'] / 1e6, 1), round(s1['heap'] / 1e6, 1), round(max(heaps) / 1e6, 1)], dom=[s0['dom'], s1['dom']],
-             geo=[s0['geo'], s1['geo']], tex=[s0['tex'], s1['tex']], prog=[s0['prog'], s1['prog']], calls=s1['calls'], tri=s1['tri'], quality=s1['q'], state=st, errs=errs[:2])
+             geo=[s0['geo'], s1['geo']], tex=[s0['tex'], s1['tex']], prog=[s0['prog'], s1['prog']], calls=s1['calls'], tri=s1['tri'], quality=s1['q'],gov_fps=s1['gfps'],is3d=s1['is3d'],segs=s1['segs'],pr=s1['pr'], state=st, errs=errs[:2])
     print(json.dumps(r), flush=True); return r
 async def main():
     out = []

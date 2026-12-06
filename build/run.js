@@ -17,8 +17,31 @@ const RUN_THEMES={
 let RUN=null,RUN_LAST=null;
 const RUN_BOSS=5,RUN_HEARTS=5;
 /* pacing, in game seconds (counted by the loop, so pause stops them): running after a correct answer, after Continue, and the heads-up before a ? question */
-const RUN_BREAK=4,RUN_BREAK_MISS=2.5,RUN_WARN=1.5;
-const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2}};
+const RUN_BREAK=2.2,RUN_BREAK_MISS=.4,RUN_WARN=1.5;
+/* running segment between questions: after the feedback, the player runs a lane-dodging stretch (coins +10, obstacles −50, never hearts) for RUN_SPEEDS[*].seg game seconds, then the next question gate appears */
+const RUN_SEG_STOP=3.4;                /* spawning stops this many seconds before the end so the lane is clear when the gate arrives */
+/* ----- adaptive quality governor -----
+   Level 0 = full (shadows, outlines, particles, DPR up to 2), 4 = lightest 3D. Rendering is timed on the real rAF cadence; when the mean frame time of a
+   1.2 s window exceeds RQ_SLOW ms the level drops one step (pixel ratio, shadows, outlines, particles). If the lightest 3D level is still slow, 3D is
+   abandoned for the 2.5D canvas renderer for the rest of the session (remembered, so the next visit starts there; choosing Graphics: High re-enables 3D).
+   Level can step back up once if frames are comfortably fast. Graphics setting (menu): Auto (governor), High (fixed 0), Low (fixed 3). */
+const RQ_SLOW=24,RQ_FAST=14,RQ_PR=[2,1.5,1.25,1,.75],RQ_MAX=4;
+const RQ={lv:0,last:0,acc:0,n:0,skip:0,fast:0,ups:0,noUp:false,slow:0,fps:0};
+const runQPref=()=>{const v=store.get('runq','auto');return v==='high'||v==='low'?v:'auto'};
+function runQStart(){const pref=runQPref(),phone=innerWidth<600;if(pref==='high')store.set('run3dslow',false);
+  RQ.lv=pref==='high'?0:pref==='low'?3:Math.max(phone?1:0,Math.min(RQ_MAX,+store.get('runqlv',0)||0));
+  RQ.last=0;RQ.acc=0;RQ.n=0;RQ.skip=1;RQ.fast=0;RQ.ups=0;RQ.noUp=pref!=='auto';RQ.slow=0}
+function runQApply(){runGlass();if(run3dOn())RUN3D.setLevel(RQ.lv);else if($('#runcv')){runSize();if(RUN&&!RUN.over)runRender(RUN)}}
+function runGov(now){if(runQPref()!=='auto'||window.RUN3D_HQ)return;if(!RQ.last){RQ.last=now;return}
+  const d=Math.min(1000,now-RQ.last);RQ.last=now;if(RQ.skip>0){RQ.skip-=d;return}RQ.acc+=d;RQ.n++;
+  if(RQ.acc<1200||RQ.n<3)return;const ms=RQ.acc/RQ.n;RQ.fps=Math.round(1000/ms);RQ.acc=0;RQ.n=0;
+  if(ms>RQ_SLOW){RQ.fast=0;RQ.slow++;RQ.noUp=RQ.noUp||RQ.ups>0;
+    if(RQ.lv<RQ_MAX){RQ.lv++;RQ.skip=900;RQ.slow=0;store.set('runqlv',RQ.lv);runQApply()}
+    else if(ms>40&&RQ.slow>=2&&run3dOn())runBail3D('slow')}
+  else if(ms<RQ_FAST&&RQ.lv>0&&!RQ.noUp){if(++RQ.fast>=5){RQ.fast=0;RQ.ups++;RQ.lv--;RQ.skip=900;runQApply()}}else RQ.fast=0}
+function runBail3D(why){if(!run3dOn())return;RUN3D.ready=false;RUN3D.hide();RUN3D_state='failed';if(why==='slow')store.set('run3dslow',true);RQ.lv=1;RQ.skip=1500;RQ.slow=0;runSize();
+  if(RUN&&!RUN.over){runToast('Lighter graphics on for smoother play · Menu › Graphics',2600);runRender(RUN)}}
+const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0,seg:10},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1,seg:8},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2,seg:6}};
 const runRM=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ----- progression: unlockable nurse scrub skins (persist n316e4:runskin), chosen on the pre-run card ----- */
 const RUN_SKINS=[
@@ -119,16 +142,22 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    <details class=run-more${store.get('runmore',false)?' open':''} ontoggle="store.set('runmore',this.open)"><summary>Character, sound and effects</summary>
    <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" aria-label="${esc(s.name)}${lock?`, locked: reach best ${s.need} to unlock`:''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
    <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" aria-label="Accessory: ${esc(a.name)}${lock?`, locked: reach best ${a.need} to unlock`:''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
+   <div class=run-skins role=group aria-label="Graphics quality"><span class=run-row-lab>Graphics</span>${[['auto','Auto','adapts to your device'],['high','High','full detail'],['low','Low','lighter, smoother']].map(([k,n,d])=>`<button class="run-skin${runQPref()===k?' on':''}" aria-pressed="${runQPref()===k}" title="${d}" onclick="store.set('runq','${k}');route()"><small>${n}</small></button>`).join('')}${store.get('run3dslow',false)&&runQPref()==='auto'?'<small class=run-qnote>Using lighter 2D graphics: 3D was too slow on this device. Choose High to retry 3D.</small>':''}</div>
    ${runLookUI()}
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
    <p class=small><b>Power-ups.</b> 💡 Hint Beacon (hold 2): press H to rule out one wrong answer; a hinted correct answer scores half. 🛡️ Extra Shield (hold 1): your next wrong gate or boss answer keeps its heart.</p></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
-   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
+   <div class=run-top id=runtop><span class=rt-brand><svg viewBox="0 0 32 20" width=30 height=19 aria-hidden=true><path d="M1 11h6l3-9 5 17 4-12 2 4h10" fill=none stroke=#3ee59a stroke-width=2.2 stroke-linecap=round stroke-linejoin=round /></svg>Code Run<sup>™</sup></span><span class=rt-sub>Rapid-Response Simulation</span><span class=rt-sp></span><span class=rt-chip id=rtscen>Scenario: Med-Surg</span><span class=rt-chip id=rtmode>Mode: Chill</span><span class=rt-clock>⏱ <span class=rt-cl>Time Elapsed:</span> <b id=runclock>00:00</b></span></div>
+   <div class=run-side id=runside><div class=st-card id=runstep></div><div class=ck-card id=runcheck></div></div>
+   <div class=run-mon id=runmon role=img aria-label="Patient monitor"><div class=mn-ecg aria-hidden=true><svg viewBox="0 0 240 40" preserveAspectRatio=none><g class=mn-trace><path class=mn-nsr d="M0 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14M120 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14M240 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14" /><path class=mn-vf d="M0 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6M120 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6M240 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6" /></g></svg><b class=mn-rh id=mnrh>NSR</b></div><div class=mn-v><span>HR <b id=mnhr>72</b></span><span>SpO₂ <b id=mnsp>99%</b></span><span>BP <b id=mnbp>118/76</b></span></div><div class=mn-alert id=mnal hidden>⚠ CARDIAC ARREST</div></div>
+   <div class=run-streak id=runstreak aria-hidden=true></div>
+   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚<span class=pz-t> Pause</span></button></div>
    <div class=run-power id=runpower></div>
    <button class=run-fs id=runfs onclick="runFull()" aria-label="Toggle fullscreen">⛶</button>
    <div class=run-lanes id=runlanes hidden></div>
+   <div class=run-seg id=runseg hidden></div>
    <div class=run-toast id=runtoast hidden></div>
    <div class=run-fb id=runflash hidden role=status aria-live=polite></div>
    <div class="run-over menu" id=runover><div class=run-title aria-hidden=true>CODE<span>RUN</span></div><div class=run-card>
@@ -142,7 +171,7 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
 VIEWS.run.after=()=>{if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}RUN=null;runAudio.music(false);runSize();runEnsure3D();runDrawIdle()};
 function runSize(){const cv=$('#runcv');if(!cv)return;const st=$('#runstage');const w=st.clientWidth;const full=document.fullscreenElement===st||st.classList.contains('run-max');const h=full?innerHeight:Math.round(w<600?Math.max(520,Math.min(640,innerHeight*.72)):Math.min(660,Math.max(480,innerHeight*.74)));
   const dock=RUN&&!RUN.over?(RUN.dockH||(w<600?152:128)):0,vh=h-dock;st.classList.toggle('running',!!dock);st.style.setProperty('--dock',dock+'px');
-  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=vh*dpr;cv.style.height=vh+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);cv._w=w;cv._h=vh;if(run3dOn())RUN3D.resize(w,vh)}
+  const dpr=Math.min(run3dOn()?1:RQ_PR[RQ.lv]||1,window.devicePixelRatio||1),pw=run3dOn()?1:w*dpr,ph=run3dOn()?1:vh*dpr;if(cv.width!==Math.round(pw)||cv.height!==Math.round(ph)){cv.width=pw;cv.height=ph}cv.style.height=vh+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(run3dOn()?1:dpr,0,0,run3dOn()?1:dpr,0,0);cv._w=w;cv._h=vh;if(run3dOn())RUN3D.resize(w,vh)}
 window.addEventListener('resize',()=>{if(!$('#runcv'))return;runSize();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)});
 /* ----- game question bank: an adapter over every lab pool (nothing is copied into pool files) -----
    Gate item (array): [question, answer, distractors, chapter, source, rationale, {id, rat:{option:rationale}}]
@@ -259,14 +288,14 @@ function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[st
   const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
   RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,hints:0,shield:0,hN:0,hOK:0,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
     missRF:[],missQ:[],again:[],last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
-  ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
+  ['#runover','#runpause','#runq','#runflash','#runtoast','#runseg'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
-  runEnsure3D();runSize();if(run3dOn())RUN3D.reset(RUN);
+  runQStart();runGlass();$('#runstage').classList.remove('segrun');runEnsure3D();runSize();if(run3dOn()){RUN3D.setLevel(RQ.lv);RUN3D.reset(RUN)}
   runHud();runNextGate();RUN.raf=requestAnimationFrame(runLoop);
   // the page scrolls inside <main>, not the window: bring the whole stage into view
   $('#runstage').scrollIntoView({block:'start',behavior:'instant'})}
 function runAlive(R){return R&&RUN===R&&!R.over&&$('#runcv')}
-function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runflash').hidden=true;R.objs=[];R.coins=[];R.nextCoin=0;R.gate=null;R.wait=false;R.nextObs=1e9;
+function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runseg').hidden=true;$('#runstage').classList.remove('segrun');R.seg=null;$('#runflash').hidden=true;R.objs=[];R.coins=[];R.nextCoin=0;R.gate=null;R.wait=false;R.nextObs=1e9;
   let it;
   if(R.review){const nx=R.queue.shift();if(!nx)return runEnd();R.qDone=R.qTotal-R.queue.length;if(nx.k==='q')return runBoss(nx.q);it=nx.it}
   else{if(R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone){R.bossDone=true;return runBoss()}R.bossDone=false;
@@ -280,7 +309,7 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
 function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+d));document.querySelectorAll('.ro-opt').forEach((b,k)=>b.classList.toggle('sel',k===R.lane));const g=$('#rgolane');if(g)g.textContent='ABC'[R.lane];
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runPickLane(i){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){R.lane=i;runGo();return}if(R.phase==='approach'){R.lane=i;runLanesPaint()}}
-function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;
+function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;runPanels();
   if(!R.review&&!R.noToken&&R.gN%RUN_BOSS===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});
   if(!R.review&&!R.noToken){const m=R.gN%RUN_BOSS,k=m===2&&R.hints<RUN_HINT_MAX?'hint':m===4&&!R.shield?'shield':null;if(k)R.objs.push({k,lane:Math.random()<.5?0:2,z:20})}R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
   $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runPaintOut();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
@@ -290,7 +319,7 @@ function runDock(){const R=RUN,L=$('#runlanes');if(!R||!L||L.hidden)return;const
 function runFbFit(){const R=RUN,fb=$('#runflash'),st=$('#runstage');if(!R||!fb||fb.hidden)return;const need=Math.min(Math.round(st.clientHeight*.5),Math.ceil(fb.scrollHeight)+22);
   if(need>(R.dockH||0)){R.dockH=Math.max(need,st.clientWidth<600?152:128);runSize();runRender(R)}}
 function runLanesPaint(){const R=RUN,L=$('#runlanes');if(!R||!R.gate||!L||L.hidden||R._lp===R.lane)return;R._lp=R.lane;
-  L.innerHTML=`<div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`;runPaintOut()}
+  L.innerHTML=`<div class=rl-kick>💬 Team Communication · tap or press A / B / C</div><div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`;runPaintOut()}
 /* ? token: pauses the run for a full NCLEX-style item. Bonus only: +200 if right, no heart at stake. */
 function runToken(){const R=RUN,q=runTake('q');if(!q)return;R.phase='token';const box=$('#runq');box.hidden=false;$('#runlanes').hidden=true;runAudio.sfx('heart');
   box.innerHTML=`<div class="run-qcard tok" role=dialog aria-label="Token question"><div class=run-qh><b tabindex=-1><i class=run-coin>?</i> Token question</b><small>Run is paused. Right: +200. No hearts at stake.</small></div><div id=runqq></div></div>`;box.scrollTop=0;box.querySelector('.run-qh b').focus({preventScroll:true});
@@ -313,12 +342,12 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
   const key=e.key,lk=key.length===1?key.toLowerCase():key;
   if(lk==='p'||key==='Escape'){if(R.phase!=='boss'&&R.phase!=='token'){e.preventDefault();runPause()}return}
   if(lk==='f'){e.preventDefault();runFull();return}
-  if(R.paused)return;if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
+  if(R.paused)return;if(lk==='n'&&R.phase==='run'){e.preventDefault();runSegSkip();return}if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
   const abc={a:0,b:1,c:2,'1':0,'2':1,'3':2}[lk];
   if(R.phase==='read'){if(abc!=null){e.preventDefault();runPickLane(abc)}else if(key==='ArrowLeft'||key==='ArrowRight'||key==='ArrowUp'||key==='ArrowDown'){e.preventDefault();runSel(key==='ArrowLeft'||key==='ArrowUp'?-1:1)}
     else if(key===' '||key==='Enter'){if(tg&&tg.classList&&tg.classList.contains('ro-opt'))return;e.preventDefault();runGo()}return}
-  if(R.phase==='result'){if(R.wait&&(key===' '||key==='Enter')){e.preventDefault();runContinue()}return}
-  if(R.phase!=='approach')return;if(abc!=null){e.preventDefault();runPickLane(abc);return}
+  if(R.phase==='result'&&R.wait&&(key===' '||key==='Enter')){e.preventDefault();runContinue();return}
+  if(R.phase!=='approach'&&R.phase!=='run'&&R.phase!=='result')return;if(abc!=null&&R.phase==='approach'){e.preventDefault();runPickLane(abc);return}
   const k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',' ':'U',w:'U',ArrowDown:'D',s:'D'}[lk];if(!k)return;e.preventDefault();runKey(k)});
 (()=>{let sx=0,sy=0,st=0,on=false;
   document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#runcv'))return;on=true;sx=e.clientX;sy=e.clientY;st=performance.now()});
@@ -326,8 +355,21 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
     if(m>=28)return runPad(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
     if(m<12&&performance.now()-st<400){const cv=$('#runcv'),r=cv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.36)runPad('L');else if(fx>.64)runPad('R')}})})();
 function runPad(k){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){if(k==='L'||k==='R')runSel(k==='L'?-1:1);return}runKey(k)}
-function runKey(k){const R=RUN;if(!R||R.over||R.paused||R.phase!=='approach')return;
+function runKey(k){const R=RUN;if(!R||R.over||R.paused||(R.phase!=='approach'&&R.phase!=='run'&&R.phase!=='result'))return;
   if(k==='L')R.lane=Math.max(0,R.lane-1);if(k==='R')R.lane=Math.min(2,R.lane+1);if(k==='U'&&R.y<=.01){R.vy=9.5;R.slide=0}if(k==='D'){R.slide=.75;if(R.y>0)R.vy=-14}runLanesPaint()}
+/* ----- HUD panels (Current Step card, Code Checklist, bedside monitor, scenario/mode chips). Event-driven; cached so unchanged state writes no DOM. -----
+   Steps = the 5 gates + boss of one cycle. The monitor mirrors hearts: 5 stable ... 1 = VF / cardiac arrest (display only; the 5-heart rule is unchanged). */
+const RUN_VITALS=[null,{rh:'VF',hr:'--',sp:84,bp:'76/42',bad:1},{rh:'SVT',hr:118,sp:89,bp:'92/58'},{rh:'ST',hr:98,sp:93,bp:'104/66'},{rh:'NSR',hr:84,sp:96,bp:'112/72'},{rh:'NSR',hr:72,sp:99,bp:'118/76'}];
+function runPanels(){const R=RUN,st=$('#runstep');if(!R||!st)return;
+  const N=R.review?Math.max(1,R.qTotal):RUN_BOSS+1,ph=R.phase,after=ph==='result'||ph==='run';let n;
+  if(R.review)n=Math.min(N,Math.max(1,R.qDone||1));else if(ph==='boss')n=N;else if(after)n=R.gN%RUN_BOSS===0&&R.gN>0?RUN_BOSS:R.gN%RUN_BOSS;else n=R.gN%RUN_BOSS+1;
+  const res=R.gate&&R.gate.res,T=ph==='read'?['Read the question','No timer. Pick A, B or C, then run.']:ph==='approach'?['Choose your lane','Steer into the lane with the right answer.']:ph==='boss'?['Boss question','Right: +1 heart. Wrong: −1 heart.']:ph==='token'||ph==='tokwarn'?['Bonus question','Token: +200, no hearts at stake.']:ph==='run'?['Rapid-response run','Collect coins, dodge obstacles, reach the code room.']:ph==='result'?(res==='ok'?['Correct','Hold the pace.']:['Review the answer','Then keep running.']):['Get ready','Press Start.'];
+  const key=[n,N,ph,res,T[0]].join('|');if(st._k!==key){st._k=key;const done=R.review?n-1:n-1+(after?1:0);
+    st.innerHTML=`<div class=st-h><b>Current Step</b><span>${n} of ${N}</span></div><div class=st-b><i class=st-ic aria-hidden=true>⚡</i><div><b>${T[0]}</b><small>${T[1]}</small></div></div><div class=st-pips aria-hidden=true>${[...Array(N)].map((_,i)=>`<i class="${i<n-1+(after?1:0)?'on':i===n-1?'act':''}"></i>`).join('')}</div>`;
+    const ck=$('#runcheck');ck.hidden=!!R.review;if(!R.review)ck.innerHTML=`<div class=ck-h><b>Code Checklist</b><span>✓ ${Math.min(N,Math.max(0,done))}/${N}</span></div><ul>${[...Array(N)].map((_,i)=>{const d=i<done,a=i===n-1&&!d;return `<li class="${d?'done':''}${a?' act':''}"><i aria-hidden=true>${d?'✓':''}</i>${i===N-1?'Boss question':'Gate '+(i+1)}</li>`}).join('')}</ul>`}
+  const sc=$('#rtscen'),md=$('#rtmode'),w=runWard(R.ward);if(sc)sc.textContent='Scenario: '+w.name;if(md)md.textContent='Mode: '+(R.review?'Review':R.sp.name);
+  const v=RUN_VITALS[Math.max(1,Math.min(5,R.hearts))]||RUN_VITALS[1],mon=$('#runmon');if(mon&&mon._h!==R.hearts){mon._h=R.hearts;mon.classList.toggle('bad',!!v.bad);mon.classList.toggle('warn',R.hearts<=3);$('#mnrh').textContent=v.rh;$('#mnhr').textContent=v.hr;$('#mnsp').textContent=v.sp+'%';$('#mnbp').textContent=v.bp;$('#mnal').hidden=!v.bad;mon.setAttribute('aria-label',`Patient monitor: ${v.rh}, SpO2 ${v.sp} percent, blood pressure ${v.bp}. Mirrors your hearts.`)}}
+function runGlass(){const st=$('#runstage');if(st)st.classList.toggle('glass',RQ.lv<=1&&innerWidth>=600)}
 function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,Math.min(RUN_HEARTS,R.hearts));const hx=$('#runhearts');const rm=runRM();
   hx.innerHTML=[...Array(RUN_HEARTS)].map((_,i)=>`<i class="${i<h?'on':''}">♥</i>`).join('');hx.setAttribute('aria-label',h+' of '+RUN_HEARTS+' hearts');
   if(R.heartPulse&&!rm){hx.classList.remove('gain','loss');void hx.offsetWidth;hx.classList.add(R.heartPulse);R.heartPulse=null}
@@ -341,7 +383,7 @@ function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,
     else cg.hidden=true}
   const sc=$('#runscore');if(sc){const target=Math.floor(R.score);if(rm){R.scoreShown=target;sc.textContent=target}else{sc.dataset.t=target;if(!sc._roll)runScoreRoll()}}
   const pw=$('#runpower');if(pw){pw.innerHTML=(R.hints?`<button onclick="runUseHint()" aria-label="Use hint, ${R.hints} held">💡 Hint ×${R.hints}</button>`:'')+(R.shield?'<span role=img aria-label="Extra shield held">🛡️ Shield</span>':'')}
-  const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊'}
+  const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊';runPanels()}
 function runScoreRoll(){const sc=$('#runscore');if(!sc){return}const step=()=>{const sc2=$('#runscore');if(!sc2){return}const t=+sc2.dataset.t||0;const cur=+(sc2.textContent.replace(/[^\d]/g,''))||0;if(cur===t){sc2._roll=0;return}const d=t-cur,n=cur+Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/6));sc2.textContent=(Math.sign(d)>0?Math.min(n,t):Math.max(n,t));sc2._roll=requestAnimationFrame(step)};sc._roll=requestAnimationFrame(step)}
 function runToast(html,ms){const f=$('#runtoast');if(!f)return;f.hidden=false;f.innerHTML=html;clearTimeout(f._t);f._t=setTimeout(()=>{f.hidden=true},ms||1100)}
 function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.12;R.streak=0;
@@ -354,7 +396,7 @@ function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK*1000)}
   else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){g.shielded=runLoseHeart(R);R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Next Step ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
@@ -362,18 +404,43 @@ function runBossNext(R){return !R.review&&R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone
 /* after Continue the run goes on for a short break; the loop opens the next question */
 function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();R.gate.t=RUN_BREAK-RUN_BREAK_MISS;$('#runflash').hidden=true;
   if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK_MISS*1000)}
+/* objects in the player's lane: ? token, power-ups, obstacles (−50 points, streak reset, never a heart). Returns true when the loop must stop this frame. */
+function runHitCheck(R,pl){for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
+  if(o.k==='q'){o.hit=o.got=true;R.phase='tokwarn';R.warn=RUN_WARN;runToast('? Token question coming up',RUN_WARN*1000);runRender(R);return true}
+  if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}
+  if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return true}}return false}
+/* ----- running segment between questions: lane-dodging stretch with coins (+10) and obstacles (−50, none on Chill), then the next gate -----
+   Length: RUN_SPEEDS[speed].seg game seconds (Chill 10, Normal 8, Fast 6). Coins and obstacles stop spawning RUN_SEG_STOP s before the end. */
+function runSegStart(){const R=RUN;if(!R||R.over)return;$('#runstage').classList.add('segrun');R.phase='run';R.seg={t:0,dur:R.sp.seg,c:0,sh:-1,lane:Math.floor(Math.random()*3)};R.nextCoin=R.t+.3;R.nextObs=R.sp.obs&&!R.review?R.t+1.4:1e9;
+  $('#runflash').hidden=true;$('#runlanes').hidden=true;const sg=$('#runseg'),L=R.gate&&R.gate.it;
+  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
+   <div class=rs-bar aria-hidden=true><i id=rsbar></i><em>🚪 Code room</em></div>
+   <div class=rs-recap>${L?`Last answer: <b>${esc(L[1])}</b>`:''}</div>
+   <small class=rs-rule>Collect coins (+10 each) · jump low obstacles, slide under high ones (−50 if hit) · hearts are lost only for wrong answers</small>`;
+  if(runBossNext(R))runToast('👑 Boss question after this run',2200);runHud()}
+function runSegSkip(){const R=RUN;if(!R||R.over||R.paused||R.phase!=='run')return;R.seg=null;runNextGate()}
+function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=S.dur-S.t,pl=Math.round(R.x);
+  if(R.gate)R.gate.z-=dz;for(const o of R.objs)o.z-=dz;
+  if(rem>RUN_SEG_STOP){
+    if(R.t>=R.nextCoin){const lane=Math.random()<.65?S.lane:Math.floor(Math.random()*3);S.lane=lane;const z0=30,n=5+Math.floor(Math.random()*3);
+      for(let i=0;i<n;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+(n*1.4+2.4)/(dz/Math.max(dt,.001))}
+    if(R.t>=R.nextObs){const lane=Math.floor(Math.random()*3),high=Math.random()<.45,z=30;if(!R.coins.some(c=>c.lane===lane&&Math.abs(c.z-z)<2.4)){R.objs.push({k:high?'high':'low',lane,z});R.nextObs=R.t+(R.sp.obs===2?.95:1.5)}else R.nextObs=R.t+.2}}
+  runCoins(R,null,dz,pl);if(runHitCheck(R,pl))return true;R.objs=R.objs.filter(o=>o.z>.3);
+  const sec=Math.max(0,Math.ceil(rem));if(S.sh!==sec){S.sh=sec;const a=$('#rst'),c=$('#rsc');if(a)a.textContent=sec;if(c)c.textContent=S.c}
+  const b=$('#rsbar');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,S.t/S.dur))})`;const c2=$('#rsc');if(c2&&+c2.textContent!==S.c)c2.textContent=S.c;
+  if(S.t>=S.dur){R.seg=null;runNextGate();return true}return false}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
-function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;runAudio.sfx('coin');runHud()}}
+function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
   if(g&&!R.noCoins&&R.t>=R.nextCoin&&g.z>=22){const lane=Math.floor(Math.random()*3),z0=Math.max(9,g.z-22);
     for(let i=0;i<5;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+1.4}}
 function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=true;return}R.raf=requestAnimationFrame(runLoop);
-  const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;return}const rm=runRM();
+  const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;RQ.last=0;return}runGov(now);const rm=runRM();
   // hit-stop: briefly freeze forward travel after a wrong answer / obstacle for punch (off in reduced motion)
   R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0||R.phase==='tokwarn';
   const combo=runTier(R.streak).mult,ramp=(combo-1)*2.4;                       // gentle speed ramp with the combo
-  let spd=R.phase==='approach'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
-  if(frozen)spd*=.06;R.t+=dt;const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
+  let spd=R.phase==='approach'||R.phase==='run'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
+  if(frozen)spd*=.06;R.t+=dt;{const sc=R.t|0;if(sc!==R._ck){R._ck=sc;const c=$('#runclock');if(c)c.textContent=String(sc/60|0).padStart(2,'0')+':'+String(sc%60).padStart(2,'0')}}const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
   // critically damped spring toward target lane (smooth, no overshoot); stiffer when reduced motion
   const k=rm?420:190,d=2*Math.sqrt(k);R.vx+=(k*(R.lane-R.x)-d*R.vx)*dt;R.x+=R.vx*dt;if(Math.abs(R.lane-R.x)<.002&&Math.abs(R.vx)<.01){R.x=R.lane;R.vx=0}
   const wasAir=R.y>0;R.vy-=28*dt;R.y=Math.max(0,R.y+R.vy*dt);if(R.y===0){R.vy=Math.max(0,R.vy);if(wasAir)R.land=.18}
@@ -382,11 +449,10 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
     if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>(o.k==='q'||o.k==='hint'||o.k==='shield')&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7);const n=R.objs[R.objs.length-1];R.coins=R.coins.filter(c=>c.lane!==n.lane||Math.abs(c.z-n.z)>=2.2)}
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
     runCoins(R,g,dz,pl);
-    for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
-      if(o.k==='q'){o.hit=o.got=true;R.phase='tokwarn';R.warn=RUN_WARN;runToast('? Token question coming up',RUN_WARN*1000);runRender(R);return}
-      if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
+    if(runHitCheck(R,pl))return;
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
-  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runNextGate();return}}
+  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runSegStart();return}}
+  else if(R.phase==='run'){if(runSegStep(R,dt,dz))return}
   else if(R.phase==='tokwarn'){R.warn-=dt;if(R.warn<=0){runToken();return}}
   runRender(R)}
 function runAnsOf(q){try{
@@ -397,9 +463,9 @@ function runAnsOf(q){try{
   if(q.p){const c=q.p.filter(x=>typeof x!=='string'&&x[1]);return{a:c.map(x=>runTxt(x[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.rows){return{a:q.rows.map(r=>runTxt(r[0])+': '+[].concat(r[1]).map(i=>q.cols[i]).join(', ')).join('; '),w:runTxt(q.st)}}
   }catch(e){}return{a:'',w:runTxt(q.st)}}
-function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
+function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
   const best=store.get('runbest',{});const sc=Math.floor(R.score);const nb=!R.review&&sc>(best[R.th]||0);if(nb){best[R.th]=sc;store.set('runbest',best)}
-  ['#runlanes','#runq','#runread','#runflash','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
+  ['#runlanes','#runq','#runread','#runflash','#runseg','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;
   const head=R.review?(nm?'Review done':'Review done · all correct'):R.hearts<=0?'Out of hearts':'Run ended';
   const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">${runChLab(m.it[3])}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')||m.it[6].imp?'':'Ch '+m.it[3]+' '}${esc(m.it[4])}</small></li>`).join('')
@@ -421,7 +487,9 @@ function runProj(lane,z,W,H){const hz=H*.40,d=7;const s=d/(z+d);const y=hz+(H-hz
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(spd||260)*(.4+Math.random());RFX.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:1,col,r:2+Math.random()*4})}}
 /* world cards in the menu show a rendered still of each world with its hero */
 function runMenuArt(){if(!run3dOn())return;for(const k in RUN_THEMES){const el=document.querySelector(`.run-th[data-th=${k}] .th-art`);if(el)try{el.style.backgroundImage=`url(${RUN3D.preview(k)})`;el.classList.add('has')}catch(e){}}}
-function runDrawIdle(once){if(!$('#runcv')||(RUN&&!RUN.over))return;const th=store.get('runtheme','hall');const now=performance.now()/1000;
+function runDrawIdle(once){if(!$('#runcv')||(RUN&&!RUN.over))return;
+  if(!once&&performance.now()-(runDrawIdle._t||0)<30){cancelAnimationFrame(runDrawIdle._r);runDrawIdle._r=requestAnimationFrame(()=>runDrawIdle());return}runDrawIdle._t=performance.now();   /* menu preview: 30 fps is plenty */
+  const th=store.get('runtheme','hall');const now=performance.now()/1000;
   const idle={th,T:RUN_THEMES[th],x:1,vx:0,lane:1,y:0,slide:0,land:0,objs:[],dist:runRM()?0:now*2,step:runRM()?0:now*2.3,t:runRM()?0:now,inv:0,shake:0,phase:'idle'};
   if(run3dOn()){if(RUN3D.theme!==th)RUN3D.setTheme(th);RUN3D.frame(idle)}else runDraw(idle);
   cancelAnimationFrame(runDrawIdle._r);if(!once&&!runRM()&&!$('#runover').hidden&&!RUN)runDrawIdle._r=requestAnimationFrame(()=>runDrawIdle())}
@@ -430,7 +498,7 @@ function run3dOn(){return !!(RUN3D&&RUN3D.ready)}
 function runRender(R){if(run3dOn()){if(RUN3D.theme!==R.th)RUN3D.setTheme(R.th);RUN3D.frame(R)}else runDraw(R)}
 function runFx(kind){if(run3dOn())RUN3D.fx(kind)}
 function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result')?R.gate.z:-99;const c=cv.getContext('2d'),W=cv._w,H=cv._h,th=R.th,hz=H*.40,rm=runRM(),t=rm?0:(R.t||0),D=R.dist||0;
-  const moving=R.phase==='approach';c.save();c.clearRect(0,0,W,H);
+  const moving=R.phase==='approach'||R.phase==='run';c.save();c.clearRect(0,0,W,H);
   if(R.shake>0&&!rm)c.translate((Math.random()-.5)*12*R.shake,(Math.random()-.5)*12*R.shake);
   if(th==='hall')bgHall(c,W,H,hz,D,t);else if(th==='body')bgBody(c,W,H,hz,D,t);else bgCity(c,W,H,hz,D,t);
   // lane strips: brighter for the lane you are in
@@ -587,8 +655,10 @@ function run3dAddons(){
 function runEnsure3D(){
   const st=$('#runstage');if(!st)return;
   if(RUN3D&&RUN3D.ready){RUN3D.attach();runSize();runMenuArt();return}
+  if(RUN3D&&!RUN3D.ready&&RUN3D_state==='failed'&&(runQPref()==='high'||!store.get('run3dslow',false))){RUN3D.ready=true;RUN3D_state='ready';RUN3D.attach();runQStart();RUN3D.setLevel(RQ.lv);runSize();runMenuArt();return}
+  if(runQPref()==='high'&&store.get('run3dslow',false)){store.set('run3dslow',false);if(RUN3D_state==='failed'&&!RUN3D)RUN3D_state='idle'}
   if(RUN3D_state==='loading'||RUN3D_state==='failed')return;
-  if(!run3dSupported()){RUN3D_state='failed';return}
+  if(!run3dSupported()||(runQPref()==='auto'&&store.get('run3dslow',false))){RUN3D_state='failed';return}
   RUN3D_state='loading';
   import(RUN3D_URL).then(THREE=>run3dAddons().then(AD=>{
     if(!$('#runstage')){RUN3D_state='idle';return}
@@ -606,9 +676,9 @@ function makeRun3D(THREE,AD){
   const stageEl=()=>document.querySelector('#runstage');
   const cv=document.createElement('canvas');cv.id='runcv3d';cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:absolute;left:0;top:0;width:100%;display:block;pointer-events:none;z-index:1';
-  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:(window.devicePixelRatio||1)<1.5,alpha:false,powerPreference:'high-performance'});
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xdfe8ee,30,80);scene.background=new THREE.Color(0xdfe8ee);
   const camera=new THREE.PerspectiveCamera(52,16/9,.1,400);
   const DISPOSE=[];const trk=o=>{DISPOSE.push(o);return o};
@@ -699,7 +769,7 @@ function makeRun3D(THREE,AD){
     src.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);let b=B.get(o.material);if(!b){b=[];B.set(o.material,b)}b.push(g)});
     for(const [m,list] of B){const out=trk(new THREE.BufferGeometry());for(const [name,size] of [['position',3],['normal',3],['uv',2]]){let n=0;list.forEach(g=>n+=g.attributes.position.count);const a=new Float32Array(n*size);let o=0;
           for(const g of list){const at=g.attributes[name];if(at)a.set(at.array,o);o+=g.attributes.position.count*size}out.setAttribute(name,new THREE.BufferAttribute(a,size))}
-      list.forEach(g=>g.dispose());for(let k=0;k<NC;k++){const e=new THREE.Mesh(out,m);e.position.z=16-k*PER;e.receiveShadow=true;e.castShadow=!!cast;parent.add(e)}}}
+      list.forEach(g=>g.dispose());for(let k=0;k<NC;k++){const e=new THREE.Mesh(out,m);e.position.z=16-k*PER;e.receiveShadow=false;e.castShadow=!!cast;parent.add(e)}}}
   /* ============================== HOSPITAL HALLWAY ============================== */
   const wardM={main:trk(new THREE.MeshStandardMaterial({color:0x087e8b,roughness:.65})),soft:trk(new THREE.MeshStandardMaterial({color:0x9fd3d6,roughness:.7}))};
   function poster(kind){return ctex(256,320,(x,w,h)=>{x.fillStyle='#fdfefe';x.fillRect(0,0,w,h);x.fillStyle=['#087e8b','#2979ea','#ff4d61'][kind];x.fillRect(0,0,w,52);x.lineCap='round';x.lineJoin='round';
@@ -927,13 +997,13 @@ function makeRun3D(THREE,AD){
   function drawCoins(list,t,rm){let n=0;_s.setScalar(1);for(const c of list){if(n>=48||c.z>40)continue;_e.set(0,rm?.3:Math.sin(t*3+n*.7)*.8,0);_q.setFromEuler(_e);_v.set((c.lane-1)*LANEW,.8+n%5*.04,-c.z*ZU);_m.compose(_v,_q,_s);coinIM.setMatrixAt(n++,_m)}coinIM.count=n;coinIM.instanceMatrix.needsUpdate=true}
   /* ============================== particles ============================== */
   const fxG=new THREE.Group();scene.add(fxG);const fxPool=[];let fxActive=0;
-  function burst3d(x,y,z,hex,n,spd){if(runRM()||lowPower)return;const col=C(hex);for(let i=0;i<n;i++){let m=fxPool.find(o=>!o.visible);if(!m){if(fxPool.length>90)return;m=new THREE.Mesh(plane(.16,.16),basic({map:GLOW,transparent:true,depthWrite:false,toneMapped:false}));fxPool.push(m);fxG.add(m)}
+  function burst3d(x,y,z,hex,n,spd){if(runRM()||lvl>=3)return;const col=C(hex);for(let i=0;i<n;i++){let m=fxPool.find(o=>!o.visible);if(!m){if(fxPool.length>90)return;m=new THREE.Mesh(plane(.16,.16),basic({map:GLOW,transparent:true,depthWrite:false,toneMapped:false}));fxPool.push(m);fxG.add(m)}
       m.visible=true;m.material.color.copy(col);m.material.opacity=1;m.position.set(x,y,z);const a=Math.random()*6.28,sp=(spd||1)*(2+Math.random()*3);m.userData.v=new THREE.Vector3(Math.cos(a)*sp,Math.abs(Math.sin(a))*sp+1.5,(Math.random()-.5)*2);m.userData.life=1}fxActive=1}
   const amg=new THREE.Group();scene.add(amg);for(let i=0;i<36;i++){const m=new THREE.Mesh(plane(.14,.09),basic({color:new THREE.Color().setHSL(i/36,.85,.6),side:THREE.DoubleSide}));m.position.set((Math.random()*2-1)*HALF,Math.random()*4,-Math.random()*30);m.userData.sp=Math.random()*2;amg.add(m)}amg.visible=false;
   /* ============================== state, worlds ============================== */
-  let Wd=300,Hd=300,camX=0,camShake=0,lastGate=null,gateRes=null,curWard=null,world=null,worldKey='',fovKick=0,lowPower=false,ftAcc=0,ftN=0;
-  const prFor=w=>Math.min(w<600?1.75:2,window.devicePixelRatio||1);
-  function setSize(w,h){Wd=w;Hd=h;const pr=lowPower?1:prFor(w);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}}
+  let Wd=300,Hd=300,camX=0,camShake=0,lastGate=null,gateRes=null,curWard=null,world=null,worldKey='',fovKick=0,lvl=0,lowPower=false;
+  const prFor=w=>Math.min(w<600&&RQ_PR[lvl]>1.75?1.75:RQ_PR[lvl],window.devicePixelRatio||1);
+  function setSize(w,h){Wd=w;Hd=h;const pr=prFor(w);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}}
   function applyWard(w){curWard=w;const a=C(w.accent);if(w===RUN_WARD_DEF)a.set(0x087e8b);else a.lerp(C(0x1d3557),.18);wardM.main.color.copy(a);wardM.soft.color.copy(a).lerp(C(0xffffff),.58)}
   function setWorld(th){const T=th==='body'||th==='city'?th:'hall';if(!W[T])W[T]=T==='hall'?buildHall():T==='body'?buildBody():buildCity();for(const k in W)W[k].g.visible=k===T;world=W[T];worldKey=T;
     floorMat.map=world.floor;floorMat.roughness=world.rough;floorMat.needsUpdate=true;scene.fog.color.setHex(world.bg);scene.fog.near=world.fog[0];scene.fog.far=world.fog[1];scene.background.setHex(world.bg);
@@ -944,7 +1014,11 @@ function makeRun3D(THREE,AD){
     if(g.res&&gateRes!==g.res){gateRes=g.res;GL.forEach((G,l)=>{if(l===g.pick){paintGate(G,g.res==='ok'?G.tiles.ok:G.tiles.bad,g.res==='ok'?'#0a9d6c':'#e02f45');burst3d((l-1)*LANEW,2.6,gateG.position.z+.4,g.res==='ok'?0xffc247:0xff4d61,g.res==='ok'?26:10)}
         else if(l===g.ok&&g.res==='bad')paintGate(G,G.tiles.ok,'#0a9d6c');else paintGate(G,G.tiles.def,'#8a94a8')})}}
   let _last=0;function dtNow(){const n=performance.now();const d=_last?(n-_last)/1000:1/60;_last=n;return Math.max(0,Math.min(.06,d))}
-  function perf(dt){if(lowPower||window.RUN3D_HQ)return;ftAcc+=dt;ftN++;if(ftN>=90){if(ftAcc/ftN>.03){lowPower=true;renderer.shadowMap.enabled=false;sun.castShadow=false;setSize(Wd,Hd)}ftAcc=0;ftN=0}}
+  /* quality level (see RQ in the governor): 0 full · 1 shadow map 512 · 2 no shadows, bloom off · 3 no outlines, no particles · 4 lightest. Pixel ratio per level: RQ_PR */
+  function setLevel(n){n=Math.max(0,Math.min(RQ_MAX,n|0));if(n===lvl)return;lvl=n;lowPower=n>=3;
+    const shadows=n<2,res=n===0?1024:512;if(sun.shadow.mapSize.x!==res){sun.shadow.mapSize.set(res,res);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+    if(sun.castShadow!==shadows){sun.castShadow=shadows;renderer.shadowMap.enabled=shadows}
+    OUTLINE.visible=n<3;setSize(Wd,Hd)}
   /* ============================== animation ============================== */
   function pose(R,dt,rm,idle){const P=PLY;const air=(R.y||0)>.02,slide=(R.slide||0)>0;const ph=idle?.9:(R.step||0)*1.3,t=rm?0:(R.t||0);
     if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*.14;
@@ -975,11 +1049,13 @@ function makeRun3D(THREE,AD){
     camera.position.set(camX,(narrow?4.7:4.2)+jy*.25,narrow?7.6:8.2);camera.lookAt(px*.25,(narrow?1.0:1.15)+jy*.1,-6.5)}
   function menuCam(t,rm){const narrow=portrait();camera.fov=narrow?46:40;camera.setViewOffset(Wd,Hd,narrow?0:-Wd*.22,narrow?Hd*.04:0,Wd,Hd);camera.updateProjectionMatrix();
     const city=worldKey==='city';camera.position.set(city?(narrow?4.6:3.6):1.0,city?2.9:2.3,city?(narrow?7.8:5.6):(narrow?7.2:5.4));camera.lookAt(0,city?(narrow?.8:1.0):1.2,0)}
-  function draw(party){if(composer&&party&&!lowPower)composer.render();else renderer.render(scene,camera)}
+  function draw(party){if(composer&&party&&lvl<2)composer.render();else renderer.render(scene,camera)}
   const previews={};
   const api={ready:false,theme:null,
     attach(){const st=stageEl();if(!st)return;const c2=st.querySelector('#runcv');if(cv.parentNode!==st){if(c2&&c2.nextSibling)st.insertBefore(cv,c2.nextSibling);else st.appendChild(cv)}cv.style.display='block'},
     resize(w,h){if(w>0&&h>0)setSize(w,h)},
+    setLevel,hide(){cv.style.display='none'},
+    info(){const i=renderer.info;return{geo:i.memory.geometries,tex:i.memory.textures,prog:i.programs?i.programs.length:0,calls:i.render.calls,tri:i.render.triangles,lv:lvl,pr:renderer.getPixelRatio()}},
     setTheme(th){this.theme=th;setWorld(th);buildHero(worldKey,runSkin(),runAccessory());camX=0},
     reset(R){camX=(R.x-1)*LANEW*.6;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;if(this.theme!==R.th)this.setTheme(R.th);buildHero(worldKey,R.skin||runSkin(),R.accessory||runAccessory());applyWard(runWard(R.ward))},
     // still image of a world with its hero, used for the menu's world cards
@@ -988,15 +1064,15 @@ function makeRun3D(THREE,AD){
       coinIM.count=0;scrollWorld(th==='hall'?2:5,0,0,true);renderer.render(scene,camera);previews[pk]=cv.toDataURL('image/jpeg',.86);[gateG.visible,obsG.visible,strip.visible]=vis;setSize(w,h);if(keep){this.theme=null;this.setTheme(keep)}return previews[pk]},
     fx(kind){const rm=runRM();const z=gateG.visible?gateG.position.z+.5:-2;if(kind==='ok'){if(!rm)fovKick=2.5;burst3d(playerG.position.x,2.2,z,0xffc247,18)}
       else if(kind==='bad'){if(!rm)camShake=Math.max(camShake,.25);burst3d(playerG.position.x,2,z,0xff4d61,8)}else{if(!rm)camShake=Math.max(camShake,.2);burst3d(playerG.position.x,1,-.8,0xffc247,10)}},
-    frame(R){const rm=runRM();const dt=dtNow();perf(dt);const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
+    frame(R){const rm=runRM();const dt=dtNow();const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
       const idle=R.phase==='idle';const w=runWard(R.ward);if(w!==curWard)applyWard(w);
-      const party=!!R.party&&!rm,t=R.t||0,px=((R.x!=null?R.x:1)-1)*LANEW,wz=(idle?0:(R.dist||0))*ZU;
+      const party=!!R.party&&!rm&&lvl<2,t=R.t||0,px=((R.x!=null?R.x:1)-1)*LANEW,wz=(idle?0:(R.dist||0))*ZU;
       scrollWorld(wz,t,dt,rm);
       const jy=(R.y||0)*JUMPU;playerG.position.set(px,jy,0);
       const lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.1));
       if(idle){playerG.rotation.set(0,PLY.kind==='amb'?Math.PI+.1:Math.PI-.2,0)}else playerG.rotation.set(0,-lean*(PLY.kind==='amb'?1:.8),PLY.kind==='amb'?0:-lean*.6);
       pose(R,dt,rm,idle);playerG.visible=!(R.inv>0&&!rm&&Math.floor(t*8)%2===0);
-      updateGate(R);const running=R.phase==='approach'||R.phase==='read'||R.phase==='token';
+      updateGate(R);const running=R.phase==='approach'||R.phase==='run'||R.phase==='read'||R.phase==='token';
       strip.visible=running;strip.position.x=(R.lane!=null?R.lane-1:0)*LANEW;
       if(R.gate){gateG.visible=true;const gz=R.gate.z==null?20:R.gate.z;gateG.position.z=-gz*ZU;
         GL.forEach((G,l)=>{const here=R.lane===l&&running;if(!R.gate.res){G.frame.emissiveIntensity=here?.6:.2;G.field.material.opacity=here?.4:.2;G.sign.scale.setScalar(here?1.04:.96);G.sign.position.y=3.8+(here?.06:0)}
