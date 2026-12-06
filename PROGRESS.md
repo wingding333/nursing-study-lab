@@ -197,3 +197,5 @@ LAST PUBLISHED (live slug e49dcf53): 1796466262-2c57 (Version 33). PREVIEW V34: 
 LAST PUBLISHED (live slug e49dcf53): 1796560091-d821 (Version 34, 12/6 12:28 UTC, source b74340d: 200 original MKX mock questions, per-chapter + combined, fact-checked). publish_files with base_version 1796466262-2c57 worked (retry once after the outside-guests refusal); no full-page Read was needed. Preview artifact AZTQNBDQGY3XPcY7o64Gbd is now superseded.
 
 LAST PUBLISHED (live slug e49dcf53): 1796560303-6148 (V35, 12/6, source 9099fff: Code Run perf governor + running segment + rapid-response HUD, Burn Unit sim, patient Sim Lab redesigns, 200 MKX mocks). Lia OK on Code Run screenshots 12/6; sim screenshots sent. Open: Code Run phone HUD overlap, code-room door, photoreal assets need uploaded files or opened hosts, importer dry run (317 validator problems).
+
+[x] 12/6 seq 22 handoff written: plans/handoffs/HANDOFF_nurs316-exam4-lab_2026-12-06_5.md. CLAUDE.md read-gate note corrected (publish_files worked for V34/V35).
