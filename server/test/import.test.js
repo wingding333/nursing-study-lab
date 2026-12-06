@@ -135,5 +135,5 @@ test("real build/ loads without errors", async () => {
   if (!files) return;
   const lab = await loadLab();
   assert.deepEqual(lab.errors, []);
-  for (const k of ["QB", "SW", "PM", "TR", "MK", "NGN", "XQ"]) assert.ok(lab.pools[k].length > 0, k);
+  for (const k of ["QB", "SW", "PM", "TR", "MK", "MKX", "NGN", "XQ"]) assert.ok(lab.pools[k].length > 0, k);
 });
