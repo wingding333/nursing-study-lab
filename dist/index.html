@@ -1079,6 +1079,90 @@ nav.rail .instbtn{margin:10px 12px 14px;width:calc(100% - 24px);justify-content:
   .bl-modes .btn{margin-left:0}
 }
 
+/* ===== Burn Unit scene + HUD (12/6 rebuild; reference: Lia's sim-lab renders) ===== */
+.bs-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:#0b1424;color:#F1F5F9;padding:12px;display:flex;flex-direction:column;gap:12px;min-height:430px;box-shadow:0 18px 50px rgba(2,6,23,.35);margin-bottom:12px}
+.bs-art{position:absolute;inset:0;z-index:-1}
+.bs-art svg{width:100%;height:100%;display:block}
+.bs-art::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 55% 40%,transparent 45%,rgba(2,6,23,.55))}
+.bs-glass{background:rgba(12,20,38,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.17);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.bs-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px}
+.bs-logo{width:28px;height:28px;border-radius:9px;background:#2563eb;display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1}
+.bs-name{font-size:15px}
+.bs-chip{font:600 13px/1 var(--body);color:#E2E8F0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:36px}
+.bs-chip.bs-scn{cursor:default}.bs-chip b{font-weight:700;color:#fff}
+.bs-chip[aria-pressed=true]{background:#2563eb;border-color:#60a5fa;color:#fff}
+.bs-chip:focus-visible,.bs-pb:focus-visible,.bs-act-b:focus-visible,.bs-sbo:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.bs-timer{display:none;align-items:center;gap:8px;margin-left:auto;font-variant-numeric:tabular-nums}
+.bs-sim-on .bs-timer{display:inline-flex}
+.bs-timer b{font-size:22px;letter-spacing:.02em}.bs-timer small{color:#CBD5E1;font-size:12px}
+.bs-pb{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-size:12px}
+.bs-xp{margin-left:auto;font-size:13px;color:#FDE68A}.bs-sim-on .bs-xp{margin-left:0}.bs-xp b{font-size:16px;color:#FACC15}
+.bs-body{display:grid;grid-template-columns:minmax(250px,350px) minmax(0,1fr) minmax(240px,290px);gap:12px;flex:1;align-items:start;min-width:0}
+.bs-brief,.bs-monp{padding:14px;min-width:0}
+.bs-bh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.bs-bh small{display:block;color:#CBD5E1;font-size:12px}.bs-bh b{font-size:19px;line-height:1.2}
+.bs-ic{font-size:26px}
+.bs-p{margin:6px 0 10px;font-size:13.5px;line-height:1.5;color:#E2E8F0}
+.bs-pt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bs-pt span{font-size:12.5px;background:rgba(255,255,255,.1);border-radius:8px;padding:4px 8px}
+.bs-ob-h{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}.bs-ob-h span{color:#CBD5E1}
+.bs-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:8px}.bs-prog i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .4s}
+.bs-ob{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bs-ob li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.35}
+.bs-ob li.on{color:#A7F3D0}
+.bs-ck{flex:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.55);border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.bs-ob li.on .bs-ck{background:#10b981;border-color:#10b981;color:#052e22}
+.bs-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:#CBD5E1}.bs-roles span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 9px}.bs-roles .you{background:rgba(59,130,246,.35);border-color:#60a5fa;color:#fff}
+.bs-pips{display:flex;gap:6px}.bs-pips i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.2)}.bs-pips i.d{background:#34d399}.bs-pips i.c{background:#60a5fa}
+.bs-pipt{color:#CBD5E1;display:block;margin-top:4px}
+.bs-mh{display:flex;justify-content:space-between;font:700 11.5px/1 var(--mono);letter-spacing:.1em;color:#CBD5E1;margin-bottom:8px}.bs-live{color:#4ade80}
+#bs-cv{display:block;width:100%;height:auto;aspect-ratio:4/1;background:#020617;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+.bs-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bs-vs .v{background:rgba(2,6,23,.7);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;min-width:0}
+.bs-vs small{display:block;font-size:11px;color:#CBD5E1}.bs-vs b{font:700 24px/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.bs-vs .hr b{color:#4ade80}.bs-vs .sp b{color:#22d3ee}.bs-vs .bp b{color:#f87171;font-size:19px}.bs-vs .uo b{color:#FDE68A}
+.bs-vs .v.al{border-color:#f87171;box-shadow:0 0 0 1px #f87171 inset}
+.bs-pumpr{margin-top:8px;font-size:12.5px;color:#CBD5E1}.bs-pumpr b{color:#fff}
+.bs-drop{animation:bsdrip 1.4s linear infinite}
+@keyframes bsdrip{0%{transform:translateY(0);opacity:1}80%{transform:translateY(14px);opacity:1}100%{transform:translateY(16px);opacity:0}}
+.bs-focus .bs-drop{animation:none}.bs-focus *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.bs-drop{animation:none}.bs-prog i{transition:none}}
+.bs-paused .bs-body{opacity:.75}
+/* panels under the scene */
+.bs-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.bs-card{min-width:0}.bs-card h3{margin-top:0}.bs-h3{margin-top:16px!important}
+.bs-chartw{max-width:420px;margin:0 auto 6px}.bs-chartw svg{width:100%;height:auto}
+.bs-f{display:flex;flex-direction:column;gap:4px;margin:10px 0 4px;font-weight:600;font-size:14px}
+.bs-hint{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin:4px 0}
+.bs-act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.bs-fbk{margin-top:6px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.bs-bar{position:sticky;bottom:8px;z-index:5;padding:10px 12px;margin-bottom:12px;color:#F1F5F9;background:rgba(12,20,38,.88)}
+.bs-bar.dis{opacity:.5;pointer-events:none}
+.bs-bt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.bs-bt button{font:600 13.5px/1 var(--body);color:#E2E8F0;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:38px}
+.bs-bt button[aria-selected=true]{background:#2563eb;border-color:#60a5fa;color:#fff}
+.bs-flags{margin-left:auto;font-size:12.5px;color:#CBD5E1}.bs-flags b{color:#FCA5A5}
+.bs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bs-act-b,.bs-sbo{font:500 13.5px/1.3 var(--body);color:#F1F5F9;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left;min-height:40px;display:inline-flex;gap:8px;align-items:center;max-width:100%}
+.bs-act-b:hover:not(:disabled),.bs-sbo:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.bs-act-b.ok,.bs-sbo.ok{background:rgba(16,185,129,.3);border-color:#34d399}
+.bs-act-b.no,.bs-sbo.no{background:rgba(239,68,68,.28);border-color:#f87171}
+.bs-act-b:disabled,.bs-sbo:disabled{cursor:default;opacity:.92}
+.bs-sbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bs-sg{display:flex;flex-direction:column;gap:6px;min-width:0}.bs-sg>b{font-size:13px;color:#BFDBFE}
+.bs-sbo{display:block;width:100%}
+.bs-sr{font-size:12.5px;line-height:1.35}.bs-sr.ok{color:#A7F3D0}.bs-sr.no{color:#FECACA}
+.bs-feed ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.bs-feed li.xp{color:var(--ok)}.bs-feed li.bad{color:var(--crit)}
+.bs-winc{margin-top:12px;background:var(--ok-bg,var(--accent-weak));border-left:4px solid var(--ok);border-radius:10px;padding:12px 14px}
+.bs-winc p{margin:4px 0 8px}
+@media (max-width:1000px){.bs-body{grid-template-columns:minmax(0,1fr) minmax(230px,300px)}.bs-mid{display:none}.bs-sbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.bs-body{grid-template-columns:minmax(0,1fr)}.bs-cols{grid-template-columns:minmax(0,1fr)}.bs-top{gap:6px 8px}.bs-name{display:none}.bs-timer{margin-left:0}.bs-xp{margin-left:auto}.bs-sbar{grid-template-columns:minmax(0,1fr)}.bs-stage{padding:8px;border-radius:16px}}
+
+.bs-monp{background:rgba(8,14,28,.82);-webkit-backdrop-filter:none;backdrop-filter:none;contain:paint}
+@media (max-width:1300px){.bs-name,.bs-timer small{display:none}}
+.bs-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,20,38,.94)}
+.bs-name{display:none}.bs-bar{background:rgba(12,20,38,.985);max-height:46vh;overflow:auto}
+.bs-sim-on .bs-top{gap:6px 10px}
+
 /* ---------- Cram sheet / Night-before / Redo missed ---------- */
 #cram{display:flex;flex-direction:column;gap:14px;min-width:0}
 .crbar{position:sticky;top:0;z-index:6;margin:0;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -2043,6 +2127,108 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 /* character options + soft cinematic vignette on the playfield (not over the answer dock) */
 .sk-tone{width:28px;height:20px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .run-stage::after{content:'';position:absolute;left:0;right:0;top:0;bottom:var(--dock,0px);pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 52%,rgba(19,36,61,0) 56%,rgba(19,36,61,.3) 100%)}
+/* running segment panel (replaces the answer dock while the player runs between questions) */
+.run-seg{position:absolute;left:0;right:0;bottom:0;height:var(--dock,128px);box-sizing:border-box;padding:12px 14px;background:#13243D;border-top:3px solid #FFC247;z-index:3;color:#fff;display:grid;align-content:center;gap:8px;justify-items:center}
+.run-seg[hidden]{display:none}
+.run-seg .rs-top{display:flex;gap:18px;align-items:baseline;justify-content:center;flex-wrap:wrap;font-size:18px}
+.run-seg .rs-top b{font-size:22px;color:#FFC247;letter-spacing:.04em}
+.run-seg i{font-style:normal;font-weight:800}
+.run-seg .rs-bar{width:min(520px,90%);height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.run-seg .rs-bar i{display:block;height:100%;width:100%;background:#FFC247;transform-origin:left;transform:scaleX(0)}
+.run-seg .rs-recap{font-size:14.5px;text-align:center;overflow-wrap:anywhere;max-width:min(760px,100%)}
+.run-seg .rs-rule{color:#c9d6e6;font-size:12.5px;text-align:center}
+.run-qnote{flex-basis:100%;color:var(--ink2)}
+@media (max-width:600px){.run-seg{padding:8px 10px;gap:5px}.run-seg .rs-top{font-size:15px;gap:12px}.run-seg .rs-recap{font-size:13px}.run-seg .rs-rule{font-size:11.5px}}
+
+/* ===== rapid-response HUD (ref: Lia's defibrillation reference): top bar, Current Step card, Code Checklist, bedside monitor, Team Communication dock ===== */
+.run-stage:not(.glass) .run-top,.run-stage:not(.glass) .run-side>*,.run-stage:not(.glass) .run-mon,.run-stage:not(.glass) .run-lanes,.run-stage:not(.glass) .run-seg,.run-stage:not(.glass) .run-hearts,.run-stage:not(.glass) .run-prog *,.run-stage:not(.glass) .run-score,.run-stage:not(.glass) .run-combo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.run-stage.glass .run-top,.run-stage.glass .run-side>*,.run-stage.glass .run-mon,.run-stage.glass .run-lanes,.run-stage.glass .run-seg{backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.run-top{position:absolute;left:0;right:0;top:0;height:44px;z-index:5;display:flex;align-items:center;gap:12px;padding:0 54px 0 14px;box-sizing:border-box;color:#fff;font-size:13.5px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(12,22,40,.9),rgba(19,36,61,.72));border-bottom:1px solid rgba(255,255,255,.14);pointer-events:none}
+.run-stage:not(.running) .run-top,.run-stage:not(.running) .run-side,.run-stage:not(.running) .run-mon,.run-stage:not(.running) .run-streak{display:none}
+.rt-brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:.01em}.rt-brand sup{font-size:9px;margin-left:1px}
+.rt-sub{opacity:.8;font-size:14px;padding-left:12px;border-left:1px solid rgba(255,255,255,.3)}
+.rt-sp{flex:1}
+.rt-chip{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:12.5px}
+.rt-clock b{font-variant-numeric:tabular-nums}
+.run-fs{top:5px!important;right:8px;width:34px;height:34px;z-index:6;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:18px}
+.run-stage:not(.running) .run-fs{top:10px!important}
+.run-hud{top:52px}
+.run-side{position:absolute;left:12px;top:98px;width:262px;z-index:3;display:grid;gap:10px;pointer-events:none}
+.st-card,.ck-card,.run-mon{border-radius:16px;border:1px solid rgba(255,255,255,.18);color:#fff;background:linear-gradient(160deg,rgba(40,70,110,.62),rgba(14,26,46,.8));box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.st-card{padding:10px 12px 12px}.ck-card{padding:10px 12px}
+.st-h,.ck-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:8px}
+.st-h span{color:#9fd0ff;font-size:14px}.ck-h span{color:#6ee7b7;font-size:13.5px}
+.st-b{display:flex;gap:10px;align-items:center}
+.st-ic{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,#3b9bff,#1d5fd6);display:grid;place-items:center;font-style:normal;font-size:20px}
+.st-b b{display:block;font-size:16px;line-height:1.2}.st-b small{display:block;font-size:12.5px;line-height:1.3;opacity:.88;margin-top:2px}
+.st-pips{display:flex;gap:5px;margin-top:10px}.st-pips i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.22)}.st-pips i.on{background:#fff}.st-pips i.act{background:#3b9bff}
+.ck-card ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ck-card li{display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:9px;font-size:13.5px;border:1px solid transparent}
+.ck-card li i{flex:none;width:19px;height:19px;border-radius:5px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;color:#fff;line-height:1}
+.ck-card li.done i{background:#22c55e;border-color:#22c55e}
+.ck-card li.act{background:rgba(59,155,255,.22);border-color:#5eb0ff;box-shadow:0 0 0 2px rgba(59,155,255,.28);font-weight:700}
+.run-mon{position:absolute;right:12px;top:98px;width:216px;z-index:3;padding:8px 10px;pointer-events:none;background:linear-gradient(160deg,rgba(8,18,30,.9),rgba(6,12,22,.92));border-color:rgba(120,200,255,.28)}
+.mn-ecg{position:relative;height:40px;overflow:hidden;border-radius:8px;background:#07121e}
+.mn-ecg svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.mn-trace{animation:mntrace 2.4s linear infinite}
+@keyframes mntrace{to{transform:translateX(-120px)}}
+.mn-ecg path{fill:none;stroke:#3ee59a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mn-vf{display:none}.run-mon.bad .mn-nsr{display:none}.run-mon.bad .mn-vf{display:block}.run-mon.bad .mn-ecg path{stroke:#ff5468}
+.mn-rh{position:absolute;right:5px;top:3px;font-size:11px;padding:0 6px;border-radius:4px;border:1px solid #3ee59a;color:#3ee59a;background:rgba(7,18,30,.85)}.run-mon.bad .mn-rh{border-color:#ff5468;color:#ff5468}
+.mn-v{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:11.5px;color:#9fb7cf}.mn-v b{display:block;font-size:17px;line-height:1.15;color:#6ee7b7;font-variant-numeric:tabular-nums}
+.run-mon.warn .mn-v b{color:#fbbf24}.run-mon.bad .mn-v b{color:#ff5468}
+.mn-alert{margin-top:6px;padding:3px 6px;border-radius:6px;background:#b4232f;color:#fff;font-size:11.5px;font-weight:800;text-align:center}.mn-alert[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.mn-trace{animation:none}}
+html.calm .mn-trace{animation:none}
+.run-power{left:12px;top:auto;bottom:calc(var(--dock,128px) + 12px)}
+.run-pz{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:0 14px}
+.run-ab{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.run-hud{pointer-events:none}
+/* Team Communication dock */
+.run-lanes{background:linear-gradient(180deg,rgba(24,44,76,.9),rgba(10,20,36,.96));border-top:1px solid rgba(140,200,255,.45);box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.run-lanes .rl-kick{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#9fd0ff;font-weight:700;text-align:left;width:min(940px,100%);margin-bottom:-2px}
+.run-lanes{grid-template-rows:auto auto auto!important}
+.run-lanes .rl{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.3);border-bottom-width:4px;border-radius:999px;padding-left:10px}
+.run-lanes .rl.l0{border-color:#4f93ff}.run-lanes .rl.l1{border-color:#a470e8}.run-lanes .rl.l2{border-color:#f59a3c}
+.run-lanes .rl.here{background:rgba(59,155,255,.38);box-shadow:0 0 0 3px rgba(59,155,255,.45),0 0 18px rgba(59,155,255,.5);color:#fff}
+.run-lanes .rl em{background:rgba(255,255,255,.22);color:#fff}
+.run-lanes .rl.out{opacity:.4}
+/* rapid-response run: speed streaks + code-room progress */
+.run-streak{position:absolute;left:0;right:0;top:44px;bottom:var(--dock,0px);z-index:2;pointer-events:none;overflow:hidden;display:none}
+.run-stage.segrun .run-streak{display:block}
+.run-streak::before{content:'';position:absolute;inset:-10%;background:repeating-conic-gradient(from 3deg at 50% 52%,rgba(255,255,255,0) 0 4deg,rgba(255,255,255,.16) 4deg 4.5deg,rgba(255,255,255,0) 4.5deg 9deg);-webkit-mask:radial-gradient(ellipse at 50% 52%,transparent 30%,#000 80%);mask:radial-gradient(ellipse at 50% 52%,transparent 30%,#000 80%);animation:runzoom .8s linear infinite}
+@keyframes runzoom{from{transform:scale(1);opacity:.85}to{transform:scale(1.45);opacity:0}}
+html.calm .run-streak,.run-stage.segrun .run-streak{}
+@media (prefers-reduced-motion:reduce){.run-streak{display:none!important}}
+html.calm .run-streak{display:none!important}
+.run-seg .rs-bar{position:relative;height:16px}.run-seg .rs-bar em{position:absolute;right:8px;top:0;font-style:normal;font-size:11px;line-height:16px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.run-seg{background:linear-gradient(180deg,rgba(24,44,76,.9),rgba(10,20,36,.96));border-top:1px solid rgba(255,193,71,.6)}
+.rs-skip{min-height:38px;border-radius:999px;background:#2d7bff;color:#fff;border:0;font-weight:800;padding:0 16px;cursor:pointer}
+@media (max-width:899px){.run-side{width:190px}.ck-card{display:none}.run-mon{width:170px}.rt-sub{display:none}}
+@media (max-width:600px){
+ .run-top{height:30px;font-size:12px;gap:8px;padding:0 46px 0 10px}.rt-brand{font-size:15px}.rt-brand svg{width:22px}.rt-chip,.rt-cl{display:none}
+ .rt-sp{flex:1}.run-fs{width:28px;height:28px;top:1px!important;font-size:15px}
+ .run-hud{top:36px}.pz-t{display:none}
+ .run-side{left:8px;top:auto;bottom:calc(var(--dock,152px) + 8px);width:auto;max-width:calc(100% - 100px)}.run-power{bottom:auto;top:84px}
+ .st-card{padding:6px 9px 7px}.st-h{font-size:12px;padding-bottom:3px;margin-bottom:4px}.st-ic{width:26px;height:26px;font-size:14px;border-radius:8px}.st-b b{font-size:13px}.st-b small{display:none}.st-pips{margin-top:5px}
+ .run-mon{width:112px;right:8px;top:auto;bottom:calc(var(--dock,152px) + 8px);padding:5px 6px}.mn-ecg{height:22px}.mn-v{font-size:9.5px;margin-top:3px}.mn-v b{font-size:12px}.mn-alert{font-size:9px;padding:1px}.mn-v span:nth-child(1){display:none}
+ .run-streak{top:30px}
+ .run-lanes .rl-kick{font-size:10px}.run-lanes .rl{border-radius:18px}
+}
+/* fit pass: side cards stay clear of the lane gates at a 990 px stage */
+.run-side{width:212px;gap:8px}.st-h{gap:8px}
+.st-b small{font-size:12px}.ck-card li{padding:3px 6px;gap:8px;font-size:13px}.ck-card ul{gap:2px}.ck-h{margin-bottom:5px;padding-bottom:4px}.ck-card{padding:8px 10px}
+.run-mon{width:196px}
+@media (max-height:760px){.ck-card{display:none}}
+@media (max-width:899px){.run-side{width:190px}}
+@media (max-width:600px){
+ .run-side{top:98px;bottom:auto;left:8px;width:calc(62% - 10px);max-width:none}
+ .run-mon{top:98px;bottom:auto;right:8px;width:calc(38% - 10px)}
+ .st-h{font-size:11.5px}.st-h span{font-size:11.5px}.st-b b{font-size:12.5px}.st-ic{width:22px;height:22px;font-size:12px}
+ .run-power{top:150px}
+}
+.run-side{width:196px}
 
 /* ---------- Settings view (backlog #6) + bubble cursor canvas (#10) ---------- */
 .st-head{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);position:relative;overflow:hidden;isolation:isolate}
@@ -2205,6 +2391,82 @@ ol.sim-rats li{counter-increment:r}ol.sim-rats li::before{content:counter(r);fle
 .sim-v.hint{background:var(--accent-weak);border-left:4px solid var(--accent);color:var(--ink)}
 .sim-chip.lock{border-style:dashed;opacity:.9}
 @media(max-width:760px){.sim-lvtx{flex-basis:100%;padding-left:2px}.sim-lv button{flex:1}}
+
+/* ---------- Sim room (12/6 reference direction): lit scene + frosted-glass HUD ---------- */
+.simroom{position:relative;border-radius:22px;overflow:hidden;isolation:isolate;border:1px solid var(--line);background:var(--surface2);margin-top:6px}
+.simscene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.simscene .smdrip{animation:smdrip 1.6s ease-in infinite}
+@keyframes smdrip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.simhud{display:flex;flex-direction:column;gap:12px;padding:12px;min-width:0}
+.glass{background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid color-mix(in srgb,var(--line-strong) 80%,transparent);border-radius:16px;box-shadow:0 8px 28px rgba(8,12,30,.12),inset 0 1px 0 rgba(255,255,255,.14)}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.glass{background:color-mix(in srgb,var(--surface) 68%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}}
+.simtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 14px;justify-content:space-between}
+.simbrand{display:inline-flex;align-items:center;gap:8px;font-size:14.5px}.simbrand em{font-style:normal;color:var(--muted);border-left:1px solid var(--line-strong);padding-left:10px}
+.simchips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.simtimer{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line)}
+.simtimer b{font:700 22px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}.simtimer small{color:var(--muted);font-size:12px}
+.simpause{width:34px;height:34px;border-radius:10px;border:1px solid var(--line-strong);background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;cursor:pointer}
+.simmode{display:inline-flex;align-items:center;gap:10px}
+.simlvchip{font-size:12px;font-weight:700;border-radius:99px;padding:4px 11px;background:var(--accent-weak);color:var(--accent)}
+.simlvchip.guided{background:var(--ok-bg);color:var(--ok)}.simlvchip.challenge{background:var(--crit-bg);color:var(--crit)}
+.simxp{display:inline-flex;align-items:center;gap:6px;font-size:12px}.simxp i{display:block;width:70px;height:7px;border-radius:7px;background:var(--surface3);overflow:hidden}.simxp u{display:block;height:100%;background:var(--accent);text-decoration:none;transition:width .4s}
+.simmain{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,310px);gap:12px;align-items:start}
+.simcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.simbrief,.simroles,.simmodes,.simmonc,.simeq,.simobj,.simpips,.simcomm{padding:12px 14px}
+.simbrief h3,.simroles h4,.simmodes h4,.simeq h4,.simobj h4{margin:0 0 6px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.simbrief .sim-title{font-size:18px;margin:0 0 8px;line-height:1.25}
+.simbrief dl{margin:0;display:grid;gap:4px}.simbrief dl div{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:13.5px}.simbrief dt{color:var(--muted)}.simbrief dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.simpres{font-size:13.5px;color:var(--ink2);margin:8px 0 4px;line-height:1.45}
+.simfull summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}.simfull .sim-intro{font-size:13.5px;margin:6px 0 0}
+.simrole{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 9px;border-radius:10px;font-size:13px;border:1px solid transparent}
+.simrole span{color:var(--muted)}.simrole.on{background:var(--accent-weak);border-color:var(--accent)}.simrole.on b{color:var(--accent)}
+.simtog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 0;cursor:pointer;font:inherit}
+.simtog small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:1px}.simtog b{font-size:13.5px}
+.simtog i{flex:0 0 40px;height:22px;border-radius:22px;background:var(--surface3);position:relative;transition:background .2s}.simtog i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.simtog.on i{background:var(--accent)}.simtog.on i::after{transform:translateX(18px)}.simtog:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.simmodes .sim-lv{margin:8px 0 0}.simmodes .sim-lv button{padding:6px 11px;font-size:12.5px}
+.simpips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.simroom .sim-dots{gap:6px}.simroom .sim-dots .sd{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface3)}
+.simroom .sim-dots .sd.past{background:var(--ok);color:#fff}.simroom .sim-dots .sd.cur{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 4px var(--accent-ring)}.simroom .sim-dots .sd.end{width:26px}
+.simstagewrap{position:relative}
+.simroom .sim-step,.simroom .sim-res,.simroom #simq .q{background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:16px}
+.simroom .sim-ckh{padding:2px 4px}
+.simpausev{position:absolute;inset:0;z-index:3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.simpausev[hidden]{display:none}.simpausev b{font-size:20px}.simpausev span{color:var(--muted)}
+.simmonc{background:#05080d;border-color:#1b2a3a;color:#cbd5e1;padding:8px}
+.simmonh{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.08em;color:#7dd3fc;padding:2px 4px 6px}
+.simal{background:#EF4444;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700}.simal[hidden]{display:none}
+#simmon{display:block;width:100%;height:210px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.simeq-g{display:flex;flex-wrap:wrap;gap:8px}.simeq-g span{flex:1 1 70px;background:var(--surface2);border-radius:10px;padding:6px 9px;font:700 15px/1.2 ui-monospace,Menlo,monospace;min-width:0}.simeq-g small{display:block;font:500 11px var(--body,system-ui);color:var(--muted)}
+.simeq h4 small{text-transform:none;letter-spacing:0;font-weight:500;margin-left:4px}
+.simrun{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;animation:simblink 1.4s infinite}
+@keyframes simblink{50%{opacity:.25}}
+.simobj h4 span{float:right;text-transform:none;letter-spacing:0;color:var(--ink2);font-weight:600}
+.simbar2{height:6px;border-radius:6px;background:var(--surface3);overflow:hidden;margin:2px 0 8px}.simbar2 i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.simobj ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.simobj li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--ink2)}
+.simobj .cb{flex:0 0 18px;height:18px;border-radius:5px;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.simobj li.ok .cb{background:var(--ok);border-color:var(--ok)}.simobj li.cur{color:var(--ink);font-weight:600}.simobj li.cur .cb{border-color:var(--accent)}
+.simcomm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.simcomm-h{font-size:13px}
+.simsay{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 320px;min-width:0}
+.simsayb{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:12.5px;cursor:pointer;text-align:left}
+.simsayb[aria-pressed=true]{border-color:var(--accent);background:var(--accent-weak);color:var(--accent);font-weight:600}.simsayb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.simsayout{flex:1 0 100%;font-size:13px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap}.simsayout:empty{display:none}.simrep{color:var(--muted)}
+.simcommbtns{display:inline-flex;gap:8px;margin-left:auto}
+/* Focus mode: one task at a time */
+.simroom.focus .simcolL,.simroom.focus .simcolR,.simroom.focus .simcomm .simsay,.simroom.focus .simcomm .simsayout{display:none}
+.simroom.focus .simmain{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto;width:100%}
+.simroom.focus .simscene{opacity:.25}
+.simroom.focus .simcomm-h{display:none}
+/* Low-distraction: no motion */
+.simroom.lowd .smdrip,.simroom.lowd .simrun{animation:none}.simroom.lowd *{transition:none!important}.simroom.lowd .simscene{opacity:.4}
+@media (prefers-reduced-motion:reduce){.simscene .smdrip,.simrun{animation:none}}
+.simroom.focus .simpips{position:sticky;top:6px;z-index:2}
+@media (max-width:1180px){.simmain{grid-template-columns:minmax(0,1fr)}.simcolC{order:1}.simcolR{order:2}.simcolL{order:3}.simhud{padding:8px}}
+@media (max-width:560px){.simtop{padding:8px 10px}.simbrand em{display:none}.simcommbtns{margin-left:0;width:100%}.simcommbtns .btn{flex:1}.simmode{width:100%;justify-content:space-between}#simmon{height:190px}.simroom{border-radius:16px}}
+.simmonc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:paint}
+#simmon{contain:strict}
+.simroom.lowd .glass,.simroom.focus .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---------- Triage / priority game ---------- */
 .tri-intro .tri-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:26px 26px 22px;background:var(--grad-soft);border:1px solid var(--line)}
@@ -4282,8 +4544,31 @@ const RUN_THEMES={
 let RUN=null,RUN_LAST=null;
 const RUN_BOSS=5,RUN_HEARTS=5;
 /* pacing, in game seconds (counted by the loop, so pause stops them): running after a correct answer, after Continue, and the heads-up before a ? question */
-const RUN_BREAK=4,RUN_BREAK_MISS=2.5,RUN_WARN=1.5;
-const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2}};
+const RUN_BREAK=2.2,RUN_BREAK_MISS=.4,RUN_WARN=1.5;
+/* running segment between questions: after the feedback, the player runs a lane-dodging stretch (coins +10, obstacles −50, never hearts) for RUN_SPEEDS[*].seg game seconds, then the next question gate appears */
+const RUN_SEG_STOP=3.4;                /* spawning stops this many seconds before the end so the lane is clear when the gate arrives */
+/* ----- adaptive quality governor -----
+   Level 0 = full (shadows, outlines, particles, DPR up to 2), 4 = lightest 3D. Rendering is timed on the real rAF cadence; when the mean frame time of a
+   1.2 s window exceeds RQ_SLOW ms the level drops one step (pixel ratio, shadows, outlines, particles). If the lightest 3D level is still slow, 3D is
+   abandoned for the 2.5D canvas renderer for the rest of the session (remembered, so the next visit starts there; choosing Graphics: High re-enables 3D).
+   Level can step back up once if frames are comfortably fast. Graphics setting (menu): Auto (governor), High (fixed 0), Low (fixed 3). */
+const RQ_SLOW=24,RQ_FAST=14,RQ_PR=[2,1.5,1.25,1,.75],RQ_MAX=4;
+const RQ={lv:0,last:0,acc:0,n:0,skip:0,fast:0,ups:0,noUp:false,slow:0,fps:0};
+const runQPref=()=>{const v=store.get('runq','auto');return v==='high'||v==='low'?v:'auto'};
+function runQStart(){const pref=runQPref(),phone=innerWidth<600;if(pref==='high')store.set('run3dslow',false);
+  RQ.lv=pref==='high'?0:pref==='low'?3:Math.max(phone?1:0,Math.min(RQ_MAX,+store.get('runqlv',0)||0));
+  RQ.last=0;RQ.acc=0;RQ.n=0;RQ.skip=1;RQ.fast=0;RQ.ups=0;RQ.noUp=pref!=='auto';RQ.slow=0}
+function runQApply(){runGlass();if(run3dOn())RUN3D.setLevel(RQ.lv);else if($('#runcv')){runSize();if(RUN&&!RUN.over)runRender(RUN)}}
+function runGov(now){if(runQPref()!=='auto'||window.RUN3D_HQ)return;if(!RQ.last){RQ.last=now;return}
+  const d=Math.min(1000,now-RQ.last);RQ.last=now;if(RQ.skip>0){RQ.skip-=d;return}RQ.acc+=d;RQ.n++;
+  if(RQ.acc<1200||RQ.n<3)return;const ms=RQ.acc/RQ.n;RQ.fps=Math.round(1000/ms);RQ.acc=0;RQ.n=0;
+  if(ms>RQ_SLOW){RQ.fast=0;RQ.slow++;RQ.noUp=RQ.noUp||RQ.ups>0;
+    if(RQ.lv<RQ_MAX){RQ.lv++;RQ.skip=900;RQ.slow=0;store.set('runqlv',RQ.lv);runQApply()}
+    else if(ms>40&&RQ.slow>=2&&run3dOn())runBail3D('slow')}
+  else if(ms<RQ_FAST&&RQ.lv>0&&!RQ.noUp){if(++RQ.fast>=5){RQ.fast=0;RQ.ups++;RQ.lv--;RQ.skip=900;runQApply()}}else RQ.fast=0}
+function runBail3D(why){if(!run3dOn())return;RUN3D.ready=false;RUN3D.hide();RUN3D_state='failed';if(why==='slow')store.set('run3dslow',true);RQ.lv=1;RQ.skip=1500;RQ.slow=0;runSize();
+  if(RUN&&!RUN.over){runToast('Lighter graphics on for smoother play · Menu › Graphics',2600);runRender(RUN)}}
+const RUN_SPEEDS={chill:{name:'Chill',sub:'No obstacles · slow gates',spd:14,obs:0,seg:10},normal:{name:'Normal',sub:'Obstacles · −50 points',spd:20,obs:1,seg:8},fast:{name:'Fast',sub:'More obstacles · −50 points',spd:28,obs:2,seg:6}};
 const runRM=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ----- progression: unlockable nurse scrub skins (persist n316e4:runskin), chosen on the pre-run card ----- */
 const RUN_SKINS=[
@@ -4384,16 +4669,22 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    <details class=run-more${store.get('runmore',false)?' open':''} ontoggle="store.set('runmore',this.open)"><summary>Character, sound and effects</summary>
    <div class=run-skins role=group aria-label="Nurse scrubs"><span class=run-row-lab>Scrubs</span>${RUN_SKINS.map(s=>{const lock=!runSkinUnlocked(s);return `<button class="run-skin${sk===s.id&&!lock?' on':''}${lock?' lock':''}" aria-label="${esc(s.name)}${lock?`, locked: reach best ${s.need} to unlock`:''}" ${lock?`disabled title="Reach best ${s.need} to unlock"`:`aria-pressed="${sk===s.id}" onclick="store.set('runskin','${s.id}');route()"`}><span class=sk-sw style="--a:${s.top};--b:${s.accent}"></span><small>${lock?'🔒 '+s.need:s.name.split(' ')[0]}</small></button>`}).join('')}</div>
    <div class=run-skins role=group aria-label="Accessory"><span class=run-row-lab>Accessory</span>${RUN_ACCESSORIES.map(a=>{const lock=!runAccUnlocked(a);return `<button class="run-skin${acc.id===a.id&&!lock?' on':''}${lock?' lock':''}" aria-label="Accessory: ${esc(a.name)}${lock?`, locked: reach best ${a.need} to unlock`:''}" ${lock?`disabled title="Reach best ${a.need} to unlock"`:`aria-pressed="${acc.id===a.id}" onclick="store.set('runaccessory','${a.id}');route()"`}><b class=acc-ic>${a.ic}</b><small>${lock?'🔒 '+a.need:a.name}</small></button>`}).join('')}</div>
+   <div class=run-skins role=group aria-label="Graphics quality"><span class=run-row-lab>Graphics</span>${[['auto','Auto','adapts to your device'],['high','High','full detail'],['low','Low','lighter, smoother']].map(([k,n,d])=>`<button class="run-skin${runQPref()===k?' on':''}" aria-pressed="${runQPref()===k}" title="${d}" onclick="store.set('runq','${k}');route()"><small>${n}</small></button>`).join('')}${store.get('run3dslow',false)&&runQPref()==='auto'?'<small class=run-qnote>Using lighter 2D graphics: 3D was too slow on this device. Choose High to retry 3D.</small>':''}</div>
    ${runLookUI()}
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
    <p class=small><b>Power-ups.</b> 💡 Hint Beacon (hold 2): press H to rule out one wrong answer; a hinted correct answer scores half. 🛡️ Extra Shield (hold 1): your next wrong gate or boss answer keeps its heart.</p></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
-   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚</button></div>
+   <div class=run-top id=runtop><span class=rt-brand><svg viewBox="0 0 32 20" width=30 height=19 aria-hidden=true><path d="M1 11h6l3-9 5 17 4-12 2 4h10" fill=none stroke=#3ee59a stroke-width=2.2 stroke-linecap=round stroke-linejoin=round /></svg>Code Run<sup>™</sup></span><span class=rt-sub>Rapid-Response Simulation</span><span class=rt-sp></span><span class=rt-chip id=rtscen>Scenario: Med-Surg</span><span class=rt-chip id=rtmode>Mode: Chill</span><span class=rt-clock>⏱ <span class=rt-cl>Time Elapsed:</span> <b id=runclock>00:00</b></span></div>
+   <div class=run-side id=runside><div class=st-card id=runstep></div><div class=ck-card id=runcheck></div></div>
+   <div class=run-mon id=runmon role=img aria-label="Patient monitor"><div class=mn-ecg aria-hidden=true><svg viewBox="0 0 240 40" preserveAspectRatio=none><g class=mn-trace><path class=mn-nsr d="M0 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14M120 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14M240 24h20l4-3 4 3h12l3 3 4-20 4 28 3-11h18l4-4 6 4h14" /><path class=mn-vf d="M0 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6M120 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6M240 20l5 14 4-26 5 30 4-30 5 26 4-24 5 28 4-26 5 24 4-22 5 22 4-20 5 18 4-14 5 10 4-6 5 3h6" /></g></svg><b class=mn-rh id=mnrh>NSR</b></div><div class=mn-v><span>HR <b id=mnhr>72</b></span><span>SpO₂ <b id=mnsp>99%</b></span><span>BP <b id=mnbp>118/76</b></span></div><div class=mn-alert id=mnal hidden>⚠ CARDIAC ARREST</div></div>
+   <div class=run-streak id=runstreak aria-hidden=true></div>
+   <div class=run-hud><span class=run-hearts id=runhearts></span><div class=run-prog id=runprog></div><span class=run-combo id=runcombo hidden></span><span class=run-score id=runscore></span><button class="run-ab" id=runmutebtn onclick="runAudio.resume();runAudio.toggleMute();runHud()" aria-label="Mute" hidden>🔊</button><button class="run-pz" id=runpz onclick="runPause()" aria-label="Pause" hidden>❚❚<span class=pz-t> Pause</span></button></div>
    <div class=run-power id=runpower></div>
    <button class=run-fs id=runfs onclick="runFull()" aria-label="Toggle fullscreen">⛶</button>
    <div class=run-lanes id=runlanes hidden></div>
+   <div class=run-seg id=runseg hidden></div>
    <div class=run-toast id=runtoast hidden></div>
    <div class=run-fb id=runflash hidden role=status aria-live=polite></div>
    <div class="run-over menu" id=runover><div class=run-title aria-hidden=true>CODE<span>RUN</span></div><div class=run-card>
@@ -4407,7 +4698,7 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
 VIEWS.run.after=()=>{if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}RUN=null;runAudio.music(false);runSize();runEnsure3D();runDrawIdle()};
 function runSize(){const cv=$('#runcv');if(!cv)return;const st=$('#runstage');const w=st.clientWidth;const full=document.fullscreenElement===st||st.classList.contains('run-max');const h=full?innerHeight:Math.round(w<600?Math.max(520,Math.min(640,innerHeight*.72)):Math.min(660,Math.max(480,innerHeight*.74)));
   const dock=RUN&&!RUN.over?(RUN.dockH||(w<600?152:128)):0,vh=h-dock;st.classList.toggle('running',!!dock);st.style.setProperty('--dock',dock+'px');
-  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=vh*dpr;cv.style.height=vh+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);cv._w=w;cv._h=vh;if(run3dOn())RUN3D.resize(w,vh)}
+  const dpr=Math.min(run3dOn()?1:RQ_PR[RQ.lv]||1,window.devicePixelRatio||1),pw=run3dOn()?1:w*dpr,ph=run3dOn()?1:vh*dpr;if(cv.width!==Math.round(pw)||cv.height!==Math.round(ph)){cv.width=pw;cv.height=ph}cv.style.height=vh+'px';st.style.height=h+'px';cv.getContext('2d').setTransform(run3dOn()?1:dpr,0,0,run3dOn()?1:dpr,0,0);cv._w=w;cv._h=vh;if(run3dOn())RUN3D.resize(w,vh)}
 window.addEventListener('resize',()=>{if(!$('#runcv'))return;runSize();if(RUN&&!RUN.over)runRender(RUN);else runDrawIdle(true)});
 /* ----- game question bank: an adapter over every lab pool (nothing is copied into pool files) -----
    Gate item (array): [question, answer, distractors, chapter, source, rationale, {id, rat:{option:rationale}}]
@@ -4524,14 +4815,14 @@ function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[st
   const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
   RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,hints:0,shield:0,hN:0,hOK:0,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
     missRF:[],missQ:[],again:[],last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
-  ['#runover','#runpause','#runq','#runflash','#runtoast'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
+  ['#runover','#runpause','#runq','#runflash','#runtoast','#runseg'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
-  runEnsure3D();runSize();if(run3dOn())RUN3D.reset(RUN);
+  runQStart();runGlass();$('#runstage').classList.remove('segrun');runEnsure3D();runSize();if(run3dOn()){RUN3D.setLevel(RQ.lv);RUN3D.reset(RUN)}
   runHud();runNextGate();RUN.raf=requestAnimationFrame(runLoop);
   // the page scrolls inside <main>, not the window: bring the whole stage into view
   $('#runstage').scrollIntoView({block:'start',behavior:'instant'})}
 function runAlive(R){return R&&RUN===R&&!R.over&&$('#runcv')}
-function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runflash').hidden=true;R.objs=[];R.coins=[];R.nextCoin=0;R.gate=null;R.wait=false;R.nextObs=1e9;
+function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=true;$('#runseg').hidden=true;$('#runstage').classList.remove('segrun');R.seg=null;$('#runflash').hidden=true;R.objs=[];R.coins=[];R.nextCoin=0;R.gate=null;R.wait=false;R.nextObs=1e9;
   let it;
   if(R.review){const nx=R.queue.shift();if(!nx)return runEnd();R.qDone=R.qTotal-R.queue.length;if(nx.k==='q')return runBoss(nx.q);it=nx.it}
   else{if(R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone){R.bossDone=true;return runBoss()}R.bossDone=false;
@@ -4545,7 +4836,7 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
 function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+d));document.querySelectorAll('.ro-opt').forEach((b,k)=>b.classList.toggle('sel',k===R.lane));const g=$('#rgolane');if(g)g.textContent='ABC'[R.lane];
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runPickLane(i){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){R.lane=i;runGo();return}if(R.phase==='approach'){R.lane=i;runLanesPaint()}}
-function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;
+function runGo(){const R=RUN;if(!R||R.phase!=='read'||R.paused)return;R.phase='approach';$('#runread').hidden=true;R.gate.z=34;runPanels();
   if(!R.review&&!R.noToken&&R.gN%RUN_BOSS===1&&runQPool().length)R.objs.push({k:'q',lane:Math.random()<.5?0:2,z:20});
   if(!R.review&&!R.noToken){const m=R.gN%RUN_BOSS,k=m===2&&R.hints<RUN_HINT_MAX?'hint':m===4&&!R.shield?'shield':null;if(k)R.objs.push({k,lane:Math.random()<.5?0:2,z:20})}R.nextObs=R.sp.obs&&!R.review?R.t+.9:1e9;
   $('#runlanes').hidden=false;R._lp=-1;runLanesPaint();runPaintOut();runDock();R.last=performance.now();$('#runstage').focus?.({preventScroll:true})}
@@ -4555,7 +4846,7 @@ function runDock(){const R=RUN,L=$('#runlanes');if(!R||!L||L.hidden)return;const
 function runFbFit(){const R=RUN,fb=$('#runflash'),st=$('#runstage');if(!R||!fb||fb.hidden)return;const need=Math.min(Math.round(st.clientHeight*.5),Math.ceil(fb.scrollHeight)+22);
   if(need>(R.dockH||0)){R.dockH=Math.max(need,st.clientWidth<600?152:128);runSize();runRender(R)}}
 function runLanesPaint(){const R=RUN,L=$('#runlanes');if(!R||!R.gate||!L||L.hidden||R._lp===R.lane)return;R._lp=R.lane;
-  L.innerHTML=`<div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`;runPaintOut()}
+  L.innerHTML=`<div class=rl-kick>💬 Team Communication · tap or press A / B / C</div><div class=rl-q>${esc(R.gate.it[0])}</div><div class=rl-row>${R.gate.opts.map((o,i)=>`<button class="rl l${i}${R.lane===i?' here':''}" onclick="runPickLane(${i})" tabindex=-1><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>`;runPaintOut()}
 /* ? token: pauses the run for a full NCLEX-style item. Bonus only: +200 if right, no heart at stake. */
 function runToken(){const R=RUN,q=runTake('q');if(!q)return;R.phase='token';const box=$('#runq');box.hidden=false;$('#runlanes').hidden=true;runAudio.sfx('heart');
   box.innerHTML=`<div class="run-qcard tok" role=dialog aria-label="Token question"><div class=run-qh><b tabindex=-1><i class=run-coin>?</i> Token question</b><small>Run is paused. Right: +200. No hearts at stake.</small></div><div id=runqq></div></div>`;box.scrollTop=0;box.querySelector('.run-qh b').focus({preventScroll:true});
@@ -4578,12 +4869,12 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
   const key=e.key,lk=key.length===1?key.toLowerCase():key;
   if(lk==='p'||key==='Escape'){if(R.phase!=='boss'&&R.phase!=='token'){e.preventDefault();runPause()}return}
   if(lk==='f'){e.preventDefault();runFull();return}
-  if(R.paused)return;if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
+  if(R.paused)return;if(lk==='n'&&R.phase==='run'){e.preventDefault();runSegSkip();return}if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
   const abc={a:0,b:1,c:2,'1':0,'2':1,'3':2}[lk];
   if(R.phase==='read'){if(abc!=null){e.preventDefault();runPickLane(abc)}else if(key==='ArrowLeft'||key==='ArrowRight'||key==='ArrowUp'||key==='ArrowDown'){e.preventDefault();runSel(key==='ArrowLeft'||key==='ArrowUp'?-1:1)}
     else if(key===' '||key==='Enter'){if(tg&&tg.classList&&tg.classList.contains('ro-opt'))return;e.preventDefault();runGo()}return}
-  if(R.phase==='result'){if(R.wait&&(key===' '||key==='Enter')){e.preventDefault();runContinue()}return}
-  if(R.phase!=='approach')return;if(abc!=null){e.preventDefault();runPickLane(abc);return}
+  if(R.phase==='result'&&R.wait&&(key===' '||key==='Enter')){e.preventDefault();runContinue();return}
+  if(R.phase!=='approach'&&R.phase!=='run'&&R.phase!=='result')return;if(abc!=null&&R.phase==='approach'){e.preventDefault();runPickLane(abc);return}
   const k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',' ':'U',w:'U',ArrowDown:'D',s:'D'}[lk];if(!k)return;e.preventDefault();runKey(k)});
 (()=>{let sx=0,sy=0,st=0,on=false;
   document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#runcv'))return;on=true;sx=e.clientX;sy=e.clientY;st=performance.now()});
@@ -4591,8 +4882,21 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
     if(m>=28)return runPad(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
     if(m<12&&performance.now()-st<400){const cv=$('#runcv'),r=cv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.36)runPad('L');else if(fx>.64)runPad('R')}})})();
 function runPad(k){const R=RUN;if(!R||R.over||R.paused)return;if(R.phase==='read'){if(k==='L'||k==='R')runSel(k==='L'?-1:1);return}runKey(k)}
-function runKey(k){const R=RUN;if(!R||R.over||R.paused||R.phase!=='approach')return;
+function runKey(k){const R=RUN;if(!R||R.over||R.paused||(R.phase!=='approach'&&R.phase!=='run'&&R.phase!=='result'))return;
   if(k==='L')R.lane=Math.max(0,R.lane-1);if(k==='R')R.lane=Math.min(2,R.lane+1);if(k==='U'&&R.y<=.01){R.vy=9.5;R.slide=0}if(k==='D'){R.slide=.75;if(R.y>0)R.vy=-14}runLanesPaint()}
+/* ----- HUD panels (Current Step card, Code Checklist, bedside monitor, scenario/mode chips). Event-driven; cached so unchanged state writes no DOM. -----
+   Steps = the 5 gates + boss of one cycle. The monitor mirrors hearts: 5 stable ... 1 = VF / cardiac arrest (display only; the 5-heart rule is unchanged). */
+const RUN_VITALS=[null,{rh:'VF',hr:'--',sp:84,bp:'76/42',bad:1},{rh:'SVT',hr:118,sp:89,bp:'92/58'},{rh:'ST',hr:98,sp:93,bp:'104/66'},{rh:'NSR',hr:84,sp:96,bp:'112/72'},{rh:'NSR',hr:72,sp:99,bp:'118/76'}];
+function runPanels(){const R=RUN,st=$('#runstep');if(!R||!st)return;
+  const N=R.review?Math.max(1,R.qTotal):RUN_BOSS+1,ph=R.phase,after=ph==='result'||ph==='run';let n;
+  if(R.review)n=Math.min(N,Math.max(1,R.qDone||1));else if(ph==='boss')n=N;else if(after)n=R.gN%RUN_BOSS===0&&R.gN>0?RUN_BOSS:R.gN%RUN_BOSS;else n=R.gN%RUN_BOSS+1;
+  const res=R.gate&&R.gate.res,T=ph==='read'?['Read the question','No timer. Pick A, B or C, then run.']:ph==='approach'?['Choose your lane','Steer into the lane with the right answer.']:ph==='boss'?['Boss question','Right: +1 heart. Wrong: −1 heart.']:ph==='token'||ph==='tokwarn'?['Bonus question','Token: +200, no hearts at stake.']:ph==='run'?['Rapid-response run','Collect coins, dodge obstacles, reach the code room.']:ph==='result'?(res==='ok'?['Correct','Hold the pace.']:['Review the answer','Then keep running.']):['Get ready','Press Start.'];
+  const key=[n,N,ph,res,T[0]].join('|');if(st._k!==key){st._k=key;const done=R.review?n-1:n-1+(after?1:0);
+    st.innerHTML=`<div class=st-h><b>Current Step</b><span>${n} of ${N}</span></div><div class=st-b><i class=st-ic aria-hidden=true>⚡</i><div><b>${T[0]}</b><small>${T[1]}</small></div></div><div class=st-pips aria-hidden=true>${[...Array(N)].map((_,i)=>`<i class="${i<n-1+(after?1:0)?'on':i===n-1?'act':''}"></i>`).join('')}</div>`;
+    const ck=$('#runcheck');ck.hidden=!!R.review;if(!R.review)ck.innerHTML=`<div class=ck-h><b>Code Checklist</b><span>✓ ${Math.min(N,Math.max(0,done))}/${N}</span></div><ul>${[...Array(N)].map((_,i)=>{const d=i<done,a=i===n-1&&!d;return `<li class="${d?'done':''}${a?' act':''}"><i aria-hidden=true>${d?'✓':''}</i>${i===N-1?'Boss question':'Gate '+(i+1)}</li>`}).join('')}</ul>`}
+  const sc=$('#rtscen'),md=$('#rtmode'),w=runWard(R.ward);if(sc)sc.textContent='Scenario: '+w.name;if(md)md.textContent='Mode: '+(R.review?'Review':R.sp.name);
+  const v=RUN_VITALS[Math.max(1,Math.min(5,R.hearts))]||RUN_VITALS[1],mon=$('#runmon');if(mon&&mon._h!==R.hearts){mon._h=R.hearts;mon.classList.toggle('bad',!!v.bad);mon.classList.toggle('warn',R.hearts<=3);$('#mnrh').textContent=v.rh;$('#mnhr').textContent=v.hr;$('#mnsp').textContent=v.sp+'%';$('#mnbp').textContent=v.bp;$('#mnal').hidden=!v.bad;mon.setAttribute('aria-label',`Patient monitor: ${v.rh}, SpO2 ${v.sp} percent, blood pressure ${v.bp}. Mirrors your hearts.`)}}
+function runGlass(){const st=$('#runstage');if(st)st.classList.toggle('glass',RQ.lv<=1&&innerWidth>=600)}
 function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,Math.min(RUN_HEARTS,R.hearts));const hx=$('#runhearts');const rm=runRM();
   hx.innerHTML=[...Array(RUN_HEARTS)].map((_,i)=>`<i class="${i<h?'on':''}">♥</i>`).join('');hx.setAttribute('aria-label',h+' of '+RUN_HEARTS+' hearts');
   if(R.heartPulse&&!rm){hx.classList.remove('gain','loss');void hx.offsetWidth;hx.classList.add(R.heartPulse);R.heartPulse=null}
@@ -4606,7 +4910,7 @@ function runHud(){const R=RUN;if(!R||!$('#runhearts'))return;const h=Math.max(0,
     else cg.hidden=true}
   const sc=$('#runscore');if(sc){const target=Math.floor(R.score);if(rm){R.scoreShown=target;sc.textContent=target}else{sc.dataset.t=target;if(!sc._roll)runScoreRoll()}}
   const pw=$('#runpower');if(pw){pw.innerHTML=(R.hints?`<button onclick="runUseHint()" aria-label="Use hint, ${R.hints} held">💡 Hint ×${R.hints}</button>`:'')+(R.shield?'<span role=img aria-label="Extra shield held">🛡️ Shield</span>':'')}
-  const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊'}
+  const mb=$('#runmutebtn');if(mb)mb.textContent=runAudio.muted?'🔇':'🔊';runPanels()}
 function runScoreRoll(){const sc=$('#runscore');if(!sc){return}const step=()=>{const sc2=$('#runscore');if(!sc2){return}const t=+sc2.dataset.t||0;const cur=+(sc2.textContent.replace(/[^\d]/g,''))||0;if(cur===t){sc2._roll=0;return}const d=t-cur,n=cur+Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/6));sc2.textContent=(Math.sign(d)>0?Math.min(n,t):Math.max(n,t));sc2._roll=requestAnimationFrame(step)};sc._roll=requestAnimationFrame(step)}
 function runToast(html,ms){const f=$('#runtoast');if(!f)return;f.hidden=false;f.innerHTML=html;clearTimeout(f._t);f._t=setTimeout(()=>{f.hidden=true},ms||1100)}
 function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R.hitstop=runRM()?0:.12;R.streak=0;
@@ -4619,7 +4923,7 @@ function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK*1000)}
   else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){g.shielded=runLoseHeart(R);R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Continue ▶'}</button>`;
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Next Step ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
@@ -4627,18 +4931,43 @@ function runBossNext(R){return !R.review&&R.gN>0&&R.gN%RUN_BOSS===0&&!R.bossDone
 /* after Continue the run goes on for a short break; the loop opens the next question */
 function runContinue(){const R=RUN;if(!R||!R.wait||R.paused)return;R.wait=false;if(R.hearts<=0)return runEnd();R.gate.t=RUN_BREAK-RUN_BREAK_MISS;$('#runflash').hidden=true;
   if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK_MISS*1000)}
+/* objects in the player's lane: ? token, power-ups, obstacles (−50 points, streak reset, never a heart). Returns true when the loop must stop this frame. */
+function runHitCheck(R,pl){for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
+  if(o.k==='q'){o.hit=o.got=true;R.phase='tokwarn';R.warn=RUN_WARN;runToast('? Token question coming up',RUN_WARN*1000);runRender(R);return true}
+  if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}
+  if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return true}}return false}
+/* ----- running segment between questions: lane-dodging stretch with coins (+10) and obstacles (−50, none on Chill), then the next gate -----
+   Length: RUN_SPEEDS[speed].seg game seconds (Chill 10, Normal 8, Fast 6). Coins and obstacles stop spawning RUN_SEG_STOP s before the end. */
+function runSegStart(){const R=RUN;if(!R||R.over)return;$('#runstage').classList.add('segrun');R.phase='run';R.seg={t:0,dur:R.sp.seg,c:0,sh:-1,lane:Math.floor(Math.random()*3)};R.nextCoin=R.t+.3;R.nextObs=R.sp.obs&&!R.review?R.t+1.4:1e9;
+  $('#runflash').hidden=true;$('#runlanes').hidden=true;const sg=$('#runseg'),L=R.gate&&R.gate.it;
+  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
+   <div class=rs-bar aria-hidden=true><i id=rsbar></i><em>🚪 Code room</em></div>
+   <div class=rs-recap>${L?`Last answer: <b>${esc(L[1])}</b>`:''}</div>
+   <small class=rs-rule>Collect coins (+10 each) · jump low obstacles, slide under high ones (−50 if hit) · hearts are lost only for wrong answers</small>`;
+  if(runBossNext(R))runToast('👑 Boss question after this run',2200);runHud()}
+function runSegSkip(){const R=RUN;if(!R||R.over||R.paused||R.phase!=='run')return;R.seg=null;runNextGate()}
+function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=S.dur-S.t,pl=Math.round(R.x);
+  if(R.gate)R.gate.z-=dz;for(const o of R.objs)o.z-=dz;
+  if(rem>RUN_SEG_STOP){
+    if(R.t>=R.nextCoin){const lane=Math.random()<.65?S.lane:Math.floor(Math.random()*3);S.lane=lane;const z0=30,n=5+Math.floor(Math.random()*3);
+      for(let i=0;i<n;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+(n*1.4+2.4)/(dz/Math.max(dt,.001))}
+    if(R.t>=R.nextObs){const lane=Math.floor(Math.random()*3),high=Math.random()<.45,z=30;if(!R.coins.some(c=>c.lane===lane&&Math.abs(c.z-z)<2.4)){R.objs.push({k:high?'high':'low',lane,z});R.nextObs=R.t+(R.sp.obs===2?.95:1.5)}else R.nextObs=R.t+.2}}
+  runCoins(R,null,dz,pl);if(runHitCheck(R,pl))return true;R.objs=R.objs.filter(o=>o.z>.3);
+  const sec=Math.max(0,Math.ceil(rem));if(S.sh!==sec){S.sh=sec;const a=$('#rst'),c=$('#rsc');if(a)a.textContent=sec;if(c)c.textContent=S.c}
+  const b=$('#rsbar');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,S.t/S.dur))})`;const c2=$('#rsc');if(c2&&+c2.textContent!==S.c)c2.textContent=S.c;
+  if(S.t>=S.dur){R.seg=null;runNextGate();return true}return false}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
-function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;runAudio.sfx('coin');runHud()}}
+function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
   if(g&&!R.noCoins&&R.t>=R.nextCoin&&g.z>=22){const lane=Math.floor(Math.random()*3),z0=Math.max(9,g.z-22);
     for(let i=0;i<5;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+1.4}}
 function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=true;return}R.raf=requestAnimationFrame(runLoop);
-  const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;return}const rm=runRM();
+  const dt=Math.min(.05,Math.max(0,(now-R.last)/1000));R.last=now;if(R.paused||R.phase==='boss'||R.phase==='token'){R.last=now;RQ.last=0;return}runGov(now);const rm=runRM();
   // hit-stop: briefly freeze forward travel after a wrong answer / obstacle for punch (off in reduced motion)
   R.hitstop=Math.max(0,(R.hitstop||0)-dt);const frozen=R.hitstop>0||R.phase==='tokwarn';
   const combo=runTier(R.streak).mult,ramp=(combo-1)*2.4;                       // gentle speed ramp with the combo
-  let spd=R.phase==='approach'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
-  if(frozen)spd*=.06;R.t+=dt;const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
+  let spd=R.phase==='approach'||R.phase==='run'?R.sp.spd+ramp+Math.min(R.sp.obs?10:4,R.gN*.4):R.phase==='result'?(R.wait?5:R.sp.spd*.8):6;
+  if(frozen)spd*=.06;R.t+=dt;{const sc=R.t|0;if(sc!==R._ck){R._ck=sc;const c=$('#runclock');if(c)c.textContent=String(sc/60|0).padStart(2,'0')+':'+String(sc%60).padStart(2,'0')}}const dz=spd*dt*.5;R.dist+=dz;R.step+=dz*1.15;
   // critically damped spring toward target lane (smooth, no overshoot); stiffer when reduced motion
   const k=rm?420:190,d=2*Math.sqrt(k);R.vx+=(k*(R.lane-R.x)-d*R.vx)*dt;R.x+=R.vx*dt;if(Math.abs(R.lane-R.x)<.002&&Math.abs(R.vx)<.01){R.x=R.lane;R.vx=0}
   const wasAir=R.y>0;R.vy-=28*dt;R.y=Math.max(0,R.y+R.vy*dt);if(R.y===0){R.vy=Math.max(0,R.vy);if(wasAir)R.land=.18}
@@ -4647,11 +4976,10 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
     if(R.t>=R.nextObs&&g.z>14&&!R.objs.some(o=>(o.k==='q'||o.k==='hint'||o.k==='shield')&&o.z>8)){const high=Math.random()<.45;R.objs.push({k:high?'high':'low',lane:Math.random()<.5?0:2,z:Math.min(g.z-7,30)});R.nextObs=R.t+(R.sp.obs===2?1.1:1.7);const n=R.objs[R.objs.length-1];R.coins=R.coins.filter(c=>c.lane!==n.lane||Math.abs(c.z-n.z)>=2.2)}
     for(const o of R.objs)o.z-=dz;g.z-=dz;const pl=Math.round(R.x);
     runCoins(R,g,dz,pl);
-    for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.lane!==pl)continue;
-      if(o.k==='q'){o.hit=o.got=true;R.phase='tokwarn';R.warn=RUN_WARN;runToast('? Token question coming up',RUN_WARN*1000);runRender(R);return}
-      if(o.k==='hint'||o.k==='shield'){o.hit=o.got=true;if(o.k==='hint'){R.hints=Math.min(RUN_HINT_MAX,R.hints+1);runToast('Hint Beacon collected · press H',1600)}else{R.shield=1;runToast('Extra Shield: your next wrong answer keeps its heart',2200)}runAudio.sfx('heart');runHud();continue}if((o.k==='low'&&R.y<.9)||(o.k==='high'&&R.slide<=0)){o.hit=true;runHit();if(R.over)return}}
+    if(runHitCheck(R,pl))return;
     R.objs=R.objs.filter(o=>o.z>.3);if(g.z<=1.3)runResolve()}
-  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runNextGate();return}}
+  else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runSegStart();return}}
+  else if(R.phase==='run'){if(runSegStep(R,dt,dz))return}
   else if(R.phase==='tokwarn'){R.warn-=dt;if(R.warn<=0){runToken();return}}
   runRender(R)}
 function runAnsOf(q){try{
@@ -4662,9 +4990,9 @@ function runAnsOf(q){try{
   if(q.p){const c=q.p.filter(x=>typeof x!=='string'&&x[1]);return{a:c.map(x=>runTxt(x[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.rows){return{a:q.rows.map(r=>runTxt(r[0])+': '+[].concat(r[1]).map(i=>q.cols[i]).join(', ')).join('; '),w:runTxt(q.st)}}
   }catch(e){}return{a:'',w:runTxt(q.st)}}
-function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
+function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
   const best=store.get('runbest',{});const sc=Math.floor(R.score);const nb=!R.review&&sc>(best[R.th]||0);if(nb){best[R.th]=sc;store.set('runbest',best)}
-  ['#runlanes','#runq','#runread','#runflash','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
+  ['#runlanes','#runq','#runread','#runflash','#runseg','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;
   const head=R.review?(nm?'Review done':'Review done · all correct'):R.hearts<=0?'Out of hearts':'Run ended';
   const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">${runChLab(m.it[3])}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')||m.it[6].imp?'':'Ch '+m.it[3]+' '}${esc(m.it[4])}</small></li>`).join('')
@@ -4686,7 +5014,9 @@ function runProj(lane,z,W,H){const hz=H*.40,d=7;const s=d/(z+d);const y=hz+(H-hz
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(spd||260)*(.4+Math.random());RFX.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:1,col,r:2+Math.random()*4})}}
 /* world cards in the menu show a rendered still of each world with its hero */
 function runMenuArt(){if(!run3dOn())return;for(const k in RUN_THEMES){const el=document.querySelector(`.run-th[data-th=${k}] .th-art`);if(el)try{el.style.backgroundImage=`url(${RUN3D.preview(k)})`;el.classList.add('has')}catch(e){}}}
-function runDrawIdle(once){if(!$('#runcv')||(RUN&&!RUN.over))return;const th=store.get('runtheme','hall');const now=performance.now()/1000;
+function runDrawIdle(once){if(!$('#runcv')||(RUN&&!RUN.over))return;
+  if(!once&&performance.now()-(runDrawIdle._t||0)<30){cancelAnimationFrame(runDrawIdle._r);runDrawIdle._r=requestAnimationFrame(()=>runDrawIdle());return}runDrawIdle._t=performance.now();   /* menu preview: 30 fps is plenty */
+  const th=store.get('runtheme','hall');const now=performance.now()/1000;
   const idle={th,T:RUN_THEMES[th],x:1,vx:0,lane:1,y:0,slide:0,land:0,objs:[],dist:runRM()?0:now*2,step:runRM()?0:now*2.3,t:runRM()?0:now,inv:0,shake:0,phase:'idle'};
   if(run3dOn()){if(RUN3D.theme!==th)RUN3D.setTheme(th);RUN3D.frame(idle)}else runDraw(idle);
   cancelAnimationFrame(runDrawIdle._r);if(!once&&!runRM()&&!$('#runover').hidden&&!RUN)runDrawIdle._r=requestAnimationFrame(()=>runDrawIdle())}
@@ -4695,7 +5025,7 @@ function run3dOn(){return !!(RUN3D&&RUN3D.ready)}
 function runRender(R){if(run3dOn()){if(RUN3D.theme!==R.th)RUN3D.setTheme(R.th);RUN3D.frame(R)}else runDraw(R)}
 function runFx(kind){if(run3dOn())RUN3D.fx(kind)}
 function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result')?R.gate.z:-99;const c=cv.getContext('2d'),W=cv._w,H=cv._h,th=R.th,hz=H*.40,rm=runRM(),t=rm?0:(R.t||0),D=R.dist||0;
-  const moving=R.phase==='approach';c.save();c.clearRect(0,0,W,H);
+  const moving=R.phase==='approach'||R.phase==='run';c.save();c.clearRect(0,0,W,H);
   if(R.shake>0&&!rm)c.translate((Math.random()-.5)*12*R.shake,(Math.random()-.5)*12*R.shake);
   if(th==='hall')bgHall(c,W,H,hz,D,t);else if(th==='body')bgBody(c,W,H,hz,D,t);else bgCity(c,W,H,hz,D,t);
   // lane strips: brighter for the lane you are in
@@ -4852,8 +5182,10 @@ function run3dAddons(){
 function runEnsure3D(){
   const st=$('#runstage');if(!st)return;
   if(RUN3D&&RUN3D.ready){RUN3D.attach();runSize();runMenuArt();return}
+  if(RUN3D&&!RUN3D.ready&&RUN3D_state==='failed'&&(runQPref()==='high'||!store.get('run3dslow',false))){RUN3D.ready=true;RUN3D_state='ready';RUN3D.attach();runQStart();RUN3D.setLevel(RQ.lv);runSize();runMenuArt();return}
+  if(runQPref()==='high'&&store.get('run3dslow',false)){store.set('run3dslow',false);if(RUN3D_state==='failed'&&!RUN3D)RUN3D_state='idle'}
   if(RUN3D_state==='loading'||RUN3D_state==='failed')return;
-  if(!run3dSupported()){RUN3D_state='failed';return}
+  if(!run3dSupported()||(runQPref()==='auto'&&store.get('run3dslow',false))){RUN3D_state='failed';return}
   RUN3D_state='loading';
   import(RUN3D_URL).then(THREE=>run3dAddons().then(AD=>{
     if(!$('#runstage')){RUN3D_state='idle';return}
@@ -4871,9 +5203,9 @@ function makeRun3D(THREE,AD){
   const stageEl=()=>document.querySelector('#runstage');
   const cv=document.createElement('canvas');cv.id='runcv3d';cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:absolute;left:0;top:0;width:100%;display:block;pointer-events:none;z-index:1';
-  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:(window.devicePixelRatio||1)<1.5,alpha:false,powerPreference:'high-performance'});
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xdfe8ee,30,80);scene.background=new THREE.Color(0xdfe8ee);
   const camera=new THREE.PerspectiveCamera(52,16/9,.1,400);
   const DISPOSE=[];const trk=o=>{DISPOSE.push(o);return o};
@@ -4964,7 +5296,7 @@ function makeRun3D(THREE,AD){
     src.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);let b=B.get(o.material);if(!b){b=[];B.set(o.material,b)}b.push(g)});
     for(const [m,list] of B){const out=trk(new THREE.BufferGeometry());for(const [name,size] of [['position',3],['normal',3],['uv',2]]){let n=0;list.forEach(g=>n+=g.attributes.position.count);const a=new Float32Array(n*size);let o=0;
           for(const g of list){const at=g.attributes[name];if(at)a.set(at.array,o);o+=g.attributes.position.count*size}out.setAttribute(name,new THREE.BufferAttribute(a,size))}
-      list.forEach(g=>g.dispose());for(let k=0;k<NC;k++){const e=new THREE.Mesh(out,m);e.position.z=16-k*PER;e.receiveShadow=true;e.castShadow=!!cast;parent.add(e)}}}
+      list.forEach(g=>g.dispose());for(let k=0;k<NC;k++){const e=new THREE.Mesh(out,m);e.position.z=16-k*PER;e.receiveShadow=false;e.castShadow=!!cast;parent.add(e)}}}
   /* ============================== HOSPITAL HALLWAY ============================== */
   const wardM={main:trk(new THREE.MeshStandardMaterial({color:0x087e8b,roughness:.65})),soft:trk(new THREE.MeshStandardMaterial({color:0x9fd3d6,roughness:.7}))};
   function poster(kind){return ctex(256,320,(x,w,h)=>{x.fillStyle='#fdfefe';x.fillRect(0,0,w,h);x.fillStyle=['#087e8b','#2979ea','#ff4d61'][kind];x.fillRect(0,0,w,52);x.lineCap='round';x.lineJoin='round';
@@ -5192,13 +5524,13 @@ function makeRun3D(THREE,AD){
   function drawCoins(list,t,rm){let n=0;_s.setScalar(1);for(const c of list){if(n>=48||c.z>40)continue;_e.set(0,rm?.3:Math.sin(t*3+n*.7)*.8,0);_q.setFromEuler(_e);_v.set((c.lane-1)*LANEW,.8+n%5*.04,-c.z*ZU);_m.compose(_v,_q,_s);coinIM.setMatrixAt(n++,_m)}coinIM.count=n;coinIM.instanceMatrix.needsUpdate=true}
   /* ============================== particles ============================== */
   const fxG=new THREE.Group();scene.add(fxG);const fxPool=[];let fxActive=0;
-  function burst3d(x,y,z,hex,n,spd){if(runRM()||lowPower)return;const col=C(hex);for(let i=0;i<n;i++){let m=fxPool.find(o=>!o.visible);if(!m){if(fxPool.length>90)return;m=new THREE.Mesh(plane(.16,.16),basic({map:GLOW,transparent:true,depthWrite:false,toneMapped:false}));fxPool.push(m);fxG.add(m)}
+  function burst3d(x,y,z,hex,n,spd){if(runRM()||lvl>=3)return;const col=C(hex);for(let i=0;i<n;i++){let m=fxPool.find(o=>!o.visible);if(!m){if(fxPool.length>90)return;m=new THREE.Mesh(plane(.16,.16),basic({map:GLOW,transparent:true,depthWrite:false,toneMapped:false}));fxPool.push(m);fxG.add(m)}
       m.visible=true;m.material.color.copy(col);m.material.opacity=1;m.position.set(x,y,z);const a=Math.random()*6.28,sp=(spd||1)*(2+Math.random()*3);m.userData.v=new THREE.Vector3(Math.cos(a)*sp,Math.abs(Math.sin(a))*sp+1.5,(Math.random()-.5)*2);m.userData.life=1}fxActive=1}
   const amg=new THREE.Group();scene.add(amg);for(let i=0;i<36;i++){const m=new THREE.Mesh(plane(.14,.09),basic({color:new THREE.Color().setHSL(i/36,.85,.6),side:THREE.DoubleSide}));m.position.set((Math.random()*2-1)*HALF,Math.random()*4,-Math.random()*30);m.userData.sp=Math.random()*2;amg.add(m)}amg.visible=false;
   /* ============================== state, worlds ============================== */
-  let Wd=300,Hd=300,camX=0,camShake=0,lastGate=null,gateRes=null,curWard=null,world=null,worldKey='',fovKick=0,lowPower=false,ftAcc=0,ftN=0;
-  const prFor=w=>Math.min(w<600?1.75:2,window.devicePixelRatio||1);
-  function setSize(w,h){Wd=w;Hd=h;const pr=lowPower?1:prFor(w);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}}
+  let Wd=300,Hd=300,camX=0,camShake=0,lastGate=null,gateRes=null,curWard=null,world=null,worldKey='',fovKick=0,lvl=0,lowPower=false;
+  const prFor=w=>Math.min(w<600&&RQ_PR[lvl]>1.75?1.75:RQ_PR[lvl],window.devicePixelRatio||1);
+  function setSize(w,h){Wd=w;Hd=h;const pr=prFor(w);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}}
   function applyWard(w){curWard=w;const a=C(w.accent);if(w===RUN_WARD_DEF)a.set(0x087e8b);else a.lerp(C(0x1d3557),.18);wardM.main.color.copy(a);wardM.soft.color.copy(a).lerp(C(0xffffff),.58)}
   function setWorld(th){const T=th==='body'||th==='city'?th:'hall';if(!W[T])W[T]=T==='hall'?buildHall():T==='body'?buildBody():buildCity();for(const k in W)W[k].g.visible=k===T;world=W[T];worldKey=T;
     floorMat.map=world.floor;floorMat.roughness=world.rough;floorMat.needsUpdate=true;scene.fog.color.setHex(world.bg);scene.fog.near=world.fog[0];scene.fog.far=world.fog[1];scene.background.setHex(world.bg);
@@ -5209,7 +5541,11 @@ function makeRun3D(THREE,AD){
     if(g.res&&gateRes!==g.res){gateRes=g.res;GL.forEach((G,l)=>{if(l===g.pick){paintGate(G,g.res==='ok'?G.tiles.ok:G.tiles.bad,g.res==='ok'?'#0a9d6c':'#e02f45');burst3d((l-1)*LANEW,2.6,gateG.position.z+.4,g.res==='ok'?0xffc247:0xff4d61,g.res==='ok'?26:10)}
         else if(l===g.ok&&g.res==='bad')paintGate(G,G.tiles.ok,'#0a9d6c');else paintGate(G,G.tiles.def,'#8a94a8')})}}
   let _last=0;function dtNow(){const n=performance.now();const d=_last?(n-_last)/1000:1/60;_last=n;return Math.max(0,Math.min(.06,d))}
-  function perf(dt){if(lowPower||window.RUN3D_HQ)return;ftAcc+=dt;ftN++;if(ftN>=90){if(ftAcc/ftN>.03){lowPower=true;renderer.shadowMap.enabled=false;sun.castShadow=false;setSize(Wd,Hd)}ftAcc=0;ftN=0}}
+  /* quality level (see RQ in the governor): 0 full · 1 shadow map 512 · 2 no shadows, bloom off · 3 no outlines, no particles · 4 lightest. Pixel ratio per level: RQ_PR */
+  function setLevel(n){n=Math.max(0,Math.min(RQ_MAX,n|0));if(n===lvl)return;lvl=n;lowPower=n>=3;
+    const shadows=n<2,res=n===0?1024:512;if(sun.shadow.mapSize.x!==res){sun.shadow.mapSize.set(res,res);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+    if(sun.castShadow!==shadows){sun.castShadow=shadows;renderer.shadowMap.enabled=shadows}
+    OUTLINE.visible=n<3;setSize(Wd,Hd)}
   /* ============================== animation ============================== */
   function pose(R,dt,rm,idle){const P=PLY;const air=(R.y||0)>.02,slide=(R.slide||0)>0;const ph=idle?.9:(R.step||0)*1.3,t=rm?0:(R.t||0);
     if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*.14;
@@ -5240,11 +5576,13 @@ function makeRun3D(THREE,AD){
     camera.position.set(camX,(narrow?4.7:4.2)+jy*.25,narrow?7.6:8.2);camera.lookAt(px*.25,(narrow?1.0:1.15)+jy*.1,-6.5)}
   function menuCam(t,rm){const narrow=portrait();camera.fov=narrow?46:40;camera.setViewOffset(Wd,Hd,narrow?0:-Wd*.22,narrow?Hd*.04:0,Wd,Hd);camera.updateProjectionMatrix();
     const city=worldKey==='city';camera.position.set(city?(narrow?4.6:3.6):1.0,city?2.9:2.3,city?(narrow?7.8:5.6):(narrow?7.2:5.4));camera.lookAt(0,city?(narrow?.8:1.0):1.2,0)}
-  function draw(party){if(composer&&party&&!lowPower)composer.render();else renderer.render(scene,camera)}
+  function draw(party){if(composer&&party&&lvl<2)composer.render();else renderer.render(scene,camera)}
   const previews={};
   const api={ready:false,theme:null,
     attach(){const st=stageEl();if(!st)return;const c2=st.querySelector('#runcv');if(cv.parentNode!==st){if(c2&&c2.nextSibling)st.insertBefore(cv,c2.nextSibling);else st.appendChild(cv)}cv.style.display='block'},
     resize(w,h){if(w>0&&h>0)setSize(w,h)},
+    setLevel,hide(){cv.style.display='none'},
+    info(){const i=renderer.info;return{geo:i.memory.geometries,tex:i.memory.textures,prog:i.programs?i.programs.length:0,calls:i.render.calls,tri:i.render.triangles,lv:lvl,pr:renderer.getPixelRatio()}},
     setTheme(th){this.theme=th;setWorld(th);buildHero(worldKey,runSkin(),runAccessory());camX=0},
     reset(R){camX=(R.x-1)*LANEW*.6;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;if(this.theme!==R.th)this.setTheme(R.th);buildHero(worldKey,R.skin||runSkin(),R.accessory||runAccessory());applyWard(runWard(R.ward))},
     // still image of a world with its hero, used for the menu's world cards
@@ -5253,15 +5591,15 @@ function makeRun3D(THREE,AD){
       coinIM.count=0;scrollWorld(th==='hall'?2:5,0,0,true);renderer.render(scene,camera);previews[pk]=cv.toDataURL('image/jpeg',.86);[gateG.visible,obsG.visible,strip.visible]=vis;setSize(w,h);if(keep){this.theme=null;this.setTheme(keep)}return previews[pk]},
     fx(kind){const rm=runRM();const z=gateG.visible?gateG.position.z+.5:-2;if(kind==='ok'){if(!rm)fovKick=2.5;burst3d(playerG.position.x,2.2,z,0xffc247,18)}
       else if(kind==='bad'){if(!rm)camShake=Math.max(camShake,.25);burst3d(playerG.position.x,2,z,0xff4d61,8)}else{if(!rm)camShake=Math.max(camShake,.2);burst3d(playerG.position.x,1,-.8,0xffc247,10)}},
-    frame(R){const rm=runRM();const dt=dtNow();perf(dt);const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
+    frame(R){const rm=runRM();const dt=dtNow();const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
       const idle=R.phase==='idle';const w=runWard(R.ward);if(w!==curWard)applyWard(w);
-      const party=!!R.party&&!rm,t=R.t||0,px=((R.x!=null?R.x:1)-1)*LANEW,wz=(idle?0:(R.dist||0))*ZU;
+      const party=!!R.party&&!rm&&lvl<2,t=R.t||0,px=((R.x!=null?R.x:1)-1)*LANEW,wz=(idle?0:(R.dist||0))*ZU;
       scrollWorld(wz,t,dt,rm);
       const jy=(R.y||0)*JUMPU;playerG.position.set(px,jy,0);
       const lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.1));
       if(idle){playerG.rotation.set(0,PLY.kind==='amb'?Math.PI+.1:Math.PI-.2,0)}else playerG.rotation.set(0,-lean*(PLY.kind==='amb'?1:.8),PLY.kind==='amb'?0:-lean*.6);
       pose(R,dt,rm,idle);playerG.visible=!(R.inv>0&&!rm&&Math.floor(t*8)%2===0);
-      updateGate(R);const running=R.phase==='approach'||R.phase==='read'||R.phase==='token';
+      updateGate(R);const running=R.phase==='approach'||R.phase==='run'||R.phase==='read'||R.phase==='token';
       strip.visible=running;strip.position.x=(R.lane!=null?R.lane-1:0)*LANEW;
       if(R.gate){gateG.visible=true;const gz=R.gate.z==null?20:R.gate.z;gateG.position.z=-gz*ZU;
         GL.forEach((G,l)=>{const here=R.lane===l&&running;if(!R.gate.res){G.frame.emissiveIntensity=here?.6:.2;G.field.material.opacity=here?.4:.2;G.sign.scale.setScalar(here?1.04:.96);G.sign.position.y=3.8+(here?.06:0)}
@@ -10492,11 +10830,11 @@ const BSIM=(()=>{
     ['full','Full thickness (3rd · leathery)',true,'#7F1D1D']];
   const DEPTH_IDX={sup:0,spart:1,dpart:2,full:3};
   // Default state.
-  const DEF={tab:'learn',lmode:'worked',peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
+  const DEF={tab:'sim',lmode:'worked',focus:false,peds:false,level:'beg',sel:{},depth:'spart',wkg:70,wlb:false,burnMin:30,prehosp:0,uo:null,caseId:null};
   let S=Object.assign({},DEF,store.get('burnsim',{})||{});
   // Normalize loaded state so bad storage doesn't break.
   if(!S.sel||typeof S.sel!=='object')S.sel={};
-  if(S.tab!=='sandbox')S.tab='learn';if(S.lmode!=='try')S.lmode='worked';
+  if(S.tab!=='sandbox'&&S.tab!=='learn')S.tab='sim';if(S.lmode!=='try')S.lmode='worked';
   if(!DEPTHS.find(d=>d[0]===S.depth))S.depth='spart';
   const save=()=>store.set('burnsim',S);
   const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -10682,14 +11020,15 @@ const BSIM=(()=>{
       <button class=btn onclick="BSIM.clearCase()">Clear case & keep my values</button>
     </div>`}
 
-  function tabs(){const l=S.tab==='learn';
-    return `<div class=bl-tabs role=tablist aria-label="Burn simulator mode"><button role=tab aria-selected="${l}" class="${l?'on':''}" onclick="BSIM.setTab('learn')">📘 Learn the math<small>step by step</small></button><button role=tab aria-selected="${!l}" class="${!l?'on':''}" onclick="BSIM.setTab('sandbox')">🧪 Free sandbox<small>tap · weigh · time</small></button></div>`}
-  function learnView(){return `${header(true)}${tabs()}
+  function tabs(){const t=S.tab;const B=(k,ic,l,sm)=>`<button role=tab aria-selected="${t===k}" class="${t===k?'on':''}" onclick="BSIM.setTab('${k}')">${ic} ${l}<small>${sm}</small></button>`;
+    return `<div class=bl-tabs role=tablist aria-label="Burn simulator mode">${B('sim','🏥','Run the scenario','5 objectives')}${B('learn','📘','Learn the math','step by step')}${B('sandbox','🧪','Free sandbox','tap · weigh · time')}</div>`}
+  function learnView(){return `${sceneHTML()}${tabs()}
       <div class=bsim-ctrls><label class=bsim-tog><input type=checkbox id=bsim_adv ${S.level==='adv'?'checked':''} onchange="BSIM.setLevel(this.checked?'adv':'beg')"><span></span><b>Advanced</b><small>(hide formulas)</small></label></div>
       <div id=bl-root class=bl-root></div>`}
   function view(){
     if(S.tab==='learn')return learnView();
-    return `${header()}${tabs()}
+    if(S.tab==='sim')return `${sceneHTML()}${tabs()}${simView()}`;
+    return `${sceneHTML()}${header()}${tabs()}
       ${controls()}
       <div class=bsim-grid>
         <div class=card>
@@ -10871,7 +11210,7 @@ const BSIM=(()=>{
       }
     }
     root.innerHTML=head+patientCard(pt)+stepper(L,spec)+stage;
-    wireLearn(spec);
+    wireLearn(spec);brief();
   }
   function wireLearn(spec){const L=LRN,root=document.getElementById('bl-root');if(!root)return;
     const nxt=root.querySelector('#bl-next');if(nxt)nxt.onclick=()=>{L.i++;paintLearn();scrollStep()};
@@ -10901,12 +11240,247 @@ const BSIM=(()=>{
   }
   function setLMode(m){S.lmode=m==='try'?'try':'worked';save();const L=ensureLRN();L.i=0;L.tries={};L.first={};L.shown={};L.assisted={};L.vals={};route()}
   function nextPatient(seed){newPatient(seed);route()}
-  function setTab(t){S.tab=t==='sandbox'?'sandbox':'learn';save();route()}
+  function setTab(t){S.tab=t==='sandbox'?'sandbox':t==='learn'?'learn':'sim';save();route()}
+
+  // ======================================================================
+  // SCENE + LIVE SCENARIO (rebuilt 12/6 to Lia's reference direction: premium sim-lab HUD).
+  // Scene = layered CSS/SVG burn-unit (ceiling lights, bed + patient silhouette, IV pole, pump) with frosted-glass HUD panels:
+  // top bar (scenario chip, timer + pause, team/mode chip, Focus toggle, XP), briefing + objectives (x/5), live monitor (canvas).
+  // The Parkland/%TBSA arithmetic is the SAME engine as Learn mode (genPatient + stepsFor diag), so every miss is still named.
+  // PERF ADR: one small canvas (ECG + pleth) drawn incrementally at <=30 fps with zero per-frame allocation; one 1 Hz interval
+  // for the clock/vitals text. Both stop themselves when the stage leaves the DOM. Focus mode / calm / reduced-motion: no rAF,
+  // no CSS animation (monitor redraws once a second).
+  // ======================================================================
+  const lowMo=()=>!!S.focus||document.documentElement.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  const ART=`<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" focusable=false>
+<defs><linearGradient id=bsw x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3a5276"/><stop offset=1 stop-color="#1a2a45"/></linearGradient>
+<linearGradient id=bsf x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3b4d6b"/><stop offset=1 stop-color="#0d1626"/></linearGradient>
+<linearGradient id=bsc x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e0efff" stop-opacity=".5"/><stop offset=1 stop-color="#dbeafe" stop-opacity="0"/></linearGradient>
+<linearGradient id=bsm x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e2e8f0"/><stop offset=1 stop-color="#94a3b8"/></linearGradient>
+<linearGradient id=bsb x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#9db4d3"/><stop offset=1 stop-color="#5b7396"/></linearGradient>
+<radialGradient id=bsg><stop offset=0 stop-color="#fff" stop-opacity=".6"/><stop offset=1 stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id=bsbl x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=7 /></filter></defs>
+<rect width=1200 height=340 fill="url(#bsw)"/><rect y=330 width=1200 height=130 fill="url(#bsf)"/>
+<g filter="url(#bsbl)" opacity=".7"><rect x=30 y=120 width=150 height=210 rx=10 fill="#33506f"/><rect x=210 y=150 width=110 height=180 rx=10 fill="#2a4560"/><rect x=60 y=60 width=240 height=44 rx=8 fill="#3b6b86" opacity=".55"/></g>
+<g opacity=".16" stroke="#bfdbfe" stroke-width=2>${[...Array(9)].map((_,i)=>`<line x1=1010 x2=1170 y1=${70+i*14} y2=${70+i*14}/>`).join('')}</g>
+<g><polygon points="150,0 330,0 300,16 180,16" fill="#eef5ff"/><polygon points="500,0 720,0 686,16 534,16" fill="#eef5ff"/><polygon points="880,0 1060,0 1030,16 910,16" fill="#eef5ff"/></g>
+<g><polygon points="180,16 300,16 470,330 20,330" fill="url(#bsc)" opacity=".6"/><polygon points="534,16 686,16 880,330 340,330" fill="url(#bsc)" opacity=".75"/><polygon points="910,16 1030,16 1180,330 760,330" fill="url(#bsc)" opacity=".5"/></g>
+<ellipse cx=610 cy=360 rx=300 ry=26 fill="url(#bsg)" opacity=".35"/><ellipse cx=745 cy=420 rx=300 ry=22 fill="#000" opacity=".45" filter="url(#bsbl)"/>
+<g transform="translate(75,0)"><g stroke="#94a3b8" stroke-width=5 stroke-linecap=round><line x1=420 y1=70 x2=420 y2=404 /><line x1=380 y1=96 x2=460 y2=96 /><line x1=380 y1=404 x2=460 y2=404 /></g>
+<rect x=392 y=100 width=34 height=64 rx=9 fill="#e0efff" opacity=".78"/><rect x=394 y=132 width=30 height=30 rx=8 fill="#93c5fd" opacity=".7"/><text x=409 y=122 font-size=11 font-weight=700 fill="#1e3a5f" text-anchor=middle font-family="sans-serif">LR</text>
+<rect x=402 y=170 width=14 height=24 rx=4 fill="#cfe3ff" opacity=".7"/><circle class=bs-drop cx=409 cy=176 r=2.4 fill="#93c5fd"/>
+<path d="M409 194 C409 270 470 262 540 300" fill=none stroke="#bcd7ff" stroke-width=2.4 opacity=".75"/>
+<rect x=388 y=214 width=62 height=54 rx=8 fill="#16233a" stroke="#3b82f6" stroke-opacity=".5"/><rect x=396 y=222 width=46 height=18 rx=3 fill="#0b1324"/><rect x=398 y=224 width=24 height=3 fill="#22d3ee"/><circle cx=438 cy=256 r=3 fill="#34d399"/>
+</g>
+<rect x=520 y=336 width=500 height=18 rx=4 fill="#334155"/><rect x=530 y=354 width=10 height=50 fill="#475569"/><rect x=990 y=354 width=10 height=50 fill="#475569"/>
+<rect x=510 y=240 width=16 height=114 rx=6 fill="#475569"/><rect x=1000 y=270 width=14 height=84 rx=6 fill="#475569"/>
+<rect x=528 y=300 width=476 height=38 rx=12 fill="url(#bsm)"/>
+<ellipse cx=590 cy=292 rx=58 ry=16 fill="#e8eef7"/>
+<circle cx=588 cy=268 r=26 fill="#34435c"/><circle cx=588 cy=268 r=26 fill=none stroke="#7dd3fc" stroke-opacity=".5" stroke-width="2"/>
+<path d="M630 296 Q720 232 820 258 Q930 278 1000 300 L1000 312 L630 312 Z" fill="url(#bsb)"/><path d="M650 290 Q720 246 810 262" fill=none stroke="#fff" stroke-opacity=".28" stroke-width=3 stroke-linecap=round />
+<g stroke="#94a3b8" stroke-width=4 stroke-linecap=round><line x1=640 y1=288 x2=960 y2=288 /><line x1=660 y1=288 x2=660 y2=326 /><line x1=800 y1=288 x2=800 y2=326 /><line x1=950 y1=288 x2=950 y2=326 /></g>
+</svg>`;
+  const SIMDEF=()=>({seed:0,pt:null,t:0,paused:false,xp:0,acts:{},obj:[0,0,0,0,0],flags:0,pump:0,cath:false,hour:0,
+    hr:0,sbp:0,spo:92,uo:null,tick:0,sb:{},sbFirst:{},sbOpts:null,tOk:false,totOk:false,rateOk:false,tTry:0,rTry:0,log:[],tab:'act',warnedAbc:false});
+  let SC=null,TM=0,RAF=0,MON={x:0,last:0,ph:0,y1:0,y2:0};
+  function newSim(seed){const sd=seed!=null?seed>>>0:(Math.floor(Math.random()*1e9)+1);SC=SIMDEF();SC.seed=sd;SC.pt=genPatient(sd);
+    const pk=SC.pt.peds;SC.hr=pk?138:122;SC.sbp=pk?92:106;SC.spo=92;SC.sbOpts=buildSBAR(SC.pt,sd);logIt('Patient arrives. '+(pk?'Child':'Adult')+' '+SC.pt.kg+' kg, burned '+hrTxt(SC.pt.burnMin)+' ago. Work the five objectives.');return SC}
+  function ensureSim(){if(!SC)newSim();return SC}
+  function logIt(m,cls){SC.log.unshift({m,cls:cls||''});if(SC.log.length>7)SC.log.length=7}
+  const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function award(n,why){SC.xp+=n;logIt('+'+n+' XP · '+why,'xp')}
+  function doneN(){return SC.obj.reduce((a,b)=>a+(b?1:0),0)}
+  function setObj(i,why){if(SC.obj[i])return;SC.obj[i]=1;award(25,why);if(doneN()===5)logIt('All five objectives complete.','xp')}
+  // Nursing actions: [id, label, correct, effect text]. Wrong ones raise a safety flag with the reason.
+  const ACTS=[
+    ['o2','Assess airway · 100% humidified O2',1,'Airway and breathing first (ABC). Burns with smoke or facial involvement can swell the airway within hours; give 100% O2.'],
+    ['iv','Start 2 large-bore IVs',1,'Large-bore access for LR. Use unburned skin when possible.'],
+    ['strip','Remove clothing and jewelry · stop the burning',1,'Remove items before swelling traps them; stop the burning process first.'],
+    ['cover','Cover with dry sterile sheet · keep warm',1,'Dry sterile cover limits pain and heat loss; burned skin cannot regulate temperature.'],
+    ['foley','Insert indwelling urinary catheter',1,'Hourly urine output is the bedside check for the fluid rate.'],
+    ['pain','IV opioid for pain, small titrated doses',1,'IV route is reliable in burns; oral and IM absorption is poor with fluid shifts.'],
+    ['ice','Apply ice packs to the burns',0,'Ice causes hypothermia and more tissue injury. Cool running water only for minor, small burns.'],
+    ['bolus','Give a 1 L normal saline bolus now',0,'Burn fluid is LR from the Parkland calculation, titrated hourly to urine output, not a large bolus.'],
+    ['abx','Start prophylactic IV antibiotics',0,'Routine prophylactic antibiotics are not given in the emergent phase.']];
+  function buildSBAR(pt,sd){const E=pt.E,r=mulberry(sd^0x9e3779b9),kg=pt.kg;
+    const t=hrTxt(pt.burnMin);const tAlt=E.Tall!==E.T?E.Tall:E.T+9;
+    const G={S:['Situation',[
+        [`${kg} kg ${pt.peds?'child':'adult'}, ${fmt(E.T)}% TBSA partial/full-thickness burns, ${t} ago; needs fluid orders`,1,'Correct: states who, the counted %TBSA and the time of burn.'],
+        [`${kg} kg ${pt.peds?'child':'adult'}, ${fmt(tAlt)}% TBSA burns, ${t} ago; needs fluid orders`,0,'This %TBSA is not the counted total; recount partial and full thickness only.'],
+        [`${kg} kg ${pt.peds?'child':'adult'} with burns, stable, no urgent needs`,0,'Burns of this size are an emergency; do not under-call urgency.']]],
+      B:['Background',[
+        [`EMS fluid: ${pt.ph>0?fmt(pt.ph)+' mL LR':'none'}; airway, allergies and tetanus status checked`,1,'Correct: prehospital fluid changes the first-window volume.'],
+        ['Past history only; mechanism and prior fluids not known',0,'Prehospital fluid and mechanism drive the calculation. Ask EMS.'],
+        ['Insurance details and family contacts',0,'Not what the provider needs for fluid orders.']]],
+      A:['Assessment',[
+        [`Parkland 24-hr total ${fmt(E.total)} mL LR; ${fmt(Math.round(E.rate1))} mL/hr now; UO target ${fmt(E.uoT)} mL/hr`,1,'Correct: hours left, not 8, and the UO target for this weight.'],
+        [`Needs ${fmt(Math.round(E.due/8))} mL/hr now (still due divided by 8 hr); UO target ${fmt(E.uoT)} mL/hr`,0,'The 8-hr clock started at the burn; divide by hours left.'],
+        [`Needs ${fmt(Math.round(2*kg*E.T))} mL over 24 hr (2 mL/kg/%); UO target ${fmt(E.uoT)} mL/hr`,0,'This course tests Parkland at 4 mL/kg/%TBSA.']]],
+      R:['Recommendation',[
+        [`LR at ${fmt(Math.round(E.rate1))} mL/hr titrated to hourly UO; pain orders; burn-center transfer`,1,'Correct: fluid order, titration to urine output, analgesia, transfer.'],
+        ['1 L normal saline bolus, then reassess',0,'LR by calculation and titration, not an NS bolus.'],
+        ['Hold fluids until the wounds are debrided',0,'Fluids start now; delay worsens shock.']]]};
+    for(const k in G){const a=G[k][1].map((o,i)=>[o,i]);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=a[i];a[i]=a[j];a[j]=x}G[k][1]=a.map(x=>x[0])}
+    return G}
+  // ---- painting ----
+  const $i=id=>document.getElementById(id);
+  function brief(){const el=$i('bs-bc');if(!el)return;
+    if(S.tab==='sim'){const SCx=ensureSim(),pt=SCx.pt;const n=doneN();
+      const OB=['Priority actions: airway and O2, 2 IVs, strip and stop the burn','Count %TBSA (partial and full thickness only)','Set the Parkland total and rate now','SBAR the provider with the right numbers','Reassess: urine output on target'];
+      el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>🔥</span><div><small>Scenario</small><b>Burn resuscitation</b></div></div>
+        <div class=bs-pt><span>${pt.peds?'Child':'Adult'} · ${pt.lb?fmt(pt.lb)+' lb ('+pt.kg+' kg)':pt.kg+' kg'}</span><span>Burned ${hrTxt(pt.burnMin)} ago</span><span>EMS fluid ${pt.ph>0?fmt(pt.ph)+' mL':'none'}</span></div>
+        <div class=bs-ob-h><b>Objectives</b><span>${n} / 5 complete</span></div><div class=bs-prog role=progressbar aria-valuemin=0 aria-valuemax=5 aria-valuenow="${n}"><i style="width:${n*20}%"></i></div>
+        <ul class=bs-ob>${OB.map((o,i)=>`<li class="${SCx.obj[i]?'on':''}"><span class=bs-ck aria-hidden=true>${SCx.obj[i]?'✓':''}</span>${o}</li>`).join('')}</ul>
+        <div class=bs-roles><span class=you>Role: Primary RN (you)</span><span>Provider: on call</span><span>Recorder: Student 2</span></div>`;
+    }else if(S.tab==='learn'){const L=ensureLRN(),spec=stepsFor(L.pt);
+      el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>📘</span><div><small>Practice</small><b>Parkland, six steps</b></div></div>
+        <p class=bs-p>Count %TBSA, 24-hr total, first-8-hr half and hours left, subtract EMS fluid, hourly rates, urine-output target. Every miss is named.</p>
+        <div class=bs-pips aria-label="Step ${Math.min(L.i+1,6)} of 6">${spec.map((s,i)=>`<i class="${i<L.i?'d':i===L.i?'c':''}"></i>`).join('')}</div><small class=bs-pipt>Step ${Math.min(L.i+1,6)} of 6</small>`;
+    }else el.innerHTML=`<div class=bs-bh><span class=bs-ic aria-hidden=true>🧪</span><div><small>Sandbox</small><b>Tap · weigh · time</b></div></div>
+        <p class=bs-p>Mark regions on the chart, set weight, time and EMS fluid. The math appears with your numbers substituted.</p>
+        <div class=bs-pt><span><b>${fmt(tbsa())}%</b> TBSA counted</span><span>${fmt(S.wkg)} kg</span></div>`;
+    const sc=$i('bs-scn');if(sc)sc.textContent=S.tab==='sim'?'Burn resuscitation':S.tab==='learn'?'Parkland practice':'Free sandbox'}
+  function vitals(){const el=$i('bs-mon');if(!el)return;const sim=SC&&S.tab==='sim'?SC:null;
+    const j=sim?(sim.tick%3)-1:0;
+    const hr=sim?sim.hr+j:'--',spo=sim?Math.min(100,sim.spo+(sim.tick%4===0?1:0)):'--',bp=sim?(sim.sbp+j*2)+'/'+(sim.sbp-38+j):'--/--';
+    $i('bs-hr').textContent=hr;$i('bs-spo').textContent=spo;$i('bs-bp').textContent=bp;
+    $i('bs-uo').textContent=sim&&sim.cath&&sim.uo!=null?sim.uo:'--';$i('bs-pump').textContent=sim&&sim.pump?fmt(sim.pump):'off';
+    const lo=sim&&sim.spo<94;$i('bs-spo').parentNode.classList.toggle('al',!!lo);const hh=sim&&sim.hr>115;$i('bs-hr').parentNode.classList.toggle('al',!!hh);
+    const ux=sim&&sim.cath&&sim.uo!=null?sim.uo/uoTargetOf(sim.pt):1;$i('bs-uo').parentNode.classList.toggle('al',ux<0.8||ux>1.2)}
+  const uoTargetOf=pt=>pt.E.uoT;
+  function timerPaint(){const t=$i('bs-time');if(t&&SC)t.textContent=fmtT(SC.t);const x=$i('bs-xp');if(x&&SC)x.textContent=SC.xp}
+  const gs=(x,m,w)=>{const d=(x-m)/w;return Math.exp(-d*d)};
+  const ecgY=p=>0.12*gs(p,.15,.04)-0.1*gs(p,.27,.012)+gs(p,.30,.012)-0.2*gs(p,.33,.014)+0.25*gs(p,.55,.06);
+  const plY=p=>gs(p,.4,.12)+0.35*gs(p,.64,.1);
+  function drawMon(n,reset){const cv=$i('bs-cv');if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+    const hr=SC&&S.tab==='sim'?SC.hr:84,per=60/hr,pps=W/4,amp=SC&&S.tab==='sim'?Math.max(.35,Math.min(1,(SC.spo-80)/18)):1;
+    if(reset){c.clearRect(0,0,W,H);MON.x=0;MON.y1=H*.4;MON.y2=H*.9}
+    c.lineWidth=2;c.lineJoin='round';
+    for(let i=0;i<n;i++){const x0=MON.x,x1=x0+1;MON.ph=(MON.ph+1/pps/per)%1;
+      const ye=H*.42-ecgY(MON.ph)*H*.3,yp=H*.94-plY(MON.ph)*H*.3*amp;
+      if(x1>=W){MON.x=0;MON.y1=ye;MON.y2=yp;continue}
+      c.clearRect(x1,0,8,H);
+      c.strokeStyle='#4ade80';c.beginPath();c.moveTo(x0,MON.y1);c.lineTo(x1,ye);c.stroke();
+      c.strokeStyle='#22d3ee';c.beginPath();c.moveTo(x0,MON.y2);c.lineTo(x1,yp);c.stroke();
+      MON.x=x1;MON.y1=ye;MON.y2=yp}}
+  function frame(t){const cv=$i('bs-cv');if(!cv||!cv.isConnected||lowMo()){RAF=0;return}
+    RAF=requestAnimationFrame(frame);const dt=t-MON.last;if(dt<33)return;MON.last=t;drawMon(Math.max(1,Math.min(10,Math.round(dt/1000*cv.width/4))),false)}
+  function startScene(){
+    if(TM){clearInterval(TM);TM=0}if(RAF){cancelAnimationFrame(RAF);RAF=0}
+    const st=$i('bs-stage');if(!st)return;
+    st.classList.toggle('bs-focus',lowMo());
+    drawMon(0,true);drawMon(480,false);
+    if(!lowMo()){MON.last=performance.now();RAF=requestAnimationFrame(frame)}
+    brief();vitals();timerPaint();
+    TM=setInterval(()=>{const s=$i('bs-stage');if(!s||!s.isConnected){clearInterval(TM);TM=0;return}
+      if(document.hidden)return;
+      if(SC&&S.tab==='sim'&&!SC.paused&&doneN()<5)SC.t++;
+      if(SC)SC.tick++;timerPaint();vitals();
+      if(lowMo()){drawMon(0,true);drawMon(480,false)}},1000)}
+  function setFocus(v){S.focus=!!v;save();const b=$i('bs-focus');if(b)b.setAttribute('aria-pressed',S.focus);startScene()}
+  function togglePause(){if(!SC)return;SC.paused=!SC.paused;const st=$i('bs-stage');st.classList.toggle('bs-paused',SC.paused);const b=$i('bs-pause');b.textContent=SC.paused?'▶':'❚❚';b.setAttribute('aria-label',SC.paused?'Resume scenario':'Pause scenario');
+    const m=$i('bs-bar');if(m)m.classList.toggle('dis',SC.paused)}
+  function sceneHTML(){const sim=S.tab==='sim';
+    return `<section class="bs-stage${lowMo()?' bs-focus':''}${sim?' bs-sim-on':''}" id=bs-stage aria-label="Burn unit simulation">
+    <div class=bs-art aria-hidden=true>${ART}</div>
+    <header class="bs-top bs-glass"><span class=bs-logo aria-hidden=true>+</span><b class=bs-name>Burn Unit Simulation</b>
+      <span class="bs-chip bs-scn">Scenario: <b id=bs-scn></b></span>
+      <span class="bs-timer"><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true><circle cx=12 cy=13 r=8 fill=none stroke=currentColor stroke-width=2 /><path d="M12 9v4l3 2M9 2h6" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round /></svg><b id=bs-time>00:00</b><small>Target 10 min</small><button class=bs-pb id=bs-pause aria-label="Pause scenario">❚❚</button></span>
+      <button class=bs-chip id=bs-mode aria-label="Switch guided and exam mode">Team: RN Cohort · ${S.level==='adv'?'Exam':'Guided'}</button>
+      <button class=bs-chip id=bs-focus aria-pressed="${!!S.focus}" title="Low-distraction: stops animation">Focus mode</button>
+      <span class=bs-xp>XP <b id=bs-xp>0</b></span></header>
+    <div class=bs-body><aside class="bs-glass bs-brief" aria-label="Scenario briefing"><div id=bs-bc></div></aside><div class=bs-mid aria-hidden=true></div>
+      <aside class="bs-glass bs-monp" id=bs-mon aria-label="Bedside monitor"><div class=bs-mh><span>BEDSIDE MONITOR</span><span class=bs-live>LIVE</span></div>
+        <canvas id=bs-cv width=480 height=120 aria-hidden=true></canvas>
+        <div class=bs-vs><div class="v hr"><small>HR</small><b id=bs-hr>--</b></div><div class="v sp"><small>SpO2 %</small><b id=bs-spo>--</b></div><div class="v bp"><small>BP</small><b id=bs-bp>--</b></div><div class="v uo"><small>UO mL/hr</small><b id=bs-uo>--</b></div></div>
+        <div class=bs-pumpr>LR pump <b id=bs-pump>off</b> mL/hr</div></aside></div></section>`}
+  // ---- live scenario panels ----
+  function simView(){const SCx=ensureSim(),pt=SCx.pt,E=pt.E,adv=S.level==='adv';
+    return `<div class=bs-sim>
+    <div class=bs-cols>
+      <section class="card bs-card" aria-label="Burn chart"><h3>Burn chart · case #${SCx.seed}</h3>
+        <div class=bs-chartw>${bodySVGx(pt.sel,pt.peds,true)}</div>
+        <ul class=bl-regs>${Object.keys(pt.sel).map(k=>{const row=DEPTHS.find(x=>x[0]===pt.sel[k]);return `<li class="${row[2]?'':'sup'}"><b>${esc(LAB[k])}</b> ${slots2(pt)[k]}% · ${esc(row[1])}${row[2]?'':' <i>(not counted)</i>'}</li>`}).join('')}</ul>
+        <label class=bs-f><span>1. %TBSA to count</span><span class=bsim-ig><input id=bs-t type=number inputmode=decimal step=any aria-label="Counted percent TBSA"><em>%</em></span></label>
+        ${adv?'':`<small class=bs-hint>Partial and full thickness only. ${pt.peds?'Peds chart (head 18, legs 13.5 each).':'Adult rule of nines.'}</small>`}
+        <div class=bs-act><button class="btn primary" id=bs-ct>Check %TBSA</button></div><div id=bs-ft class=bs-fbk aria-live=polite></div></section>
+      <section class="card bs-card" aria-label="Fluid orders"><h3>Fluid orders · LR</h3>
+        <label class=bs-f><span>2. 24-hr total LR</span><span class=bsim-ig><input id=bs-tot type=number inputmode=decimal step=any aria-label="24 hour total in mL"><em>mL</em></span></label>
+        <label class=bs-f><span>3. Rate now (first window)</span><span class=bsim-ig><input id=bs-rt type=number inputmode=decimal step=any aria-label="Rate now in mL per hour"><em>mL/hr</em></span></label>
+        ${adv?'':`<small class=bs-hint>4 mL × kg × %TBSA. Half in the first 8 hr counted from the BURN, minus EMS fluid, ÷ hours left. Weight ${pt.lb?fmt(pt.lb)+' lb ÷ 2.2 = '+pt.kg+' kg':pt.kg+' kg'}.</small>`}
+        <div class=bs-act><button class="btn primary" id=bs-go>Start LR at this rate</button></div><div id=bs-fr class=bs-fbk aria-live=polite></div>
+        <h3 class=bs-h3>Reassess · titrate</h3>
+        <div class=bs-act><button class=btn id=bs-up>+10%</button><button class=btn id=bs-dn>−10%</button><button class="btn primary" id=bs-re>Reassess in 1 hr</button></div>
+        <div id=bs-fu class=bs-fbk aria-live=polite></div></section>
+    </div>
+    <div class="bs-bar bs-glass" id=bs-bar></div>
+    <section class="card bs-card bs-feed" aria-label="Event log"><h3>Event log</h3><ol id=bs-log></ol><div id=bs-win></div></section></div>`}
+  function barPaint(){const el=$i('bs-bar');if(!el)return;const S0=SC;
+    const tabs=`<div class=bs-bt role=tablist><button role=tab aria-selected="${S0.tab==='act'}" data-t=act>Nursing actions</button><button role=tab aria-selected="${S0.tab==='sbar'}" data-t=sbar>Team communication · SBAR</button><span class=bs-flags>Safety flags <b>${S0.flags}</b></span></div>`;
+    let body='';
+    if(S0.tab==='act')body=`<div class=bs-chips>${ACTS.map(a=>{const d=S0.acts[a[0]];return `<button class="bs-act-b${d?(a[2]?' ok':' no'):''}" data-a="${a[0]}" aria-pressed="${!!d}" ${d?'disabled':''}><span aria-hidden=true>${d?(a[2]?'✓':'✕'):'○'}</span>${a[1]}</button>`}).join('')}</div>`;
+    else body=`<div class=bs-sbar>${Object.keys(S0.sbOpts).map(k=>{const g=S0.sbOpts[k];const pick=S0.sb[k];return `<div class=bs-sg><b>${k} · ${g[0]}</b>${g[1].map((o,i)=>`<button class="bs-sbo${pick===i?(o[1]?' ok':' no'):''}" data-k="${k}" data-i="${i}" ${S0.sb[k]!=null&&g[1][S0.sb[k]][1]?'disabled':''}>${esc(o[0])}</button>`).join('')}${pick!=null?`<small class="bs-sr ${g[1][pick][1]?'ok':'no'}">${esc(g[1][pick][2])}</small>`:''}</div>`}).join('')}</div>`;
+    el.innerHTML=tabs+body;
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SC.tab=b.dataset.t;barPaint()});
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>doAct(b.dataset.a));
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>doSbar(b.dataset.k,+b.dataset.i))}
+  function logPaint(){const el=$i('bs-log');if(!el)return;el.innerHTML=SC.log.map(l=>`<li class="${l.cls}">${l.m}</li>`).join('');
+    const w=$i('bs-win');if(w)w.innerHTML=doneN()===5?`<div class="bs-winc"><b>Scenario complete · ${SC.xp} XP</b><p>Time ${fmtT(SC.t)} · safety flags ${SC.flags}. ${SC.flags?'Review the flagged actions.':'No unsafe actions.'}</p><button class="btn primary" id=bs-new>New patient</button></div>`:'';
+    const nb=$i('bs-new');if(nb)nb.onclick=()=>nextSim()}
+  function refresh(){brief();vitals();timerPaint();barPaint();logPaint()}
+  function doAct(id){const a=ACTS.find(x=>x[0]===id);if(!a||SC.acts[id]||SC.paused)return;SC.acts[id]=1;
+    if(a[2]){award(a[0]==='o2'||a[0]==='iv'||a[0]==='strip'?10:8,a[1]);logIt(a[3]);
+      if(id==='o2'){SC.spo=98;SC.hr=Math.max(70,SC.hr-3)}if(id==='pain')SC.hr=Math.max(70,SC.hr-6);if(id==='foley')SC.cath=true;
+      if(SC.acts.o2&&SC.acts.iv&&SC.acts.strip)setObj(0,'Priority actions complete')}
+    else{SC.flags++;logIt('Unsafe: '+a[1]+'. '+a[3],'bad');if(id==='ice')SC.hr=Math.min(150,SC.hr+8)}
+    refresh()}
+  function doSbar(k,i){if(SC.paused)return;const g=SC.sbOpts[k][1];if(SC.sb[k]!=null&&g[SC.sb[k]][1])return;SC.sb[k]=i;
+    if(g[i][1]){if(SC.sbFirst[k]==null){SC.sbFirst[k]=1}award(SC.sbFirst[k]===1&&!SC.sbBad?.[k]?8:4,'SBAR '+k+' correct');if(typeof Gx!=='undefined'&&!SC.sbBad?.[k])Gx.award(1,1,null);
+      if(['S','B','A','R'].every(x=>SC.sb[x]!=null&&SC.sbOpts[x][1][SC.sb[x]][1]))setObj(3,'SBAR complete')}
+    else{SC.sbBad=SC.sbBad||{};SC.sbBad[k]=1;SC.sbFirst[k]=0}
+    barPaint();brief();timerPaint();logPaint()}
+  function checkT(){const pt=SC.pt;const v=parseFloat($i('bs-t').value);const f=$i('bs-ft');if(isNaN(v)){f.innerHTML='<div class=bl-no>Enter a number first.</div>';return}
+    SC.tTry++;const r=stepsFor(pt)[0].diag({v})[0];
+    if(r.ok){f.innerHTML='<div class=bl-ok><b>Correct.</b> '+fmt(pt.E.T)+'% counted.</div>';if(!SC.tOk){SC.tOk=true;if(SC.tTry===1&&typeof Gx!=='undefined')Gx.award(1,1,null);setObj(1,'%TBSA counted'+(SC.tTry===1?' first try':''))}}
+    else f.innerHTML='<div class=bl-no>'+r.msg+'</div>';refresh()}
+  function startLR(){const pt=SC.pt,E=pt.E,f=$i('bs-fr');const tot=parseFloat($i('bs-tot').value),rt=parseFloat($i('bs-rt').value);
+    if(isNaN(tot)||isNaN(rt)||rt<0){f.innerHTML='<div class=bl-no>Enter the total and the rate first.</div>';return}
+    SC.rTry++;const sp=stepsFor(pt);const d1=sp[1].diag({v:tot})[0],d2=sp[4].diag({r1:rt,r2:E.rate2}).find(x=>x.field==='r1');
+    SC.pump=Math.round(rt);if(!SC.acts.o2&&!SC.warnedAbc){SC.warnedAbc=true;logIt('Airway and breathing come before fluids (ABC). LR is running; secure the airway now.','bad')}
+    f.innerHTML=(d1.ok?'<div class=bl-ok><b>24-hr total correct.</b></div>':'<div class=bl-no>'+d1.msg+'</div>')+(d2.ok?'<div class=bl-ok><b>Rate correct.</b> Pump set to '+fmt(SC.pump)+' mL/hr.</div>':'<div class=bl-no>'+d2.msg+' The pump runs at the rate you entered; watch the urine output.</div>');
+    logIt('LR started at '+fmt(SC.pump)+' mL/hr.');
+    if(d1.ok&&d2.ok&&!SC.rateOk){SC.rateOk=true;if(SC.rTry===1&&typeof Gx!=='undefined')Gx.award(1,1,null);setObj(2,'Parkland rate set'+(SC.rTry===1?' first try':''))}
+    refresh()}
+  function titrate(pct){if(!SC.pump){$i('bs-fu').innerHTML='<div class=bl-no>Start the LR first.</div>';return}
+    SC.pump=Math.max(1,Math.round(SC.pump*(1+pct/100)));logIt('Rate titrated '+(pct>0?'up':'down')+' 10% to '+fmt(SC.pump)+' mL/hr.');refresh()}
+  function reassess(){const f=$i('bs-fu'),pt=SC.pt,E=pt.E;
+    if(!SC.cath){f.innerHTML='<div class=bl-no>No hourly urine output without a catheter. Insert the Foley (nursing actions).</div>';return}
+    SC.hour++;const a=SC.pump>0?SC.pump/E.rate1:0;const ratio=SC.pump>0?Math.pow(a,1.5):0.2;
+    SC.uo=Math.round(E.uoT*ratio);const m=Math.min(1,a);
+    const base=pt.peds?138:122,bs=pt.peds?92:106;
+    SC.hr=Math.round(base-26*m-(SC.acts.pain?6:0)+(SC.pump?0:6)+(a>1.3?4:0));SC.sbp=Math.round(bs+16*m);
+    if(a>1.3)SC.spo=Math.max(88,SC.spo-3);
+    let k,msg;if(ratio<0.8){k='low';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is BELOW target ${fmt(E.uoT)}. HR ${SC.hr}, BP ${SC.sbp}. Hypovolemia: titrate the LR rate UP (about 10%) and recheck.`}
+    else if(ratio>1.2){k='hi';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is ABOVE target ${fmt(E.uoT)}. Over-resuscitation risk (edema, overload${a>1.3?', SpO2 falling':''}). Titrate the LR rate DOWN about 10% and recheck.`}
+    else{k='ok';msg=`Hour ${SC.hour}: urine output ${SC.uo} mL/hr is ON TARGET (${fmt(E.uoT)} mL/hr). HR ${SC.hr}, BP ${SC.sbp}. Keep the rate; trend HR, BP and LOC.`}
+    f.innerHTML=`<div class="${k==='ok'?'bl-ok':'bl-no'}">${msg}</div>`;logIt(msg,k==='ok'?'':'bad');
+    if(k==='ok')setObj(4,'Reassessment: urine output on target');refresh()}
+  function nextSim(seed){newSim(seed);route()}
+  function wireSim(){ensureSim();const g=(i,fn)=>{const e=$i(i);if(e)e.onclick=fn};
+    g('bs-ct',checkT);g('bs-go',startLR);g('bs-up',()=>titrate(10));g('bs-dn',()=>titrate(-10));g('bs-re',reassess);
+    ['bs-t','bs-tot','bs-rt'].forEach(i=>{const e=$i(i);if(e)e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();(i==='bs-t'?checkT:startLR)()}}});
+    barPaint();logPaint();const st=$i('bs-stage');if(st&&SC.paused){st.classList.add('bs-paused');const b=$i('bs-pause');b.textContent='▶'}}
+  function wireScene(){const p=$i('bs-pause');if(p)p.onclick=()=>{if(S.tab==='sim')togglePause()};const f=$i('bs-focus');if(f)f.onclick=()=>setFocus(!S.focus);
+    const m=$i('bs-mode');if(m)m.onclick=()=>setLevel(S.level==='adv'?'beg':'adv')}
+
 
   // -------- Event wiring (after render) --------
   function after(){
     // Click/keyboard on SVG regions.
-    if(S.tab==='learn'){paintLearn();return}
+    wireScene();
+    if(S.tab==='learn'){paintLearn();startScene();return}
+    if(S.tab==='sim'){wireSim();startScene();return}
+    startScene();
     const svg=document.querySelector('.bsim-body:not(.bsim-ro)');
     if(svg){const handle=(e,k)=>{e.preventDefault();toggleRegion(k)};
       svg.querySelectorAll('.bsim-zone').forEach(el=>{
@@ -10923,6 +11497,7 @@ const BSIM=(()=>{
   function reset(){S=Object.assign({},DEF,{level:S.level,peds:S.peds,tab:S.tab,lmode:S.lmode});save();route()}
   function setPeds(v){S.peds=!!v;save();route()}
   function setLevel(v){S.level=v==='adv'?'adv':'beg';save();route()}
+  function setFocusPub(v){setFocus(v)}
   function setDepth(v){if(!DEPTH_IDX.hasOwnProperty(v))return;S.depth=v;save();
     const el=document.querySelector('.bsim-depth');if(el)el.outerHTML=depthLegend();after()}
   function setWkg(v){const n=parseFloat(v);if(isNaN(n)||n<=0)return;S.wkg=n;save();repaintSide()}
@@ -10942,7 +11517,7 @@ const BSIM=(()=>{
 
   return {setTab,setLMode,nextPatient,view,after,toggleRegion,clear:clearRegion,reset,setPeds,setLevel,setDepth,setWkg,setBurnMin,setPrehosp,setUO,caseMenu,loadCase,clearCase,
     // test hooks
-    _gen:genPatient,_goto:(i)=>{const L=ensureLRN();L.i=i;L.tries={};L.vals={};paintLearn()},_steps:stepsFor,_lrn:()=>LRN,_tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES}
+    _gen:genPatient,_goto:(i)=>{const L=ensureLRN();L.i=i;L.tries={};L.vals={};paintLearn()},_steps:stepsFor,_lrn:()=>LRN,_tbsa:tbsa,_park:park,_pedsTarget:pedsTarget,_uoRate:uoRate,_S:()=>S,_CASES:CASES,setFocus,newSim:nextSim,_sim:()=>SC,_acts:ACTS}
 })();
 
 VIEWS.burnsim=()=>BSIM.view();
@@ -15139,30 +15714,129 @@ VIEWS.sim=(arg)=>{if(arg){const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(
    :`<div class=card><p>No sim modules for this chapter yet.</p></div>`}`};
 
 /* ---------- RUN ---------- */
-function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:0,st:[],ck:[],qi:0};
-  const ch=t?t.ch:'';const nx=simNext(m);
-  return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a>${t?`<span class="pill ${CH[ch].cls}">${esc(CH[ch].name)} · ${esc(label(t))}</span>`:''}<span class=pill style="--rc:${(SIMREG[m.region]||{}).c}">${esc(simRegName(m.region))}</span></div>
-  <h1 class=sim-title>${esc(m.title)}</h1><p class=sim-intro>${m.intro||''}</p>
-  ${simLevelBar()}
-  <div class=sim-prog><div class=sim-dots id=simdots></div><span id=simprogtx class=small></span></div>
-  <div id=simstage></div>
+/* Premium sim-room UI (12/6 reference direction): lit hospital-room scene (SVG), frosted-glass HUD panels, live bedside monitor (canvas ring buffers,
+   reacts to correct/wrong actions), equipment panel, briefing + objectives + roles, Team Communication bar, Focus and Low-distraction toggles.
+   One rAF loop (SIMLOOP) runs only while #simmon is in the DOM; it stops itself on route change, so nothing leaks. */
+const SIMROLES=[['Team Lead','Nursing Student (You)',['pick','vitals']],['Primary Nurse','Student 2',['sort']],['Medication Nurse','Student 3',['calc']],['Documentation','Student 4',['order']]];
+const SIMSAY=['Introduce yourself and verify two patient identifiers.','Starting a focused assessment now.','SBAR to provider: situation, background, assessment, request.','Reassessing after the intervention.'];
+const SIMNORM={hr:78,spo2:97,rr:16,sys:118,dia:72};
+const simTxt=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const simFocus=()=>!!store.get('simFocus',false), simLow=()=>!!store.get('simLow',false)||document.documentElement.classList.contains('calm');
+function simPt(m){const intro=simTxt(m.intro);const vm=m.steps.find(s=>s.mon);const mon=vm&&vm.mon;
+  let name='',age='';const r=intro.match(/^((?:Mr|Mrs|Ms|Mx|Dr)\.?\s+[\w'’\-]+),?\s*(\d{1,3})?/);
+  if(mon&&mon.who){const w=mon.who.split(',');name=w[0].trim();age=(w[1]||'').trim()}else if(r){name=r[1];age=r[2]||''}
+  const sent=intro.split(/(?<=[.?!])\s+/);
+  return {name:name||'Simulated client',age:age?age+' years':'Age per scenario',hx:mon&&mon.dx?mon.dx:(sent[0]||'').slice(0,90),pres:(sent.slice(name?1:0).join(' ')||intro).slice(0,200)}}
+function simObjs(m){return m.steps.map(s=>{const t=simTxt(s.prompt);let f=t.split(/(?<=[.?!])\s/)[0];if(f.length>64)f=f.slice(0,61).replace(/\s+\S*$/,'')+'…';return f})}
+function simVitBase(m,i){const s=m.steps[i];const mon=(s&&s.mon)||(m.steps.find(x=>x.mon)||{}).mon;
+  if(!mon)return {...SIMNORM};const bp=String(mon.bp||'').split('/');return {hr:+mon.hr||78,spo2:+mon.spo2||97,rr:+mon.rr||16,sys:+bp[0]||118,dia:+bp[1]||72}}
+function simRoomSVG(m){return `<svg class=simscene viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden=true focusable=false>
+ <defs><linearGradient id=smw x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="var(--surface2)"/><stop offset=1 stop-color="var(--surface3)"/></linearGradient>
+ <linearGradient id=smf x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="var(--surface3)"/><stop offset=1 stop-color="var(--line-strong)"/></linearGradient>
+ <radialGradient id=sml cx=.5 cy=0 r=.9><stop offset=0 stop-color="var(--surface)" stop-opacity=".95"/><stop offset=1 stop-color="var(--surface)" stop-opacity="0"/></radialGradient>
+ <radialGradient id=smg cx=.5 cy=.5 r=.5><stop offset=0 stop-color="var(--accent)" stop-opacity=".35"/><stop offset=1 stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs>
+ <rect width=1200 height=640 fill="url(#smw)"/><rect y=470 width=1200 height=170 fill="url(#smf)"/><rect y=466 width=1200 height=6 fill="var(--line-strong)" opacity=".6"/>
+ <g class=smlights><rect x=120 y=14 width=260 height=16 rx=8 fill="var(--surface)"/><rect x=470 y=14 width=260 height=16 rx=8 fill="var(--surface)"/><rect x=820 y=14 width=260 height=16 rx=8 fill="var(--surface)"/>
+  <ellipse cx=250 cy=120 rx=260 ry=190 fill="url(#sml)"/><ellipse cx=600 cy=120 rx=260 ry=190 fill="url(#sml)"/><ellipse cx=950 cy=120 rx=260 ry=190 fill="url(#sml)"/></g>
+ <g opacity=.5>${Array.from({length:9},(_,i)=>`<rect x=${70+i*14} y=70 width=10 height=250 rx=3 fill="var(--surface)"/>`).join('')}</g>
+ <ellipse cx=860 cy=470 rx=300 ry=70 fill="url(#smg)"/>
+ <g class=smbed><rect x=640 y=396 width=470 height=26 rx=8 fill="var(--faint)" opacity=".55"/><rect x=654 y=420 width=14 height=56 fill="var(--faint)" opacity=".5"/><rect x=1082 y=420 width=14 height=56 fill="var(--faint)" opacity=".5"/>
+  <rect x=650 y=352 width=450 height=52 rx=16 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=1070 y=300 width=34 height=104 rx=10 fill="var(--faint)" opacity=".55"/>
+  <ellipse cx=760 cy=336 rx=44 ry=22 fill="var(--surface)" stroke="var(--line-strong)"/><circle cx=760 cy=326 r=22 fill="var(--ink)" opacity=".2"/><path d="M788 340 C840 322 930 330 1060 346 L1060 372 L788 372Z" fill="var(--accent)" opacity=".22"/>
+  <path d="M740 346 C790 318 880 322 1060 340" fill=none stroke="var(--ink)" stroke-opacity=.12 stroke-width=14 stroke-linecap=round/></g>
+ <g class=smiv><rect x=588 y=120 width=6 height=356 rx=3 fill="var(--faint)" opacity=".7"/><rect x=560 y=120 width=62 height=5 rx=2 fill="var(--faint)" opacity=".7"/>
+  <rect x=566 y=128 width=22 height=44 rx=7 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=568 y=146 width=18 height=24 rx=5 fill="var(--accent)" opacity=".35"/><path d="M577 172V232L640 340" fill=none stroke="var(--line-strong)" stroke-width="2"/>
+  <circle class=smdrip cx=577 cy=182 r=3 fill="var(--accent)"/></g>
+ <g opacity=.55><rect x=60 y=392 width=210 height=74 rx=10 fill="var(--surface)" stroke="var(--line-strong)"/><rect x=72 y=404 width=186 height=8 rx=4 fill="var(--line-strong)"/><rect x=72 y=424 width=186 height=8 rx=4 fill="var(--line-strong)"/><rect x=72 y=444 width=186 height=8 rx=4 fill="var(--line-strong)"/></g></svg>`}
+function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:0,st:[],ck:[],qi:0,el:0,paused:false,spike:0,glow:0,say:'',v:null};
+  const ch=t?t.ch:'';const nx=simNext(m);const pt=simPt(m);const reg=simRegName(m.region);const vent=m.region==='lungs';
+  const fo=simFocus(),lo=simLow();
+  const roles=SIMROLES.map((r,i)=>`<div class="simrole" data-k="${r[2].join(' ')}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+  const equip=vent?`<div class="simeq glass"><h4>Ventilator <small>A/C VC · illustrative</small></h4><div class=simeq-g><span><small>Vt</small>450 mL</span><span><small>RR set</small>14</span><span><small>FiO₂</small>0.40</span><span><small>PEEP</small>5 cmH₂O</span></div></div>`
+   :`<div class="simeq glass"><h4>Infusion pump <small>Channel 1 · illustrative</small></h4><div class=simeq-g><span><small>Rate</small>75 mL/h</span><span><small>Status</small><i class=simrun></i>Running</span><span><small>Line</small>Primed</span></div></div>`;
+  return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a></div>
+  <div class="simroom${fo?' focus':''}${lo?' lowd':''}" id=simroom>${simRoomSVG(m)}
+  <div class=simhud>
+   <div class="simtop glass"><span class=simbrand><svg width=22 height=22 viewBox="0 0 24 24" aria-hidden=true><rect x=9 y=2 width=6 height=20 rx=2 fill="var(--accent)"/><rect x=2 y=9 width=20 height=6 rx=2 fill="var(--accent)"/></svg><b>Medical Simulation</b><em>Sim Lab</em></span>
+    <span class=simchips>${t?`<span class="pill ${CH[ch].cls}">${esc(CH[ch].name)} · ${esc(label(t))}</span>`:''}<span class=pill style="--rc:${(SIMREG[m.region]||{}).c}">${esc(reg)}</span></span>
+    <span class=simtimer><svg width=20 height=20 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 aria-hidden=true><circle cx=12 cy=13 r=8 /><path d="M12 9v4l3 2M9 2h6"/></svg><b id=simclock>00:00</b><small>Scenario time</small><button type=button class="simpause" id=simpausebtn aria-label="Pause scenario" onclick="simPause()">❚❚</button></span>
+    <span class=simmode><span class="simlvchip ${simLevel()}">${SIMLVI[simLevel()][0]} mode</span><span class=simxp title="Level progress"><b id=simlv></b><i><u id=simxpb></u></i></span></span></div>
+   <div class=simmain>
+    <div class="simcol simcolL"><div class="simbrief glass"><h3>Scenario</h3><h2 class=sim-title>${esc(m.title)}</h2>
+      <dl><div><dt>Patient</dt><dd>${esc(pt.name)}</dd></div><div><dt>Age</dt><dd>${esc(pt.age)}</dd></div><div><dt>Hx</dt><dd>${esc(pt.hx)}</dd></div></dl><p class=simpres><b>Presenting:</b> ${esc(pt.pres)}</p>
+      <details class=simfull><summary>Full scenario</summary><p class=sim-intro>${m.intro||''}</p></details></div>
+     <div class="simroles glass"><h4>Role assignments</h4>${roles}</div>
+     <div class="simmodes glass"><h4>Modes</h4><button type=button class="simtog${fo?' on':''}" id=simfocusb role=switch aria-checked="${fo}" onclick="simToggle('Focus')"><span><b>Focus mode</b><small>Hides side panels. One task at a time.</small></span><i></i></button>
+      <button type=button class="simtog${lo?' on':''}" id=simlowb role=switch aria-checked="${lo}" onclick="simToggle('Low')"><span><b>Low-distraction mode</b><small>Stops animation and flashing alarms.</small></span><i></i></button>${simLevelBar()}</div></div>
+    <div class="simcol simcolC"><div class="simpips glass"><div class=sim-dots id=simdots></div><span id=simprogtx class=small></span></div>
+     <div class=simstagewrap><div id=simstage></div><div class=simpausev id=simpausev hidden><b>Paused</b><span>Timer and monitor are stopped.</span><button type=button class="btn primary" onclick="simPause()">Resume</button></div></div></div>
+    <div class="simcol simcolR"><div class="simmonc glass" id=simmonc><div class=simmonh><span>● BEDSIDE MONITOR</span><span class=simal id=simal hidden>ALARM</span></div><canvas id=simmon width=360 height=200 role=img aria-label="Live bedside monitor"></canvas><p class=sr id=simmonsr aria-live=off></p></div>
+     ${equip}
+     <div class="simobj glass"><h4>Scenario objectives <span id=simobjn></span></h4><div class=simbar2><i id=simobjb></i></div><ul id=simobjl></ul></div></div>
+   </div>
+   <div class="simcomm glass"><b class=simcomm-h>Team communication</b><div class=simsay role=group aria-label="Spoken prompts">${SIMSAY.map((x,i)=>`<button type=button class=simsayb aria-pressed=false onclick="simSay(${i})">${x}</button>`).join('')}</div>
+    <div class=simsayout id=simsayout aria-live=polite></div><span class=simcommbtns><button type=button class=btn onclick="simPause()">Pause</button><button type=button class="btn primary" id=simnextb onclick="simNextBtn()">Next step →</button></span></div>
+  </div></div>
   <div class=sim-foot><button class=btn onclick="simRestart()">Restart module</button>${nx?`<button class=btn onclick="SIMS=null;location.hash='sim-${simKey(nx)}'">Next module →</button>`:''}</div>`}
+function simToggle(w){const k='sim'+w;const v=!store.get(k,false);store.set(k,v);const r=$('#simroom');if(!r)return;
+  r.classList.toggle(w==='Focus'?'focus':'lowd',w==='Focus'?v:simLow());const b=$(w==='Focus'?'#simfocusb':'#simlowb');if(b){b.classList.toggle('on',v);b.setAttribute('aria-checked',v)}}
+function simPause(){if(!SIMS)return;SIMS.paused=!SIMS.paused;const v=$('#simpausev'),st=$('#simstage'),b=$('#simpausebtn');if(v)v.hidden=!SIMS.paused;if(st)st.inert=SIMS.paused;if(b){b.textContent=SIMS.paused?'▶':'❚❚';b.setAttribute('aria-label',SIMS.paused?'Resume scenario':'Pause scenario')}}
+function simSay(i){const out=$('#simsayout');if(!out)return;document.querySelectorAll('.simsayb').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const rep=['Team: Verified. Wristband and chart match.','Team: Ready. Reporting findings as you go.','Provider: Listening. Give me your recommendation.','Team: Reassessment logged.'][i];out.innerHTML=`<span><b>You:</b> ${esc(SIMSAY[i])}</span> <span class=simrep>${rep}</span>`}
+function simNextBtn(){const b=document.querySelector('#simnext .btn.primary');if(b)b.click();else{const s=$('#simnext');if(s)s.scrollIntoView({block:'nearest'})}}
+function simReact(good){if(!SIMS)return;if(good<0)SIMS.spike=1;else SIMS.glow=1}
+function simHud(){const m=simCur();if(!m||!$('#simroom'))return;const o=simObjs(m),n=m.steps.length;const done=m.steps.filter((x,i)=>SIMS.st[i]!=null).length;
+  const l=$('#simobjl');if(l)l.innerHTML=o.map((x,i)=>`<li class="${SIMS.st[i]!=null?'ok':i===SIMS.i?'cur':''}"><span class=cb>${SIMS.st[i]!=null?'✓':''}</span>${esc(x)}</li>`).join('')+`<li class="${SIMS.i>=n+(m.check||[]).length?'ok':SIMS.i>=n?'cur':''}"><span class=cb>${SIMS.i>=n+(m.check||[]).length?'✓':''}</span>Check yourself questions</li>`;
+  const c=$('#simobjn');if(c)c.textContent=done+' / '+n+' complete';const bb=$('#simobjb');if(bb)bb.style.width=(100*done/Math.max(1,n))+'%';
+  document.querySelectorAll('.simrole').forEach(r=>{const k=(SIMS.i<n?m.steps[SIMS.i].kind:'pick');r.classList.toggle('on',r.dataset.k.split(' ').includes(k))});
+  const lv=$('#simlv');if(lv&&typeof Gx!=='undefined'){lv.textContent='Lv '+Gx.level();const x=$('#simxpb');if(x)x.style.width=Gx.lvlPct()+'%'}
+  const nb=$('#simnextb');if(nb)nb.disabled=!document.querySelector('#simnext .btn.primary')}
+/* live monitor: ring buffers per trace, phase accumulators so rate changes stay smooth */
+let SIMLOOP=0;
+function simLoopStart(){cancelAnimationFrame(SIMLOOP);const cv=$('#simmon');if(!cv)return;const m=simCur();if(!m)return;const ctx=cv.getContext('2d');
+  const N=240,SW=5;let last=performance.now(),acc=0,ph=0,rph=0,gap=0,sx=0,lastLo=0,cw=0;const buf=[0,1,2,3].map(()=>new Float32Array(N));let ptr=0;
+  const V=SIMS.v||(SIMS.v={...simVitBase(m,SIMS.i)}),S0=SIMS;const cols=['#22C55E','#38BDF8','#F87171','#FACC15'];const gs=(x,c,w)=>Math.exp(-((x-c)/w)*((x-c)/w));
+  const frame=now=>{if(cv!==$('#simmon')||!cv.isConnected||!SIMS||SIMS.id!==m.id){SIMLOOP=0;return}SIMLOOP=requestAnimationFrame(frame);
+    const dt=Math.min(.1,(now-last)/1000);last=now;const low=simLow();
+    if(!SIMS.paused){SIMS.el+=dt;SIMS.spike=Math.max(0,SIMS.spike-dt/8);SIMS.glow=Math.max(0,SIMS.glow-dt/1.2)}
+    const clk=$('#simclock');if(clk){const sec=Math.floor(SIMS.el),tx=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(clk.textContent!==tx)clk.textContent=tx}
+    const doneN=SIMS.st.filter(x=>x&&x[0]>=x[1]).length,p=Math.min(1,doneN/Math.max(1,m.steps.length));const b=simVitBase(m,Math.min(SIMS.i,m.steps.length-1)),sp=SIMS.spike;
+    const T={hr:b.hr+(SIMNORM.hr-b.hr)*.55*p+16*sp,spo2:b.spo2+(SIMNORM.spo2-b.spo2)*.6*p-3*sp,rr:b.rr+(SIMNORM.rr-b.rr)*.5*p+4*sp,sys:b.sys+(SIMNORM.sys-b.sys)*.5*p+10*sp,dia:b.dia+(SIMNORM.dia-b.dia)*.5*p+5*sp};
+    const k=SIMS.paused?0:Math.min(1,dt*1.6);for(const q in T)V[q]+=(T[q]-V[q])*k;
+    const alarm=V.spo2<90||V.hr>=120||V.hr<=45||V.sys<90;
+    if(!low&&!SIMS.paused){acc+=dt/SW*N;let n=Math.floor(acc);acc-=n;n=Math.min(n,N);const ds=SW/N;
+      while(n-->0){ph=(ph+ds*V.hr/60)%1;rph=(rph+ds*V.rr/60)%1;const e=.12*gs(ph,.15,.03)-.1*gs(ph,.27,.008)+gs(ph,.3,.011)-.2*gs(ph,.33,.01)+.26*gs(ph,.58,.05);
+        const pp=(ph+.88)%1,pl=gs(pp,.2,.09)+.28*gs(pp,.45,.07),ab=gs(pp,.18,.08)+.18*gs(pp,.42,.06),rs=Math.sin(rph*6.283);
+        buf[0][ptr]=e;buf[1][ptr]=pl;buf[2][ptr]=ab;buf[3][ptr]=rs;ptr=(ptr+1)%N;gap=ptr}}
+    if(now-lastLo<(low?500:30)&&cw)return;lastLo=now;
+    const dpr=Math.min(devicePixelRatio||1,1.25),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}cw=cv.width;
+    const W=cv.width,H=cv.height,tw=W*.66,rh=H/4;ctx.fillStyle='#04070c';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(120,160,200,.07)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<tw;x+=tw/12){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<=H;y+=rh/2){ctx.moveTo(0,y);ctx.lineTo(tw,y)}ctx.stroke();
+    const amp=[.38,.36,.38,.3],base=[.62,.85,.85,.5];const vals=[Math.round(V.hr),Math.round(V.spo2),Math.round(V.sys)+'/'+Math.round(V.dia),Math.round(V.rr)],labs=['HR','SpO₂','BP','RR'];
+    for(let r=0;r<4;r++){const y0=r*rh;ctx.strokeStyle=cols[r];ctx.lineWidth=Math.max(1.5,dpr*1.4);ctx.beginPath();let pen=false;
+      for(let i=0;i<N;i++){const idx=(gap+i)%N;const x=i/N*tw;if(i>N-9){pen=false;continue}const y=y0+rh*(base[r]-buf[r][idx]*amp[r]);if(!pen){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y)}ctx.stroke();
+      ctx.fillStyle=cols[r];ctx.font=`700 ${Math.round(rh*.2)}px system-ui,sans-serif`;ctx.textAlign='left';ctx.fillText(labs[r],tw+W*.03,y0+rh*.34);
+      ctx.font=`700 ${Math.round(rh*(r===2?.42:.55))}px system-ui,sans-serif`;ctx.textAlign='right';ctx.fillText(vals[r],W-W*.03,y0+rh*.88)}
+    ctx.strokeStyle=alarm?(low||Math.floor(now/450)%2?'#EF4444':'rgba(239,68,68,.2)'):SIMS.glow>0?`rgba(34,197,94,${SIMS.glow})`:'rgba(120,160,200,.18)';ctx.lineWidth=3;ctx.strokeRect(1.5,1.5,W-3,H-3);
+    const al=$('#simal');if(al&&al.hidden===alarm)al.hidden=!alarm;
+    if(now-sx>1500){sx=now;const sr=$('#simmonsr');if(sr)sr.textContent=`HR ${Math.round(V.hr)}, SpO2 ${Math.round(V.spo2)} percent, BP ${Math.round(V.sys)} over ${Math.round(V.dia)}, RR ${Math.round(V.rr)}`}};
+  SIMLOOP=requestAnimationFrame(frame)}
 function simNext(m){const ms=simMods();const i=ms.indexOf(m);return i>=0?ms[i+1]:null}
-VIEWS.sim.after=(arg)=>{if(!arg)return;const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(m)simPaint(m)};
+VIEWS.sim.after=(arg)=>{if(!arg){cancelAnimationFrame(SIMLOOP);SIMLOOP=0;return}const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(m){simPaint(m);simPause();simPause();simLoopStart()}};
 function simCur(){return SIM.find(x=>SIMS&&x.id===SIMS.id)}
 function simRestart(){const m=simCur();SIMS=null;if(m){route()}}
-function simPaintProg(m){const n=m.steps.length,c=(m.check||[]).length,tot=n+c+1;const pos=SIMS.i;
+function simPaintProg(m){simHud();const n=m.steps.length,c=(m.check||[]).length,tot=n+c+1;const pos=SIMS.i;
   const lab=i=>i<n?(SIMKIND[m.steps[i].kind]||'Step'):i<n+c?'Check '+(i-n+1):'Result';
-  $('#simdots').innerHTML=Array.from({length:tot},(_,i)=>`<span class="sd${i<pos?' past':''}${i===pos?' cur':''}${i>=n&&i<n+c?' ck':''}${i===tot-1?' end':''}" title="${lab(i)}"></span>`).join('');
+  $('#simdots').innerHTML=Array.from({length:tot},(_,i)=>`<span class="sd${i<pos?' past':''}${i===pos?' cur':''}${i>=n&&i<n+c?' ck':''}${i===tot-1?' end':''}" title="${lab(i)}">${i===tot-1?'★':i+1}</span>`).join('');
   $('#simprogtx').textContent=pos<n?`Step ${pos+1} of ${n} · ${lab(pos)}`:pos<n+c?`Check yourself ${pos-n+1} of ${c}`:'Result'}
 function simPaint(m){if(!$('#simstage'))return;simPaintProg(m);const n=m.steps.length,c=(m.check||[]).length,h=$('#simstage');
   if(SIMS.i<n)return simStep(m,m.steps[SIMS.i],h);
   if(SIMS.i<n+c){const k=SIMS.i-n;h.innerHTML=`<div class=sim-ckh><b>Check yourself</b><span class=small>Question ${k+1} of ${c}</span></div><div id=simq></div><div class=sim-next id=simnext></div>`;
-    renderQ(m.check[k],$('#simq'),{counter:`Check ${k+1}/${c}`,onDone:(s,mx)=>{SIMS.ck[k]=[s,mx];$('#simnext').innerHTML=`<button class="btn primary" onclick="simAdv()">${k+1<c?'Next question':'See result'} →</button>`}});return}
+    renderQ(m.check[k],$('#simq'),{counter:`Check ${k+1}/${c}`,onDone:(s,mx)=>{SIMS.ck[k]=[s,mx];simReact(s>=mx?1:-1);simHud();$('#simnext').innerHTML=`<button class="btn primary" onclick="simAdv()">${k+1<c?'Next question':'See result'} →</button>`}});return}
   simResult(m,h)}
 function simAdv(){const m=simCur();if(!m)return;SIMS.i++;simPaint(m);const s=$('.sim-prog');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}
 function simStepDone(ok,max,raise){const m=simCur();const i=SIMS.i;if(SIMS.st[i]==null){SIMS.st[i]=[ok,max];if(typeof Gx!=='undefined')Gx.award(ok,max,null)}else if(raise&&ok>SIMS.st[i][0])SIMS.st[i]=[ok,max];
-  const nx=$('#simnext');if(nx)nx.innerHTML=`<button class="btn primary" onclick="simAdv()">${i+1<m.steps.length?'Next step':'Check yourself'} →</button>`}
+  simReact(ok>=max?1:-1);const nx=$('#simnext');if(nx)nx.innerHTML=`<button class="btn primary" onclick="simAdv()">${i+1<m.steps.length?'Next step':'Check yourself'} →</button>`;simHud()}
 
 function simStep(m,s,h){const k=s.kind;
   h.innerHTML=`<div class="card sim-step k-${k}"><div class=sim-kind><span>${SIMKIND[k]||k}</span><span class="sim-lvpill ${simLevel()}">${SIMLVI[simLevel()][0]}</span></div><div class=sim-prompt>${s.prompt}</div><div id=simbody></div><div id=simfb class=sim-fb></div><div class=sim-next id=simnext></div></div>`;
@@ -15189,7 +15863,7 @@ function simPick(s,b){const ord=shuffle(s.options.map((x,i)=>i));let tries=0,hin
       fb.innerHTML=`<div class="sim-v ok"><b>Correct${tries>1?' (after '+tries+' tries)':''}.</b> ${o[2]}</div>`+
        `<details class=sim-why><summary>Why the other choices are wrong</summary>${s.options.filter(x=>!x[1]).map(x=>`<p><b>${x[0]}</b> — ${x[2]}</p>`).join('')}</details>`;
       simStepDone((lv==='guided'?tries<=2:tries===1&&!hints)?1:0,1)}
-    else{btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
+    else{simReact(-1);btn.classList.add('no');btn.disabled=true;fb.innerHTML=`<div class="sim-v no"><b>Not the best action.</b> ${o[2]} <span class=sim-retry>Try another choice.</span></div>`}})}
 
 /* Keyboard focus survives re-render (12/5): paint() rebuilds the list, so the focused element is lost.
    simRefocus restores focus to the moved item (by selector), else to the same control id, without scrolling. */
