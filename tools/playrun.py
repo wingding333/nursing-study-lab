@@ -40,7 +40,7 @@ class _Quiet(SimpleHTTPRequestHandler):
         if self.path.split('?')[0] == '/favicon.ico':   # browser auto-request (no icon under file://); a 404 is a console error
             self.send_response(204); self.end_headers(); return
         super().do_GET()
-_SRV = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(_Quiet, directory='/home/claude/hub'))
+_SRV = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(_Quiet, directory=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 threading.Thread(target=_SRV.serve_forever, daemon=True).start()
 BASE = f'http://127.0.0.1:{_SRV.server_address[1]}'
 THREE_DATA = open(THREE_LOCAL).read()
@@ -112,6 +112,15 @@ async def wait_phase(pg, ph, ms=12000):
         await pg.wait_for_timeout(50)
     return False
 
+async def to_read(pg, ms=12000):
+    """wait for the next gate, skipping the running segment between questions (covered by tools/play_run_pacing.py)"""
+    for _ in range(ms // 50):
+        ph = await pg.evaluate("RUN.over?'over':RUN.phase")
+        if ph == 'run': await pg.evaluate("runSegSkip()")
+        if ph in ('read', 'over'): return True
+        await pg.wait_for_timeout(50)
+    return False
+
 async def run_gate(pg, how, right, tag=None, shots=None):
     gn0 = await pg.evaluate("RUN.gN")
     ok = await pg.evaluate("RUN.gate.ok"); tgt = ok if right else (ok + 1) % 3
@@ -149,8 +158,10 @@ async def run_gate(pg, how, right, tag=None, shots=None):
     if not right:
         check(await pg.evaluate("RUN.wait===true"), f'{tag} wrong answer did not wait for Continue')
         await pg.keyboard.press('Enter')
-    for _ in range(600):
-        if await pg.evaluate("RUN.over||RUN.phase!=='result'"): break
+    for _ in range(600):   # skip the running segment (covered by tools/play_run_pacing.py) and wait for the next gate or boss
+        ph = await pg.evaluate("RUN.over?'over':RUN.phase")
+        if ph == 'run': await pg.evaluate("runSegSkip()")
+        elif ph not in ('result',): break
         await pg.wait_for_timeout(50)
 
 async def boss(pg, tag, shot=None):
@@ -205,7 +216,7 @@ async def full_flow(pg, n, touch):
     check(await pg.evaluate(f"RUN.score<={sc0}"), f'{n} obstacle did not deduct points')
     await wait_phase(pg, 'result'); await pg.wait_for_timeout(200)
     if await pg.evaluate("RUN.wait"): await pg.keyboard.press('Enter')
-    await wait_phase(pg, 'read', 40000)
+    await to_read(pg, 40000)
     # ? token: collecting it pauses for a full question; no heart at stake; run resumes
     await pg.evaluate("RUN.sp=RUN_SPEEDS.chill")
     hb = await pg.evaluate("RUN.hearts")
@@ -216,7 +227,7 @@ async def full_flow(pg, n, touch):
     check(await pg.evaluate(f"RUN.phase==='approach'&&RUN.hearts==={hb}&&RUN.tN===1"), f'{n} token resume/heart rule')
     await wait_phase(pg, 'result'); await pg.wait_for_timeout(200)
     if await pg.evaluate("RUN.wait"): await pg.keyboard.press('Enter')
-    await wait_phase(pg, 'read')
+    await to_read(pg)
     # whole-lab bank: chapter filter respected, no repeats until exhausted
     check(await pg.evaluate("(()=>{const f=filter;filter='51';store.set('runseen',{});const g=runPool(),s=new Set();let ok=g.length>0&&g.every(x=>x[3]==='51');for(let i=0;i<g.length;i++)s.add(runTake('g')[6].id);ok=ok&&s.size===g.length&&!!runTake('g');filter=f;return ok})()"), f'{n} bank filter/no-repeat')
     # end run via pause menu -> summary
@@ -356,7 +367,7 @@ async def power_flow(pg, n):
     await pg.locator('#runstage').screenshot(path=f'shots/run3d_power_{n}.png'); await geom(pg, f'{n} power')
     await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
     check(await pg.evaluate("RUN.hearts===5&&RUN.shield===0&&RUN.missRF.length===1&&RUN.streak===0"), f'{n} shield rule')
-    await pg.evaluate("runContinue()"); await pg.wait_for_function("RUN.phase==='read'", timeout=60000)
+    await pg.evaluate("runContinue()"); await pg.wait_for_function("RUN.phase==='run'", timeout=60000); await pg.evaluate("runSegSkip()"); await pg.wait_for_function("RUN.phase==='read'", timeout=60000)
     await pg.evaluate("RUN.lane=(RUN.gate.ok+1)%3;runGo();RUN.gate.z=1.4"); await pg.wait_for_function("RUN.phase==='result'", timeout=15000)
     check(await pg.evaluate("RUN.hearts===4"), f'{n} unshielded wrong answer must cost a heart')
     await pg.evaluate("runContinue();runPause(true)")
