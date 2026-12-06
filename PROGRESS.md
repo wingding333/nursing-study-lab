@@ -1,3 +1,4 @@
+LAST PUBLISHED: 1796600059-98ed (V36, 12/6 — repo f5dc73c: Code Run CODE ROOM door 3D+2D + compact HUD cards at 601-1100px; approved by Lia to publish; further tweaks via questions)
 # NURS 316 Exam 4 lab — build log
 Artifact: e49dcf53-305d-4a52-96d6-be2d951d6ab8 (https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1)
 Exam Tue 12/8/2026. Blueprint 46 items (Ch50 #1–13, Ch51 #14–27, Ch21 #28–46).
