@@ -16,8 +16,8 @@ async def main():
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             await pg.goto(SERVE+'/dist/index.html#mock');await pg.evaluate("localStorage.setItem('n316e4:intrOn','false')");await pg.reload();await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'shots/mock_home_{n}.png')
-            for quick in [False,True]:
-                await pg.evaluate(f"mkStart({'true' if quick else 'false'})");await pg.wait_for_timeout(200)
+            for quick,chm in [(False,None),(True,None),(False,'50'),(False,'51'),(False,'21')]:
+                await pg.evaluate(f"mkStart({'true' if quick else 'false'}{(','+repr(chm)) if chm else ''})");await pg.wait_for_timeout(200)
                 k=0;leak=0
                 while await pg.query_selector('#mkq'):
                     await pg.evaluate(ANS);await pg.click('#mkq .sub');await pg.wait_for_timeout(20)
@@ -28,7 +28,7 @@ async def main():
                 miss=await pg.evaluate("document.querySelectorAll('#mkrev .mk-rev').length")
                 revq=await pg.evaluate("[...document.querySelectorAll('#mkrev .qres')].filter(e=>e.offsetParent!==null&&e.textContent.length>20).length")
                 await pg.screenshot(path=f'shots/mock_end_{n}_{quick}.png')
-                print(n,'quick' if quick else 'full','answered',k,'rationale-leaks',leak,'missed',miss,'review rationales visible',revq)
+                print(n,'quick' if quick else ('ch'+chm if chm else 'combined'),'answered',k,'rationale-leaks',leak,'missed',miss,'review rationales visible',revq)
             print('errors',errs);await pg.close()
         await b.close()
 asyncio.run(main())
