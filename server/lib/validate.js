@@ -16,7 +16,8 @@ import { normalise, ITEM_ID } from "./items.js";
 const JACCARD_MAX = 0.42;
 const STEM_MIN = 8; // words, after stripping markup
 // NGN unfolding-case steps carry their scenario in the case exhibits, so their own prompt is short.
-const STEM_MIN_BY_POOL = { NGN: 4 };
+// Steps often hold only a generic prompt ("Review the nurse's note"); the tested content is in the exhibits and cloze/option fields.
+const STEM_MIN_BY_POOL = { NGN: 0 };
 const stemMin = (pool) => STEM_MIN_BY_POOL[pool] ?? STEM_MIN;
 export const MAX_ITEMS = 3000; // the duplicate check is quadratic
 
@@ -96,10 +97,12 @@ export function validateExam(exam) {
   }
 
   // near-duplicate stems
-  const tok = items.map((it) => ({ id: it.id, w: words(it.stem) }));
+  // Mirrors tools/check.js: content words only (>3 chars) and cross-pool pairs only.
+  // Same-pool items (NGN steps of one case, med-* drills) share templated prompts by design.
+  const tok = items.map((it) => ({ id: it.id, pool: it.pool, w: words(it.stem).filter((w) => w.length > 3) }));
   for (let i = 0; i < tok.length; i++)
     for (let j = i + 1; j < tok.length; j++)
-      if (jaccard(tok[i].w, tok[j].w) > JACCARD_MAX)
+      if (tok[i].pool !== tok[j].pool && jaccard(tok[i].w, tok[j].w) > JACCARD_MAX)
         problems.push(`near-dup stems: ${tok[i].id} ~ ${tok[j].id}`);
 
   return { ok: problems.length === 0, count: items.length, problems };

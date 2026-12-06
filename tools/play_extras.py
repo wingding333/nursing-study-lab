@@ -1,6 +1,7 @@
 """Play every round of #prio, #cascade, #stops, #cue at 1512x860 light and 390x844 dark.
 Plays mostly correct, with deliberate misses in round 1 of each mode to exercise the miss review."""
 import asyncio
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
 OVER = "document.documentElement.scrollWidth>innerWidth+1 || [...document.querySelectorAll('#main *')].some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(e).position!=='fixed'})"
@@ -121,7 +122,7 @@ async def main():
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#home'); await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#home'); await pg.wait_for_timeout(300)
             res, bad = await play(pg, n, True)
             print(n, res, 'overflow:', bad or 'none', 'errors:', errs or 'none')
             await pg.close()

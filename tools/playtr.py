@@ -1,4 +1,5 @@
 import asyncio,re
+from _serve import SERVE
 from playwright.async_api import async_playwright
 JS_ANS="""(r)=>{const opts=[...r.querySelectorAll('.qbody .opt')];
  if(opts.length){opts[0].click();if(opts[2])opts[2].click();return}
@@ -14,7 +15,7 @@ async def main():
             errs=[];await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(200)
+            await pg.goto(SERVE+'/dist/index.html#home');await pg.wait_for_timeout(200)
             n=0;bad=[]
             for t in tids:
                 await pg.evaluate(f"location.hash='topic-{t}'");await pg.wait_for_timeout(60)

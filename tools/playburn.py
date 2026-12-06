@@ -1,8 +1,9 @@
 """Burn Simulator regression: Learn stepper (worked + try), mistake diagnosis, patient generator math, case TBSA, sandbox, both sizes.
 Run from repo root: python3 tools/playburn.py  (needs /home/claude/hub -> repo, dist built)."""
 import asyncio, sys, math
+from _serve import SERVE
 from playwright.async_api import async_playwright
-URL='file:///home/claude/hub/dist/index.html#burnsim'
+URL=SERVE+'/dist/index.html#burnsim'
 OVF="document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('#main *')].some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('.bl-tabs,.bsim-case-grid')})"
 FAILS=[]
 def ck(c,m):

@@ -2,8 +2,9 @@
 Asserts: no pageerror, no console error, non-empty view, no horizontal overflow, correct aria-current.
 Also: drill-burnmath with BM_SCORED=true (answers scored), cram/night download button (hidden when claude.use('downloads') is unavailable)."""
 import asyncio,sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
-URL='file:///home/claude/hub/dist/index.html'
+URL=SERVE+'/dist/index.html'
 SH='/home/claude/hub/shots/'
 OV="""(()=>{const m=document.getElementById('main');const bad=[];if(document.documentElement.scrollWidth>innerWidth)bad.push('doc '+document.documentElement.scrollWidth);
  if(m.scrollWidth>m.clientWidth+1)bad.push('main '+m.scrollWidth+'>'+m.clientWidth);return bad})()"""

@@ -5,9 +5,10 @@ returns to the previous section, 25-min nudge, reduced-motion and calm (visuals 
 Fails (exit 1) on any page error, console error (sandbox network errors ignored) or horizontal overflow.
 Screenshots: shots/break_after_*.png. Run from repo root after python3 tools/build.py."""
 import asyncio, sys, os
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
-URL = 'file://' + os.path.abspath('dist/index.html')
+URL = SERVE+'/dist/index.html'
 FAILS = []
 os.makedirs('shots', exist_ok=True)
 

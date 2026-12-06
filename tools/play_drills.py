@@ -1,5 +1,6 @@
 """Play every Targeted Drill mode (learn/recall/challenge incl. timeout) + Burn Math (3 tabs, right & wrong answers) at 1512 light and 390 dark."""
 import asyncio,sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
 SH='/home/claude/hub/shots/'
 ANS_RECALL="""(right)=>{const st=DRX._st;const s=st.steps[st.i];const d=DRX.D(location.hash.split('-')[1]);
@@ -26,7 +27,7 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
-            await pg.goto('file:///home/claude/hub/dist/index.html#drills');await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#drills');await pg.wait_for_timeout(300)
             ov=lambda:pg.evaluate("document.documentElement.scrollWidth>innerWidth||document.querySelector('#main').scrollWidth>document.querySelector('#main').clientWidth")
             overflow=[]
             async def chk(tag):

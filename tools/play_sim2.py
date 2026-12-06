@@ -1,6 +1,7 @@
 import asyncio,sys,os
+from _serve import SERVE
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('shots',exist_ok=True)
-URL='file://'+os.path.join(ROOT,'dist/index.html')
+URL=SERVE+'/dist/index.html'
 from playwright.async_api import async_playwright
 ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(o.length){o[0].click();if(o[2]&&!r.querySelector('.box:not(:empty)'))o[2].click();return}

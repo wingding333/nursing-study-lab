@@ -5,9 +5,10 @@ options, glossary list/filter/chapter chip/deep link, global search groups + key
 ERR_TUNNEL_CONNECTION_FAILED ignored), horizontal overflow or popover outside the viewport. Saves shots/gloss_after_*.png.
 Run from repo root after python3 tools/build.py."""
 import asyncio, sys, os
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
-URL = 'file://' + os.path.abspath('dist/index.html')
+URL = SERVE+'/dist/index.html'
 os.makedirs('shots', exist_ok=True)
 FAILS = []
 

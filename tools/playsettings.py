@@ -6,8 +6,9 @@ bubble cursor mounts on mouse move only when enabled and not calm; inline reset 
 but keeps settings; default landing section; 0 page/console errors (proxy/font noise ignored); no horizontal overflow.
 Screenshots: shots/settings_after_*.png."""
 import asyncio, sys, json
+from _serve import SERVE
 from playwright.async_api import async_playwright
-URL = 'file:///home/claude/hub/dist/index.html'
+URL = SERVE+'/dist/index.html'
 SH = '/home/claude/hub/shots/'
 NOISE = ('fonts.googleapis', 'fonts.gstatic', 'ERR_FAILED', 'ERR_BLOCKED', 'ERR_TUNNEL_CONNECTION_FAILED')
 FAILS = []

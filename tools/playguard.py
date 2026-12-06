@@ -4,6 +4,7 @@ inputs/search/glossary, shortcuts blocked outside inputs and allowed inside, Ctr
 cram-sheet download still saves (and the saved file carries no guard attribute), @media print hides question content, n316e4:guard=off
 disables everything, no horizontal overflow, 0 page/console errors (ERR_TUNNEL_CONNECTION_FAILED ignored)."""
 import asyncio, sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
 FAILS = []
@@ -33,7 +34,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'ERR_TUNNEL_CONNECTION_FAILED' not in m.text else None)
             await pg.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, body='', headers={'content-type': 'text/css'}))
-            await pg.goto('file:///home/claude/hub/dist/index.html#home'); await pg.wait_for_timeout(500)
+            await pg.goto(SERVE+'/dist/index.html#home'); await pg.wait_for_timeout(500)
             check(await pg.evaluate("document.documentElement.getAttribute('data-guard')") == 'on', f'{n}: data-guard on by default')
             # quiz content
             await pg.click('.ms-go'); await pg.wait_for_timeout(400)

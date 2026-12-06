@@ -2,8 +2,9 @@
 1512x860 light + 390x844 dark. Asserts: no page errors, no horizontal overflow, 5 items per set, every item graded with
 rationales, hold/give options in fixed order, scores saved in store('meds'). Screenshots -> shots/meds_*.png"""
 import asyncio, json
+from _serve import SERVE
 from playwright.async_api import async_playwright
-URL='file:///home/claude/hub/dist/index.html'
+URL=SERVE+'/dist/index.html'
 ANS="""(mode)=>{const r=document.querySelector('#medq .q:not(.graded)');if(!r)return 'none';
  const o=[...r.querySelectorAll('.qbody .opt')];
  if(o.length){ if(mode==='right'){ /* pick the correct option(s) from item data */ }

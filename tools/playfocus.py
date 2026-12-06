@@ -1,4 +1,5 @@
 import asyncio
+from _serve import SERVE
 from playwright.async_api import async_playwright
 ANS="""()=>{const r=document.querySelector('#spq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(r.querySelector('.bowgrid')){['a','c','m'].forEach(k=>{const os=[...r.querySelectorAll('.opt[data-k='+k+']')];os.slice(0,k==='c'?1:2).forEach(x=>x.click())});return}
@@ -13,7 +14,7 @@ async def main():
             pg=await b.new_page(viewport={'width':w,'height':h},color_scheme=sch);errs=[];await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(400)
+            await pg.goto(SERVE+'/dist/index.html#home');await pg.wait_for_timeout(400)
             pmok=await pg.evaluate("!!document.querySelector('#pmq .q')")
             await pg.click('.ms-go');await pg.wait_for_timeout(300)
             for i in range(6):

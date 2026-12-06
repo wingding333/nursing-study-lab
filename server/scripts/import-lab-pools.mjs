@@ -165,8 +165,8 @@ export function mapTopics(guides) {
 }
 
 // Per-item validation: the item checks of validateExam (no cross-item checks).
-export function itemProblems(item, topics) {
-  return validateExam({ topics, pools: { P: [item] } }).problems;
+export function itemProblems(item, topics, pool = "P") {
+  return validateExam({ topics, pools: { [pool]: [item] } }).problems;
 }
 
 // Build the exam. Items with per-item problems are rejected (left out) and listed.
@@ -186,7 +186,7 @@ export function buildExam(lab, meta) {
     const mapped = key === "NGN" ? arr.flatMap(mapNgnCase) : arr.map((it) => mapItem(it));
     pools[key] = [];
     for (const item of mapped) {
-      const p = itemProblems(item, topics);
+      const p = itemProblems(item, topics, key);
       if (p.length) rejected.push({ pool: key, id: item.id, problems: p });
       else pools[key].push(item);
     }

@@ -1,4 +1,5 @@
 import asyncio,json
+from _serve import SERVE
 from playwright.async_api import async_playwright
 SEED={'qb50-01':[0,1],'qb50-02':[1,3],'qb50-03':[2,5],'sw51-01':[0,1],'pm50-01':[0,1],'tr21-01':[0,1],'tr21-02':[0,2],'mk50-03':[0,1],'mk50-01':[1,4],
       'ng-b1-i0':[1,3],'ng-b1-i4':[0,1],'qb50-04':[1,1]}
@@ -21,7 +22,7 @@ async def main():
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             ov="document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#main .wrap>*')].some(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='auto')"
             # ---- redo empty state
-            await pg.goto('file:///home/claude/hub/dist/index.html#redo');await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#redo');await pg.wait_for_timeout(300)
             if not await pg.query_selector('.rd-empty'):bad.append('no empty state')
             await pg.screenshot(path=f'shots/cram_redo_empty_{tag}.png')
             # ---- cram

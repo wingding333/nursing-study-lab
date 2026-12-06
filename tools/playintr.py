@@ -1,4 +1,5 @@
 import asyncio
+from _serve import SERVE
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
@@ -7,7 +8,7 @@ async def main():
             pg=await b.new_page(viewport={'width':w,'height':h},color_scheme=sch);errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#quiz');await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#quiz');await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'shots/intr_hdr_{n}.png',clip={'x':0,'y':0,'width':w,'height':130})
             await pg.click("text=Start (")
             calls=0;ans=0

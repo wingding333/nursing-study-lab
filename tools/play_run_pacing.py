@@ -2,8 +2,9 @@
 """Code Run pacing: running break between questions; heads-up before boss and token popups.
 Run after tools/build.py. Uses the 2D fallback (CDN blocked)."""
 import asyncio, os, sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
-URL = 'file://' + os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dist/index.html') + '#run'
+URL = SERVE+'/dist/index.html#run'
 async def main():
     fails = []
     def check(c, m):

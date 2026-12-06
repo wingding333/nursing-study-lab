@@ -1,5 +1,5 @@
 """Interactive practice (#interact) regression: order / hotspots / match / branching flow.
-Run from repo root after `python3 tools/build.py`; needs /home/claude/hub -> repo symlink (dist is loaded from file://).
+Run from repo root after `python3 tools/build.py`; served over http via tools/_serve.py.
 Plays EVERY set in all four modes at 1512x860 light and 390x844 dark, plus calm mode and prefers-reduced-motion, and checks:
  - 0 page errors / console errors (sandbox ERR_TUNNEL_CONNECTION_FAILED ignored), no horizontal overflow on any screen
  - order: shuffled start, up/down buttons, keyboard (arrow on grip), real mouse drag, exact-position scoring, why text after check
@@ -13,9 +13,10 @@ Plays EVERY set in all four modes at 1512x860 light and 390x844 dark, plus calm 
  - calm / reduced motion: no shake class, no FLIP inline transitions
 Saves screenshots to shots/interact_after_*.png. Run test scripts one at a time (parallel runs cause false timing failures)."""
 import asyncio, os, sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
-URL = 'file:///home/claude/hub/dist/index.html'
+URL = SERVE+'/dist/index.html'
 os.makedirs('shots', exist_ok=True)
 FAILS = []
 IGN = ('ERR_TUNNEL_CONNECTION_FAILED', 'fonts.googleapis', 'net::ERR_FAILED')  # ERR_FAILED = our own aborted font request

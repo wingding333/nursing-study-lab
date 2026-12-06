@@ -1,5 +1,6 @@
 """Play every triage round at 1512x860 light and 390x844 dark. Alternates right/wrong answers, tests pause, timeout, replay-missed."""
 import asyncio, sys
+from _serve import SERVE
 from playwright.async_api import async_playwright
 
 # answer the current round; good=True -> correct answer, else a wrong one
@@ -16,7 +17,7 @@ async def run(b, w, h, scheme, tag):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
     await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
-    await pg.goto('file:///home/claude/hub/dist/index.html#triage')
+    await pg.goto(SERVE+'/dist/index.html#triage')
     await pg.wait_for_timeout(300)
     over = lambda: pg.evaluate("document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#main *')].some(e=>e.getBoundingClientRect().right>innerWidth+1&&e.offsetParent)")
     assert 'Triage' in await pg.inner_text('#main'), 'intro missing'

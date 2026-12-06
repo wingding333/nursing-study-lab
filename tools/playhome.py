@@ -1,4 +1,5 @@
 import asyncio
+from _serve import SERVE
 from playwright.async_api import async_playwright
 ANS="""()=>{const r=document.querySelector('.q:not(.graded)');if(!r)return 'none';
  if(r.querySelector('.bowgrid')){['a','c','m'].forEach(k=>{const os=[...r.querySelectorAll('.opt[data-k='+k+']')];os.slice(0,k==='c'?1:2).forEach(o=>o.click())});}
@@ -14,7 +15,7 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
-            await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(400)
+            await pg.goto(SERVE+'/dist/index.html#home');await pg.wait_for_timeout(400)
             t1=await pg.evaluate("document.querySelector('#al-txt').textContent");await pg.click('.al-nav .btn:nth-child(2)');t2=await pg.evaluate("document.querySelector('#al-txt').textContent")
             print(w,'alert rotates',t1!=t2)
             # 3 real spins
@@ -60,7 +61,7 @@ async def ways():
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
             await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
-            await pg.goto('file:///home/claude/hub/dist/index.html#home');await pg.wait_for_timeout(900)
+            await pg.goto(SERVE+'/dist/index.html#home');await pg.wait_for_timeout(900)
             tag=f'{w}{sch}{"-calm" if calm else ""}'
             info=await pg.evaluate("""()=>{const ws=[...document.querySelectorAll('.b-ways .way')];return {n:ws.length,svg:ws.filter(x=>x.querySelector('i svg')).length,field:!!document.querySelector('.b-ways .wy-field'),
               ofl:document.documentElement.scrollWidth>innerWidth,labelsOk:ws.every(x=>x.querySelector('span').textContent.trim().length>0),

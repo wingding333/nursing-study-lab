@@ -1,4 +1,5 @@
 import asyncio,random
+from _serve import SERVE
 from playwright.async_api import async_playwright
 async def answer(pg):
     # fill whatever is on screen
@@ -18,7 +19,7 @@ async def main():
             errs=[];await pg.add_init_script("localStorage.setItem('n316e4:intrOn','false')")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#quiz');await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#quiz');await pg.wait_for_timeout(300)
             await pg.click("text=Start (")
             n=0;fmts=set();shot=set()
             while True:

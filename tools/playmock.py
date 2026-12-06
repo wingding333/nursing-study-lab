@@ -1,4 +1,5 @@
 import asyncio
+from _serve import SERVE
 from playwright.async_api import async_playwright
 ANS="""()=>{const r=document.querySelector('#mkq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
  if(r.querySelector('.bowgrid')){['a','c','m'].forEach(k=>{const os=[...r.querySelectorAll('.opt[data-k='+k+']')];os.slice(0,k==='c'?1:2).forEach(x=>x.click())});return}
@@ -13,7 +14,7 @@ async def main():
             pg=await b.new_page(viewport={'width':w,'height':h},color_scheme=sch);errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
-            await pg.goto('file:///home/claude/hub/dist/index.html#mock');await pg.evaluate("localStorage.setItem('n316e4:intrOn','false')");await pg.reload();await pg.wait_for_timeout(300)
+            await pg.goto(SERVE+'/dist/index.html#mock');await pg.evaluate("localStorage.setItem('n316e4:intrOn','false')");await pg.reload();await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'shots/mock_home_{n}.png')
             for quick in [False,True]:
                 await pg.evaluate(f"mkStart({'true' if quick else 'false'})");await pg.wait_for_timeout(200)
