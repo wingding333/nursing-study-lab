@@ -14,11 +14,16 @@ import { join } from "node:path";
 import { normalise, ITEM_ID } from "./items.js";
 
 const JACCARD_MAX = 0.42;
-const STEM_MIN = 12; // words
+const STEM_MIN = 8; // words, after stripping markup
+// NGN unfolding-case steps carry their scenario in the case exhibits, so their own prompt is short.
+const STEM_MIN_BY_POOL = { NGN: 4 };
+const stemMin = (pool) => STEM_MIN_BY_POOL[pool] ?? STEM_MIN;
 export const MAX_ITEMS = 3000; // the duplicate check is quadratic
 
 function words(s) {
   return (typeof s === "string" ? s : "")
+    .replace(/<[^>]*>/g, " ") // markup is not content: tags must not inflate overlap
+    .replace(/&[a-z#0-9]+;/gi, " ")
     .toLowerCase()
     .replace(/[^a-z0-9 ]/g, " ")
     .split(/\s+/)
@@ -86,7 +91,7 @@ export function validateExam(exam) {
     if (typeof it.id !== "string" || !ITEM_ID.test(it.id)) problems.push(`bad id: ${it.id}`);
     const key = answerKeyProblem(it);
     if (key) problems.push(`bad item ${it.id}: ${key}`);
-    if (words(it.stem).length < STEM_MIN)
+    if (words(it.stem).length < stemMin(it.pool))
       problems.push(`stem too short (giveaway risk): ${it.id}`);
   }
 
