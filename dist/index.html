@@ -2229,6 +2229,15 @@ html.calm .run-streak{display:none!important}
  .run-power{top:150px}
 }
 .run-side{width:196px}
+/* polish2: mid-width stages (viewport 601-1100) use the compact HUD so cards end above the gate band */
+@media (min-width:601px) and (max-width:1100px){
+ .run-side{width:190px}.st-card{padding:6px 9px 7px}.st-h{font-size:12px;padding-bottom:3px;margin-bottom:4px}
+ .st-ic{width:26px;height:26px;font-size:14px;border-radius:8px}.st-b b{font-size:13px}.st-b small{display:none}.st-pips{margin-top:5px}
+ .run-mon{width:150px;padding:5px 6px}.mn-ecg{height:24px}.mn-v{font-size:10px;margin-top:3px}.mn-v b{font-size:13px}.mn-alert{font-size:9.5px;padding:1px}
+ .run-power{top:auto;left:8px;bottom:calc(var(--dock,128px) + 8px);flex-direction:row;flex-wrap:wrap}
+ .run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}
+}
+@media (max-width:600px){.run-power{top:auto;bottom:calc(var(--dock,152px) + 6px);left:8px;flex-direction:row;flex-wrap:wrap}.run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}}
 
 /* ---------- Settings view (backlog #6) + bubble cursor canvas (#10) ---------- */
 .st-head{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);position:relative;overflow:hidden;isolation:isolate}
@@ -4955,7 +4964,11 @@ function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=
   runCoins(R,null,dz,pl);if(runHitCheck(R,pl))return true;R.objs=R.objs.filter(o=>o.z>.3);
   const sec=Math.max(0,Math.ceil(rem));if(S.sh!==sec){S.sh=sec;const a=$('#rst'),c=$('#rsc');if(a)a.textContent=sec;if(c)c.textContent=S.c}
   const b=$('#rsbar');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,S.t/S.dur))})`;const c2=$('#rsc');if(c2&&+c2.textContent!==S.c)c2.textContent=S.c;
+  if(!(R.hitstop>0)&&dz>0&&dt>0){const v=dz/dt;S.v=S.v?S.v+(v-S.v)*.25:v}S.dz=rem*(S.v||0);   /* code-room door distance: reaches 0 (the player) exactly when the segment ends; visual only, never hit-tested */
   if(S.t>=S.dur){R.seg=null;runNextGate();return true}return false}
+/* code-room door state shared by both renderers: z (game units, null = hidden) and open 0..1 (swings open in the last ~1 s; snaps when reduced motion) */
+function runDoorState(R,rm){const S=R&&R.seg;if(!S||R.phase!=='run'||!S.v||S.dz==null||S.dz>46)return null;const rem=Math.max(0,S.dur-S.t);let o=Math.max(0,Math.min(1,(1.1-rem)/.9));o=rm?(rem<.6?1:0):o*o*(3-2*o);
+  return {z:S.dz,open:o,rem,fl:rm?1:.55+.45*Math.sin((R.t||0)*9)}}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
 function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
@@ -5031,11 +5044,11 @@ function runDraw(R){const cv=$('#runcv');if(!cv||!R)return;RUN_GZ=R.gate&&R.gate
   // lane strips: brighter for the lane you are in
   if(R.phase==='approach'||R.phase==='read'){RUN_LANE_HEX.forEach((col,l)=>{const a=runProj(l-.46,34,W,H),b=runProj(l+.46,34,W,H),cc=runProj(l+.46,.5,W,H),d=runProj(l-.46,.5,W,H);
     const g=c.createLinearGradient(0,a.y,0,cc.y);g.addColorStop(0,col+'00');g.addColorStop(1,col+(R.lane===l?(moving?'70':'44'):'22'));c.fillStyle=g;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineTo(cc.x,cc.y);c.lineTo(d.x,d.y);c.fill()})}
-  const items=[...(R.objs||[])];if(R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result'))items.push({k:'gate',z:R.gate.z});items.sort((a,b)=>b.z-a.z);
+  const dr=runDoorState(R,rm);const items=[...(R.objs||[])];if(dr)items.push({k:'door',z:dr.z,dr});if(R.gate&&R.gate.z!=null&&(R.phase==='approach'||R.phase==='result'))items.push({k:'gate',z:R.gate.z});items.sort((a,b)=>b.z-a.z);
   const pp=runProj(R.x,1.2,W,H),u=120*pp.s*(H/560);let drewP=false;
   const player=()=>{drewP=true;shadow(c,pp.x,pp.y,u*.55*(1-Math.min(.6,R.y*.12)),u*.13);if(!(R.inv>0&&Math.floor(R.inv*10)%2))drawPlayer(c,R,pp.x,pp.y-R.y*u*.6,u,rm)};
   for(const k of [...(R.coins||[])].sort((a,b)=>b.z-a.z)){if(k.z<.4||k.z>40)continue;const p=runProj(k.lane,k.z,W,H),r=120*p.s*(H/560)*.2;c.fillStyle='#FFC247';c.strokeStyle='#B87400';c.lineWidth=Math.max(1,r*.22);c.beginPath();c.arc(p.x,p.y-r*3,r,0,7);c.fill();c.stroke()}
-  for(const o of items){if(o.z<.3||o.z>46)continue;if(!drewP&&o.z<1.2)player();if(o.k==='gate'){drawGate(c,o.z,W,H,R,t);continue}const p=runProj(o.lane,o.z,W,H);const uu=120*p.s*(H/560);
+  for(const o of items){if(o.z<.3||o.z>46)continue;if(!drewP&&o.z<1.2)player();if(o.k==='gate'){drawGate(c,o.z,W,H,R,t);continue}if(o.k==='door'){drawDoor(c,o.z,W,H,o.dr);continue}const p=runProj(o.lane,o.z,W,H);const uu=120*p.s*(H/560);
     shadow(c,p.x,p.y,uu*.7,uu*.16);if(o.k==='q'){if(!o.got){c.fillStyle='#FFC247';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.fillStyle='#13243D';c.font=`900 ${uu*.55}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p.x,p.y-uu)}}else if(o.k==='hint'||o.k==='shield'){if(!o.got){c.fillStyle=o.k==='hint'?'#7FE7FF':'#2979EA';c.beginPath();c.arc(p.x,p.y-uu,uu*.42,0,7);c.fill();c.font=`${uu*.5}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText(o.k==='hint'?'💡':'🛡️',p.x,p.y-uu)}}else if(o.k==='low')obsLow(c,th,p.x,p.y,uu,t);else obsHigh(c,th,p.x,p.y,uu,t)}
   if(!drewP)player();
   if(moving&&!rm){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.5;c.globalAlpha=.22;for(let i=0;i<16;i++){const a=(i*137.5)%360*Math.PI/180,r0=W*.22+((R.t*700+i*97)%(W*.6));c.beginPath();c.moveTo(W/2+Math.cos(a)*r0,hz+Math.sin(a)*r0*.6);c.lineTo(W/2+Math.cos(a)*(r0+50),hz+Math.sin(a)*(r0+50)*.6);c.stroke()}c.globalAlpha=1}
@@ -5114,6 +5127,25 @@ function bgHall(c,W,H,hz,D,t){const V=(x,y)=>({x,y});
   g=c.createLinearGradient(0,hz-H*.16,0,hz+H*.1);g.addColorStop(0,'rgba(224,231,255,0)');g.addColorStop(.6,'rgba(224,231,255,.45)');g.addColorStop(1,'rgba(224,231,255,0)');c.fillStyle=g;c.fillRect(0,hz-H*.16,W,H*.26)}
 /* --- gate: neon arches, lettered badges, answer text on a panel once close; after the pass the picked arch turns green/red and the correct one shows green --- */
 const RUN_LC=[['#5B9BF5','#2979EA'],['#A86BE0','#8B3FD1'],['#F59A3C','#E0700B']];
+function drawDoor(c,z,W,H,d){const a=runProj(-.5,z,W,H),b=runProj(2.5,z,W,H),s=a.s,w=b.x-a.x,h=250*s*(H/560),x0=a.x,y1=a.y,y0=y1-h,cx=x0+w/2,o=d.open,fl=d.fl;if(w<6)return;
+  c.save();c.globalAlpha=Math.min(1,(46-z)/10);
+  // room behind (lit) + shadowed floor strip
+  const rg=c.createLinearGradient(0,y0,0,y1);rg.addColorStop(0,'#FFF4CC');rg.addColorStop(1,'#FFD978');c.fillStyle=rg;c.fillRect(x0,y0,w,h);
+  // two leaves hinged at the outer edges: free edge slides toward the hinge and shortens as it swings open
+  const cs=Math.cos(o*1.35),lw=w/2*cs,fh=h*(1-.1*Math.sin(o*1.35));
+  for(const sd of [-1,1]){const hx=sd<0?x0:x0+w,fx=hx-sd*lw;c.fillStyle='#EAF2F8';c.beginPath();c.moveTo(hx,y0);c.lineTo(fx,y0+(h-fh)/2);c.lineTo(fx,y1-(h-fh)/2);c.lineTo(hx,y1);c.closePath();c.fill();
+    c.fillStyle='rgba(15,40,70,.14)';c.beginPath();c.moveTo(hx,y0);c.lineTo(fx,y0+(h-fh)/2);c.lineTo(fx,y1-(h-fh)/2);c.lineTo(hx,y1);c.closePath();if(o>0)c.fill();
+    const wx=hx-sd*lw*.2,ww=lw*.6,wy=y0+h*.18,wh=h*.34;if(o<.97){c.fillStyle='#FFE9A8';c.fillRect(Math.min(wx,wx-sd*ww),wy,ww,wh)}
+    c.fillStyle='#B8C4D2';const hd=hx-sd*lw*.93;c.fillRect(hd-w*.006,y0+h*.5,w*.012,h*.2)}
+  // frame
+  c.strokeStyle='#3A4A63';c.lineWidth=Math.max(3,w*.05);c.lineJoin='round';c.strokeRect(x0-c.lineWidth/2,y0-c.lineWidth/2,w+c.lineWidth,h+c.lineWidth);
+  // CODE ROOM sign + red beacon
+  const sw=w*.62,sh=Math.max(10,h*.19),sy=y0-c.lineWidth-sh*1.05;c.fillStyle='#fff';c.beginPath();c.roundRect(cx-sw/2-2,sy-2,sw+4,sh+4,sh*.2);c.fill();c.fillStyle='#C81E36';c.beginPath();c.roundRect(cx-sw/2,sy,sw,sh,sh*.18);c.fill();
+  if(sh>=13){c.fillStyle='#fff';c.font=`900 ${Math.round(sh*.62)}px Inter,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('CODE ROOM',cx,sy+sh*.54)}
+  const lr=Math.max(4,sh*.36),ly=sy-lr*1.1;
+  if(RQ.lv<2){const g=c.createRadialGradient(cx,ly,1,cx,ly,lr*3.4);g.addColorStop(0,`rgba(255,60,80,${.25+.6*fl})`);g.addColorStop(1,'rgba(255,60,80,0)');c.fillStyle=g;c.fillRect(cx-lr*3.4,ly-lr*3.4,lr*6.8,lr*6.8)}
+  c.fillStyle=fl>.7?'#FF5468':'#C81E36';c.beginPath();c.arc(cx,ly,lr,0,7);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(cx-lr*.3,ly-lr*.3,lr*.28,0,7);c.fill();
+  c.restore()}
 function drawGate(c,z,W,H,R,t){const g=R.gate,res=g.res;
   for(let l=0;l<3;l++){const p=runProj(l,z,W,H);const w=Math.min(W,H*1.6)*.24*p.s,h=230*p.s*(H/560);let [c1,c2]=RUN_LC[l];const here=R.lane===l;
     let state='';if(res){if(l===g.pick)state=res;else if(l===g.ok)state='key'}
@@ -5494,6 +5526,21 @@ function makeRun3D(THREE,AD){
     const decal=new THREE.Mesh(plane(1.3,1.55),basic({map:tiles.def,transparent:true,opacity:.8,toneMapped:false,depthWrite:false}));decal.rotation.x=-Math.PI/2;decal.position.set(0,.02,2.2);a.add(decal);
     return{a,frame,field,sign,decal,tiles,hex}});
   function paintGate(G,tile,hex){G.sign.material.map=tile;G.decal.material.map=tile;G.sign.material.needsUpdate=G.decal.material.needsUpdate=true;G.frame.color.set(hex);G.frame.emissive.set(hex);G.field.material.color.set(hex)}
+  /* ============================== CODE-ROOM DOOR (running segment): built once, moved/hinged per frame, no per-frame allocation ============================== */
+  const doorG=new THREE.Group();scene.add(doorG);doorG.visible=false;
+  const DW=3.3,DH=3.1;
+  const doorSignTex=ctex(512,128,(x,w,h)=>{x.fillStyle='#fff';rr(x,2,2,508,124,26);x.fill();x.fillStyle='#c81e36';rr(x,10,10,492,108,20);x.fill();x.fillStyle='#fff';x.font='900 72px Inter,Arial Black,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CODE ROOM',256,68)});
+  const dFrame=mat(0x1f2b45,.4,.3),dLeaf=mat(0xb9cfe3,.5,0,{emissive:0x7fb2dc,emissiveIntensity:.12}),dLamp=trk(new THREE.MeshStandardMaterial({color:0xff2a3d,emissive:0xff2a3d,emissiveIntensity:1.2,roughness:.25,fog:false}));
+  const dRoom=new THREE.Mesh(plane(DW*2,DH),basic({color:0xffd25a,fog:false,toneMapped:false}));dRoom.position.set(0,DH/2,-.25);doorG.add(dRoom);
+  [-1,1].forEach(sd=>{M(doorG,rbox(.34,DH+.3,.5,.08),dFrame,sd*(DW+.17),(DH+.3)/2,0,{nc:true})});M(doorG,rbox(DW*2+.7,.34,.5,.08),dFrame,0,DH+.17,0,{nc:true});
+  const dHinge=[-1,1].map(sd=>{const h=G3(doorG,sd*DW,0,0);M(h,rbox(DW,DH,.14,.05),dLeaf,-sd*DW/2,DH/2,0,{nc:true});
+    M(h,box(DW*.6,.9,.02),mat(0xffe9a8,.4,0,{emissive:0xffd978,emissiveIntensity:.8}),-sd*DW/2,DH*.62,.08,{nc:true});M(h,box(.1,.9,.08),chrome,-sd*.3,DH*.45,.1,{nc:true});return h});
+  const dSign=new THREE.Mesh(plane(3.3,.82),basic({map:doorSignTex,toneMapped:false,fog:false}));dSign.position.set(0,DH+.66,.05);doorG.add(dSign);
+  const dBeacon=M(doorG,sph(.24,14),dLamp,0,DH+1.2,.05,{nc:true});
+  const dGlow=new THREE.Mesh(plane(1.7,1.7),basic({map:GLOW,color:0xff2a3d,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false}));dGlow.position.set(0,DH+1.2,.2);doorG.add(dGlow);
+  function updateDoor(R,rm){const d=runDoorState(R,rm);if(!d||d.z<.3){doorG.visible=false;return}
+    doorG.visible=true;doorG.position.z=-d.z*ZU;const a=d.open*1.45;dHinge[0].rotation.y=a;dHinge[1].rotation.y=-a;
+    dLamp.emissiveIntensity=.5+1.1*d.fl;dGlow.visible=lvl<2;dGlow.material.opacity=.25+.5*d.fl;dRoom.material.color.setRGB(1,.82+.1*d.open,.36+.2*d.open)}
   /* ============================== OBSTACLES + ? token ============================== */
   const obsG=new THREE.Group();scene.add(obsG);let pools={};
   const hazTex=ctex(256,64,(x,w,h)=>{x.fillStyle='#ffc247';x.fillRect(0,0,w,h);x.fillStyle='#1c2436';for(let i=-2;i<10;i++){x.beginPath();x.moveTo(i*42,0);x.lineTo(i*42+20,0);x.lineTo(i*42-8,h);x.lineTo(i*42-28,h);x.fill()}});
@@ -5599,7 +5646,7 @@ function makeRun3D(THREE,AD){
       const lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.1));
       if(idle){playerG.rotation.set(0,PLY.kind==='amb'?Math.PI+.1:Math.PI-.2,0)}else playerG.rotation.set(0,-lean*(PLY.kind==='amb'?1:.8),PLY.kind==='amb'?0:-lean*.6);
       pose(R,dt,rm,idle);playerG.visible=!(R.inv>0&&!rm&&Math.floor(t*8)%2===0);
-      updateGate(R);const running=R.phase==='approach'||R.phase==='run'||R.phase==='read'||R.phase==='token';
+      updateGate(R);updateDoor(R,rm);const running=R.phase==='approach'||R.phase==='run'||R.phase==='read'||R.phase==='token';
       strip.visible=running;strip.position.x=(R.lane!=null?R.lane-1:0)*LANEW;
       if(R.gate){gateG.visible=true;const gz=R.gate.z==null?20:R.gate.z;gateG.position.z=-gz*ZU;
         GL.forEach((G,l)=>{const here=R.lane===l&&running;if(!R.gate.res){G.frame.emissiveIntensity=here?.6:.2;G.field.material.opacity=here?.4:.2;G.sign.scale.setScalar(here?1.04:.96);G.sign.position.y=3.8+(here?.06:0)}
