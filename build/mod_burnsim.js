@@ -470,7 +470,7 @@ const BSIM=(()=>{
 <rect x=510 y=240 width=16 height=114 rx=6 fill="#475569"/><rect x=1000 y=270 width=14 height=84 rx=6 fill="#475569"/>
 <rect x=528 y=300 width=476 height=38 rx=12 fill="url(#bsm)"/>
 <ellipse cx=590 cy=292 rx=58 ry=16 fill="#e8eef7"/>
-<circle cx=588 cy=268 r=26 fill="#34435c"/><circle cx=588 cy=268 r=26 fill=none stroke="#7dd3fc" stroke-opacity=".5" stroke-width=2/>
+<circle cx=588 cy=268 r=26 fill="#34435c"/><circle cx=588 cy=268 r=26 fill=none stroke="#7dd3fc" stroke-opacity=".5" stroke-width="2"/>
 <path d="M630 296 Q720 232 820 258 Q930 278 1000 300 L1000 312 L630 312 Z" fill="url(#bsb)"/><path d="M650 290 Q720 246 810 262" fill=none stroke="#fff" stroke-opacity=".28" stroke-width=3 stroke-linecap=round />
 <g stroke="#94a3b8" stroke-width=4 stroke-linecap=round><line x1=640 y1=288 x2=960 y2=288 /><line x1=660 y1=288 x2=660 y2=326 /><line x1=800 y1=288 x2=800 y2=326 /><line x1=950 y1=288 x2=950 y2=326 /></g>
 </svg>`;
