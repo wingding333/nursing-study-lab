@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  evalPoolSource, mapItem, mapNgnCase, buildExam, itemProblems, loadLab, DEFAULT_BUILD,
+  evalPoolSource, mapItem, mockTag, mapNgnCase, buildExam, itemProblems, loadLab, DEFAULT_BUILD,
 } from "../scripts/import-lab-pools.mjs";
 import { publicItem } from "../lib/publicView.js";
 
@@ -21,6 +21,7 @@ const FILES = {
   "pm_all.js": `PM.push({...${JSON.stringify(base("pm50-01", "mc"))},mon:{who:'Mr. V, 61',dx:'Cirrhosis',hr:112,bp:'104/62',spo2:95,rr:22,t:'38.7',alarm:['t']},stem:${JSON.stringify("<p>New rigid abdomen, fever, hypoactive bowel sounds and worsening confusion are present on rounds. Which action should come first?</p>")},o:${JSON.stringify([opt("a", 0), opt("b", 1)])}});`,
   "tr_ch50.js": `TR.push({...${JSON.stringify(base("tr50-01", "num"))},stem:${JSON.stringify("<p>Parkland formula for a seventy kilogram adult with forty percent burns gives which rate during the first eight hours?</p>")},ans:125,tol:1,unit:'mL/hr',steps:'${S}-steps'});`,
   "mk_ch50.js": `MK.push({...${JSON.stringify(base("mk50-01", "cloze"))},stem:${JSON.stringify("<p>Lactulose titration aims for two to three soft stools each day; complete the sentence describing the expected outcome.</p>")},s:'Give {0}',b:[${JSON.stringify([opt("x", 1), opt("y", 0)])}]});`,
+  "mkx_ch50.js": `MKX.push({...${JSON.stringify(base("mkc50-01", "mc"))},mk:'50',stem:${JSON.stringify("<p>Spironolactone was started for ascites last week and the morning potassium result came back elevated; which nursing action is the priority?</p>")},o:${JSON.stringify([opt("a", 1), opt("b", 0)])}});`,
   "ng_ch50a.js": `NGN.push({id:'ng-b1',tp:'b1',title:'Case',who:'Mr. A',ehr:{notes:[['Day 1','Ascites, alert.',0]],hp:'<p>History</p>',orders:['Daily weight']},
     unfold:{1:['Day 2','Now confused.']},check:['${S}-check'],outcome:'${S}-outcome',
     items:[{fmt:'mx',fx:'${S}-fx-n0',stem:${JSON.stringify("<p>Ascites with shallow breathing, tense abdomen and low urine output were charted overnight; mark which findings need follow-up now.</p>")},cols:['Yes','No'],rows:[['r0',0,'${S}-r'],['r1',1,'${S}-r']],st:'${S}-st'},
@@ -48,7 +49,9 @@ test("maps one item per pool type and keeps every key field", async () => {
     assert.equal(check.ok, true, check.problems.join("\n"));
     assert.deepEqual(exam.topics, [{ id: "b1", chapter: "ch50", blueprintFocus: "Cirrhosis care" }]);
     assert.deepEqual(exam.chapters, [{ id: "ch50", title: "Ch 50" }]);
-    for (const k of ["QB", "SW", "PM", "TR", "MK", "XQ"]) assert.equal(exam.pools[k].length, 1, k);
+    for (const k of ["QB", "SW", "PM", "TR", "MK", "MKX", "XQ"]) assert.equal(exam.pools[k].length, 1, k);
+    assert.equal(exam.pools.MKX[0].mock, "ch50");
+    assert.equal(exam.pools.MKX[0].mk, undefined);
     assert.equal(counts.NGN.items, 2);
 
     const [qb] = exam.pools.QB;
@@ -135,5 +138,10 @@ test("real build/ loads without errors", async () => {
   if (!files) return;
   const lab = await loadLab();
   assert.deepEqual(lab.errors, []);
-  for (const k of ["QB", "SW", "PM", "TR", "MK", "NGN", "XQ"]) assert.ok(lab.pools[k].length > 0, k);
+  for (const k of ["QB", "SW", "PM", "TR", "MK", "MKX", "NGN", "XQ"]) assert.ok(lab.pools[k].length > 0, k);
+  // MKX: 4 mock files (ch50, ch51, ch21, all) of 50 items each
+  assert.equal(lab.pools.MKX.length, 200);
+  const tags = {};
+  for (const it of lab.pools.MKX) tags[mockTag(it.mk)] = (tags[mockTag(it.mk)] || 0) + 1;
+  assert.deepEqual(tags, { ch50: 50, ch51: 50, ch21: 50, all: 50 });
 });

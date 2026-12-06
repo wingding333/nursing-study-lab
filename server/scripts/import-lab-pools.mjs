@@ -17,6 +17,8 @@
 //
 // Pools:
 //   QB SW PM TR MK  qb_ / sw_ / pm_ / tr_ / mk_*.js, items already in lab shape
+//   MKX             mkx_*.js original mock pool (served by mock.js). The lab's
+//                   mk:'50'|'51'|'21'|'all' tag is kept as mock:'ch50'|'ch51'|'ch21'|'all'.
 //   NGN             ng_*.js cases; each case step becomes one item `<caseId>-i<k>`
 //                   (same ids as tools/check.js), with the case chart as exhibits
 //   XQ              medication drills only (mod_meds_c*.js -> med-*). The other
@@ -45,18 +47,22 @@ export const SOURCES = [
   { key: "PM", re: /^pm_.*\.js$/ },
   { key: "TR", re: /^tr_.*\.js$/ },
   { key: "MK", re: /^mk_.*\.js$/ },
+  { key: "MKX", re: /^mkx_.*\.js$/ },
   { key: "NGN", re: /^ng_.*\.js$/ },
   { key: "XQ", re: /^mod_meds_c\d+\.js$/, prelude: "meds" },
 ];
 const GUIDE_RE = /^guide_ch\d+\.js$/;
-const POOL_NAMES = ["QB", "SW", "PM", "TR", "MK", "NGN", "XQ", "G", "MEDS"];
+const POOL_NAMES = ["QB", "SW", "PM", "TR", "MK", "MKX", "NGN", "XQ", "G", "MEDS"];
 
 // Fields copied from a lab item. Everything else (UI flags such as hg, mon) is
 // dropped or converted. tp is written as `topic`.
 const ITEM_FIELDS = [
   "id", "fmt", "fx", "stem", "ex", "o", "rows", "cols", "rowHead", "s", "b", "c", "a", "m", "p",
-  "ans", "tol", "unit", "hint", "steps", "st", "src",
+  "ans", "tol", "unit", "hint", "steps", "st", "src", "mock",
 ];
+
+// MKX mock tag: lab mk:'50' -> 'ch50'; 'all' stays 'all'.
+export const mockTag = (mk) => (mk == null ? undefined : /^\d+$/.test(String(mk)) ? `ch${mk}` : String(mk));
 
 // ---------- loading ----------
 
@@ -144,6 +150,7 @@ export function mapItem(raw, extra = {}) {
   const out = {};
   for (const f of ITEM_FIELDS) if (it[f] !== undefined) out[f] = it[f];
   out.topic = it.topic ?? it.tp;
+  if (it.mock === undefined && it.mk !== undefined) out.mock = mockTag(it.mk);
   const ex = [...(Array.isArray(out.ex) ? out.ex : [])];
   const mon = monitorExhibit(it.mon);
   if (mon) ex.unshift(mon);
