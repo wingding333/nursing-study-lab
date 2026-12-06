@@ -346,3 +346,12 @@ html.calm .run-streak{display:none!important}
  .run-power{top:150px}
 }
 .run-side{width:196px}
+/* polish2: mid-width stages (viewport 601-1100) use the compact HUD so cards end above the gate band */
+@media (min-width:601px) and (max-width:1100px){
+ .run-side{width:190px}.st-card{padding:6px 9px 7px}.st-h{font-size:12px;padding-bottom:3px;margin-bottom:4px}
+ .st-ic{width:26px;height:26px;font-size:14px;border-radius:8px}.st-b b{font-size:13px}.st-b small{display:none}.st-pips{margin-top:5px}
+ .run-mon{width:150px;padding:5px 6px}.mn-ecg{height:24px}.mn-v{font-size:10px;margin-top:3px}.mn-v b{font-size:13px}.mn-alert{font-size:9.5px;padding:1px}
+ .run-power{top:auto;left:8px;bottom:calc(var(--dock,128px) + 8px);flex-direction:row;flex-wrap:wrap}
+ .run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}
+}
+@media (max-width:600px){.run-power{top:auto;bottom:calc(var(--dock,152px) + 6px);left:8px;flex-direction:row;flex-wrap:wrap}.run-power button,.run-power span{min-height:30px;padding:0 8px;font-size:12px}}
