@@ -1,6 +1,6 @@
 const fs=require('fs');const h=fs.readFileSync('dist/index.html','utf8');
 const js=h.split('<script>')[1].split('</script>')[0].replace('boot();','');
-fs.writeFileSync('/tmp/hubjs.js',js+'\nmodule.exports={G,QB:typeof QB!=="undefined"?QB:[],CMP:typeof CMP!=="undefined"?CMP:[],SW:typeof SW!=="undefined"?SW:[],PM:typeof PM!=="undefined"?PM:[],TR:typeof TR!=="undefined"?TR:[],MK:typeof MK!=="undefined"?MK:[],NGN:typeof NGN!=="undefined"?NGN:[],XQ:typeof XQ!=="undefined"?XQ:[]};');
+fs.writeFileSync('/tmp/hubjs.js',js+'\nmodule.exports={G,QB:typeof QB!=="undefined"?QB:[],CMP:typeof CMP!=="undefined"?CMP:[],SW:typeof SW!=="undefined"?SW:[],PM:typeof PM!=="undefined"?PM:[],TR:typeof TR!=="undefined"?TR:[],MK:typeof MK!=="undefined"?MK:[],MKX:typeof MKX!=="undefined"?MKX:[],NGN:typeof NGN!=="undefined"?NGN:[],XQ:typeof XQ!=="undefined"?XQ:[]};');
 global.document={addEventListener(){},querySelector:()=>({}),querySelectorAll:()=>[],documentElement:{setAttribute(){},removeAttribute(){}}};
 global.window={addEventListener(){}};global.location={hash:''};global.localStorage={getItem:()=>null,setItem(){}};
 let G;try{G=require('/tmp/hubjs.js').G}catch(e){console.log('ERR',e.message,e.stack.split('\n').slice(0,3).join('\n'));process.exit(1)}
@@ -34,11 +34,11 @@ function val(pool,name){const ids=new Set();for(const q of pool){if(ids.has(q.id
  if(q.fmt==='mc'){const L=q.o.map(o=>o[0].length),c=q.o.find(o=>o[1])[0].length,mx=Math.max(...q.o.filter(o=>!o[1]).map(o=>o[0].length));if(c>1.25*mx&&c>40)console.log(name,'LONGEST-GIVEAWAY',q.id,c,mx)}
  if(q.fmt==='sata'&&q.o.filter(o=>o[1]).length<2)console.log(name,'sata few',q.id)}
  console.log(name,pool.length)}
-val(M.SW,'SW');val(M.PM,'PM');val(M.TR,'TR');val(M.MK,'MK');const NGI=[];M.NGN.forEach(c=>c.items.forEach((q,k)=>NGI.push(Object.assign({id:c.id+'-i'+k,tp:c.tp},q))));val(NGI,'NGN-items');val(M.XQ,'XQ');console.log('NGN cases',M.NGN.length,M.NGN.filter(c=>c.items.length!==6).map(c=>c.id));
-const allIds=[...QBx,...M.SW,...M.PM,...M.TR,...M.MK].map(q=>q.id);const dup=allIds.filter((x,i)=>allIds.indexOf(x)!==i);console.log('cross-pool dup ids',dup.length);
+val(M.SW,'SW');val(M.PM,'PM');val(M.TR,'TR');val(M.MK,'MK');val(M.MKX,'MKX');const NGI=[];M.NGN.forEach(c=>c.items.forEach((q,k)=>NGI.push(Object.assign({id:c.id+'-i'+k,tp:c.tp},q))));val(NGI,'NGN-items');val(M.XQ,'XQ');console.log('NGN cases',M.NGN.length,M.NGN.filter(c=>c.items.length!==6).map(c=>c.id));
+const allIds=[...QBx,...M.SW,...M.PM,...M.TR,...M.MK,...M.MKX].map(q=>q.id);const dup=allIds.filter((x,i)=>allIds.indexOf(x)!==i);console.log('cross-pool dup ids',dup.length);
 // near-duplicate stems: word-set Jaccard > .55 across pools
 const norm=s=>new Set(s.replace(/<[^>]+>/g,' ').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3));
-const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem)]);
+const all=[...QBx.map(q=>['QB',q]),...M.SW.map(q=>['SW',q]),...M.PM.map(q=>['PM',q]),...M.TR.map(q=>['TR',q]),...M.MK.map(q=>['MK',q]),...M.MKX.map(q=>['MKX'+q.mk,q]),...NGI.map(q=>['NG',q]),...M.XQ.map(q=>['XQ',q])].map(([p,q])=>[p,q.id,norm(q.stem)]);
 let near=0;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){if(all[i][0]===all[j][0])continue;const a=all[i][2],b=all[j][2];let inter=0;a.forEach(w=>{if(b.has(w))inter++});const jac=inter/(a.size+b.size-inter);if(jac>0.42){near++;console.log('NEAR',all[i][1],all[j][1],jac.toFixed(2))}}
 console.log('near-dup pairs',near);
 // lint: unquoted numeric SVG attr directly before "/>" parses as e.g. "3/" (invalid) — 12/3

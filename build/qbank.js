@@ -1,5 +1,5 @@
 /* Quiz bank view. Pool: QB (array of items). */
-const QB=[],TR=[],MK=[],XQ=[];
+const QB=[],TR=[],MK=[],MKX=[],XQ=[];
 let QBS=null; // session {list:[ids], i, score, max, mode, tp}
 function qbPool(mode,tp){let p=QB.filter(q=>{const t=TOPIC(q.tp);return t&&inFilter(t)&&(!tp||q.tp===tp)});
   if(mode==='missed')p=p.filter(q=>QRES[q.id]&&QRES[q.id][0]<QRES[q.id][1]);
