@@ -507,3 +507,12 @@ html.calm .run-mn-ecg path,html.calm .mn-ecg path{filter:none}
 .run-chb i{background:linear-gradient(90deg,#3476f1,#74dafb)}
 .ro-opt.sel{border-color:#3476f1;box-shadow:inset 4px 0 0 #3476f1,0 0 14px rgba(94,176,255,.3);background:linear-gradient(90deg,rgba(94,176,255,.2),rgba(116,218,251,.05))}
 .run-seg .rs-bar i{background:linear-gradient(90deg,#74dafb,#5eb0ff 60%,#3476f1)}
+
+/* Ask the charge nurse: big, easy button on the gate card; meter chip in the power stack */
+.run-cnbtn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:56px;margin:4px 0 8px;padding:8px 14px;border-radius:14px;border:2px solid #6366F1;background:linear-gradient(135deg,#6366F1,#4F46E5);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.35);animation:runCnPulse 1.8s ease-in-out infinite}
+.run-cnbtn small{font-size:12px;font-weight:600;opacity:.9}
+.run-cnbtn:focus-visible{outline:3px solid #FFC247;outline-offset:2px}
+@keyframes runCnPulse{0%,100%{box-shadow:0 6px 18px rgba(79,70,229,.35)}50%{box-shadow:0 6px 26px rgba(99,102,241,.7)}}
+@media (prefers-reduced-motion:reduce){.run-cnbtn{animation:none}}
+.run-seg .rs-cn{color:#A5B4FC}
+@media (max-width:600px){.run-cnbtn{min-height:48px;font-size:16px;margin:2px 0 6px}}
