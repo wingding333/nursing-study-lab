@@ -722,6 +722,19 @@ function run3dAddons(){
   const all=Promise.all([P('postprocessing/EffectComposer.js'),P('postprocessing/RenderPass.js'),P('postprocessing/UnrealBloomPass.js'),P('postprocessing/OutputPass.js'),P('environments/RoomEnvironment.js')])
     .then(([a,b,c,d,e])=>({EffectComposer:a.EffectComposer,RenderPass:b.RenderPass,UnrealBloomPass:c.UnrealBloomPass,OutputPass:d.OutputPass,RoomEnvironment:e.RoomEnvironment})).catch(()=>null);
   return Promise.race([all,to])}
+/* Real rigged nurse (./nurse.glb: Sketchfab "Nurse Woman1" + Mixamo run/jump/slide baked in as clips run/jump/slide; see plans/adr-nurse-model.md).
+   Optional: preloaded while the menu is up; any failure (file://, 404, parse error, timeout, <3 clips) resolves null and the procedural runner stays. */
+let NURSE_P=null;
+function runNurseLoad(){
+  if(NURSE_P)return NURSE_P;
+  NURSE_P=Promise.race([(async()=>{
+    if(location.protocol==='file:')return null;
+    const P=f=>import(RUN3D_ADD+f);const [G,S]=await Promise.all([P('loaders/GLTFLoader.js'),P('utils/SkeletonUtils.js')]);
+    const r=await fetch('./nurse.glb');if(!r.ok)return null;const buf=await r.arrayBuffer();
+    const gltf=await new Promise((ok,no)=>new G.GLTFLoader().parse(buf,'',ok,no));
+    const names=gltf.animations.map(a=>a.name);if(!['run','jump','slide'].every(n=>names.includes(n)))return null;
+    return{gltf,clone:S.clone}})(),new Promise(r=>setTimeout(()=>r(null),20000))]).catch(()=>null);
+  return NURSE_P}
 function runEnsure3D(){
   const st=$('#runstage');if(!st)return;
   if(RUN3D&&RUN3D.ready){RUN3D.attach();runSize();runMenuArt();return}
@@ -1021,7 +1034,7 @@ function makeRun3D(THREE,AD){
     bake(src,deco,false);
     return {g,deco,period:PER,floor:FLOOR.city,rough:.75,bg:0xd9c3ba,fog:[34,125],hemi:[0xcfe2ff,0x5c5048,.65],sun:[0xffcc8a,2.2],back:[0xff9c5a,1.0],exp:.95,env:.35,dash:0xffffff,dashOp:.9}}
   /* ============================== HEROES (back of the hero faces the chase camera, face toward -z) ============================== */
-  const playerG=new THREE.Group();scene.add(playerG);let PLY=null,PLY_KEY=null;
+  const playerG=new THREE.Group();scene.add(playerG);let PLY=null,PLY_KEY=null;let NURSE=null;runNurseLoad().then(n=>{if(!n)return;NURSE=n;try{if(PLY&&PLY.kind==='nurse'&&worldKey==='hall')buildHero(worldKey,runSkin(),runAccessory())}catch(e){NURSE=null;PLY_KEY=null;console.warn('nurse model failed, procedural runner kept',e);try{buildHero(worldKey,runSkin(),runAccessory())}catch(e2){}}});
   const hx=h=>parseInt(h.slice(1),16);
   function eyes(g,x,y,z,r,iris){[-1,1].forEach(k=>{const e=G3(g,k*x,y,z);e.userData.eye=1;M(e,sph(r,18),toy(0xffffff,.25,0xffffff,0),0,0,0,{s:[.9,1.15,.5],nc:true});
     M(e,sph(r*.6,14),toy(iris,.2,0xffffff,0),-k*r*.08,-r*.05,-r*.34,{s:[1,1.1,.45],nc:true});M(e,sph(r*.33,10),basic({color:0x10121c}),-k*r*.08,-r*.05,-r*.55,{s:[1,1.1,.4],nc:true});M(e,sph(r*.15,8),basic({color:0xffffff}),r*.14,r*.22,-r*.68,{nc:true})})}
@@ -1141,7 +1154,48 @@ function makeRun3D(THREE,AD){
     const wheels=[];[-1,1].forEach(s=>[-.9,.74].forEach(z=>{const w=G3(body,s*.77,.37,z);const spin=G3(w);M(spin,cyl(.37,.37,.27,26),tyre,0,0,0,{r:[0,0,Math.PI/2],line:true});M(spin,cyl(.21,.21,.29,20),chrome,0,0,0,{r:[0,0,Math.PI/2]});
       for(let i=0;i<3;i++)M(spin,box(.3,.06,.36),dark,0,0,0,{r:[i*Math.PI/3,0,0],s:[1,1,.94]});M(spin,cyl(.07,.07,.32,12),gold,0,0,0,{r:[0,0,Math.PI/2]});M(chassis,tor(.43,.055,Math.PI,24),dark,s*.8,.37,z,{r:[0,Math.PI/2,0]});wheels.push({w,spin,front:z<0})}));
     return {kind:'amb',body,chassis,wheels,lr,lb,shadow}}
-  function buildHero(th,skin,acc){const key=th+'|'+skin.id+'|'+acc.id+'|'+Object.values(runLook()).join()+'|'+(lvl<2);if(PLY_KEY===key)return;PLY_KEY=key;playerG.clear();PLY=th==='city'?buildAmbulance():th==='body'?buildRBC():buildNurse(skin,acc);PLY.squash=0;PLY.wasAir=false;playerG.scale.setScalar(PLY.kind==='nurse'?1.2:1)}
+  /* ---- real rigged nurse (NURSE set once ./nurse.glb has loaded; used at quality levels 0-2). Faces -z, feet on y=0, ~NH units tall. ---- */
+  const NH=2.65,NSC=NH/1.745;                      /* glb bind pose: feet y=-1.606, top of head y=.138 (1.745 tall) */
+  const NURSE_REF=0xf2c09a;                        /* RUN_TONES light = the texture's own skin colour (tint 1.0); darker tones multiply */
+  const nurseUse=()=>!!NURSE&&lvl<=2;
+  function buildModelNurse(skin,acc){
+    const {shadow,body}=rig(playerG);const look=runLook(),tone=C(RUN_TONES.find(x=>x[0]===look.tone)[1]),ref=C(NURSE_REF);
+    const wrap=G3(body);wrap.rotation.y=Math.PI;wrap.scale.setScalar(NSC);
+    const model=NURSE.clone(NURSE.gltf.scene);model.position.y=1.606;wrap.add(model);
+    const mats={},seen=new Map(),rim=C(0xbfe0ff);
+    model.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;
+      let m=seen.get(o.material);if(!m){m=o.material.clone();m.envMapIntensity=.45;
+        m.onBeforeCompile=sh=>{sh.uniforms.rimC={value:rim};sh.uniforms.rimK={value:.3};sh.fragmentShader='uniform vec3 rimC;uniform float rimK;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight+=rimC*rimK*pow(1.0-saturate(dot(geometryNormal,geometryViewDir)),3.0);\n#include <opaque_fragment>')};
+        m.customProgramCacheKey=()=>'toyrim';m.emissive.setRGB(0,0,0);seen.set(o.material,m);mats[m.name]=m}o.material=m});
+    if(mats.Top)mats.Top.color.set(hx(skin.top));if(mats.Hat)mats.Hat.color.set(hx(skin.top));if(mats.Bottom)mats.Bottom.color.set(hx(skin.dark));
+    if(mats.Body)mats.Body.color.setRGB(Math.min(1,tone.r/ref.r),Math.min(1,tone.g/ref.g),Math.min(1,tone.b/ref.b));
+    if(mats.Hair)mats.Hair.color.set(hx(skin.hair)).lerp(C(0xffffff),.45);
+    /* accessories: built in bind-pose model space, then re-parented to a bone with attach() so they follow the animation */
+    model.updateMatrixWorld(true);const head=model.getObjectByName('Head_05'),chest=model.getObjectByName('Spine2_03'),dk=toy(0x232b3d,.35,0xffffff,.1);
+    const add=(bone,o,x,y,z,rx,ry,rz)=>{o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=true;model.add(o);model.updateMatrixWorld(true);bone.attach(o)};
+    if(acc.id==='stetho'&&chest){add(chest,new THREE.Mesh(new THREE.TorusGeometry(.062,.008,8,26),dk),0,-.15,-.105,Math.PI/2-.35);add(chest,new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.012,16),chrome),.05,-.31,.075,Math.PI/2)}
+    else if(acc.id==='glasses'&&head){[-1,1].forEach(k=>add(head,new THREE.Mesh(new THREE.TorusGeometry(.024,.0028,8,22),dk),k*.031,.007,.052));add(head,new THREE.Mesh(new THREE.BoxGeometry(.02,.003,.003),dk),0,.012,.052)}
+    else if(acc.id==='badge'&&chest){add(chest,new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.006,18),mat(0xffc247,.25,.8)),.1,-.2,.083,Math.PI/2)}
+    const mixer=new THREE.AnimationMixer(model),act={};for(const n of['run','jump','slide']){const a=mixer.clipAction(NURSE.gltf.animations.find(c=>c.name===n));a.timeScale=0;a.clampWhenFinished=true;a.setLoop(n==='run'?THREE.LoopRepeat:THREE.LoopOnce,Infinity);a.play();a.setEffectiveWeight(n==='run'?1:0);act[n]=a}
+    const dur={run:act.run.getClip().duration,jump:act.jump.getClip().duration,slide:act.slide.getClip().duration};
+    return {kind:'nurse',model:true,hi:false,hit:0,flash:0,cur:'run',mixer,act,dur,mats,wrap,body,shadow,ls:0,hipY:1.03}}
+  /* clips are scrubbed from game state (run phase from R.step, jump from vertical velocity, slide from its countdown) so animation always matches the game; mixer weights give the crossfades */
+  const N_IDLE=.2;                                  /* menu / reduced-motion: frozen run frame (fraction of the cycle) */
+  function poseModel(R,dt,rm,idle,air,slide){
+    const P=PLY,A=P.act,D=P.dur,want=(idle||rm)?'idle':air?'jump':slide?'slide':'run';
+    if(want!==P.cur){const na=want==='idle'?A.run:A[want],oa=P.cur==='idle'?A.run:A[P.cur];P.cur=want;
+      if(want==='idle'||dt<=0){for(const k in A)A[k].setEffectiveWeight(A[k]===na?1:0)}
+      else{na.reset();na.setEffectiveWeight(1);na.timeScale=0;na.crossFadeFrom(oa,.12,false)}}
+    if(want==='idle')A.run.time=D.run*N_IDLE;
+    else if(want==='run')A.run.time=D.run*((((R.step||0)*1.3/6.2832)%1+1)%1);
+    else if(want==='jump')A.jump.time=D.jump*(.06+.9*Math.max(0,Math.min(1,(9.5-(R.vy||0))/28/.68)));
+    else A.slide.time=D.slide*(.08+.72*Math.max(0,Math.min(1,(.75-(R.slide||0))/.75)));
+    P.mixer.update(dt>0&&!rm?dt:0);
+    const w=P.wrap,hitF=(!rm&&!idle&&R.inv>1)?Math.min(1,(R.inv-1)/.3):0,sq=P.squash*P.squash*.2,t=R.t||0;
+    w.rotation.x=-.32*hitF;w.rotation.z=hitF>0?Math.sin(t*50)*.09*hitF:0;w.position.y=-.05*hitF;
+    w.scale.set(NSC*(1+sq*.5),NSC*(1-sq),NSC*(1+sq*.5));
+    if(hitF!==P.flash){P.flash=hitF;for(const k in P.mats)P.mats[k].emissive.setRGB(hitF*.75,hitF*.06,hitF*.1)}}
+  function buildHero(th,skin,acc){const key=th+'|'+skin.id+'|'+acc.id+'|'+Object.values(runLook()).join()+'|'+(th==='hall'&&nurseUse()?'m':lvl<2);if(PLY_KEY===key)return;PLY_KEY=key;playerG.clear();PLY=th==='city'?buildAmbulance():th==='body'?buildRBC():nurseUse()?buildModelNurse(skin,acc):buildNurse(skin,acc);PLY.squash=0;PLY.wasAir=false;playerG.scale.setScalar(PLY.kind==='nurse'?(PLY.model?1:1.2):1)}
   /* ============================== GATES: one big lettered archway per lane ============================== */
   function signTex(sym,hex){return ctex(256,208,(x,w,h)=>{x.fillStyle='#fff';rr(x,2,2,252,204,44);x.fill();x.fillStyle=hex;rr(x,14,14,228,180,34);x.fill();x.fillStyle='rgba(255,255,255,.16)';rr(x,22,20,212,64,28);x.fill();
     x.strokeStyle='#fff';x.fillStyle='#fff';x.lineCap=x.lineJoin='round';
@@ -1233,7 +1287,7 @@ function makeRun3D(THREE,AD){
   function setLevel(n){n=Math.max(0,Math.min(RQ_MAX,n|0));if(n===lvl)return;lvl=n;lowPower=n>=3;
     const shadows=n<2,res=n===0?1024:512;if(sun.shadow.mapSize.x!==res){sun.shadow.mapSize.set(res,res);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
     if(sun.castShadow!==shadows){sun.castShadow=shadows;renderer.shadowMap.enabled=shadows}
-    OUTLINE.visible=n<3;applyLv();setSize(Wd,Hd);if(PLY&&PLY.kind==='nurse'&&(n<2)!==PLY.hi)buildHero(worldKey,runSkin(),runAccessory())}
+    OUTLINE.visible=n<3;applyLv();setSize(Wd,Hd);if(PLY&&PLY.kind==='nurse')buildHero(worldKey,runSkin(),runAccessory())}
   /* ============================== animation ============================== */
   function pose(R,dt,rm,idle){const P=PLY;const air=(R.y||0)>.02,slide=(R.slide||0)>0;const ph=idle?.9:(R.step||0)*1.3,t=rm?0:(R.t||0);
     if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*P.squash*.2;
@@ -1242,6 +1296,7 @@ function makeRun3D(THREE,AD){
       P.chassis.position.y=(rm||idle?0:Math.sin(ph*2.2)*.022)-(slide?.2:0)-P.squash*.1;P.chassis.rotation.set(air?.08:slide?-.02:0,0,roll);P.chassis.scale.set(1,slide?.82:1,1);
       P.wheels.forEach(w=>{w.spin.rotation.x=-(R.dist||0)*ZU/.37;w.w.rotation.y=w.front?-Math.max(-.4,Math.min(.4,(R.vx||0)*.14)):0});
       const f=rm?-1:Math.floor(t*2.4)%2;P.lr.emissiveIntensity=f<0?.8:f?.25:1.7;P.lb.emissiveIntensity=f<0?.8:f?1.7:.25;return}
+    if(P.model){poseModel(R,dt,rm,idle,air,slide);return}
     const s=Math.sin(ph),c=Math.cos(ph),L=P.legs,A=P.arms,rbc=P.kind==='rbc';
     if(P.lids){const blink=!rm&&idle&&(performance.now()%3400)<130;P.lids.forEach(e=>e.scale.y=blink?.12:1)}
     if(!(!idle&&!air&&!slide))P.hips.rotation.set(0,0,0);
@@ -1405,6 +1460,7 @@ function makeRun3D(THREE,AD){
       if(idle)menuCam(t,rm);else{runnerCam(px,jy,rm?0:(runTier(R.streak||0).mult-1)*1.1+fovKick+FS.fov);fxCamera(R,dt,running,px);if(camShake>.001&&!rm){camera.position.x+=(Math.random()-.5)*.2*camShake;camera.position.y+=(Math.random()-.5)*.2*camShake}}
       fxUpdate(R,dt,t,running,idle,px,jy);
       draw(party)},
+    heroInfo(){const b=new THREE.Box3().setFromObject(playerG),z=b.getSize(new THREE.Vector3());return{model:!!(PLY&&PLY.model),kind:PLY&&PLY.kind,lvl,min:b.min.toArray(),h:z.y,w:z.x,d:z.z}},
     dispose(){try{for(const o of DISPOSE)o.dispose&&o.dispose();if(composer&&composer.dispose)composer.dispose();renderer.dispose();cv.remove()}catch(e){}}
   };
   return api;
