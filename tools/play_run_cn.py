@@ -42,6 +42,17 @@ async def main():
                 gain = await pg.evaluate("RUN.score") - s0
                 print(tag, 'points for charge-nurse-assisted correct', gain)
                 check(gain >= 100, f'{tag}: assisted correct scored {gain}, expected full 100')
+                # X key path: grant a call, advance to next gate, press X
+                await pg.evaluate("runSegStart();runSegSkip()"); await pg.wait_for_function("RUN.phase==='read'", timeout=8000)
+                await pg.evaluate("RUN.cn=1;RUN.gate.out=null")
+                await pg.keyboard.press('x')
+                r = await pg.evaluate("({out:RUN.gate.out,cn:RUN.cn,lane:RUN.lane,N:RUN.cnN})")
+                print(tag, 'X key', r)
+                check(r['out'] is not None and r['cn'] == 0 and r['N'] == 2, f'{tag}: X key did not use the call {r}')
+                await pg.evaluate("runEnd()"); await pg.wait_for_timeout(400)
+                st = await pg.evaluate("[...document.querySelectorAll('.run-stats div')].map(d=>d.textContent)")
+                print(tag, 'end stats', st)
+                check(any('Charge nurse calls' in t and t.startswith('2') for t in st), f'{tag}: end-screen charge-nurse stat missing {st}')
             check(not errs, f'{tag}: page errors {errs[:3]}')
             await pg.close()
         await b.close()

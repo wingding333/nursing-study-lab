@@ -153,7 +153,7 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    ${runLookUI()}
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
-   <p class=small><b>Ask the charge nurse.</b> 🪙 Every ${RUN_CN_COST} coins earns one charge-nurse call (hold 1): a big button on the next question rules out one wrong answer, and a correct answer still scores full points.</p>
+   <p class=small><b>Ask the charge nurse.</b> 🪙 Every ${RUN_CN_COST} coins earns one charge-nurse call (hold 1): a big button on the next question (or press X) rules out one wrong answer, and a correct answer still scores full points.</p>
    <p class=small><b>Power-ups.</b> 💡 Hint Beacon (hold 2): press H to rule out one wrong answer; a hinted correct answer scores half. 🛡️ Extra Shield (hold 1): your next wrong gate or boss answer keeps its heart.</p></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
@@ -312,7 +312,7 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
   const rd=$('#runread');rd.hidden=false;R.hudNeed=1;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
   rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">${runChLab(it[3])}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
    <div class=run-ropts>${opts.map((o,i)=>`<button class="ro-opt l${i}${i===R.lane?' sel':''}" onclick="runPickLane(${i})" aria-label="Lane ${'ABC'[i]}: ${esc(o)}"><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>
-   ${R.cn?`<button class="btn run-cnbtn" onclick="runUseCN()">🩺 Ask the charge nurse <small>rules out one wrong answer · full points</small></button>`:''}<div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button>${R.hints?`<button class="btn run-hintbtn" onclick="runUseHint()">💡 Use hint (${R.hints})</button>`:''}<small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
+   ${R.cn?`<button class="btn run-cnbtn" onclick="runUseCN()">🩺 Ask the charge nurse <small>rules out one wrong answer · full points · key X</small></button>`:''}<div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button>${R.hints?`<button class="btn run-hintbtn" onclick="runUseHint()">💡 Use hint (${R.hints})</button>`:''}<small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
   const b=rd.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+d));document.querySelectorAll('.ro-opt').forEach((b,k)=>b.classList.toggle('sel',k===R.lane));const g=$('#rgolane');if(g)g.textContent='ABC'[R.lane];
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
@@ -350,7 +350,7 @@ document.addEventListener('keydown',e=>{const R=RUN;if(!$('#runcv')||!R||R.over)
   const key=e.key,lk=key.length===1?key.toLowerCase():key;
   if(lk==='p'||key==='Escape'){if(R.phase!=='boss'&&R.phase!=='token'){e.preventDefault();runPause()}return}
   if(lk==='f'){e.preventDefault();runFull();return}
-  if(R.paused)return;if(lk==='n'&&R.phase==='run'){e.preventDefault();runSegSkip();return}if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}
+  if(R.paused)return;if(lk==='n'&&R.phase==='run'){e.preventDefault();runSegSkip();return}if(lk==='h'){e.preventDefault();runUseHint();const b=document.querySelector('.run-hintbtn');if(b)b.remove();return}if(lk==='x'&&R.cn){e.preventDefault();runUseCN();return}
   const abc={a:0,b:1,c:2,'1':0,'2':1,'3':2}[lk];
   if(R.phase==='read'){if(abc!=null){e.preventDefault();runPickLane(abc)}else if(key==='ArrowLeft'||key==='ArrowRight'||key==='ArrowUp'||key==='ArrowDown'){e.preventDefault();runSel(key==='ArrowLeft'||key==='ArrowUp'?-1:1)}
     else if(key===' '||key==='Enter'){if(tg&&tg.classList&&tg.classList.contains('ro-opt'))return;e.preventDefault();runGo()}return}
@@ -486,7 +486,7 @@ function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#run
   const firstN=R.gN+R.qN+R.tN,firstOK=R.gOK+R.qOK+R.tOK,first=firstN?Math.round(firstOK/firstN*100):0;
   const chRows=Object.keys(R.ch).sort().map(c=>{const [k,n]=R.ch[c],p=Math.round(k/n*100);return `<div class=run-chr><span class="pill c${c}">${runChLab(c)}</span><span class=run-chb><i style="width:${p}%"></i></span><b>${k}/${n}</b></div>`}).join('');
   o.innerHTML=`<div class="run-card wide run-sum" role=dialog aria-label="Run summary"><small class=run-sum-k>${head}</small><h2>${nb?'🏆 New best · ':''}${sc} <small>points</small></h2>
-  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.coinN}</b><small>Coins</small></div><div><b>${R.hOK}/${R.hN}</b><small>Hinted right</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
+  <div class=run-stats><div><b>${first}%</b><small>${R.review?'Review accuracy':'First-try accuracy'}</small></div><div><b>${R.best}</b><small>Best streak</small></div><div><b>${best[R.th]||0}</b><small>High score</small></div><div><b>${R.gOK}/${R.gN}</b><small>Gates</small></div><div><b>${R.coinN}</b><small>Coins</small></div><div><b>${R.hOK}/${R.hN}</b><small>Hinted right</small></div><div><b>${R.cnN||0}</b><small>Charge nurse calls</small></div><div><b>${R.qOK}/${R.qN}</b><small>Boss</small></div><div><b>${R.tOK}/${R.tN}</b><small>Tokens</small></div></div>
   ${chRows?`<h3 class=run-mh>By chapter</h3><div class=run-chs>${chRows}</div>`:''}
   ${nm?`<h3 class=run-mh>Missed (${nm})</h3><ol class=run-miss>${miss}</ol>`:`<p class=run-clean>${firstN?'No misses this run.':'No questions answered yet.'}</p>`}
   <div class=qbtns>${nm?`<button class="btn primary big" onclick="runStart(true)">Retry missed (${nm})</button>`:''}<button class="btn${nm?'':' primary big'}" onclick="runStart()">Play again</button><button class=btn onclick="route()">Menu</button><button class=btn onclick="location.hash='home'">Home</button></div></div>`;
