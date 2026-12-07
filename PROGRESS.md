@@ -1,3 +1,4 @@
+LAST PUBLISHED: 1796684926-c319 (12/7 ROLLBACK to V38 content == repo 51108de sources; V39 glass build (1796684871-b428, commit 06510d5, branch v39-glass) pulled: Lia reported "CANT READ QUESTIONS"/broken)
 LAST PUBLISHED: 1796684871-b428 (V39, 12/7 — repo 06510d5: glass overlay HUD, steel-blue corridor, nurse runner detail, effects, fun segment; merged with V38 charge nurse; Lia said "pub")
 LAST PUBLISHED: 1796600059-98ed (V36, 12/6 — repo f5dc73c: Code Run CODE ROOM door 3D+2D + compact HUD cards at 601-1100px; approved by Lia to publish; further tweaks via questions)
 # NURS 316 Exam 4 lab — build log
