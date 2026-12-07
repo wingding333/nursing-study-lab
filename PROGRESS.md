@@ -1,3 +1,4 @@
+LAST PUBLISHED: 1796684871-b428 (V39, 12/7 — repo 06510d5: glass overlay HUD, steel-blue corridor, nurse runner detail, effects, fun segment; merged with V38 charge nurse; Lia said "pub")
 LAST PUBLISHED: 1796600059-98ed (V36, 12/6 — repo f5dc73c: Code Run CODE ROOM door 3D+2D + compact HUD cards at 601-1100px; approved by Lia to publish; further tweaks via questions)
 # NURS 316 Exam 4 lab — build log
 Artifact: e49dcf53-305d-4a52-96d6-be2d951d6ab8 (https://claude.ai/artifact/VENWoYrcoRZ8koDeLgLXm1)
