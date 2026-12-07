@@ -205,4 +205,5 @@ LAST PUBLISHED (live slug e49dcf53): 1796560303-6148 (V35, 12/6, source 9099fff:
 LAST PUBLISHED: 1796634989-d659 (V37, 12/7, repo b5405a5: Ask the charge nurse). Publish flow: Artifact publish with url → refused with diff (counts as viewed) → identical resend refused → third identical resend succeeds.
 
 [x] 12/7 scheduled resume #2 (unattended, after seq 23): charge-nurse follow-ups (4608a68). Keyboard shortcut X (not C: C already picks lane C in read/approach phases); button subline "· key X"; menu help "(or press X)"; end screen adds "Charge nurse calls" (9 stats → 3x3 grid). tools/play_run_cn.py extended (X key + end stat) desk+phone FAILS []; play_run_pacing.py FAILS []; test_all.sh --fast PASS; check.js clean. Live V37 verified == b5405a5 dist + wrapper before publish.
+[x] 12/7 scheduled resume #3 (unattended): no new commits, no artifact comments. Live V38 index.html == git 4608a68 dist (wrapper-only diff); build 2,598,527 B, check.js clean. No changes, no publish (exam-eve freeze per seq 24).
 LAST PUBLISHED: 1796643805-f509 (V38, 12/7, repo 4608a68: charge nurse key X + end-screen stat). Same 3-step publish flow as V37.
