@@ -1176,6 +1176,101 @@ function makeRun3D(THREE,AD){
   function menuCam(t,rm){const narrow=portrait();camera.fov=narrow?46:40;camera.setViewOffset(Wd,Hd,narrow?0:-Wd*.22,narrow?Hd*.04:0,Wd,Hd);camera.updateProjectionMatrix();
     const city=worldKey==='city';camera.position.set(city?(narrow?4.6:3.6):1.0,city?2.9:2.3,city?(narrow?7.8:5.6):(narrow?7.2:5.4));camera.lookAt(0,city?(narrow?.8:1.0):1.2,0)}
   function draw(party){if(composer&&party&&lvl<2)composer.render();else renderer.render(scene,camera)}
+  /*FX-BEGIN game-feel effects (v37): instanced particle pools, speed streaks, dust/landing rings, auras, gate FX, camera feel, vignette pulse.
+    No per-frame allocation: all pools pre-built; scratch objects reused. Level gates: lvl0-1 full, lvl2 cheap subset, lvl3+ off. Calm/reduced motion: static auras only. */
+  const FXN={glow:150,chip:110,ring:8,streak:30};
+  const _fq=new THREE.Quaternion(),_fz=new THREE.Vector3(0,0,1),_fc=new THREE.Color(),_fs=new THREE.Vector3(),_fp=new THREE.Vector3(),_fm=new THREE.Matrix4(),_fzero=new THREE.Matrix4().makeScale(0,0,0);
+  function fxPart(n,mesh,additive,grav){const im=mesh;im.frustumCulled=false;im.count=0;im.renderOrder=additive?6:5;
+    for(let i=0;i<n;i++){im.setMatrixAt(i,_fzero);im.setColorAt(i,_fc.setRGB(0,0,0))}scene.add(im);
+    const L=new Float32Array(n),ML=new Float32Array(n),X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),VX=new Float32Array(n),VY=new Float32Array(n),VZ=new Float32Array(n),SZ=new Float32Array(n),R=new Float32Array(n),Gc=new Float32Array(n),B=new Float32Array(n),SP=new Float32Array(n),AN=new Float32Array(n);
+    return{im,n,cur:0,alive:0,cap:n,
+      spawn(x,y,z,vx,vy,vz,life,size,col,spin){const i=this.cur%this.cap;this.cur=i+1;L[i]=ML[i]=life;X[i]=x;Y[i]=y;Z[i]=z;VX[i]=vx;VY[i]=vy;VZ[i]=vz;SZ[i]=size;_fc.set(col);R[i]=_fc.r;Gc[i]=_fc.g;B[i]=_fc.b;SP[i]=spin||0;AN[i]=Math.random()*6.28;this.alive=1},
+      update(dt){if(!this.alive){im.count=0;return}let any=0;im.count=this.cap;const cq=camera.quaternion;
+        for(let i=0;i<this.cap;i++){if(L[i]<=0){if(L[i]!==-1){L[i]=-1;im.setMatrixAt(i,_fzero)}continue}
+          L[i]-=dt;if(L[i]<=0){continue}any=1;const a=L[i]/ML[i];VY[i]-=grav*dt;const dr=1-Math.min(1,dt*1.2);VX[i]*=dr;VZ[i]*=dr;X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt;Z[i]+=VZ[i]*dt;if(!additive&&Y[i]<.03){Y[i]=.03;VY[i]*=-.35}
+          AN[i]+=SP[i]*dt;_fq.setFromAxisAngle(_fz,AN[i]);_fq.premultiply(cq);const sc=SZ[i]*(additive?(.4+.6*a):Math.min(1,a*4));_fs.set(sc,sc,sc);_fp.set(X[i],Y[i],Z[i]);_fm.compose(_fp,_fq,_fs);im.setMatrixAt(i,_fm);
+          const k=additive?a:1;im.setColorAt(i,_fc.setRGB(R[i]*k,Gc[i]*k,B[i]*k))}
+        im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;this.alive=any}}}
+  const fxGlow=fxPart(FXN.glow,new THREE.InstancedMesh(plane(1,1),trk(new THREE.MeshBasicMaterial({map:GLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false})),FXN.glow),true,1.5);
+  const fxChip=fxPart(FXN.chip,new THREE.InstancedMesh(plane(1,.55),trk(new THREE.MeshBasicMaterial({side:THREE.DoubleSide,toneMapped:false})),FXN.chip),false,9);
+  /* rings: flat on the floor or vertical (facing the camera); grow + fade */
+  const fxRings=[];for(let i=0;i<FXN.ring;i++){const m=new THREE.Mesh(trk(new THREE.RingGeometry(.82,1,48)),trk(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false})));m.visible=false;m.renderOrder=7;m.userData={t:0,d:1,s:1,v:0};scene.add(m);fxRings.push(m)}
+  let ringCur=0;
+  function fxRing(x,y,z,hex,size,dur,vertical){const m=fxRings[ringCur++%fxRings.length];m.visible=true;m.material.color.set(hex);m.userData.t=0;m.userData.d=dur;m.userData.s=size;m.userData.v=vertical?1:0;m.position.set(x,y,z);m.rotation.set(vertical?0:-Math.PI/2,0,0);m.scale.setScalar(.1);m.material.opacity=.9}
+  /* speed streaks: thin additive slivers flying toward the camera, length and brightness scale with speed */
+  const fxStreakM=trk(new THREE.MeshBasicMaterial({map:stripTex,color:0xcfeaff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide}));
+  const fxStreak=new THREE.InstancedMesh(trk(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2)),fxStreakM,FXN.streak);fxStreak.frustumCulled=false;fxStreak.count=0;fxStreak.renderOrder=4;scene.add(fxStreak);
+  const stX=new Float32Array(FXN.streak),stY=new Float32Array(FXN.streak),stZ=new Float32Array(FXN.streak),stV=new Float32Array(FXN.streak);
+  for(let i=0;i<FXN.streak;i++){stX[i]=(Math.random()*2-1)*(HALF+1.3);stY[i]=.25+Math.random()*3.2;stZ[i]=-Math.random()*45+6;stV[i]=.7+Math.random()*.8}
+  /* auras */
+  const fxShield=new THREE.Mesh(trk(new THREE.SphereGeometry(.95,20,14)),trk(new THREE.MeshBasicMaterial({color:0x58a6ff,transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false})));fxShield.visible=false;fxShield.renderOrder=7;scene.add(fxShield);
+  const fxShieldRing=new THREE.Mesh(trk(new THREE.TorusGeometry(.98,.025,6,40)),trk(new THREE.MeshBasicMaterial({color:0xbfe0ff,transparent:true,opacity:.8,toneMapped:false})));fxShieldRing.visible=false;scene.add(fxShieldRing);
+  const fxTrailGlow=new THREE.Mesh(plane(2.6,2.6),trk(new THREE.MeshBasicMaterial({map:GLOW,color:0xffc247,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false})));fxTrailGlow.visible=false;fxTrailGlow.renderOrder=3;scene.add(fxTrailGlow);
+  /* screen-edge vignette pulse: a camera-facing quad with a transparent-centre radial texture */
+  const vigTex=ctex(128,128,x=>{const g=x.createRadialGradient(64,64,30,64,64,90);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+  const fxVigM=trk(new THREE.MeshBasicMaterial({map:vigTex,color:0xff3355,transparent:true,opacity:0,depthTest:false,depthWrite:false,toneMapped:false}));
+  const fxVig=new THREE.Mesh(plane(1,1),fxVigM);fxVig.renderOrder=99;fxVig.visible=false;fxVig.frustumCulled=false;scene.add(camera);camera.add(fxVig);
+  const FS={fov:0,roll:0,vig:0,vigT:0,lane:-1,inv:0,y:0,lastStep:-1,gate:null,gres:null,gAge:0,magT:0,prevN:0,prevC:new Array(48),stamp:0,fast:0,dprev:0,spd:0,hit:0,trail:0};
+  const fxLv=()=>lvl>=3?0:lvl>=2?2:1;
+  function fxStage(cls,ms){if(runRM())return;const st=stageEl();if(!st)return;st.classList.add(cls);setTimeout(()=>st.classList.remove(cls),ms||450)}
+  function fxPulse(hex,amt){if(runRM())return;FS.vigM=hex;fxVigM.color.set(hex);FS.vig=Math.max(FS.vig,amt)}
+  function fxBurst(x,y,z,hex,n,spd,size,life){const lv=fxLv();if(!lv||runRM())return;n=lv===2?Math.ceil(n*.4):n;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(spd||3)*(.4+Math.random());fxGlow.spawn(x,y,z,Math.cos(a)*s,Math.abs(Math.sin(a))*s+1,(Math.random()-.5)*s,(life||.7)*(.7+Math.random()*.6),size||.3,hex,0)}}
+  function fxConfetti(x,y,z,n){const lv=fxLv();if(!lv||runRM())return;n=lv===2?Math.ceil(n*.35):n;const cols=[0xffc247,0x34d399,0x4fe3d3,0xff7a9a,0x7aa8ff,0xffffff];for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*4.5;fxChip.spawn(x,y,z,Math.cos(a)*s,3+Math.random()*4,Math.sin(a)*s*.7+2,1.4+Math.random()*.8,.13+Math.random()*.1,cols[i%cols.length],(Math.random()-.5)*14)}}
+  function fxCoinPop(x,y,z){const lv=fxLv();if(!lv||runRM())return;const n=lv===2?4:10;for(let i=0;i<n;i++){const a=i/n*6.28+Math.random()*.5,s=1.6+Math.random()*1.6;fxGlow.spawn(x,y,z,Math.cos(a)*s,Math.sin(a)*s*.9+1.4,(Math.random()-.5)*1.2,.5+Math.random()*.25,.26,i%3?0xffd45a:0xfff3b0,0)}if(lv===1)fxRing(x,y,z+.2,0xffd45a,.9,.35,true)}
+  function fxShatter(lane,z){const lv=fxLv();if(!lv||runRM())return;const x=(lane-1)*LANEW,n=lv===2?14:56;const cols=[0x34d399,0x7ff5c8,0xffffff,0xffc247];for(let i=0;i<n;i++){const ox=(Math.random()-.5)*LANEW*.9,oy=.5+Math.random()*3;fxChip.spawn(x+ox,oy,z,ox*2.4+(Math.random()-.5)*2,Math.random()*4+1,3+Math.random()*5,1.1+Math.random()*.6,.16+Math.random()*.14,cols[i%4],(Math.random()-.5)*16)}
+    fxBurst(x,2,z+.3,0xffe9a0,24,4.5,.34,.8);fxRing(x,2,z+.3,0x7ff5c8,3.2,.55,true)}
+  function fxWrong(x,z){if(runRM())return;fxRing(x,.05,0,0xff3a52,5.5,.6,false);fxRing(x,1.2,.6,0xff3a52,3.4,.45,true);fxBurst(x,1,0,0xff4d61,14,5,.3,.6);fxPulse(0xff1f3d,.55);fxStage('fx-bad',500)}
+  function fxCorrect(x,z){if(runRM())return;fxConfetti(x,2.4,Math.min(z,-1),70);fxRing(x,.05,0,0x34d399,4.5,.7,false);fxPulse(0xffc247,.38);fxStage('fx-ok',500)}
+  function fxUpdate(R,dt,t,running,idle,px,jy){
+    const rm=runRM(),lv=fxLv();fxVig.visible=false;
+    const shield=!!R.shield&&!idle,mag=!!(R.seg&&R.seg.mag>0)&&!idle;
+    fxShield.visible=fxShieldRing.visible=shield;
+    if(shield){const p=rm?0:Math.sin(t*5)*.04;fxShield.position.set(px,.95+jy,0);fxShield.scale.setScalar(1+p);fxShield.material.opacity=.16+(rm?0:.07*Math.sin(t*4));fxShieldRing.position.copy(fxShield.position);fxShieldRing.rotation.set(rm?1.2:t*1.3,rm?.4:t*.9,0)}
+    if(lv===0||rm||idle){fxStreakM.opacity=0;fxStreak.count=0;fxTrailGlow.visible=false;for(const m of fxRings)m.visible=false;fxGlow.update(dt);fxChip.update(dt);return}
+    // speed from distance delta (world units per second)
+    const dd=R.dist!=null?R.dist-FS.dprev:0;FS.dprev=R.dist||0;const spd=dt>0&&dd>=0&&dd<5?dd*ZU/dt:FS.spd;FS.spd+=(spd-FS.spd)*Math.min(1,dt*4);const sp=FS.spd;
+    // streaks
+    const ns=lv===1?FXN.streak:10;fxStreak.count=ns;const sk=running?Math.max(0,Math.min(1,(sp-5)/14)):0;fxStreakM.opacity+=(sk*.55-fxStreakM.opacity)*Math.min(1,dt*6);
+    if(fxStreakM.opacity>.01){for(let i=0;i<ns;i++){stZ[i]+=sp*stV[i]*dt*1.6;if(stZ[i]>7){stZ[i]=-38-Math.random()*8;stX[i]=(Math.random()*2-1)*(HALF+1.3);stY[i]=.25+Math.random()*3.2}
+        const len=.8+sp*.32*stV[i];_fp.set(stX[i],stY[i],stZ[i]);_fs.set(.035,1,len);_fq.identity();_fm.compose(_fp,_fq,_fs);fxStreak.setMatrixAt(i,_fm)}fxStreak.instanceMatrix.needsUpdate=true}
+    // footstep dust + landing ring + lane-change puff
+    const grounded=(R.y||0)<=.02&&R.phase!=='idle';
+    if(running&&grounded&&!(R.slide>0)){const fs=Math.floor((R.step||0)*1.3/Math.PI);if(FS.lastStep<0)FS.lastStep=fs;if(fs!==FS.lastStep){FS.lastStep=fs;const side=fs&1?.16:-.16;for(let i=0;i<(lv===1?3:1);i++)fxGlow.spawn(px+side+(Math.random()-.5)*.2,.08,.25,(Math.random()-.5)*.8,.5+Math.random()*.6,1.2+Math.random()*1.2,.45+Math.random()*.2,.34,0xbfc9d6,0)}}
+    else if(!running)FS.lastStep=-1;
+    if(FS.y>.02&&grounded&&running){fxRing(px,.04,0,0xdfe8f5,1.7,.4,false);for(let i=0;i<(lv===1?8:3);i++){const a=Math.random()*6.28;fxGlow.spawn(px+Math.cos(a)*.3,.08,Math.sin(a)*.3,Math.cos(a)*1.8,.4+Math.random()*.5,Math.sin(a)*1.8,.5,.4,0xc9d3e0,0)}}
+    FS.y=R.y||0;
+    // lane change: fov kick, roll, puff
+    if(R.lane!=null&&R.lane!==FS.lane){if(FS.lane>=0&&running){FS.fov=1.8;if(grounded)for(let i=0;i<4;i++)fxGlow.spawn(px,.08,.1,(R.lane>FS.lane?-1:1)*(1+Math.random()),.5,.4,.4,.3,0xbfc9d6,0)}FS.lane=R.lane}
+    // hit: red shockwave
+    if(R.inv>0&&FS.inv<=0&&running){fxRing(px,.05,0,0xff3a52,4.2,.5,false);fxBurst(px,1,0,0xff5468,12,4,.28,.5);fxPulse(0xff1f3d,.5);fxStage('fx-hit',420)}FS.inv=R.inv||0;
+    // coin pickup: coins that vanished while close to the runner
+    FS.stamp++;const cs=R.coins||[];for(let i=0;i<cs.length;i++)cs[i].fxs=FS.stamp;
+    for(let i=0;i<FS.prevN;i++){const c=FS.prevC[i];if(c.fxs!==FS.stamp&&c.z<4.5&&c.z>-1&&running)fxCoinPop((c.lane-1)*LANEW,.85,0)}
+    let n=0;for(let i=0;i<cs.length&&n<48;i++)if(cs[i].z<7)FS.prevC[n++]=cs[i];FS.prevN=n;
+    // magnet pulses
+    if(mag){FS.magT-=dt;if(FS.magT<=0){FS.magT=.38;fxRing(px,.9+jy,0,0xffc247,2.3,.5,false)}}else FS.magT=0;
+    // combo trail glow
+    const tier=runTier(R.streak||0).mult-1,tg=running&&tier>0;fxTrailGlow.visible=tg;
+    if(tg){fxTrailGlow.position.set(px,.9+jy,1.1);fxTrailGlow.quaternion.copy(camera.quaternion);const s=2.2+tier*1.4+Math.sin(t*9)*.15;fxTrailGlow.scale.setScalar(s);fxTrailGlow.material.opacity=Math.min(.5,.2+tier*.12);
+      if(lv===1&&(FS.trail-=dt)<=0){FS.trail=.05;fxGlow.spawn(px+(Math.random()-.5)*.3,.5+Math.random()*.8+jy,.7,0,.2,2.5+sp*.2,.4,.28,0xffc247,0)}}
+    // gates: rise on appear, glow on approach, shatter on correct
+    const g=R.gate;
+    if(g){if(g!==FS.gate){FS.gate=g;FS.gres=null;FS.gAge=0}FS.gAge+=dt;const e=Math.min(1,FS.gAge/.8),rise=1-Math.pow(1-e,3);gateG.position.y=-3.4*(1-rise);
+      const gz=g.z==null?20:g.z,near=Math.max(0,Math.min(1,1-gz/16));
+      if(!g.res){GL.forEach((G,l)=>{const here=R.lane===l&&running;G.frame.emissiveIntensity+=near*(here?1.6:.8)+(rm?0:Math.sin(t*6+l)*.12*near);G.field.material.opacity=Math.min(.7,G.field.material.opacity+near*.22)})}
+      if(g.res&&FS.gres!==g.res){FS.gres=g.res;if(g.res==='ok'){fxShatter(g.pick,gateG.position.z+.2);fxCorrect(px,gateG.position.z)}else fxWrong(px,gateG.position.z)}}
+    else{gateG.position.y=0;FS.gate=null;FS.gres=null}
+    // speed/combo edge tint (very subtle) + pulse decay
+    FS.vig=Math.max(0,FS.vig-dt*1.8);const base=running&&sk>0&&lv===1?sk*.1:0;const vo=Math.max(FS.vig,base);
+    if(vo>.01){if(FS.vig<base)fxVigM.color.set(0x4fe3d3);fxVig.visible=true;fxVigM.opacity=Math.min(.85,vo);const h=2*Math.tan(camera.fov*Math.PI/360)*.3;fxVig.position.set(0,0,-.3);fxVig.scale.set(h*camera.aspect*1.04,h*1.04,1)}
+    // rings
+    for(const m of fxRings){if(!m.visible)continue;const u=m.userData;u.t+=dt;const k=u.t/u.d;if(k>=1){m.visible=false;continue}const e=1-Math.pow(1-k,3);m.scale.setScalar(.1+u.s*e);m.material.opacity=.9*(1-k);if(u.v)m.quaternion.copy(camera.quaternion)}
+    fxGlow.update(dt);fxChip.update(dt)}
+  /* camera feel: called after runnerCam; returns nothing. Disabled in calm/reduced motion. */
+  function fxCamera(R,dt,running,px){if(runRM()||fxLv()===0)return;FS.fov=Math.max(0,FS.fov-dt*7);
+    const target=running?Math.max(-.06,Math.min(.06,-(R.vx||0)*.012)):0;FS.roll+=(target-FS.roll)*Math.min(1,dt*10);if(Math.abs(FS.roll)>1e-4)camera.rotateZ(FS.roll);
+    if(running&&(R.y||0)<=.02&&!(R.slide>0))camera.position.y+=Math.sin((R.step||0)*2.6)*.025}
+  /*FX-END*/
   const previews={};
   const api={ready:false,theme:null,
     attach(){const st=stageEl();if(!st)return;const c2=st.querySelector('#runcv');if(cv.parentNode!==st){if(c2&&c2.nextSibling)st.insertBefore(cv,c2.nextSibling);else st.appendChild(cv)}cv.style.display='block'},
@@ -1183,12 +1278,12 @@ function makeRun3D(THREE,AD){
     setLevel,hide(){cv.style.display='none'},
     info(){const i=renderer.info;return{geo:i.memory.geometries,tex:i.memory.textures,prog:i.programs?i.programs.length:0,calls:i.render.calls,tri:i.render.triangles,lv:lvl,pr:renderer.getPixelRatio()}},
     setTheme(th){this.theme=th;setWorld(th);buildHero(worldKey,runSkin(),runAccessory());camX=0},
-    reset(R){camX=(R.x-1)*LANEW*.6;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;if(this.theme!==R.th)this.setTheme(R.th);buildHero(worldKey,R.skin||runSkin(),R.accessory||runAccessory());applyWard(runWard(R.ward))},
+    reset(R){/*FX*/FS.lane=-1;FS.gate=null;FS.prevN=0;FS.dprev=R.dist||0;FS.lastStep=-1;FS.inv=0;gateG.position.y=0;camX=(R.x-1)*LANEW*.6;lastGate=null;gateRes=null;for(const m of fxPool)m.visible=false;if(this.theme!==R.th)this.setTheme(R.th);buildHero(worldKey,R.skin||runSkin(),R.accessory||runAccessory());applyWard(runWard(R.ward))},
     // still image of a world with its hero, used for the menu's world cards
     preview(th){const pk=th+'|'+runSkin().id+runAccessory().id+Object.values(runLook()).join();if(previews[pk])return previews[pk];const keep=this.theme,w=Wd,h=Hd;setWorld(th);buildHero(worldKey,runSkin(),runAccessory());pose({t:0,step:0,dist:0,y:0},0,true,false);playerG.position.set(0,0,0);playerG.rotation.set(0,Math.PI,0);playerG.visible=true;
       const vis=[gateG.visible,obsG.visible,strip.visible];gateG.visible=obsG.visible=strip.visible=false;renderer.setPixelRatio(1);renderer.setSize(360,220,false);camera.aspect=360/220;camera.clearViewOffset();camera.fov=42;camera.updateProjectionMatrix();camera.position.set(2.1,2.5,5);camera.lookAt(0,1.15,0);
       coinIM.count=0;scrollWorld(th==='hall'?2:5,0,0,true);renderer.render(scene,camera);previews[pk]=cv.toDataURL('image/jpeg',.86);[gateG.visible,obsG.visible,strip.visible]=vis;setSize(w,h);if(keep){this.theme=null;this.setTheme(keep)}return previews[pk]},
-    fx(kind){const rm=runRM();const z=gateG.visible?gateG.position.z+.5:-2;if(kind==='ok'){if(!rm)fovKick=2.5;burst3d(playerG.position.x,2.2,z,0xffc247,18)}
+    fx(kind){const rm=runRM();const z=gateG.visible?gateG.position.z+.5:-2;if(kind==='ok'){if(!rm)fovKick=2.5;burst3d(playerG.position.x,2.2,z,0xffc247,18);/*FX*/if(!gateG.visible)fxConfetti(playerG.position.x,2.2,-1,30)}
       else if(kind==='bad'){if(!rm)camShake=Math.max(camShake,.25);burst3d(playerG.position.x,2,z,0xff4d61,8)}else{if(!rm)camShake=Math.max(camShake,.2);burst3d(playerG.position.x,1,-.8,0xffc247,10)}},
     frame(R){const rm=runRM();const dt=dtNow();const th=R.th||this.theme;if(th!==this.theme)this.setTheme(th);
       const idle=R.phase==='idle';const w=runWard(R.ward);if(w!==curWard)applyWard(w);
@@ -1213,7 +1308,8 @@ function makeRun3D(THREE,AD){
       if(fxActive){let any=false;for(const m of fxPool){if(!m.visible)continue;const v=m.userData.v;m.position.addScaledVector(v,dt);v.y-=9*dt;m.userData.life-=dt*1.5;if(m.userData.life<=0){m.visible=false;continue}any=true;m.material.opacity=m.userData.life;m.quaternion.copy(camera.quaternion)}fxActive=any?1:0}
       if(party){for(const m of amg.children){m.position.y-=dt*(1.5+m.userData.sp);m.position.z+=dt*4;m.rotation.z+=dt*4;if(m.position.y<0){m.position.y=4+Math.random()*2;m.position.z=-Math.random()*30}}}amg.visible=party;
       camX+=(px*.6-camX)*Math.min(1,dt*7);camShake=Math.max(camShake,rm?0:(R.shake||0)*.6);camShake=Math.max(0,camShake-dt*2.2);fovKick=Math.max(0,fovKick-dt*9);
-      if(idle)menuCam(t,rm);else{runnerCam(px,jy,rm?0:(runTier(R.streak||0).mult-1)*1.1+fovKick);if(camShake>.001&&!rm){camera.position.x+=(Math.random()-.5)*.2*camShake;camera.position.y+=(Math.random()-.5)*.2*camShake}}
+      if(idle)menuCam(t,rm);else{runnerCam(px,jy,rm?0:(runTier(R.streak||0).mult-1)*1.1+fovKick+FS.fov);fxCamera(R,dt,running,px);if(camShake>.001&&!rm){camera.position.x+=(Math.random()-.5)*.2*camShake;camera.position.y+=(Math.random()-.5)*.2*camShake}}
+      fxUpdate(R,dt,t,running,idle,px,jy);
       draw(party)},
     dispose(){try{for(const o of DISPOSE)o.dispose&&o.dispose();if(composer&&composer.dispose)composer.dispose();renderer.dispose();cv.remove()}catch(e){}}
   };
