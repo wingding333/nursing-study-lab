@@ -983,7 +983,7 @@ function makeRun3D(THREE,AD){
     M(an,box(.05,.1,.02),accent,0,0,.115);M(an,box(.178,.025,.16),accent,0,-.035,-.02)}
   function rig(root){const shadow=new THREE.Mesh(plane(1.7,1.5),basic({map:SHADOW,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.016;root.add(shadow);const body=G3(root);return{shadow,body}}
   function buildNurse(skin,acc){const {shadow,body}=rig(playerG);const look=runLook(),toneHex=RUN_TONES.find(x=>x[0]===look.tone)[1],wide=look.build==='broad'?1.14:look.build==='slim'?.9:1;
-    const top=toy(hx(skin.top),.7),pants=toy(hx(skin.dark),.72),trim=toy(hx(skin.accent),.5),flesh=toy(toneHex,.6,0xffd2bd,.22),lip=toy(C(toneHex).lerp(C(0xb03a48),.6).getHex(),.5),hair=toy(hx(skin.hair),.42,0xffcf9e,.45),white=toy(0xfafcff,.3),dark=toy(0x232b3d,.35),tie=toy(0xff4d61,.4);
+    const hi=lvl<2,top=toy(hx(skin.top),.7,0xcfe8ff,.55),pants=toy(hx(skin.dark),.72,0xcfe8ff,.5),trim=toy(hx(skin.accent),.5,0xffffff,.45),flesh=toy(toneHex,.6,0xffd2bd,.22),lip=toy(C(toneHex).lerp(C(0xb03a48),.6).getHex(),.5),hair=toy(hx(skin.hair),.42,0xffcf9e,.45),white=toy(0xfafcff,.3),dark=toy(0x232b3d,.35),tie=toy(0xff4d61,.4);
     const hips=G3(body,0,1.03,0);
     M(hips,lathe('pelvis',[[.001,-.2],[.17,-.17],[.245,-.04],[.24,.09],[.22,.14]]),pants,0,0,0,{s:[wide,1,.76*wide],line:true});
     M(hips,tor(.225,.022),white,0,.11,0,{r:[Math.PI/2,0,0],s:[1,.76,1]});
@@ -998,8 +998,8 @@ function makeRun3D(THREE,AD){
     M(hips,rbox(.11,.17,.05,.02,1),dark,.2,.0,.2,{line:true});M(hips,box(.07,.1,.006),glowM(0x7fe3ff,.6),.2,.01,.228,{nc:true});M(hips,tor(.255,.012),dark,0,.1,0,{r:[Math.PI/2,0,0],s:[1,.78,1]});
     M(torso,tor(.2,.01,Math.PI,18),tie,0,.62,.04,{r:[Math.PI/2-.3,0,Math.PI]});M(torso,rbox(.09,.12,.015,.008,1),white,.06,.46,.215,{nc:true});
     M(torso,rbox(.1,.13,.02,.008,1),white,-.13,.34,-.19);M(torso,box(.07,.03,.005),tie,-.13,.37,-.203);
-    M(torso,cyl(.07,.082,.14,16),flesh,0,.73,0);
-    const head=G3(torso,0,1.04,0);
+    M(torso,cyl(.075,.09,.2,16),flesh,0,.76,0);
+    const head=G3(torso,0,.99,0);head.scale.set(.684,.52,.684);   /* realistic proportions ~6.5 heads; body group narrowed (.76) in pose */
     M(head,sph(.31,32),flesh,0,0,0,{s:[.97,1,.95],line:true});M(head,sph(.2,22),flesh,0,-.13,-.07,{s:[1.02,.78,1]});
     [-1,1].forEach(k=>{M(head,sph(.07,12),flesh,k*.3,-.04,.01,{s:[.55,1,.8],line:true});M(head,sph(.016,8),toy(0xffc247,.2),k*.315,-.11,0);
       M(head,tor(.065,.013,Math.PI*.7,12),hair,k*.115,.075,-.29,{r:[0,0,Math.PI*.15-k*.05],nc:true});M(head,sph(.045,10),toy(0xf09085,.8),k*.18,-.1,-.235,{s:[1,.6,.3],nc:true})});
@@ -1022,7 +1022,43 @@ function makeRun3D(THREE,AD){
     if(acc.id==='stetho'){M(torso,tor(.15,.022,Math.PI*2,30),dark,0,.655,.01,{r:[Math.PI/2-.12,0,0],s:[1,.95,1]});M(torso,cyl(.016,.016,.36,8),dark,.11,.46,-.215,{r:[-.1,0,.12]});M(torso,cyl(.06,.06,.035,18),chrome,.135,.27,-.22,{r:[Math.PI/2,0,0]})}
     else if(acc.id==='glasses'){[-1,1].forEach(k=>M(head,tor(.083,.012,Math.PI*2,22),dark,k*.112,-.005,-.32));M(head,box(.06,.012,.012),dark,0,.01,-.325)}
     else if(acc.id==='badge'){M(torso,cyl(.055,.055,.02,20),mat(0xffc247,.25,.8),.15,.46,-.205,{r:[Math.PI/2,0,0]})}
-    const lids=head.children.filter(o=>o.userData.eye);return {kind:'nurse',body,hips,torso,head,bun,arms,legs,shadow,lids,hipY:1.03}}
+    const lids=head.children.filter(o=>o.userData.eye);const ex=hi?nurseExtras({hips,torso,head,arms,legs,skin,wide,hair,toneHex}):null;
+    const jl=[hips,torso,head,bun];arms.forEach(a=>jl.push(a.sh,a.el));legs.forEach(l=>jl.push(l.hp,l.kn,l.an));
+    return {kind:'nurse',hi,badge:ex&&ex.badge,tails:ex&&ex.tails,jl,pv:new Float32Array(jl.length*3),pvOK:false,ls:0,body,hips,torso,head,bun,arms,legs,shadow,lids,hipY:1.03}}
+  /* HI-detail nurse extras (RQ 0-1): back-view reads (yoke, seams, RN patch, tie bow), creases, side stripes, stethoscope, swinging ID badge, hair highlights. Built once. */
+  const SCRUB_PROF=[[.03,.25],[.14,.228],[.3,.245],[.44,.285],[.53,.295],[.62,.255]];
+  function nurseExtras(o){const {hips,torso,head,arms,legs,skin,wide,hair,toneHex}=o;const A=hx(skin.accent),dk=toy(C(hx(skin.top)).multiplyScalar(.6).getHex(),.8,0xffffff,.1),dkp=toy(C(hx(skin.dark)).multiplyScalar(.62).getHex(),.8,0xffffff,.1),ac=toy(A,.45,0xffffff,.45),white=toy(0xfafcff,.35),navy=toy(0x1d2a44,.4,0xcfe8ff,.5),hl=toy(C(hx(skin.hair)).lerp(C(0xffffff),.32).getHex(),.35,0xffe6c4,.6);
+    const sx=1.04*wide,sz=.72*wide;
+    // seams that follow the scrub-top profile: centre back + both side seams
+    for(let i=0;i<SCRUB_PROF.length-1;i++){const a=SCRUB_PROF[i],b=SCRUB_PROF[i+1],dy=b[0]-a[0],dr=b[1]-a[1],ym=(a[0]+b[0])/2,rm=(a[1]+b[1])/2,lz=Math.hypot(dr*sz,dy),lx=Math.hypot(dr*sx,dy);
+      M(torso,box(.014,lz+.01,.008),dk,0,ym,rm*sz+.004,{r:[Math.atan2(dr*sz,dy),0,0],nc:true});
+      [-1,1].forEach(k=>M(torso,box(.008,lx+.01,.014),dk,k*(rm*sx+.003),ym,0,{r:[0,0,-Math.atan2(k*dr*sx,dy)],nc:true}))}
+    M(torso,tor(.292,.013,Math.PI,26),ac,0,.47,0,{r:[Math.PI/2,0,0],s:[sx,sz,1],nc:true});         // back yoke accent
+    M(torso,tor(.262,.008,Math.PI,26),dk,0,.2,0,{r:[Math.PI/2,0,0],s:[sx,sz,1],nc:true});            // fold seam
+    // curved "RN" back patch
+    const rn=ctex(256,128,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.95)';x.font='900 86px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('RN',w/2,h/2+4)});
+    const pg=trk(new THREE.PlaneGeometry(.2,.1,8,1));const pp=pg.attributes.position;for(let i=0;i<pp.count;i++){const x=pp.getX(i);pp.setZ(i,-x*x/(2*.19))}
+    M(torso,pg,basic({map:rn,transparent:true,toneMapped:false}),0,.585,.27*sz+.012,{nc:true,s:[.8,.8,1]});
+    // drawstring bow + tails at the back of the waist
+    const bow=G3(hips,0,.1,.215*wide*.76);[-1,1].forEach(k=>M(bow,sph(.04,10),ac,k*.045,0,0,{s:[1.2,.8,.6],r:[0,0,k*.3],nc:true}));M(bow,sph(.022,8),ac,0,0,.005,{nc:true});
+    const tails=[-1,1].map(k=>{const g=G3(bow,k*.012,-.01,.005);M(g,box(.016,.12,.01),ac,0,-.06,0,{nc:true});return g});
+    // back pockets with accent stitch
+    [-.1,.1].forEach(x=>{M(hips,rbox(.12,.11,.012,.01,1),dkp,x,-.05,-.0+.215*wide*.76,{nc:true});M(hips,box(.12,.012,.014),ac,x,.0,.215*wide*.76+.004,{nc:true})});
+    // fold creases: elbows and knees
+    arms.forEach(a=>{[.035,-.035].forEach(y=>M(a.el,tor(.088-Math.abs(y)*.2,.007),dk,0,y,0,{r:[Math.PI/2,0,0],nc:true}))});
+    legs.forEach((l,i)=>{const k=i?1:-1;[.04,-.02].forEach(y=>M(l.kn,tor(.098,.008),dkp,0,y,0,{r:[Math.PI/2,0,0],nc:true}));
+      M(l.hp,box(.014,.34,.05),ac,k*.126,-.21,0,{nc:true});M(l.kn,box(.014,.3,.05),ac,k*.101,-.22,0,{nc:true})});
+    // stethoscope: neck band, two tubes, chest piece (swings with the torso)
+    M(torso,tor(.12,.014,Math.PI*1.35,22),navy,0,.745,.0,{r:[Math.PI/2-.35,0,Math.PI*.82],nc:true});
+    [-1,1].forEach(k=>{M(torso,limb(.014,.012,.34),navy,k*.12,.57,-.12,{r:[.1,0,k*-.22],nc:true})});
+    M(torso,tor(.07,.012,Math.PI*1.1,14),navy,.08,.35,-.205,{r:[0,0,Math.PI*.1],nc:true});
+    M(torso,cyl(.052,.056,.03,18),chrome,.1,.3,-.215,{r:[Math.PI/2,0,0],nc:true});M(torso,cyl(.03,.03,.034,14),navy,.1,.3,-.222,{r:[Math.PI/2,0,0],nc:true});
+    // ID badge on a clip at the hip (swings)
+    const badge=G3(hips,-.215*wide,.12,.02);M(badge,box(.012,.07,.012),chrome,0,-.02,0,{nc:true});M(badge,rbox(.1,.14,.012,.008,1),white,0,-.12,.004,{line:true});M(badge,box(.1,.04,.014),ac,0,-.07,.006,{nc:true});M(badge,sph(.026,10),toy(toneHex,.6),0,-.13,.01,{s:[1,1,.3],nc:true});M(badge,box(.07,.012,.014),dark3(),0,-.175,.008,{nc:true});
+    // hair highlights + gloss band so the head back is not one flat colour
+    const head_=head;M(head_,sph(.13,16),hl,0,.2,.24,{s:[1.5,.35,.9],r:[.5,0,0],nc:true});M(head_,sph(.1,14),hl,-.12,.14,.27,{s:[1.2,.3,.8],r:[.4,0,.4],nc:true});
+    return {badge,tails}}
+  const dark3=()=>toy(0x3a465c,.6);
   function buildRBC(){const {shadow,body}=rig(playerG);
     const red=toy(0xe0333f,.34,0xff9d9d,.6),deep=toy(0xa81c33,.4),glove=toy(0xfafcff,.3),sole=toy(0xffc247,.4),o2=toy(0x4fc3ff,.15,0xffffff,.8);
     const hips=G3(body,0,.82,0),torso=G3(hips,0,.62,0);
@@ -1059,7 +1095,7 @@ function makeRun3D(THREE,AD){
     const wheels=[];[-1,1].forEach(s=>[-.9,.74].forEach(z=>{const w=G3(body,s*.77,.37,z);const spin=G3(w);M(spin,cyl(.37,.37,.27,26),tyre,0,0,0,{r:[0,0,Math.PI/2],line:true});M(spin,cyl(.21,.21,.29,20),chrome,0,0,0,{r:[0,0,Math.PI/2]});
       for(let i=0;i<3;i++)M(spin,box(.3,.06,.36),dark,0,0,0,{r:[i*Math.PI/3,0,0],s:[1,1,.94]});M(spin,cyl(.07,.07,.32,12),gold,0,0,0,{r:[0,0,Math.PI/2]});M(chassis,tor(.43,.055,Math.PI,24),dark,s*.8,.37,z,{r:[0,Math.PI/2,0]});wheels.push({w,spin,front:z<0})}));
     return {kind:'amb',body,chassis,wheels,lr,lb,shadow}}
-  function buildHero(th,skin,acc){const key=th+'|'+skin.id+'|'+acc.id+'|'+Object.values(runLook()).join();if(PLY_KEY===key)return;PLY_KEY=key;playerG.clear();PLY=th==='city'?buildAmbulance():th==='body'?buildRBC():buildNurse(skin,acc);PLY.squash=0;PLY.wasAir=false}
+  function buildHero(th,skin,acc){const key=th+'|'+skin.id+'|'+acc.id+'|'+Object.values(runLook()).join()+'|'+(lvl<2);if(PLY_KEY===key)return;PLY_KEY=key;playerG.clear();PLY=th==='city'?buildAmbulance():th==='body'?buildRBC():buildNurse(skin,acc);PLY.squash=0;PLY.wasAir=false;playerG.scale.setScalar(PLY.kind==='nurse'?1.2:1)}
   /* ============================== GATES: one big lettered archway per lane ============================== */
   function signTex(sym,hex){return ctex(256,208,(x,w,h)=>{x.fillStyle='#fff';rr(x,2,2,252,204,44);x.fill();x.fillStyle=hex;rr(x,14,14,228,180,34);x.fill();x.fillStyle='rgba(255,255,255,.16)';rr(x,22,20,212,64,28);x.fill();
     x.strokeStyle='#fff';x.fillStyle='#fff';x.lineCap=x.lineJoin='round';
@@ -1144,11 +1180,11 @@ function makeRun3D(THREE,AD){
   function setLevel(n){n=Math.max(0,Math.min(RQ_MAX,n|0));if(n===lvl)return;lvl=n;lowPower=n>=3;
     const shadows=n<2,res=n===0?1024:512;if(sun.shadow.mapSize.x!==res){sun.shadow.mapSize.set(res,res);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
     if(sun.castShadow!==shadows){sun.castShadow=shadows;renderer.shadowMap.enabled=shadows}
-    OUTLINE.visible=n<3;applyLv();setSize(Wd,Hd)}
+    OUTLINE.visible=n<3;applyLv();setSize(Wd,Hd);if(PLY&&PLY.kind==='nurse'&&(n<2)!==PLY.hi)buildHero(worldKey,runSkin(),runAccessory())}
   /* ============================== animation ============================== */
   function pose(R,dt,rm,idle){const P=PLY;const air=(R.y||0)>.02,slide=(R.slide||0)>0;const ph=idle?.9:(R.step||0)*1.3,t=rm?0:(R.t||0);
-    if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*.14;
-    const jy=(R.y||0)*JUMPU;P.shadow.position.y=.016-jy;P.shadow.material.opacity=Math.max(.35,1-jy*.3);
+    if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*P.squash*.2;
+    const jy=(R.y||0)*JUMPU;P.shadow.position.y=.016-jy;P.shadow.material.opacity=Math.max(.35,1-jy*.3);if(P.kind!=='amb'){const sh=(1-Math.min(.35,jy*.12))*(1+P.squash*.18);P.shadow.scale.set(sh,sh,1)}
     if(P.kind==='amb'){const roll=Math.max(-.12,Math.min(.12,(R.vx||0)*.045));
       P.chassis.position.y=(rm||idle?0:Math.sin(ph*2.2)*.022)-(slide?.2:0)-P.squash*.1;P.chassis.rotation.set(air?.08:slide?-.02:0,0,roll);P.chassis.scale.set(1,slide?.82:1,1);
       P.wheels.forEach(w=>{w.spin.rotation.x=-(R.dist||0)*ZU/.37;w.w.rotation.y=w.front?-Math.max(-.4,Math.min(.4,(R.vx||0)*.14)):0});
@@ -1165,7 +1201,12 @@ function makeRun3D(THREE,AD){
     if(P.head&&!rbc)P.head.rotation.set(idle?0:slide?-.55:air?.05:.14,idle?0:rm?0:-s*.08,idle?.07:0);
     if(!rbc)P.bun.rotation.set(rm||idle?0:-.2+Math.sin(ph*2)*.22,0,rm?0:Math.sin(ph)*.14-(R.vx||0)*.05);
     else P.bubbles.forEach((b,i)=>b.scale.setScalar(1+(rm?0:Math.sin(t*3+i*2)*.07)));
-    const bob=air||slide||rm||idle?0:Math.abs(s)*.11-.02;P.body.position.y=bob-(slide?(rbc?.42:.62):0);P.body.scale.set(1+sq*.5,1-sq,1+sq*.5)}
+    const hitF=(!rm&&!idle&&R.inv>1)?Math.min(1,(R.inv-1)/.3):0;
+    if(hitF>0&&!rbc){P.torso.rotation.x-=.4*hitF;P.head.rotation.x-=.3*hitF;P.head.rotation.z+=Math.sin(t*50)*.12*hitF;A.forEach((a,i)=>{a.sh.rotation.z=(i?1:-1)*(.2+1.0*hitF);a.sh.rotation.x*=1-hitF*.7})}
+    if(P.jl){const k=(rm||dt<=0)?1:1-Math.exp(-dt*34),J=P.jl,pv=P.pv;for(let i=0;i<J.length;i++){const r=J[i].rotation,o=i*3;if(P.pvOK){r.x=pv[o]+(r.x-pv[o])*k;r.y=pv[o+1]+(r.y-pv[o+1])*k;r.z=pv[o+2]+(r.z-pv[o+2])*k}pv[o]=r.x;pv[o+1]=r.y;pv[o+2]=r.z}P.pvOK=true}
+    if(P.badge){P.badge.rotation.z=rm||idle?0:Math.sin(ph*1+.8)*.35;P.badge.rotation.x=rm||idle?0:-.15-Math.abs(s)*.2}
+    if(P.tails)P.tails.forEach((g,i)=>{g.rotation.x=rm||idle?0:.3+Math.sin(ph*2+i)*.35});
+    const bob=air||slide||rm||idle?0:Math.abs(s)*.11-.02;P.body.position.y=bob-(slide?(rbc?.42:.62):0)+(hitF>0?-.05*hitF:0);const stretch=air&&!rbc?.05:0;const bw=P.kind==='nurse'?.76:1;P.body.scale.set((1+sq*.5-stretch*.5)*bw,1-sq+stretch,(1+sq*.5-stretch*.5)*bw)}
   const _v=new THREE.Vector3(),_m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3();
   function scrollWorld(wz,t,dt,rm){const fm=floorMat.map;fm.offset.y=wz*fm.repeat.y/FLEN;dashG.position.z=wz%3;
     const deco=world.deco||world.g;deco.position.z=wz%world.period;
@@ -1290,7 +1331,7 @@ function makeRun3D(THREE,AD){
       const party=!!R.party&&!rm&&lvl<2,t=R.t||0,px=((R.x!=null?R.x:1)-1)*LANEW,wz=(idle?0:(R.dist||0))*ZU;
       scrollWorld(wz,t,dt,rm);
       const jy=(R.y||0)*JUMPU;playerG.position.set(px,jy,0);
-      const lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.1));
+      let lean=Math.max(-.3,Math.min(.3,(R.vx||0)*.1));if(PLY.kind==='nurse'&&!rm){PLY.ls+=(lean-PLY.ls)*Math.min(1,dt*9);lean=PLY.ls}
       if(idle){playerG.rotation.set(0,PLY.kind==='amb'?Math.PI+.1:Math.PI-.2,0)}else playerG.rotation.set(0,-lean*(PLY.kind==='amb'?1:.8),PLY.kind==='amb'?0:-lean*.6);
       pose(R,dt,rm,idle);playerG.visible=!(R.inv>0&&!rm&&Math.floor(t*8)%2===0);
       updateGate(R);updateDoor(R,rm);const running=R.phase==='approach'||R.phase==='run'||R.phase==='read'||R.phase==='token';
