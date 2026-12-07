@@ -31,7 +31,11 @@ async def main():
             for i in range(n):
                 r = await pg.evaluate(ANS)
                 if r != 'ok': bad.append((i, r))
-                if not await pg.evaluate(NEXT): bad.append((i, 'nonext'))
+                ok = await pg.evaluate(NEXT)
+                for _ in range(8):
+                    if ok: break
+                    await pg.evaluate("()=>{const h=document.querySelector('#mkq');h.querySelectorAll('.opt.on,.hlx.on,.cell.on').forEach(x=>x.click())}"); await pg.evaluate(ANS); ok = await pg.evaluate(NEXT)
+                if not ok: bad.append((i, 'nonext'))
             await pg.wait_for_timeout(200)
             rev = await pg.evaluate("[document.querySelectorAll('.mk-rev').length, !!document.querySelector('.mk-score'), document.querySelectorAll('.mk-rev .rorat').length, document.querySelectorAll('.mk-rev .pager').length, !!localStorage.getItem('n316e4:mkprog') && localStorage.getItem('n316e4:mkprog')!=='null']")
             if rev[0] != n or rev[2] < n or rev[3] or rev[4]: bad.append(('review', rev))
@@ -39,13 +43,19 @@ async def main():
         # reload mid-exam must resume with saved answers
         await pg.goto(URL); await pg.wait_for_timeout(300); await pg.evaluate("mkStart(true)"); await pg.wait_for_timeout(300)
         for i in range(7):
-            await pg.evaluate(ANS); await pg.evaluate(NEXT)
+            for _ in range(9):
+                await pg.evaluate(ANS)
+                if await pg.evaluate(NEXT): break
+                await pg.evaluate("()=>{document.querySelectorAll('#mkq .opt.on,#mkq .hlx.on,#mkq .cell.on').forEach(x=>x.click())}")
         await pg.reload(); await pg.wait_for_timeout(800)
         card = await pg.evaluate("!!document.querySelector('.mk-resume')"); await pg.evaluate("mkResume()"); await pg.wait_for_timeout(400)
         st = await pg.evaluate("[MKS.i, Object.keys(MKS.res).length, MKS.list.length, document.querySelector('.mk-top')?document.querySelector('.mk-top').innerText:'']")
         print('resume card', card, 'state after reload', st)
         for i in range(st[0], st[2]):
-            await pg.evaluate(ANS); await pg.evaluate(NEXT)
+            for _ in range(9):
+                await pg.evaluate(ANS)
+                if await pg.evaluate(NEXT): break
+                await pg.evaluate("()=>{document.querySelectorAll('#mkq .opt.on,#mkq .hlx.on,#mkq .cell.on').forEach(x=>x.click())}")
         await pg.wait_for_timeout(300)
         print('post-resume review', await pg.evaluate("[document.querySelectorAll('.mk-rev').length, document.querySelectorAll('.mk-rev .rorat').length]"))
         # two-tap end exam
