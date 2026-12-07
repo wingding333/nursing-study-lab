@@ -127,8 +127,15 @@ document.addEventListener('fullscreenchange',()=>{if(!$('#runstage'))return;runS
    Extra Shield (max 1 held): absorbs the next heart that a wrong gate or boss answer would cost. The answer still counts as wrong (streak, stats, review).
    Obstacles never cost hearts, so the shield is not used on them. */
 const RUN_HINT_MAX=2;
+/* Ask the charge nurse (Lia 12/2): coins fill a charge-nurse meter; every RUN_CN_COST coins earns one call (max 1 held).
+   A call rules out ONE wrong answer like a hint, but because it was paid for with coins, a correct answer keeps full points. */
+const RUN_CN_COST=20;
+function runCNGain(R){if(R.review)return;R.cnPts=(R.cnPts||0)+1;if(R.cnPts>=RUN_CN_COST){if(!R.cn){R.cn=1;R.cnPts=0;runToast('🩺 Charge nurse is free · ask on the next question',2000);runAudio.sfx('heart')}else R.cnPts=RUN_CN_COST}}
+function runUseCN(){const R=RUN;if(!R||R.over||R.paused||!R.cn||!R.gate||R.gate.out!=null||(R.phase!=='read'&&R.phase!=='approach'))return;const g=R.gate;
+  const wrong=g.opts.map((_,i)=>i).filter(i=>i!==g.ok);g.out=wrong[Math.floor(Math.random()*wrong.length)];g.cn=1;R.cn=0;R.cnN=(R.cnN||0)+1;runPaintOut();runHud();
+  const b=document.querySelector('.run-cnbtn');if(b)b.remove();const hb=document.querySelector('.run-hintbtn');if(hb)hb.remove();runToast('🩺 Charge nurse: “Not that one.” One wrong answer ruled out',1800)}
 function runUseHint(){const R=RUN;if(!R||R.over||R.paused||!R.hints||!R.gate||R.gate.out!=null||(R.phase!=='read'&&R.phase!=='approach'))return;const g=R.gate;
-  const wrong=g.opts.map((_,i)=>i).filter(i=>i!==g.ok);g.out=wrong[Math.floor(Math.random()*wrong.length)];R.hints--;R.hN++;runPaintOut();runHud();runToast('Hint: one wrong answer ruled out',1400)}
+  const wrong=g.opts.map((_,i)=>i).filter(i=>i!==g.ok);g.out=wrong[Math.floor(Math.random()*wrong.length)];g.cn=0;R.hints--;R.hN++;runPaintOut();runHud();runToast('Hint: one wrong answer ruled out',1400)}
 function runPaintOut(){const R=RUN;if(!R||!R.gate)return;const o=R.gate.out;document.querySelectorAll('.ro-opt').forEach((b,i)=>b.classList.toggle('out',i===o));document.querySelectorAll('#runlanes .rl').forEach((b,i)=>b.classList.toggle('out',i===o))}
 /* returns true when the shield took the hit */
 function runLoseHeart(R){if(R.shield){R.shield=0;runToast('Shield used · no heart lost',1600);return true}R.hearts--;R.heartPulse='loss';return false}
@@ -146,6 +153,7 @@ VIEWS.run=()=>{RUN_BANK=null;const th=store.get('runtheme','hall'),sp=store.get(
    ${runLookUI()}
    <div class=run-toggles><button class="run-toggle${party?' on':''}" id=runparty aria-pressed="${party}" onclick="store.set('runparty',!runParty());route()">Party mode<small>${party?'On · glow and confetti':'Off · calm effects'}</small></button>
     <button class="run-toggle" id=runmute aria-pressed="${mute}" onclick="runAudio.resume();runAudio.toggleMute();route()">${mute?'🔇 Sound off':'🔊 Sound on'}<small>${mute?'Muted':'SFX + music'}</small></button>${runVolUI('runvol')}</div>
+   <p class=small><b>Ask the charge nurse.</b> 🪙 Every ${RUN_CN_COST} coins earns one charge-nurse call (hold 1): a big button on the next question rules out one wrong answer, and a correct answer still scores full points.</p>
    <p class=small><b>Power-ups.</b> 💡 Hint Beacon (hold 2): press H to rule out one wrong answer; a hinted correct answer scores half. 🛡️ Extra Shield (hold 1): your next wrong gate or boss answer keeps its heart.</p></details>${runImpPanel()}</div>
   <div class=run-stage id=runstage><canvas id=runcv aria-hidden=true></canvas>
    <div class=run-flashfx id=runflashfx aria-hidden=true style=display:none></div>
@@ -286,7 +294,7 @@ function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[st
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
   if(RUN&&!RUN.over){RUN.over=true;cancelAnimationFrame(RUN.raf)}cancelAnimationFrame(runDrawIdle._r);
   const party=runParty()&&!runRM(),skin=runSkin(),accessory=runAccessory();
-  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,hints:0,shield:0,hN:0,hOK:0,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
+  RUN={th,T:RUN_THEMES[th],sp,party,skin,accessory,ward:'',lane:1,x:1,vx:0,y:0,vy:0,slide:0,land:0,step:0,hearts:RUN_HEARTS,score:0,scoreShown:0,dist:0,objs:[],t:0,inv:0,hitstop:0,paused:false,over:false,phase:'read',gate:null,streak:0,best:0,tier:1,hints:0,shield:0,hN:0,cn:0,cnPts:0,cnN:0,hOK:0,coins:[],coinN:0,nextCoin:0,gN:0,gOK:0,qN:0,qOK:0,tN:0,tOK:0,ch:{},
     missRF:[],missQ:[],again:[],last:performance.now(),shake:0,nextObs:1e9,review:!!(queue&&queue.length),queue,qTotal:queue?queue.length:0,flashG:0};
   ['#runover','#runpause','#runq','#runflash','#runtoast','#runseg'].forEach(s=>$(s).hidden=true);$('#runover').classList.remove('sum');$('#runpz').hidden=false;$('#runmutebtn').hidden=false;RFX.parts=[];
   runAudio.resume();runAudio.setParty(party);if(!runAudio.muted)runAudio.music(true);runAudio.sfx('start');
@@ -304,7 +312,7 @@ function runNextGate(){const R=RUN;if(!runAlive(R))return;$('#runlanes').hidden=
   const rd=$('#runread');rd.hidden=false;R.hudNeed=1;const lab=R.review?`Review ${R.qDone} of ${R.qTotal}`:`Gate ${R.gN+1}`;
   rd.innerHTML=`<div class=run-rcard role=dialog aria-label="Gate question"><div class=run-rh><span class="pill c${it[3]}">${runChLab(it[3])}</span><small>${lab} · no timer</small></div><h3>${esc(it[0])}</h3>
    <div class=run-ropts>${opts.map((o,i)=>`<button class="ro-opt l${i}${i===R.lane?' sel':''}" onclick="runPickLane(${i})" aria-label="Lane ${'ABC'[i]}: ${esc(o)}"><em>${'ABC'[i]}</em><span>${esc(o)}</span></button>`).join('')}</div>
-   <div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button>${R.hints?`<button class="btn run-hintbtn" onclick="runUseHint()">💡 Use hint (${R.hints})</button>`:''}<small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
+   ${R.cn?`<button class="btn run-cnbtn" onclick="runUseCN()">🩺 Ask the charge nurse <small>rules out one wrong answer · full points</small></button>`:''}<div class=run-rgo><button class="btn primary" onclick="runGo()">Run lane <span id=rgolane>${'ABC'[R.lane]}</span> ▶</button>${R.hints?`<button class="btn run-hintbtn" onclick="runUseHint()">💡 Use hint (${R.hints})</button>`:''}<small>Tap an answer to run into its lane. You can still switch lanes while running.</small></div></div>`;
   const b=rd.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
 function runSel(d){const R=RUN;if(!R)return;R.lane=Math.max(0,Math.min(2,R.lane+d));document.querySelectorAll('.ro-opt').forEach((b,k)=>b.classList.toggle('sel',k===R.lane));const g=$('#rgolane');if(g)g.textContent='ABC'[R.lane];
   const b=document.querySelector('.ro-opt.sel');if(b)b.focus({preventScroll:true})}
@@ -390,7 +398,7 @@ function runHit(){const R=RUN;if(R.inv>0)return;R.inv=1.3;R.shake=runRM()?0:.3;R
   R.score=Math.max(0,R.score-50);runToast('Bumped a cart · −50 points, streak reset');runFx('hit');runFlash('hit');runAudio.sfx('obstacle');runHud()}
 function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane;const ok=g.pick===g.ok;g.res=ok?'ok':'bad';g.t=0;runTally(R,g.it[3],ok);$('#runlanes').hidden=true;
   const cv=$('#runcv'),pc=runProj(g.pick,1.6,cv._w,cv._h),fb=$('#runflash');fb.hidden=false;
-  if(ok){R.gOK++;const prevTier=runTier(R.streak);R.streak++;R.best=Math.max(R.best,R.streak);const tier=runTier(R.streak),mult=tier.mult,pts=(g.out!=null?50:100)*mult;R.score+=pts;if(g.out!=null)R.hOK++;
+  if(ok){R.gOK++;const prevTier=runTier(R.streak);R.streak++;R.best=Math.max(R.best,R.streak);const tier=runTier(R.streak),mult=tier.mult,pts=(g.out!=null&&!g.cn?50:100)*mult;R.score+=pts;if(g.out!=null&&!g.cn)R.hOK++;
     if(!runRM()&&!run3dOn()){burst(pc.x,pc.y-90,'#34D399',26,220);burst(pc.x,pc.y-90,'#FDE047',12,180)}runFx('ok');runFlash('ok');runAudio.sfx('correct');
     if(tier!==prevTier&&tier.mult>1){runToast(`🔥 ${tier.name} · ×${tier.mult}`,1000);runAudio.sfx('combo')}
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
@@ -413,7 +421,7 @@ function runHitCheck(R,pl){for(const o of R.objs){if(o.hit||o.z>1.9||o.z<.5||o.l
    Length: RUN_SPEEDS[speed].seg game seconds (Chill 10, Normal 8, Fast 6). Coins and obstacles stop spawning RUN_SEG_STOP s before the end. */
 function runSegStart(){const R=RUN;if(!R||R.over)return;$('#runstage').classList.add('segrun');R.phase='run';R.seg={t:0,dur:R.sp.seg,c:0,sh:-1,lane:Math.floor(Math.random()*3)};R.nextCoin=R.t+.3;R.nextObs=R.sp.obs&&!R.review?R.t+1.4:1e9;
   $('#runflash').hidden=true;$('#runlanes').hidden=true;const sg=$('#runseg'),L=R.gate&&R.gate.it;
-  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
+  sg.hidden=false;sg.innerHTML=`<div class=rs-top><b>Run!</b><span class=rs-coin aria-hidden=true>🪙 <i id=rsc>0</i></span><span class=rs-cn aria-hidden=true>🩺 <i id=rscn>${R.cn?'ready':`${R.cnPts||0}/${RUN_CN_COST}`}</i></span><span class=rs-next aria-hidden=true>Code room in <i id=rst>${R.seg.dur}</i> s</span><button class="btn rs-skip" onclick="runSegSkip()">Next Step →</button></div>
    <div class=rs-bar aria-hidden=true><i id=rsbar></i><em>🚪 Code room</em></div>
    <div class=rs-recap>${L?`Last answer: <b>${esc(L[1])}</b>`:''}</div>
    <small class=rs-rule>Collect coins (+10 each) · jump low obstacles, slide under high ones (−50 if hit) · hearts are lost only for wrong answers</small>`;
@@ -434,7 +442,7 @@ function runSegStep(R,dt,dz){const S=R.seg;if(!S)return false;S.t+=dt;const rem=
 function runDoorState(R,rm){const S=R&&R.seg;if(!S||R.phase!=='run'||!S.v||S.dz==null||S.dz>46)return null;const rem=Math.max(0,S.dur-S.t);let o=Math.max(0,Math.min(1,(1.1-rem)/.9));o=rm?(rem<.6?1:0):o*o*(3-2*o);
   return {z:S.dz,open:o,rem,fl:rm?1:.55+.45*Math.sin((R.t||0)*9)}}
 /* coin trails: +10 points each, nothing else (no hearts, no streak). Trails stop short of the gate and keep clear of obstacles and ? tokens. */
-function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
+function runCoins(R,g,dz,pl){for(const c of R.coins){c.z-=dz;if(!c.got&&c.z<1.7&&c.z>.4&&c.lane===pl&&R.y<1.4){c.got=true;R.coinN++;R.score+=10;runCNGain(R);{const e=$('#rscn');if(e)e.textContent=R.cn?'ready':`${R.cnPts}/${RUN_CN_COST}`}if(R.seg)R.seg.c++;runAudio.sfx('coin');runHud()}}
   R.coins=R.coins.filter(c=>!c.got&&c.z>.3);
   if(g&&!R.noCoins&&R.t>=R.nextCoin&&g.z>=22){const lane=Math.floor(Math.random()*3),z0=Math.max(9,g.z-22);
     for(let i=0;i<5;i++){const z=z0+i*1.4;if(!R.objs.some(o=>o.lane===lane&&Math.abs(o.z-z)<2.2))R.coins.push({lane,z})}R.nextCoin=R.t+1.4}}
