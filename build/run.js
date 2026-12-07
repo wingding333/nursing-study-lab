@@ -774,6 +774,9 @@ function makeRun3D(THREE,AD){
     hall:ctex(512,512,(x,w,h)=>{x.fillStyle='#b9c6cf';x.fillRect(0,0,w,h);noise(x,w,h,.22,9000);const k=w/(WALLX*2);
       x.fillStyle='#c3d0d9';x.fillRect((WALLX-HALF)*k,0,HALF*2*k,h);noise(x,w,h,.12,5000);
       x.fillStyle='rgba(70,90,110,.28)';for(let y=0;y<h;y+=256)x.fillRect(0,y,w,2);
+      x.fillStyle='rgba(60,80,100,.16)';for(let X=k*.9;X<w;X+=k*1.55)x.fillRect(X,0,1.5,h);for(let y=128;y<h;y+=256)x.fillRect(0,y,w,1);
+      x.fillStyle='rgba(231,195,74,.85)';x.fillRect(k*.42,0,3,h);x.fillRect(w-k*.42-3,0,3,h);x.fillStyle='rgba(60,190,200,.5)';x.fillRect(k*.62,0,2,h);x.fillRect(w-k*.62-2,0,2,h);
+      x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=2;for(let i=0;i<26;i++){const X=rnd()*w,Y=rnd()*h;x.beginPath();x.moveTo(X,Y);x.lineTo(X+(rnd()-.5)*40,Y+rnd()*50);x.stroke()}
       x.fillStyle='#5f7f93';x.fillRect((WALLX-HALF)*k-6,0,6,h);x.fillRect((WALLX+HALF)*k,0,6,h);
       x.save();x.translate(w/2,h/2);x.scale(1.7,1);const q=x.createRadialGradient(0,0,4,0,0,120);q.addColorStop(0,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(-130,-130,260,260);x.restore();
       for(const [a,b] of [[0,52],[w,w-52]]){const e=x.createLinearGradient(a,0,b,0);e.addColorStop(0,'rgba(24,34,60,.5)');e.addColorStop(1,'rgba(24,34,60,0)');x.fillStyle=e;x.fillRect(Math.min(a,b),0,52,h)}},[1,FLEN/9.3]),
@@ -804,9 +807,28 @@ function makeRun3D(THREE,AD){
   const P={wall:mat(0xf3efe6,.85),trim:mat(0x7f93a8,.5,.2),white:mat(0xf7fafc,.45),wood:mat(0xc99a6b,.55),dark:mat(0x2b3648,.55),glass:mat(0xaad8f5,.1,.1,{emissive:0x6fb6e8,emissiveIntensity:.25}),
     blue:mat(0x2979ea,.55),coral:mat(0xff4d61,.5),gold:mat(0xffc247,.45),green:mat(0x3f9d63,.7),pot:mat(0xd9775a,.7),sheet:mat(0xdceeff,.85),lamp:mat(0xffffff,.6,0,{emissive:0xfff4e0,emissiveIntensity:.75}),ceil:mat(0xe4e9ee,.95)};
   let screenM=null,posterM=null;
+  /* richer hall materials: seamed wall-panel texture, sign atlas (4x4 cells of 256x128), glow / halo decals */
+  const WALLT=ctex(512,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#cfd8de');g.addColorStop(.18,'#e8edef');g.addColorStop(.7,'#eef0ee');g.addColorStop(1,'#d9dfe0');x.fillStyle=g;x.fillRect(0,0,w,h);noise(x,w,h,.08,4000);
+    for(let X=0;X<w;X+=128){x.fillStyle='rgba(40,60,80,.3)';x.fillRect(X,0,2,h);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(X+2,0,2,h)}
+    x.fillStyle='rgba(40,60,80,.14)';x.fillRect(0,h*.34,w,3);x.fillStyle='rgba(40,60,80,.12)';x.fillRect(0,h*.07,w,3);
+    const ao=x.createLinearGradient(0,0,0,h*.14);ao.addColorStop(0,'rgba(20,34,56,.35)');ao.addColorStop(1,'rgba(20,34,56,0)');x.fillStyle=ao;x.fillRect(0,0,w,h*.14)},[6,1]);
+  const wallM=trk(new THREE.MeshStandardMaterial({map:WALLT,roughness:.8,envMapIntensity:.3}));
+  const SIGNT=ctex(1024,512,(x,w,h)=>{x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+    const cell=(c,r,bg,fg,txt,sub,fs)=>{const X=c*256,Y=r*128;x.fillStyle=bg;rr(x,X+3,Y+3,250,122,12);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;rr(x,X+8,Y+8,240,112,8);x.stroke();x.fillStyle=fg;x.font=`800 ${fs||44}px system-ui,Arial,sans-serif`;x.fillText(txt,X+128,Y+(sub?50:64));
+      if(sub){x.font='700 21px system-ui,Arial,sans-serif';x.fillText(sub,X+128,Y+94)}};
+    cell(0,0,'#0b7285','#fff','ICU','\u2192 Critical Care');cell(1,0,'#2f6fd6','#fff','X-RAY','\u2190 Imaging');cell(2,0,'#7a3fb0','#fff','LAB','\u2190 Specimens');cell(3,0,'#c52b3d','#fff','CODE RM','\u2192 Rapid Response');
+    [['401'],['402'],['403'],['404'],['405'],['406']].forEach((t,i)=>cell(i%4,1+(i>>2),'#f4f7f9','#27435a',t[0],'',54));
+    cell(2,2,'#1f8a5b','#fff','EXIT','',50);cell(3,2,'#0b7285','#fff','HAND HYGIENE','',24);
+    cell(0,3,'#f5c542','#222','CAUTION','Wet floor',40);cell(1,3,'#2f6fd6','#fff','ELEVATORS','\u2192',27);cell(2,3,'#c52b3d','#fff','CRASH CART','',27);cell(3,3,'#1f8a5b','#fff','O\u2082 SHUTOFF','',27)});
+  const signM=basic({map:SIGNT,side:THREE.DoubleSide,toneMapped:false}),signBack=mat(0x39485c,.5,.3);
+  const sgeo=(c,r,w,h)=>geo(`sg${c},${r},${w},${h}`,()=>{const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(c+uv.getX(i))/4,1-(r+1)/4+uv.getY(i)/4);return g});
+  const stripM=basic({color:0xeaf6ff,toneMapped:false}),accentM=basic({color:0x4fe3d3,toneMapped:false}),redGlow=basic({color:0xff5a6a,toneMapped:false});
+  const addM=(c,o)=>basic({map:GLOW,color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
+  const sign=(g,c,r,w,h,x,y,z,ry)=>M(g,sgeo(c,r,w,h),signM,x,y,z,{r:[0,ry||0,0],nc:true});
   const wheel=(g,x,y,z,r=.09)=>M(g,tor(r,r*.38,Math.PI*2,14),P.dark,x,y,z,{r:[0,Math.PI/2,0]});
-  function pDoor(g,s,z){const x=s*(WALLX-.06);M(g,box(.12,3.05,2.05),P.trim,x,1.52,z);M(g,box(.14,2.9,1.86),P.wood,x-s*.02,1.45,z);M(g,box(.02,2.9,.04),P.trim,x-s*.1,1.45,z);
-    [-.46,.46].forEach(dz=>{M(g,rbox(.04,.9,.5,.02,1),P.glass,x-s*.09,2.05,z+dz);M(g,box(.05,.07,.28),chrome,x-s*.12,1.25,z+dz*.35)});M(g,rbox(.06,.36,.52,.03,1),wardM.main,x-s*.04,2.35,z+1.38);M(g,box(.02,.08,.32),P.white,x-s*.08,2.4,z+1.38)}
+  let doorN=0;
+  function pDoor(g,s,z){const n=doorN++%6;const x=s*(WALLX-.06);M(g,box(.12,3.05,2.05),P.trim,x,1.52,z);M(g,box(.14,2.9,1.86),P.wood,x-s*.02,1.45,z);M(g,box(.02,2.9,.04),P.trim,x-s*.1,1.45,z);
+    [-.46,.46].forEach(dz=>{M(g,rbox(.04,.9,.5,.02,1),P.glass,x-s*.09,2.05,z+dz);M(g,box(.05,.07,.28),chrome,x-s*.12,1.25,z+dz*.35)});M(g,rbox(.06,.36,.52,.03,1),wardM.main,x-s*.04,2.35,z+1.38);sign(g,n%4,1+(n>>2),.5,.25,s*(WALLX-.145),2.36,z+1.38,-s*Math.PI/2);M(g,box(.02,.05,.5),stripM,x-s*.075,2.58,z+1.38,{nc:true});M(g,rbox(.03,.5,.07,.01,1),accentM,x-s*.09,2.05,z-1.06,{nc:true})}
   function pBed(g,s,z){const x=s*(WALLX-.62);M(g,rbox(.98,.14,2.1,.06),P.trim,x,.55,z);M(g,rbox(.94,.22,2.02,.1),P.white,x,.73,z);M(g,rbox(.98,.16,1.3,.07),P.blue,x,.81,z+.35);M(g,rbox(.66,.16,.42,.08),P.sheet,x,.91,z-.72);
     M(g,rbox(1.02,.72,.1,.05),wardM.soft,x,.86,z-1.1);M(g,rbox(1.02,.46,.1,.05),wardM.soft,x,.72,z+1.1);
     [-.5,.5].forEach(dx=>{M(g,cyl(.025,.025,1.1,8),chrome,x+dx,1.02,z-.1,{r:[Math.PI/2,0,0]});[-.55,.35].forEach(dz=>M(g,cyl(.02,.02,.28,6),chrome,x+dx,.88,z+dz))});
@@ -829,11 +851,22 @@ function makeRun3D(THREE,AD){
   function pWallBits(g,s,z,k){const x=s*(WALLX-.05),ry=-s*Math.PI/2;M(g,rbox(.05,1.14,.92,.02,1),P.trim,x,2.35,z);M(g,plane(.82,1.04),posterM[k],x-s*.03,2.35,z,{r:[0,ry,0],nc:true});
     M(g,rbox(.12,.34,.2,.05),P.white,x-s*.05,1.55,z+.95);M(g,cyl(.04,.04,.07,8),P.blue,x-s*.08,1.36,z+.95)}
   function pExt(g,s,z){const x=s*(WALLX-.12);M(g,cyl(.11,.11,.5,12),P.coral,x,.85,z);M(g,sph(.11,12),P.coral,x,1.1,z);M(g,cyl(.03,.05,.12,8),P.dark,x,1.24,z)}
+  function pGurney(g,s,z){const x=s*(WALLX-.62);M(g,rbox(.9,.06,2.05,.03,1),chrome,x,.5,z);M(g,rbox(.84,.17,1.98,.08),P.white,x,.64,z);M(g,rbox(.8,.14,1.5,.07),P.sheet,x,.78,z+.2);
+    M(g,sph(.2,12),P.sheet,x,.92,z-.78,{s:[1.4,.55,1.05]});M(g,rbox(.76,.2,1.1,.09),P.blue,x,.9,z+.35);M(g,sph(.13,12),mat(0xf2c9a6,.6),x,.96,z-.74);
+    [-.46,.46].forEach(dx=>M(g,rbox(.03,.18,1.4,.012,1),chrome,x+dx,.98,z+.05));M(g,box(.06,.5,.06),chrome,x,.28,z-.6);M(g,box(.06,.5,.06),chrome,x,.28,z+.6);
+    [-.36,.36].forEach(dx=>[-.8,.8].forEach(dz=>{M(g,cyl(.035,.035,.28,8),chrome,x+dx,.26,z+dz);wheel(g,x+dx,.09,z+dz,.07)}));
+    const px=x+s*.0;M(g,cyl(.022,.022,1.5,8),chrome,px+.55*s,1.0,z-.95);M(g,box(.38,.03,.03),chrome,px+.55*s,1.75,z-.95);M(g,rbox(.14,.26,.08,.04),P.glass,px+.45*s,1.62,z-.95);M(g,rbox(.14,.26,.08,.04),P.gold,px+.65*s,1.62,z-.95)}
+  function pLinen(g,s,z){const x=s*(WALLX-.5);M(g,rbox(.78,.06,.98,.02,1),chrome,x,.28,z);M(g,rbox(.78,.05,.98,.02,1),chrome,x,.82,z);M(g,rbox(.78,.05,.98,.02,1),chrome,x,1.32,z);
+    [-.37,.37].forEach(dx=>[-.47,.47].forEach(dz=>{M(g,cyl(.016,.016,1.34,6),chrome,x+dx,.7,z+dz);wheel(g,x+dx,.08,z+dz,.065)}));
+    [[.37,.28],[.82,.35],[1.32,.3]].forEach(([y,h],i)=>M(g,rbox(.62,h*.9,.8,.05),i==1?P.sheet:P.white,x,y+h*.45,z));M(g,rbox(.62,.1,.8,.03),P.blue,x,.55,z)}
+  function pSign(g,s,z){const x=s*(WALLX-.5);M(g,rbox(.34,.6,.04,.01,1),P.gold,x,.32,z,{r:[0,0,0]});M(g,rbox(.34,.04,.3,.01,1),P.gold,x,.02+.04,z,{nc:true});M(g,sgeo(0,3,.3,.15),signM,x,.42,z+.03,{nc:true})}
+  function pSprinkler(g){for(let z=-3;z>-PER;z-=6){M(g,cyl(.05,.05,.03,8),P.trim,-1.2,CEIL-.06,z-1.7,{nc:true});M(g,cyl(.05,.05,.03,8),P.trim,1.2,CEIL-.06,z-1.7,{nc:true})}}
+  let endM=null;{const m=addM(0xfff1d6,.4);m.fog=false;endM=new THREE.Mesh(plane(14,8),m);endM.position.set(0,2.8,-102);endM.visible=false;endM.renderOrder=-1;scene.add(endM)}
   const W={};
   function buildHall(){const g=new THREE.Group();scene.add(g);const src=new THREE.Group();
     screenM=basic({map:ecgTex,toneMapped:false});posterM=[0,1,2].map(i=>mat(0xffffff,.8,0,{map:null}));posterM=[0,1,2].map(i=>basic({map:poster(i),color:0xdddddd}));
-    for(const s of [-1,1]){M(src,box(.2,CEIL,PER),P.wall,s*(WALLX+.1),CEIL/2,-PER/2);M(src,box(.03,1.15,PER),wardM.soft,s*(WALLX-.012),.7,-PER/2);M(src,box(.06,.14,PER),wardM.main,s*(WALLX-.03),.08,-PER/2);
-      M(src,box(.09,.14,PER),wardM.main,s*(WALLX-.05),1.34,-PER/2);M(src,cyl(.035,.035,PER,8),P.wood,s*(WALLX-.13),1.22,-PER/2,{r:[Math.PI/2,0,0]});M(src,box(.05,.1,PER),wardM.soft,s*(WALLX-.03),3.35,-PER/2);
+    for(const s of [-1,1]){M(src,box(.2,CEIL,PER),wallM,s*(WALLX+.1),CEIL/2,-PER/2);M(src,box(.03,1.15,PER),wardM.soft,s*(WALLX-.012),.7,-PER/2);M(src,box(.06,.14,PER),wardM.main,s*(WALLX-.03),.08,-PER/2);
+      M(src,box(.09,.14,PER),wardM.main,s*(WALLX-.05),1.34,-PER/2);M(src,cyl(.035,.035,PER,8),P.wood,s*(WALLX-.13),1.22,-PER/2,{r:[Math.PI/2,0,0]});M(src,box(.05,.1,PER),accentM,s*(WALLX-.03),3.35,-PER/2,{nc:true});M(src,box(.05,.05,PER),stripM,s*(WALLX-.03),.32,-PER/2,{nc:true});
       M(src,box(.34,.5,.34),P.white,s*(WALLX-.1),CEIL/2+1.9,-.3);M(src,rbox(.26,CEIL,.5,.06,1),P.white,s*(WALLX-.02),CEIL/2,-.3);M(src,rbox(.26,CEIL,.5,.06,1),P.white,s*(WALLX-.02),CEIL/2,-12.3)}
     // left wall, one period
     pDoor(src,-1,-2.6);pBed(src,-1,-6);pIV(src,-(WALLX-.4),-7.7);pWallBits(src,-1,-5.8,0);pCart(src,-1,-9.8,P.coral);pDoor(src,-1,-14.6);pBench(src,-1,-18);pWallBits(src,-1,-18,2);pPlant(src,-1,-21);pExt(src,-1,-22.6);
@@ -845,8 +878,23 @@ function makeRun3D(THREE,AD){
       if(sd>0)M(src,plane(2.6,1.7),patch,sd*(HALF-1.0),.02,z-1.2,{r:[-Math.PI/2,0,.5],nc:true})}
     // ceiling grid + fixtures
     M(src,box(WALLX*2,.1,PER),P.ceil,0,CEIL+.05,-PER/2,{nc:true});for(let z=-3;z>-PER;z-=6){M(src,rbox(2.4,.06,1.1,.03,1),P.lamp,0,CEIL-.02,z,{nc:true});M(src,box(WALLX*2,.14,.16),P.white,0,CEIL-.06,z-3,{nc:true})}
+    // linear ceiling light strips in housings (emissive, tone-map exempt so they read as hot white), ceiling vents, door-frame reader lights
+    for(let z=-1;z>-PER;z-=6)for(const sx of [-2.35,2.35]){M(src,rbox(.62,.07,3.6,.03,1),P.white,sx,CEIL-.03,z-1.4,{nc:true});M(src,box(.36,.02,3.3),stripM,sx,CEIL-.075,z-1.4,{nc:true})}
+    for(let z=-4;z>-PER;z-=6)M(src,box(1.1,.02,.34),P.trim,0,CEIL-.07,z-3.2,{nc:true});
+    // hanging blade signs (perpendicular to the walls, face the runner) + wall signs
+    [[-1,-8.4,0],[1,-15.4,1],[-1,-21.4,2],[1,-2.2,3]].forEach(([sd,z,c])=>{const x=sd*(WALLX-.85);sign(src,c,0,.9,.45,x,4.7,z,0);M(src,box(.94,.04,.03),signBack,x,4.7+.24,z-.01,{nc:true});[-.4,.4].forEach(d=>M(src,cyl(.012,.012,.3,5),chrome,x+d,CEIL-.2,z-.01,{nc:true}))});
+    [[-1,-11.6,2,2],[1,-14.2,3,2],[-1,-20,0,3],[1,-4.0,2,3],[-1,-19.3,3,3]].forEach(([sd,z,c,r],i)=>sign(src,c,r,.62,.31,sd*(WALLX-.045),i&1?2.8:1.9,z,-sd*Math.PI/2));
     bake(src,g,false);
-    return {g,period:PER,floor:FLOOR.hall,rough:.34,bg:0xdbe7ee,fog:[26,78],hemi:[0xe8f2ff,0x6f7890,.5],sun:[0xffe6bf,1.85],back:[0x7fd6e8,.9],exp:.84,env:.26,dash:0xffffff,dashOp:.75}}
+    // extra props + glow (own groups so quality levels can hide them: props lv<=1, glow lv<=2)
+    const ex=new THREE.Group(),gl=new THREE.Group(),gx=new THREE.Group(),sg=new THREE.Group();g.add(ex,gl);
+    pGurney(gx,-1,-12.4);pLinen(gx,1,-17.7);pSign(gx,-1,-16.4);pSprinkler(gx);bake(gx,ex,false);
+    // glow: floor light pools under the centre lamps, halo under each strip, soft wall wash, red exit-door glow
+    const pool=addM(0xbcd8f5,.085),halo=addM(0xdff0ff,.2),wash=addM(0x9fe8e0,.12);
+    for(let z=-3;z>-PER;z-=6){M(sg,plane(5.6,7.5),pool,0,.03,z-.3,{r:[-Math.PI/2,0,0],nc:true})}
+    for(let z=-1;z>-PER;z-=6)for(const sd of [-2.35,2.35]){M(sg,plane(1.5,4.8),halo,sd,CEIL-.12,z-1.4,{r:[Math.PI/2,0,0],nc:true});M(sg,plane(2.2,6),pool,sd,.035,z-1.4,{r:[-Math.PI/2,0,0],nc:true})}
+    for(const sd of [-1,1])for(let z=-2;z>-PER;z-=6)M(sg,plane(3.4,1.5),wash,sd*(WALLX-.06),3.3,z-1,{r:[0,-sd*Math.PI/2,0],nc:true});
+    bake(sg,gl,false);
+    return {g,ex,gl,period:PER,floor:FLOOR.hall,rough:.3,bg:0xb4c6d3,fog:[20,74],hemi:[0xdbe8ff,0x4f586c,.4],sun:[0xffe9cc,1.55],back:[0x7fd6e8,1],exp:.8,env:.3,dash:0xffffff,dashOp:.75}}
   /* ============================== INSIDE THE BODY ============================== */
   function buildBody(){const g=new THREE.Group();scene.add(g);const deco=G3(g);
     const vTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#8e2036';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){const px=rnd()*w,py=rnd()*h,r=20+rnd()*50;for(const dx of [0,-w,w])for(const dy of [0,-h,h]){const q=x.createRadialGradient(px+dx,py+dy,1,px+dx,py+dy,r);q.addColorStop(0,i%3?'rgba(214,80,96,.5)':'rgba(70,6,26,.55)');q.addColorStop(1,'rgba(142,32,54,0)');x.fillStyle=q;x.fillRect(px+dx-r,py+dy-r,r*2,r*2)}}},[5,2]);
@@ -910,6 +958,8 @@ function makeRun3D(THREE,AD){
     M(torso,geo('vneck',()=>new THREE.ConeGeometry(.08,.17,3)),flesh,0,.56,-.2,{r:[Math.PI+.18,0,0],s:[1,1,.2]});
     const patch=ctex(256,160,(x)=>{x.clearRect(0,0,256,160);x.strokeStyle='#fff';x.lineWidth=15;x.lineJoin=x.lineCap='round';x.beginPath();x.moveTo(14,88);[[76,88],[104,34],[140,132],[168,60],[184,88],[242,88]].forEach(p=>x.lineTo(p[0],p[1]));x.stroke()});
     M(torso,plane(.3,.19),basic({map:patch,transparent:true,opacity:.92,toneMapped:false}),0,.4,.214,{nc:true});
+    M(hips,rbox(.11,.17,.05,.02,1),dark,.2,.0,.2,{line:true});M(hips,box(.07,.1,.006),glowM(0x7fe3ff,.6),.2,.01,.228,{nc:true});M(hips,tor(.255,.012),dark,0,.1,0,{r:[Math.PI/2,0,0],s:[1,.78,1]});
+    M(torso,tor(.2,.01,Math.PI,18),tie,0,.62,.04,{r:[Math.PI/2-.3,0,Math.PI]});M(torso,rbox(.09,.12,.015,.008,1),white,.06,.46,.215,{nc:true});
     M(torso,rbox(.1,.13,.02,.008,1),white,-.13,.34,-.19);M(torso,box(.07,.03,.005),tie,-.13,.37,-.203);
     M(torso,cyl(.07,.082,.14,16),flesh,0,.73,0);
     const head=G3(torso,0,1.04,0);
@@ -1046,7 +1096,8 @@ function makeRun3D(THREE,AD){
   function setWorld(th){const T=th==='body'||th==='city'?th:'hall';if(!W[T])W[T]=T==='hall'?buildHall():T==='body'?buildBody():buildCity();for(const k in W)W[k].g.visible=k===T;world=W[T];worldKey=T;
     floorMat.map=world.floor;floorMat.roughness=world.rough;floorMat.needsUpdate=true;scene.fog.color.setHex(world.bg);scene.fog.near=world.fog[0];scene.fog.far=world.fog[1];scene.background.setHex(world.bg);
     hemi.color.setHex(world.hemi[0]);hemi.groundColor.setHex(world.hemi[1]);hemi.intensity=world.hemi[2];sun.color.setHex(world.sun[0]);sun.intensity=world.sun[1];back.color.setHex(world.back[0]);back.intensity=world.back[1];
-    renderer.toneMappingExposure=world.exp;dashM.color.setHex(world.dash);dashM.opacity=world.dashOp;applyWard(curWard||RUN_WARD_DEF)}
+    renderer.toneMappingExposure=world.exp;dashM.color.setHex(world.dash);dashM.opacity=world.dashOp;applyWard(curWard||RUN_WARD_DEF);applyLv()}
+  function applyLv(){const h=W.hall;if(h&&h.ex){h.ex.visible=lvl<=1;h.gl.visible=lvl<=2}endM.visible=worldKey==='hall'&&lvl<=2}
   function updateGate(R){const g=R.gate;if(!g){gateG.visible=false;lastGate=null;return}
     if(g!==lastGate){lastGate=g;gateRes=null;GL.forEach(G=>{paintGate(G,G.tiles.def,G.hex);G.a.visible=true;G.field.scale.y=1})}
     if(g.res&&gateRes!==g.res){gateRes=g.res;GL.forEach((G,l)=>{if(l===g.pick){paintGate(G,g.res==='ok'?G.tiles.ok:G.tiles.bad,g.res==='ok'?'#0a9d6c':'#e02f45');burst3d((l-1)*LANEW,2.6,gateG.position.z+.4,g.res==='ok'?0xffc247:0xff4d61,g.res==='ok'?26:10)}
@@ -1056,7 +1107,7 @@ function makeRun3D(THREE,AD){
   function setLevel(n){n=Math.max(0,Math.min(RQ_MAX,n|0));if(n===lvl)return;lvl=n;lowPower=n>=3;
     const shadows=n<2,res=n===0?1024:512;if(sun.shadow.mapSize.x!==res){sun.shadow.mapSize.set(res,res);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
     if(sun.castShadow!==shadows){sun.castShadow=shadows;renderer.shadowMap.enabled=shadows}
-    OUTLINE.visible=n<3;setSize(Wd,Hd)}
+    OUTLINE.visible=n<3;applyLv();setSize(Wd,Hd)}
   /* ============================== animation ============================== */
   function pose(R,dt,rm,idle){const P=PLY;const air=(R.y||0)>.02,slide=(R.slide||0)>0;const ph=idle?.9:(R.step||0)*1.3,t=rm?0:(R.t||0);
     if(P.wasAir&&!air&&!rm)P.squash=1;P.wasAir=air;P.squash=Math.max(0,P.squash-dt*6);const sq=P.squash*.14;
