@@ -142,7 +142,7 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 
 /* ===== v6: professional game shell ===== */
 .run-stage{background:#13243D}
-#runcv3d{border-radius:20px 20px 0 0}
+#runcv3d{border-radius:20px}
 .run-flashfx{bottom:var(--dock,0)}
 .run-flashfx.go{animation-duration:.45s}
 .run-flashfx.ok{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(16,185,129,.4))}
@@ -516,3 +516,22 @@ html.calm .run-mn-ecg path,html.calm .mn-ecg path{filter:none}
 @media (prefers-reduced-motion:reduce){.run-cnbtn{animation:none}}
 .run-seg .rs-cn{color:#A5B4FC}
 @media (max-width:600px){.run-cnbtn{min-height:48px;font-size:16px;margin:2px 0 6px}}
+
+/* ===== v38 overlay: canvas is full-bleed; dock, lanes, segment bar and feedback are frosted-glass overlays (ref: Team Communication bar) ===== */
+#runcv,#runcv3d{border-radius:20px}
+.run-stage.run-max #runcv,.run-stage:fullscreen #runcv{border-radius:0}
+.run-lanes,.run-seg{left:8px;right:8px;bottom:8px;height:calc(var(--dock,136px) - 8px);width:auto;border-radius:20px;border:1px solid rgba(160,215,255,.38);
+  background:rgba(10,22,40,.66);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+  box-shadow:0 10px 32px rgba(0,8,20,.45),inset 0 1px 0 rgba(255,255,255,.22);overflow:hidden}
+.run-lanes::before,.run-seg::before{display:none}
+.run-seg{border-color:rgba(255,200,90,.4)}
+.run-stage.running .run-fb{bottom:8px;border:1px solid rgba(160,215,255,.38);border-left-width:4px;background:rgba(10,22,40,.7);color:#fff;
+  backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:0 10px 32px rgba(0,8,20,.45)}
+.run-stage.running .run-fb small,.run-stage.running .run-fb b,.run-stage.running .run-fb strong{color:#fff}
+.run-stage.running .run-fb.ok{border-left-color:#10B981}.run-stage.running .run-fb.bad{border-left-color:#EF4444}
+.run-lanes .rl{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .run-lanes,.run-seg{background:rgba(19,36,61,.97)}
+  .run-stage.running .run-fb{background:rgba(19,36,61,.97)}
+}
+@media (max-width:600px){.run-lanes,.run-seg{left:6px;right:6px;bottom:6px;height:calc(var(--dock,152px) - 6px);border-radius:16px}}
