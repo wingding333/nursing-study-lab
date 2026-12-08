@@ -32,7 +32,7 @@ async def run(b, w, h, sch, tag):
     # nav entry
     check(await pg.evaluate("!!document.querySelector('nav.rail button[data-v=settings]')"), f'{tag} rail settings button')
     check(await pg.evaluate("document.querySelector('nav.rail button[data-v=settings]').getAttribute('aria-current')==='page'"), f'{tag} aria-current settings')
-    check(await pg.evaluate("document.querySelectorAll('.st-group').length") == 6, f'{tag} 6 groups')
+    check(await pg.evaluate("document.querySelectorAll('.st-group').length") == 7, f'{tag} 7 groups')
     await pg.screenshot(path=SH + f'settings_after_{tag}.png', full_page=False)
     await pg.evaluate("document.getElementById('main').scrollTop=1e5"); await pg.wait_for_timeout(150)
     await pg.screenshot(path=SH + f'settings_after_{tag}_bottom.png')

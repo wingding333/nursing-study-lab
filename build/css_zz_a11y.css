@@ -100,3 +100,28 @@ html.a11y-hc body :is(.bs-act-b,.bs-bt button):disabled{border-style:dashed!impo
 html.a11y-hc input:is([type=checkbox],[type=radio]){accent-color:var(--accent);width:18px;height:18px;outline:1px solid var(--line-strong)}
 .run-th{min-width:0;overflow-wrap:anywhere}
 html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,.run-th small{white-space:normal}
+
+/* cards that were only a gradient: give them a solid surface and ink text */
+html.a11y-hc body :is(button.qt,button.mk-card,.dr-bm,.dr-burnmath,.fc-b,.bs-scn,button.way>i){background-color:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important}
+html.a11y-hc body button:is(.qt,.mk-card) *,html.a11y-hc body :is(.fc-b,.bs-scn,.dr-bm-t,.dr-bm-st) *{color:var(--ink)!important}
+html.a11y-hc body :has(>.dr-bm-t){background-color:var(--surface2)!important;border:2px solid var(--line-strong)!important}
+/* panels that stay dark in both high-contrast modes */
+html.a11y-hc body .callcard{background:#14161F!important;border:2px solid #A3A3AD!important}
+html.a11y-hc body .callcard :is(.call-shift,.call-hint,.call-q,.call-kind,.call-unit,.call-from,.call-msg,.call-live){color:#ECEAE3!important;opacity:1}
+html.a11y-hc body .callcard .copt{background:#232327!important;color:#ECEAE3!important}
+html.a11y-hc body .bs-bt :is(.bs-flags,.bs-flags b){color:#ECEAE3!important}
+html.a11y-hc[data-contrast=hcl] body .bs-bt{background:#14161F!important}
+html.a11y-hc[data-contrast=hcl] text.bsim-pct{fill:#000!important;stroke:#fff}
+html.a11y-hc body #brkcount{color:var(--ink)!important}
+html.a11y-hc body :is(.xm-tabs button[aria-selected=true],.xm-badge,.xm-go){background:var(--accent)!important;color:var(--on-accent)!important}
+html.a11y-hc body :is(.xm-tabs button[aria-selected=true] *,.xm-go *){color:var(--on-accent)!important}
+html.a11y-hc body .xm-tabs button i{background:var(--surface2)!important;color:var(--ink)!important}
+html.a11y-hc body .ngn-steps span.on i,html.a11y-hc body span.on>i{background:var(--accent)!important;color:var(--on-accent)!important}
+
+/* no clipping at large text */
+.run-th>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.run-th{grid-template-columns:minmax(0,1fr)}
+html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :is(button.way,.fc-card,.opt){overflow-wrap:anywhere;min-width:0}
+html:is([data-ts="130"],[data-ts="150"]) .bs-pb{min-width:56px}
+html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :has(>.crtab-b){flex-wrap:wrap}
+@media (max-width:760px){html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main table{display:block;max-width:100%;min-width:0!important;overflow-x:auto}}
