@@ -2628,7 +2628,8 @@ html[data-ts="130"] .st-grid,html[data-ts="150"] .st-grid{grid-template-columns:
 
 /* ---- Decoration off (reduce glare and high contrast): gradient text, background bubbles ---- */
 html:is(.a11y-glare,.a11y-hc) :is(.dr-big,.bk-kick){background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
-html:is(.a11y-glare,.a11y-hc) :is(.blob,.lava,.tubes,.wy-field,.wy-orb,.bk-aura,.bubbles-bg,.run-flashfx){display:none!important}
+/* decorative layers (incl. the Home bubble tubes) follow the Reduce glare switch only, so turning it off brings them back */
+html.a11y-glare :is(.mission .bubbles,.blob,.lava,.wy-field,.wy-orb,.bk-aura,.run-flashfx){display:none!important}
 html:is(.a11y-glare,.a11y-hc) .b-ways .way i::before,html:is(.a11y-glare,.a11y-hc) .b-ways .way i::after{display:none!important}
 
 /* ---- High contrast: no background images, then restore the few that carry meaning ---- */
@@ -2655,7 +2656,7 @@ html.a11y-hc text.bsim-pct{fill:#fff!important;stroke:#000;stroke-width:4px;pain
 html.a11y-hc .st-row.st-off{opacity:1}
 html.a11y-hc .st-row.st-off .st-ctl{border-left:3px dashed var(--line);padding-left:8px}
 /* control edges and selected state */
-html.a11y-hc body :is(.btn,.opt,.cell,.hlx,.chip,.ro-opt,.rl,input,select,textarea,.st-sw,.st-seg button){border:2px solid var(--line-strong)!important}
+html.a11y-hc body :is(.btn,.opt,.cell,.hlx,.chip,.ro-opt,.rl,input:not(#sq),select,textarea,.st-sw,.st-seg button){border:2px solid var(--line-strong)!important}
 html.a11y-hc .st-sw[aria-checked=false] .st-knob{background:var(--ink)}
 html.a11y-hc .st-sw[aria-checked=true] .st-knob{background:var(--on-accent)}
 html.a11y-hc body :is(.st-seg button,.chip,.ctabs button)[aria-checked=true],html.a11y-hc body :is(.chip[aria-pressed=true],.ctabs button[aria-selected=true],.xt.on,nav button[aria-current=page]){
