@@ -422,7 +422,6 @@ mark.hitflash{transition:background 1.2s}mark.hitflash.fade{background:transpare
 .call-src{font-size:12px;color:#94A3B8}
 .call-close{width:100%;margin-top:6px}
 /* ===== Mock exam ===== */
-.exam .qres>:not(.warnmsg){display:none}
 .mk-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 20px}
 .mk-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:22px;border-radius:18px;border:1px solid var(--line);color:#fff;cursor:pointer;
  background:linear-gradient(135deg,#4F46E5,#7C3AED 55%,#06B6D4);box-shadow:0 10px 26px rgba(79,70,229,.25);transition:transform .15s}
@@ -710,3 +709,10 @@ html.railmin .railtog svg{transform:rotate(180deg)}
 .trhead .s{white-space:normal}
 :root[data-theme=dark] .bmon-lab{color:#F87171}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bmon-lab{color:#F87171}}
+
+/* Mock review of every question + resume card (12/7) */
+.mk-filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.mk-filter .btn.on{background:var(--blue,#2D7BFF);color:#fff;border-color:transparent}
+.mk-revlist.f-missed .mk-rev.ok,.mk-revlist.f-ok .mk-rev.miss{display:none}
+.mk-rev.miss>.q{border-left:4px solid #E11D48}.mk-rev.ok>.q{border-left:4px solid #059669}
+.mk-resume{border-left:4px solid #2D7BFF;margin-bottom:12px}
