@@ -24,12 +24,19 @@ def bank():
             items.append(o)
     print('bank items',len(items))
     return 'MKX.push(...'+json.dumps(items,ensure_ascii=False)+');'
-def js(f): return bank() if f=='@bank' else (b/f).read_text()
+import os,fnmatch
+# Early publish: PENDING_FILES (globs) are left out while being rewritten; PENDING_VIEWS show a placeholder.
+PF=[x for x in os.environ.get('PENDING_FILES','').split(',') if x]
+PV=[x for x in os.environ.get('PENDING_VIEWS','').split(',') if x]
+def js(f):
+    if f.startswith('mk_') or any(fnmatch.fnmatch(f,g) for g in PF): return ''
+    return bank() if f=='@bank' else (b/f).read_text()
 # Text size (accessibility): every px inside a CSS font / font-size declaration is multiplied by --ts (1 = unchanged).
 def scale(m): return m.group(1)+re.sub(r'(?<![\w.])(\d*\.?\d+)px',r'calc(\1px*var(--ts,1))',m.group(2))
 css=re.sub(r'((?<![\w-])font(?:-size)?\s*:)([^;{}]+)',scale,css)
 out=t.replace('/*CSS*/',css).replace('/*DATA*/',data+order_js).replace('/*APP*/','\n'.join(js(f) for f in ['app.js','ui.js','qengine.js','qbank.js','cmp.js','glance.js','home2.js','intr_data.js','intr.js','mock.js','ngn.js','rf_data.js','focus.js','run.js']+sorted(x.name for x in b.glob('sw_*.js'))+sorted(x.name for x in b.glob('pm_*.js'))+sorted(x.name for x in b.glob('qb_*.js'))+sorted(x.name for x in b.glob('tr_*.js'))+sorted(x.name for x in b.glob('mk_*.js'))+['@bank']+sorted(x.name for x in b.glob('ng_*.js'))+sorted(x.name for x in b.glob('cmp_*.js'))+sorted(x.name for x in b.glob('mod_*.js') if x.name!='mod_burnsim.js')))
 out=out.replace('n316e4','n210e4')
+if PV: out=out.replace('</body>','<script>'+';'.join("VIEWS[%r]=()=>'<div class=card style=padding:28px><h2>Being added</h2><p>This section is being rewritten for Pharm Exam 4 and will appear in the next update. The guide and mock exams are ready now.</p></div>'"%v for v in PV)+'</script></body>',1)
 (R/'dist').mkdir(exist_ok=True)
 p=R/'dist'/'index.html';p.write_text(out);print(len(out))
 # real rigged nurse model (loaded at runtime from ./nurse.b64.txt, base64 because artifact hosting does not serve .glb; the page falls back to the procedural runner without it)
