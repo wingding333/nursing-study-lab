@@ -6,7 +6,7 @@
 <style>/*CSS*/</style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
-const A11Y_DEFAULT={contrast:'hcy',text:100,glare:true,read:false,pointer:true};
+const A11Y_DEFAULT={contrast:'hcy',text:115,glare:true,read:false,pointer:true};
 const A11Y=(()=>{
   const KEY={contrast:'a11yContrast',text:'a11yText',glare:'a11yGlare',read:'a11yRead',pointer:'a11yPointer'};
   const OK={contrast:v=>['std','hcl','hcd','hcy'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
