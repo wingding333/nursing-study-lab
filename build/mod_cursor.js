@@ -2,7 +2,7 @@
    Two parts. (1) A large black/yellow/white system cursor (CSS, css_zz_a11y.css, html.a11y-ptr) that never lags.
    (2) A dense high-contrast bubble trail on a canvas overlay: pointer-events:none, rAF only while bubbles are alive,
    hard cap of 90 flat circles (no gradients). Fine pointers only; trail off under prefers-reduced-motion or calm mode.
-   Toggle: Settings > Accessibility (n316e4:a11yPointer, default on). */
+   Toggle: Settings > Accessibility (n316e4:a11yPointer, default off; a V42 cursor=bubbles choice carries over). */
 const LabCursor=(()=>{
   const MAX=90,STEP=7;let cv=null,cx=null,parts=[],raf=0,lx=-1e4,ly=-1e4,bound=false,dpr=1,last=0;
   const fine=()=>{try{return matchMedia('(pointer:fine)').matches}catch(e){return false}};

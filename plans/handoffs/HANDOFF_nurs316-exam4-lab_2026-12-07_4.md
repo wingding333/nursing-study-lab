@@ -124,3 +124,10 @@ Next action: get Lia's check of V42; then finish and publish accessibility.
 - This chat ran under her backup account, invited as Editor of the live artifact; publish needs `shared_live: already_open_to_outside_guests` and `artifact_title: NURS 316 Exam 4 Study Lab`.
 - Imported only the study-lab project from her other account's memory export into this account's memory (her choice).
 - Next: she checks V43 in her browser; move the shared version forward for the other viewer (owner does this in the share menu); slide pose, hit tint, hair speckles later.
+
+## Update 12/8 (scheduled resume run, same seq)
+- Live: V42 content `1796702307-4d31` (V43 withdrawn; Lia: a11y must be opt-in, must not change V42 look).
+- Done on branch `lbc/great-hawking-zna697`: accessibility opt-in. Defaults std / 100% / glare off / read off / pointer off. Old V42 `cursor=bubbles` choice maps to pointer on. Ungated "✓ Selected" labels and Code Run th-wrap rules now apply only in hc or easier-reading modes. Aa button hidden at <=600px (it wrapped the phone top bar).
+- Evidence: pixel diff vs `git show 4328d70:dist/index.html` at 390x844 dark: home, mock, qb, gloss identical; settings differs (new Accessibility section). 1512x860 light: only the Aa button area (and search box width on home). Mock crash test: all/ch50/ch51/ch21/quick 0 errors, resume OK. Opt-in check: clicking Yellow on black applies and persists.
+- Not run: full `play_a11y.py` (timed out, CDN blocked in this container).
+- NOT published. Next: send Lia the desktop before/after (only the Aa button is new), get her OK, merge branch into main, publish index.html only.
