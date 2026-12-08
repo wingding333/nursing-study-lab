@@ -1,269 +1,316 @@
-/* Chapter 51 — Biliary & Pancreas. Blueprint #14–27. Slide refs = Ch 51 deck. */
+/* Slot '51' — Psych & Substance: Ch 54–58. Blueprint #19–37, then the rest of the decks.
+   S = slide number. Ch 58 slides were not provided: its numbers come from the master study guide.
+   Std = standard nursing knowledge (not on slides). */
 G.push(
-{id:'b14',ch:'51',bp:14,title:'Cholecystitis: signs & symptoms',region:'gut',slides:'3–19, 25',
-kc:'RUQ pain radiating to the RIGHT shoulder/scapula, triggered by a high-fat or high-volume meal, with N/V, dyspepsia, belching, flatulence, fever, Murphy sign. Labs: ↑WBC, alk phos, AST, LDH, bilirubin. Ultrasound.',
+{id:'b19',ch:'51',bp:19,title:'#19 Naloxone: intended effect',region:'brain',slides:'Ch 58: 3, 15',
+kc:'Opioid antidote. Intended effect: reverse opioid respiratory depression (the usual cause of opioid death). Short-acting, so monitor and repeat.',
 body:`
-<h4>Pathophysiology <span class=s>S3–7</span></h4>
-<ul><li>Inflammation of the gallbladder. <b>Calculous</b> (most common): gallstones (<b>cholelithiasis</b>) obstruct the <b>cystic duct</b> (most often), gallbladder neck, or <b>common bile duct</b> (<b>choledocholithiasis</b>).</li>
-<li><b>Acalculous</b> (no stones) occurs with: <b>sepsis</b>, severe trauma or <b>burns</b>, <b>long-term TPN</b>, <b>MODS</b>, major abdominal surgery, <b>hypovolemia</b>. Sphincter of Oddi dysfunction can cause reflux and inflammation.</li>
-<li><b>95% acute</b> (usually gallstones).</li></ul>
-<h4>Risk factors <span class=s>S5, 8, 10, 12</span></h4>
-<ul><li><b>"Female, Forty, Fat, Fertile"</b>, but <b>younger, thin females</b> get it too (<b>very low-fat diets</b> → chronic cholecystitis).</li>
-<li>Familial/genetic · <b>type 2 DM</b> · <b>gastric bypass</b> · <b>Crohn's</b> · <b>rapid weight loss</b> · <b>sickle cell disease</b>.</li>
-<li>More common in <b>women</b>; usually in affluent countries.</li></ul>
-<h4>Key features <span class=s>S13–14</span></h4>
-<ul><li><b>Episodic or vague upper abdominal pain</b>, from indigestion to steady RUQ pain, <b>radiating to the right shoulder or scapula</b>; "gallbladder attacks."</li>
-<li>Pain triggered by a <b>high-fat or high-volume meal</b>.</li>
-<li>Anorexia, <b>nausea/vomiting</b>, <b>dyspepsia</b>, <b>eructation</b> (belching), <b>flatulence</b>, feeling of abdominal fullness.</li>
-<li><b>Rebound tenderness (Blumberg sign)</b>; <b>inspiratory arrest (Murphy sign)</b>; <b>fever</b>.</li>
-<li><b>Jaundice, clay-colored stools, dark urine</b> (when bile flow is blocked).</li></ul>
-<p><b>Advanced assessment</b> <span class=s>S15</span>: Blumberg and Murphy signs are performed <b>only by a primary health care provider</b>.</p>
-<h4>History <span class=s>S11–12</span></h4><p>Height, weight, VS; diet history (excess fat/cholesterol). Fatty food → flatulence, dyspepsia, indigestion, eructation, anorexia, N/V, pain.</p>
-<h4>Labs & diagnostics <span class=s>S16</span></h4>
-<p>↑<b>WBC</b> (ref 5,000 to 10,000/mm³) · ↑<b>alkaline phosphatase</b> · ↑<b>AST</b> · ↑<b>LDH</b> · ↑<b>serum bilirubin</b>. Imaging: <b>x-ray</b> (stones visualized well), <b>ultrasound</b>, <b>ERCP or MRCP</b>.</p>
-<h4>Priority problems & plan <span class=s>S17–18</span></h4><p><b>Acute or persistent pain</b>; <b>weight loss</b>. Plan = manage pain, promote nutrition.</p>
-<h4>Treatment <span class=s>S19</span></h4>
-<ul><li>Medical: <b>rest the gut, low-fat diet, IV fluids, IV antibiotics</b>.</li>
-<li>Oral <b>bile salt dissolution</b>/gallstone-stabilizing agents: <b>ursodiol, chenodiol</b> (long-term).</li>
-<li>Pain can't be managed medically → <b>laparoscopic cholecystectomy</b>.</li></ul>
-<h4>Prevention & outcomes <span class=s>S9, 25</span></h4><p>Prevent obesity, avoid high-fat/high-cholesterol foods, exercise. Outcomes: pain control by self-report, adequate nutrition, avoid fried food, butter, fast food.</p>
+<h4>Effect <span class=s>Ch 58 S3, 15</span></h4>
+<ul><li><b>Antidote for opioids</b>.</li><li>Opioid deaths are mostly from <b>respiratory depression</b>; reversing it is the goal.</li><li>Suspected opioid overdose in the ED → naloxone.</li></ul>
+<h4>Nursing <b class=std>Std</b></h4>
+<ul><li>Success = <b>respiratory rate and arousal improve</b>.</li><li>Support the airway first or at the same time.</li><li>Wears off before many opioids: <b>sedation can return</b>; repeat every 2–3 min as needed and keep monitoring.</li><li>Sudden withdrawal (agitation, vomiting, sweating, tachycardia, pain returns).</li><li>Does not reverse benzodiazepines (that is <b>flumazenil</b> <span class=s>Ch 54 S16</span>) or alcohol.</li><li>Community kit: call 911 even if the person wakes.</li></ul>
 `},
 
-{id:'b15',ch:'51',bp:15,title:'Chronic cholecystitis with biliary obstruction',region:'gut',slides:'7, 15, 89–90',
-kc:'Repeated duct obstruction → chronic inflammation and an atrophied gallbladder. Bile can\'t reach the gut → jaundice, icterus, clay stools, dark/frothy urine, PRURITUS, steatorrhea. Priority lab = TOTAL BILIRUBIN.',
+{id:'b20',ch:'51',bp:20,title:'#20 Chlordiazepoxide: what not to take with it',region:'brain',slides:'Ch 58: 11 · Ch 54: 14–16',
+kc:'No alcohol, no opioids (boxed warning: respiratory depression), no other CNS depressants.',
 body:`
-<ul><li>Repeated episodes of cystic duct obstruction → chronic inflammation; calculi often present; <b>gallbladder atrophies</b> <span class=s>S7</span>.</li>
-<li><b>Jaundice</b> and <b>icterus</b> are mainly chronic (<b>sometimes seen in acute</b>) <span class=s>S7</span>.</li>
-<li>Slowly developing symptoms → client may not seek care until <b>late signs: jaundice, clay-colored stools, dark urine</b> from biliary obstruction; icterus <span class=s>S15</span>.</li>
-<li><b>Steatorrhea</b> (fatty stools): fat absorption ↓ from lack of bile <span class=s>S15</span>.</li>
-<li><b class=std>Std</b> Lack of bile → ↓vitamin K absorption → bleeding/bruising risk; check PT/INR.</li></ul>
-<div class=card><b>Professor's ARS Q1 <span class=s>S89–90</span>:</b> chronic cholecystitis + <b>pruritus, clay-colored stools, dark frothy urine</b> → priority lab = <b>TOTAL BILIRUBIN</b> (excess circulating bilirubin causes all three). LFTs, lipase and WBC also matter but aren't first.</div>
-<table class=t><tr><th>Finding</th><th>Why</th></tr>
-<tr><td>Pruritus</td><td>Bile salts/bilirubin deposited in skin</td></tr>
-<tr><td>Clay-colored stool</td><td>No bilirubin reaching the gut to color stool</td></tr>
-<tr><td>Dark, frothy urine</td><td>Conjugated bilirubin excreted by kidneys</td></tr>
-<tr><td>Steatorrhea</td><td>No bile → fat not absorbed</td></tr></table>
+<h4>Do not combine</h4>
+<table class=t><tr><th>With</th><th>Why</th></tr>
+<tr><td><b>Opioids</b> <span class=s>Ch 54 S14</span></td><td>Boxed warning: respiratory arrest</td></tr>
+<tr><td><b>Alcohol</b> <span class=s>Ch 54 S16</span></td><td>Additive CNS depression</td></tr>
+<tr><td>Other CNS depressants <span class=s>Ch 54 S16</span></td><td>Sleep drugs, sedating antihistamines, muscle relaxants <b class=std>Std</b></td></tr></table>
+<h4>Conditions to avoid <span class=s>Ch 54 S16 · Ch 53 S15</span></h4>
+<ul><li>Severe COPD, sleep apnea, severe hepatic disease.</li><li>Acute alcohol intoxication, shock, coma, narrow-angle glaucoma, pregnancy.</li></ul>
+<h4>If opioids are needed <span class=s>Ch 54 S16</span></h4><p>Start the analgesic dose low and raise gradually. Overdose reversal: <b>flumazenil</b>.</p>
 `},
 
-{id:'b16',ch:'51',bp:16,title:'Biliary drain care',region:'gut',slides:'20, 22; Ch 50 S85',
-kc:'Percutaneous transhepatic biliary drain: bag BELOW the insertion site (gravity). ↓Bile drainage = drain not working → assess/report. May have orders to flush.',
+{id:'b21',ch:'51',bp:21,title:'#21 Chlordiazepoxide for EtOH withdrawal',region:'brain',slides:'Ch 58: 11 · Ch 54: 15',
+kc:'Benzodiazepine for acute alcohol WITHDRAWAL: calms tremor and agitation, prevents seizures and delirium tremens. Not for intoxication.',
 body:`
-<h4>Percutaneous transhepatic biliary catheter <span class=s>S20</span></h4>
-<ul><li>Diverts bile from the liver into the <b>duodenum</b> to <b>bypass a stricture</b>.</li>
-<li><b>Internal drain</b>: all bile enters the duodenum. <b>Internal/external</b>: part drains to a bag. <b>External</b>. Long-term external drains may be <b>capped</b>.</li>
-<li>Drainage bag <b>lower than the insertion site</b> (gravity).</li>
-<li><b>A reduction in bile drainage means the drain is no longer working.</b></li>
-<li><b>May have orders to flush</b> ("QS" on slide).</li></ul>
-<p><b class=std>Std</b> Secure the catheter; assess the site for leakage, redness, bile leak; record amount and color; flush with sterile saline only per order, using gentle forward pressure (don't aspirate unless ordered); report fever, chills, jaundice, ↑pain (cholangitis/occlusion).</p>
-<div class=flag>Student MASTER guide labels "flush each shift, forward only (never pull back)" as a slide note. The slide only says "may have orders to flush QS"; the technique is standard.</div>
-<h4>Other drains</h4>
-<ul><li>Open cholecystectomy may have a <b>Jackson-Pratt (JP) drain</b> in the gallbladder bed to prevent fluid accumulation <span class=s>S22</span>.</li>
-<li><b>T-tube</b> (Ch 50 S85, liver transplant): keep <b>dependent</b> and secured, empty frequently, record quality and quantity; ↓bile drainage + RUQ pain/distention/jaundice → report to surgeon.</li></ul>
+<h4>Why <span class=s>Ch 58 S11</span></h4>
+<ul><li>Prototype for acute alcohol withdrawal.</li><li>Helps <b>tremors, agitation, delirium tremens</b>.</li><li>Sedative <b>plus anticonvulsant</b> effect.</li><li>Prevents agitation and DTs <span class=s>Ch 54 S15</span>.</li></ul>
+<h4>Side effects <span class=s>Ch 58 S11</span></h4><p>Sedation, depression, lethargy, disorientation, delirium.</p>
+<h4>Nursing <b class=std>Std</b></h4>
+<ul><li>Score withdrawal (CIWA-Ar) and dose to it.</li><li>Check sedation and respiratory rate before each dose.</li><li>Seizure precautions; give <b>thiamine</b> before glucose.</li><li>Taper. Severe liver disease: a shorter-acting benzodiazepine (lorazepam) is preferred.</li></ul>
 `},
 
-{id:'b17',ch:'51',bp:17,title:'Laparoscopic cholecystectomy: post-op',region:'gut',slides:'21–23',
-kc:'Lap chole = gold standard (low complications, fast recovery, less pain). Referred shoulder pain from CO₂ is expected: heat may help, AMBULATE. Pain control first, then cough and deep breathe with splinting.',
+{id:'b22',ch:'51',bp:22,title:'#22 Disulfiram: side effects & why',region:'brain',slides:'Ch 58: 12',
+kc:'With any alcohol: flushing, sweating, N/V, blurred vision, confusion, chest pain, dysrhythmias, collapse, death. Why: acetaldehyde builds up. Avoid hidden alcohol.',
 body:`
-<h4>Lap chole facts <span class=s>S21</span></h4>
-<ul><li><b>Minimally invasive surgery (MIS)</b> = <b>gold standard</b>, done far more often than open.</li>
-<li>Advantages: complications uncommon, very low death rate, bile duct injuries rare, <b>quicker recovery</b>, <b>less postoperative pain</b>.</li>
-<li><b>Carbon dioxide</b> (insufflation) → <b>radiating shoulder pain</b>; <b>heat may help</b>; <b>AMBULATE</b>.</li>
-<li>General post-op care = Ch 9.</li></ul>
-<h4>Open (traditional) cholecystectomy <span class=s>S22</span></h4><p>For severe biliary obstruction with duct exploration, or conversion from lap for poor visibility or suspected cancer. May have a <b>JP drain</b>.</p>
-<h4>Post-op care <span class=s>S23</span></h4>
-<ul><li>Pain: <b>opioids, IV acetaminophen, and/or IV anti-inflammatory</b>.</li>
-<li>Coughing and deep breathing <b>when pain is controlled</b> and the incision is <b>splinted</b>.</li>
-<li>Nutrition interventions; teach about <b>PCS</b> (#18).</li></ul>
-<p><b class=std>Std</b> Usually discharged the same or next day. Report fever, ↑abdominal pain, jaundice, bile-colored or purulent incision drainage (bile leak, infection). Resume diet as tolerated and limit fatty foods early. Positioning that helps CO₂ shoulder pain: Sims' (left side, right knee flexed).</p>
+<h4>Reaction with alcohol <span class=s>S12</span></h4>
+<ul><li>Sweating, nausea, vomiting, blurred vision, confusion.</li><li>Seizure, <b>chest pain, dysrhythmias</b>, CV collapse, heart failure, MI, death.</li></ul>
+<h4>Why <span class=s>S12</span></h4>
+<p>Alcohol cannot be fully broken down → <b>acetaldehyde accumulates 5–10×</b> normal. Starts within 15–30 min of drinking; the drug effect lasts 1–2 weeks (stored in fat).</p>
+<h4>Boxed warning <span class=s>S12</span></h4>
+<ul><li>Not within <b>12 hours</b> of alcohol.</li><li><b>Never without the client's knowledge and consent</b>.</li><li>Avoid in cardiac disease.</li></ul>
+<h4>Hidden alcohol <span class=s>S12</span></h4>
+<p>Mouthwash, cold medicines, topical products, perfume, hand sanitizer. Also vinegars, sauces, vanilla extract <b class=std>Std</b>.</p>
+<h4>Without alcohol <b class=std>Std</b></h4><p>Drowsiness, headache, metallic taste, rash; hepatotoxicity (check LFTs).</p>
 `},
 
-{id:'b18',ch:'51',bp:18,title:'Post-cholecystectomy syndrome: signs & symptoms',region:'gut',slides:'23',
-kc:'PCS = repeated abdominal or epigastric pain WITH vomiting and/or diarrhea, weeks to months after surgery. Teach clients to recognize and report it.',
+{id:'b23',ch:'51',bp:23,title:'#23 Disulfiram: MOA',region:'brain',slides:'Ch 58: 12',
+kc:'Inhibits aldehyde dehydrogenase, so acetaldehyde accumulates when alcohol is taken. It does NOT reduce cravings.',
 body:`
-<ul><li>Definition on slide: <b>repeated abdominal or epigastric pain with vomiting and/or diarrhea</b> that may occur <b>several weeks to months after surgery</b> <span class=s>S23</span>.</li>
-<li>Nursing: teach before discharge; client reports recurring symptoms.</li>
-<li><b class=std>Std</b> Causes include retained stones, sphincter of Oddi dysfunction, bile reflux; work-up may include ERCP.</li></ul>
-<div class=trap><b>Distinguish:</b> shoulder pain on post-op day 1 = CO₂ (expected). Epigastric pain + vomiting/diarrhea 6 weeks later = PCS (report).</div>
+<h4>Mechanism <span class=s>S12</span></h4>
+<ol><li>Alcohol → acetaldehyde (normal first step).</li><li><b>Disulfiram inhibits aldehyde dehydrogenase</b>.</li><li>Acetaldehyde cannot be cleared → <b>unpleasant, dangerous reaction</b>.</li></ol>
+<h4>Not its mechanism</h4>
+<ul><li>Does <b>not</b> reduce cravings <span class=s>S12</span> (naltrexone does <span class=s>S13</span>).</li><li>Does not treat withdrawal (chlordiazepoxide does <span class=s>S11</span>).</li></ul>
 `},
 
-{id:'b19',ch:'51',bp:19,title:'Biliary colic: priority interventions',region:'gut',slides:'24',
-kc:'A moving or lodged stone → duct spasm → severe colic that can bring tachycardia, pallor/ash-gray skin, diaphoresis, prostration. Assess for SHOCK; notify provider/RRT; STAY with the client; HOB FLAT if shock.',
+{id:'b24',ch:'51',bp:24,title:'#24 Meds for opiate withdrawal / dependence',region:'brain',slides:'Ch 58: 13–14',
+kc:'Methadone (full agonist, daily at clinic), buprenorphine (agonist/antagonist, sublingual), buprenorphine/naloxone, naltrexone (pure antagonist; liver injury). Clonidine for autonomic symptoms.',
 body:`
-<h4>Slide sequence <span class=s>S24</span></h4>
-<ol><li>Cause: <b>obstruction of the cystic duct</b> or <b>movement of gallstones</b>.</li>
-<li>A stone moving through or lodged in the duct → <b>tissue spasm</b> trying to push it through.</li>
-<li>Can be so severe it occurs with <b>tachycardia, pallor/ash-gray skin, diaphoresis, prostration</b> (extreme exhaustion).</li>
-<li><b>Assess for possible shock</b> caused by biliary colic.</li>
-<li><b>Notify the provider or Rapid Response Team</b>; <b>stay with the client</b>; keep the <b>HOB flat if shock occurs</b>.</li></ol>
-<h4>Plus (from cholecystitis treatment)</h4>
-<ul><li><b>Pain management</b> (priority problem = acute pain) <span class=s>S17–18</span>; rest the gut, IV fluids, antibiotics if inflamed <span class=s>S19</span>.</li>
-<li><b class=std>Std</b> NPO; NG to suction if vomiting; antiemetic; watch for jaundice, fever and rigid abdomen (cholangitis, perforation); prepare for ultrasound/ERCP/cholecystectomy.</li></ul>
-<div class=trap><b>Priority logic:</b> pale, diaphoretic, tachycardic client with colic → <b>shock assessment first</b> (VS), then call RRT and stay. Leaving to get meds or raising the HOB are wrong in shock.</div>
+<table class=t><tr><th>Drug</th><th>Type</th><th>Key points</th></tr>
+<tr><td><b>Methadone</b> <span class=s>S13</span></td><td>Full opioid agonist</td><td>↓ cravings, blocks euphoria; one daily dose at a clinic; critics: trades one drug for another</td></tr>
+<tr><td><b>Naltrexone</b> <span class=s>S13</span></td><td>Pure antagonist</td><td>Also ↓ alcohol cravings; boxed: liver cell injury → LFTs</td></tr>
+<tr><td><b>Buprenorphine</b> <span class=s>S14</span></td><td>Agonist/antagonist</td><td><b>Sublingual</b>, do not swallow; respiratory depression; fatal with CNS depressants</td></tr>
+<tr><td><b>Buprenorphine/naloxone</b> <span class=s>S14</span></td><td>Combination</td><td>Can <b>precipitate withdrawal</b> in someone still using</td></tr>
+<tr><td>Clonidine <b class=std>Std</b></td><td>Alpha2 agonist</td><td>Sweating, tachycardia, agitation; check BP</td></tr></table>
+<h4>Timing <b class=std>Std</b></h4>
+<ul><li>Naltrexone: opioid-free 7–10 days first.</li><li>Buprenorphine: start after withdrawal has begun.</li></ul>
 `},
 
-{id:'b20',ch:'51',bp:20,title:'Acute pancreatitis: signs, symptoms & home management',region:'gut',slides:'26–42, 78–87, 91–92',
-kc:'Autodigestion. Severe, boring, continuous mid-epigastric/LUQ pain radiating to the back, worse supine, eased in the fetal position. NPO (rest the gut), IV fluids, PCA morphine. Watch RR (pleural effusion, ARDS). Home: no alcohol or caffeine; small, frequent, high-carb, high-protein, LOW-fat bland meals.',
+{id:'b25',ch:'51',bp:25,title:'#25 Methadone: cardiac risks',region:'brain',slides:'Ch 58: 13',
+kc:'Life-threatening QT prolongation and dangerous rhythm changes. Baseline ECG; report fainting or palpitations.',
 body:`
-<h4>Pathophysiology <span class=s>S26–28</span></h4>
-<ul><li>Enzymes normally secreted <b>inactive</b> and activated in the small intestine. Obstruction/injury → <b>trypsin, lipase, elastase</b> activate in the pancreas → <b>autodigestion</b>.</li>
-<li>4 processes: <b>lipolysis, proteolysis, necrosis of blood vessels, inflammation</b>.</li>
-<li>Range: mild edema → <b>necrotizing hemorrhagic pancreatitis (NHP)</b> (diffuse bleeding, fibrosis, tissue death).</li>
-<li>Autodigestion chart <span class=s>S27</span>: elastase → vessel necrosis → <b>hemorrhage</b>; phospholipase A and lipase → <b>fat necrosis</b>; kallikrein → edema, vascular permeability, vasodilation → <b>shock</b>.</li></ul>
-<h4>Causes <span class=s>S28–31</span></h4>
-<ul><li><b>Biliary tract disease (gallstones)</b> and <b>alcohol</b>. Chronic alcohol = single most common cause of <b>chronic</b> pancreatitis (40–70%).</li>
-<li>Trauma (blunt, stab, GSW), <b>ERCP</b>, obstruction (tumors, cysts, abscess), metabolic (<b>hyperlipidemia, hyperparathyroidism, hypercalcemia</b>), CKD/transplant, familial, penetrating ulcers, viruses (coxsackie B, HIV).</li>
-<li>Drugs: opiates, anticonvulsants, <b>DPP-4 inhibitors, GLP-1 agonists</b>, sulfonamides, <b>thiazides</b>, steroids. Smoking, cystic fibrosis, childbirth.</li>
-<li>"Attacks" common during <b>holidays and vacation</b>. <b>Never assume alcohol.</b> Prognosis good with biliary cause, poor with alcoholism <span class=s>S29</span>.</li></ul>
-<h4>Assessment <span class=s>S32</span></h4>
-<ul><li>History <b>after pain is controlled</b>; ask about alcohol and medical problems.</li>
-<li><b>Severe abdominal pain, mid-epigastric or LUQ</b>; <b>intense, boring</b> (going through the body), <b>continuous</b>, <b>worse lying supine</b>; jaundice.</li>
-<li>Professor's case: LUQ pain radiating to the <b>left flank</b> after a holiday meal and drinking <span class=s>S78</span>.</li>
-<li><b class=std>Std</b> Fever, N/V, guarding, ↓bowel sounds, hypotension/tachycardia, Cullen (periumbilical) and Grey Turner (flank) ecchymosis = hemorrhagic, hypocalcemia (Chvostek/Trousseau).</li></ul>
-<h4>Complications <span class=s>S35, 80–81</span></h4>
-<p>Pancreatic infection (septic shock) · hemorrhage (NHP) · <b>AKI</b> · <b>paralytic ileus</b> · <b>hypovolemic shock</b> · <b>pleural effusion</b> · <b>ARDS</b> · atelectasis · pneumonia · multiorgan failure · <b>DIC</b> · <b>diabetes mellitus</b>.</p>
-<div class=card><b>Professor's ARS Q2 <span class=s>S91–92</span>:</b> needs immediate intervention → <b>RR 28</b> (pulmonary complications: effusion, infiltrates, ARDS), over HR 105, glucose 136, BP 102/76.</div>
-<h4>Nonsurgical management <span class=s>S36–38</span></h4>
-<ul><li><b>Position:</b> side-lying with legs drawn up (<b>fetal</b>) or sitting with knees flexed toward the chest.</li>
-<li><b>Assess bowel sounds</b>.</li>
-<li><b>Pain:</b> opioids by <b>PCA</b>: <b>morphine</b> or <b>hydromorphone</b>; alternatives IV/transdermal fentanyl, epidural. Professor's case: best = <b>PCA morphine</b>; meperidine rarely used (older adults); IM/oral not ideal <span class=s>S82–83</span>.</li>
-<li><b>REST THE GUT: NPO.</b> Slide asks WHY → food stimulates pancreatic enzyme secretion → more autodigestion and pain <b class=std>Std</b>.</li>
-<li><b>IV fluids</b>; <b>VS q4h</b>; monitor <b>amylase and lipase</b>.</li>
-<li><b>NG to suction</b> only for severe illness with <b>continuous vomiting or biliary obstruction</b> (keeps gastric juice out of the duodenum).</li>
-<li>Meds: <b>famotidine</b> (H2) or <b>pantoprazole</b> (PPI) ↓acid; <b>antibiotics</b> mainly for <b>necrotizing</b> pancreatitis or abscess.</li></ul>
-<h4>Nutrition <span class=s>S39</span></h4>
-<ul><li><b>NPO 24–48 hr</b>, then alternative feeding: <b>enteral preferred over TPN</b>.</li><li>First feeding: <b>clear liquids</b>.</li>
-<li>When tolerated: <b>small, frequent, moderate-to-high carbohydrate, high-protein, LOW-fat</b>, bland, little spice.</li>
-<li>Avoid <b>caffeine</b> (tea, coffee, cola, chocolate) and <b>alcohol</b>.</li>
-<li>N/V or diarrhea when resuming food → <b>notify provider immediately</b>.</li></ul>
-<h4>Surgery <span class=s>S40</span></h4><p>Usually not indicated. Gallstone cause + failed ERCP → lap chole. Pseudocyst/abscess → laparoscopic drainage or <b>CT-guided percutaneous drainage</b> (high surgical risk).</p>
-<h4>Home management & evaluation <span class=s>S41–42, 84–87</span></h4>
-<ul><li>"<b>Small and frequent meals are best</b>" (case Q4). Alcohol and caffeine are avoided, not "in moderation."</li>
-<li>Report <b>acute abdominal pain, jaundice, clay-colored stools, dark urine</b> (biliary complications) (case Q5).</li>
-<li>Outcomes: pain controlled, adequate nutrition, understands home self-care.</li></ul>
+<h4>Cardiac risk <span class=s>S13</span></h4>
+<ul><li><b>Life-threatening QT prolongation</b> and dangerous heart rhythm changes.</li></ul>
+<h4>Nursing <b class=std>Std</b></h4>
+<ul><li>Baseline and follow-up <b>ECG</b>.</li><li>Keep <b>potassium</b> (3.5–5.0 mEq/L) and <b>magnesium</b> (1.3–2.1 mEq/L) normal.</li><li>Avoid other QT drugs: haloperidol, ciprofloxacin, macrolides, some antiemetics and antiarrhythmics.</li><li>Report <b>palpitations, dizziness, fainting</b> (torsades).</li></ul>
+<h4>Other warnings <span class=s>S13</span></h4>
+<p>Respiratory depression, addiction and overdose, accidental exposure, interactions, newborn withdrawal.</p>
 `},
 
-{id:'b21',ch:'51',bp:21,title:'Pancreatic insufficiency: signs & symptoms',region:'gut',slides:'43–44, 48–52',
-kc:'Chronic pancreatitis destroys exocrine function (↓enzymes and bicarbonate → STEATORRHEA: pale, bulky, frothy, foul stools with visible fat; weight loss) and endocrine function (→ DIABETES: polyuria, polydipsia, polyphagia).',
+{id:'b26',ch:'51',bp:26,title:'#26 Dextroamphetamine: monitoring, teaching, side effects',region:'brain',slides:'Ch 57: 7–9',
+kc:'Get ECG and BP before starting. Watch for tachycardia, dysrhythmias, HTN, anorexia. Schedule II: misuse can cause sudden cardiac death.',
 body:`
-<h4>Chronic pancreatitis <span class=s>S43</span></h4>
-<ul><li>Progressive destructive disease with remissions and exacerbations; inflammation and fibrosis → <b>pancreatic insufficiency</b>.</li>
-<li>Types: <b>chronic calcifying</b> (alcoholism) · <b>chronic obstructive</b> (gallstones) · <b>autoimmune</b> (immunoglobulins invade the pancreas, sometimes lungs/liver) · <b>idiopathic/hereditary</b> (gene mutations incl. <b>BRCA2</b>).</li></ul>
-<h4>Exocrine insufficiency <span class=s>S48</span></h4>
-<ul><li>Loss of exocrine function → ↓pancreatic secretions and <b>bicarbonate</b>.</li>
-<li>Enzyme secretion must be greatly reduced to produce <b>steatorrhea</b> (severe fat malabsorption).</li>
-<li>Stools: <b>pale, bulky, frothy, offensive odor</b> (colonic bacteria on unabsorbed lipids/proteins); <b>visible fat</b>.</li></ul>
-<h4>Endocrine loss <span class=s>S49–50</span></h4><p>"Which chronic disease?" → <b>diabetes mellitus</b>. Polyuria, polydipsia, polyphagia.</p>
-<h4>Key features <span class=s>S44, 51</span></h4>
-<p>Intense, <b>continuous, burning or gnawing</b> abdominal pain (major symptom) · tenderness · ascites · possible <b>LUQ mass</b> (pseudocyst/abscess) · respiratory compromise (adventitious/diminished sounds, dyspnea, orthopnea) · <b>steatorrhea, clay-colored stools</b> · weight loss · jaundice · dark urine · 3 P's.</p>
-<h4>Abdominal assessment <span class=s>S52</span></h4>
-<ul><li>Tenderness is <b>less intense</b> than in acute pancreatitis.</li><li>Massive <b>pancreatic ascites</b>: dullness on percussion, fluid wave test.</li><li>Auscultate lungs; observe for dyspnea/orthopnea.</li></ul>
-<h4>Interventions <span class=s>S45, 53–54</span></h4><p>Same 3 focuses: manage pain, maintain nutrition (PERT, #23), prevent recurrence. Flare: pain control, rest bowel/IV fluids, monitor amylase and lipase.</p>
+<h4>Drug <span class=s>S8</span></h4>
+<p>Amphetamine, <b>Schedule II</b>. Releases norepinephrine; ↑ NE, dopamine, serotonin → alertness, mood up, appetite down. ADHD and narcolepsy.</p>
+<h4>Side effects <span class=s>S8–9</span></h4>
+<ul><li><b>Tachycardia, dysrhythmias, hypertension</b>.</li><li>Anxiety, nausea, vomiting, diarrhea, anorexia.</li></ul>
+<h4>Monitoring</h4>
+<ul><li><b>ECG and BP before starting</b> <span class=s>S8</span>; then BP, HR.</li><li>Children: <b>height and weight</b>; sleep, appetite <b class=std>Std</b>.</li></ul>
+<h4>Contraindications <span class=s>S8</span></h4>
+<p>CV disorders (angina, dysrhythmias, hypertension), severe agitation or anxiety, pregnancy, history of illicit drug use.</p>
+<h4>Teaching <b class=std>Std</b></h4>
+<ul><li>Take in the morning; last dose at least 6 hr before bed.</li><li>Eat breakfast first; offer nutritious snacks.</li><li>Limit caffeine. Lock up and never share. Report chest pain or fainting.</li></ul>
+<div class=flag><b>Boxed:</b> high misuse potential; misuse can cause sudden death from CV events <span class=s>S8</span>.</div>
 `},
 
-{id:'b22',ch:'51',bp:22,title:'Lab values: pancreatitis',region:'gut',slides:'33, 78–79, 91–92',
-kc:'↑Amylase AND ↑lipase: always go by BOTH; falling levels = symptoms subsiding. Also ↑WBC, ↑ESR, ↑glucose, ↑bilirubin/alk phos/ALT (biliary cause). Contrast CT, ultrasound, x-ray.',
+{id:'b27',ch:'51',bp:27,title:'#27 Methylphenidate: what to monitor',region:'brain',slides:'Ch 57: 10',
+kc:'Monitor heart rate, rhythm and BP; weight (and growth in children); sleep; CBC (leukopenia, anemia). Priapism is possible.',
 body:`
-<h4>Labs on the slide <span class=s>S33</span></h4>
-<ul><li><b>Amylase, lipase</b>: "usually the KEYS to subsiding of symptoms too."</li><li>Serum bilirubin and alkaline phosphatase · <b>ALT</b> · <b>WBC</b> · <b>ESR</b>.</li>
-<li>Imaging: abdominal ultrasound, <b>contrast-enhanced CT</b>, abdominal x-ray.</li></ul>
-<h4>Reference ranges used in this lab <span class=s>S78–79</span></h4>
-<table class=t><tr><th>Lab</th><th>Range</th><th>In acute pancreatitis</th></tr>
-<tr><td>Amylase</td><td><b>23 to 85 U/L</b> (slide 79)</td><td>↑</td></tr>
-<tr><td>Lipase</td><td><b>0 to 160 U/L</b> (slide 79)</td><td>↑</td></tr>
-<tr><td>WBC</td><td>5,000 to 10,000/mm³ (NCLEX standard; slide 79 says 4,800 to 10,800)</td><td>↑</td></tr>
-<tr><td>Glucose, fasting</td><td>74 to 106 mg/dL (NCLEX standard; slide 79 says 82 to 110)</td><td>↑ (endocrine injury)</td></tr></table>
-<div class=flag><b>Slide conflict:</b> the S78 question stem prints lipase as 23–85 and amylase as 0–160; the S79 rationale prints the reverse. Your professor annotated: "<b>Do not like this question: always go by both amylase and lipase.</b>" This lab uses slide 79's ranges for amylase and lipase and reads them together. <b class=std>Std</b> Lipase stays elevated longer and is more pancreas-specific.</div>
-<p><b class=std>Std</b> Calcium may fall (ref 9.0 to 10.5 mg/dL) from fat necrosis binding calcium; triglycerides may be high as a cause.</p>
-<div class=trap><b>Glucose 136 mg/dL</b> in pancreatitis is expected and monitored. A rising RR is the priority (ARS Q2).</div>
+<h4>Monitor</h4>
+<table class=t><tr><th>Check</th><th>For <span class=s>S10</span></th></tr>
+<tr><td>HR, BP, rhythm</td><td>Tachycardia, dysrhythmias, hypertension</td></tr>
+<tr><td>Weight; height in children <b class=std>Std</b></td><td>Weight loss, appetite suppression</td></tr>
+<tr><td>CBC</td><td>Leukopenia, anemia</td></tr>
+<tr><td>Sleep and mood</td><td>Insomnia, anxiety, hyperactivity</td></tr>
+<tr><td>Skin and hair</td><td>Exfoliative dermatitis, alopecia</td></tr>
+<tr><td>Erection over 4 hr</td><td><b>Priapism</b>: emergency <b class=std>Std</b></td></tr></table>
+<h4>Drug <span class=s>S10</span></h4>
+<ul><li><b>Blocks reuptake of norepinephrine and dopamine</b>. ADHD, narcolepsy; immediate and extended release.</li><li>Contraindicated: CV conditions, history of drug misuse, hyperthyroidism.</li><li>Boxed: dependence.</li><li>Do not crush extended release <b class=std>Std</b>.</li></ul>
 `},
 
-{id:'b23',ch:'51',bp:23,title:'Pancreatic enzymes (PERT)',region:'meds',slides:'45–46, 55',
-kc:'Take WITH every meal AND snack. Do NOT chew or crush delayed-release/enteric forms. Record number and consistency of stools: working = FEWER, LESS FATTY stools.',
+{id:'b28',ch:'51',bp:28,title:'#28 Methylphenidate: diversion',region:'brain',slides:'Ch 57: 10 · Ch 58: 4',
+kc:'Schedule II with abuse risk. Diversion = giving or selling it to someone it was not prescribed for. Lock it up, count tablets, never share.',
 body:`
-<div class=card>
-<p><b>Standard of care</b> to prevent malnutrition, malabsorption and excessive weight loss <span class=s>S45, 55</span>.</p>
-<p>Capsules/tablets containing <b>amylase, lipase and protease</b>.</p>
-<p><b>"YOUR JOB: TEACH"</b> <span class=s>S55</span>: <b>no chewing or crushing</b> delayed-release capsules or enteric tablets; take <b>with all meals and snacks</b>.</p>
-<p>Dose depends on <b>severity of malabsorption</b> <span class=s>S46</span>.</p>
-<p>Monitor: <b>record number and consistency of stools per day</b>. Effective = <b>less frequent, less fatty stools</b> <span class=s>S46, 55</span>.</p></div>
-<p><b class=std>Std (ATI)</b> Swallow whole with water; don't mix with protein foods such as milk or with alkaline foods; wipe the lips (enzymes irritate mucosa); pork-derived (cultural/religious preference); monitor weight and blood glucose.</p>
-<div class=trap>"Larger stools" or "taking it once every morning" = needs teaching. "Fewer, less greasy stools" = effective.</div>
+<h4>Why it is diverted</h4>
+<ul><li><b>Schedule II</b> stimulant with abuse and dependence risk <span class=s>Ch 57 S10</span>.</li><li>Listed among misused stimulants <span class=s>Ch 58 S4</span>.</li></ul>
+<h4>Prevent <b class=std>Std</b></h4>
+<ul><li>Lock the supply; adult controls doses for children; <b>count tablets</b>.</li><li>Never share, sell or trade (illegal).</li><li>School doses kept and given by the nurse.</li><li>One prescriber, one pharmacy; new prescription for each fill.</li></ul>
+<h4>Red flags <b class=std>Std</b></h4>
+<p>Early refill requests, "lost" prescriptions, missing tablets, dose escalation, symptoms uncontrolled despite refills, peers asking for pills.</p>
 `},
 
-{id:'b24',ch:'51',bp:24,title:'Pancreatic cancer: symptoms & priorities',region:'gut',slides:'58–64, 67, 77',
-kc:'Diagnosed late (vague). Clay stools, dark urine, jaundice, dull pain radiating to the BACK, weight loss out of proportion to intake, NEW-onset diabetes, leg/calf pain. VTE is a COMMON complication (hypercoagulable).',
+{id:'b29',ch:'51',bp:29,title:'#29 Haloperidol: use',region:'brain',slides:'Ch 56: 5–8, 14',
+kc:'First-generation antipsychotic: acute psychosis, chronic schizophrenia, Tourette syndrome. Best on positive symptoms. NOT approved for dementia-related psychosis.',
 body:`
-<h4>Pathophysiology <span class=s>S58–60</span></h4>
-<ul><li><b>Difficult to diagnose</b>; often end stage at diagnosis; treatment has limited results; <b>low 5-year survival</b>.</li>
-<li><b>VTE is a common complication</b>: necrotic tumor products are <b>thromboplastic</b> → hypercoagulable state.</li>
-<li>Primary tumors are generally <b>adenocarcinomas</b>; grow rapidly and spread by direct extension to stomach, duodenum, gallbladder, intestine and via lymph/vascular systems to lung, peritoneum, liver, spleen, nodes.</li>
-<li>Cancer cells: <b>invasion and metastasis</b>.</li></ul>
-<h4>Risk factors <span class=s>S61</span></h4><p><b>Smoking/tobacco</b> · obesity · <b>chronic pancreatitis</b> · cirrhosis · <b>age over 65</b> · genetic syndromes · occupational metal exposure (metalworking, aluminum).</p>
-<h4>Signs <span class=s>S62–63</span></h4>
-<ul><li><b>Clay-colored stools, dark urine</b>; <b>jaundice</b> (late, advanced) and icterus.</li>
-<li>Abdominal pain: <b>vague, dull, nonspecific, radiating to the back</b>.</li>
-<li><b>Weight loss</b>, anorexia, N/V; <b>glucose intolerance / new-onset diabetes</b>.</li>
-<li>Splenomegaly, flatulence, GI bleeding, ascites, <b>leg or calf pain (thrombophlebitis)</b>, weakness, fatigue.</li>
-<li>Professor's note: food "tastes like metal," "rotten," "rancid"; <b>losing weight without eating much less</b>. Ask WHY.</li></ul>
-<h4>Why the weight loss <span class=s>S64</span></h4><p>Cancer cells ignore growth limits, use more nutrient energy (glucose, protein), change their walls, don't die → <b>↑metabolism, never enough calories for demand</b>; the bigger the tumor, the greater the demand.</p>
-<h4>Treatment <span class=s>S67–68</span></h4>
-<ul><li>Chemo: <b>FOLFIRINOX</b> × 6 months (folinic acid, 5-FU, irinotecan, oxaliplatin); 2nd choice gemcitabine + capecitabine, or gemcitabine + nab-paclitaxel (metastatic). <span class=flag-inline>Slide spells it "FOLFORINOX."</span></li>
-<li><b>Biliary stents</b> for obstruction in high surgical risk → relieve pain. Radiation.</li>
-<li>Surgery = only effective treatment, only for small tumors (see #27).</li></ul>
-<h4>Priorities</h4>
-<p>VTE surveillance (calf pain, swelling, sudden dyspnea), pain control, nutrition, glucose monitoring, biliary obstruction cues. <b>Palliative care</b> <span class=s>S77</span>: treatment of symptoms only (may include chemo, RT, surgery to reduce tumor burden); diagnosis often months before death; help the client prepare for end-of-life care.</p>
+<h4>Uses <span class=s>S8</span></h4>
+<ul><li><b>Acute psychosis</b></li><li><b>Chronic schizophrenia</b></li><li><b>Tourette syndrome</b></li></ul>
+<h4>What it targets <span class=s>S5–8</span></h4>
+<ul><li>Blocks postsynaptic dopamine receptors.</li><li>More effective for <b>positive</b> symptoms (hallucinations, delusions, disorganized speech) than negative ones.</li></ul>
+<h4>Not for <span class=s>S8–9</span></h4><p><b>Dementia-related psychosis</b> (boxed: higher death risk).</p>
+<h4>Giving it <span class=s>S14</span></h4>
+<ul><li>Acute episode may need <b>IM</b> and hospitalization.</li><li>Control usually in <b>48–72 hr</b>, then oral.</li><li>Maintenance: once daily at bedtime preferred.</li></ul>
 `},
 
-{id:'b25',ch:'51',bp:25,title:'Labs & diagnosis of pancreatic cancer',region:'gut',slides:'65–66',
-kc:'↑Amylase, lipase, alk phos, bilirubin. CEA elevated in most (early information). CA 19-9 = monitor a PROVEN diagnosis and surveil for spread/recurrence. Endoscopic ultrasound (EUS) = gold standard.',
+{id:'b30',ch:'51',bp:30,title:'#30 Haloperidol: side effects',region:'brain',slides:'Ch 56: 8–10',
+kc:'EPS (tardive dyskinesia, dystonia, akathisia, parkinsonism), neuroleptic malignant syndrome (fever + rigidity), QT prolongation. Boxed: death in older adults with dementia.',
 body:`
-<table class=t><tr><th>Test</th><th>Use (slide)</th></tr>
-<tr><td>Serum amylase, lipase, alk phos, bilirubin</td><td><b>Increased</b> <span class=s>S65</span></td></tr>
-<tr><td><b>CEA</b> (<b class=std>Std</b> ref under 2.5 ng/mL nonsmoker)</td><td>Elevated in <b>most</b> clients; may provide <b>early information</b> about tumor cells</td></tr>
-<tr><td><b>CA 19-9</b> (<b class=std>Std</b> ref under 37 U/mL)</td><td>Useful for <b>monitoring a proven diagnosis</b> and <b>surveillance for spread or recurrence</b></td></tr>
-<tr><td><b>Endoscopic ultrasonography (EUS)</b></td><td><b>Gold standard</b> for tumor detection and diagnosis <span class=s>S66</span></td></tr>
-<tr><td>ERCP, CT</td><td>Visual diagnostic data</td></tr>
-<tr><td>PTC with PTBD</td><td>Alternative to ERCP: percutaneous transhepatic cholangiography with biliary drain placement</td></tr></table>
-<div class=trap><b>CEA vs CA 19-9:</b> CEA → early information/presence; CA 19-9 → tracking an established diagnosis, spread, recurrence. Neither alone is the gold standard; EUS is.</div>
+<h4>EPS and NMS <span class=s>S10</span></h4>
+<table class=t><tr><th>Effect</th><th>Looks like</th><th>Action <b class=std>Std</b></th></tr>
+<tr><td><b>Dystonia</b></td><td>Twisting, repetitive movements of neck, face, eyes, tongue</td><td>Airway; IM/IV diphenhydramine or benztropine</td></tr>
+<tr><td><b>Akathisia</b></td><td>Restless, cannot be still</td><td>Do not mistake for agitation; report</td></tr>
+<tr><td><b>Parkinsonism</b></td><td>Rigidity, tremor, shuffling, mask face, drooling</td><td>Benztropine; fall precautions</td></tr>
+<tr><td><b>Tardive dyskinesia</b></td><td>Lip smacking, tongue protrusion, grimaces</td><td>Screen (AIMS); report early; may be permanent</td></tr>
+<tr><td><b>NMS</b></td><td>Fever, rigidity, respiratory failure, kidney injury, confusion</td><td>Stop drug; emergency; cool, hydrate</td></tr></table>
+<h4>Cardiac <span class=s>S9</span></h4><p>Abnormal T waves, <b>QT prolongation</b>, torsades, tachycardia, sudden death.</p>
+<h4>Warnings <span class=s>S8–9</span></h4>
+<ul><li>Boxed: ↑ death in older adults with dementia-related psychosis (cardiovascular, infection).</li><li>Third-trimester exposure: newborn EPS and withdrawal.</li></ul>
 `},
 
-{id:'b26',ch:'51',bp:26,title:'NG tube maintenance',region:'gut',slides:'37, 70–71',
-kc:'Low continuous or high intermittent suction; keep attached/secured; no drainage → flush/irrigate per order and check return; measure output (may need replacement); HOB ≥30° ("ignore the picture with HOB flat"); check pH for gastric placement.',
+{id:'b31',ch:'51',bp:31,title:'#31 Clozapine: side effects',region:'brain',slides:'Ch 56: 11',
+kc:'Fatal agranulocytosis (watch ANC, report fever/sore throat), seizures, hyperglycemia and weight gain, myocarditis, severe constipation. Lower EPS risk.',
 body:`
-<h4>Slide 71</h4>
-<ul><li>Suction: <b>low continuous</b> or <b>high intermittent</b>.</li><li><b>Keep it attached/secured</b> to the client.</li>
-<li><b>No drainage</b> → flush/irrigate, with return.</li><li><b>Measure output</b>; may need <b>fluid replacement</b> based on output.</li>
-<li><b>HOB at least 30°</b>. Slide asks WHY → prevents aspiration/reflux, reduces tension on suture lines, helps lung expansion <b class=std>Std</b>.</li>
-<li><b>Check pH</b> to confirm gastric placement.</li></ul>
-<h4>Indications in this chapter</h4>
-<ul><li>After Whipple: <b>decompress the stomach</b>, monitor drainage and patency <span class=s>S70</span>.</li>
-<li>Pancreatitis: only for continuous vomiting or biliary obstruction <span class=s>S37</span>.</li>
-<li>Ch 50: after variceal bleed / TIPS to detect new bleeding.</li></ul>
-<p><b class=std>Std</b> Gastric aspirate pH 1 to 5.5; X-ray is the gold standard for initial placement; mouth and nares care; monitor electrolytes (K⁺, Cl⁻ loss → metabolic alkalosis); don't reposition an NG after gastric/Whipple surgery without the surgeon (anastomosis); irrigate with NS per order.</p>
+<h4>Boxed <span class=s>S11</span></h4>
+<ul><li><b>Fatal agranulocytosis</b></li><li><b>Seizures</b></li><li><b>Hyperglycemia and weight gain</b></li><li>Higher death risk with dementia</li></ul>
+<h4>Other <span class=s>S11</span></h4>
+<ul><li>ECG changes, <b>myocarditis</b>, MI.</li><li><b>Severe constipation</b>.</li></ul>
+<h4>Monitor <b class=std>Std</b></h4>
+<ul><li><b>ANC</b>: baseline (at least 1500/mm³), weekly for 6 months, then less often. Fever, sore throat → call now.</li><li>Glucose, A1C, lipids, weight.</li><li>Chest pain, tachycardia, dyspnea → myocarditis.</li><li>Bowel pattern; fluids and fiber. Also drooling, sedation, orthostasis.</li></ul>
+<h4>Class <span class=s>S5, 11</span></h4>
+<p>Second-generation: <b>less EPS and tardive dyskinesia</b>; better for negative symptoms.</p>
 `},
 
-{id:'b27',ch:'51',bp:27,title:'Whipple procedure',region:'gut',slides:'68–75',
-kc:'Pancreaticoduodenectomy for cancer of the pancreatic HEAD. Post-op: NG decompression, semi-Fowler\'s, drains dependent with no kinks; drainage should be serosanguineous. Clear/colorless/bile-tinged or frank blood with ↑output = anastomosis leak (days 7–10). Check glucose often.',
+{id:'b32',ch:'51',bp:32,title:'#32 Fluoxetine: how to take & who needs extra care',region:'brain',slides:'Ch 55: 8, 12, 19',
+kc:'Daily, in the morning; 2–4 weeks to work; do not stop suddenly. Extra care: children and young adults (suicidal ideation), diabetes (hypoglycemia), bleeding risk. Never with an MAOI.',
 body:`
-<h4>Surgical options <span class=s>S68</span></h4><p>Resection = only effective treatment, small tumors only. Partial pancreatectomy preferred for resectable/borderline; <b>Whipple</b>; <b>pylorus-preserving pancreaticoduodenectomy (PPPD)</b>; MIS most preferred; radical pancreatectomy for localized but advanced.</p>
-<h4>What's removed <span class=s>S69</span></h4>
-<p>Proximal <b>head of the pancreas</b>, <b>duodenum</b>, part of the <b>jejunum</b>, the <b>stomach</b> (partial or total), the <b>gallbladder</b> ± <b>spleen</b>. Anastomoses: pancreaticojejunostomy, choledochojejunostomy, gastrojejunostomy.</p>
-<h4>Post-op <span class=s>S70</span></h4>
-<ul><li><b>NG tube</b> to decompress the stomach; monitor drainage and patency.</li>
-<li><b>Semi-Fowler's</b>: reduces tension on suture line/anastomosis and optimizes lung expansion.</li>
-<li>Biliary drainage tubes (open approach): assess for <b>tension or kinking</b>, keep <b>dependent</b>.</li>
-<li>Drainage should be <b>serosanguineous</b>. <b>Clear, colorless, bile-tinged drainage or frank blood with ↑output</b> = disruption/<b>leak of an anastomosis</b>; most within <b>7–10 days</b>. Hemorrhage can be early or late.</li></ul>
-<h4>Complications <span class=s>S72–73</span></h4>
-<table class=t><tr><th>System</th><th>Complications</th></tr>
-<tr><td>Cardiovascular</td><td>Hemorrhage at anastomoses → hypovolemia, MI, HF, thrombophlebitis</td></tr>
-<tr><td>Pulmonary</td><td>Atelectasis, pneumonia, PE, ARDS, pulmonary edema</td></tr>
-<tr><td>Endocrine/renal</td><td><b>Unstable diabetes</b>, CKD</td></tr>
-<tr><td>GI</td><td>Paralytic ileus, gastric retention, gastric ulceration, bowel obstruction from peritonitis, acute pancreatitis, hepatic failure, mesenteric thrombosis</td></tr>
-<tr><td>Integumentary</td><td>Infection, dehiscence, <b>fistulas</b> (pancreatic, gastric, biliary)</td></tr></table>
-<h4>Monitor for <span class=s>S74</span></h4>
-<ul><li><b>Diabetes</b> → check blood glucose often.</li><li><b>Hemorrhage</b> → pulse, BP, skin color, mental status/LOC.</li>
-<li><b>Wound infection</b> → temperature; redness/hyperpigmentation and <b>induration</b>.</li><li><b>Bowel obstruction</b> → bowel sounds, stools.</li>
-<li><b>Intra-abdominal abscess</b> → temperature + report of severe pain.</li></ul>
-<h4>Nutrition <span class=s>S75</span></h4><p><b>Jejunostomy</b> enteral feedings preferred (prevent reflux, facilitate absorption) or TPN; monitor <b>prealbumin</b> (<b class=std>Std</b> ref 15 to 36 mg/dL) and <b>albumin</b>.</p>
+<h4>How to take</h4>
+<ul><li>Every day; improvement takes <b>2–4 weeks</b> <span class=s>S8</span>.</li><li>In the <b>morning</b> (insomnia) <b class=std>Std</b>; with food if GI upset <b class=std>Std</b>.</li><li>Do not stop suddenly; <b>taper over 6–8 weeks</b> <span class=s>S19</span>.</li></ul>
+<h4>Extra care <span class=s>S12</span></h4>
+<table class=t><tr><th>Who</th><th>Watch</th></tr>
+<tr><td><b>Children and young adults</b></td><td>Boxed: suicidal ideation</td></tr>
+<tr><td><b>Diabetes</b></td><td>Hypoglycemia</td></tr>
+<tr><td>Bleeding risk (NSAIDs, anticoagulants <b class=std>Std</b>)</td><td>GI bleeding</td></tr>
+<tr><td>On an <b>MAOI</b></td><td>Contraindicated: serotonin syndrome. Wait 5 weeks after fluoxetine before an MAOI <b class=std>Std</b></td></tr></table>
+<h4>Side effects <span class=s>S12</span></h4><p>GI upset, sexual dysfunction, anxiety, nervousness, insomnia.</p>
+<h4>Serotonin syndrome <span class=s>S12</span></h4><p>High fever, hypertension, agitation, delirium, seizures. Stop and get emergency care.</p>
+<h4>Uses <span class=s>S12</span></h4><p>First choice for depression; anxiety, OCD, bulimia, PMDD.</p>
+`},
+
+{id:'b33',ch:'51',bp:33,title:'#33 Venlafaxine: MOA',region:'brain',slides:'Ch 55: 13',
+kc:'SNRI: blocks reuptake of serotonin AND norepinephrine, raising both in the brain.',
+body:`
+<h4>Mechanism <span class=s>S13</span></h4><p><b>Prevents reuptake of serotonin and norepinephrine</b> → more of both available.</p>
+<h4>Contrast <span class=s>S11–15</span></h4>
+<table class=t><tr><th>Drug</th><th>Mechanism</th></tr>
+<tr><td>Fluoxetine (SSRI)</td><td>Blocks serotonin reuptake only</td></tr>
+<tr><td><b>Venlafaxine (SNRI)</b></td><td>Blocks serotonin + norepinephrine reuptake</td></tr>
+<tr><td>Imipramine (TCA)</td><td>Blocks NE + serotonin reuptake, plus anticholinergic effects</td></tr>
+<tr><td>Phenelzine (MAOI)</td><td>Irreversibly blocks the enzyme MAO</td></tr></table>
+<h4>Because of the norepinephrine <span class=s>S13</span></h4><p>Hypertension, tachycardia, sweating, insomnia: check BP.</p>
+<ul><li>Also dizziness, anxiety, anorexia, weight loss, N/V, sexual dysfunction, rash. Same boxed SI warning.</li><li>MAOI: 14 days apart (serotonin syndrome).</li></ul>
+`},
+
+{id:'b34',ch:'51',bp:34,title:'#34 Phenelzine: diet',region:'brain',slides:'Ch 55: 14',
+kc:'Avoid tyramine (hypertensive crisis): aged cheese, cured/smoked meats, fermented foods, soy sauce, sauerkraut, tap beer, red wine, fava beans.',
+body:`
+<h4>Rule <span class=s>S14</span></h4><p>MAOI + <b>tyramine</b> → <b>hypertensive crisis</b>.</p>
+<h4>Foods <b class=std>Std</b></h4>
+<table class=t><tr><th>Avoid</th><th>Generally safe</th></tr>
+<tr><td>Aged cheese (cheddar, blue, parmesan, swiss)</td><td>Cottage cheese, cream cheese</td></tr>
+<tr><td>Salami, pepperoni, cured or smoked meat or fish</td><td>Fresh meat, poultry, fish</td></tr>
+<tr><td>Soy sauce, miso, sauerkraut, kimchi, yeast extract</td><td>Fresh vegetables</td></tr>
+<tr><td>Fava beans, overripe or fermented fruit</td><td>Fresh fruit</td></tr>
+<tr><td>Tap/draft beer, red wine</td><td>Water, juice</td></tr></table>
+<h4>Warning signs <b class=std>Std</b></h4>
+<p>Sudden severe headache, stiff neck, palpitations, sweating, vomiting → emergency. Keep the diet for 2 weeks after stopping.</p>
+<h4>Drug <span class=s>S14</span></h4>
+<ul><li>Third-line; binds MAO irreversibly.</li><li>Dysrhythmias, drowsiness, dizziness, sexual dysfunction, orthostatic hypotension.</li><li>No elective surgery; many drug interactions.</li></ul>
+`},
+
+{id:'b35',ch:'51',bp:35,title:'#35 Bupropion: adverse effects',region:'brain',slides:'Ch 55: 15',
+kc:'Seizures, agitation, anxiety, excitement, restlessness. Boxed neuropsychiatric reactions when used for smoking cessation.',
+body:`
+<h4>Adverse effects <span class=s>S15</span></h4>
+<ul><li><b>Seizures</b></li><li>Agitation, anxiety, excitement, restlessness (a sedative may be needed at first)</li><li>Boxed: neuropsychiatric reactions when given for smoking cessation</li></ul>
+<h4>Seizure risk is higher with <b class=std>Std</b></h4>
+<p>Seizure disorder, bulimia or anorexia, abrupt alcohol or benzodiazepine withdrawal, head injury, high doses. These are contraindications or cautions. Also insomnia, dry mouth, weight loss.</p>
+<h4>Uses <span class=s>S15</span></h4><p>Depression, seasonal affective disorder, smoking cessation; can be added to an SSRI.</p>
+<div class=flag>Slide 15 says it "inhibits dopamine, norepinephrine, and serotonin" and "neurophysiological reactions". <b class=std>Std</b> It mainly blocks norepinephrine and dopamine reuptake; the warning is about neuropsychiatric reactions.</div>
+`},
+
+{id:'b36',ch:'51',bp:36,title:'#36 Acute EtOH use & benzodiazepines',region:'brain',slides:'Ch 54: 14–16 · Ch 53: 15',
+kc:'Contraindicated in acute alcohol intoxication: additive CNS and respiratory depression. Benzos treat WITHDRAWAL, not intoxication.',
+body:`
+<h4>Intoxicated = hold <span class=s>Ch 53 S15</span></h4>
+<ul><li><b>Acute alcohol intoxication is a contraindication</b>.</li><li>Alcohol + benzodiazepine → additive CNS depression; overdose can be fatal <span class=s>Ch 54 S14</span>.</li></ul>
+<table class=t><tr><th>State</th><th>Benzodiazepine?</th></tr>
+<tr><td>Drunk now</td><td><b>No</b></td></tr>
+<tr><td>Withdrawing (tremor, agitation, high HR/BP)</td><td><b>Yes</b> <span class=s>Ch 54 S15</span></td></tr></table>
+<h4>Overdose <span class=s>Ch 54 S16</span></h4><p>Labored breathing, weakness, stupor, coma → airway first, then <b>flumazenil</b>. Flumazenil can cause seizures in dependent clients <b class=std>Std</b>.</p>
+`},
+
+{id:'b37',ch:'51',bp:37,title:'#37 Zolpidem: risk with extended use',region:'brain',slides:'Ch 54: 20',
+kc:'Short-term only. Longer use brings dependence: rebound insomnia 1–2 nights after stopping, and withdrawal if stopped abruptly after a week or more.',
+body:`
+<h4>Extended use <span class=s>S20</span></h4>
+<ul><li><b>Approved for short-term use only</b>; controlled substance.</li><li><b>Rebound insomnia</b> 1–2 nights after stopping.</li><li><b>Withdrawal symptoms</b> if stopped abruptly after a week or more.</li></ul>
+<h4>Other risks <span class=s>S20</span></h4>
+<ul><li>Daytime drowsiness, dizziness, nausea, <b>anterograde amnesia</b>, hallucinations.</li><li>Intentional overdose: <b>screen for depression</b>.</li></ul>
+<h4>Teaching <b class=std>Std</b></h4>
+<ul><li>Take at bedtime only with 7–8 hr to sleep; not with or just after a heavy meal.</li><li>No alcohol. Report sleep-walking or sleep-driving and stop.</li></ul>
+`},
+
+{id:'x51a',ch:'51',bp:0,title:'Also on Ch 54: anxiety, insomnia, other sleep drugs',region:'brain',slides:'Ch 54: 2–21',
+kc:'SSRIs and other antidepressants are first-line for chronic anxiety; benzodiazepines are short-term. Baseline lab before a benzodiazepine: liver enzymes. Suvorexant: not with narcolepsy.',
+body:`
+<h4>Terms <span class=s>S2</span></h4><p>Anxiolytic (anxiety), sedative (calm), hypnotic (sleep): all CNS depressants; effect depends on dose.</p>
+<h4>Anxiety <span class=s>S3–7</span></h4>
+<ul><li>Situational anxiety is normal and can motivate; a disorder impairs daily function. PTSD overlaps.</li><li>↑ norepinephrine, ↓ GABA; HPA axis, serotonin.</li><li>Muscle tension, restlessness, tremor; dyspnea, palpitations, sweating, GI upset; vigilance, insomnia.</li></ul>
+<h4>Insomnia <span class=s>S8–11</span></h4>
+<ul><li>Most common sleep disorder; chronic over 1 month; 57% of older adults.</li><li>Stages III–IV are deep, restorative sleep.</li><li>Fatigue, irritability, poor concentration; trying harder worsens it.</li></ul>
+<h4>Drug groups <span class=s>S12–13</span></h4><p>Benzodiazepines, nonbenzodiazepine hypnotics, orexin antagonists, OTC antihistamines, herbals. Chronic anxiety: <b>SSRIs, TCAs, newer antidepressants first</b>. Benzodiazepines not for children.</p>
+<h4>Diazepam <span class=s>S14–17</span></h4>
+<ul><li>Enhances GABA. Wide safety margin alone. Schedule IV; taper.</li><li>Anxiety, sleep, seizures, pre-op, alcohol withdrawal. Does not treat comorbid depression.</li><li>Older adults clear it slowly. Baseline: <b>liver enzymes</b>.</li></ul>
+<table class=t><tr><th>Drug</th><th>Points <span class=s>S18–21</span></th></tr>
+<tr><td>Eszopiclone</td><td>Long-term OK; right before bed; no high-fat meal; amnesia, behavior change; controlled</td></tr>
+<tr><td>Ramelteon</td><td>Melatonin agonist; falling asleep; <b>not controlled</b>; ↓ testosterone; no alcohol or high-fat meal; long-term OK</td></tr>
+<tr><td>Zaleplon</td><td>7–10 days only; falling asleep; controlled</td></tr>
+<tr><td>Suvorexant (Belsomra)</td><td>Blocks orexin A and B; staying asleep; abnormal dreams, sleep paralysis, SI; <b>no narcolepsy</b></td></tr></table>
+`},
+
+{id:'x51b',ch:'51',bp:0,title:'Also on Ch 55: mood disorders, TCAs, lithium, others',region:'brain',slides:'Ch 55: 2–19',
+kc:'Antidepressants take 2–4 weeks and are tapered over 6–8 weeks. TCAs are the most toxic in overdose. Lithium level stays below 1.5 mEq/L.',
+body:`
+<h4>Disorders <span class=s>S2–6</span></h4>
+<ul><li>Depression: women 2× men; not normal aging. Persistent depressive disorder = chronic low-grade.</li><li>New agitation, insomnia, impulsivity, hostility or hypomania may signal worsening or suicidality.</li><li>Bipolar I: depression + mania. II: depression + hypomania. Cyclothymia: milder swings.</li></ul>
+<h4>All antidepressants <span class=s>S7–10, 17–19</span></h4>
+<ul><li>2–4 weeks to work; liver metabolism, many interactions.</li><li>Used after 2+ weeks of impairing symptoms; also anxiety, enuresis, neuropathic pain.</li><li>Discontinuation syndrome: dizziness, GI upset, anxiety, sleep problems, headache; severe: aggression, hypomania, SI. Taper.</li><li>Choose by age, conditions, past response, adverse effects, cost, family history.</li></ul>
+<h4>Imipramine (TCA) <span class=s>S11</span></h4>
+<ul><li>Second-line; depression, enuresis.</li><li>Sedation, orthostasis, dysrhythmias, anticholinergic effects. Boxed SI (24 and under).</li><li>Overdose in 1–4 hr: death by cardiac or respiratory failure.</li><li>Abrupt stop: cholinergic rebound.</li></ul>
+<h4>Mirtazapine, trazodone <span class=s>S15</span></h4>
+<ul><li>Mirtazapine: drowsiness, ↑ appetite and weight, dry mouth; <b>agranulocytosis</b>; no CNS depressants or MAOIs.</li><li>Trazodone: mostly for sleep.</li></ul>
+<h4>Lithium <span class=s>S16</span></h4>
+<ul><li>Treats and prevents mania.</li><li>Metallic taste, hand tremor, nausea, diarrhea, polyuria, thirst, weakness, edema, weight gain; thyroid checks.</li><li>Levels several times weekly at first, then every 3 months; <b>below 1.5 mEq/L</b>; narrow window.</li><li>Therapeutic 0.6–1.2 mEq/L; keep salt and fluid intake steady; no NSAIDs <b class=std>Std</b>.</li></ul>
+`},
+
+{id:'x51c',ch:'51',bp:0,title:'Also on Ch 56: psychosis, schizophrenia, goals',region:'brain',slides:'Ch 56: 2–8, 12–15',
+kc:'Positive symptoms = added (hallucinations, delusions). Negative = lost (pleasure, affect, motivation). Treat at least 1 year after a first episode.',
+body:`
+<h4>Psychosis <span class=s>S2–4</span></h4>
+<ul><li>Disorganized thought, hallucinations, delusions, blunted affect, bizarre or hostile behavior, decline in function.</li><li><b>Hallucination</b>: perceives what is not there. <b>Delusion</b>: fixed false belief.</li><li>Also seen in delirium and dementia.</li></ul>
+<table class=t><tr><th>Positive (↑ dopamine) <span class=s>S6</span></th><th>Negative (↓ dopamine) <span class=s>S7</span></th></tr>
+<tr><td>Hallucinations, delusions, disorganized speech, poor concentration, movement problems</td><td>Anhedonia, blunted affect, avolition, withdrawal, little speech, poor hygiene</td></tr></table>
+<ul><li>Sexes equally affected; starts adolescence/early adulthood, earlier in males <span class=s>S5</span>.</li><li>Chlorpromazine: first-generation prototype, mainly schizophrenia <span class=s>S8</span>.</li></ul>
+<h4>Goals <span class=s>S12–13</span></h4>
+<ul><li>Week 1: fewer symptoms, normal sleep and eating. Then self-care, socializing.</li><li>Long term: coping, function, prevent relapse.</li></ul>
+<h4>Duration <span class=s>S14–15</span></h4>
+<ul><li>At least 1 year after the first episode; 5 years or life after repeats.</li><li>Relapse is high when stopped. Low-dose maintenance prevents it.</li></ul>
+`},
+
+{id:'x51d',ch:'51',bp:0,title:'Also on Ch 57: ADHD, narcolepsy, other drugs',region:'brain',slides:'Ch 57: 2–7, 11',
+kc:'ADHD symptoms must appear in 2 or more settings. Atomoxetine is not controlled (boxed suicidal ideation). Guanfacine lowers BP and HR.',
+body:`
+<h4>ADHD <span class=s>S2–4</span></h4>
+<ul><li>Diagnosed ages 3–8; 20–30% continue.</li><li>Inattention, impulsivity, overactivity in <b>2+ settings</b>.</li><li>Best outcome: behavior management + drugs. Goals: symptom control, learning, peer relations.</li></ul>
+<h4>Narcolepsy <span class=s>S5–6</span></h4>
+<ul><li>Daytime sleep attacks, <b>cataplexy</b>, hypnagogic hallucinations, sleep paralysis. Not insomnia.</li><li>Regular sleep schedule, avoid shift work, short naps.</li></ul>
+<table class=t><tr><th>Drug</th><th>Points <span class=s>S11</span></th></tr>
+<tr><td>Atomoxetine (Strattera)</td><td>Selective NE reuptake inhibitor; second-line; <b>not controlled</b>; boxed SI in children/young adults</td></tr>
+<tr><td>Guanfacine</td><td>Antihypertensive; acts on prefrontal cortex; bradycardia, hypotension</td></tr>
+<tr><td>Sodium oxybate</td><td>Cataplexy and daytime sleepiness; boxed CNS depression and misuse</td></tr></table>
+`},
+
+{id:'x51e',ch:'51',bp:0,title:'Also on Ch 58: substance use basics',region:'brain',slides:'Ch 58: 2–10',
+kc:'Tolerance = more drug for the same effect. Physical dependence = withdrawal when stopped. Antidotes: opioids → naloxone, benzodiazepines → flumazenil.',
+body:`
+<ul><li><b>Substance use disorder:</b> maladaptive use causing impairment, dependence, organ damage.</li></ul>
+<table class=t><tr><th>Group</th><th>Examples</th></tr>
+<tr><td>Depressants</td><td>Alcohol, benzodiazepines, sedative-hypnotics, opioids</td></tr>
+<tr><td>Stimulants</td><td>Cocaine, methamphetamine, methylphenidate, nicotine</td></tr>
+<tr><td>Mind-altering</td><td>Marijuana, MDMA</td></tr></table>
+<ul><li><b>Tolerance:</b> dose rises for pleasure and to avoid withdrawal.</li><li><b>Psychological dependence:</b> craving. <b>Physical:</b> withdrawal.</li><li>Dopaminergic: alcohol, amphetamines, cocaine, nicotine, opiates. Noradrenergic: amphetamines, cocaine.</li><li>Risk: drug, amount, route, genetics, environment, peers.</li><li>Prevention: less availability and demand, careful prescribing, education.</li><li>Goals: detox, abstinence, relapse prevention; therapy and support groups.</li></ul>
 `}
 );
