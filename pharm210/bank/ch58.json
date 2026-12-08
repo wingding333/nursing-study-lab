@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "m58-01",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Naloxone intended effect is reversal of opioid respiratory depression",
+  "stem": "A nurse in the emergency department is caring for Devon Okafor, 29, who was found unresponsive after a suspected heroin overdose. Respirations are 6/min with pinpoint pupils. The nurse administers naloxone. Which finding best shows that the medication has had its intended effect?",
+  "st": "Name the thing that kills in this overdose, then pick the finding that shows it is reversed.",
+  "src": "Ch 58 S3, S15",
+  "o": [
+   [
+    "Respiratory rate rises from 6/min to 14/min",
+    1,
+    "Respiratory depression is the usual cause of opioid death, so restored breathing in Devon is the goal of naloxone."
+   ],
+   [
+    "Client reports that the craving for heroin is gone",
+    0,
+    "Naloxone does not treat craving. Methadone and naltrexone are used for that purpose."
+   ],
+   [
+    "Heart rate rises from 62/min to 118/min with tremor",
+    0,
+    "This suggests precipitated withdrawal, an unwanted consequence rather than the goal."
+   ],
+   [
+    "Pupils remain constricted and the client rests quietly",
+    0,
+    "Persistent miosis and sleepiness suggest the opioid effect has not been reversed."
+   ]
+  ]
+ },
+ {
+  "id": "m58-02",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Naloxone is short acting; sedation can return and need repeat doses",
+  "stem": "A nurse is caring for Priya Raman, 41, who woke after one dose of naloxone for an overdose of a long-acting opioid. Forty-five minutes later she is difficult to arouse and her respirations are 8/min. Which action should the nurse take?",
+  "st": "Compare how long the antidote lasts with how long the opioid lasts.",
+  "src": "Std",
+  "o": [
+   [
+    "Prepare another dose of naloxone and support ventilation",
+    1,
+    "Naloxone can wear off before a long-acting opioid does, so Priya's returning respiratory depression calls for airway support and a repeat dose."
+   ],
+   [
+    "Allow her to sleep because the overdose was already reversed",
+    0,
+    "One response to naloxone does not rule out recurrence. A rate of 8/min is dangerous."
+   ],
+   [
+    "Prepare flumazenil to reverse the remaining sedation",
+    0,
+    "Flumazenil reverses benzodiazepines. Priya took an opioid."
+   ],
+   [
+    "Give the first dose of oral naltrexone to block the opioid",
+    0,
+    "Naltrexone is used for dependence after detoxification, not for acute respiratory depression."
+   ]
+  ]
+ },
+ {
+  "id": "m58-03",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "sata",
+  "fx": "Naloxone can precipitate acute withdrawal in opioid-dependent clients",
+  "stem": "Luis Ferreira, 36, has used opioids daily for 2 years and has just received naloxone for an overdose. Which findings should the nurse anticipate as signs of precipitated opioid withdrawal? Select all that apply.",
+  "st": "Withdrawal is the opposite of the drug effect: opioids slow everything down.",
+  "src": "Std",
+  "o": [
+   [
+    "Agitation and restlessness",
+    1,
+    "Abrupt removal of opioid effect causes agitation in a dependent client like Luis."
+   ],
+   [
+    "Nausea, vomiting, and diarrhea",
+    1,
+    "Gastrointestinal activity rebounds once the opioid is displaced; protect his airway."
+   ],
+   [
+    "Sweating and piloerection",
+    1,
+    "These are autonomic signs of opioid withdrawal."
+   ],
+   [
+    "Yawning, tearing, and rhinorrhea",
+    1,
+    "These are classic opioid withdrawal findings."
+   ],
+   [
+    "Pinpoint pupils",
+    0,
+    "Miosis is an opioid effect. Withdrawal produces dilated pupils."
+   ],
+   [
+    "Respiratory rate of 7/min",
+    0,
+    "This indicates ongoing or returning opioid toxicity, not withdrawal."
+   ],
+   [
+    "Constipation",
+    0,
+    "Constipation is caused by opioid use; withdrawal causes diarrhea."
+   ]
+  ]
+ },
+ {
+  "id": "m58-04",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "mc",
+  "fx": "Opioids with chlordiazepoxide cause respiratory depression (boxed warning)",
+  "stem": "A nurse is reviewing new prescriptions for Marguerite Hale, 52, who is taking chlordiazepoxide. Which prescription should the nurse question?",
+  "st": "Look for the second CNS depressant with a boxed warning.",
+  "src": "Ch 58 S11; Ch 54 S14",
+  "o": [
+   [
+    "Hydrocodone with acetaminophen for back pain",
+    1,
+    "Hydrocodone is an opioid. Combined with chlordiazepoxide it carries a boxed warning for respiratory depression and death."
+   ],
+   [
+    "Thiamine supplement once daily",
+    0,
+    "Thiamine is commonly given to clients with alcohol use disorder and does not add sedation."
+   ],
+   [
+    "Folic acid supplement once daily",
+    0,
+    "Folic acid corrects a common deficiency and is not a CNS depressant."
+   ],
+   [
+    "Acetaminophen as needed for headache",
+    0,
+    "Plain acetaminophen adds no CNS depression, although her liver function should be considered."
+   ]
+  ]
+ },
+ {
+  "id": "m58-05",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "sata",
+  "fx": "Avoid alcohol and other CNS depressants with chlordiazepoxide",
+  "stem": "A nurse is teaching Samuel Adeyemi, 47, who will take chlordiazepoxide after discharge. Which should the nurse instruct him to avoid unless the prescriber specifically approves? Select all that apply.",
+  "st": "Ask of each item: does it also depress the CNS?",
+  "src": "Ch 58 S11; Ch 54 S16",
+  "o": [
+   [
+    "Beer or wine",
+    1,
+    "Alcohol adds CNS and respiratory depression."
+   ],
+   [
+    "Zolpidem for sleep",
+    1,
+    "Zolpidem is a sedative-hypnotic and adds to Samuel's sedation."
+   ],
+   [
+    "Diphenhydramine sleep aid from a pharmacy",
+    1,
+    "This over-the-counter antihistamine is sedating and compounds the effect."
+   ],
+   [
+    "Oxycodone left over from a dental procedure",
+    1,
+    "Opioids with benzodiazepines carry a boxed warning for respiratory depression."
+   ],
+   [
+    "A multivitamin",
+    0,
+    "A multivitamin does not depress the CNS and is often recommended."
+   ],
+   [
+    "Psyllium fiber for constipation",
+    0,
+    "A bulk laxative has no sedative effect."
+   ],
+   [
+    "Saline nasal spray",
+    0,
+    "Saline has no systemic CNS effect."
+   ]
+  ]
+ },
+ {
+  "id": "m58-06",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "mc",
+  "fx": "Question benzodiazepines in severe COPD or sleep apnea",
+  "stem": "A nurse is preparing to give chlordiazepoxide to a newly admitted client. Which client history should lead the nurse to question the prescription before giving it?",
+  "st": "Benzodiazepines depress breathing; find the client who has the least reserve.",
+  "src": "Ch 54 S16",
+  "o": [
+   [
+    "Severe sleep apnea without current treatment",
+    1,
+    "Untreated severe sleep apnea is a contraindication because the drug can further depress breathing."
+   ],
+   [
+    "Hypothyroidism controlled with levothyroxine",
+    0,
+    "Controlled hypothyroidism is not a listed contraindication."
+   ],
+   [
+    "Open-angle glaucoma treated with eye drops",
+    0,
+    "The glaucoma contraindication is the narrow-angle type, not open-angle."
+   ],
+   [
+    "Type 2 diabetes managed with metformin",
+    0,
+    "Diabetes does not prevent use of chlordiazepoxide."
+   ]
+  ]
+ },
+ {
+  "id": "m58-07",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "mc",
+  "fx": "Therapeutic effect: less tremor and agitation in alcohol withdrawal",
+  "stem": "Hector Villanueva, 55, stopped drinking 18 hours ago and has been receiving chlordiazepoxide. Which finding indicates that the medication is having a therapeutic effect?",
+  "st": "The goal is calming withdrawal hyperactivity without oversedation.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Hand tremors and agitation have lessened",
+    1,
+    "Chlordiazepoxide reduces the tremor and agitation of acute alcohol withdrawal."
+   ],
+   [
+    "He says that he no longer craves alcohol",
+    0,
+    "The drug manages withdrawal. It is not an anticraving medication such as naltrexone."
+   ],
+   [
+    "He becomes flushed and vomits if he drinks",
+    0,
+    "This aversive reaction describes disulfiram."
+   ],
+   [
+    "He is difficult to awaken for morning vital signs",
+    0,
+    "Being hard to arouse signals excessive sedation, not the desired effect."
+   ]
+  ]
+ },
+ {
+  "id": "m58-08",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "mc",
+  "fx": "Chlordiazepoxide prevents withdrawal seizures and delirium tremens",
+  "stem": "The adult daughter of Walter Brandt, 61, who is in alcohol withdrawal, asks, \"Why are you giving my father a sedative when you are trying to get him off a substance?\" Which response should the nurse make?",
+  "st": "Pick the answer that states the withdrawal-specific safety purpose.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "\"It calms the nervous system and helps prevent seizures and delirium tremens.\"",
+    1,
+    "Chlordiazepoxide has sedative and anticonvulsant effects that protect Walter during acute withdrawal."
+   ],
+   [
+    "\"It blocks the breakdown of alcohol so that drinking will make him feel ill.\"",
+    0,
+    "That is the action of disulfiram, not chlordiazepoxide."
+   ],
+   [
+    "\"It is the long-term maintenance drug that will keep him from relapsing.\"",
+    0,
+    "It is used for acute withdrawal. Long-term benzodiazepine use risks dependence."
+   ],
+   [
+    "\"It blocks the receptors so that alcohol no longer produces any pleasure.\"",
+    0,
+    "Blocking reward describes an antagonist such as naltrexone, not a benzodiazepine."
+   ]
+  ]
+ },
+ {
+  "id": "m58-09",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "mx",
+  "fx": "Distinguish ongoing alcohol withdrawal from excess chlordiazepoxide effect",
+  "stem": "A nurse is assessing Teresa Nakamura, 49, who is receiving chlordiazepoxide for alcohol withdrawal. For each finding, specify whether it indicates ongoing withdrawal or excessive medication effect.",
+  "st": "Withdrawal speeds the body up; the benzodiazepine slows it down.",
+  "src": "Ch 58 S11",
+  "rowHead": "Finding",
+  "cols": [
+   "Ongoing withdrawal",
+   "Excessive drug effect"
+  ],
+  "rows": [
+   [
+    "Coarse hand tremors",
+    0,
+    "Tremor reflects nervous system hyperactivity that is not yet controlled."
+   ],
+   [
+    "Lethargy and slurred speech",
+    1,
+    "These show too much CNS depression from the benzodiazepine."
+   ],
+   [
+    "Heart rate 124/min with diaphoresis",
+    0,
+    "Autonomic hyperactivity points to untreated withdrawal."
+   ],
+   [
+    "Difficult to arouse, respirations 9/min",
+    1,
+    "Oversedation with slowed breathing requires holding the drug and notifying the provider."
+   ],
+   [
+    "Pacing and marked agitation",
+    0,
+    "Agitation is a target symptom that still needs treatment."
+   ]
+  ]
+ },
+ {
+  "id": "m58-10",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "mc",
+  "fx": "Chest pain and hypotension in a disulfiram reaction are emergencies",
+  "stem": "A nurse is assessing Colin Mercer, 44, who takes disulfiram and drank two beers an hour ago. Which finding requires immediate follow-up?",
+  "st": "All may occur in the reaction; choose the one that can kill first.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "Crushing chest pain with an irregular pulse",
+    1,
+    "The reaction can cause dysrhythmias, MI, and cardiovascular collapse, so Colin needs immediate cardiac assessment."
+   ],
+   [
+    "Facial flushing and heavy sweating",
+    0,
+    "These are common signs of the reaction but are not by themselves the greatest threat."
+   ],
+   [
+    "Nausea with one episode of vomiting",
+    0,
+    "Vomiting is expected in the reaction; monitor the airway and fluids."
+   ],
+   [
+    "Blurred vision and a throbbing headache",
+    0,
+    "These occur with the reaction but rank below signs of cardiac compromise."
+   ]
+  ]
+ },
+ {
+  "id": "m58-11",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "sata",
+  "fx": "Hidden alcohol sources trigger the disulfiram reaction",
+  "stem": "A nurse is teaching Rosa Delgado, 38, who is starting disulfiram, about preventing unpleasant reactions. Which products should the nurse tell her to avoid or check for alcohol? Select all that apply.",
+  "st": "The reaction is caused by any alcohol, swallowed or applied to skin.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "Mouthwash",
+    1,
+    "Many mouthwashes contain alcohol that can set off the reaction."
+   ],
+   [
+    "Liquid cold and cough remedies",
+    1,
+    "Many are formulated with alcohol."
+   ],
+   [
+    "Perfume or aftershave",
+    1,
+    "Alcohol in topical products can be absorbed or inhaled and cause a reaction."
+   ],
+   [
+    "Alcohol-based hand sanitizer",
+    1,
+    "Sanitizer is a hidden source of alcohol."
+   ],
+   [
+    "Plain bar soap and water",
+    0,
+    "This contains no alcohol and is a safe substitute for sanitizer."
+   ],
+   [
+    "Pasteurized cow's milk",
+    0,
+    "Milk contains no alcohol and does not interact."
+   ],
+   [
+    "Aged cheese and cured meats",
+    0,
+    "These tyramine foods are restricted with MAOIs such as phenelzine, not with disulfiram."
+   ]
+  ]
+ },
+ {
+  "id": "m58-12",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "mc",
+  "fx": "Disulfiram reaction can occur up to 2 weeks after stopping",
+  "stem": "Nathaniel Brooks, 50, tells the nurse, \"I stopped my disulfiram 4 days ago, so I can safely drink at my cousin's wedding tonight.\" Which response should the nurse make?",
+  "st": "Think about how long this drug stays active in the body.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "\"A reaction can still occur for up to 2 weeks after your last dose.\"",
+    1,
+    "Disulfiram is stored in fat and its effect persists 1 to 2 weeks, so Nathaniel remains at risk after 4 days."
+   ],
+   [
+    "\"You are safe because the medicine clears your body within 24 hours.\"",
+    0,
+    "The effect lasts far longer than a day."
+   ],
+   [
+    "\"You may drink as long as you limit yourself to a single glass.\"",
+    0,
+    "Even a small amount of alcohol can cause a reaction."
+   ],
+   [
+    "\"You will be safe if you wait 12 more hours before drinking alcohol.\"",
+    0,
+    "The 12-hour rule is the minimum alcohol-free time before giving a dose, not a waiting period after stopping."
+   ]
+  ]
+ },
+ {
+  "id": "m58-13",
+  "mk": "58",
+  "tp": "b23",
+  "fmt": "cloze",
+  "fx": "Disulfiram inhibits aldehyde dehydrogenase, causing acetaldehyde to accumulate",
+  "stem": "A nurse is explaining the action of disulfiram to a nursing student. Complete the statement.",
+  "st": "Follow alcohol metabolism: alcohol, then its toxic middle product, then breakdown.",
+  "src": "Ch 58 S12",
+  "s": "Disulfiram inhibits the enzyme {0}, so that drinking alcohol leads to a buildup of {1}.",
+  "b": [
+   [
+    [
+     "aldehyde dehydrogenase",
+     1,
+     "This enzyme clears the intermediate product of alcohol metabolism, and disulfiram blocks it."
+    ],
+    [
+     "alcohol dehydrogenase",
+     0,
+     "This enzyme performs the first step, changing alcohol to acetaldehyde. It is not the target."
+    ],
+    [
+     "monoamine oxidase",
+     0,
+     "MAO is inhibited by drugs such as phenelzine."
+    ]
+   ],
+   [
+    [
+     "acetaldehyde",
+     1,
+     "Acetaldehyde rises to about 5 to 10 times normal and produces the unpleasant reaction."
+    ],
+    [
+     "acetylcholine",
+     0,
+     "Acetylcholine is a neurotransmitter unrelated to alcohol metabolism."
+    ],
+    [
+     "tyramine",
+     0,
+     "Tyramine accumulates with MAO inhibitors, not disulfiram."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m58-14",
+  "mk": "58",
+  "tp": "b23",
+  "fmt": "mc",
+  "fx": "Disulfiram does not reduce alcohol cravings",
+  "stem": "A nurse has taught Imani Carter, 33, about disulfiram. Which client statement indicates a need for further teaching?",
+  "st": "Further teaching means find the wrong statement. Separate aversion from anticraving.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "\"This medicine will take away my urge to drink.\"",
+    1,
+    "Disulfiram does not reduce cravings. It only makes drinking physically unpleasant, so Imani needs other support."
+   ],
+   [
+    "\"If I drink while taking this, I will feel very sick.\"",
+    0,
+    "This correctly describes the aversive reaction."
+   ],
+   [
+    "\"I should still attend my counseling and support group.\"",
+    0,
+    "Psychotherapy and self-help groups remain part of relapse prevention."
+   ],
+   [
+    "\"I need to read labels because some products contain alcohol.\"",
+    0,
+    "This is correct because hidden alcohol can cause a reaction."
+   ]
+  ]
+ },
+ {
+  "id": "m58-15",
+  "mk": "58",
+  "tp": "b23",
+  "fmt": "mc",
+  "fx": "Do not give disulfiram within 12 hours of alcohol use",
+  "stem": "A nurse is preparing to give the first dose of disulfiram to Gregory Pulaski, 57, at 0900. He has signed consent. Which finding should cause the nurse to withhold the dose and contact the provider?",
+  "st": "Check the boxed warning timing before the first dose.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "He reports having his last drink at 0400 today",
+    1,
+    "Only 5 hours have passed. Disulfiram must not be given within 12 hours of alcohol."
+   ],
+   [
+    "He reports strong cravings for alcohol this week",
+    0,
+    "Cravings do not contraindicate the drug, although they call for added support."
+   ],
+   [
+    "He reports drinking daily for the past 10 years",
+    0,
+    "A long drinking history is common among candidates; the timing of the last drink is what matters."
+   ],
+   [
+    "He reports that he attends weekly group therapy",
+    0,
+    "Counseling is encouraged alongside the medication."
+   ]
+  ]
+ },
+ {
+  "id": "m58-16",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mx",
+  "fx": "Differentiate methadone, naltrexone, and buprenorphine",
+  "stem": "A nurse is comparing medications used for opioid use disorder. For each description, select the medication it describes.",
+  "st": "Sort by receptor action: full agonist, antagonist, or partial agonist.",
+  "src": "Ch 58 S13-14",
+  "rowHead": "Description",
+  "cols": [
+   "Methadone",
+   "Naltrexone",
+   "Buprenorphine"
+  ],
+  "rows": [
+   [
+    "Taken as a single daily dose dispensed at a clinic",
+    0,
+    "Methadone is typically given once daily at an opioid treatment clinic."
+   ],
+   [
+    "Pure opioid antagonist with no opioid effect",
+    1,
+    "Naltrexone only blocks opioid receptors."
+   ],
+   [
+    "Agonist-antagonist placed under the tongue",
+    2,
+    "Buprenorphine is given sublingually and has mixed activity."
+   ],
+   [
+    "Criticized as replacing one opioid with another full opioid",
+    0,
+    "This criticism is directed at methadone maintenance."
+   ],
+   [
+    "Also lowers cravings for alcohol",
+    1,
+    "Naltrexone is used for both opioid and alcohol dependence."
+   ]
+  ]
+ },
+ {
+  "id": "m58-17",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Sublingual buprenorphine must dissolve, not be swallowed or chewed",
+  "stem": "A nurse is teaching Kayla Winters, 27, about sublingual buprenorphine. Which statement by the client indicates a need for further teaching?",
+  "st": "Route matters: where is this drug absorbed?",
+  "src": "Ch 58 S14",
+  "o": [
+   [
+    "\"I can swallow the tablet with water if it tastes bad.\"",
+    1,
+    "Buprenorphine is absorbed under the tongue; swallowing it greatly reduces its effect."
+   ],
+   [
+    "\"I will keep the tablet under my tongue until it dissolves.\"",
+    0,
+    "This is the correct sublingual technique."
+   ],
+   [
+    "\"I should not drink alcohol while I take this medicine.\"",
+    0,
+    "Correct, because CNS depressants with buprenorphine can be fatal."
+   ],
+   [
+    "\"I will report slow breathing or unusual sleepiness.\"",
+    0,
+    "Correct, because respiratory depression is a serious adverse effect."
+   ]
+  ]
+ },
+ {
+  "id": "m58-18",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Buprenorphine-naloxone can precipitate withdrawal during active opioid use",
+  "stem": "Andre Whitfield, 31, arrives to start buprenorphine/naloxone and says he used fentanyl 2 hours ago. He has no withdrawal symptoms. Which action should the nurse take?",
+  "st": "Consider what happens when this combination meets opioids still on the receptors.",
+  "src": "Ch 58 S14",
+  "o": [
+   [
+    "Hold the dose and notify the prescriber of his recent use",
+    1,
+    "Giving it while Andre is actively using can precipitate withdrawal, so induction should be reassessed."
+   ],
+   [
+    "Give the dose now so that withdrawal never has a chance to begin",
+    0,
+    "An early dose can itself trigger sudden withdrawal."
+   ],
+   [
+    "Give the dose and have him swallow it to slow its absorption",
+    0,
+    "The drug is given sublingually, and swallowing does not make early induction safe."
+   ],
+   [
+    "Give a double dose to override the fentanyl still in his system",
+    0,
+    "A larger dose raises the risk of precipitated withdrawal and adverse effects."
+   ]
+  ]
+ },
+ {
+  "id": "m58-19",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Naltrexone can injure the liver; report jaundice and dark urine",
+  "stem": "A nurse is following up with Joanna Krol, 45, who has taken naltrexone for 6 weeks. Which finding requires immediate follow-up?",
+  "st": "Match the serious organ toxicity of naltrexone to the finding.",
+  "src": "Ch 58 S14",
+  "o": [
+   [
+    "Dark urine and yellowing of the sclera",
+    1,
+    "These suggest hepatocellular injury, a key naltrexone risk, so liver function tests are needed now."
+   ],
+   [
+    "Mild nausea in the first hour after a dose",
+    0,
+    "Mild nausea is common and can be monitored."
+   ],
+   [
+    "Reports that alcohol cravings have decreased",
+    0,
+    "This is a therapeutic effect."
+   ],
+   [
+    "Occasional headache relieved by resting",
+    0,
+    "A mild headache is not the priority finding."
+   ]
+  ]
+ },
+ {
+  "id": "m58-20",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "bow",
+  "fx": "Methadone QT prolongation with hypokalemia risks torsades de pointes",
+  "stem": "Raymond Ostrowski, 58, takes methadone 90 mg daily and started furosemide 2 weeks ago. Today he reports palpitations and says he fainted at home. Potassium is 3.0 mEq/L (3.5 to 5.0), magnesium 1.5 mg/dL (1.7 to 2.2), QTc 540 ms (normal under 450 ms), respirations 16/min, SpO2 97%. Complete the diagram: the most likely problem, 2 actions, and 2 parameters to monitor.",
+  "st": "Syncope plus a long QTc and low electrolytes points to the heart, not the lungs.",
+  "src": "Ch 58 S13; Std",
+  "c": [
+   [
+    "Methadone-related QT prolongation with dysrhythmia risk",
+    1,
+    "QTc 540 ms, syncope, and low potassium and magnesium put Raymond at risk for torsades de pointes."
+   ],
+   [
+    "Opioid overdose with respiratory depression",
+    0,
+    "Respirations 16/min and SpO2 97% do not support this."
+   ],
+   [
+    "Acute opioid withdrawal",
+    0,
+    "He is still taking methadone and has no withdrawal signs."
+   ],
+   [
+    "Disulfiram-alcohol reaction",
+    0,
+    "He is not taking disulfiram."
+   ]
+  ],
+  "a": [
+   [
+    "Place him on continuous cardiac monitoring",
+    1,
+    "This detects a dangerous rhythm immediately."
+   ],
+   [
+    "Obtain prescriptions to replace potassium and magnesium",
+    1,
+    "Correcting low levels reduces the risk of torsades."
+   ],
+   [
+    "Give naloxone intravenously",
+    0,
+    "He has no respiratory depression, and naloxone does not shorten the QT interval."
+   ],
+   [
+    "Give the next methadone dose early",
+    0,
+    "More methadone could lengthen the QTc further; the prescriber must review the dose."
+   ],
+   [
+    "Give ondansetron for any nausea",
+    0,
+    "Ondansetron also prolongs the QT interval."
+   ]
+  ],
+  "m": [
+   [
+    "QTc interval and cardiac rhythm",
+    1,
+    "These show whether the repolarization risk is improving."
+   ],
+   [
+    "Serum potassium and magnesium",
+    1,
+    "Low values sustain the dysrhythmia risk."
+   ],
+   [
+    "Liver enzymes",
+    0,
+    "These are the focus with naltrexone and are not the urgent concern here."
+   ],
+   [
+    "Pupil size",
+    0,
+    "Pupil size does not track cardiac risk."
+   ],
+   [
+    "Urine specific gravity",
+    0,
+    "This does not measure the immediate threat."
+   ]
+  ]
+ },
+ {
+  "id": "m58-21",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "mc",
+  "fx": "Question other QT-prolonging drugs in clients taking methadone",
+  "stem": "A nurse is reviewing new prescriptions for Denise Achterberg, 42, who takes methadone for opioid use disorder and has a respiratory infection. Which prescription should the nurse question?",
+  "st": "Find the drug that stacks onto methadone's cardiac risk.",
+  "src": "Std",
+  "o": [
+   [
+    "Azithromycin by mouth once daily",
+    1,
+    "Azithromycin can prolong the QT interval and adds to methadone's risk of a dangerous rhythm."
+   ],
+   [
+    "Acetaminophen by mouth for fever",
+    0,
+    "Acetaminophen does not prolong the QT interval."
+   ],
+   [
+    "Saline nasal spray for congestion",
+    0,
+    "Saline has no cardiac effect."
+   ],
+   [
+    "Guaifenesin by mouth for cough",
+    0,
+    "Plain guaifenesin does not affect cardiac repolarization."
+   ]
+  ]
+ },
+ {
+  "id": "m58-22",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "sata",
+  "fx": "Methadone cardiac safety: ECG, electrolytes, report syncope and palpitations",
+  "stem": "A nurse is planning care for Omar Haddad, 39, who is beginning methadone maintenance. Which interventions address the cardiac risk of this medication? Select all that apply.",
+  "st": "Choose only what detects or reduces dangerous rhythm changes.",
+  "src": "Ch 58 S13; Std",
+  "o": [
+   [
+    "Obtain a baseline ECG",
+    1,
+    "A baseline QTc is needed to judge later changes."
+   ],
+   [
+    "Repeat the ECG during therapy as prescribed",
+    1,
+    "Follow-up ECGs detect QT prolongation."
+   ],
+   [
+    "Monitor potassium and magnesium levels",
+    1,
+    "Low levels increase the risk of torsades."
+   ],
+   [
+    "Teach him to report fainting or a racing heart",
+    1,
+    "These may signal a serious dysrhythmia."
+   ],
+   [
+    "Review his medication list for QT-prolonging drugs",
+    1,
+    "Interacting drugs raise the cardiac risk."
+   ],
+   [
+    "Restrict dietary potassium",
+    0,
+    "Restricting potassium could cause hypokalemia and worsen the risk."
+   ],
+   [
+    "Monitor INR before each dose",
+    0,
+    "INR reflects warfarin therapy and does not assess cardiac rhythm."
+   ]
+  ]
+ },
+ {
+  "id": "m58-23",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "cloze",
+  "fx": "Tolerance versus physical dependence definitions",
+  "stem": "A nurse is documenting the history of Brianna Soto, 34, who now needs much more of an opioid to feel the same effect and develops sweating and cramps when she stops. Complete the statement.",
+  "st": "One term is about dose, the other about what happens on stopping.",
+  "src": "Ch 58 S2-10",
+  "s": "Needing a larger dose to get the same effect is {0}, and having symptoms when the drug is stopped shows {1}.",
+  "b": [
+   [
+    [
+     "tolerance",
+     1,
+     "Brianna's rising dose requirement is tolerance."
+    ],
+    [
+     "psychological dependence",
+     0,
+     "This is craving and seeking the satisfaction of the drug, not a dose increase."
+    ],
+    [
+     "detoxification",
+     0,
+     "Detoxification is a treatment goal."
+    ]
+   ],
+   [
+    [
+     "physical dependence",
+     1,
+     "Sweating and cramps on stopping are a withdrawal syndrome."
+    ],
+    [
+     "psychological dependence",
+     0,
+     "Psychological dependence is craving, without necessarily having physical withdrawal."
+    ],
+    [
+     "tolerance",
+     0,
+     "Tolerance describes reduced effect, not the symptoms after stopping."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m58-24",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "sata",
+  "fx": "Depressants versus stimulants and mind-altering substances",
+  "stem": "A nurse is teaching a community group about categories of misused substances. Which should the nurse identify as central nervous system depressants? Select all that apply.",
+  "st": "Ask whether the substance slows or speeds the nervous system.",
+  "src": "Ch 58 S2-10",
+  "o": [
+   [
+    "Alcohol",
+    1,
+    "Alcohol is a depressant."
+   ],
+   [
+    "Benzodiazepines",
+    1,
+    "These are depressants; flumazenil reverses them."
+   ],
+   [
+    "Opioids",
+    1,
+    "Opioids are depressants that can stop breathing."
+   ],
+   [
+    "Sedative-hypnotics",
+    1,
+    "These sleep drugs depress the CNS."
+   ],
+   [
+    "Cocaine",
+    0,
+    "Cocaine is a stimulant."
+   ],
+   [
+    "Nicotine",
+    0,
+    "Nicotine is a stimulant."
+   ],
+   [
+    "Methamphetamine",
+    0,
+    "Methamphetamine is a stimulant."
+   ],
+   [
+    "MDMA",
+    0,
+    "MDMA is classed as a mind-altering drug."
+   ]
+  ]
+ },
+ {
+  "id": "m58-25",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "sata",
+  "fx": "Substance use prevention: reduce availability and demand",
+  "stem": "A school nurse is planning a program to prevent substance use disorder in a community. Which strategies should the nurse include? Select all that apply.",
+  "st": "Prevention acts before use starts; treatment acts after.",
+  "src": "Ch 58 S2-10",
+  "o": [
+   [
+    "Reduce access to substances in homes and the community",
+    1,
+    "Decreasing availability is a prevention strategy."
+   ],
+   [
+    "Provide education that lowers demand for substances",
+    1,
+    "Decreasing demand is a prevention strategy."
+   ],
+   [
+    "Promote appropriate prescribing of controlled drugs",
+    1,
+    "Careful prescribing limits exposure and surplus supply."
+   ],
+   [
+    "Teach families about safe medication use at home",
+    1,
+    "Home education supports prevention."
+   ],
+   [
+    "Start disulfiram for students who have tried alcohol",
+    0,
+    "Disulfiram treats alcohol use disorder with informed consent; it is not a prevention tool."
+   ],
+   [
+    "Arrange medical detoxification for all attendees",
+    0,
+    "Detoxification is a treatment goal for people already dependent."
+   ],
+   [
+    "Stock leftover prescriptions for future illness",
+    0,
+    "Keeping leftover drugs increases availability."
+   ]
+  ]
+ }
+]
