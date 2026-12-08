@@ -8,3 +8,7 @@ order_js="\nG.sort((a,b)=>{const o={'50':0,'51':1,'21':2};return o[a.ch]-o[b.ch]
 css=(b/'shell.css').read_text()+'\n'+'\n'.join(x.read_text() for x in sorted(b.glob('css_*.css')))
 out=t.replace('/*CSS*/',css).replace('/*DATA*/',data+order_js).replace('/*APP*/','\n'.join((b/f).read_text() for f in ['app.js','ui.js','qengine.js','qbank.js','cmp.js','glance.js','home2.js','intr_data.js','intr.js','mock.js','ngn.js','rf_data.js','focus.js','run.js']+sorted(x.name for x in b.glob('sw_*.js'))+sorted(x.name for x in b.glob('pm_*.js'))+sorted(x.name for x in b.glob('qb_*.js'))+sorted(x.name for x in b.glob('tr_*.js'))+sorted(x.name for x in b.glob('mk_*.js'))+sorted(x.name for x in b.glob('mkx_*.js'))+sorted(x.name for x in b.glob('ng_*.js'))+sorted(x.name for x in b.glob('cmp_*.js'))+sorted(x.name for x in b.glob('mod_*.js'))))
 p=R/'dist'/'index.html';p.write_text(out);print(len(out))
+# real rigged nurse model (loaded at runtime from ./nurse.glb; the page falls back to the procedural runner without it)
+import shutil
+_g = R/'assets'/'nurse.glb'
+if _g.exists(): shutil.copyfile(_g, R/'dist'/'nurse.glb'); print('nurse.glb', _g.stat().st_size)
