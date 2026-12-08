@@ -1,0 +1,437 @@
+[
+ {
+  "id": "mall-01",
+  "mk": "all",
+  "tp": "b1",
+  "fmt": "mc",
+  "fx": "Cluster headache risk profile versus tension and migraine profiles",
+  "stem": "A nurse in a neurology clinic is reviewing intake notes for four new clients who report recurring headaches. Which client's history is most consistent with risk for cluster headache?",
+  "st": "Match sex, age, habits and timing to one headache type before looking at symptoms.",
+  "src": "Std",
+  "o": [
+   [
+    "Priya, 27, whose throbbing headaches with light sensitivity start before each menses",
+    0,
+    "A menstrual trigger with photophobia fits migraine, not cluster headache."
+   ],
+   [
+    "Marisol, 41, a bookkeeper with neck strain who feels a tight band after long shifts",
+    0,
+    "Neck strain, posture and long screen work with band-like pressure fit tension-type headache."
+   ],
+   [
+    "Devon, 34, a man who smokes and has attacks at the same hour nightly for weeks",
+    1,
+    "Male sex, age 20 to 50, tobacco use and a clock-like daily cluster period all point to cluster headache."
+   ],
+   [
+    "Walter, 66, who has dull daily pain after taking analgesics 18 days a month",
+    0,
+    "Frequent acute medication use for months describes medication overuse headache."
+   ]
+  ]
+ },
+ {
+  "id": "mall-02",
+  "mk": "all",
+  "tp": "b2",
+  "fmt": "cloze",
+  "fx": "Oxygen aborts cluster attacks by vasoconstriction; safe alternative with heart disease",
+  "stem": "Anselm, 52, has coronary artery disease and arrives with an acute cluster headache. The prescriber orders 100% oxygen by non-rebreather mask instead of sumatriptan. Complete the nurse's explanation.",
+  "st": "Ask what the two cluster treatments share and which one carries the cardiac risk.",
+  "src": "Ch 52 S3, S10",
+  "s": "High-concentration oxygen relieves the attack by causing {0}. It is chosen over sumatriptan for this client because sumatriptan {1}.",
+  "b": [
+   [
+    [
+     "blockade of the CGRP receptor",
+     0,
+     "That is the action of ubrogepant, a migraine drug."
+    ],
+    [
+     "cerebral vasoconstriction",
+     1,
+     "The slides state that 100% oxygen causes cerebral vasoconstriction, which relieves the cluster attack."
+    ],
+    [
+     "blockade of prostaglandin synthesis",
+     0,
+     "That is how aspirin and naproxen work, not oxygen."
+    ],
+    [
+     "cerebral vasodilation",
+     0,
+     "Dilation of cranial vessels worsens vascular head pain; oxygen does the opposite."
+    ]
+   ],
+   [
+    [
+     "only prevents attacks and cannot stop one",
+     0,
+     "Sumatriptan is an abortive drug taken at onset."
+    ],
+    [
+     "causes GI bleeding as its main hazard",
+     0,
+     "GI bleeding is the NSAID hazard, such as with naproxen."
+    ],
+    [
+     "is contraindicated in coronary artery disease",
+     1,
+     "Sumatriptan constricts blood vessels and can provoke MI in a client with coronary disease."
+    ],
+    [
+     "causes respiratory depression with oxygen",
+     0,
+     "Sumatriptan does not depress respiration and is often paired with oxygen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "mall-03",
+  "mk": "all",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "Do not give a triptan within 24 hours of an ergot",
+  "stem": "Ingrid, 38, comes to urgent care with a migraine that began 7 hours ago. She says she took ergotamine at home 6 hours ago without relief. Her blood pressure is 128/78 mm Hg. Which new prescription should the nurse question?",
+  "st": "When a rescue drug failed, check whether the next one overlaps with it.",
+  "src": "Std",
+  "o": [
+   [
+    "Dim the room and apply a cool compress",
+    0,
+    "Reducing light helps photophobia and carries no interaction risk."
+   ],
+   [
+    "0.9% sodium chloride 500 mL IV bolus",
+    0,
+    "Fluid is reasonable supportive care and does not interact with ergotamine."
+   ],
+   [
+    "Sumatriptan 6 mg subcutaneously now",
+    1,
+    "A triptan within 24 hours of an ergot causes additive vasoconstriction and risk of ischemia."
+   ],
+   [
+    "Metoclopramide 10 mg IV for nausea",
+    0,
+    "An antiemetic is a listed adjuvant for migraine nausea and does not add vasoconstriction."
+   ]
+  ]
+ },
+ {
+  "id": "mall-04",
+  "mk": "all",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "Ergotamine with CYP3A4 inhibitor causes limb or cerebral ischemia",
+  "stem": "Tobias, 29, uses ergotamine for migraine. Which newly prescribed medication should the nurse question before he leaves the clinic?",
+  "st": "For ergots, scan the list for azole antifungals and macrolides.",
+  "src": "Ch 52 S9",
+  "o": [
+   [
+    "Cephalexin for a skin infection",
+    0,
+    "A cephalosporin does not meaningfully inhibit CYP3A4."
+   ],
+   [
+    "Nystatin suspension for oral thrush",
+    0,
+    "Nystatin is an antifungal that is barely absorbed; the concern is with azole antifungals."
+   ],
+   [
+    "Loratadine for seasonal allergies",
+    0,
+    "Loratadine is not a strong CYP3A4 inhibitor and adds no vasospasm risk."
+   ],
+   [
+    "Clarithromycin for a sinus infection",
+    1,
+    "This macrolide strongly inhibits CYP3A4, raising ergotamine levels and risking vasospasm with limb or brain ischemia (boxed warning)."
+   ]
+  ]
+ },
+ {
+  "id": "mall-05",
+  "mk": "all",
+  "tp": "b4",
+  "fmt": "sata",
+  "fx": "Histories that make a naproxen prescription unsafe",
+  "stem": "A nurse is reviewing new prescriptions for naproxen. For which clients should the nurse question the prescription before giving it?",
+  "st": "Screen each client for kidney, bleeding, heart, airway and pregnancy risk.",
+  "src": "Ch 52 S6",
+  "o": [
+   [
+    "Yuki, 33, who is 34 weeks pregnant",
+    1,
+    "Pregnancy is listed as a contraindication, with particular risk in the third trimester."
+   ],
+   [
+    "Rosalind, 71, who has chronic kidney disease",
+    1,
+    "Slides advise avoiding naproxen with a history of renal disease; NSAIDs reduce kidney perfusion."
+   ],
+   [
+    "Selene, 24, who has tension headaches during exam weeks",
+    0,
+    "NSAIDs are a standard treatment for tension headache and no risk factor is given."
+   ],
+   [
+    "Mateo, 30, who has seasonal allergic rhinitis and takes loratadine",
+    0,
+    "Allergic rhinitis and loratadine are not contraindications to naproxen."
+   ],
+   [
+    "Anika, 36, who has hypothyroidism treated with levothyroxine",
+    0,
+    "Treated hypothyroidism is not a naproxen risk factor."
+   ],
+   [
+    "Kofi, 45, who developed wheezing and lip swelling after aspirin",
+    1,
+    "Aspirin or NSAID allergy is a contraindication; bronchospasm and anaphylaxis can follow."
+   ],
+   [
+    "Bernard, 68, who takes warfarin and had a duodenal ulcer last year",
+    1,
+    "Anticoagulant use plus ulcer history greatly raises GI bleeding risk."
+   ]
+  ]
+ },
+ {
+  "id": "mall-06",
+  "mk": "all",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "A diaper over topical hydrocortisone acts as an occlusive dressing",
+  "stem": "A nurse is evaluating teaching with the father of Leo, 8 months old, who has a rash on the buttocks treated with hydrocortisone cream. Which statement by the father requires further teaching?",
+  "st": "Think about what covers the skin after the cream goes on.",
+  "src": "Ch 61 S13",
+  "o": [
+   [
+    "\"I'll stop and check back rather than keep using it for months.\"",
+    0,
+    "Topical steroids are usually limited to 4 weeks or less."
+   ],
+   [
+    "\"I'll call if the area stings more or develops a new reaction.\"",
+    0,
+    "Local hypersensitivity is an adverse effect that should be reported."
+   ],
+   [
+    "\"I'll spread a thin layer only where the skin is red.\"",
+    0,
+    "Applying only to affected areas and avoiding healthy skin is correct."
+   ],
+   [
+    "\"I'll fasten a snug plastic-lined diaper over the cream to hold it in.\"",
+    1,
+    "A tight plastic diaper acts as an occlusive dressing, increasing absorption and the risk of steroid excess."
+   ]
+  ]
+ },
+ {
+  "id": "mall-07",
+  "mk": "all",
+  "tp": "b6",
+  "fmt": "mc",
+  "fx": "Separate doxycycline from calcium and iron while reducing GI upset",
+  "stem": "Harper, 22, starts doxycycline for acne. Her home medications include ferrous sulfate and calcium carbonate. Which statement shows that she understands how to take doxycycline?",
+  "st": "A correct answer must handle both the stomach and the minerals.",
+  "src": "Std",
+  "o": [
+   [
+    "\"I'll swallow it together with my iron each morning so I remember all of them.\"",
+    0,
+    "Iron chelates doxycycline; the doses need to be separated."
+   ],
+   [
+    "\"I'll take it with a glass of milk and my calcium so my stomach stays settled.\"",
+    0,
+    "Milk and calcium bind doxycycline and reduce absorption."
+   ],
+   [
+    "\"I'll take it upright with a full glass of water, hours apart from my iron and calcium.\"",
+    1,
+    "Water and an upright position protect the esophagus, and spacing prevents the minerals from binding the drug."
+   ],
+   [
+    "\"I'll take it at bedtime with a sip of water and lie down so I sleep through nausea.\"",
+    0,
+    "Lying down with little water invites pill esophagitis."
+   ]
+  ]
+ },
+ {
+  "id": "mall-08",
+  "mk": "all",
+  "tp": "b7",
+  "fmt": "mx",
+  "fx": "Distinguish doxycycline adverse effects from isotretinoin adverse effects",
+  "stem": "A nurse is comparing adverse effects for two clients with acne: one takes doxycycline and one takes isotretinoin. For each finding, select the drug it is most associated with.",
+  "st": "Antibiotic effects involve gut and flora; retinoid effects involve dryness, liver and mood.",
+  "src": "Ch 61 S14, S17",
+  "rowHead": "Finding",
+  "cols": [
+   "Doxycycline",
+   "Isotretinoin",
+   "Both"
+  ],
+  "rows": [
+   [
+    "Burning epigastric pain after a dose",
+    0,
+    "Epigastric pain and GI distress are listed for doxycycline."
+   ],
+   [
+    "Vaginal itching with thick white discharge",
+    0,
+    "A broad-spectrum antibiotic can cause a Candida superinfection."
+   ],
+   [
+    "Cracked lips and dry, gritty eyes",
+    1,
+    "Marked drying of lips, skin and eyes is typical of isotretinoin."
+   ],
+   [
+    "New low mood and thoughts of self-harm",
+    1,
+    "Depression and suicidal ideation require monitoring with isotretinoin."
+   ],
+   [
+    "Sunburn after brief time outdoors",
+    2,
+    "Both drugs cause sun sensitivity, so both clients need sun protection."
+   ]
+  ]
+ },
+ {
+  "id": "mall-09",
+  "mk": "all",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Acyclovir does not cure HSV or end transmission",
+  "stem": "Nadia, 26, is finishing oral acyclovir for a first outbreak of genital herpes. Which statement indicates that she needs further teaching?",
+  "st": "Watch for any statement implying cure.",
+  "src": "Ch 61 S15",
+  "o": [
+   [
+    "\"I could have more outbreaks later and need treatment again.\"",
+    0,
+    "Recurrence is expected because HSV persists."
+   ],
+   [
+    "\"I'll start my prescribed dose when I first feel tingling.\"",
+    0,
+    "Starting early at the prodrome gives the best effect."
+   ],
+   [
+    "\"This medicine can make an outbreak shorter and less severe.\"",
+    0,
+    "That is the intended effect of acyclovir."
+   ],
+   [
+    "\"Once the sores heal, the virus is gone and my partner is safe.\"",
+    1,
+    "HSV is chronic; acyclovir shortens outbreaks but does not cure, and the virus can still be passed on."
+   ]
+  ]
+ },
+ {
+  "id": "mall-10",
+  "mk": "all",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Tetracyclines with isotretinoin risk intracranial hypertension",
+  "stem": "Julian, 19, takes isotretinoin for severe nodular acne. He was seen at a walk-in clinic and brings new prescriptions to the nurse. Which one should the nurse question?",
+  "st": "Look for a drug that shares a rare but serious toxicity.",
+  "src": "Std",
+  "o": [
+   [
+    "Lubricating eye drops as needed",
+    0,
+    "These relieve the dry eyes isotretinoin commonly causes."
+   ],
+   [
+    "Doxycycline 100 mg twice daily",
+    1,
+    "Combining a tetracycline with isotretinoin raises the risk of intracranial hypertension."
+   ],
+   [
+    "Petrolatum lip balm several times daily",
+    0,
+    "This treats the expected dry, cracked lips."
+   ],
+   [
+    "Broad-spectrum sunscreen each morning",
+    0,
+    "Sunscreen is appropriate because isotretinoin increases sun sensitivity."
+   ]
+  ]
+ },
+ {
+  "id": "mall-11",
+  "mk": "all",
+  "tp": "b10",
+  "fmt": "mc",
+  "fx": "Prioritize ciprofloxacin client with tendon pain",
+  "stem": "A telehealth nurse has four messages from clients taking ciprofloxacin. Which client should the nurse call first?",
+  "st": "Boxed-warning effects outrank expected GI and skin effects.",
+  "src": "Ch 60 S8",
+  "o": [
+   [
+    "Femi, 25, with mild nausea and cramping after breakfast",
+    0,
+    "Nausea and cramping are common GI effects that can be managed."
+   ],
+   [
+    "Dana, 40, with pink skin on the arms after gardening",
+    0,
+    "Photosensitivity calls for sun protection but is less urgent than tendon injury."
+   ],
+   [
+    "Ravi, 33, asking whether to finish the pills now that he feels better",
+    0,
+    "He should finish the course, which is routine teaching and not urgent."
+   ],
+   [
+    "Gloria, 67, on prednisone, with new heel pain when walking",
+    1,
+    "Heel pain suggests Achilles tendinitis, with rupture risk raised by age and steroids; the drug must be stopped and the prescriber notified."
+   ]
+  ]
+ },
+ {
+  "id": "mall-12",
+  "mk": "all",
+  "tp": "b10",
+  "fmt": "mc",
+  "fx": "Ciprofloxacin is contraindicated with tizanidine",
+  "stem": "Octavia, 48, takes tizanidine for muscle spasticity. She is now diagnosed with necrotizing otitis externa. What should the nurse do about a prescription for ciprofloxacin?",
+  "st": "Check the home medication list before the antibiotic's own side effects.",
+  "src": "Std",
+  "o": [
+   [
+    "Hold it and notify the prescriber of the tizanidine",
+    1,
+    "Ciprofloxacin blocks tizanidine metabolism, causing severe hypotension and sedation; the combination is contraindicated."
+   ],
+   [
+    "Give it with milk to limit nausea and cramping",
+    0,
+    "Dairy reduces ciprofloxacin absorption and ignores the interaction."
+   ],
+   [
+    "Give it and tell her to double her water intake",
+    0,
+    "Hydration is reasonable but does not prevent the interaction."
+   ],
+   [
+    "Give it and schedule tizanidine two hours later",
+    0,
+    "Spacing does not help because the interaction is enzyme inhibition, not binding in the gut."
+   ]
+  ]
+ }
+]
