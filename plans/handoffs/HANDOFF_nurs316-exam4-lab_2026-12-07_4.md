@@ -113,3 +113,14 @@ python3 tools/play_mock_crash.py
 # live: get_artifact e49dcf53-305d-4a52-96d6-be2d951d6ab8 -> expect 1796695465-0140
 ```
 Next action: get Lia's check of V42; then finish and publish accessibility.
+
+## Update 12/7 ~22:56 ET (same seq, next session)
+- Lia confirmed V42: questions readable, blue nurse shows.
+- a11y merged into main (dist rebuilt, not hand-merged). Added `hcy` Yellow on black mode, now the default; top-bar theme button cycles hcy -> hcd -> hcl.
+- Tuned hcy to the astigmatism article she linked: not maximum contrast (warm yellow on near-black, about 12:1), warm off-white accents, font-weight 500, default text 115%. She: "i like the softer yellow".
+- Fixed `tools/a11y_audit.js`: its colour cache returned shared arrays that got mutated, so some colours (bright yellow) read as near-black and produced false failures. Remaining audit failures match hcd baseline (wheel numbers are stroked, false positive; unlabeled inputs and bodymap groups).
+- Mock crash test passes on 6c44788.
+- PUBLISHED V43 `1796702193-8dac` (index.html only; nurse.b64.txt unchanged). Revert point: V42 = `git show 4328d70:dist/index.html`.
+- This chat ran under her backup account, invited as Editor of the live artifact; publish needs `shared_live: already_open_to_outside_guests` and `artifact_title: NURS 316 Exam 4 Study Lab`.
+- Imported only the study-lab project from her other account's memory export into this account's memory (her choice).
+- Next: she checks V43 in her browser; move the shared version forward for the other viewer (owner does this in the share menu); slide pose, hit tint, hair speckles later.
