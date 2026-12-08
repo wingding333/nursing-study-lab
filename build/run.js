@@ -726,7 +726,7 @@ function runNurseLoad(){
   NURSE_P=Promise.race([(async()=>{
     if(location.protocol==='file:')return null;
     const P=f=>import(RUN3D_ADD+f);const [G,S]=await Promise.all([P('loaders/GLTFLoader.js'),P('utils/SkeletonUtils.js')]);
-    const r=await fetch('./nurse.glb');if(!r.ok)return null;const buf=await r.arrayBuffer();
+    const r=await fetch('./nurse.b64.txt');if(!r.ok)return null;const buf=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0)).buffer;
     const gltf=await new Promise((ok,no)=>new G.GLTFLoader().parse(buf,'',ok,no));
     const names=gltf.animations.map(a=>a.name);if(!['run','jump','slide'].every(n=>names.includes(n)))return null;
     let tex=false;gltf.scene.traverse(o=>{if(o.isMesh&&o.material.map)tex=true});if(!tex)return null;

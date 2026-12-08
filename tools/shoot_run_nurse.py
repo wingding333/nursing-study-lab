@@ -27,7 +27,7 @@ async def run(b, tag, lv, missing=False, look=None, skin=None, acc=None, poses=P
     pg.on('console', lambda m: errs.append(m.text) if m.type in ('error', 'warning') and 'GL Driver' not in m.text else None)
     await pg.route('**/cdn.jsdelivr.net/npm/three@0.170.0/**', three)
     await pg.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, body='', headers={'content-type': 'text/css'}))
-    if missing: await pg.route('**/nurse.glb', lambda r: r.fulfill(status=404, body=''))
+    if missing: await pg.route('**/nurse.b64.txt', lambda r: r.fulfill(status=404, body=''))
     st = {'intrOn': False, 'runmute': True, 'runspeed': 'normal', 'runq': 'high'}
     if look: st['runlook'] = look
     if skin: st['runskin'] = skin; st['runbest'] = {'x': 999999}

@@ -35,3 +35,9 @@ other choices recolour scrubs by hue in the shader. Skin tone and build apply; g
 - Hair style and hair colour choices have no effect on the model; the stethoscope choice adds nothing (already worn).
 - Mixamo animation data is free to use in projects, but its terms restrict redistributing raw animation files; the motion
   JSON and glb are derivatives in a private repo. Check before any public release.
+
+## Delivery format (12/7, publish)
+- Decision: ship the model as `nurse.b64.txt` (base64 of assets/nurse.glb) beside index.html; decode in the loader.
+- Why: artifact hosting refused the `.glb` extension.
+- Alternatives: upload as an artifact asset (separate upload step and asset URL in the page); inline base64 in index.html (page grows to about 5.5 MB and every load pays for it).
+- Trade-off: file is about 33% larger (2.8 MB) and is decoded on the main thread once.
