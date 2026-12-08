@@ -1,0 +1,1007 @@
+[
+ {
+  "id": "m61-01",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Occlusive covering increases topical hydrocortisone absorption",
+  "stem": "A nurse is teaching the parent of Milo Hart, 9 months, about hydrocortisone cream for a rash in the diaper area. Which statement by the parent indicates a need for further teaching?",
+  "st": "Anything that seals the skin raises systemic absorption.",
+  "src": "Ch 61 S13; Std",
+  "o": [
+   [
+    "I will apply a thin layer only where his skin is red.",
+    0,
+    "Thin application limited to affected skin is correct."
+   ],
+   [
+    "I will call if the rash burns or gets worse with the cream.",
+    0,
+    "Reporting local hypersensitivity is correct."
+   ],
+   [
+    "I will use it only for as long as the provider ordered.",
+    0,
+    "Limiting duration reduces adverse effects."
+   ],
+   [
+    "I will put snug plastic pants over the cream to hold it in.",
+    1,
+    "An occlusive covering increases absorption and the risk of steroid excess, especially in an infant."
+   ]
+  ]
+ },
+ {
+  "id": "m61-02",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "sata",
+  "fx": "Topical hydrocortisone application technique",
+  "stem": "A nurse is teaching Sabrina Okafor, 33, to apply hydrocortisone cream to a patch of dermatitis on her forearm. Which instructions should the nurse include? Select all that apply.",
+  "st": "Thin, targeted, uncovered, and watched for reaction.",
+  "src": "Ch 61 S13; Std",
+  "o": [
+   [
+    "Apply a thin layer to the affected area.",
+    1,
+    "A thin film delivers the dose with less absorption."
+   ],
+   [
+    "Wash your hands after applying it.",
+    1,
+    "This prevents spreading the steroid to the eyes or other skin."
+   ],
+   [
+    "Report new burning or irritation where you apply it.",
+    1,
+    "Hypersensitivity at the site is an adverse reaction."
+   ],
+   [
+    "Cover the patch tightly with plastic wrap overnight.",
+    0,
+    "Occlusion increases absorption and is not done unless specifically prescribed."
+   ],
+   [
+    "Apply a thick coat so that it lasts longer.",
+    0,
+    "Extra cream raises the dose absorbed without added benefit."
+   ],
+   [
+    "Spread it well past the edges to stop the rash spreading.",
+    0,
+    "Steroids should not be applied to healthy skin."
+   ],
+   [
+    "Keep the cream off the surrounding healthy skin.",
+    1,
+    "The slides stress avoiding healthy skin."
+   ]
+  ]
+ },
+ {
+  "id": "m61-03",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Long-term high-potency topical steroid can cause Cushing syndrome",
+  "stem": "A nurse is assessing Raymond Tully, 62, who has applied a high-potency topical corticosteroid under dressings to large psoriasis plaques for 3 months. Which finding requires immediate follow-up?",
+  "st": "Look for a systemic sign, not a skin sign of the original disease.",
+  "src": "Ch 61 S13",
+  "o": [
+   [
+    "Dry skin on the shins where no drug was applied",
+    0,
+    "Dryness of untreated skin does not indicate steroid excess."
+   ],
+   [
+    "Mild itching at the plaque edges after bathing",
+    0,
+    "Itching is a symptom of the skin disorder and is not urgent."
+   ],
+   [
+    "A rounded face with new fat pad at the upper back",
+    1,
+    "These are Cushing syndrome signs from systemic steroid excess, favored by long use and occlusion."
+   ],
+   [
+    "Silvery scales that persist on both of his elbows",
+    0,
+    "This is the underlying psoriasis."
+   ]
+  ]
+ },
+ {
+  "id": "m61-04",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "cloze",
+  "fx": "Topical steroids: lowest potency, usually four weeks or less",
+  "stem": "A nurse is reviewing the plan for Imani Frost, 27, who is starting a topical corticosteroid for seborrheic dermatitis. Complete the sentence.",
+  "st": "Steroid rule: least strength, least time.",
+  "src": "Ch 61 S13",
+  "s": "Therapy should start with the {0} potency, and use is usually limited to {1} before a break is considered.",
+  "b": [
+   [
+    [
+     "middle",
+     0,
+     "The rule is to start with the lowest potency."
+    ],
+    [
+     "lowest",
+     1,
+     "Starting low limits adverse effects."
+    ],
+    [
+     "highest",
+     0,
+     "High potency raises the risk of steroid excess."
+    ]
+   ],
+   [
+    [
+     "12 weeks or less",
+     0,
+     "This is well beyond the usual limit."
+    ],
+    [
+     "4 weeks or less",
+     1,
+     "The usual rule is 4 weeks or less."
+    ],
+    [
+     "6 months or less",
+     0,
+     "Prolonged use raises the risk of Cushing syndrome."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m61-05",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "mc",
+  "fx": "Take doxycycline with full glass of water and remain upright",
+  "stem": "A nurse is teaching Connor Blake, 22, who is starting doxycycline for acne. Which statement by Connor indicates a need for further teaching?",
+  "st": "Doxycycline irritates the esophagus if it lingers there.",
+  "src": "Ch 61 S14; Std",
+  "o": [
+   [
+    "I will stay sitting or standing for 30 minutes afterward.",
+    0,
+    "Remaining upright prevents esophageal irritation."
+   ],
+   [
+    "I will take it with a small sip right as I lie down in bed.",
+    1,
+    "Too little water and lying flat let the capsule irritate the esophagus."
+   ],
+   [
+    "I will swallow each dose with a full glass of water.",
+    0,
+    "A full glass moves the drug into the stomach."
+   ],
+   [
+    "I will take my evening dose well before I go to bed.",
+    0,
+    "This allows time upright before lying down."
+   ]
+  ]
+ },
+ {
+  "id": "m61-06",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "mc",
+  "fx": "Take doxycycline with non-dairy food for stomach upset",
+  "stem": "A nurse is following up with Leticia Ramos, 40, who takes doxycycline for rosacea. She reports nausea and epigastric pain when she takes it on an empty stomach. Which suggestion should the nurse make?",
+  "st": "Food helps the stomach, but minerals bind tetracyclines.",
+  "src": "Ch 61 S14; Std",
+  "o": [
+   [
+    "Take it with a large glass of milk to coat the stomach",
+    0,
+    "Calcium in milk binds doxycycline and lowers absorption."
+   ],
+   [
+    "Split the dose in half and skip it on days with nausea",
+    0,
+    "Changing or skipping doses undermines therapy and needs a prescription."
+   ],
+   [
+    "Take it with a small non-dairy snack such as crackers",
+    1,
+    "Food reduces GI upset, and avoiding dairy protects absorption."
+   ],
+   [
+    "Take it with an antacid to neutralize the stomach acid",
+    0,
+    "Antacid minerals chelate the drug."
+   ]
+  ]
+ },
+ {
+  "id": "m61-07",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "sata",
+  "fx": "Separate doxycycline from products containing binding minerals",
+  "stem": "A nurse is reviewing the home products of Preston Ng, 51, who is beginning doxycycline. Which products should the nurse instruct him to take at a different time from the antibiotic? Select all that apply.",
+  "st": "Look for calcium, magnesium, aluminum, and iron.",
+  "src": "Std",
+  "o": [
+   [
+    "Acetaminophen tablets",
+    0,
+    "No chelating mineral is present."
+   ],
+   [
+    "Calcium carbonate chews",
+    1,
+    "Calcium binds doxycycline."
+   ],
+   [
+    "Magnesium hydroxide liquid",
+    1,
+    "Magnesium chelates the drug."
+   ],
+   [
+    "Aluminum-containing antacid",
+    1,
+    "Aluminum binds tetracyclines."
+   ],
+   [
+    "Loratadine tablets",
+    0,
+    "It does not bind doxycycline."
+   ],
+   [
+    "Lubricating eye drops",
+    0,
+    "A local eye product does not affect gut absorption."
+   ],
+   [
+    "Ferrous sulfate tablets",
+    1,
+    "Iron lowers absorption."
+   ]
+  ]
+ },
+ {
+  "id": "m61-08",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "sata",
+  "fx": "Doxycycline side effects",
+  "stem": "A nurse is teaching Aaliyah Grant, 24, about doxycycline. Which side effects should the nurse include? Select all that apply.",
+  "st": "Tetracyclines: stomach, sun, and superinfection.",
+  "src": "Ch 61 S14; Std",
+  "o": [
+   [
+    "Rounding of the face",
+    0,
+    "This reflects corticosteroid excess."
+   ],
+   [
+    "Marked drowsiness",
+    0,
+    "Sedation is typical of first-generation antihistamines."
+   ],
+   [
+    "Epigastric pain",
+    1,
+    "A listed side effect."
+   ],
+   [
+    "Vaginal yeast infection",
+    1,
+    "Antibiotic disruption of normal flora allows Candida overgrowth."
+   ],
+   [
+    "Increased sensitivity to sunlight",
+    1,
+    "Photosensitivity is a listed side effect."
+   ],
+   [
+    "Nausea and GI distress",
+    1,
+    "A listed side effect."
+   ],
+   [
+    "Achilles tendon rupture",
+    0,
+    "This is a fluoroquinolone risk."
+   ]
+  ]
+ },
+ {
+  "id": "m61-09",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Doxycycline photosensitivity requires sun protection",
+  "stem": "A nurse is talking with Jonah Pike, 18, who takes doxycycline for acne and will start a summer job on a roofing crew. Which instruction is the priority?",
+  "st": "Connect the new job exposure to the drug's skin effect.",
+  "src": "Ch 61 S14",
+  "o": [
+   [
+    "Skip sunscreen so that sunlight can help clear your acne.",
+    0,
+    "This invites a phototoxic reaction."
+   ],
+   [
+    "Stop the antibiotic on workdays and resume on weekends.",
+    0,
+    "Intermittent dosing undermines therapy and is not prescribed."
+   ],
+   [
+    "Use sunscreen and cover your skin while working outside.",
+    1,
+    "Photosensitivity puts him at risk for severe sunburn on a roof."
+   ],
+   [
+    "Spend time in a tanning bed first to build up a base tan.",
+    0,
+    "Added ultraviolet exposure causes burns."
+   ]
+  ]
+ },
+ {
+  "id": "m61-10",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Doxycycline is avoided in pregnancy",
+  "stem": "A nurse is reviewing new doxycycline prescriptions for skin conditions. For which client should the nurse question the prescription?",
+  "st": "Tetracyclines affect developing teeth and bone.",
+  "src": "Ch 61 S14; Std",
+  "o": [
+   [
+    "Victor Salas, 47, who has long-standing rosacea",
+    0,
+    "Rosacea is an indication for doxycycline."
+   ],
+   [
+    "Edwin Shaw, 58, who has seasonal allergies",
+    0,
+    "Allergic rhinitis does not rule out doxycycline."
+   ],
+   [
+    "Tessa Monroe, 30, who is 20 weeks pregnant",
+    1,
+    "Doxycycline is avoided in pregnancy because of fetal tooth discoloration and bone effects."
+   ],
+   [
+    "Brianna Cho, 19, who has inflammatory acne",
+    0,
+    "Acne is an indication, though pregnancy status should be verified."
+   ]
+  ]
+ },
+ {
+  "id": "m61-11",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Nystatin treats candidal superinfection after broad-spectrum antibiotics",
+  "stem": "A nurse is caring for Doris Albright, 81, who has white mouth patches after a course of broad-spectrum antibiotics and is diagnosed with oral candidiasis. Which drug should the nurse expect?",
+  "st": "Match the organism type to the drug class.",
+  "src": "Ch 61 S15",
+  "o": [
+   [
+    "Nystatin",
+    1,
+    "An antifungal used for Candida albicans thrush."
+   ],
+   [
+    "Acyclovir",
+    0,
+    "An antiviral for herpes infections."
+   ],
+   [
+    "Cephalexin",
+    0,
+    "An antibacterial that could worsen yeast overgrowth."
+   ],
+   [
+    "Bacitracin",
+    0,
+    "A topical antibacterial that does not treat yeast."
+   ]
+  ]
+ },
+ {
+  "id": "m61-12",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Acyclovir reduces herpes severity and duration but does not cure",
+  "stem": "A nurse is evaluating teaching for Damian Reyes, 28, who was prescribed oral acyclovir for a first outbreak of genital herpes. Which statement indicates a need for further teaching?",
+  "st": "HSV stays in the body for life.",
+  "src": "Ch 61 S15",
+  "o": [
+   [
+    "This medicine should help my outbreak clear up sooner.",
+    0,
+    "It reduces the length of symptoms."
+   ],
+   [
+    "I could have more outbreaks later on.",
+    0,
+    "Recurrence is expected with a chronic infection."
+   ],
+   [
+    "This medicine can make the sores less severe.",
+    0,
+    "It reduces severity."
+   ],
+   [
+    "Once I finish these pills, the virus will be out of my body.",
+    1,
+    "HSV is chronic; acyclovir is not curative."
+   ]
+  ]
+ },
+ {
+  "id": "m61-13",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Start acyclovir at first prodromal tingling",
+  "stem": "A nurse is advising Keisha Bowman, 35, who has recurrent cold sores and an acyclovir prescription to use as needed. When should she begin the medication?",
+  "st": "Antivirals work best while the virus is just starting to replicate.",
+  "src": "Std",
+  "o": [
+   [
+    "When the blisters have fully formed and filled",
+    0,
+    "Viral replication is already well underway."
+   ],
+   [
+    "When the blisters break open and begin to weep",
+    0,
+    "This is late in the outbreak."
+   ],
+   [
+    "When a crust has formed over the healing sore",
+    0,
+    "The outbreak is nearly over."
+   ],
+   [
+    "When she first feels tingling or burning on her lip",
+    1,
+    "Starting at the prodrome gives the greatest reduction in severity and duration."
+   ]
+  ]
+ },
+ {
+  "id": "m61-14",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "sata",
+  "fx": "Acyclovir teaching: glove application, transmission precautions, hydration",
+  "stem": "A nurse is teaching Rafael Quintero, 42, who has an HSV outbreak and is prescribed acyclovir. Which instructions should the nurse include? Select all that apply.",
+  "st": "Protect others, protect the kidneys, and prevent self-spread.",
+  "src": "Ch 61 S15; Std",
+  "o": [
+   [
+    "You are no longer contagious once you start the drug.",
+    0,
+    "Acyclovir does not eliminate transmission."
+   ],
+   [
+    "Scrub the blisters open before applying the ointment.",
+    0,
+    "This damages skin and spreads virus."
+   ],
+   [
+    "Use a glove or finger cot to apply the ointment.",
+    1,
+    "This prevents spreading virus to other sites or people."
+   ],
+   [
+    "Drink plenty of fluids while taking the oral form.",
+    1,
+    "Hydration lowers the risk of kidney injury."
+   ],
+   [
+    "Avoid skin contact with the sores until they heal.",
+    1,
+    "The virus is transmissible from lesions."
+   ],
+   [
+    "Wash your hands after touching the affected area.",
+    1,
+    "Handwashing limits spread."
+   ],
+   [
+    "Share the ointment with a partner who has a sore.",
+    0,
+    "Sharing medication can spread infection and bypasses evaluation."
+   ]
+  ]
+ },
+ {
+  "id": "m61-15",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mx",
+  "fx": "Match skin infections to antiviral, antifungal, or antibacterial therapy",
+  "stem": "A nurse is sorting expected prescriptions for clients in a dermatology clinic. For each condition, specify the type of drug the nurse should expect.",
+  "st": "Identify the organism first.",
+  "src": "Ch 61 S5-S6, S14-S15",
+  "rowHead": "Condition",
+  "cols": [
+   "Antiviral",
+   "Antifungal",
+   "Antibacterial"
+  ],
+  "rows": [
+   [
+    "Herpes zoster (shingles)",
+    0,
+    "A viral infection treated with drugs such as acyclovir."
+   ],
+   [
+    "Genital herpes simplex type 2",
+    0,
+    "Viral; acyclovir applies."
+   ],
+   [
+    "Tinea pedis",
+    1,
+    "A fungal infection of the feet."
+   ],
+   [
+    "Intertrigo from Candida in a skin fold",
+    1,
+    "Yeast requires an antifungal."
+   ],
+   [
+    "Impetigo",
+    2,
+    "A streptococcal or staphylococcal infection."
+   ],
+   [
+    "Folliculitis from Staphylococcus",
+    2,
+    "A bacterial infection."
+   ]
+  ]
+ },
+ {
+  "id": "m61-16",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "bow",
+  "fx": "Isotretinoin depression and suicidal ideation require immediate action",
+  "stem": "A nurse is seeing Evan Marsh, 17, who has taken isotretinoin for 3 months. He has stopped seeing friends, sleeps most of the day, and says, \"Nothing really matters anymore.\" Complete the diagram: the condition most likely occurring, two actions to take, and two parameters to monitor.",
+  "st": "A mood change on isotretinoin is a safety problem first.",
+  "src": "Ch 61 S17; Std",
+  "c": [
+   [
+    "Depression with possible suicidal ideation",
+    1,
+    "Withdrawal, hypersomnia, and hopeless talk are warning signs linked to isotretinoin."
+   ],
+   [
+    "Sedation from an antihistamine",
+    0,
+    "No antihistamine is described, and sedation does not explain his statement."
+   ],
+   [
+    "Expected adjustment to skin dryness",
+    0,
+    "Dryness does not explain hopelessness."
+   ],
+   [
+    "Vitamin A deficiency",
+    0,
+    "Isotretinoin is a vitamin A derivative; this is not a deficiency."
+   ]
+  ],
+  "a": [
+   [
+    "Notify the provider promptly to stop the drug",
+    1,
+    "Psychiatric effects warrant prompt discontinuation and evaluation."
+   ],
+   [
+    "Ask him directly about thoughts of suicide",
+    1,
+    "Direct assessment is needed to protect him."
+   ],
+   [
+    "Advise a vitamin A supplement for energy",
+    0,
+    "Extra vitamin A increases toxicity."
+   ],
+   [
+    "Reassure him that mood improves as acne clears",
+    0,
+    "False reassurance delays care."
+   ],
+   [
+    "Recheck his mood at the next monthly visit",
+    0,
+    "Waiting a month is unsafe."
+   ]
+  ],
+  "m": [
+   [
+    "Visual acuity for reading",
+    0,
+    "Does not measure his psychiatric risk."
+   ],
+   [
+    "Number of acne lesions",
+    0,
+    "Not the priority during a psychiatric concern."
+   ],
+   [
+    "Lip moisture",
+    0,
+    "An expected effect unrelated to safety."
+   ],
+   [
+    "Changes in mood and behavior",
+    1,
+    "Ongoing assessment shows whether symptoms worsen or resolve."
+   ],
+   [
+    "Suicidal thoughts, plan, and safety",
+    1,
+    "This tracks the immediate risk."
+   ]
+  ]
+ },
+ {
+  "id": "m61-17",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin requires two forms of birth control",
+  "stem": "A nurse is counseling Natalie Fenwick, 21, who is sexually active and starting isotretinoin for severe acne. Which statement indicates understanding?",
+  "st": "Isotretinoin causes severe birth defects.",
+  "src": "Ch 61 S17",
+  "o": [
+   [
+    "I will take my birth control pill and need nothing else.",
+    0,
+    "A single method does not meet the requirement."
+   ],
+   [
+    "I will use condoms on the days when I might ovulate.",
+    0,
+    "One intermittent method is inadequate."
+   ],
+   [
+    "I will use two forms of birth control while I take it.",
+    1,
+    "Two forms are required because of the high risk of birth defects."
+   ],
+   [
+    "I will start birth control if my period is ever late.",
+    0,
+    "Protection must be in place before and during therapy."
+   ]
+  ]
+ },
+ {
+  "id": "m61-18",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "sata",
+  "fx": "Isotretinoin teaching: vitamin A, dryness, testing, no blood donation",
+  "stem": "A nurse is providing teaching to Olivia Standish, 25, who is beginning isotretinoin. Which instructions should the nurse include? Select all that apply.",
+  "st": "Think vitamin A toxicity, pregnancy risk, and dryness.",
+  "src": "Ch 61 S17; Std",
+  "o": [
+   [
+    "Do not take any vitamin A supplement.",
+    1,
+    "Added vitamin A increases toxicity."
+   ],
+   [
+    "Have a pregnancy test every month.",
+    1,
+    "Monthly testing is part of the iPLEDGE program."
+   ],
+   [
+    "Schedule skin waxing to manage the flaking.",
+    0,
+    "Fragile skin can tear with waxing."
+   ],
+   [
+    "Do not donate blood during therapy or for 1 month after.",
+    1,
+    "Donated blood could reach a pregnant recipient."
+   ],
+   [
+    "Share leftover capsules only with male relatives.",
+    0,
+    "Isotretinoin is never shared."
+   ],
+   [
+    "Add a daily multivitamin high in vitamin A.",
+    0,
+    "This adds to vitamin A toxicity."
+   ],
+   [
+    "Expect to use lip balm and lubricating eye drops.",
+    1,
+    "Very dry lips and eyes are common."
+   ]
+  ]
+ },
+ {
+  "id": "m61-19",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Do not combine isotretinoin with tetracyclines",
+  "stem": "A nurse is reviewing the medication list of Caleb Winters, 20, who has a new prescription for isotretinoin. Which current medication should the nurse report to the provider before he starts?",
+  "st": "Two acne drugs together can be more dangerous, not more effective.",
+  "src": "Std",
+  "o": [
+   [
+    "Bacitracin ointment",
+    0,
+    "A topical antibiotic does not create this risk."
+   ],
+   [
+    "Loratadine",
+    0,
+    "No significant interaction is expected."
+   ],
+   [
+    "Acetaminophen",
+    0,
+    "Occasional use is not contraindicated, though liver function is monitored."
+   ],
+   [
+    "Doxycycline",
+    1,
+    "Combining a tetracycline with isotretinoin raises the risk of intracranial hypertension."
+   ]
+  ]
+ },
+ {
+  "id": "m61-20",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mx",
+  "fx": "Isotretinoin expected effects versus findings to report",
+  "stem": "A nurse is reviewing findings for Shreya Pillai, 23, at her 8-week isotretinoin visit. For each finding, specify whether it is an expected effect or requires follow-up.",
+  "st": "Dryness is expected; liver, mood, head, and pregnancy findings are not.",
+  "src": "Ch 61 S17; Std",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected effect",
+   "Requires follow-up"
+  ],
+  "rows": [
+   [
+    "Cracked, very dry lips",
+    0,
+    "A common effect managed with balm."
+   ],
+   [
+    "Dry eyes when wearing contact lenses",
+    0,
+    "A common effect."
+   ],
+   [
+    "Burning more easily in the sun",
+    0,
+    "Sun sensitivity is common; reinforce protection."
+   ],
+   [
+    "ALT 165 units/L (reference 7 to 56)",
+    1,
+    "Indicates possible liver injury."
+   ],
+   [
+    "Positive urine pregnancy test",
+    1,
+    "The drug must be stopped because of severe birth defects."
+   ],
+   [
+    "Severe headache with blurred vision",
+    1,
+    "May indicate intracranial hypertension."
+   ]
+  ]
+ },
+ {
+  "id": "m61-21",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Topical immunosuppressant boxed warning: skin cancer and lymphoma",
+  "stem": "A nurse is teaching Gavin Ellis, 39, about tacrolimus ointment for eczema. Which risk described in the boxed warning should the nurse include?",
+  "st": "Suppressing immune surveillance raises malignancy risk.",
+  "src": "Ch 61 S16",
+  "o": [
+   [
+    "Cushing syndrome",
+    0,
+    "A risk of high-potency corticosteroids."
+   ],
+   [
+    "Skin cancer and lymphoma",
+    1,
+    "The boxed warning for this class cites these malignancies."
+   ],
+   [
+    "Severe harm to a developing fetus",
+    0,
+    "This is the central isotretinoin concern."
+   ],
+   [
+    "Tendinitis and tendon rupture",
+    0,
+    "A fluoroquinolone boxed warning."
+   ]
+  ]
+ },
+ {
+  "id": "m61-22",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Second-generation antihistamine for urticaria causes less sedation",
+  "stem": "A nurse is caring for Marisol Vega, 45, a school bus driver who has itchy raised wheals with pale centers. Which medication should the nurse expect to be most appropriate?",
+  "st": "Her job makes sedation the deciding factor.",
+  "src": "Ch 61 S16",
+  "o": [
+   [
+    "Diphenhydramine",
+    0,
+    "It treats hives but is sedating, which is unsafe for driving."
+   ],
+   [
+    "Loratadine",
+    1,
+    "A second-generation antihistamine that is less sedating."
+   ],
+   [
+    "Clindamycin",
+    0,
+    "A topical antibiotic used for acne."
+   ],
+   [
+    "Acyclovir",
+    0,
+    "An antiviral that does not treat urticaria."
+   ]
+  ]
+ },
+ {
+  "id": "m61-23",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "cloze",
+  "fx": "Cellulitis: oral cephalexin, IV ceftriaxone",
+  "stem": "A nurse is planning care for Howard Kim, 59, who has cellulitis of the lower leg from streptococci. Complete the sentence.",
+  "st": "Cephalosporins cover strep and staph.",
+  "src": "Ch 61 S14",
+  "s": "For oral therapy the nurse anticipates {0}, and if IV therapy becomes necessary the nurse anticipates {1}.",
+  "b": [
+   [
+    [
+     "cephalexin",
+     1,
+     "An oral cephalosporin often used for cellulitis."
+    ],
+    [
+     "nystatin",
+     0,
+     "An antifungal."
+    ],
+    [
+     "acyclovir",
+     0,
+     "An antiviral."
+    ]
+   ],
+   [
+    [
+     "ketoconazole",
+     0,
+     "An antifungal for cutaneous candida."
+    ],
+    [
+     "pimecrolimus",
+     0,
+     "A topical immunosuppressant cream."
+    ],
+    [
+     "ceftriaxone",
+     1,
+     "The IV cephalosporin named for cellulitis."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m61-24",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "sata",
+  "fx": "Etanercept and infliximab infection risk monitoring",
+  "stem": "A nurse is teaching Annette Dubois, 54, who is starting etanercept for psoriasis. Which statements indicate understanding of the boxed warning risk? Select all that apply.",
+  "st": "This biologic lowers the ability to fight infection.",
+  "src": "Ch 61 S16; Std",
+  "o": [
+   [
+    "I will call about a cough that does not go away.",
+    1,
+    "This may indicate a respiratory infection, including tuberculosis."
+   ],
+   [
+    "This drug protects me from infections.",
+    0,
+    "It increases infection risk."
+   ],
+   [
+    "I will avoid close contact with people who are sick.",
+    1,
+    "This lowers infection exposure."
+   ],
+   [
+    "I only need to worry about infection on my psoriasis plaques.",
+    0,
+    "Infection can occur anywhere in the body."
+   ],
+   [
+    "I expect to be screened for tuberculosis before starting.",
+    1,
+    "Latent tuberculosis can reactivate."
+   ],
+   [
+    "I will report a fever or chills right away.",
+    1,
+    "These can signal a serious infection."
+   ],
+   [
+    "A draining, red wound is normal while on this drug.",
+    0,
+    "It suggests infection and must be reported."
+   ]
+  ]
+ },
+ {
+  "id": "m61-25",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Blistering and skin sloughing after new drug suggests Stevens-Johnson syndrome",
+  "stem": "A nurse is assessing Franklin Osei, 36, who started a new antibiotic 9 days ago. He now has fever of 39.1 C (102.4 F), painful blisters in his mouth, and skin on his trunk that is beginning to peel. Which condition should the nurse suspect?",
+  "st": "Blistering plus sloughing after a new drug is an emergency.",
+  "src": "Ch 61 S4; Std",
+  "o": [
+   [
+    "Contact dermatitis",
+    0,
+    "A local reaction where an irritant touched, without mouth blisters and fever."
+   ],
+   [
+    "Stevens-Johnson syndrome",
+    1,
+    "Blistering and sloughing after a new medication fit this life-threatening reaction; the drug must be stopped."
+   ],
+   [
+    "Urticaria",
+    0,
+    "Hives are itchy wheals that do not slough."
+   ],
+   [
+    "Rosacea",
+    0,
+    "A chronic facial redness disorder without peeling of the trunk."
+   ]
+  ]
+ }
+]

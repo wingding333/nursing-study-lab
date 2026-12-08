@@ -1,0 +1,991 @@
+[
+ {
+  "id": "m60-01",
+  "mk": "60",
+  "tp": "b10",
+  "fmt": "mc",
+  "fx": "Ciprofloxacin tendon pain: stop, rest, notify provider",
+  "stem": "A nurse is caring for Marcus Bell, 67, who takes oral ciprofloxacin for necrotizing otitis externa. He reports new pain and swelling above his right heel that began this morning. Which action should the nurse take?",
+  "st": "New tendon pain on a fluoroquinolone means stop the drug and stop loading the tendon.",
+  "src": "Ch 60 S8; Std",
+  "o": [
+   [
+    "Apply a warm compress, give ibuprofen, and continue the antibiotic",
+    0,
+    "Treating the pain hides a worsening tendon injury while the causative drug continues."
+   ],
+   [
+    "Encourage gentle ankle stretching and walking, then give the dose",
+    0,
+    "Loading an inflamed tendon can rupture it; Mr. Bell should rest the leg."
+   ],
+   [
+    "Give the dose with food and recheck the heel at the end of the shift",
+    0,
+    "Food may ease nausea or cramping but does nothing for tendon injury, and another dose raises rupture risk."
+   ],
+   [
+    "Withhold the dose, keep him off the leg, and notify the provider",
+    1,
+    "Heel pain and swelling suggest Achilles tendinitis, a boxed warning risk that can progress to rupture; he is also over 60."
+   ]
+  ]
+ },
+ {
+  "id": "m60-02",
+  "mk": "60",
+  "tp": "b10",
+  "fmt": "sata",
+  "fx": "Fluoroquinolone boxed warning adverse effects",
+  "stem": "A nurse is reviewing ciprofloxacin with Dolores Vance, 58, before her first dose. Which adverse effects belong to the boxed warning for this drug? Select all that apply.",
+  "st": "Think tendons, nerves, brain, and muscle weakness; screen out other antibiotic classes' toxicities.",
+  "src": "Ch 60 S8",
+  "o": [
+   [
+    "Nausea and abdominal cramping",
+    0,
+    "These are real ciprofloxacin adverse effects but are not part of the boxed warning."
+   ],
+   [
+    "Central nervous system effects such as seizures or psychosis",
+    1,
+    "Rare but boxed: seizures, psychosis, and suicidal ideation."
+   ],
+   [
+    "Worsening of myasthenia gravis",
+    1,
+    "Fluoroquinolones can exacerbate the muscle weakness of myasthenia gravis."
+   ],
+   [
+    "Permanent gray-brown staining of adult teeth",
+    0,
+    "Tooth discoloration is a tetracycline concern during tooth development, not a ciprofloxacin boxed warning."
+   ],
+   [
+    "Peripheral neuropathy",
+    1,
+    "Burning, tingling, or numbness can occur and may be lasting."
+   ],
+   [
+    "Tendinitis and tendon rupture",
+    1,
+    "A boxed warning risk Mrs. Vance must report at the first sign of tendon pain."
+   ],
+   [
+    "Flushing of the face and neck with rapid IV infusion",
+    0,
+    "This infusion reaction is associated with vancomycin."
+   ]
+  ]
+ },
+ {
+  "id": "m60-03",
+  "mk": "60",
+  "tp": "b10",
+  "fmt": "mc",
+  "fx": "Ciprofloxacin photosensitivity teaching",
+  "stem": "A nurse is teaching Theo Nakamura, 34, a lifeguard instructor, about oral ciprofloxacin. Which statement by Theo indicates a need for further teaching?",
+  "st": "Further teaching = the unsafe statement. Ciprofloxacin causes photosensitivity.",
+  "src": "Ch 60 S8; Std",
+  "o": [
+   [
+    "I will stay out of tanning beds until my provider says it is safe.",
+    0,
+    "Artificial ultraviolet light also triggers the reaction."
+   ],
+   [
+    "A cloudy day means I can skip sunscreen while I am on deck.",
+    1,
+    "Ultraviolet light passes through clouds, so photosensitivity precautions are still needed."
+   ],
+   [
+    "I will call if my skin blisters or burns after a short time outside.",
+    0,
+    "An exaggerated sunburn is a reaction the provider should know about."
+   ],
+   [
+    "I will wear long sleeves and a wide-brimmed hat while on deck.",
+    0,
+    "Protective clothing is correct for a photosensitizing drug."
+   ]
+  ]
+ },
+ {
+  "id": "m60-04",
+  "mk": "60",
+  "tp": "b10",
+  "fmt": "mc",
+  "fx": "Question ciprofloxacin in myasthenia gravis",
+  "stem": "A nurse is reviewing new prescriptions for oral ciprofloxacin. For which client should the nurse question the prescription?",
+  "st": "Match the boxed warning to a history item.",
+  "src": "Ch 60 S8",
+  "o": [
+   [
+    "Nadia Brooks, 29, who is allergic to penicillin",
+    0,
+    "Ciprofloxacin is not a penicillin, so this allergy does not rule it out."
+   ],
+   [
+    "Glen Ortiz, 52, who has seasonal allergic rhinitis",
+    0,
+    "Allergic rhinitis does not interact with fluoroquinolone risks."
+   ],
+   [
+    "Samuel Kerr, 46, who has controlled hypothyroidism",
+    0,
+    "Controlled hypothyroidism is not a ciprofloxacin boxed warning concern."
+   ],
+   [
+    "Priya Raman, 41, who has myasthenia gravis",
+    1,
+    "Ciprofloxacin can exacerbate myasthenia gravis and cause dangerous muscle weakness."
+   ]
+  ]
+ },
+ {
+  "id": "m60-05",
+  "mk": "60",
+  "tp": "b10",
+  "fmt": "mx",
+  "fx": "Ciprofloxacin: manageable effects versus urgent findings",
+  "stem": "A nurse is calling Rosa Delgado, 72, three days after she started oral ciprofloxacin. For each finding, specify whether it calls for supportive care and continued monitoring or immediate notification of the provider.",
+  "st": "GI upset is expected; nerves, tendons, rhythm, and mind are red flags.",
+  "src": "Ch 60 S8; Std",
+  "rowHead": "Finding",
+  "cols": [
+   "Support and monitor",
+   "Notify provider now"
+  ],
+  "rows": [
+   [
+    "Mild nausea after the morning dose",
+    0,
+    "A common GI adverse effect that can be managed while therapy continues."
+   ],
+   [
+    "Occasional mild abdominal cramping without diarrhea",
+    0,
+    "Expected GI effect for Mrs. Delgado; watch for worsening."
+   ],
+   [
+    "Burning and tingling in both feet",
+    1,
+    "Suggests peripheral neuropathy, a boxed warning effect that may become permanent."
+   ],
+   [
+    "Palpitations followed by a fainting episode",
+    1,
+    "Suggests a dysrhythmia from QT prolongation, which can be fatal."
+   ],
+   [
+    "New visual hallucinations and agitation",
+    1,
+    "A central nervous system effect that requires stopping the drug and evaluating."
+   ],
+   [
+    "Sudden pain in the shoulder tendon when lifting a cup",
+    1,
+    "Tendinitis or rupture can affect the shoulder as well as the Achilles tendon."
+   ]
+  ]
+ },
+ {
+  "id": "m60-06",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "mc",
+  "fx": "Neomycin-polymyxin B-hydrocortisone combines antibiotics with anti-inflammatory steroid",
+  "stem": "A nurse is caring for Kayla Munroe, 19, who has acute otitis externa and is prescribed neomycin-polymyxin B-hydrocortisone ear drops. She asks why one bottle has three drugs. Which response should the nurse make?",
+  "st": "Assign a job to each ingredient: two antibiotics plus one steroid.",
+  "src": "Ch 60 S6; Std",
+  "o": [
+   [
+    "One fights bacteria, one fights fungus, and one numbs the ear canal.",
+    0,
+    "The product has no antifungal or anesthetic, and fungal infection is a contraindication."
+   ],
+   [
+    "Two ingredients fight bacteria and the steroid calms inflammation.",
+    1,
+    "Neomycin and polymyxin B are anti-infectives; hydrocortisone reduces her swelling, itching, and discomfort."
+   ],
+   [
+    "Each one reaches a different part, from outer canal to middle ear.",
+    0,
+    "The drops treat the external canal; the ingredients are not divided by ear region."
+   ],
+   [
+    "Two ingredients calm swelling and the third one prevents an allergy.",
+    0,
+    "Only hydrocortisone is anti-inflammatory; the other two are antibiotics."
+   ]
+  ]
+ },
+ {
+  "id": "m60-07",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "mc",
+  "fx": "Fungal ear infection contraindicates neomycin-polymyxin B-hydrocortisone",
+  "stem": "A nurse is reviewing the chart of Everett Sloan, 61, who has a new prescription for neomycin-polymyxin B-hydrocortisone otic drops. Which finding should prompt the nurse to question the prescription?",
+  "st": "Antibacterials plus a steroid let fungus flourish.",
+  "src": "Ch 60 S6",
+  "o": [
+   [
+    "Itching and tenderness of the outer canal",
+    0,
+    "These are typical otitis externa symptoms that the drops are meant to relieve."
+   ],
+   [
+    "Culture of the ear canal growing Proteus",
+    0,
+    "Proteus is one of the organisms this combination is used to treat."
+   ],
+   [
+    "History of daily lap swimming at a gym pool",
+    0,
+    "This explains how otitis externa developed and does not rule out the drops."
+   ],
+   [
+    "Culture of the ear canal growing a fungus",
+    1,
+    "Fungal infection is a contraindication: the drug does not treat fungus and the steroid can let it spread."
+   ]
+  ]
+ },
+ {
+  "id": "m60-08",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "mc",
+  "fx": "Burning and stinging are expected with neomycin-polymyxin B-hydrocortisone",
+  "stem": "A nurse receives a call from Anika Shah, 26, who started neomycin-polymyxin B-hydrocortisone ear drops today. She reports brief stinging and burning in the canal each time she instills them, with no rash or swelling. Which response should the nurse give?",
+  "st": "Separate an expected local effect from a hypersensitivity red flag.",
+  "src": "Ch 60 S6",
+  "o": [
+   [
+    "That is from too small a dose; add extra drops until the feeling stops.",
+    0,
+    "More drops will not relieve a local effect and exceed the prescription."
+   ],
+   [
+    "That means the infection is fungal; stop the drops until recultured.",
+    0,
+    "Stinging does not diagnose a fungal infection."
+   ],
+   [
+    "That signals an allergy; stop the drops and go to the emergency room.",
+    0,
+    "Brief stinging without rash or swelling is not a hypersensitivity emergency."
+   ],
+   [
+    "That is a common local effect; call if it persists or a rash appears.",
+    1,
+    "Burning and stinging are the listed adverse reactions, and she has no sign of allergy."
+   ]
+  ]
+ },
+ {
+  "id": "m60-09",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "cloze",
+  "fx": "Neomycin is an aminoglycoside; hydrocortisone reduces inflammation",
+  "stem": "A nurse is preparing teaching for Luis Ferreira, 44, about the drops prescribed for his swimmer's ear. Complete the sentence.",
+  "st": "Know the class of each ingredient and why it is in the bottle.",
+  "src": "Ch 60 S6; Std",
+  "s": "In neomycin-polymyxin B-hydrocortisone, neomycin is an antibiotic of the {0} class, and hydrocortisone is included to {1}.",
+  "b": [
+   [
+    [
+     "penicillin",
+     0,
+     "Amoxicillin is the penicillin in this chapter."
+    ],
+    [
+     "aminoglycoside",
+     1,
+     "Neomycin is an aminoglycoside antibiotic."
+    ],
+    [
+     "fluoroquinolone",
+     0,
+     "Ciprofloxacin is the fluoroquinolone in this chapter."
+    ]
+   ],
+   [
+    [
+     "reduce inflammation in the canal",
+     1,
+     "Hydrocortisone is a corticosteroid that calms Mr. Ferreira's red, swollen canal."
+    ],
+    [
+     "kill fungi in the canal",
+     0,
+     "Hydrocortisone has no antifungal action."
+    ],
+    [
+     "soften and remove earwax",
+     0,
+     "This product is not a cerumen softener."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m60-10",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "sata",
+  "fx": "Organisms targeted by neomycin-polymyxin B-hydrocortisone",
+  "stem": "A nurse is reviewing culture results for clients with ear complaints. Which organisms are expected targets of neomycin-polymyxin B-hydrocortisone otic drops? Select all that apply.",
+  "st": "The combination is antibacterial only.",
+  "src": "Ch 60 S6",
+  "o": [
+   [
+    "Aspergillus species",
+    0,
+    "A mold; the product has no antifungal ingredient."
+   ],
+   [
+    "Proteus species",
+    1,
+    "A listed bacterial target."
+   ],
+   [
+    "Pseudomonas aeruginosa",
+    1,
+    "A listed cause of external otitis treated with this combination."
+   ],
+   [
+    "Candida albicans",
+    0,
+    "A yeast; fungal infection is a contraindication."
+   ],
+   [
+    "Staphylococcus aureus",
+    1,
+    "A listed bacterial target."
+   ],
+   [
+    "Herpes simplex virus",
+    0,
+    "The antibiotics do not act on viruses, and a steroid can worsen viral infection."
+   ]
+  ]
+ },
+ {
+  "id": "m60-11",
+  "mk": "60",
+  "tp": "b11",
+  "fmt": "mc",
+  "fx": "Perforated tympanic membrane: question neomycin otic drops",
+  "stem": "A nurse is assisting with an ear examination of Hannah Pruitt, 37, who has ear drainage and a prescription for neomycin-polymyxin B-hydrocortisone drops. The provider notes a hole in the tympanic membrane. Which action should the nurse take?",
+  "st": "Aminoglycosides can injure the inner ear if they get past the eardrum.",
+  "src": "Std",
+  "o": [
+   [
+    "Irrigate the canal first so the drops reach the middle ear",
+    0,
+    "Irrigation is avoided with a perforation, and the drug should not reach the middle ear."
+   ],
+   [
+    "Warm the bottle in hot water and then instill the full dose",
+    0,
+    "Overheating is unsafe, and temperature does not remove the ototoxic risk."
+   ],
+   [
+    "Hold the drops and clarify the prescription with the provider",
+    1,
+    "Neomycin can pass through the perforation and cause ototoxicity."
+   ],
+   [
+    "Instill the drops and pack the canal tightly with dry cotton",
+    0,
+    "Packing keeps the ototoxic drug against the perforation."
+   ]
+  ]
+ },
+ {
+  "id": "m60-12",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "mc",
+  "fx": "Amoxicillin hypersensitivity with airway signs is priority",
+  "stem": "A nurse is caring for four clients taking oral amoxicillin. Which client should the nurse see first?",
+  "st": "Airway and breathing outrank GI and mouth complaints.",
+  "src": "Ch 60 S9; Std",
+  "o": [
+   [
+    "June Whitaker, 66, who reports nausea after the morning dose",
+    0,
+    "Nausea is a common GI effect and is not urgent."
+   ],
+   [
+    "Felix Grant, 45, who reports a sore, smooth, reddened tongue",
+    0,
+    "Glossitis is a listed adverse effect that can be assessed after the airway concern."
+   ],
+   [
+    "Omar Haddad, 31, who reports lip swelling and a tight throat",
+    1,
+    "Signs of anaphylaxis threaten his airway; amoxicillin commonly causes hypersensitivity."
+   ],
+   [
+    "Mei Lin, 23, who reports two soft stools since yesterday",
+    0,
+    "Mild loose stools are expected and not a priority."
+   ]
+  ]
+ },
+ {
+  "id": "m60-13",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "sata",
+  "fx": "Common amoxicillin adverse effects",
+  "stem": "A nurse is teaching Bernard Cole, 55, who has acute otitis media, about oral amoxicillin. Which adverse effects should the nurse include? Select all that apply.",
+  "st": "Penicillins: GI tract, mouth, skin, and superinfection.",
+  "src": "Ch 60 S9",
+  "o": [
+   [
+    "Gray-brown discoloration of adult teeth",
+    0,
+    "Tooth discoloration is linked to tetracyclines during tooth development."
+   ],
+   [
+    "Achilles tendon pain",
+    0,
+    "Tendon injury is a ciprofloxacin boxed warning."
+   ],
+   [
+    "Skin rash",
+    1,
+    "A listed effect; Mr. Cole should report it because it may signal hypersensitivity."
+   ],
+   [
+    "Soreness of the tongue or mouth",
+    1,
+    "Glossitis and stomatitis are listed effects."
+   ],
+   [
+    "Nausea, vomiting, or diarrhea",
+    1,
+    "Common GI effects."
+   ],
+   [
+    "Superinfection such as thrush",
+    1,
+    "Disruption of normal flora allows overgrowth."
+   ],
+   [
+    "Worsening muscle weakness of myasthenia gravis",
+    0,
+    "This belongs to the fluoroquinolone boxed warning."
+   ]
+  ]
+ },
+ {
+  "id": "m60-14",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "mc",
+  "fx": "Superinfection on amoxicillin presents as oral white patches",
+  "stem": "A nurse is following up with the parent of Ruby Castillo, 4, who is on day 8 of amoxicillin for otitis media. Which report should the nurse recognize as a superinfection?",
+  "st": "Superinfection is a new overgrowth, not a direct drug irritation.",
+  "src": "Ch 60 S9; Std",
+  "o": [
+   [
+    "Stomach upset shortly after the morning dose",
+    0,
+    "Gastritis or nausea is a direct GI effect."
+   ],
+   [
+    "Fine pink rash across the chest and abdomen",
+    0,
+    "A rash needs evaluation for hypersensitivity but is not an overgrowth infection."
+   ],
+   [
+    "Ear pain that has eased but not fully resolved",
+    0,
+    "This reflects the course of the original infection, not a new one."
+   ],
+   [
+    "White patches on the tongue and inner cheeks",
+    1,
+    "This is consistent with oral candidiasis from loss of normal flora."
+   ]
+  ]
+ },
+ {
+  "id": "m60-15",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "mc",
+  "fx": "Severe watery diarrhea on amoxicillin suggests C. difficile",
+  "stem": "A nurse is caring for Walter Finch, 78, who has taken amoxicillin for 6 days. He now has seven watery, foul-smelling stools in 24 hours, cramping, and a temperature of 38.4 C (101.1 F). Which action should the nurse take?",
+  "st": "Mild diarrhea is expected; frequent watery stool with fever is not.",
+  "src": "Std",
+  "o": [
+   [
+    "Give loperamide and continue the amoxicillin as scheduled",
+    0,
+    "Slowing the bowel can trap the toxin and worsen the infection."
+   ],
+   [
+    "Reassure him that loose stools are expected with penicillins",
+    0,
+    "Seven watery stools with fever go beyond the expected GI effect."
+   ],
+   [
+    "Offer yogurt and fluids and reassess him again in two days",
+    0,
+    "A two-day delay risks dehydration and severe colitis at age 78."
+   ],
+   [
+    "Notify the provider and obtain an order for stool testing",
+    1,
+    "The pattern suggests Clostridioides difficile infection, which requires testing and treatment."
+   ]
+  ]
+ },
+ {
+  "id": "m60-16",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "bow",
+  "fx": "Amoxicillin anaphylaxis: epinephrine, stop drug, monitor airway and BP",
+  "stem": "A nurse is in a clinic with Isaac Moreno, 9, who took his first dose of amoxicillin 20 minutes ago. He has hives, wheezing, hoarseness, and blood pressure 76/44 mm Hg. Complete the diagram: the condition most likely occurring, two actions to take, and two parameters to monitor.",
+  "st": "Multisystem signs soon after a penicillin dose point to anaphylaxis.",
+  "src": "Ch 60 S9; Std",
+  "c": [
+   [
+    "Anaphylaxis",
+    1,
+    "Hives, wheeze, hoarseness, and hypotension right after a penicillin dose."
+   ],
+   [
+    "Expected GI intolerance",
+    0,
+    "GI intolerance does not cause wheezing or hives."
+   ],
+   [
+    "Superinfection",
+    0,
+    "Superinfection develops after days of therapy and does not cause hypotension."
+   ],
+   [
+    "Spread of the ear infection",
+    0,
+    "Worsening infection would not produce sudden airway and skin signs."
+   ]
+  ],
+  "a": [
+   [
+    "Give the next amoxicillin dose with food",
+    0,
+    "Any further amoxicillin could be fatal."
+   ],
+   [
+    "Give IM epinephrine as prescribed",
+    1,
+    "First-line drug to reverse bronchoconstriction and hypotension."
+   ],
+   [
+    "Give only oral diphenhydramine and observe",
+    0,
+    "An antihistamine alone does not reverse airway compromise or hypotension."
+   ],
+   [
+    "Sit him in a hot shower to relieve hives",
+    0,
+    "Heat causes vasodilation and delays treatment."
+   ],
+   [
+    "Call for emergency help and give oxygen",
+    1,
+    "His airway and breathing are threatened."
+   ]
+  ],
+  "m": [
+   [
+    "Stool frequency",
+    0,
+    "Not relevant to the acute reaction."
+   ],
+   [
+    "Airway and breath sounds",
+    1,
+    "Hoarseness and wheeze can progress to obstruction."
+   ],
+   [
+    "Hearing acuity",
+    0,
+    "Hearing does not reflect response to anaphylaxis treatment."
+   ],
+   [
+    "Tongue color",
+    0,
+    "Glossitis is a minor effect; color alone does not track this emergency."
+   ],
+   [
+    "Blood pressure and heart rate",
+    1,
+    "He is hypotensive and needs frequent reassessment."
+   ]
+  ]
+ },
+ {
+  "id": "m60-17",
+  "mk": "60",
+  "tp": "b12",
+  "fmt": "mc",
+  "fx": "Amoxicillin is bactericidal by inhibiting cell wall synthesis",
+  "stem": "A nurse is precepting a student who is giving amoxicillin to Celeste Ahmed, 50. The student is asked how the drug works. Which answer is correct?",
+  "st": "Penicillins attack the bacterial cell wall.",
+  "src": "Ch 60 S9",
+  "o": [
+   [
+    "It blocks bacterial cell wall synthesis, which kills the cell.",
+    1,
+    "Amoxicillin is bactericidal through cell wall inhibition."
+   ],
+   [
+    "It blocks the host's inflammatory response in the middle ear.",
+    0,
+    "Antibiotics are not anti-inflammatory drugs."
+   ],
+   [
+    "It blocks bacterial protein synthesis, which only slows growth.",
+    0,
+    "This describes bacteriostatic classes such as tetracyclines."
+   ],
+   [
+    "It blocks bacterial DNA enzymes, which stops DNA replication.",
+    0,
+    "This describes fluoroquinolones such as ciprofloxacin."
+   ]
+  ]
+ },
+ {
+  "id": "m60-18",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "mc",
+  "fx": "Oral amoxicillin is drug of choice for otitis media",
+  "stem": "A nurse is caring for Nolan Pierce, 3, who has ear pain, diminished hearing, and acute otitis media following an upper respiratory infection. He has no allergies. Which prescription should the nurse anticipate?",
+  "st": "Middle ear is behind the eardrum, so it is treated systemically.",
+  "src": "Ch 60 S5",
+  "o": [
+   [
+    "IV ciprofloxacin followed by oral doses",
+    0,
+    "This regimen is for necrotizing otitis externa."
+   ],
+   [
+    "Neomycin-polymyxin B-hydrocortisone drops",
+    0,
+    "These treat the external canal and do not reach the middle ear through an intact eardrum."
+   ],
+   [
+    "Oral cephalosporin as the first choice",
+    0,
+    "Cephalosporins are the alternative for penicillin allergy."
+   ],
+   [
+    "Oral amoxicillin",
+    1,
+    "It is the drug of choice for otitis media."
+   ]
+  ]
+ },
+ {
+  "id": "m60-19",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "mc",
+  "fx": "Penicillin-allergic otitis media client may receive a cephalosporin",
+  "stem": "A nurse is admitting Yara Kassem, 8, who has acute otitis media. Her parent reports that she developed a mild itchy rash from penicillin last year, with no breathing problems. Which drug should the nurse expect the provider to consider?",
+  "st": "Know the listed alternative when the first-line drug is off the table.",
+  "src": "Ch 60 S5",
+  "o": [
+   [
+    "Neomycin otic drops",
+    0,
+    "Topical drops do not treat a middle ear infection."
+   ],
+   [
+    "A cephalosporin",
+    1,
+    "Cephalosporins are the listed option for clients allergic to penicillin; she should still be watched for a reaction."
+   ],
+   [
+    "Amoxicillin",
+    0,
+    "Amoxicillin is a penicillin and could trigger another reaction."
+   ],
+   [
+    "Topical bacitracin",
+    0,
+    "Bacitracin is used on skin infections, not otitis media."
+   ]
+  ]
+ },
+ {
+  "id": "m60-20",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "mx",
+  "fx": "Distinguish otitis media from otitis externa features and treatment",
+  "stem": "A nurse is preparing a teaching sheet that compares two ear infections. For each item, specify whether it is associated with otitis externa or otitis media.",
+  "st": "Externa = canal and moisture; media = eustachian tube and children.",
+  "src": "Ch 60 S2-S5",
+  "rowHead": "Feature",
+  "cols": [
+   "Otitis externa",
+   "Otitis media"
+  ],
+  "rows": [
+   [
+    "Topical agents are the usual treatment",
+    0,
+    "Drops deliver a high concentration directly to the infected canal."
+   ],
+   [
+    "Oral amoxicillin is the usual treatment",
+    1,
+    "The middle ear needs systemic therapy."
+   ],
+   [
+    "Follows eustachian tube dysfunction from congestion",
+    1,
+    "Pathogens enter the middle ear through an altered eustachian tube."
+   ],
+   [
+    "Itchy, red, tender canal and pinna",
+    0,
+    "Inflammation involves the external structures."
+   ],
+   [
+    "Often called swimmer's ear",
+    0,
+    "Moisture in the external canal is the classic cause."
+   ],
+   [
+    "Occurs more often in children than adults",
+    1,
+    "Otitis media is more common in children."
+   ]
+  ]
+ },
+ {
+  "id": "m60-21",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "sata",
+  "fx": "Indications for systemic or oral therapy in otitis externa",
+  "stem": "A nurse is reviewing four-hour clinic notes on clients with otitis externa. For which clients should the nurse anticipate systemic anti-infective therapy rather than ear drops alone? Select all that apply.",
+  "st": "Systemic therapy is for spread beyond the canal or a weak immune system.",
+  "src": "Ch 60 S5",
+  "o": [
+   [
+    "A client receiving chemotherapy who is neutropenic",
+    1,
+    "Immunocompromised clients need systemic coverage."
+   ],
+   [
+    "A client with itching limited to the ear canal",
+    0,
+    "Uncomplicated canal disease is treated topically."
+   ],
+   [
+    "A client with deep tissue infection beyond the canal",
+    1,
+    "Topical drugs cannot adequately treat tissue outside the canal."
+   ],
+   [
+    "A client who developed symptoms after swimming",
+    0,
+    "The cause alone does not call for systemic drugs."
+   ],
+   [
+    "A client whose infection has extended onto the pinna",
+    1,
+    "Oral anti-infectives are used when the pinna is involved."
+   ],
+   [
+    "A client who wears a hearing aid every day",
+    0,
+    "A hearing aid is a risk factor, not a reason for systemic therapy."
+   ]
+  ]
+ },
+ {
+  "id": "m60-22",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "cloze",
+  "fx": "Necrotizing otitis externa: ciprofloxacin IV first, then oral",
+  "stem": "A nurse is planning care for Harold Jennings, 74, who has diabetes and necrotizing otitis externa. Complete the sentence.",
+  "st": "Invasive Pseudomonas infection starts with parenteral therapy.",
+  "src": "Ch 60 S8",
+  "s": "The nurse anticipates that the drug of choice, {0}, will be given {1}.",
+  "b": [
+   [
+    [
+     "amoxicillin",
+     0,
+     "Amoxicillin is first-line for otitis media."
+    ],
+    [
+     "ciprofloxacin",
+     1,
+     "The fluoroquinolone is the drug of choice for necrotizing otitis externa."
+    ],
+    [
+     "neomycin-polymyxin B-hydrocortisone",
+     0,
+     "Drops alone cannot treat invasive infection of soft tissue and skull."
+    ]
+   ],
+   [
+    [
+     "as ear drops until he is stable, then IV",
+     0,
+     "Invasive disease needs systemic therapy from the start."
+    ],
+    [
+     "by mouth first, then IV if he stabilizes",
+     0,
+     "This reverses the correct sequence."
+    ],
+    [
+     "IV until he is stable, then by mouth",
+     1,
+     "Therapy starts IV and steps down to oral."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m60-23",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "mc",
+  "fx": "Suspect necrotizing otitis externa when antibiotics fail with purulent drainage",
+  "stem": "A nurse is reassessing Gloria Estes, 69, after 10 days of ear drops for otitis externa. She now has copious purulent drainage, worse deep ear pain, and a temperature of 38.6 C (101.5 F). Which complication should the nurse suspect?",
+  "st": "Failure to respond plus heavy pus is the cue.",
+  "src": "Ch 60 S3",
+  "o": [
+   [
+    "Expected stinging from drops",
+    0,
+    "Local stinging does not cause fever or heavy pus."
+   ],
+   [
+    "Uncomplicated swimmer's ear",
+    0,
+    "Uncomplicated disease should improve with therapy and is not this severe."
+   ],
+   [
+    "Necrotizing otitis externa",
+    1,
+    "Lack of response with large amounts of purulent drainage suggests invasive Pseudomonas infection of tissue and skull."
+   ],
+   [
+    "Allergic rhinitis flare-up",
+    0,
+    "Allergy does not explain fever and purulent ear drainage."
+   ]
+  ]
+ },
+ {
+  "id": "m60-24",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "sata",
+  "fx": "Otitis externa prevention and course completion teaching",
+  "stem": "A nurse is discharging Devon Wright, 15, a competitive swimmer who was treated for otitis externa. Which statements by Devon indicate understanding? Select all that apply.",
+  "st": "Keep the canal dry, leave it alone, and finish the drug.",
+  "src": "Ch 60 S11",
+  "o": [
+   [
+    "I will finish all of my medicine even if my ear feels fine.",
+    1,
+    "The full anti-infective course should be taken."
+   ],
+   [
+    "I will clean deep in the canal with cotton swabs after practice.",
+    0,
+    "Swabs injure the skin and push debris inward."
+   ],
+   [
+    "I will dry my ears carefully after showers and practice.",
+    1,
+    "Trapped moisture promotes infection."
+   ],
+   [
+    "I will not put anything into my ear canal to scratch it.",
+    1,
+    "Inserted objects traumatize the canal."
+   ],
+   [
+    "I will stop the drops once the pain is gone and save the rest.",
+    0,
+    "Stopping early allows the infection to return."
+   ],
+   [
+    "I will keep earbuds in during dryland training to protect the canal.",
+    0,
+    "Earbuds trap moisture and are a listed cause."
+   ],
+   [
+    "I will wear earplugs when I swim.",
+    1,
+    "Earplugs keep moisture out of the canal."
+   ]
+  ]
+ },
+ {
+  "id": "m60-25",
+  "mk": "60",
+  "tp": "b13",
+  "fmt": "sata",
+  "fx": "Adjuvant drugs for ear infection pain and fever",
+  "stem": "A nurse is reviewing options to relieve pain and fever for Maureen Doyle, 48, who has an ear infection and no contraindications. Which drugs are appropriate adjuvants? Select all that apply.",
+  "st": "Adjuvants treat symptoms: analgesic and antipyretic.",
+  "src": "Ch 60 S10",
+  "o": [
+   [
+    "Baclofen",
+    0,
+    "A muscle relaxant that does not treat fever."
+   ],
+   [
+    "Loratadine",
+    0,
+    "An antihistamine without analgesic or antipyretic action."
+   ],
+   [
+    "Aspirin",
+    1,
+    "A salicylate with analgesic and antipyretic action, acceptable for this adult."
+   ],
+   [
+    "Acetaminophen",
+    1,
+    "Relieves pain and lowers fever."
+   ],
+   [
+    "Ibuprofen",
+    1,
+    "An NSAID that relieves pain and fever."
+   ],
+   [
+    "Zolpidem",
+    0,
+    "A sleep aid that does not treat pain or fever."
+   ]
+  ]
+ }
+]
