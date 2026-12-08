@@ -2709,6 +2709,12 @@ html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :is(button.way,.fc-card
 html:is([data-ts="130"],[data-ts="150"]) .bs-pb{min-width:56px}
 html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :has(>.crtab-b){flex-wrap:wrap}
 @media (max-width:760px){html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main table{display:block;max-width:100%;min-width:0!important;overflow-x:auto}}
+html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main :is(span.s,b.std){white-space:normal!important;overflow-wrap:anywhere}
+/* wheel numbers sit on alternating light and dark slices: white with a black outline reads on both */
+html.a11y-hc #wheel text{fill:#fff!important;stroke:#000;stroke-width:4px;paint-order:stroke}
+html.a11y-hc body :is(.bs-bt,.bs-chips,.bs-bot,.bs-dock){opacity:1!important}
+/* long slash-joined clinical terms must wrap at large text */
+html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main :is(p,li,small,summary,h2,h3,h4){overflow-wrap:anywhere}
 </style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
