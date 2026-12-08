@@ -1,0 +1,94 @@
+build/tr_ch50.js:tr50-01',tp:'b1', The nurse is planning care for Mr. Ibsen, 63, who has cirrhosis. He has jaundice
+build/tr_ch50.js:tr50-02',tp:'b1', A nursing student asks why Ms. Dunmore, 59, who has cirrhosis, receives both fur
+build/tr_ch50.js:tr50-03',tp:'b2', Mr. Ekwueme, 52, is starting a second-generation protease inhibitor for chronic 
+build/tr_ch50.js:tr50-04',tp:'b2', Ms. Yildiz, 48, has hepatitis C genotype 3.
+build/tr_ch50.js:tr50-05',tp:'b3', The nurse is assessing Mr. Rask, 67, who has late-stage cirrhosis.
+build/tr_ch50.js:tr50-06',tp:'b3', Ms. Orsini, 70, has late-stage cirrhosis with biliary involvement.
+build/tr_ch50.js:tr50-07',tp:'b4', On entering Mr. Haas's room, the nurse notices a musty, sweet odor on his breath
+build/tr_ch50.js:tr50-08',tp:'b4', Ms. Corwin, 64, has cirrhosis and a slow upper GI bleed.
+build/tr_ch50.js:tr50-09',tp:'b5', The nurse is checking Mr. Ozawa's Sengstaken-Blakemore tube.
+build/tr_ch50.js:tr50-10',tp:'b5', The nurse is teaching about portal hypertension.
+build/tr_ch50.js:tr50-11',tp:'b6', Before Ms. Ruiz's paracentesis, the nurse raises the head of the bed.
+build/tr_ch50.js:tr50-12',tp:'b6', After Mr. Eldridge's paracentesis, the nurse completes documentation.
+build/tr_ch50.js:tr50-13',tp:'b7', After TIPS, Ms. Lindahl, 61, had bleeding esophageal varices.
+build/tr_ch50.js:tr50-14',tp:'b7', Mr. Cantu, 60, is 4 hours post-TIPS.
+build/tr_ch50.js:tr50-15',tp:'b8', The nurse is reviewing a biopsy report for Mr. Okonkwo, who has NAFLD.
+build/tr_ch50.js:tr50-16',tp:'b8', Ms. Tran, 56, has NAFLD.
+build/tr_ch50.js:tr50-17',tp:'b9', The nurse reviews hepatitis B medications with a student.
+build/tr_ch50.js:tr50-18',tp:'b9', Mr. Sorensen, 59, takes adefovir for chronic hepatitis B.
+build/tr_ch50.js:tr50-19',tp:'b10', Ms. Delgado, 51, received a liver transplant.
+build/tr_ch50.js:tr50-20',tp:'b10', Mr. Faye's transplant team says acute rejection was caught early.
+build/tr_ch50.js:tr50-21',tp:'b11', Mr. Pell, 58, has cirrhosis. The provider orders a test to evaluate liver stiffn
+build/tr_ch50.js:tr50-22',tp:'b11', Ms. Hart, 54, has jaundice.
+build/tr_ch50.js:tr50-23',tp:'b12', A student asks what causes hepatopulmonary syndrome in the professor's slides.
+build/tr_ch50.js:tr50-24',tp:'b12', Mr. Ostrowski has the textbook form of hepatopulmonary syndrome (intrapulmonary 
+build/tr_ch50.js:tr50-25',tp:'b13', The nurse asks Ms. Brannigan, who has hepatitis A, about her favorite foods.
+build/tr_ch50.js:tr50-26',tp:'b13', The nurse evaluates Mr. Bauer, who is recovering at home from acute hepatitis.
+build/tr_ch50.js:tr50-27',tp:'x50a', Ms. Kerrigan, 26, has hepatitis with negative A, B, C, D and E tests.
+build/tr_ch50.js:tr50-28',tp:'x50a', Mr. Dalton, 33, plans a 2-week trip to the Caribbean.
+build/tr_ch21.js:tr21-01',tp:'b28', Ms. Corrigan, 83, has light skin and has been bedbound for 3 days. Over her left
+build/tr_ch21.js:tr21-02',tp:'b28', The nurse is teaching a new graduate how to tell full-thickness pressure injury 
+build/tr_ch21.js:tr21-03',tp:'b29', Mr. Halloran, 76, has been on 4 L/min oxygen by nasal cannula for 5 days.
+build/tr_ch21.js:tr21-04',tp:'b29', The nurse is reviewing mechanisms of skin injury with assistive personnel.
+build/tr_ch21.js:tr21-05',tp:'b30', A wound care nurse is reviewing why several wounds are not healing.
+build/tr_ch21.js:tr21-06',tp:'b30', Ms. Abernathy, 74, has a non-healing pressure injury. The nurse reviews the plan
+build/tr_ch21.js:tr21-07',tp:'b31', Mr. Whitcomb, 45, had abdominal surgery 4 months ago. He asks why his scar is st
+build/tr_ch21.js:tr21-08',tp:'b31', Two clients have abrasions. One injury involves only the epidermis and upper der
+build/tr_ch21.js:tr21-09',tp:'b32', Ms. Albright, 31, has facial burns from a grease fire. Over the last hour she ha
+build/tr_ch21.js:tr21-10',tp:'b32', Mr. Okafor, 50, was in an enclosed-space fire. On arrival, the nurse heard wheez
+build/tr_ch21.js:tr21-11',tp:'b33', The nurse has secured Ms. Ng's airway and started fluid resuscitation for a 35% 
+build/tr_ch21.js:tr21-12',tp:'b33', Mr. Vance, 28, has a 30% TBSA burn and is shivering in the emergent phase.
+build/tr_ch21.js:tr21-13',tp:'b34', Mr. Ruiz, 44, splashed an industrial drain cleaner on his forearm.
+build/tr_ch21.js:tr21-14',tp:'b34', Mrs. Kowalski, 81, lowered herself into a bath that was too hot.
+build/tr_ch21.js:tr21-15',tp:'b35', Ms. Ramos, 36, has an itchy rash with sharp borders on the tops of both feet. It
+build/tr_ch21.js:tr21-16',tp:'b35', Mr. Adair, 58, has had eczematous dermatitis on his hands for 2 years.
+build/tr_ch21.js:tr21-17',tp:'b36', The nurse is writing a plan for Mr. Ibarra, 72, who has a chronic arterial ulcer
+build/tr_ch21.js:tr21-18',tp:'b36', Three different nurses have measured Ms. Doherty's chronic wound this week, and 
+build/tr_ch21.js:tr21-19',tp:'b37', Mr. Calder, 47, was in a house fire. He has a headache and his SpO₂ is 99%. The 
+build/tr_ch21.js:tr21-20',tp:'b37', Ms. Ahn, 39, has suspected smoke inhalation and is alert. The team is preparing 
+build/tr_ch21.js:tr21-21',tp:'b38', Mr. Lucero weighs 80 kg and has a 30% TBSA partial- and full-thickness burn.
+build/tr_ch21.js:tr21-22',tp:'b38', The nurse is hanging Parkland resuscitation fluid.
+build/tr_ch21.js:tr21-23',tp:'b39', Ms. Faraday has partial-thickness burns to the anterior right leg, anterior left
+build/tr_ch21.js:tr21-24',tp:'b39', A student calculating %TBSA asks which burned areas to include.
+build/tr_ch21.js:tr21-25',tp:'b40', Mr. Prescott, 68, has burning, tingling pain along one side of his ribs. No rash
+build/tr_ch21.js:tr21-26',tp:'b40', Three clients have drug-triggered blistering with skin detachment.
+build/tr_ch21.js:tr21-27',tp:'b41', Ms. Halverson, 52, is prescribed coal tar for psoriasis.
+build/tr_ch21.js:tr21-28',tp:'b41', Mr. Tolliver, 44, is starting methotrexate for severe psoriasis.
+build/tr_ch21.js:tr21-29',tp:'b42', Ms. Pruett, 23, has a sunburn on her shoulders.
+build/tr_ch21.js:tr21-30',tp:'b42', Mr. Gibbs, 61, has a full-thickness burn and says the center doesn't hurt.
+build/tr_ch21.js:tr21-31',tp:'b43', Ms. Coburn, 37, has a 28% TBSA burn and significant edema. She is in severe pain
+build/tr_ch21.js:tr21-32',tp:'b43', Mr. Lang, 40, has burns of both arms and his chest. The nurse needs large-bore I
+build/tr_ch21.js:tr21-33',tp:'b44', Ms. Mendoza, 49, has a deep partial-thickness burn on her forearm.
+build/tr_ch21.js:tr21-34',tp:'b44', Mr. Ashford, 30, has a superficial partial-thickness burn on his hand.
+build/tr_ch21.js:tr21-35',tp:'b45', Ms. Forsythe, 46, is 10 hours after a 55% TBSA burn. Her potassium is 5.9 mEq/L 
+build/tr_ch21.js:tr21-36',tp:'b45', Mr. Delacroix, 49, has a 60% TBSA burn. He eats well but keeps losing weight.
+build/tr_ch21.js:tr21-37',tp:'b46', Mr. Hollis, 66, has rough, scaly, sun-damaged patches on his forehead. The provi
+build/tr_ch21.js:tr21-38',tp:'b46', A clinic serves many outdoor workers who rarely get skin checks.
+build/tr_ch51.js:tr51-01',tp:'b14', The ICU nurse reviews several critically ill clients.
+build/tr_ch51.js:tr51-02',tp:'b14', The provider orders imaging for Ms. Ochs, 50, with suspected gallstones.
+build/tr_ch51.js:tr51-03',tp:'b15', The nurse is teaching about chronic cholecystitis.
+build/tr_ch51.js:tr51-04',tp:'b15', Mr. Faber, 64, didn't seek care for chronic cholecystitis until his skin turned 
+build/tr_ch51.js:tr51-05',tp:'b16', Ms. Petty, 69, asks why she needs a percutaneous transhepatic biliary catheter.
+build/tr_ch51.js:tr51-06',tp:'b16', Mr. Quist will need his internal/external biliary drain for several months.
+build/tr_ch51.js:tr51-07',tp:'b17', Ms. Abel asks why her surgeon recommends a laparoscopic rather than an open chol
+build/tr_ch51.js:tr51-08',tp:'b17', Mr. Lam, 47, has right shoulder pain after his laparoscopic cholecystectomy.
+build/tr_ch51.js:tr51-09',tp:'b18', The nurse is defining post-cholecystectomy syndrome for a student.
+build/tr_ch51.js:tr51-10',tp:'b18', The nurse is reviewing post-op instructions.
+build/tr_ch51.js:tr51-11',tp:'b19', During severe biliary colic, Ms. Varga is described as "prostrate."
+build/tr_ch51.js:tr51-12',tp:'b19', The nurse is planning care for Mr. Kemp with cholecystitis and recurring colic.
+build/tr_ch51.js:tr51-13',tp:'b20', The nurse reviews medication lists for clients at risk of acute pancreatitis.
+build/tr_ch51.js:tr51-14',tp:'b20', Two clients have acute pancreatitis: one from gallstones, one from alcoholism.
+build/tr_ch51.js:tr51-15',tp:'b21', Ms. Dunn, 55, has chronic pancreatitis.
+build/tr_ch51.js:tr51-16',tp:'b21', A student asks what pancreatic exocrine loss does besides reducing enzymes.
+build/tr_ch51.js:tr51-17',tp:'b22', Mr. Doyle's ESR is elevated in acute pancreatitis.
+build/tr_ch51.js:tr51-18',tp:'b22', Ms. Rhee, 49, is having imaging for acute pancreatitis.
+build/tr_ch51.js:tr51-19',tp:'b23', Mr. Nunes asks why he can't open his pancrelipase capsules into applesauce.
+build/tr_ch51.js:tr51-20',tp:'b23', The nurse explains the purpose of PERT to Ms. Ito.
+build/tr_ch51.js:tr51-21',tp:'b24', The nurse is screening adults at a health fair.
+build/tr_ch51.js:tr51-22',tp:'b24', The nurse explains how pancreatic adenocarcinoma spreads.
+build/tr_ch51.js:tr51-23',tp:'b25', Ms. Rao's CEA is elevated.
+build/tr_ch51.js:tr51-24',tp:'b25', A student asks what makes cancer cells "malignant."
+build/tr_ch51.js:tr51-25',tp:'b26', The nurse sets up NG suction after a Whipple procedure.
+build/tr_ch51.js:tr51-26',tp:'b26', Mr. Gao, 72, is confused and keeps pulling at his NG tube after pancreatic surge
+build/tr_ch51.js:tr51-27',tp:'b27', Ms. Kim had a Whipple procedure.
+build/tr_ch51.js:tr51-28',tp:'b27', The nurse is reviewing Whipple complications by system.

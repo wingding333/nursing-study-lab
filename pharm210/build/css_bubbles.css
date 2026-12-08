@@ -1,0 +1,31 @@
+/* ===== Home hero: bubble background (mod_bubbles.js) — spec plans/specs/hero-bubbles.md =====
+   Bubbles are the one bold element and the only motion; text and panel use theme tokens. */
+:root{--ms-bg:#FFFFFF;--ms-edge:var(--line)}
+:root[data-theme=dark]{--ms-bg:#141126;--ms-edge:rgba(255,255,255,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ms-bg:#141126;--ms-edge:rgba(255,255,255,.08)}}
+.mission{background:var(--ms-bg);color:var(--ink);border:1px solid var(--ms-edge);box-shadow:var(--sh-2);min-height:300px;align-items:center}
+.mission .bubbles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.mission .bubcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mission .bubcv[data-r=none]{display:none}
+.mission>*:not(.bubbles){position:relative;z-index:1}
+/* text: theme ink, no gradient text, no pulse */
+.mission h1{color:var(--ink);letter-spacing:-.025em}
+.mission .ms-big{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;font-weight:800;font-variant-numeric:tabular-nums;font-size:1.7em;letter-spacing:-.04em}
+.mission .ms-eyebrow{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:var(--muted);opacity:1}
+.mission .ms-sub{color:var(--ink2);opacity:1}
+.mission .ms-go{background:var(--ink);color:var(--bg);animation:none;box-shadow:var(--sh-2)}
+.mission .ms-go span{background:var(--accent);color:var(--on-accent)}
+.mission .ms-go:focus-visible,.mission .ms-alt button:focus-visible,.mission .ms-goal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mission .ms-alt button{border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink2);backdrop-filter:none}
+.mission .ms-alt button:hover{background:var(--surface3);color:var(--ink)}
+/* progress panel sits over bubbles: near-opaque surface so numbers stay crisp */
+.mission .ms-right{background:color-mix(in srgb,var(--ms-bg) 82%,transparent);border:1px solid var(--ms-edge);backdrop-filter:blur(6px);color:var(--ink)}
+.mission .ms-ring .trk{stroke:var(--surface3)}
+.mission .ms-ring .val{stroke:var(--accent)}
+.mission .xpbar{background:var(--surface3)}
+.mission .xpbar em{background:var(--accent)}
+.mission .ms-goal button{border:1px solid var(--line-strong);color:var(--ink2)}
+.mission .ms-goal button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* desktop install button (mod_install.js) */
+nav.rail .instbtn{margin:10px 12px 14px;width:calc(100% - 24px);justify-content:center;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink)}
+.moregrid .instbtn{min-height:44px}
