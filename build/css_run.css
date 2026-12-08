@@ -179,6 +179,7 @@ html.calm .run-fb,html.calm .ro-opt,html.calm .rl{animation:none;transition:none
 .run-more{border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--surface)}
 .run-more summary{cursor:pointer;font-weight:800;font-size:14px;padding:11px 0}
 .run-more[open]{padding-bottom:12px}
+.run-credit{margin:4px 2px 0;font-size:12px;line-height:1.45;color:var(--ink);opacity:.8;overflow-wrap:anywhere}.run-credit a{color:inherit;text-decoration:underline}
 /* token + summary */
 .run-coin{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#FFC247;color:#13243D;font-style:normal;font-weight:900;margin-right:4px}
 .run-stats{grid-template-columns:repeat(3,minmax(0,1fr))}

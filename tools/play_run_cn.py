@@ -10,7 +10,7 @@ async def main():
     def check(c, m):
         if not c: fails.append(m); print('FAIL', m)
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(args=['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'])   # really test the 2D path (software 3D is too slow for the 15 s waits)
         for vw, vh, tag in ((1512, 860, 'desk'), (390, 844, 'phone')):
             pg = await b.new_page(viewport={'width': vw, 'height': vh})
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
