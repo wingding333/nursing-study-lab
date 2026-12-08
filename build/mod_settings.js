@@ -17,6 +17,7 @@ const SET=(()=>{
     calm:()=>typeof Gx!=='undefined'?!!Gx.S.calm:false,
     theme:()=>store.get('theme',null)||'auto',
     sound:()=>store.get('sound',true)!==false,
+    cursor:()=>store.get('cursor','default')==='bubbles'?'bubbles':'default',
     contrast:()=>A11Y.get('contrast'),
     textsize:()=>String(A11Y.get('text')),
     glare:()=>A11Y.get('glare'),
@@ -34,6 +35,7 @@ const SET=(()=>{
     calm:v=>{if(typeof Gx!=='undefined')Gx.setCalm(v)},
     theme:v=>{store.set('theme',v==='auto'?null:v);if(typeof applyTheme==='function')applyTheme()},
     sound:v=>{store.set('sound',v);store.set('runmute',!v);try{window.LabAudio&&window.LabAudio.setEnabled&&window.LabAudio.setEnabled(v)}catch(e){}},
+    cursor:v=>{store.set('cursor',v==='bubbles'?'bubbles':'default');if(typeof LabCursor!=='undefined')LabCursor.apply()},
     contrast:v=>{A11Y.set('contrast',v);if(typeof applyTheme==='function')applyTheme()},
     textsize:v=>A11Y.set('text',Number(v)),
     glare:v=>A11Y.set('glare',v),
@@ -66,18 +68,19 @@ const SET=(()=>{
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
     ${group('eye','Accessibility',
-      row('Contrast','Yellow on black is the default. The top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
-      row('Text size','115% is the default (astigmatism guidance: 110–125%).',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
+      row('Contrast','Standard keeps the normal look. In a high-contrast mode the top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
+      row('Text size','100% is the normal size. Astigmatism guidance suggests 110–125%.',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
       row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
       row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+
-      row('Large pointer with bubble trail','Mouse and trackpad. The trail stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
+      row('Large pointer with bubble trail','High-contrast pointer and trail. Mouse and trackpad. Stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
     ${group('bell','Shift interruptions',
       row('Interruptions','Incoming calls while you study. In a chapter, calls come from that chapter.',sw('intrOn','Interruptions'))+
       row('Pace','Low = about half as often (default).',seg('intrPace',[['low','Low'],['normal','Normal']],'Interruption pace'),ion?'':' st-off')+
       row('Try one now','',`<button class="btn st-test" data-act=test ${ion?'':'disabled'}>Ring a call</button>`,ion?'':' st-off'))}
     ${group('leaf','Motion & look',
       row('Calm mode','Stops background animation, bubbles and confetti.'+(reducedOS()?' Your device already asks for reduced motion.':''),sw('calm','Calm mode'))+
-      row('Theme',get.contrast()==='std'?'':'Set by Contrast. Choose Standard to use Theme.',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'),get.contrast()==='std'?'':' st-off'))}
+      row('Theme',get.contrast()==='std'?'':'Set by Contrast. Choose Standard to use Theme.',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'),get.contrast()==='std'?'':' st-off')+
+      row('Cursor','Soft bubbles trail your mouse. Mouse/trackpad only.',seg('cursor',[['default','Default'],['bubbles','Bubbles']],'Cursor style'),calm||reducedOS()||get.pointer()?' st-off':''))}
     ${group('breath','Breaks',
       row('Break visual','Alternate rotates breathing circle, box breathing and mandala.',seg('breakMode',[['alternate','Alternate'],['circle','Circle'],['box','Box'],['mandala','Mandala']],'Break visual'),' st-wide')+
       row('Break length','',seg('breakMin',[['5','5 min'],['10','10 min'],['15','15 min']],'Break length')))}

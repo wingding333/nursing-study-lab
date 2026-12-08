@@ -70,6 +70,8 @@ async def run(b, w, h, sch, tag):
     await pg.goto(URL + '#settings'); await pg.wait_for_timeout(300)
     # cursor: desktop mounts on mouse move; calm removes
     if tag == 'desk':
+        check(not await pg.evaluate("LabCursor.active()"), f'{tag} no cursor by default (V42 look)')
+        await pg.click('.st-sw[data-k=pointer]'); await pg.wait_for_timeout(80)
         await pg.mouse.move(300, 300); await pg.mouse.move(420, 360, steps=8); await pg.wait_for_timeout(60)
         check(await pg.evaluate("LabCursor.active()&&LabCursor.count()>0"), f'{tag} cursor bubbles spawn')
         await pg.screenshot(path=SH + f'settings_after_cursor_{tag}.png', clip={'x': 250, 'y': 250, 'width': 260, 'height': 180})
@@ -80,6 +82,10 @@ async def run(b, w, h, sch, tag):
         await pg.click('.st-sw[data-k=calm]'); await pg.wait_for_timeout(80)
         await pg.click('.st-sw[data-k=pointer]'); await pg.mouse.move(500, 500, steps=6)
         check(not await pg.evaluate("LabCursor.active()"), f'{tag} cursor default unmounted')
+        await pg.click('.st-seg button[data-k=cursor][data-v=bubbles]'); await pg.mouse.move(300, 300, steps=8); await pg.wait_for_timeout(60)
+        check(await pg.evaluate("LabCursor.mode()==='soft'&&LabCursor.active()&&LabCursor.count()>0"), f'{tag} soft V42 bubbles')
+        await pg.click('.st-seg button[data-k=cursor][data-v=default]'); await pg.mouse.move(500, 500, steps=6)
+        check(not await pg.evaluate("LabCursor.active()"), f'{tag} soft bubbles off')
     else:
         await pg.evaluate("document.dispatchEvent(new Event('x'))")
         check(not await pg.evaluate("LabCursor.active()"), f'{tag} no cursor on coarse/touch viewport')

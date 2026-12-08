@@ -124,3 +124,11 @@ Next action: get Lia's check of V42; then finish and publish accessibility.
 - This chat ran under her backup account, invited as Editor of the live artifact; publish needs `shared_live: already_open_to_outside_guests` and `artifact_title: NURS 316 Exam 4 Study Lab`.
 - Imported only the study-lab project from her other account's memory export into this account's memory (her choice).
 - Next: she checks V43 in her browser; move the shared version forward for the other viewer (owner does this in the share menu); slide pose, hit tint, hair speckles later.
+
+## Update 12/8 (scheduled resume, same seq)
+- Lia reverted V43 (a11y default-on removed her gradients/glass/bubbles). Rule: accessibility is opt-in; default must equal V42.
+- Done on main: `A11Y_DEFAULT` = std/100/off/off/off; V42 soft-bubble Cursor row restored (LabCursor now has 'soft' and 'hc' modes; hc wins); unscoped a11y CSS (check-mark answer cues, `.run-th` HUD rules) scoped to a11y classes / larger text sizes.
+- Verified: pixel diff vs `4328d70` dist on home, quiz, mock, settings, guide, wheel in light and dark: only the top-bar "Aa" button (and Settings content). `playsettings.py` FAILS 0 (new checks: no cursor by default, soft bubbles on/off). `play_mock_crash.py` errors []. `play_a11y.py --views home,quiz,mock`: known baseline only.
+- NOT published: exam day, publishing reloads open pages, and the Aa button + Settings group are visible changes (needs her OK). Live = 1796702307-4d31.
+- Python Playwright was missing in the container: `pip install playwright==1.63.0` (matches the preinstalled browser).
+- Next: Lia says yes -> publish `dist/index.html` only (nurse.b64.txt unchanged) to the live slug, record id in PROGRESS. If she does not want the Aa button, remove it from template.html (Settings > Accessibility still reachable).

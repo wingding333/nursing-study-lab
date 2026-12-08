@@ -2849,16 +2849,16 @@ html.a11y-hc body :is(.chip[aria-pressed=true],nav button[aria-current=page]) *{
 html.a11y-hc mark,html.a11y-hc .hlx.on{background:#FFE100!important;color:#000!important}
 
 /* ---- Answer states never rely on colour alone ---- */
-.opt.on>span:last-child::after{content:" \2713 Selected";font-weight:800;white-space:nowrap;font-size:.85em}
-.graded .opt.on>span:last-child::after{content:" \2713 Your answer"}
-.cell.on::after{content:"\2713";display:block;font:900 calc(14px*var(--ts,1))/1 sans-serif;color:var(--on-accent)}
-.hlx.on::before{content:"\2713 ";font-weight:900}
-.ro-opt.sel::after{content:"\2713 Selected";font-weight:800;margin-left:auto;white-space:nowrap}
-.badge.bc::before,:is(.dr-opt,.sim-opt,.rf-o,.ix-chc.pick).ok::after{content:"\2713 ";font-weight:900}
-.badge.bi::before{content:"\2717 ";font-weight:900}
-:is(.dr-opt,.sim-opt,.rf-o).no::after,.ix-chc.pick.bad::after{content:"\2717 ";font-weight:900}
-:is(.sim-chip,.sim-slot,.tri-act,.tri-row,.tri-pt,.bs-act-b,.bs-sbo,.dr-chip).ok::before,:is(.tri-act,.tri-row,.tri-pt).right::before,.ix-z.ok::before,.ix-card.ok::before{content:"\2713 ";font-weight:900}
-:is(.sim-chip,.sim-slot,.bs-act-b,.bs-sbo,.dr-chip).no::before,:is(.tri-act,.tri-row,.tri-pt).wrong::before,.ix-z.bad::before,.ix-card.bad::before,.ix-mi.wrong::before{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .opt.on>span:last-child::after{content:" \2713 Selected";font-weight:800;white-space:nowrap;font-size:.85em}
+html:is(.a11y-hc,.a11y-read) .graded .opt.on>span:last-child::after{content:" \2713 Your answer"}
+html:is(.a11y-hc,.a11y-read) .cell.on::after{content:"\2713";display:block;font:900 calc(14px*var(--ts,1))/1 sans-serif;color:var(--on-accent)}
+html:is(.a11y-hc,.a11y-read) .hlx.on::before{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .ro-opt.sel::after{content:"\2713 Selected";font-weight:800;margin-left:auto;white-space:nowrap}
+html:is(.a11y-hc,.a11y-read) .badge.bc::before,html:is(.a11y-hc,.a11y-read) :is(.dr-opt,.sim-opt,.rf-o,.ix-chc.pick).ok::after{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .badge.bi::before{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.dr-opt,.sim-opt,.rf-o).no::after,html:is(.a11y-hc,.a11y-read) .ix-chc.pick.bad::after{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.sim-chip,.sim-slot,.tri-act,.tri-row,.tri-pt,.bs-act-b,.bs-sbo,.dr-chip).ok::before,html:is(.a11y-hc,.a11y-read) :is(.tri-act,.tri-row,.tri-pt).right::before,html:is(.a11y-hc,.a11y-read) .ix-z.ok::before,html:is(.a11y-hc,.a11y-read) .ix-card.ok::before{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.sim-chip,.sim-slot,.bs-act-b,.bs-sbo,.dr-chip).no::before,html:is(.a11y-hc,.a11y-read) :is(.tri-act,.tri-row,.tri-pt).wrong::before,html:is(.a11y-hc,.a11y-read) .ix-z.bad::before,html:is(.a11y-hc,.a11y-read) .ix-card.bad::before,html:is(.a11y-hc,.a11y-read) .ix-mi.wrong::before{content:"\2717 ";font-weight:900}
 html.a11y-hc body .btn.primary{background:var(--accent)!important;color:var(--on-accent)!important}
 html.a11y-hc body .btn.primary *{color:var(--on-accent)!important}
 html.a11y-hc body .xppop{opacity:1!important}
@@ -2867,8 +2867,8 @@ html.a11y-hc body :is(.run-fs,.run-ab,.run-pz){background:#1A1A1D!important;colo
 html.a11y-hc body :is(.bs-bt button,.bs-act-b,.bs-flags){opacity:1!important}
 html.a11y-hc body :is(.bs-act-b,.bs-bt button):disabled{border-style:dashed!important}
 html.a11y-hc input:is([type=checkbox],[type=radio]){accent-color:var(--accent);width:18px;height:18px;outline:1px solid var(--line-strong)}
-.run-th{min-width:0;overflow-wrap:anywhere}
-html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,.run-th small{white-space:normal}
+html:is(.a11y-hc,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th{min-width:0;overflow-wrap:anywhere}
+html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,html:is(.a11y-hc,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th small{white-space:normal}
 
 /* cards that were only a gradient: give them a solid surface and ink text */
 html.a11y-hc body :is(button.qt,button.mk-card,.dr-bm,.dr-burnmath,.fc-b,.bs-scn,button.way>i){background-color:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important}
@@ -2888,8 +2888,8 @@ html.a11y-hc body .xm-tabs button i{background:var(--surface2)!important;color:v
 html.a11y-hc body .ngn-steps span.on i,html.a11y-hc body span.on>i{background:var(--accent)!important;color:var(--on-accent)!important}
 
 /* no clipping at large text */
-.run-th>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
-.run-th{grid-template-columns:minmax(0,1fr)}
+html:is(.a11y-hc,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
+html:is(.a11y-hc,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th{grid-template-columns:minmax(0,1fr)}
 html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :is(button.way,.fc-card,.opt){overflow-wrap:anywhere;min-width:0}
 html:is([data-ts="130"],[data-ts="150"]) .bs-pb{min-width:56px}
 html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :has(>.crtab-b){flex-wrap:wrap}
@@ -2903,7 +2903,8 @@ html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main :is(p,li,small,sum
 </style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
-const A11Y_DEFAULT={contrast:'hcy',text:115,glare:true,read:false,pointer:true};
+/* Opt-in (Lia 12/7): defaults reproduce the V42 look exactly; every accessibility mode is a choice in Settings > Accessibility. */
+const A11Y_DEFAULT={contrast:'std',text:100,glare:false,read:false,pointer:false};
 const A11Y=(()=>{
   const KEY={contrast:'a11yContrast',text:'a11yText',glare:'a11yGlare',read:'a11yRead',pointer:'a11yPointer'};
   const OK={contrast:v=>['std','hcl','hcd','hcy'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
@@ -12938,33 +12939,45 @@ function rdShow(){const host=$('#rdq');if(!host||!RDS)return;const n=RDS.list.le
     const b=document.createElement('div');b.className='pager';b.innerHTML=`<span class="rd-msg ${ok?'ok':'no'}">${ok?'✓ Cleared from your redo list':'Still missed: it stays on your list'}</span><button class="btn primary">${RDS.i+1<n?'Next →':'See results'}</button>`;
     b.querySelector('button').onclick=()=>{RDS.i++;const pr=$('#rdprog');if(pr)pr.style.width=(100*RDS.i/n)+'%';const sp=document.querySelector('.rd-bar .pill');if(sp)sp.textContent=`Redo · ${Math.min(RDS.i+1,n)} of ${n}`;rdShow();$('#main').scrollTop=0};h.appendChild(b)}})}
 
-/* ---------- Bubble cursor (backlog #10; accessibility pass) ----------
-   Two parts. (1) A large black/yellow/white system cursor (CSS, css_zz_a11y.css, html.a11y-ptr) that never lags.
-   (2) A dense high-contrast bubble trail on a canvas overlay: pointer-events:none, rAF only while bubbles are alive,
-   hard cap of 90 flat circles (no gradients). Fine pointers only; trail off under prefers-reduced-motion or calm mode.
-   Toggle: Settings > Accessibility (n316e4:a11yPointer, default on). */
+/* ---------- Bubble cursor (backlog #10; accessibility pass, opt-in 12/8) ----------
+   Two styles on one canvas overlay (pointer-events:none, rAF only while bubbles are alive, fine pointers only,
+   off under prefers-reduced-motion or calm mode):
+   - 'hc'   Settings > Accessibility > Large pointer (n316e4:a11yPointer): big black/yellow/white system cursor
+            (CSS html.a11y-ptr) + dense flat high-contrast trail, cap 90.
+   - 'soft' Settings > Motion & look > Cursor = Bubbles (n316e4:cursor, the V42 option): soap-bubble gradients, cap 36.
+   Neither is on by default, so the default look is V42's. hc wins when both are set. */
 const LabCursor=(()=>{
-  const MAX=90,STEP=7;let cv=null,cx=null,parts=[],raf=0,lx=-1e4,ly=-1e4,bound=false,dpr=1,last=0;
+  let cv=null,cx=null,parts=[],raf=0,lx=-1e4,ly=-1e4,bound=false,dpr=1,last=0;
   const fine=()=>{try{return matchMedia('(pointer:fine)').matches}catch(e){return false}};
   const reduced=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
   const calm=()=>document.documentElement.classList.contains('calm');
-  const wanted=()=>typeof A11Y!=='undefined'&&A11Y.get('pointer');
+  const mode=()=>typeof A11Y!=='undefined'&&A11Y.get('pointer')?'hc':store.get('cursor','default')==='bubbles'?'soft':null;
+  const wanted=()=>!!mode();
   const allowed=()=>wanted()&&fine()&&!reduced()&&!calm();
+  const CFG={hc:{MAX:90,STEP:7},soft:{MAX:36,STEP:14}};
   const FILL=['#FFE100','#00E5FF','#FFFFFF','#FF5CD6'];
+  const HUES=[[99,102,241],[8,145,178],[236,72,153],[16,185,129]];
   function size(){if(!cv)return;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
   function mount(){if(cv)return;cv=document.createElement('canvas');cv.id='bubcursor';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d');size()}
   function unmount(){if(raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=0;parts=[];if(cv){cv.remove();cv=null;cx=null}}
-  function spawn(x,y){if(parts.length>=MAX)parts.shift();
-    parts.push({x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*14,r:3.5+Math.random()*5.5,vx:(Math.random()-.5)*.5,vy:-.2-Math.random()*.5,t:0,life:550+Math.random()*350,c:FILL[Math.floor(Math.random()*FILL.length)]})}
+  function spawn(x,y,m){if(parts.length>=CFG[m].MAX)parts.shift();
+    if(m==='hc')parts.push({m,x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*14,r:3.5+Math.random()*5.5,vx:(Math.random()-.5)*.5,vy:-.2-Math.random()*.5,t:0,life:550+Math.random()*350,c:FILL[Math.floor(Math.random()*FILL.length)]});
+    else parts.push({m,x:x+(Math.random()-.5)*6,y:y+(Math.random()-.5)*6,r:3+Math.random()*6,vx:(Math.random()-.5)*.35,vy:-.25-Math.random()*.45,t:0,life:650+Math.random()*450,c:HUES[Math.floor(Math.random()*HUES.length)],w:Math.random()*6.28})}
   function ring(x,y,r,w,c){cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.lineWidth=w;cx.strokeStyle=c;cx.stroke()}
+  function drawHC(p,k){const r=p.r*(1-k*.55);cx.globalAlpha=k<.7?1:(1-k)/.3;cx.beginPath();cx.arc(p.x,p.y,r,0,6.2832);cx.fillStyle=p.c;cx.fill();
+    ring(p.x,p.y,r+1,2,'#000000');ring(p.x,p.y,r+2.5,1,'#FFFFFF');cx.globalAlpha=1}
+  function drawSoft(p,k){p.x+=Math.sin(p.w+p.t/180)*.18;const r=p.r*(1+k*.5),a=(1-k)*.85,[R,G2,B]=p.c;
+    const g=cx.createRadialGradient(p.x-r*.35,p.y-r*.35,r*.1,p.x,p.y,r);
+    g.addColorStop(0,`rgba(255,255,255,${.55*a})`);g.addColorStop(.55,`rgba(${R},${G2},${B},${.10*a})`);g.addColorStop(1,`rgba(${R},${G2},${B},${.38*a})`);
+    cx.beginPath();cx.arc(p.x,p.y,r,0,6.2832);cx.fillStyle=g;cx.fill();cx.lineWidth=1;cx.strokeStyle=`rgba(${R},${G2},${B},${.55*a})`;cx.stroke();
+    cx.beginPath();cx.arc(p.x-r*.38,p.y-r*.38,r*.22,0,6.2832);cx.fillStyle=`rgba(255,255,255,${.8*a})`;cx.fill()}
   function draw(now){const dt=Math.min(50,last?now-last:16);last=now;cx.clearRect(0,0,innerWidth,innerHeight);
-    parts=parts.filter(p=>{p.t+=dt;if(p.t>p.life)return false;const k=p.t/p.life,s=dt/16;p.x+=p.vx*s;p.y+=p.vy*s;const r=p.r*(1-k*.55);
-      cx.globalAlpha=k<.7?1:(1-k)/.3;cx.beginPath();cx.arc(p.x,p.y,r,0,6.2832);cx.fillStyle=p.c;cx.fill();
-      ring(p.x,p.y,r+1,2,'#000000');ring(p.x,p.y,r+2.5,1,'#FFFFFF');return true});
-    cx.globalAlpha=1;raf=parts.length?requestAnimationFrame(draw):0;if(!raf)last=0}
+    parts=parts.filter(p=>{p.t+=dt;if(p.t>p.life)return false;const k=p.t/p.life,s=dt/16;p.x+=p.vx*s;p.y+=p.vy*s;(p.m==='hc'?drawHC:drawSoft)(p,k);return true});
+    raf=parts.length?requestAnimationFrame(draw):0;if(!raf)last=0}
   function move(e){if(!cv||e.pointerType&&e.pointerType!=='mouse')return;if(!allowed()){unmount();return}
-    const x=e.clientX,y=e.clientY,d=Math.hypot(x-lx,y-ly);if(d<STEP)return;
-    const n=lx<-1e3?1:Math.min(6,Math.floor(d/STEP));for(let i=1;i<=n;i++)spawn(lx<-1e3?x:lx+(x-lx)*i/n,ly<-1e3?y:ly+(y-ly)*i/n);
+    const m=mode(),{STEP}=CFG[m],x=e.clientX,y=e.clientY,d=Math.hypot(x-lx,y-ly);if(d<STEP)return;
+    if(m==='hc'){const n=lx<-1e3?1:Math.min(6,Math.floor(d/STEP));for(let i=1;i<=n;i++)spawn(lx<-1e3?x:lx+(x-lx)*i/n,ly<-1e3?y:ly+(y-ly)*i/n,m)}
+    else{spawn(x,y,m);if(Math.random()<.35)spawn(x,y,m)}
     lx=x;ly=y;if(!raf)raf=requestAnimationFrame(draw)}
   function apply(){if(allowed())mount();else unmount();
     if(!bound&&typeof window!=='undefined'&&window.addEventListener){bound=true;window.addEventListener('pointermove',move,{passive:true});window.addEventListener('resize',size);
@@ -12972,7 +12985,7 @@ const LabCursor=(()=>{
       if(typeof MutationObserver==='function')new MutationObserver(()=>{if(!allowed()){if(cv)unmount()}else if(!cv)mount()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}}
   function set(v){if(typeof A11Y!=='undefined')A11Y.set('pointer',v===true||v==='bubbles');apply()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-  return {apply,set,allowed,active:()=>!!cv,count:()=>parts.length,MAX}})();
+  return {apply,set,allowed,mode,active:()=>!!cv,count:()=>parts.length,MAX:CFG.hc.MAX}})();
 
 /* Targeted drills: learn (grouped + hooks + blur self-test) → recall (which-group / fill-the-group) → timed challenge. Plus Burn Math generators.
    Routes: #drills (list), #drill-<id>. Mastery in store('drills'). Content from build/guide_*.js; slide cites "Ch 50 S18". Std = standard nursing knowledge. */
@@ -16311,6 +16324,7 @@ const SET=(()=>{
     calm:()=>typeof Gx!=='undefined'?!!Gx.S.calm:false,
     theme:()=>store.get('theme',null)||'auto',
     sound:()=>store.get('sound',true)!==false,
+    cursor:()=>store.get('cursor','default')==='bubbles'?'bubbles':'default',
     contrast:()=>A11Y.get('contrast'),
     textsize:()=>String(A11Y.get('text')),
     glare:()=>A11Y.get('glare'),
@@ -16328,6 +16342,7 @@ const SET=(()=>{
     calm:v=>{if(typeof Gx!=='undefined')Gx.setCalm(v)},
     theme:v=>{store.set('theme',v==='auto'?null:v);if(typeof applyTheme==='function')applyTheme()},
     sound:v=>{store.set('sound',v);store.set('runmute',!v);try{window.LabAudio&&window.LabAudio.setEnabled&&window.LabAudio.setEnabled(v)}catch(e){}},
+    cursor:v=>{store.set('cursor',v==='bubbles'?'bubbles':'default');if(typeof LabCursor!=='undefined')LabCursor.apply()},
     contrast:v=>{A11Y.set('contrast',v);if(typeof applyTheme==='function')applyTheme()},
     textsize:v=>A11Y.set('text',Number(v)),
     glare:v=>A11Y.set('glare',v),
@@ -16360,18 +16375,19 @@ const SET=(()=>{
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
     ${group('eye','Accessibility',
-      row('Contrast','Yellow on black is the default. The top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
-      row('Text size','115% is the default (astigmatism guidance: 110–125%).',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
+      row('Contrast','Standard keeps the normal look. In a high-contrast mode the top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
+      row('Text size','100% is the normal size. Astigmatism guidance suggests 110–125%.',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
       row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
       row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+
-      row('Large pointer with bubble trail','Mouse and trackpad. The trail stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
+      row('Large pointer with bubble trail','High-contrast pointer and trail. Mouse and trackpad. Stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
     ${group('bell','Shift interruptions',
       row('Interruptions','Incoming calls while you study. In a chapter, calls come from that chapter.',sw('intrOn','Interruptions'))+
       row('Pace','Low = about half as often (default).',seg('intrPace',[['low','Low'],['normal','Normal']],'Interruption pace'),ion?'':' st-off')+
       row('Try one now','',`<button class="btn st-test" data-act=test ${ion?'':'disabled'}>Ring a call</button>`,ion?'':' st-off'))}
     ${group('leaf','Motion & look',
       row('Calm mode','Stops background animation, bubbles and confetti.'+(reducedOS()?' Your device already asks for reduced motion.':''),sw('calm','Calm mode'))+
-      row('Theme',get.contrast()==='std'?'':'Set by Contrast. Choose Standard to use Theme.',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'),get.contrast()==='std'?'':' st-off'))}
+      row('Theme',get.contrast()==='std'?'':'Set by Contrast. Choose Standard to use Theme.',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'),get.contrast()==='std'?'':' st-off')+
+      row('Cursor','Soft bubbles trail your mouse. Mouse/trackpad only.',seg('cursor',[['default','Default'],['bubbles','Bubbles']],'Cursor style'),calm||reducedOS()||get.pointer()?' st-off':''))}
     ${group('breath','Breaks',
       row('Break visual','Alternate rotates breathing circle, box breathing and mandala.',seg('breakMode',[['alternate','Alternate'],['circle','Circle'],['box','Box'],['mandala','Mandala']],'Break visual'),' st-wide')+
       row('Break length','',seg('breakMin',[['5','5 min'],['10','10 min'],['15','15 min']],'Break length')))}
