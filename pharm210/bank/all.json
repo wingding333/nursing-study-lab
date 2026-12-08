@@ -433,5 +433,1626 @@
     "Spacing does not help because the interaction is enzyme inhibition, not binding in the gut."
    ]
   ]
+ },
+ {
+  "id": "mall-13",
+  "mk": "all",
+  "tp": "b11",
+  "fmt": "mc",
+  "fx": "Question neomycin otic drops with a perforated eardrum",
+  "stem": "Emmett, 31, has otitis externa. Otoscopy also shows a perforated tympanic membrane. Which prescription should the nurse question?",
+  "st": "Ask what happens if an otic drug gets past the eardrum.",
+  "src": "Std",
+  "o": [
+   [
+    "Keep the ear dry while bathing",
+    0,
+    "Keeping the ear dry is correct for both the infection and the perforation."
+   ],
+   [
+    "Acetaminophen by mouth for ear pain",
+    0,
+    "Acetaminophen is an appropriate adjuvant for pain."
+   ],
+   [
+    "Neomycin-polymyxin B-hydrocortisone ear drops",
+    1,
+    "Neomycin is an aminoglycoside that can be ototoxic if it reaches the middle and inner ear through a perforation."
+   ],
+   [
+    "Return visit to recheck the eardrum",
+    0,
+    "Follow-up is appropriate and carries no risk."
+   ]
+  ]
+ },
+ {
+  "id": "mall-14",
+  "mk": "all",
+  "tp": "b12",
+  "fmt": "mc",
+  "fx": "Prioritize amoxicillin hypersensitivity over expected GI and mouth effects",
+  "stem": "A school nurse hears from the parents of four children who started amoxicillin for acute otitis media. Which child needs help first?",
+  "st": "Airway signs beat every other adverse effect.",
+  "src": "Ch 60 S9",
+  "o": [
+   [
+    "Kai, 3, with a bright red diaper rash and white patches in the mouth",
+    0,
+    "This suggests a Candida superinfection that needs treatment but is not immediately dangerous."
+   ],
+   [
+    "Ines, 6, with a sore, smooth red tongue",
+    0,
+    "Glossitis is a listed adverse effect and is not an emergency."
+   ],
+   [
+    "Zuri, 5, with swollen lips, hives and a hoarse voice",
+    1,
+    "These signs indicate anaphylaxis with possible airway closure; emergency care is needed now."
+   ],
+   [
+    "Owen, 4, with three loose stools since yesterday",
+    0,
+    "Diarrhea is a common effect; monitor hydration and severity."
+   ]
+  ]
+ },
+ {
+  "id": "mall-15",
+  "mk": "all",
+  "tp": "b13",
+  "fmt": "mx",
+  "fx": "Match routes and drugs to otitis media versus otitis externa",
+  "stem": "A nurse is sorting care plan entries for two clients: one with uncomplicated acute otitis externa and one with acute otitis media. For each entry, select the condition it fits.",
+  "st": "Externa is an outer canal problem reached by drops; media sits behind the eardrum.",
+  "src": "Ch 60 S2-S5",
+  "rowHead": "Care plan entry",
+  "cols": [
+   "Otitis externa",
+   "Otitis media"
+  ],
+  "rows": [
+   [
+    "Oral amoxicillin as the first-choice drug",
+    1,
+    "Oral amoxicillin is the drug of choice for otitis media."
+   ],
+   [
+    "Combination antibiotic and steroid ear drops",
+    0,
+    "Topical agents deliver high concentrations to the infected canal."
+   ],
+   [
+    "Assess for recent upper respiratory congestion",
+    1,
+    "Eustachian tube changes from a URI allow organisms into the middle ear."
+   ],
+   [
+    "Ask about swimming, earbuds and hearing aid use",
+    0,
+    "Trapped moisture and canal trauma cause otitis externa."
+   ],
+   [
+    "Oral cephalosporin if allergic to penicillin",
+    1,
+    "This is the alternative for otitis media in penicillin allergy."
+   ]
+  ]
+ },
+ {
+  "id": "mall-16",
+  "mk": "all",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Two ophthalmic drugs need intervals and punctal pressure",
+  "stem": "A nurse watches Beatriz, 59, give herself atropine drops and then a second prescribed eye drop. Which action shows that she needs further teaching?",
+  "st": "Compare each step with the interval and occlusion rules.",
+  "src": "Ch 59 S5, S12",
+  "o": [
+   [
+    "She keeps the dropper tip from touching her lashes",
+    0,
+    "Avoiding contact prevents contamination."
+   ],
+   [
+    "She instills the second medication right after the atropine",
+    1,
+    "Different eye drops need 5 to 10 minutes between them or the first is washed out."
+   ],
+   [
+    "She presses the inner corner by the nose for 2 minutes",
+    0,
+    "Punctal occlusion for 1 to 2 minutes limits systemic absorption."
+   ],
+   [
+    "She pulls down the lower lid to form a small pocket",
+    0,
+    "This is the correct place to instill a drop."
+   ]
+  ]
+ },
+ {
+  "id": "mall-17",
+  "mk": "all",
+  "tp": "b15",
+  "fmt": "cloze",
+  "fx": "Compare bimatoprost outflow action with timolol production action",
+  "stem": "Cyrus, 63, asks why he was given bimatoprost for one condition while his brother uses timolol drops. Complete the nurse's explanation.",
+  "st": "Prostaglandin analogs drain; beta-blockers mainly slow the tap.",
+  "src": "Ch 59 S6, S7",
+  "s": "Bimatoprost lowers eye pressure mainly by {0}. Timolol differs because it also {1}.",
+  "b": [
+   [
+    [
+     "dilating the pupil",
+     0,
+     "Mydriasis comes from atropine and does not treat glaucoma."
+    ],
+    [
+     "constricting the pupil",
+     0,
+     "Miosis is produced by pilocarpine, a cholinergic drug."
+    ],
+    [
+     "increasing outflow of aqueous humor",
+     1,
+     "Bimatoprost is a prostaglandin analog that increases aqueous outflow."
+    ],
+    [
+     "reducing inflammation of the iris",
+     0,
+     "That is the action of a corticosteroid such as dexamethasone."
+    ]
+   ],
+   [
+    [
+     "stimulates cholinergic receptors",
+     0,
+     "That describes pilocarpine."
+    ],
+    [
+     "reduces production of aqueous humor",
+     1,
+     "Timolol reduces aqueous production as well as increasing outflow."
+    ],
+    [
+     "paralyzes accommodation",
+     0,
+     "Cycloplegia is an atropine effect."
+    ],
+    [
+     "darkens the iris and lengthens lashes",
+     0,
+     "These are effects of bimatoprost, not timolol."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "mall-18",
+  "mk": "all",
+  "tp": "b16",
+  "fmt": "sata",
+  "fx": "Conditions that make beta-blocker eye drops or migraine propranolol unsafe",
+  "stem": "A nurse is screening clients before they start timolol eye drops. Which findings should the nurse report to the prescriber before the first dose?",
+  "st": "Eye drops still reach the lungs and heart.",
+  "src": "Ch 59 S7",
+  "o": [
+   [
+    "Brown irises and long eyelashes",
+    0,
+    "Pigment and lash effects concern bimatoprost, not timolol."
+   ],
+   [
+    "Second-degree atrioventricular block",
+    1,
+    "Beta-blockers slow AV conduction and can worsen the block."
+   ],
+   [
+    "Heart failure with recent leg edema",
+    1,
+    "Reduced contractility can worsen heart failure."
+   ],
+   [
+    "Hypothyroidism controlled with levothyroxine",
+    0,
+    "Controlled hypothyroidism is not a contraindication."
+   ],
+   [
+    "Resting heart rate of 46/min (60 to 100/min)",
+    1,
+    "Timolol can deepen existing bradycardia."
+   ],
+   [
+    "History of seasonal allergic conjunctivitis",
+    0,
+    "This does not make a beta-blocker unsafe."
+   ],
+   [
+    "History of asthma with weekly inhaler use",
+    1,
+    "Systemic beta-blockade can cause bronchospasm."
+   ]
+  ]
+ },
+ {
+  "id": "mall-19",
+  "mk": "all",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Question a steroid-only eye drop for bacterial conjunctivitis",
+  "stem": "Sunita, 44, has a red eye with thick yellow discharge and lids stuck shut on waking. Bacterial conjunctivitis is diagnosed. Which prescription should the nurse question?",
+  "st": "Separate drugs that kill organisms from drugs that only quiet inflammation.",
+  "src": "Std",
+  "o": [
+   [
+    "Discarding the eye makeup used this week",
+    0,
+    "Contaminated products can reinfect the eye."
+   ],
+   [
+    "Ciprofloxacin ophthalmic drops",
+    0,
+    "A fluoroquinolone is the slide-listed treatment for bacterial conjunctivitis."
+   ],
+   [
+    "Dexamethasone eye drops as the only medication",
+    1,
+    "A steroid alone suppresses immune response without treating the bacteria; it is used for allergic conjunctivitis and iritis."
+   ],
+   [
+    "A separate clean cloth for wiping each eye",
+    0,
+    "This limits spread of infection."
+   ]
+  ]
+ },
+ {
+  "id": "mall-20",
+  "mk": "all",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "Recognize systemic anticholinergic toxicity from atropine eye drops",
+  "stem": "A clinic nurse is monitoring four clients after eye medications. Which client requires immediate follow-up?",
+  "st": "Local discomfort is expected; whole-body signs are not.",
+  "src": "Std",
+  "o": [
+   [
+    "Pia, 3, after atropine drops: flushed, 39.1 C (102.4 F), HR 178, confused",
+    1,
+    "Fever, flushing, marked tachycardia and confusion show systemic atropine toxicity, to which young children are especially prone."
+   ],
+   [
+    "Hollis, 50, after atropine drops: reports glare and wants the blinds closed",
+    0,
+    "Photophobia is expected with mydriasis and improves with sunglasses."
+   ],
+   [
+    "Stuart, 72, after bimatoprost drops: eyes are tearing",
+    0,
+    "Tearing is a listed local effect and is not urgent."
+   ],
+   [
+    "Mina, 36, after atropine drops: print looks blurry",
+    0,
+    "Blurred vision from cycloplegia is expected."
+   ]
+  ]
+ },
+ {
+  "id": "mall-21",
+  "mk": "all",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Family must still call emergency services after naloxone works",
+  "stem": "A nurse is evaluating teaching about naloxone nasal spray with the sister of Marcus, 28, who has opioid use disorder. Which statement requires further teaching?",
+  "st": "Compare how long the antidote lasts with how long the opioid lasts.",
+  "src": "Ch 58 S3, S15; Std",
+  "o": [
+   [
+    "\"If he wakes up and talks, we can skip calling 911.\"",
+    1,
+    "Naloxone wears off before many opioids, so respiratory depression can return; emergency care is still required."
+   ],
+   [
+    "\"The spray is meant to get him breathing adequately again.\"",
+    0,
+    "Reversing respiratory depression is the intended effect."
+   ],
+   [
+    "\"He might wake up agitated, sweating and vomiting.\"",
+    0,
+    "Naloxone can precipitate acute withdrawal."
+   ],
+   [
+    "\"I may need another dose if he does not respond.\"",
+    0,
+    "Repeat doses are given when the response is absent or fades."
+   ]
+  ]
+ },
+ {
+  "id": "mall-22",
+  "mk": "all",
+  "tp": "b20",
+  "fmt": "sata",
+  "fx": "Home medications unsafe to combine with chlordiazepoxide",
+  "stem": "Delphine, 55, is being admitted and has a new prescription for chlordiazepoxide. Which items on her home medication list should the nurse clarify with the prescriber?",
+  "st": "Add up every drug that slows the brain or breathing.",
+  "src": "Ch 54 S16; Ch 58 S11",
+  "o": [
+   [
+    "Zolpidem at bedtime",
+    1,
+    "A second sedative-hypnotic adds CNS depression."
+   ],
+   [
+    "Thiamine tablet each morning",
+    0,
+    "Thiamine is routinely given to clients with alcohol use and does not sedate."
+   ],
+   [
+    "Diphenhydramine for itching",
+    1,
+    "This sedating antihistamine adds to CNS depression."
+   ],
+   [
+    "A nightly alcohol-based herbal sleep tonic",
+    1,
+    "Alcohol is a CNS depressant that must not be combined with a benzodiazepine."
+   ],
+   [
+    "Oxycodone for chronic back pain",
+    1,
+    "Opioids with a benzodiazepine can cause respiratory arrest (boxed warning)."
+   ],
+   [
+    "Folic acid supplement",
+    0,
+    "Folic acid has no CNS depressant interaction."
+   ],
+   [
+    "Lisinopril for blood pressure",
+    0,
+    "Lisinopril is not a CNS depressant."
+   ]
+  ]
+ },
+ {
+  "id": "mall-23",
+  "mk": "all",
+  "tp": "b21",
+  "fmt": "mc",
+  "fx": "Prioritize the client with progressing alcohol withdrawal for chlordiazepoxide",
+  "stem": "A nurse on a medical unit has four clients with alcohol use disorder. Which client should the nurse assess first and prepare to give chlordiazepoxide?",
+  "st": "Look for autonomic instability and perceptual changes, not intoxication.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Colette: day 6 of withdrawal, calm, HR 78, asking about discharge",
+    0,
+    "Her withdrawal has resolved and she is stable."
+   ],
+   [
+    "Maeve: arrived 20 minutes ago, slurred speech, strong odor of alcohol",
+    0,
+    "She is acutely intoxicated, when a benzodiazepine is contraindicated."
+   ],
+   [
+    "Idris: sober 3 months, asking for help with cravings",
+    0,
+    "He needs relapse support, not withdrawal treatment."
+   ],
+   [
+    "Lorenzo: last drink 2 days ago, tremors, HR 128, sees insects on the wall",
+    1,
+    "Tremor, tachycardia and hallucinations signal progression toward delirium tremens, a priority for treatment."
+   ]
+  ]
+ },
+ {
+  "id": "mall-24",
+  "mk": "all",
+  "tp": "b22",
+  "fmt": "bow",
+  "fx": "Manage a disulfiram-alcohol reaction",
+  "stem": "Rafael, 47, takes disulfiram daily. Thirty minutes after drinking a glass of wine at a family dinner he arrives flushed, sweating and vomiting, with chest pain. BP 84/50 mm Hg, HR 132. Complete the diagram.",
+  "st": "Link the drug history to the timing of the symptoms.",
+  "src": "Ch 58 S12",
+  "c": [
+   [
+    "Tyramine-induced hypertensive crisis",
+    0,
+    "That follows tyramine with an MAOI and raises blood pressure; his is low and he takes disulfiram."
+   ],
+   [
+    "Disulfiram-alcohol reaction from acetaldehyde buildup",
+    1,
+    "Wine on top of disulfiram causes acetaldehyde to accumulate, producing flushing, vomiting, chest pain and hypotension."
+   ],
+   [
+    "Serotonin syndrome",
+    0,
+    "He takes no serotonergic drug and has no hyperthermia or agitation."
+   ],
+   [
+    "Acute alcohol withdrawal",
+    0,
+    "Withdrawal follows stopping heavy use, not 30 minutes after a drink."
+   ]
+  ],
+  "a": [
+   [
+    "Start IV fluids and support the airway",
+    1,
+    "He is hypotensive and vomiting, so circulation and aspiration protection come first."
+   ],
+   [
+    "Give another dose of disulfiram",
+    0,
+    "More drug would prolong the enzyme block."
+   ],
+   [
+    "Give naloxone",
+    0,
+    "Naloxone reverses opioids only."
+   ],
+   [
+    "Prepare an IV antihypertensive",
+    0,
+    "His blood pressure is low; an antihypertensive would worsen shock."
+   ],
+   [
+    "Place on continuous cardiac monitoring",
+    1,
+    "The reaction can cause dysrhythmias, MI and cardiovascular collapse."
+   ]
+  ],
+  "m": [
+   [
+    "Blood pressure",
+    1,
+    "Hypotension can progress to cardiovascular collapse."
+   ],
+   [
+    "Serum glucose every 15 minutes",
+    0,
+    "Glucose is not the main threat in this reaction."
+   ],
+   [
+    "Pupil size",
+    0,
+    "Pupil size is mainly useful for opioid or anticholinergic effects."
+   ],
+   [
+    "Deep tendon reflexes",
+    0,
+    "Reflexes do not track this reaction."
+   ],
+   [
+    "Cardiac rhythm",
+    1,
+    "Dysrhythmias are a life-threatening part of the reaction."
+   ]
+  ]
+ },
+ {
+  "id": "mall-25",
+  "mk": "all",
+  "tp": "b23",
+  "fmt": "mx",
+  "fx": "Contrast disulfiram mechanism and rules with naltrexone",
+  "stem": "A nurse is preparing teaching that compares disulfiram with naltrexone for clients with alcohol use disorder. For each statement, select the drug it describes.",
+  "st": "One punishes drinking through metabolism; the other acts on receptors and craving.",
+  "src": "Ch 58 S12-S14",
+  "rowHead": "Statement",
+  "cols": [
+   "Disulfiram",
+   "Naltrexone"
+  ],
+  "rows": [
+   [
+    "Blocks aldehyde dehydrogenase",
+    0,
+    "Disulfiram inhibits the enzyme, so acetaldehyde accumulates."
+   ],
+   [
+    "Reduces the craving for alcohol",
+    1,
+    "Naltrexone lowers cravings; disulfiram does not."
+   ],
+   [
+    "Blocks opioid receptors",
+    1,
+    "Naltrexone is a pure opioid antagonist."
+   ],
+   [
+    "Effects can persist 1 to 2 weeks after the last dose",
+    0,
+    "Disulfiram is stored in fat and its effect lingers."
+   ],
+   [
+    "Requires avoiding alcohol-containing mouthwash",
+    0,
+    "Even small alcohol exposures can trigger the disulfiram reaction."
+   ]
+  ]
+ },
+ {
+  "id": "mall-26",
+  "mk": "all",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Naltrexone is unsafe while a client still takes opioids",
+  "stem": "Fiona, 39, asks to start naltrexone for alcohol cravings. She takes oxycodone daily for a recent fracture. Which action should the nurse take?",
+  "st": "Consider what a pure antagonist does to an agonist already on board.",
+  "src": "Ch 58 S13; Std",
+  "o": [
+   [
+    "Give naltrexone once liver enzymes are drawn today",
+    0,
+    "Liver tests are needed, but they do not make use with an opioid safe."
+   ],
+   [
+    "Give naltrexone and space the oxycodone four hours later",
+    0,
+    "Spacing does not help because receptor blockade lasts about a day."
+   ],
+   [
+    "Give naltrexone and increase the oxycodone dose as needed",
+    0,
+    "Trying to override the blockade is dangerous and can end in overdose."
+   ],
+   [
+    "Hold naltrexone and tell the prescriber about the oxycodone",
+    1,
+    "A pure opioid antagonist would block her pain relief and can precipitate withdrawal."
+   ]
+  ]
+ },
+ {
+  "id": "mall-27",
+  "mk": "all",
+  "tp": "b24",
+  "fmt": "cloze",
+  "fx": "Buprenorphine-naloxone route and precipitated withdrawal timing",
+  "stem": "Gideon, 33, last used fentanyl 2 hours ago and shows no withdrawal. He asks to take his first dose of buprenorphine-naloxone now. Complete the nurse's response.",
+  "st": "Consider both the timing of the first dose and how it is taken.",
+  "src": "Ch 58 S13, S14",
+  "s": "Taking it now could {0}. When it is time, the medication should be {1}.",
+  "b": [
+   [
+    [
+     "cause a hypertensive crisis from tyramine",
+     0,
+     "Tyramine crisis relates to MAOIs."
+    ],
+    [
+     "cause a flushing reaction from acetaldehyde",
+     0,
+     "That is the disulfiram reaction."
+    ],
+    [
+     "cause liver failure within hours",
+     0,
+     "Hepatocellular injury is a naltrexone warning and does not occur this way."
+    ],
+    [
+     "cause sudden withdrawal symptoms",
+     1,
+     "Given while a full opioid agonist is still active, the combination can precipitate withdrawal."
+    ]
+   ],
+   [
+    [
+     "dissolved under the tongue",
+     1,
+     "Buprenorphine is given sublingually and should not be swallowed."
+    ],
+    [
+     "swallowed whole with a full glass of water",
+     0,
+     "Swallowing greatly reduces the effect."
+    ],
+    [
+     "inhaled through the nose",
+     0,
+     "Intranasal is the route for naloxone rescue spray, not this product."
+    ],
+    [
+     "crushed and mixed into food",
+     0,
+     "This is not an approved route and reduces absorption."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "mall-28",
+  "mk": "all",
+  "tp": "b25",
+  "fmt": "sata",
+  "fx": "Prescriptions that add QT risk with methadone",
+  "stem": "Winston, 51, takes methadone through an opioid treatment program. Which new prescriptions should the nurse question because they raise the risk of a dangerous heart rhythm?",
+  "st": "Include drugs that prolong QT and drugs that drain potassium.",
+  "src": "Ch 58 S13; Ch 56 S9; Ch 60 S8; Std",
+  "o": [
+   [
+    "Ciprofloxacin for infection",
+    1,
+    "Fluoroquinolones carry a QT prolongation warning."
+   ],
+   [
+    "Acetaminophen for headache",
+    0,
+    "Acetaminophen does not affect the QT interval."
+   ],
+   [
+    "Psyllium for constipation",
+    0,
+    "A bulk laxative does not affect conduction."
+   ],
+   [
+    "Furosemide without potassium monitoring",
+    1,
+    "Loop diuretics lower potassium and magnesium, which promotes torsades."
+   ],
+   [
+    "Azithromycin for bronchitis",
+    1,
+    "Macrolides such as azithromycin prolong the QT interval."
+   ],
+   [
+    "Haloperidol for agitation",
+    1,
+    "Haloperidol prolongs the QT interval and can cause torsades de pointes."
+   ],
+   [
+    "Loratadine for allergies",
+    0,
+    "Loratadine has no meaningful QT effect at usual doses."
+   ]
+  ]
+ },
+ {
+  "id": "mall-29",
+  "mk": "all",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Dextroamphetamine with an MAOI risks hypertensive crisis",
+  "stem": "Annika, 24, is newly prescribed dextroamphetamine for narcolepsy. Which medication on her home list is most important to report before the first dose?",
+  "st": "Find the drug that keeps released norepinephrine from being broken down.",
+  "src": "Std",
+  "o": [
+   [
+    "Phenelzine for depression",
+    1,
+    "An amphetamine releases norepinephrine and the MAOI blocks its breakdown, risking hypertensive crisis."
+   ],
+   [
+    "Acetaminophen for cramps",
+    0,
+    "Acetaminophen does not raise catecholamines."
+   ],
+   [
+    "Loratadine for allergies",
+    0,
+    "Loratadine has no dangerous interaction with amphetamines."
+   ],
+   [
+    "Nystatin for oral thrush",
+    0,
+    "Nystatin is barely absorbed and does not interact."
+   ]
+  ]
+ },
+ {
+  "id": "mall-30",
+  "mk": "all",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Priapism on methylphenidate is an emergency",
+  "stem": "A school nurse is following four students who take methylphenidate. Which student requires immediate care?",
+  "st": "Time-sensitive tissue injury outranks expected stimulant effects.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Noor, 11, who has trouble falling asleep",
+    0,
+    "Insomnia may call for an earlier dose and is not an emergency."
+   ],
+   [
+    "Lila, 9, who skips lunch and has lost 0.5 kg (1.1 lb)",
+    0,
+    "Appetite loss needs weight tracking but is not urgent."
+   ],
+   [
+    "Pablo, 8, with a heart rate of 102/min (70 to 110/min)",
+    0,
+    "This rate is within the expected range for his age; continue monitoring."
+   ],
+   [
+    "Andre, 15, with a painful erection lasting 4 hours",
+    1,
+    "Priapism is a listed adverse effect and an emergency because tissue ischemia can cause permanent damage."
+   ]
+  ]
+ },
+ {
+  "id": "mall-31",
+  "mk": "all",
+  "tp": "b28",
+  "fmt": "sata",
+  "fx": "Statements revealing methylphenidate diversion risk",
+  "stem": "A campus nurse is evaluating teaching with Skylar, 20, who has a new methylphenidate prescription. Which statements indicate that further teaching is needed?",
+  "st": "Any sharing, selling, stockpiling or open storage is unsafe.",
+  "src": "Ch 57 S10; Std",
+  "o": [
+   [
+    "\"If I have extras, I'll save them up for harder semesters.\"",
+    1,
+    "Stockpiling raises misuse and diversion risk."
+   ],
+   [
+    "\"I'll leave the bottle on the shelf in our common room.\"",
+    1,
+    "Open storage invites theft; it should be locked."
+   ],
+   [
+    "\"My roommate can have one during finals since she has trouble focusing.\"",
+    1,
+    "Sharing a Schedule II drug is diversion, illegal and medically dangerous."
+   ],
+   [
+    "\"I'll keep the tablets in a locked box.\"",
+    0,
+    "Locked storage helps prevent diversion."
+   ],
+   [
+    "\"I won't mention to people at parties that I take it.\"",
+    0,
+    "Keeping the prescription private reduces pressure to share."
+   ],
+   [
+    "\"I'll count my tablets so I notice if any are missing.\"",
+    0,
+    "Counting detects diversion early."
+   ]
+  ]
+ },
+ {
+  "id": "mall-32",
+  "mk": "all",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Choose noncontrolled atomoxetine with a history of stimulant misuse",
+  "stem": "Jasper, 17, has ADHD and a history of selling prescription stimulants. Which medication order should the nurse expect as the most appropriate choice?",
+  "st": "Pick the option without controlled-substance status.",
+  "src": "Ch 57 S11",
+  "o": [
+   [
+    "Atomoxetine, with monitoring of mood",
+    1,
+    "Atomoxetine is not a controlled substance and has low misuse potential; watch for suicidal ideation."
+   ],
+   [
+    "Dextroamphetamine solution, given by a parent",
+    0,
+    "Dextroamphetamine is Schedule II with high misuse potential."
+   ],
+   [
+    "Extended-release methylphenidate, counted weekly",
+    0,
+    "Methylphenidate is Schedule II and remains divertible."
+   ],
+   [
+    "Sodium oxybate at bedtime",
+    0,
+    "Sodium oxybate treats narcolepsy and carries an abuse warning."
+   ]
+  ]
+ },
+ {
+  "id": "mall-33",
+  "mk": "all",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Haloperidol suits acute positive symptoms better than negative symptoms",
+  "stem": "A nurse is receiving report on four clients. For which client is haloperidol the most expected prescription?",
+  "st": "First-generation drugs work best on added behaviors, not lost ones.",
+  "src": "Ch 56 S8, S14",
+  "o": [
+   [
+    "Celeste, 26, with schizophrenia marked by flat affect and withdrawal",
+    0,
+    "Negative symptoms respond better to a second-generation drug."
+   ],
+   [
+    "Mei, 45, with excessive daytime sleepiness and cataplexy",
+    0,
+    "These are narcolepsy findings, not an indication for haloperidol."
+   ],
+   [
+    "Boris, 30, with acute psychosis, loud voices and combativeness",
+    1,
+    "Haloperidol is used for acute psychosis and works best on positive symptoms; IM dosing is an option."
+   ],
+   [
+    "Arthur, 84, with Alzheimer disease who wanders at night",
+    0,
+    "Antipsychotics raise mortality in dementia-related psychosis."
+   ]
+  ]
+ },
+ {
+  "id": "mall-34",
+  "mk": "all",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Prioritize acute dystonia affecting the throat over other EPS",
+  "stem": "Four clients taking haloperidol report new problems. Which client should the nurse see first?",
+  "st": "Among movement effects, ask which one can block the airway.",
+  "src": "Ch 56 S10; Std",
+  "o": [
+   [
+    "Herman, with a shuffling gait and drooling",
+    0,
+    "Drug-induced parkinsonism needs follow-up and fall precautions."
+   ],
+   [
+    "Quentin, with a twisted neck, upward gaze and trouble swallowing",
+    1,
+    "Acute dystonia involving the neck and throat can compromise the airway and needs an anticholinergic promptly."
+   ],
+   [
+    "Sasha, who paces the hall and says she cannot sit still",
+    0,
+    "Akathisia is distressing and needs treatment but does not threaten the airway."
+   ],
+   [
+    "Odile, with lip smacking that began months ago",
+    0,
+    "Tardive dyskinesia must be reported but develops slowly."
+   ]
+  ]
+ },
+ {
+  "id": "mall-35",
+  "mk": "all",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine severe constipation with distension needs urgent follow-up",
+  "stem": "A community nurse visits Terrence, 42, who takes clozapine. Which finding requires immediate follow-up?",
+  "st": "Separate nuisance effects from effects that can perforate or kill.",
+  "src": "Ch 56 S11",
+  "o": [
+   [
+    "Extra saliva on the pillow each morning",
+    0,
+    "Hypersalivation is a common nuisance effect."
+   ],
+   [
+    "Sleepiness for an hour after the evening dose",
+    0,
+    "Sedation is common and is not an emergency."
+   ],
+   [
+    "No stool for 6 days, with a swollen abdomen and vomiting",
+    1,
+    "Severe constipation with clozapine can progress to obstruction, ischemic bowel and death."
+   ],
+   [
+    "Weight up 1 kg (2.2 lb) since last month",
+    0,
+    "Weight gain needs monitoring and counseling but is not immediate."
+   ]
+  ]
+ },
+ {
+  "id": "mall-36",
+  "mk": "all",
+  "tp": "b32",
+  "fmt": "sata",
+  "fx": "Clients needing extra care when starting fluoxetine",
+  "stem": "A nurse is reviewing four prescriptions and three more for new fluoxetine starts. Which clients need extra monitoring or clarification?",
+  "st": "Check age, glucose, bleeding risk and serotonin load.",
+  "src": "Ch 55 S12",
+  "o": [
+   [
+    "Dmitri, 35, with seasonal rhinitis on loratadine",
+    0,
+    "Loratadine does not add serotonin or bleeding risk."
+   ],
+   [
+    "Rhea, 40, with treated hypothyroidism",
+    0,
+    "This is not a specific fluoxetine risk."
+   ],
+   [
+    "Nils, 44, who takes sumatriptan for migraine",
+    1,
+    "Two serotonergic drugs raise the risk of serotonin syndrome."
+   ],
+   [
+    "Gus, 58, with type 1 diabetes",
+    1,
+    "Fluoxetine can cause hypoglycemia in people with diabetes."
+   ],
+   [
+    "Imani, 70, who takes warfarin",
+    1,
+    "SSRIs add to bleeding risk, especially with an anticoagulant."
+   ],
+   [
+    "Joan, 50, with a fractured wrist taking acetaminophen",
+    0,
+    "Acetaminophen does not interact in these ways."
+   ],
+   [
+    "Elodie, 19, with major depression",
+    1,
+    "Young adults carry the boxed warning for suicidal ideation."
+   ]
+  ]
+ },
+ {
+  "id": "mall-37",
+  "mk": "all",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Fluoxetine requires about five weeks before starting an MAOI",
+  "stem": "Valentina, 46, is switching from fluoxetine to phenelzine. Her last fluoxetine dose was 8 days ago and the new prescription says to start phenelzine today. What should the nurse do?",
+  "st": "Fluoxetine stays in the body far longer than most antidepressants.",
+  "src": "Std",
+  "o": [
+   [
+    "Give half the phenelzine dose for the first week",
+    0,
+    "A lower dose does not remove the interaction."
+   ],
+   [
+    "Give phenelzine because 7 days have already passed",
+    0,
+    "Seven days is far too short after fluoxetine."
+   ],
+   [
+    "Give phenelzine and take her temperature every 4 hours",
+    0,
+    "Monitoring does not make a contraindicated start safe."
+   ],
+   [
+    "Hold phenelzine and ask for a washout of about 5 weeks",
+    1,
+    "Fluoxetine and its active metabolite persist, so starting an MAOI this soon risks serotonin syndrome."
+   ]
+  ]
+ },
+ {
+  "id": "mall-38",
+  "mk": "all",
+  "tp": "b33",
+  "fmt": "cloze",
+  "fx": "Venlafaxine blocks reuptake of serotonin and norepinephrine; monitor blood pressure",
+  "stem": "Lucinda, 52, is changing from fluoxetine to venlafaxine and asks how the two differ. Complete the nurse's explanation.",
+  "st": "The class name SNRI gives the mechanism and predicts the extra vital sign.",
+  "src": "Ch 55 S12, S13",
+  "s": "Venlafaxine works by {0}. Because of this added action, the nurse will plan to watch her {1}.",
+  "b": [
+   [
+    [
+     "blocking reuptake of serotonin and norepinephrine",
+     1,
+     "An SNRI prevents reuptake of both neurotransmitters; fluoxetine acts on serotonin."
+    ],
+    [
+     "blocking postsynaptic dopamine receptors",
+     0,
+     "That is an antipsychotic such as haloperidol."
+    ],
+    [
+     "irreversibly binding monoamine oxidase",
+     0,
+     "That is phenelzine."
+    ],
+    [
+     "blocking reuptake of serotonin only",
+     0,
+     "That describes an SSRI such as fluoxetine."
+    ]
+   ],
+   [
+    [
+     "urine output for retention of tyramine",
+     0,
+     "Tyramine is a dietary concern with MAOIs and is not measured in urine."
+    ],
+    [
+     "absolute neutrophil count",
+     0,
+     "Neutrophil monitoring applies to clozapine and mirtazapine concerns."
+    ],
+    [
+     "serum drug level every week",
+     0,
+     "Routine level monitoring applies to lithium."
+    ],
+    [
+     "blood pressure",
+     1,
+     "Added norepinephrine can raise blood pressure and heart rate."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "mall-39",
+  "mk": "all",
+  "tp": "b34",
+  "fmt": "sata",
+  "fx": "Phenelzine diet statements needing correction",
+  "stem": "A nurse is evaluating diet teaching with Casimir, 60, who takes phenelzine. Which statements indicate that he needs further teaching?",
+  "st": "Aged, cured, fermented and tap all suggest tyramine.",
+  "src": "Ch 55 S14; Std",
+  "o": [
+   [
+    "\"A little soy sauce on my rice is fine.\"",
+    1,
+    "Soy sauce is fermented and high in tyramine."
+   ],
+   [
+    "\"Fresh apples and berries are safe snacks.\"",
+    0,
+    "Fresh fruit such as these is low in tyramine."
+   ],
+   [
+    "\"I'll have salami on my sandwich since it is not cheese.\"",
+    1,
+    "Cured meats contain significant tyramine."
+   ],
+   [
+    "\"I can eat fresh chicken cooked tonight.\"",
+    0,
+    "Fresh, promptly cooked meat is low in tyramine."
+   ],
+   [
+    "\"Cottage cheese is a better choice than cheddar.\"",
+    0,
+    "Fresh cheeses are low in tyramine; aged cheeses are high."
+   ],
+   [
+    "\"A pounding headache after a meal means I should get help now.\"",
+    0,
+    "It can signal hypertensive crisis."
+   ],
+   [
+    "\"Draft beer is safer for me than a mixed meal.\"",
+    1,
+    "Tap beer is high in tyramine."
+   ]
+  ]
+ },
+ {
+  "id": "mall-40",
+  "mk": "all",
+  "tp": "b35",
+  "fmt": "mc",
+  "fx": "Bupropion is contraindicated with bulimia while fluoxetine treats it",
+  "stem": "Margot, 23, has depression and active bulimia nervosa. Which prescription should the nurse question?",
+  "st": "Think about which antidepressant lowers the seizure threshold.",
+  "src": "Std",
+  "o": [
+   [
+    "Fluoxetine capsule each morning",
+    0,
+    "Fluoxetine is used to treat bulimia nervosa."
+   ],
+   [
+    "Serum electrolytes at each visit",
+    0,
+    "Monitoring electrolytes is appropriate with purging."
+   ],
+   [
+    "Weekly cognitive behavioral therapy",
+    0,
+    "Therapy is appropriate for both conditions."
+   ],
+   [
+    "Bupropion extended release each morning",
+    1,
+    "Bupropion causes seizures, and the risk is higher with bulimia or anorexia, so it is contraindicated."
+   ]
+  ]
+ },
+ {
+  "id": "mall-41",
+  "mk": "all",
+  "tp": "b36",
+  "fmt": "bow",
+  "fx": "Respond to combined alcohol and benzodiazepine respiratory depression",
+  "stem": "Noemi, 34, is brought to the emergency department after drinking heavily and taking several diazepam tablets. She responds only to pain. RR 7, SpO2 86% (95 to 100%), BP 92/58 mm Hg. No opioid use is known. Complete the diagram.",
+  "st": "Breathing first, then the antidote that matches the drug class.",
+  "src": "Ch 54 S14-S16",
+  "c": [
+   [
+    "Serotonin syndrome",
+    0,
+    "This causes hyperthermia and agitation."
+   ],
+   [
+    "Anticholinergic toxicity",
+    0,
+    "This causes flushing, fever and tachycardia."
+   ],
+   [
+    "Alcohol withdrawal delirium",
+    0,
+    "Withdrawal causes agitation and tachycardia, not slow breathing."
+   ],
+   [
+    "CNS and respiratory depression from alcohol plus benzodiazepine",
+    1,
+    "Both depress the CNS, and together they can be fatal, matching her low respiratory rate and stupor."
+   ]
+  ],
+  "a": [
+   [
+    "Support ventilation and give oxygen",
+    1,
+    "Hypoventilation is the immediate threat."
+   ],
+   [
+    "Let her sleep it off in a quiet room",
+    0,
+    "Unmonitored sleep risks respiratory arrest."
+   ],
+   [
+    "Give chlordiazepoxide",
+    0,
+    "Another benzodiazepine deepens depression."
+   ],
+   [
+    "Prepare to give flumazenil as ordered",
+    1,
+    "Flumazenil reverses the benzodiazepine component, with seizure precautions."
+   ],
+   [
+    "Give disulfiram",
+    0,
+    "Disulfiram is not an antidote and is dangerous with alcohol on board."
+   ]
+  ],
+  "m": [
+   [
+    "Daily weight",
+    0,
+    "Weight does not reflect acute CNS depression."
+   ],
+   [
+    "Blood glucose only",
+    0,
+    "Glucose should be checked but alone does not track this problem."
+   ],
+   [
+    "Level of consciousness",
+    1,
+    "Sedation can return as flumazenil wears off."
+   ],
+   [
+    "Visual acuity",
+    0,
+    "This is not relevant to the emergency."
+   ],
+   [
+    "Respiratory rate and oxygen saturation",
+    1,
+    "These show whether breathing is recovering or failing."
+   ]
+  ]
+ },
+ {
+  "id": "mall-42",
+  "mk": "all",
+  "tp": "b36",
+  "fmt": "mc",
+  "fx": "Question a benzodiazepine for acute intoxication despite anxiety",
+  "stem": "Thaddeus, 41, arrives intoxicated with a blood alcohol level of 0.24% (normal 0%) and is anxious and restless. Which prescription should the nurse question?",
+  "st": "Intoxication and withdrawal call for opposite decisions.",
+  "src": "Ch 53 S15; Ch 54 S16",
+  "o": [
+   [
+    "Diazepam 10 mg IV now",
+    1,
+    "Benzodiazepines are contraindicated in acute alcohol intoxication because depression is additive."
+   ],
+   [
+    "Side-lying position with suction ready",
+    0,
+    "This protects the airway."
+   ],
+   [
+    "Vital signs and sedation check every 15 minutes",
+    0,
+    "Close monitoring is appropriate."
+   ],
+   [
+    "Quiet room with a staff member present",
+    0,
+    "A calm, observed setting is a safe way to manage restlessness."
+   ]
+  ]
+ },
+ {
+  "id": "mall-43",
+  "mk": "all",
+  "tp": "b37",
+  "fmt": "mx",
+  "fx": "Compare zolpidem with other hypnotics for duration and cautions",
+  "stem": "A nurse is comparing sleep medications for a client who has used zolpidem for 3 months. For each description, select the medication it matches.",
+  "st": "Sort by approved duration, controlled status and the one narcolepsy rule.",
+  "src": "Ch 54 S19-S21",
+  "rowHead": "Description",
+  "cols": [
+   "Zolpidem",
+   "Ramelteon",
+   "Suvorexant"
+  ],
+  "rows": [
+   [
+    "Rebound sleeplessness and withdrawal after stopping extended use",
+    0,
+    "Zolpidem is for short-term use and causes rebound insomnia and withdrawal."
+   ],
+   [
+    "Not a controlled substance and mimics melatonin",
+    1,
+    "Ramelteon is a melatonin agonist without controlled status."
+   ],
+   [
+    "Contraindicated in a client who has narcolepsy",
+    2,
+    "Suvorexant blocks orexin, which is already lacking in narcolepsy."
+   ],
+   [
+    "Can lower testosterone levels",
+    1,
+    "Decreased testosterone is a ramelteon effect."
+   ]
+  ]
+ },
+ {
+  "id": "mall-44",
+  "mk": "all",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "Phenytoin reduces oral contraceptive effectiveness",
+  "stem": "Keisha, 25, takes an oral contraceptive and is starting phenytoin. Which statement shows that she understands the teaching?",
+  "st": "Phenytoin speeds the liver's handling of many drugs.",
+  "src": "Std; Ch 53 S20",
+  "o": [
+   [
+    "\"I can rely on my pill alone since I never miss a dose.\"",
+    0,
+    "Perfect adherence does not overcome enzyme induction."
+   ],
+   [
+    "\"I'll add a backup method because my pill may not work well.\"",
+    1,
+    "Phenytoin induces liver enzymes, lowering hormone levels, and it can cause birth defects."
+   ],
+   [
+    "\"My pill will make my phenytoin level safe, so I can skip blood tests.\"",
+    0,
+    "Phenytoin levels must still be monitored."
+   ],
+   [
+    "\"I'll stop phenytoin on my own if I miss a period.\"",
+    0,
+    "Abrupt withdrawal can cause seizures or status epilepticus."
+   ]
+  ]
+ },
+ {
+  "id": "mall-45",
+  "mk": "all",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "High phenytoin level with nystagmus requires holding the dose",
+  "stem": "Albert, 69, takes phenytoin. He is unsteady, drowsy and has jerking eye movements. His phenytoin level is 28 mcg/mL (10 to 20 mcg/mL). Which action should the nurse take first?",
+  "st": "Match signs to the level before deciding about the next dose.",
+  "src": "Ch 53 S20; Std",
+  "o": [
+   [
+    "Stop phenytoin permanently and remove it from his list",
+    0,
+    "The prescriber adjusts therapy; permanent abrupt stopping risks seizures."
+   ],
+   [
+    "Give the dose and recheck the level next week",
+    0,
+    "Another dose would deepen toxicity."
+   ],
+   [
+    "Hold the next dose and notify the prescriber",
+    1,
+    "The level is high with nystagmus and lethargy, which can progress to coma."
+   ],
+   [
+    "Give the dose with food to slow its absorption",
+    0,
+    "Food does not correct an already toxic level."
+   ]
+  ]
+ },
+ {
+  "id": "mall-46",
+  "mk": "all",
+  "tp": "b39",
+  "fmt": "mc",
+  "fx": "Prioritize valproate client with pancreatitis signs",
+  "stem": "A nurse has laboratory callbacks and symptom reports for four clients on antiepileptic drugs. Which client should be contacted first?",
+  "st": "Look for the boxed-warning organ injuries.",
+  "src": "Ch 53 S22",
+  "o": [
+   [
+    "Farah, on valproate, with severe upper abdominal pain and vomiting",
+    1,
+    "These suggest pancreatitis, a life-threatening boxed warning that requires stopping valproate and urgent evaluation."
+   ],
+   [
+    "Simon, on valproate, with a fine hand tremor",
+    0,
+    "Tremor is a known effect that can be addressed at follow-up."
+   ],
+   [
+    "Greta, on gabapentin, with mild sleepiness",
+    0,
+    "Somnolence is an expected effect."
+   ],
+   [
+    "Louis, on phenytoin, with puffy, overgrown gums",
+    0,
+    "Gingival hyperplasia needs dental care and is not urgent."
+   ]
+  ]
+ },
+ {
+  "id": "mall-47",
+  "mk": "all",
+  "tp": "b39",
+  "fmt": "mc",
+  "fx": "Question valproate for migraine prevention when pregnancy is possible",
+  "stem": "Helena, 29, has frequent migraines and says she and her partner are trying to conceive. Which preventive prescription should the nurse question?",
+  "st": "The same drug can serve headache and seizures and carry the same fetal risk.",
+  "src": "Ch 52 S14; Ch 53 S22",
+  "o": [
+   [
+    "Valproate twice daily",
+    1,
+    "Valproate causes major malformations, particularly neural tube defects."
+   ],
+   [
+    "Regular sleep and meal schedule",
+    0,
+    "Lifestyle measures carry no fetal risk."
+   ],
+   [
+    "A headache diary to track triggers",
+    0,
+    "A diary is safe and useful."
+   ],
+   [
+    "Riboflavin once daily",
+    0,
+    "Riboflavin is a vitamin option for migraine prevention."
+   ]
+  ]
+ },
+ {
+  "id": "mall-48",
+  "mk": "all",
+  "tp": "b40",
+  "fmt": "mc",
+  "fx": "Baclofen can raise blood glucose in diabetes",
+  "stem": "Everett, 57, has multiple sclerosis and type 2 diabetes and is starting baclofen. Which instruction is most important to add?",
+  "st": "Combine the client's second diagnosis with the drug's metabolic effect.",
+  "src": "Ch 53 S27",
+  "o": [
+   [
+    "Double the diabetes medication when starting baclofen",
+    0,
+    "Medication changes require readings and a prescriber."
+   ],
+   [
+    "Check blood glucose more often and report high readings",
+    1,
+    "Baclofen can raise blood sugar, sometimes requiring more glucose-lowering medication."
+   ],
+   [
+    "Stop baclofen on any day the glucose is high",
+    0,
+    "Stopping abruptly can cause withdrawal and seizures."
+   ],
+   [
+    "Expect low glucose readings and carry extra juice",
+    0,
+    "The listed effect is higher glucose, not lower."
+   ]
+  ]
+ },
+ {
+  "id": "mall-49",
+  "mk": "all",
+  "tp": "b40",
+  "fmt": "mc",
+  "fx": "Abrupt baclofen withdrawal causes fever and rebound spasticity",
+  "stem": "Solveig, 36, takes baclofen for spasticity and ran out 2 days ago. She is confused, has a temperature of 39.4 C (102.9 F) and severe muscle stiffness. What should the nurse suspect?",
+  "st": "Timing after the last dose is the clue.",
+  "src": "Std",
+  "o": [
+   [
+    "Usual transient drowsiness",
+    0,
+    "Drowsiness does not explain fever and rigidity."
+   ],
+   [
+    "Baclofen withdrawal",
+    1,
+    "Abrupt stopping can cause high fever, altered mental status, rebound spasticity and seizures."
+   ],
+   [
+    "Baclofen overdose",
+    0,
+    "Overdose causes flaccidity and CNS depression, and she has had no drug for 2 days."
+   ],
+   [
+    "Neuroleptic malignant syndrome",
+    0,
+    "NMS follows antipsychotic use, which she does not take."
+   ]
+  ]
+ },
+ {
+  "id": "mall-50",
+  "mk": "all",
+  "tp": "b41",
+  "fmt": "mc",
+  "fx": "Question full-dose gabapentin with reduced kidney function",
+  "stem": "Ambrose, 78, has postherpetic neuralgia. His eGFR is 22 mL/min (above 60). Which prescription should the nurse question?",
+  "st": "Check how the drug leaves the body.",
+  "src": "Std",
+  "o": [
+   [
+    "Mood screening at follow-up visits",
+    0,
+    "Screening for suicidal ideation is appropriate."
+   ],
+   [
+    "Gabapentin 1,200 mg three times daily",
+    1,
+    "Gabapentin is cleared by the kidneys; this high dose can accumulate and cause severe sedation."
+   ],
+   [
+    "Fall precautions while the dose is adjusted",
+    0,
+    "Dizziness and ataxia make this appropriate."
+   ],
+   [
+    "Pain rating before and after each dose",
+    0,
+    "This is appropriate evaluation."
+   ]
+  ]
+ },
+ {
+  "id": "mall-51",
+  "mk": "all",
+  "tp": "b41",
+  "fmt": "sata",
+  "fx": "Evaluate gabapentin safety teaching",
+  "stem": "A nurse is evaluating teaching with Yolanda, 62, who is starting gabapentin and uses a magnesium-aluminum antacid. Which statements show correct understanding?",
+  "st": "Think tapering, spacing, sedation, mood and stomach.",
+  "src": "Ch 53 S18; Std",
+  "o": [
+   [
+    "\"I'll skip doses on days without pain.\"",
+    0,
+    "Skipping doses disrupts therapy and can cause withdrawal effects."
+   ],
+   [
+    "\"I'll report new thoughts of harming myself.\"",
+    1,
+    "Suicidal ideation is a listed adverse effect."
+   ],
+   [
+    "\"I'll take my antacid at least 2 hours apart from gabapentin.\"",
+    1,
+    "Antacids reduce gabapentin absorption."
+   ],
+   [
+    "\"A glass of wine will help it work at night.\"",
+    0,
+    "Alcohol adds CNS depression."
+   ],
+   [
+    "\"I'll ask for a taper if I want to stop.\"",
+    1,
+    "Gabapentin should not be stopped abruptly."
+   ],
+   [
+    "\"Taking it with food may settle my stomach.\"",
+    1,
+    "Slides advise food to lessen GI upset."
+   ],
+   [
+    "\"I can drive on the first day because it is not an opioid.\"",
+    0,
+    "Dizziness and somnolence make driving unsafe until effects are known."
+   ]
+  ]
+ },
+ {
+  "id": "mall-52",
+  "mk": "all",
+  "tp": "b1",
+  "fmt": "mc",
+  "fx": "Medication overuse headache from frequent acute medication use",
+  "stem": "Renata, 45, reports tension headaches that are now nearly daily. For 4 months she has taken an aspirin-acetaminophen-caffeine product about 20 days a month. Which response by the nurse is best?",
+  "st": "Count the days of acute medication per month.",
+  "src": "Ch 52 S2, S7",
+  "o": [
+   [
+    "\"Using it this often can itself cause headaches; let's plan with your provider.\"",
+    1,
+    "Acute medication on 10 to 15 or more days a month for 3 months can cause medication overuse headache."
+   ],
+   [
+    "\"Add naproxen on the days the combination product does not work.\"",
+    0,
+    "Adding another analgesic worsens overuse and doubles NSAID bleeding risk."
+   ],
+   [
+    "\"Take it earlier each day so the headache never gets started.\"",
+    0,
+    "Daily pre-emptive use increases overuse headache."
+   ],
+   [
+    "\"Switch to a cup of strong coffee with each tablet.\"",
+    0,
+    "The product already contains caffeine; more adds restlessness and tachycardia."
+   ]
+  ]
+ },
+ {
+  "id": "mall-53",
+  "mk": "all",
+  "tp": "b35",
+  "fmt": "mc",
+  "fx": "Lithium level above 1.5 with GI symptoms is the priority",
+  "stem": "A psychiatric nurse has four clients on mood medications. Which client should the nurse see first?",
+  "st": "Check any drug level against its ceiling first.",
+  "src": "Ch 55 S15, S16",
+  "o": [
+   [
+    "Osric: lithium 0.8 mEq/L (below 1.5), fine hand tremor",
+    0,
+    "A fine tremor with a safe level is a common effect."
+   ],
+   [
+    "Leif: mirtazapine, reports a bigger appetite",
+    0,
+    "Increased appetite is an expected effect."
+   ],
+   [
+    "Tamsin: bupropion started last week, restless in the evening",
+    0,
+    "Restlessness is expected early and can be addressed after the toxic client."
+   ],
+   [
+    "Bianca: lithium 1.9 mEq/L (below 1.5), new vomiting and confusion",
+    1,
+    "The level is toxic with symptoms; hold lithium and notify the prescriber immediately."
+   ]
+  ]
  }
 ]
