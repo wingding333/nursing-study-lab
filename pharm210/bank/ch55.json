@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "m55-01",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Take fluoxetine in the morning to limit insomnia",
+  "stem": "A nurse is teaching Talia Brennan, 26, about a new once-daily prescription for fluoxetine. Which instruction should the nurse include?",
+  "st": "Match the dose time to the side effect.",
+  "src": "Ch 55 S12; Std",
+  "o": [
+   [
+    "Take it in the morning, since it can interfere with sleep.",
+    1,
+    "Insomnia is more prominent with fluoxetine, so morning dosing is preferred."
+   ],
+   [
+    "Take it at bedtime, since it is used mainly to cause sleep.",
+    0,
+    "Sedation for sleep describes trazodone, not fluoxetine."
+   ],
+   [
+    "Take it only on days when your mood feels especially low.",
+    0,
+    "An SSRI must be taken daily to work."
+   ],
+   [
+    "Take it with St. John's wort to help it start working sooner.",
+    0,
+    "This combination raises serotonin and risks serotonin syndrome."
+   ]
+  ]
+ },
+ {
+  "id": "m55-02",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Antidepressant improvement takes 2 to 4 weeks",
+  "stem": "A client, Gordon Achebe, 43, started fluoxetine 8 days ago and says, 'I feel no different, so I am going to quit.' He denies thoughts of self-harm. Which response should the nurse make?",
+  "st": "Recall the onset of antidepressant effect.",
+  "src": "Ch 55 S8",
+  "o": [
+   [
+    "Take an extra capsule each day until you notice a difference.",
+    0,
+    "Self-increasing the dose raises adverse effects and serotonin toxicity risk."
+   ],
+   [
+    "Mood often takes 2 to 4 weeks to improve, so keep taking it daily.",
+    1,
+    "Antidepressants need 2 to 4 weeks before symptoms improve."
+   ],
+   [
+    "No change by one week means this drug will not work for you.",
+    0,
+    "One week is too early to judge the response."
+   ],
+   [
+    "Stop now and restart whenever the symptoms become severe.",
+    0,
+    "Intermittent use prevents a therapeutic effect."
+   ]
+  ]
+ },
+ {
+  "id": "m55-03",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "sata",
+  "fx": "Clients needing extra care with fluoxetine",
+  "stem": "A nurse is reviewing a list of clients newly prescribed fluoxetine. Which clients need extra monitoring or provider follow-up? Select all that apply.",
+  "st": "Think boxed warning, glucose, bleeding, and interactions.",
+  "src": "Ch 55 S12",
+  "o": [
+   [
+    "Mr. Duarte, 54, with diabetes treated with insulin",
+    1,
+    "Fluoxetine can cause hypoglycemia in clients with diabetes."
+   ],
+   [
+    "Mrs. Ferris, 68, taking warfarin",
+    1,
+    "SSRIs can cause GI bleeding, and an anticoagulant raises that risk."
+   ],
+   [
+    "Paul, 39, with a healed ankle fracture and no current medicines",
+    0,
+    "No added risk factor is present."
+   ],
+   [
+    "Leila, 45, with seasonal allergies treated with a nasal saline rinse",
+    0,
+    "Neither the condition nor the treatment creates a concern."
+   ],
+   [
+    "Joaquin, 37, who stopped phenelzine 3 days ago",
+    1,
+    "An MAOI is contraindicated with fluoxetine, and 3 days is far too short a washout."
+   ],
+   [
+    "Kaia, 17, with major depression",
+    1,
+    "Children and young adults have a boxed warning for increased suicidal thinking."
+   ]
+  ]
+ },
+ {
+  "id": "m55-04",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Monitor young clients for behavior changes and suicidality early in therapy",
+  "stem": "A nurse is teaching the parents of Rhys Calder, 15, who started fluoxetine this week. Which report should the parents call about immediately?",
+  "st": "Separate common side effects from danger signs.",
+  "src": "Ch 55 S4, S12",
+  "o": [
+   [
+    "Mood that has not yet improved after several days",
+    0,
+    "Improvement takes 2 to 4 weeks."
+   ],
+   [
+    "New agitation, hostility, and impulsive behavior",
+    1,
+    "These behavior changes can signal worsening depression or suicidality, especially early in therapy."
+   ],
+   [
+    "Mild nausea in the hour after the morning dose",
+    0,
+    "GI upset is a common side effect."
+   ],
+   [
+    "Taking longer than usual to fall asleep one night",
+    0,
+    "Occasional insomnia is expected with fluoxetine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-05",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Diabetic client on fluoxetine should check glucose for hypoglycemia",
+  "stem": "A nurse is caring for Winnie Okafor, 62, who has type 2 diabetes, takes glipizide, and started fluoxetine 2 weeks ago. She is shaky, sweaty, and a little confused but afebrile. Which action should the nurse take first?",
+  "st": "Check the most reversible cause first.",
+  "src": "Ch 55 S12",
+  "o": [
+   [
+    "Request a serum lithium level",
+    0,
+    "She does not take lithium."
+   ],
+   [
+    "Give the next fluoxetine dose early",
+    0,
+    "This does not treat the symptoms and may add to the cause."
+   ],
+   [
+    "Check her capillary blood glucose",
+    1,
+    "Fluoxetine can cause hypoglycemia in diabetes, and her findings fit low glucose."
+   ],
+   [
+    "Encourage her to lie down and sleep",
+    0,
+    "Sleeping could allow untreated hypoglycemia to progress."
+   ]
+  ]
+ },
+ {
+  "id": "m55-06",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "bow",
+  "fx": "Recognize and manage serotonin syndrome with fluoxetine",
+  "stem": "A nurse is assessing Declan Moss, 33, who takes fluoxetine and added linezolid yesterday. He is agitated and delirious. Temperature 39.6 C (103.3 F), blood pressure 172/104, heart rate 124/min, muscle jerking noted. Complete the bow-tie: the condition, 2 actions to take, and 2 parameters to monitor.",
+  "st": "New serotonergic drug plus fever and agitation.",
+  "src": "Ch 55 S12; Std",
+  "c": [
+   [
+    "Antidepressant discontinuation syndrome",
+    0,
+    "He is still taking fluoxetine and discontinuation does not cause this high fever."
+   ],
+   [
+    "Lithium toxicity",
+    0,
+    "He does not take lithium."
+   ],
+   [
+    "Serotonin syndrome",
+    1,
+    "Linezolid has MAO inhibiting activity; with fluoxetine it explains the fever, hypertension, agitation, delirium, and jerking."
+   ],
+   [
+    "Hypoglycemia",
+    0,
+    "Hypoglycemia does not explain a temperature of 39.6 C (103.3 F) with hypertension."
+   ]
+  ],
+  "a": [
+   [
+    "Apply warming blankets",
+    0,
+    "He is already hyperthermic."
+   ],
+   [
+    "Give sumatriptan for discomfort",
+    0,
+    "Sumatriptan is serotonergic and worsens the syndrome."
+   ],
+   [
+    "Stop the serotonergic drugs and notify the provider",
+    1,
+    "Removing the cause is essential."
+   ],
+   [
+    "Give the next fluoxetine dose to prevent withdrawal",
+    0,
+    "This adds more serotonergic drug."
+   ],
+   [
+    "Begin cooling measures and seizure precautions",
+    1,
+    "Hyperthermia and seizures are the dangers."
+   ]
+  ],
+  "m": [
+   [
+    "Blood pressure and heart rate",
+    1,
+    "These track autonomic instability."
+   ],
+   [
+    "Serum TSH",
+    0,
+    "Thyroid testing is routine with lithium."
+   ],
+   [
+    "Intraocular pressure",
+    0,
+    "Not affected by this syndrome."
+   ],
+   [
+    "Daily weight",
+    0,
+    "Not useful in this acute reaction."
+   ],
+   [
+    "Temperature",
+    1,
+    "Rising temperature signals progression."
+   ]
+  ]
+ },
+ {
+  "id": "m55-07",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "mc",
+  "fx": "Venlafaxine blocks reuptake of serotonin and norepinephrine",
+  "stem": "A client, Simone Achterberg, 41, asks how venlafaxine works. Which explanation should the nurse give?",
+  "st": "The class name states the mechanism.",
+  "src": "Ch 55 S13",
+  "o": [
+   [
+    "It permanently disables the enzyme monoamine oxidase.",
+    0,
+    "This describes the MAOI phenelzine."
+   ],
+   [
+    "It blocks reuptake of both serotonin and norepinephrine.",
+    1,
+    "As an SNRI, venlafaxine raises both neurotransmitters by preventing reuptake."
+   ],
+   [
+    "It strengthens the inhibitory action of GABA in the brain.",
+    0,
+    "This describes benzodiazepines."
+   ],
+   [
+    "It blocks reuptake of serotonin and no other transmitter.",
+    0,
+    "This describes an SSRI such as fluoxetine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-08",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "mc",
+  "fx": "Norepinephrine effect of venlafaxine requires blood pressure monitoring",
+  "stem": "A nurse is monitoring Hector Villanueva, 57, 4 weeks after venlafaxine was started. Which finding is most likely related to the drug's norepinephrine action and needs follow-up?",
+  "st": "Norepinephrine raises sympathetic tone.",
+  "src": "Ch 55 S13",
+  "o": [
+   [
+    "Weight gain of 0.2 kg (0.4 lb)",
+    0,
+    "This is insignificant; the drug more often causes anorexia and weight loss."
+   ],
+   [
+    "Temperature of 36.8 C (98.2 F)",
+    0,
+    "This is a normal temperature."
+   ],
+   [
+    "Blood pressure rise from 124/78 to 162/98",
+    1,
+    "Increased norepinephrine can cause hypertension, which needs provider follow-up."
+   ],
+   [
+    "Heart rate change from 78 to 74/min",
+    0,
+    "This is a minor change within 60 to 100/min."
+   ]
+  ]
+ },
+ {
+  "id": "m55-09",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "cloze",
+  "fx": "Fourteen-day MAOI washout before venlafaxine prevents serotonin syndrome",
+  "stem": "Aaliyah Brooks, 29, is switching from phenelzine to venlafaxine. Complete the nurse's teaching.",
+  "st": "Both drugs raise serotonin; allow the enzyme to recover.",
+  "src": "Ch 55 S13",
+  "s": "Venlafaxine should start at least {0} after the last phenelzine dose to prevent {1}.",
+  "b": [
+   [
+    [
+     "14 days",
+     1,
+     "MAO binding is irreversible, so a 14-day interval is required."
+    ],
+    [
+     "24 hours",
+     0,
+     "MAO is still inhibited after one day."
+    ],
+    [
+     "3 days",
+     0,
+     "Three days does not restore enough enzyme."
+    ]
+   ],
+   [
+    [
+     "cholinergic rebound",
+     0,
+     "This follows abrupt withdrawal of a TCA."
+    ],
+    [
+     "serotonin syndrome",
+     1,
+     "Combined serotonergic effects can be fatal."
+    ],
+    [
+     "agranulocytosis",
+     0,
+     "This has been seen with mirtazapine."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m55-10",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "mx",
+  "fx": "Match antidepressant to its mechanism of action",
+  "stem": "A nurse is preparing a teaching chart. For each drug, select its main mechanism of action.",
+  "st": "Class determines mechanism.",
+  "src": "Ch 55 S11-S14",
+  "rowHead": "Drug",
+  "cols": [
+   "Blocks serotonin reuptake selectively",
+   "Blocks serotonin and norepinephrine reuptake",
+   "Inhibits monoamine oxidase"
+  ],
+  "rows": [
+   [
+    "Venlafaxine",
+    1,
+    "Venlafaxine is an SNRI."
+   ],
+   [
+    "Fluoxetine",
+    0,
+    "Fluoxetine is an SSRI."
+   ],
+   [
+    "Phenelzine",
+    2,
+    "Phenelzine binds irreversibly to MAO."
+   ],
+   [
+    "Imipramine",
+    1,
+    "This TCA blocks norepinephrine and serotonin reuptake, though it is an older, more toxic drug than venlafaxine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-11",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "sata",
+  "fx": "Expected adverse effects from venlafaxine serotonin and norepinephrine activity",
+  "stem": "A nurse is teaching Priscilla Vance, 38, about adverse effects of venlafaxine. Which effects should the nurse include? Select all that apply.",
+  "st": "Think stimulating, sympathetic effects.",
+  "src": "Ch 55 S13",
+  "o": [
+   [
+    "Decreased appetite",
+    1,
+    "Anorexia and weight loss can occur."
+   ],
+   [
+    "Sweating",
+    1,
+    "Sweating is a listed adverse effect."
+   ],
+   [
+    "Sexual dysfunction",
+    1,
+    "This is a listed adverse effect."
+   ],
+   [
+    "Trouble sleeping",
+    1,
+    "Insomnia is a listed adverse effect."
+   ],
+   [
+    "Increased salivation while taking each dose",
+    0,
+    "Hypersalivation is a rebound effect after abruptly stopping a TCA."
+   ],
+   [
+    "Metallic taste with coarse tremor",
+    0,
+    "These findings are associated with lithium."
+   ],
+   [
+    "Gum overgrowth",
+    0,
+    "This is associated with phenytoin."
+   ],
+   [
+    "Faster heart rate",
+    1,
+    "Tachycardia reflects increased norepinephrine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-12",
+  "mk": "55",
+  "tp": "b34",
+  "fmt": "sata",
+  "fx": "Tyramine-rich foods to avoid with phenelzine",
+  "stem": "A nurse is teaching Benedikt Rausch, 51, who is starting phenelzine. Which foods should the client avoid? Select all that apply.",
+  "st": "Aged, cured, and fermented foods hold tyramine.",
+  "src": "Ch 55 S14; Std",
+  "o": [
+   [
+    "Freshly cooked chicken breast",
+    0,
+    "Fresh meat is low in tyramine."
+   ],
+   [
+    "White rice",
+    0,
+    "Rice contains negligible tyramine."
+   ],
+   [
+    "Aged cheddar cheese",
+    1,
+    "Aging produces high tyramine."
+   ],
+   [
+    "Sauerkraut",
+    1,
+    "Fermented vegetables are high in tyramine."
+   ],
+   [
+    "Salami",
+    1,
+    "Cured meats are high in tyramine."
+   ],
+   [
+    "Soy sauce",
+    1,
+    "Fermented soy products are high in tyramine."
+   ],
+   [
+    "Draft beer",
+    1,
+    "Tap beer contains significant tyramine."
+   ],
+   [
+    "Fresh cottage cheese",
+    0,
+    "Fresh, unaged cheese is low in tyramine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-13",
+  "mk": "55",
+  "tp": "b34",
+  "fmt": "mc",
+  "fx": "Select a low-tyramine meal for a client on phenelzine",
+  "stem": "A client who takes phenelzine, Mireille Fontaine, 46, is choosing lunch from a hospital menu. Which selection is safest?",
+  "st": "Choose the meal with only fresh foods.",
+  "src": "Ch 55 S14; Std",
+  "o": [
+   [
+    "Fresh grilled fish, steamed rice, and an apple",
+    1,
+    "All items are fresh and low in tyramine."
+   ],
+   [
+    "Blue cheese salad with miso soup and crackers",
+    0,
+    "Blue cheese and miso are high in tyramine."
+   ],
+   [
+    "Smoked sausage with sauerkraut and mashed potato",
+    0,
+    "Smoked meat and sauerkraut are high in tyramine."
+   ],
+   [
+    "Pepperoni pizza with extra parmesan and a cola",
+    0,
+    "Pepperoni and parmesan are high in tyramine."
+   ]
+  ]
+ },
+ {
+  "id": "m55-14",
+  "mk": "55",
+  "tp": "b34",
+  "fmt": "mc",
+  "fx": "Severe headache after tyramine suggests hypertensive crisis",
+  "stem": "One hour after eating aged cheese at a reception, Anton Petrov, 58, who takes phenelzine, reports a sudden pounding headache at the back of his head, neck stiffness, and sweating. Which action should the nurse take first?",
+  "st": "Tyramine plus headache: check the pressure.",
+  "src": "Ch 55 S14; Std",
+  "o": [
+   [
+    "Measure his blood pressure",
+    1,
+    "These findings suggest hypertensive crisis, which blood pressure confirms and guides urgent treatment."
+   ],
+   [
+    "Check him for orthostatic hypotension",
+    0,
+    "Orthostatic hypotension is a side effect, but these signs point to high pressure."
+   ],
+   [
+    "Give an over-the-counter decongestant",
+    0,
+    "Decongestants can raise blood pressure dangerously with an MAOI."
+   ],
+   [
+    "Have him rest and reassess in 2 hours",
+    0,
+    "Delay risks stroke."
+   ]
+  ]
+ },
+ {
+  "id": "m55-15",
+  "mk": "55",
+  "tp": "b34",
+  "fmt": "mc",
+  "fx": "Continue tyramine restrictions about 2 weeks after stopping phenelzine",
+  "stem": "A nurse is teaching Lucinda Marsh, 40, whose provider is discontinuing phenelzine. Which statement by the client indicates understanding of her diet?",
+  "st": "Irreversible binding means the effect outlasts the drug.",
+  "src": "Ch 55 S14; Std",
+  "o": [
+   [
+    "I will keep avoiding aged foods for about 2 more weeks.",
+    1,
+    "MAO is irreversibly inhibited, so new enzyme must form before tyramine is safe."
+   ],
+   [
+    "I can drink tap beer again once my mood has improved.",
+    0,
+    "Mood has no relation to enzyme recovery."
+   ],
+   [
+    "I can have aged cheese the evening after my last tablet.",
+    0,
+    "Enzyme activity has not recovered by then."
+   ],
+   [
+    "I only need to avoid aged foods on days I feel dizzy.",
+    0,
+    "Risk does not depend on symptoms."
+   ]
+  ]
+ },
+ {
+  "id": "m55-16",
+  "mk": "55",
+  "tp": "b34",
+  "fmt": "cloze",
+  "fx": "MAO inhibition lets tyramine cause hypertensive crisis",
+  "stem": "A nurse is explaining the phenelzine diet to Femi Adeyemi, 35. Complete the statement.",
+  "st": "Cause, then consequence.",
+  "src": "Ch 55 S14",
+  "s": "Because phenelzine blocks monoamine oxidase, eating foods high in {0} can cause {1}.",
+  "b": [
+   [
+    [
+     "potassium",
+     0,
+     "Potassium is not the trigger."
+    ],
+    [
+     "vitamin K",
+     0,
+     "Vitamin K intake matters with warfarin."
+    ],
+    [
+     "tyramine",
+     1,
+     "Tyramine in aged and fermented foods precipitates the reaction."
+    ]
+   ],
+   [
+    [
+     "severe hypoglycemia",
+     0,
+     "This is a concern with SSRIs in diabetes."
+    ],
+    [
+     "a hypertensive crisis",
+     1,
+     "Excess pressor activity causes a dangerous rise in blood pressure."
+    ],
+    [
+     "agranulocytosis",
+     0,
+     "This has been seen with mirtazapine."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m55-17",
+  "mk": "55",
+  "tp": "b35",
+  "fmt": "mc",
+  "fx": "Question bupropion in a client with a seizure disorder",
+  "stem": "A nurse is reviewing a new prescription for bupropion. Which client history requires the nurse to question the prescription?",
+  "st": "Recall bupropion's most serious adverse effect.",
+  "src": "Ch 55 S15; Std",
+  "o": [
+   [
+    "Depression that worsens each winter",
+    0,
+    "Seasonal affective disorder is an approved use."
+   ],
+   [
+    "Cigarette smoking for 20 years",
+    0,
+    "Smoking cessation is an approved use."
+   ],
+   [
+    "Partial response to an SSRI",
+    0,
+    "Bupropion can be added to SSRI therapy."
+   ],
+   [
+    "Epilepsy with a seizure last month",
+    1,
+    "Bupropion lowers the seizure threshold and is contraindicated with a seizure disorder."
+   ]
+  ]
+ },
+ {
+  "id": "m55-18",
+  "mk": "55",
+  "tp": "b35",
+  "fmt": "mc",
+  "fx": "Report mood and behavior changes with bupropion for smoking cessation",
+  "stem": "Calvin Rhodes, 48, is taking bupropion to stop smoking. Which statement by his wife requires immediate follow-up?",
+  "st": "Neuropsychiatric change outranks withdrawal nuisances.",
+  "src": "Ch 55 S15; Std",
+  "o": [
+   [
+    "He has been chewing gum more often since he quit smoking.",
+    0,
+    "A harmless substitute behavior."
+   ],
+   [
+    "He took a while to fall asleep on two nights this week.",
+    0,
+    "Insomnia can occur from CNS stimulation and is not urgent."
+   ],
+   [
+    "He has become hostile and says life is not worth living.",
+    1,
+    "Hostility and suicidal statements are serious neuropsychiatric reactions requiring immediate action."
+   ],
+   [
+    "He mentioned that his mouth has felt dry in the mornings.",
+    0,
+    "Dry mouth is a minor effect."
+   ]
+  ]
+ },
+ {
+  "id": "m55-19",
+  "mk": "55",
+  "tp": "b35",
+  "fmt": "sata",
+  "fx": "CNS stimulant adverse effects of bupropion",
+  "stem": "A nurse is monitoring Odette Laurent, 36, during the first week of bupropion therapy. Which findings are consistent with adverse effects of this drug? Select all that apply.",
+  "st": "Bupropion is activating.",
+  "src": "Ch 55 S15",
+  "o": [
+   [
+    "Increased anxiety",
+    1,
+    "Anxiety is a listed effect."
+   ],
+   [
+    "Hypertensive reaction triggered by aged cheese",
+    0,
+    "This is the phenelzine interaction."
+   ],
+   [
+    "Marked daytime sedation with increased appetite",
+    0,
+    "This pattern fits mirtazapine."
+   ],
+   [
+    "Agitation",
+    1,
+    "Agitation is common early on."
+   ],
+   [
+    "Restlessness",
+    1,
+    "Restlessness is a listed effect."
+   ],
+   [
+    "A new seizure",
+    1,
+    "Seizures are the most serious adverse effect."
+   ],
+   [
+    "Metallic taste with polyuria",
+    0,
+    "This fits lithium."
+   ]
+  ]
+ },
+ {
+  "id": "m55-20",
+  "mk": "55",
+  "tp": "b35",
+  "fmt": "mc",
+  "fx": "Duplicate bupropion products raise seizure risk",
+  "stem": "A nurse finds that Mateo Ruiz, 53, takes bupropion SR for depression and was just given a second bupropion prescription under a different brand name for smoking cessation. Which action should the nurse take?",
+  "st": "Two brands, one drug: dose-related risk.",
+  "src": "Std",
+  "o": [
+   [
+    "Give both, since the two brands are used for different purposes",
+    0,
+    "The purpose differs but the drug is the same."
+   ],
+   [
+    "Give both, spacing them so they are taken one hour apart",
+    0,
+    "Spacing by an hour does not lower the total daily dose."
+   ],
+   [
+    "Hold the new one and contact the prescriber about duplication",
+    1,
+    "Taking two bupropion products raises the total dose and the dose-related risk of seizures."
+   ],
+   [
+    "Stop all bupropion permanently and document an allergy",
+    0,
+    "There is no allergy, and stopping is not the nurse's decision."
+   ]
+  ]
+ },
+ {
+  "id": "m55-21",
+  "mk": "55",
+  "tp": "b33",
+  "fmt": "mc",
+  "fx": "Imipramine overdose is highly toxic with cardiac failure risk",
+  "stem": "A nurse is caring for Sabine Okoro, 24, who took a large amount of imipramine 1 hour ago. She is currently drowsy and talking. Which action is the priority?",
+  "st": "TCA toxicity evolves over hours and attacks the heart.",
+  "src": "Ch 55 S11",
+  "o": [
+   [
+    "Restrict tyramine foods on her meal tray",
+    0,
+    "This applies to MAOIs and is not a priority."
+   ],
+   [
+    "Discharge her if she stays awake for 30 minutes",
+    0,
+    "Serious toxicity may not yet have appeared."
+   ],
+   [
+    "Give an SSRI to offset the drug",
+    0,
+    "Another antidepressant would add risk."
+   ],
+   [
+    "Place her on continuous cardiac monitoring",
+    1,
+    "TCA overdose causes dysrhythmias and cardiac failure, with symptoms emerging 1 to 4 hours after ingestion."
+   ]
+  ]
+ },
+ {
+  "id": "m55-22",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "mc",
+  "fx": "Lithium level of 1.5 mEq/L or higher requires holding and notifying",
+  "stem": "A nurse is preparing the evening lithium dose for Everett Lang, 45, who has bipolar disorder. His serum level is 1.9 mEq/L (keep below 1.5), and he has diarrhea and muscle weakness. Which action should the nurse take?",
+  "st": "Compare the level with the ceiling first.",
+  "src": "Ch 55 S16",
+  "o": [
+   [
+    "Give the dose with food to ease the diarrhea",
+    0,
+    "Food does not address toxicity."
+   ],
+   [
+    "Hold the dose and notify the provider",
+    1,
+    "A level of 1.9 mEq/L exceeds the limit and his findings suggest toxicity."
+   ],
+   [
+    "Give half the dose and restrict his fluids",
+    0,
+    "The nurse cannot change the dose, and restricting fluids raises lithium levels."
+   ],
+   [
+    "Give the dose and recheck the level in 3 months",
+    0,
+    "Three-month checks apply only to stable clients."
+   ]
+  ]
+ },
+ {
+  "id": "m55-23",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "sata",
+  "fx": "Expected lithium effects and required monitoring teaching",
+  "stem": "A nurse is teaching Nadia Haroun, 31, who is starting lithium carbonate to prevent manic episodes. Which information should the nurse include? Select all that apply.",
+  "st": "Narrow therapeutic range drives the teaching.",
+  "src": "Ch 55 S16",
+  "o": [
+   [
+    "Blood levels may be drawn several times a week at first",
+    1,
+    "Frequent levels are needed early in therapy."
+   ],
+   [
+    "A dose that suits one person is safe for everyone",
+    0,
+    "A therapeutic dose for one client may be toxic in another."
+   ],
+   [
+    "A metallic taste or mild hand tremor can occur",
+    1,
+    "These are common adverse reactions."
+   ],
+   [
+    "The toxic dose is many times higher than the treatment dose",
+    0,
+    "Therapeutic doses are only slightly lower than toxic doses."
+   ],
+   [
+    "Thyroid function will be checked periodically",
+    1,
+    "Lithium can affect the thyroid."
+   ],
+   [
+    "Once you feel well, blood levels are no longer needed",
+    0,
+    "Stable clients still need levels about every 3 months."
+   ],
+   [
+    "Thirst and frequent urination can occur",
+    1,
+    "Polydipsia and polyuria are common."
+   ]
+  ]
+ },
+ {
+  "id": "m55-24",
+  "mk": "55",
+  "tp": "b35",
+  "fmt": "mx",
+  "fx": "Mirtazapine expected effects versus findings to report",
+  "stem": "A nurse is following Roland Fisk, 66, who takes mirtazapine. For each finding, indicate whether it is an expected effect or requires immediate follow-up.",
+  "st": "Separate expected effects from a blood dyscrasia.",
+  "src": "Ch 55 S15",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected effect",
+   "Requires immediate follow-up"
+  ],
+  "rows": [
+   [
+    "Temperature 38.7 C (101.7 F) with a sore throat",
+    1,
+    "This may signal severe neutropenia or agranulocytosis."
+   ],
+   [
+    "Increased appetite",
+    0,
+    "A common effect."
+   ],
+   [
+    "Drowsiness after the bedtime dose",
+    0,
+    "Sedation is expected."
+   ],
+   [
+    "Absolute neutrophil count 600/mm3 (expected 2,500 to 8,000)",
+    1,
+    "This is severe neutropenia with a high infection risk."
+   ],
+   [
+    "Dry mouth",
+    0,
+    "A common effect."
+   ]
+  ]
+ },
+ {
+  "id": "m55-25",
+  "mk": "55",
+  "tp": "b32",
+  "fmt": "sata",
+  "fx": "Symptoms of antidepressant discontinuation syndrome",
+  "stem": "Imani Clarke, 34, abruptly stopped her antidepressant after a year of therapy. Which findings are consistent with antidepressant discontinuation syndrome? Select all that apply.",
+  "st": "Think flu-like, sensory, and sleep changes.",
+  "src": "Ch 55 S8, S19",
+  "o": [
+   [
+    "Hypersensitivity to tyramine as the main symptom",
+    0,
+    "Tyramine reactions come from MAO inhibition, not discontinuation."
+   ],
+   [
+    "Yellowing of the skin and eyes",
+    0,
+    "Jaundice suggests liver injury."
+   ],
+   [
+    "Anxiety with hyperarousal",
+    1,
+    "Hyperarousal can occur."
+   ],
+   [
+    "Trouble sleeping",
+    1,
+    "Sleep problems are typical."
+   ],
+   [
+    "Gum overgrowth",
+    0,
+    "This is associated with phenytoin."
+   ],
+   [
+    "Dizziness and imbalance",
+    1,
+    "These are typical discontinuation symptoms."
+   ],
+   [
+    "Headache",
+    1,
+    "Headache is typical."
+   ],
+   [
+    "Nausea",
+    1,
+    "GI upset is typical."
+   ]
+  ]
+ }
+]
