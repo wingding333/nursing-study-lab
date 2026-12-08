@@ -1,0 +1,956 @@
+[
+ {
+  "id": "m57-01",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Obtain ECG and blood pressure before starting dextroamphetamine",
+  "stem": "A nurse is preparing Tobias, 9, to start dextroamphetamine for ADHD. Which assessment should the nurse make sure is completed before the first dose?",
+  "st": "The drug's most dangerous effects are cardiovascular.",
+  "src": "Ch 57 S8",
+  "o": [
+   [
+    "A hearing screening and a visual field test",
+    0,
+    "These are not required baselines for stimulant safety."
+   ],
+   [
+    "An ECG and a blood pressure reading",
+    1,
+    "Dextroamphetamine can cause tachycardia, dysrhythmias, and hypertension, so a cardiac baseline is needed."
+   ],
+   [
+    "A chest x-ray and pulmonary function test",
+    0,
+    "The drug does not mainly injure the lungs."
+   ],
+   [
+    "A serum drug level and a urine specific gravity",
+    0,
+    "No pretreatment drug level exists for Tobias, and urine concentration is not the key risk."
+   ]
+  ]
+ },
+ {
+  "id": "m57-02",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Cardiac dysrhythmia is an adverse effect of dextroamphetamine",
+  "stem": "A nurse is monitoring Aaliyah, 24, who takes dextroamphetamine for narcolepsy. Which finding requires immediate follow-up?",
+  "st": "Separate expected stimulant effects from cardiac red flags.",
+  "src": "Ch 57 S8-S9",
+  "o": [
+   [
+    "A smaller appetite at lunch than before therapy",
+    0,
+    "Appetite suppression is expected; weight should be tracked."
+   ],
+   [
+    "An irregular pulse of 132/min while sitting at rest",
+    1,
+    "Tachycardia and dysrhythmias are serious adverse effects that can lead to sudden cardiac death."
+   ],
+   [
+    "Feeling more alert and talkative during morning classes",
+    0,
+    "Increased alertness is a therapeutic effect in narcolepsy."
+   ],
+   [
+    "Trouble falling asleep after a late afternoon dose",
+    0,
+    "This calls for earlier dose timing, not emergency follow-up."
+   ]
+  ]
+ },
+ {
+  "id": "m57-03",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Take stimulant doses early in the day to avoid insomnia",
+  "stem": "A nurse is teaching the parents of Ravi, 11, who takes immediate-release dextroamphetamine twice daily. Which statement by a parent needs further teaching?",
+  "st": "Look for the timing that would keep a child awake.",
+  "src": "Std",
+  "o": [
+   [
+    "We will check his weight and height as the provider directs.",
+    0,
+    "Growth monitoring is appropriate because appetite is suppressed."
+   ],
+   [
+    "We will give the second dose right before he goes to bed.",
+    1,
+    "A stimulant at bedtime causes insomnia; the last dose should be given early enough to protect sleep."
+   ],
+   [
+    "We will give the first dose in the morning on school days.",
+    0,
+    "Morning dosing is appropriate."
+   ],
+   [
+    "We will report a racing heart, chest pain, or fainting.",
+    0,
+    "These cardiac warning signs must be reported."
+   ]
+  ]
+ },
+ {
+  "id": "m57-04",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "sata",
+  "fx": "Dextroamphetamine contraindications from client history",
+  "stem": "A nurse is reviewing the history of Carmen, 29, who has a new prescription for dextroamphetamine. Which findings should the nurse report as contraindications? Select all that apply.",
+  "st": "Screen for heart, blood pressure, agitation, pregnancy, and drug use history.",
+  "src": "Ch 57 S8",
+  "o": [
+   [
+    "Daytime sleep attacks",
+    0,
+    "This is a symptom of narcolepsy, which the drug treats."
+   ],
+   [
+    "Severe agitation and anxiety",
+    1,
+    "The stimulant can worsen both."
+   ],
+   [
+    "Uncontrolled hypertension",
+    1,
+    "The drug raises blood pressure further."
+   ],
+   [
+    "Seasonal allergic rhinitis",
+    0,
+    "This does not contraindicate the drug."
+   ],
+   [
+    "A positive pregnancy test",
+    1,
+    "Pregnancy is listed as a contraindication."
+   ],
+   [
+    "Angina with exertion",
+    1,
+    "Cardiovascular disorders contraindicate amphetamines."
+   ],
+   [
+    "Past misuse of illicit drugs",
+    1,
+    "A history of illicit drug use raises the risk of misuse."
+   ]
+  ]
+ },
+ {
+  "id": "m57-05",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Anorexia from dextroamphetamine: give with or after breakfast, track growth",
+  "stem": "A nurse is evaluating Mei, 8, who has taken dextroamphetamine for 4 months. Her parent says she skips most of her lunch and has lost 1.8 kg (4 lb). Which suggestion should the nurse make?",
+  "st": "Work around the appetite suppression without stopping or doubling the drug.",
+  "src": "Std",
+  "o": [
+   [
+    "Serve a nutritious breakfast around the morning dose and offer healthy snacks later",
+    1,
+    "Eating before the effect peaks and adding nutrient-dense snacks offsets appetite loss while her weight is monitored."
+   ],
+   [
+    "Skip the medication on school days until she regains the weight she has lost",
+    0,
+    "School days are when symptom control is needed; changes require the provider."
+   ],
+   [
+    "Move the morning dose to the evening so that she can eat a full school lunch",
+    0,
+    "An evening stimulant would cause insomnia and would not treat school symptoms."
+   ],
+   [
+    "Allow her to graze on low-calorie foods so that she does not feel pressured",
+    0,
+    "Low-calorie foods will not correct her weight loss."
+   ]
+  ]
+ },
+ {
+  "id": "m57-06",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "cloze",
+  "fx": "Amphetamine schedule and boxed warning",
+  "stem": "A nurse is teaching Jerome, 22, who is starting dextroamphetamine.",
+  "st": "Recall the controlled schedule and the reason for the boxed warning.",
+  "src": "Ch 57 S8",
+  "s": "Dextroamphetamine is a {0} controlled substance, and its boxed warning states that misuse can lead to {1}.",
+  "b": [
+   [
+    [
+     "Schedule IV",
+     0,
+     "Benzodiazepines are examples of Schedule IV drugs."
+    ],
+    [
+     "Schedule I",
+     0,
+     "Schedule I drugs have no accepted medical use."
+    ],
+    [
+     "Schedule II",
+     1,
+     "Amphetamines are Schedule II drugs with high potential for misuse and dependence."
+    ]
+   ],
+   [
+    [
+     "fatal agranulocytosis",
+     0,
+     "That boxed risk belongs to clozapine."
+    ],
+    [
+     "sudden death from cardiovascular events",
+     1,
+     "This is the stated consequence of amphetamine misuse."
+    ],
+    [
+     "suicidal thinking from norepinephrine reuptake blockade",
+     0,
+     "A suicidality boxed warning applies to atomoxetine."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m57-07",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mx",
+  "fx": "Expected effects versus reportable effects of dextroamphetamine",
+  "stem": "A nurse is following up with Leah, 17, who takes dextroamphetamine. For each finding, specify whether it is an expected effect to monitor or a finding to report immediately.",
+  "st": "Cardiac and severe psychiatric changes are never routine.",
+  "src": "Ch 57 S8, Std",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected; monitor",
+   "Report immediately"
+  ],
+  "rows": [
+   [
+    "Blood pressure of 172/108 mm Hg",
+    1,
+    "Marked hypertension is a serious adverse effect."
+   ],
+   [
+    "Increased alertness in class",
+    0,
+    "This is the intended effect."
+   ],
+   [
+    "Chest pain while walking",
+    1,
+    "This may indicate a serious cardiovascular effect."
+   ],
+   [
+    "Fainting with a pounding heartbeat",
+    1,
+    "This suggests a dysrhythmia."
+   ],
+   [
+    "Mildly decreased appetite",
+    0,
+    "Appetite suppression is a known effect that is tracked through weight."
+   ]
+  ]
+ },
+ {
+  "id": "m57-08",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Methylphenidate: monitor height and weight for growth",
+  "stem": "A nurse is planning follow-up care for Nico, 7, who is starting methylphenidate for ADHD. Which monitoring should the nurse include at regular visits?",
+  "st": "Appetite loss in a growing child directs the monitoring.",
+  "src": "Ch 57 S10, Std",
+  "o": [
+   [
+    "Height and weight plotted on a growth chart",
+    1,
+    "Methylphenidate suppresses appetite and can cause weight loss, so growth must be tracked."
+   ],
+   [
+    "Peak expiratory flow measured at each visit",
+    0,
+    "The drug does not mainly affect airflow."
+   ],
+   [
+    "Daily urine output compared with fluid intake",
+    0,
+    "Kidney function is not the main concern."
+   ],
+   [
+    "Serum drug level drawn before the morning dose",
+    0,
+    "Routine drug levels are not used for methylphenidate."
+   ]
+  ]
+ },
+ {
+  "id": "m57-09",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Priapism with methylphenidate is an emergency",
+  "stem": "A nurse takes a call from the parent of Isaiah, 13, who takes methylphenidate. Isaiah has had a painful erection for more than 4 hours. Which instruction should the nurse give?",
+  "st": "A painful prolonged erection threatens tissue; time matters.",
+  "src": "Ch 57 S10, Std",
+  "o": [
+   [
+    "Encourage fluids and have him take a warm bath",
+    0,
+    "Home measures delay necessary treatment."
+   ],
+   [
+    "Take him to the emergency department now",
+    1,
+    "Priapism is a possible methylphenidate effect and needs urgent treatment to prevent permanent damage."
+   ],
+   [
+    "Apply ice and call the clinic again tomorrow",
+    0,
+    "Delay can cause ischemic injury."
+   ],
+   [
+    "Skip the next dose and watch him overnight",
+    0,
+    "Skipping a dose does not relieve an erection that is already prolonged."
+   ]
+  ]
+ },
+ {
+  "id": "m57-10",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "sata",
+  "fx": "Methylphenidate monitoring: vital signs, sleep, blood counts, skin",
+  "stem": "A nurse is creating a monitoring plan for Grace, 34, who takes extended-release methylphenidate for ADHD. Which items should the nurse include? Select all that apply.",
+  "st": "Tie each item to a listed adverse effect.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Serum lithium level",
+    0,
+    "Lithium levels apply to lithium therapy."
+   ],
+   [
+    "Body weight",
+    1,
+    "Weight loss can occur."
+   ],
+   [
+    "INR before each dose",
+    0,
+    "Methylphenidate is not an anticoagulant."
+   ],
+   [
+    "Complete blood count",
+    1,
+    "Leukopenia and anemia are listed adverse effects."
+   ],
+   [
+    "Sleep pattern",
+    1,
+    "Insomnia is a common stimulant effect."
+   ],
+   [
+    "Heart rate and blood pressure",
+    1,
+    "The drug can cause tachycardia, dysrhythmias, and hypertension."
+   ],
+   [
+    "Skin and hair changes",
+    1,
+    "Exfoliative dermatitis and alopecia can occur."
+   ]
+  ]
+ },
+ {
+  "id": "m57-11",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Hyperthyroidism history contraindicates methylphenidate",
+  "stem": "A nurse is reviewing the chart of Hector, 40, before he starts methylphenidate. Which condition should the nurse report to the provider as a contraindication?",
+  "st": "Look for a condition that already speeds the heart and nervous system.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Narcolepsy",
+    0,
+    "Narcolepsy is an indication for methylphenidate."
+   ],
+   [
+    "Hypothyroidism",
+    0,
+    "The listed thyroid contraindication is overactivity, not underactivity."
+   ],
+   [
+    "Hyperthyroidism",
+    1,
+    "Hyperthyroidism is listed as a contraindication; added stimulation can worsen tachycardia and dysrhythmias."
+   ],
+   [
+    "Osteoarthritis",
+    0,
+    "Joint disease does not affect stimulant safety."
+   ]
+  ]
+ },
+ {
+  "id": "m57-12",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Therapeutic monitoring: teacher and parent reports of behavior",
+  "stem": "A nurse is evaluating whether methylphenidate is effective for Zoe, 10. Which information is most useful?",
+  "st": "Effectiveness means function across more than one setting.",
+  "src": "Ch 57 S3-S4, S7",
+  "o": [
+   [
+    "Zoe's statement that the tablet is easy to swallow and has no bad taste",
+    0,
+    "This affects adherence but does not measure effect."
+   ],
+   [
+    "A heart rate that is higher than it was before the medication was started",
+    0,
+    "A rise in heart rate is an adverse effect to monitor, not a sign of benefit."
+   ],
+   [
+    "A decrease in body weight since the first prescription was filled",
+    0,
+    "Weight loss is an adverse effect."
+   ],
+   [
+    "Reports from home and school about attention, behavior, and peer relations",
+    1,
+    "ADHD occurs in several settings, and goals include symptom control, learning, and social development."
+   ]
+  ]
+ },
+ {
+  "id": "m57-13",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "bow",
+  "fx": "Bow-tie: stimulant adverse effects with tachycardia and hypertension",
+  "stem": "A school nurse is assessing Dylan, 14, who takes methylphenidate. His dose was increased last week. He reports a pounding heart and trouble sleeping. Heart rate 138/min, irregular; blood pressure 158/96 mm Hg; temperature 37.0 C (98.6 F). Select the condition he is most likely experiencing, 2 actions to take, and 2 parameters to monitor.",
+  "st": "New symptoms right after a dose increase usually point to the drug.",
+  "src": "Ch 57 S10, Std",
+  "c": [
+   [
+    "Neuroleptic malignant syndrome",
+    0,
+    "He takes no antipsychotic and has no fever or rigidity."
+   ],
+   [
+    "Inadequate treatment of ADHD",
+    0,
+    "ADHD does not explain an irregular heart rhythm."
+   ],
+   [
+    "Cardiovascular adverse effects of methylphenidate",
+    1,
+    "Irregular tachycardia, hypertension, and insomnia after a dose increase fit stimulant toxicity to the heart."
+   ],
+   [
+    "Methylphenidate withdrawal",
+    0,
+    "Withdrawal produces fatigue and low mood, not stimulation."
+   ]
+  ],
+  "a": [
+   [
+    "Give the afternoon dose to settle his behavior",
+    0,
+    "This adds to the toxicity."
+   ],
+   [
+    "Offer a caffeinated drink and let him rest",
+    0,
+    "Caffeine is a xanthine stimulant and would add to the effect."
+   ],
+   [
+    "Arrange urgent medical evaluation with an ECG",
+    1,
+    "An irregular rhythm needs to be identified."
+   ],
+   [
+    "Hold further doses and notify the prescriber",
+    1,
+    "More stimulant could worsen the dysrhythmia."
+   ],
+   [
+    "Have him run laps to use up the extra energy",
+    0,
+    "Exertion raises cardiac demand."
+   ]
+  ],
+  "m": [
+   [
+    "Abnormal movement scale",
+    0,
+    "Used for antipsychotic effects."
+   ],
+   [
+    "Absolute neutrophil count",
+    0,
+    "Not related to his current findings."
+   ],
+   [
+    "Blood pressure",
+    1,
+    "Hypertension must be followed."
+   ],
+   [
+    "Fasting blood glucose",
+    0,
+    "Does not guide care for this episode."
+   ],
+   [
+    "Heart rate and rhythm",
+    1,
+    "Tracks resolution or progression of the dysrhythmia."
+   ]
+  ]
+ },
+ {
+  "id": "m57-14",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "School stimulant doses: locked storage, counted, given by nurse",
+  "stem": "A school nurse is receiving a supply of methylphenidate for Kayla, 9, from her parent. Which action best reduces the risk of diversion?",
+  "st": "Controlled substances need a count and a lock.",
+  "src": "Std",
+  "o": [
+   [
+    "Accept the tablets in an unlabeled bag and count them at the end of the month",
+    0,
+    "Unlabeled, uncounted drugs cannot be verified."
+   ],
+   [
+    "Count the tablets with the parent, document, and store them in a locked cabinet",
+    1,
+    "A witnessed count, a record, and locked storage create accountability for a Schedule II drug."
+   ],
+   [
+    "Let Kayla keep one day's tablet in her backpack and take it at lunch on her own",
+    0,
+    "A child carrying the drug can lose it, share it, or have it taken."
+   ],
+   [
+    "Have the classroom teacher keep the bottle in a desk drawer for easy access",
+    0,
+    "An unlocked drawer allows access by others."
+   ]
+  ]
+ },
+ {
+  "id": "m57-15",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Early refill requests and lost pills suggest diversion",
+  "stem": "A nurse in a clinic is reviewing the record of Brandon, 20, a college student who takes methylphenidate. Which finding should raise concern for misuse or diversion?",
+  "st": "Look for a pattern of running out too soon.",
+  "src": "Ch 57 S10, Std",
+  "o": [
+   [
+    "A request to review his dose because focus fades during evening study",
+    0,
+    "Reporting waning effect to the provider is appropriate by itself."
+   ],
+   [
+    "Two requests in 3 months for early prescriptions because tablets were lost",
+    1,
+    "Repeated early requests and lost medication are warning signs of misuse or diversion."
+   ],
+   [
+    "A report that his appetite is lower and he sets reminders to eat lunch",
+    0,
+    "This reflects a known adverse effect and good self-care."
+   ],
+   [
+    "A question about whether an extended-release form would avoid a midday dose",
+    0,
+    "This is a reasonable adherence question."
+   ]
+  ]
+ },
+ {
+  "id": "m57-16",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Sharing stimulants is illegal and dangerous",
+  "stem": "A nurse is teaching Sierra, 16, who takes methylphenidate. Sierra says a friend asked for a few tablets to study for finals. Which response should the nurse make?",
+  "st": "State the safety and legal limit clearly and give a way to act on it.",
+  "src": "Ch 57 S10, Std",
+  "o": [
+   [
+    "One or two tablets are safe if your friend has never had any problems with the heart.",
+    0,
+    "No amount is safe to share, and hidden heart conditions may exist."
+   ],
+   [
+    "You may share the extended-release kind because it cannot lead to any dependence.",
+    0,
+    "All methylphenidate forms are controlled and carry dependence risk."
+   ],
+   [
+    "Give your friend the tablets only if a parent of your friend agrees to it first.",
+    0,
+    "A parent's consent does not make transfer of a prescription legal or safe."
+   ],
+   [
+    "Sharing it is illegal and could seriously harm your friend, so keep it to yourself.",
+    1,
+    "Methylphenidate is Schedule II; an unscreened friend risks cardiac harm and dependence."
+   ]
+  ]
+ },
+ {
+  "id": "m57-17",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "sata",
+  "fx": "Home measures that prevent stimulant diversion",
+  "stem": "A nurse is teaching the parents of Marcos, 15, how to prevent diversion of his methylphenidate. Which instructions should the nurse include? Select all that apply.",
+  "st": "Choose actions that limit access and make missing tablets visible.",
+  "src": "Std",
+  "o": [
+   [
+    "Count the tablets at regular intervals.",
+    1,
+    "Counting detects missing tablets early."
+   ],
+   [
+    "Watch Marcos take each dose when possible.",
+    1,
+    "Supervision reduces stockpiling and giving tablets away."
+   ],
+   [
+    "Keep the bottle in a locked location.",
+    1,
+    "This limits access by Marcos's friends and family members."
+   ],
+   [
+    "Store extra tablets in the kitchen cabinet for convenience.",
+    0,
+    "An open cabinet is easy to access."
+   ],
+   [
+    "Send the whole bottle with him on overnight school trips.",
+    0,
+    "A full bottle gives unsupervised access to many tablets."
+   ],
+   [
+    "Dispose of unused tablets through a drug take-back program.",
+    1,
+    "Removing leftovers prevents later misuse."
+   ]
+  ]
+ },
+ {
+  "id": "m57-18",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Schedule II prescriptions cannot be refilled",
+  "stem": "A nurse is reinforcing teaching with the parent of Anika, 12, who takes methylphenidate. Which statement by the parent indicates understanding of the drug's controlled status?",
+  "st": "Schedule II has the tightest prescription rules of the usable drugs.",
+  "src": "Std",
+  "o": [
+   [
+    "The pharmacy can refill it five times within the next six months.",
+    0,
+    "That rule applies to Schedule III and IV drugs."
+   ],
+   [
+    "We need a new prescription each time because it cannot be refilled.",
+    1,
+    "Federal law does not allow refills of Schedule II prescriptions."
+   ],
+   [
+    "We can phone for refills as we would for her allergy medicine.",
+    0,
+    "Routine phone refills are not allowed for Schedule II drugs."
+   ],
+   [
+    "We can borrow tablets from a relative if we run out on a weekend.",
+    0,
+    "Using another person's controlled drug is illegal and unsafe."
+   ]
+  ]
+ },
+ {
+  "id": "m57-19",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "cloze",
+  "fx": "Long-acting stimulant avoids carrying a midday school dose",
+  "stem": "A nurse is discussing diversion concerns with the parent of Jalen, 11, who takes immediate-release methylphenidate at breakfast and at school lunchtime.",
+  "st": "Fewer doses handled at school means fewer chances for loss.",
+  "src": "Ch 57 S10, Std",
+  "s": "The nurse can suggest asking the provider about an {0} form, which would {1}.",
+  "b": [
+   [
+    [
+     "immediate-release liquid",
+     0,
+     "Another immediate-release product would still require a school dose."
+    ],
+    [
+     "as-needed",
+     0,
+     "ADHD therapy is scheduled, and as-needed supply invites misuse."
+    ],
+    [
+     "extended-release",
+     1,
+     "Methylphenidate comes in extended- and immediate-release options."
+    ]
+   ],
+   [
+    [
+     "remove its Schedule II classification",
+     0,
+     "The long-acting form is still Schedule II."
+    ],
+    [
+     "remove the need for a dose at school",
+     1,
+     "A once-daily morning dose means no tablets are stored or handled at school."
+    ],
+    [
+     "eliminate any risk of dependence",
+     0,
+     "Dependence risk remains."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m57-20",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Cataplexy is sudden loss of muscle tone triggered by emotion",
+  "stem": "A nurse is taking a history from Whitney, 26, who has narcolepsy and takes dextroamphetamine. Which report describes cataplexy?",
+  "st": "Match the term to its trigger: emotion, then loss of tone.",
+  "src": "Ch 57 S5",
+  "o": [
+   [
+    "I fell asleep in the middle of a work meeting.",
+    0,
+    "This is a sleep attack."
+   ],
+   [
+    "I see frightening shapes as I am dozing off.",
+    0,
+    "This is a hypnagogic hallucination."
+   ],
+   [
+    "I cannot move or speak for a moment when I wake.",
+    0,
+    "This is sleep paralysis."
+   ],
+   [
+    "My knees suddenly give way when I laugh hard.",
+    1,
+    "Cataplexy is a sudden loss of muscle tone that emotions can trigger."
+   ]
+  ]
+ },
+ {
+  "id": "m57-21",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Narcolepsy lifestyle: regular sleep times, naps, avoid shift work",
+  "stem": "A nurse is teaching Gavin, 30, who has narcolepsy and takes a stimulant. Which statement by Gavin needs further teaching?",
+  "st": "Anything that disrupts sleep regularity worsens narcolepsy.",
+  "src": "Ch 57 S6",
+  "o": [
+   [
+    "I may take a short nap during my lunch break when I am able to.",
+    0,
+    "Short naps can help."
+   ],
+   [
+    "I will go to bed and wake up at about the same times every day.",
+    0,
+    "A regular sleep schedule is recommended."
+   ],
+   [
+    "I will make sure I do not cut my sleep short to finish other tasks.",
+    0,
+    "Preventing sleep deprivation is part of treatment."
+   ],
+   [
+    "I will switch to rotating night shifts since the medicine keeps me awake.",
+    1,
+    "Shift work should be avoided; medication does not replace regular sleep."
+   ]
+  ]
+ },
+ {
+  "id": "m57-22",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Atomoxetine: monitor youth for suicidal ideation",
+  "stem": "A nurse is teaching the family of Camille, 15, whose provider changed her from methylphenidate to atomoxetine. Which finding should the family report immediately?",
+  "st": "Know the boxed warning that comes with the non-stimulant.",
+  "src": "Ch 57 S11",
+  "o": [
+   [
+    "A question about why the drug is not controlled",
+    0,
+    "This is a teaching need; atomoxetine has low misuse potential."
+   ],
+   [
+    "A mildly smaller appetite at the evening meal",
+    0,
+    "This can be monitored at follow-up."
+   ],
+   [
+    "A dry mouth that improves with sips of water",
+    0,
+    "This is a minor effect."
+   ],
+   [
+    "New talk about wanting to die or harming herself",
+    1,
+    "Atomoxetine carries a boxed warning for suicidal ideation in young clients."
+   ]
+  ]
+ },
+ {
+  "id": "m57-23",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Atomoxetine is non-controlled with low misuse potential",
+  "stem": "A nurse is caring for Reggie, 19, who has ADHD and a history of selling prescription stimulants. Which medication should the nurse expect the provider to consider?",
+  "st": "Choose the ADHD drug that is not a controlled substance.",
+  "src": "Ch 57 S11",
+  "o": [
+   [
+    "Dextroamphetamine",
+    0,
+    "It is Schedule II with high misuse potential."
+   ],
+   [
+    "Methylphenidate",
+    0,
+    "It is Schedule II and could be diverted again."
+   ],
+   [
+    "Atomoxetine",
+    1,
+    "It is a selective norepinephrine reuptake inhibitor that is not controlled and has low misuse potential."
+   ],
+   [
+    "Sodium oxybate",
+    0,
+    "It treats narcolepsy and carries a warning for abuse and misuse."
+   ]
+  ]
+ },
+ {
+  "id": "m57-24",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "sata",
+  "fx": "Guanfacine lowers blood pressure and heart rate",
+  "stem": "A nurse is monitoring Priscilla, 8, whose provider has prescribed guanfacine for ADHD in place of methylphenidate. Which findings should the nurse recognize as possible adverse effects of guanfacine? Select all that apply.",
+  "st": "Guanfacine is an antihypertensive: its effects run opposite to a stimulant.",
+  "src": "Ch 57 S11, Std",
+  "o": [
+   [
+    "Increased restlessness and insomnia",
+    0,
+    "These are typical stimulant effects."
+   ],
+   [
+    "Heart rate of 52/min",
+    1,
+    "Guanfacine can cause bradycardia."
+   ],
+   [
+    "Heart rate of 140/min",
+    0,
+    "Tachycardia is expected from stimulants, not guanfacine."
+   ],
+   [
+    "Blood pressure of 148/94 mm Hg",
+    0,
+    "Guanfacine lowers rather than raises pressure."
+   ],
+   [
+    "Unusual daytime sleepiness",
+    1,
+    "Sedation is a common effect of guanfacine."
+   ],
+   [
+    "Blood pressure of 78/46 mm Hg",
+    1,
+    "Guanfacine can cause hypotension."
+   ]
+  ]
+ },
+ {
+  "id": "m57-25",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "sata",
+  "fx": "Sodium oxybate: CNS depression, avoid other depressants",
+  "stem": "A nurse is teaching Fiona, 37, who has narcolepsy with cataplexy and is changing from dextroamphetamine to sodium oxybate. Which statements should the nurse include? Select all that apply.",
+  "st": "The boxed warning is CNS depression plus misuse.",
+  "src": "Ch 57 S11, Std",
+  "o": [
+   [
+    "It works by releasing norepinephrine like your last drug.",
+    0,
+    "It is a sodium salt of GABA, not an amphetamine."
+   ],
+   [
+    "It is used to treat cataplexy and daytime sleepiness.",
+    1,
+    "These are its uses in narcolepsy."
+   ],
+   [
+    "Do not drink alcohol while taking it.",
+    1,
+    "Alcohol adds to CNS and respiratory depression."
+   ],
+   [
+    "It has a potential for abuse and misuse.",
+    1,
+    "Its boxed warning includes abuse and misuse."
+   ],
+   [
+    "Take it in the morning before driving to work.",
+    0,
+    "It is taken at night; it causes marked sedation."
+   ],
+   [
+    "A sleeping pill can be added if you wake early.",
+    0,
+    "Sedative-hypnotics with sodium oxybate risk severe respiratory depression."
+   ]
+  ]
+ }
+]
