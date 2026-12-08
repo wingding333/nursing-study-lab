@@ -124,3 +124,9 @@ Next action: get Lia's check of V42; then finish and publish accessibility.
 - This chat ran under her backup account, invited as Editor of the live artifact; publish needs `shared_live: already_open_to_outside_guests` and `artifact_title: NURS 316 Exam 4 Study Lab`.
 - Imported only the study-lab project from her other account's memory export into this account's memory (her choice).
 - Next: she checks V43 in her browser; move the shared version forward for the other viewer (owner does this in the share menu); slide pose, hit tint, hair speckles later.
+
+## Update 12/8 (scheduled resume run)
+- Live = V42 content (1796702307-4d31); V43 withdrawn because a11y changed the default look.
+- Made accessibility opt-in on branch `lbc/cool-volta-hkkagp`: `A11Y_DEFAULT` = std contrast, 100% text, glare/read/pointer off; V42 `cursor=bubbles` maps to pointer on; check-mark answer labels and `.run-th` layout tweaks only apply with a11y classes or text >100%; Aa button hidden at <=480px so the phone top bar stays one row.
+- Verified: default screenshots match V42 pixel-for-pixel apart from the Aa button and the Settings Accessibility section (Home differs only in rotating content); opt-in toggles persist across reload; `play_mock_crash.py` passes; `check.js` clean. `play_a11y.py` hangs here (CDN blocked by proxy), not run.
+- NOT published. Next: Lia OKs, then commit to main and publish index.html only (nurse.b64.txt unchanged); record id in PROGRESS.

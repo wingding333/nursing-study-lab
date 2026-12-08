@@ -66,8 +66,8 @@ const SET=(()=>{
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
     ${group('eye','Accessibility',
-      row('Contrast','Yellow on black is the default. The top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
-      row('Text size','115% is the default (astigmatism guidance: 110–125%).',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
+      row('Contrast','Standard is the default look. In a high-contrast mode the top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
+      row('Text size','100% is the default. Astigmatism guidance suggests 110–125%.',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
       row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
       row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+
       row('Large pointer with bubble trail','Mouse and trackpad. The trail stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}

@@ -2798,6 +2798,7 @@ html.a11y-read body :focus-visible{outline-width:5px!important}
 
 /* ---- Top-bar button and settings section ---- */
 .a11ybtn{font-weight:800;font-size:calc(calc(16px*var(--ts,1))*var(--ts,1));min-width:44px;justify-content:center;border-width:2px}
+@media (max-width:480px){.a11ybtn{display:none!important}}
 .st-a11y{grid-column:1/-1;border-width:2px}
 .st-a11y .st-seg{flex-wrap:wrap}
 .st-a11y .st-seg button{white-space:normal;min-height:44px}
@@ -2849,16 +2850,16 @@ html.a11y-hc body :is(.chip[aria-pressed=true],nav button[aria-current=page]) *{
 html.a11y-hc mark,html.a11y-hc .hlx.on{background:#FFE100!important;color:#000!important}
 
 /* ---- Answer states never rely on colour alone ---- */
-.opt.on>span:last-child::after{content:" \2713 Selected";font-weight:800;white-space:nowrap;font-size:.85em}
-.graded .opt.on>span:last-child::after{content:" \2713 Your answer"}
-.cell.on::after{content:"\2713";display:block;font:900 calc(14px*var(--ts,1))/1 sans-serif;color:var(--on-accent)}
-.hlx.on::before{content:"\2713 ";font-weight:900}
-.ro-opt.sel::after{content:"\2713 Selected";font-weight:800;margin-left:auto;white-space:nowrap}
-.badge.bc::before,:is(.dr-opt,.sim-opt,.rf-o,.ix-chc.pick).ok::after{content:"\2713 ";font-weight:900}
-.badge.bi::before{content:"\2717 ";font-weight:900}
-:is(.dr-opt,.sim-opt,.rf-o).no::after,.ix-chc.pick.bad::after{content:"\2717 ";font-weight:900}
-:is(.sim-chip,.sim-slot,.tri-act,.tri-row,.tri-pt,.bs-act-b,.bs-sbo,.dr-chip).ok::before,:is(.tri-act,.tri-row,.tri-pt).right::before,.ix-z.ok::before,.ix-card.ok::before{content:"\2713 ";font-weight:900}
-:is(.sim-chip,.sim-slot,.bs-act-b,.bs-sbo,.dr-chip).no::before,:is(.tri-act,.tri-row,.tri-pt).wrong::before,.ix-z.bad::before,.ix-card.bad::before,.ix-mi.wrong::before{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .opt.on>span:last-child::after{content:" \2713 Selected";font-weight:800;white-space:nowrap;font-size:.85em}
+html:is(.a11y-hc,.a11y-read) .graded .opt.on>span:last-child::after{content:" \2713 Your answer"}
+html:is(.a11y-hc,.a11y-read) .cell.on::after{content:"\2713";display:block;font:900 calc(14px*var(--ts,1))/1 sans-serif;color:var(--on-accent)}
+html:is(.a11y-hc,.a11y-read) .hlx.on::before{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .ro-opt.sel::after{content:"\2713 Selected";font-weight:800;margin-left:auto;white-space:nowrap}
+html:is(.a11y-hc,.a11y-read) .badge.bc::before,html:is(.a11y-hc,.a11y-read) :is(.dr-opt,.sim-opt,.rf-o,.ix-chc.pick).ok::after{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) .badge.bi::before{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.dr-opt,.sim-opt,.rf-o).no::after,html:is(.a11y-hc,.a11y-read) .ix-chc.pick.bad::after{content:"\2717 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.sim-chip,.sim-slot,.tri-act,.tri-row,.tri-pt,.bs-act-b,.bs-sbo,.dr-chip).ok::before,html:is(.a11y-hc,.a11y-read) :is(.tri-act,.tri-row,.tri-pt).right::before,html:is(.a11y-hc,.a11y-read) .ix-z.ok::before,html:is(.a11y-hc,.a11y-read) .ix-card.ok::before{content:"\2713 ";font-weight:900}
+html:is(.a11y-hc,.a11y-read) :is(.sim-chip,.sim-slot,.bs-act-b,.bs-sbo,.dr-chip).no::before,html:is(.a11y-hc,.a11y-read) :is(.tri-act,.tri-row,.tri-pt).wrong::before,html:is(.a11y-hc,.a11y-read) .ix-z.bad::before,html:is(.a11y-hc,.a11y-read) .ix-card.bad::before,html:is(.a11y-hc,.a11y-read) .ix-mi.wrong::before{content:"\2717 ";font-weight:900}
 html.a11y-hc body .btn.primary{background:var(--accent)!important;color:var(--on-accent)!important}
 html.a11y-hc body .btn.primary *{color:var(--on-accent)!important}
 html.a11y-hc body .xppop{opacity:1!important}
@@ -2867,8 +2868,8 @@ html.a11y-hc body :is(.run-fs,.run-ab,.run-pz){background:#1A1A1D!important;colo
 html.a11y-hc body :is(.bs-bt button,.bs-act-b,.bs-flags){opacity:1!important}
 html.a11y-hc body :is(.bs-act-b,.bs-bt button):disabled{border-style:dashed!important}
 html.a11y-hc input:is([type=checkbox],[type=radio]){accent-color:var(--accent);width:18px;height:18px;outline:1px solid var(--line-strong)}
-.run-th{min-width:0;overflow-wrap:anywhere}
-html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,.run-th small{white-space:normal}
+html:is(.a11y-hc,.a11y-read,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th{min-width:0;overflow-wrap:anywhere}
+html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,html:is(.a11y-hc,.a11y-read,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th small{white-space:normal}
 
 /* cards that were only a gradient: give them a solid surface and ink text */
 html.a11y-hc body :is(button.qt,button.mk-card,.dr-bm,.dr-burnmath,.fc-b,.bs-scn,button.way>i){background-color:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important}
@@ -2888,8 +2889,8 @@ html.a11y-hc body .xm-tabs button i{background:var(--surface2)!important;color:v
 html.a11y-hc body .ngn-steps span.on i,html.a11y-hc body span.on>i{background:var(--accent)!important;color:var(--on-accent)!important}
 
 /* no clipping at large text */
-.run-th>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
-.run-th{grid-template-columns:minmax(0,1fr)}
+html:is(.a11y-hc,.a11y-read,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
+html:is(.a11y-hc,.a11y-read,[data-ts="115"],[data-ts="130"],[data-ts="150"]) .run-th{grid-template-columns:minmax(0,1fr)}
 html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :is(button.way,.fc-card,.opt){overflow-wrap:anywhere;min-width:0}
 html:is([data-ts="130"],[data-ts="150"]) .bs-pb{min-width:56px}
 html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) :has(>.crtab-b){flex-wrap:wrap}
@@ -2903,12 +2904,13 @@ html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main :is(p,li,small,sum
 </style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
-const A11Y_DEFAULT={contrast:'hcy',text:115,glare:true,read:false,pointer:true};
+/* Opt-in (Lia 12/7): defaults = the V42 look. Nothing changes until she picks an option in Aa. */
+const A11Y_DEFAULT={contrast:'std',text:100,glare:false,read:false,pointer:false};
 const A11Y=(()=>{
   const KEY={contrast:'a11yContrast',text:'a11yText',glare:'a11yGlare',read:'a11yRead',pointer:'a11yPointer'};
   const OK={contrast:v=>['std','hcl','hcd','hcy'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
   const mem={},h=document.documentElement;
-  function get(k){if(k in mem)return mem[k];try{const v=JSON.parse(localStorage.getItem('n316e4:'+KEY[k]));if(OK[k](v))return v}catch(e){}return A11Y_DEFAULT[k]}
+  function get(k){if(k in mem)return mem[k];try{const v=JSON.parse(localStorage.getItem('n316e4:'+KEY[k]));if(OK[k](v))return v;if(k==='pointer'&&JSON.parse(localStorage.getItem('n316e4:cursor'))==='bubbles')return true}catch(e){}return A11Y_DEFAULT[k]}
   function theme(){const c=get('contrast');if(c!=='std')return c==='hcl'?'light':'dark';try{return JSON.parse(localStorage.getItem('n316e4:theme'))}catch(e){return null}}
   function apply(){if(!h||!h.classList||!h.style||!h.style.setProperty||!h.setAttribute)return;const c=get('contrast'),t=theme();
     h.setAttribute('data-contrast',c);if(t)h.setAttribute('data-theme',t);else h.removeAttribute('data-theme');
@@ -16360,8 +16362,8 @@ const SET=(()=>{
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
     ${group('eye','Accessibility',
-      row('Contrast','Yellow on black is the default. The top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
-      row('Text size','115% is the default (astigmatism guidance: 110–125%).',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
+      row('Contrast','Standard is the default look. In a high-contrast mode the top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
+      row('Text size','100% is the default. Astigmatism guidance suggests 110–125%.',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
       row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
       row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+
       row('Large pointer with bubble trail','Mouse and trackpad. The trail stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
