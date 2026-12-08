@@ -1,7 +1,7 @@
 /* Page-side contrast audit (used by tools/play_a11y.py). Text >= 7:1, control boundaries >= 3:1. */
 (()=>{
   const cv=document.createElement('canvas');cv.width=cv.height=1;const cx=cv.getContext('2d',{willReadFrequently:true});const memo={};
-  const rgba=c=>{if(memo[c])return memo[c];cx.clearRect(0,0,1,1);cx.fillStyle='#000';cx.fillStyle=c;cx.fillRect(0,0,1,1);const d=cx.getImageData(0,0,1,1).data;return memo[c]=[d[0],d[1],d[2],d[3]/255]};
+  const rgba=c=>{if(memo[c])return memo[c].slice();cx.clearRect(0,0,1,1);cx.fillStyle='#000';cx.fillStyle=c;cx.fillRect(0,0,1,1);const d=cx.getImageData(0,0,1,1).data;memo[c]=[d[0],d[1],d[2],d[3]/255];return memo[c].slice()};
   const over=(top,base)=>{const a=top[3];return [0,1,2].map(i=>top[i]*a+base[i]*(1-a)).concat(1)};
   const lum=c=>{const f=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
   const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

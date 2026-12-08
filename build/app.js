@@ -15,10 +15,10 @@ function wrapTables(html){return html.replace(/<table class=t>/g,'<div class=tab
 
 function setFilter(f){filter=f;store.set('filter',f);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));if(typeof Intr!=='undefined')Intr.paint();route()}
 /* In a high-contrast mode the top-bar theme button swaps high-contrast light/dark, so it never drops her out of high contrast. */
-function setTheme(){if(typeof A11Y!=='undefined'&&A11Y.get('contrast')!=='std'){A11Y.set('contrast',A11Y.get('contrast')==='hcd'?'hcl':'hcd');applyTheme();if(typeof SET!=='undefined')SET.paint();return}const cur=store.get('theme',null);const next=cur==='dark'?'light':cur==='light'?null:'dark';store.set('theme',next);applyTheme()}
-function applyTheme(){const c=typeof A11Y!=='undefined'?A11Y.get('contrast'):'std';const t=c==='std'?store.get('theme',null):(c==='hcd'?'dark':'light');
+function setTheme(){if(typeof A11Y!=='undefined'&&A11Y.get('contrast')!=='std'){A11Y.set('contrast',{hcy:'hcd',hcd:'hcl',hcl:'hcy'}[A11Y.get('contrast')]||'hcy');applyTheme();if(typeof SET!=='undefined')SET.paint();return}const cur=store.get('theme',null);const next=cur==='dark'?'light':cur==='light'?null:'dark';store.set('theme',next);applyTheme()}
+function applyTheme(){const c=typeof A11Y!=='undefined'?A11Y.get('contrast'):'std';const t=c==='std'?store.get('theme',null):(c==='hcl'?'light':'dark');
   if(typeof A11Y!=='undefined')A11Y.apply();else if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
-  $('#themebtn').textContent=t==='dark'?'Dark':t==='light'?'Light':'Auto'}
+  $('#themebtn').textContent=c==='hcy'?'Yellow':t==='dark'?'Dark':t==='light'?'Light':'Auto'}
 
 const VIEWS={};
 function route(){const h=location.hash.slice(1)||'home';const i0=h.indexOf('-');const v=i0<0?h:h.slice(0,i0),arg=i0<0?undefined:h.slice(i0+1);

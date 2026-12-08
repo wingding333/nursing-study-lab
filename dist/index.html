@@ -2761,6 +2761,16 @@ html:root[data-contrast=hcd]{
   --accent2:#7FE3F5;--pop:#FFB3D9;--ok:#86E8B0;--ok-bg:#12281D;--warn:#FFD470;--warn-bg:#2C2410;--crit:#FFB0A8;--crit-bg:#331A1A;--crit-text:#FFB0A8;--std:#8BE9FD;
   --c50:#FFD470;--c50-bg:#2C2410;--c51:#79EBD8;--c51-bg:#102926;--c21:#FFBBDD;--c21-bg:#301A27;
   --ms-bg:#1A1A1D;--ms-edge:#7C7C86;--grad:linear-gradient(#A8D1FF,#A8D1FF);--grad-soft:linear-gradient(#1A1A1D,#1A1A1D);color-scheme:dark}
+html:root[data-contrast=hcy]{
+  --bg:#000000;--surface:#000000;--surface2:#111111;--surface3:#262626;--line:#C8B400;--line-strong:#FFE600;
+  --ink:#FFE600;--ink2:#FFE600;--muted:#FFF07A;--faint:#FFF4A3;--accent:#FFFFFF;--accent-hover:#FFFFFF;--accent-weak:#262200;--accent-ring:#FFFFFF;--on-accent:#000000;
+  --accent2:#7DF9FF;--pop:#FFB0E0;--ok:#7CFFA0;--ok-bg:#002A10;--warn:#FFB347;--warn-bg:#2E1A00;--crit:#FF9A8A;--crit-bg:#330800;--crit-text:#FF9A8A;--std:#7DF9FF;
+  --c50:#FFE600;--c50-bg:#262200;--c51:#7DF9FF;--c51-bg:#00262A;--c21:#FFB0E0;--c21-bg:#2E0A1E;
+  --ms-bg:#000000;--ms-edge:#FFE600;--grad:linear-gradient(#FFFFFF,#FFFFFF);--grad-soft:linear-gradient(#000,#000);color-scheme:dark}
+/* yellow on black: panels that are hard-coded dark grey in the other modes go true black with yellow text */
+html.a11y-hc[data-contrast=hcy] body .callcard{background:#000!important;border-color:#FFE600!important}
+html.a11y-hc[data-contrast=hcy] body .callcard :is(.call-shift,.call-hint,.call-q,.call-kind,.call-unit,.call-from,.call-msg,.call-live),html.a11y-hc[data-contrast=hcy] body .callcard .copt,html.a11y-hc[data-contrast=hcy] body .bs-bt :is(.bs-flags,.bs-flags b){color:#FFE600!important}
+html.a11y-hc[data-contrast=hcy] body .callcard .copt{background:#111!important;border:2px solid #FFE600!important}
 html:root[data-contrast=hcl]{
   --bg:#F3F1E9;--surface:#FAF8F1;--surface2:#EDEADF;--surface3:#DDD9CB;--line:#68665E;--line-strong:#4A4943;
   --ink:#111111;--ink2:#161616;--muted:#2B2B28;--faint:#3A3935;--accent:#0A357F;--accent-hover:#07265C;--accent-weak:#DCE5F6;--accent-ring:#0A357F;--on-accent:#FFFFFF;
@@ -2889,13 +2899,13 @@ html:is([data-ts="115"],[data-ts="130"],[data-ts="150"]) main :is(p,li,small,sum
 </style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
-const A11Y_DEFAULT={contrast:'hcd',text:100,glare:true,read:false,pointer:true};
+const A11Y_DEFAULT={contrast:'hcy',text:100,glare:true,read:false,pointer:true};
 const A11Y=(()=>{
   const KEY={contrast:'a11yContrast',text:'a11yText',glare:'a11yGlare',read:'a11yRead',pointer:'a11yPointer'};
-  const OK={contrast:v=>['std','hcl','hcd'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
+  const OK={contrast:v=>['std','hcl','hcd','hcy'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
   const mem={},h=document.documentElement;
   function get(k){if(k in mem)return mem[k];try{const v=JSON.parse(localStorage.getItem('n316e4:'+KEY[k]));if(OK[k](v))return v}catch(e){}return A11Y_DEFAULT[k]}
-  function theme(){const c=get('contrast');if(c!=='std')return c==='hcd'?'dark':'light';try{return JSON.parse(localStorage.getItem('n316e4:theme'))}catch(e){return null}}
+  function theme(){const c=get('contrast');if(c!=='std')return c==='hcl'?'light':'dark';try{return JSON.parse(localStorage.getItem('n316e4:theme'))}catch(e){return null}}
   function apply(){if(!h||!h.classList||!h.style||!h.style.setProperty||!h.setAttribute)return;const c=get('contrast'),t=theme();
     h.setAttribute('data-contrast',c);if(t)h.setAttribute('data-theme',t);else h.removeAttribute('data-theme');
     h.classList.toggle('a11y-hc',c!=='std');h.classList.toggle('a11y-glare',get('glare'));h.classList.toggle('a11y-read',get('read'));h.classList.toggle('a11y-ptr',get('pointer'));
@@ -4036,10 +4046,10 @@ function wrapTables(html){return html.replace(/<table class=t>/g,'<div class=tab
 
 function setFilter(f){filter=f;store.set('filter',f);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));if(typeof Intr!=='undefined')Intr.paint();route()}
 /* In a high-contrast mode the top-bar theme button swaps high-contrast light/dark, so it never drops her out of high contrast. */
-function setTheme(){if(typeof A11Y!=='undefined'&&A11Y.get('contrast')!=='std'){A11Y.set('contrast',A11Y.get('contrast')==='hcd'?'hcl':'hcd');applyTheme();if(typeof SET!=='undefined')SET.paint();return}const cur=store.get('theme',null);const next=cur==='dark'?'light':cur==='light'?null:'dark';store.set('theme',next);applyTheme()}
-function applyTheme(){const c=typeof A11Y!=='undefined'?A11Y.get('contrast'):'std';const t=c==='std'?store.get('theme',null):(c==='hcd'?'dark':'light');
+function setTheme(){if(typeof A11Y!=='undefined'&&A11Y.get('contrast')!=='std'){A11Y.set('contrast',{hcy:'hcd',hcd:'hcl',hcl:'hcy'}[A11Y.get('contrast')]||'hcy');applyTheme();if(typeof SET!=='undefined')SET.paint();return}const cur=store.get('theme',null);const next=cur==='dark'?'light':cur==='light'?null:'dark';store.set('theme',next);applyTheme()}
+function applyTheme(){const c=typeof A11Y!=='undefined'?A11Y.get('contrast'):'std';const t=c==='std'?store.get('theme',null):(c==='hcl'?'light':'dark');
   if(typeof A11Y!=='undefined')A11Y.apply();else if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
-  $('#themebtn').textContent=t==='dark'?'Dark':t==='light'?'Light':'Auto'}
+  $('#themebtn').textContent=c==='hcy'?'Yellow':t==='dark'?'Dark':t==='light'?'Light':'Auto'}
 
 const VIEWS={};
 function route(){const h=location.hash.slice(1)||'home';const i0=h.indexOf('-');const v=i0<0?h:h.slice(0,i0),arg=i0<0?undefined:h.slice(i0+1);
@@ -16346,7 +16356,7 @@ const SET=(()=>{
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
     ${group('eye','Accessibility',
-      row('Contrast','High contrast dark is the default.',seg('contrast',[['std','Standard'],['hcl','High contrast light'],['hcd','High contrast dark']],'Contrast'),' st-wide')+
+      row('Contrast','Yellow on black is the default. The top-bar theme button cycles the three high-contrast modes.',seg('contrast',[['std','Standard'],['hcy','Yellow on black'],['hcd','High contrast dark'],['hcl','High contrast light']],'Contrast'),' st-wide')+
       row('Text size','',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
       row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
       row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+

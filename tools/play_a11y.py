@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Accessibility audit over every view and common inner states: contrast, 150% overflow, screenshots.
-Usage: python3 tools/play_a11y.py [--modes hcd,hcl] [--ts 100] [--shots DIR] [--views a,b]"""
+Usage: python3 tools/play_a11y.py [--modes hcy,hcd,hcl] [--ts 100] [--shots DIR] [--views a,b]"""
 import asyncio, sys, json, os, argparse
 from _serve import SERVE
 from playwright.async_api import async_playwright
 
-ap = argparse.ArgumentParser(); ap.add_argument('--modes', default='hcd,hcl'); ap.add_argument('--ts', default='100'); ap.add_argument('--shots', default=''); ap.add_argument('--views', default=''); ap.add_argument('--read', action='store_true')
+ap = argparse.ArgumentParser(); ap.add_argument('--modes', default='hcy,hcd,hcl'); ap.add_argument('--ts', default='100'); ap.add_argument('--shots', default=''); ap.add_argument('--views', default=''); ap.add_argument('--read', action='store_true')
 A = ap.parse_args()
 AUDIT = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'a11y_audit.js')).read()
 URL = SERVE + '/dist/index.html'

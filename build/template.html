@@ -6,13 +6,13 @@
 <style>/*CSS*/</style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */
-const A11Y_DEFAULT={contrast:'hcd',text:100,glare:true,read:false,pointer:true};
+const A11Y_DEFAULT={contrast:'hcy',text:100,glare:true,read:false,pointer:true};
 const A11Y=(()=>{
   const KEY={contrast:'a11yContrast',text:'a11yText',glare:'a11yGlare',read:'a11yRead',pointer:'a11yPointer'};
-  const OK={contrast:v=>['std','hcl','hcd'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
+  const OK={contrast:v=>['std','hcl','hcd','hcy'].includes(v),text:v=>[100,115,130,150].includes(v),glare:v=>typeof v==='boolean',read:v=>typeof v==='boolean',pointer:v=>typeof v==='boolean'};
   const mem={},h=document.documentElement;
   function get(k){if(k in mem)return mem[k];try{const v=JSON.parse(localStorage.getItem('n316e4:'+KEY[k]));if(OK[k](v))return v}catch(e){}return A11Y_DEFAULT[k]}
-  function theme(){const c=get('contrast');if(c!=='std')return c==='hcd'?'dark':'light';try{return JSON.parse(localStorage.getItem('n316e4:theme'))}catch(e){return null}}
+  function theme(){const c=get('contrast');if(c!=='std')return c==='hcl'?'light':'dark';try{return JSON.parse(localStorage.getItem('n316e4:theme'))}catch(e){return null}}
   function apply(){if(!h||!h.classList||!h.style||!h.style.setProperty||!h.setAttribute)return;const c=get('contrast'),t=theme();
     h.setAttribute('data-contrast',c);if(t)h.setAttribute('data-theme',t);else h.removeAttribute('data-theme');
     h.classList.toggle('a11y-hc',c!=='std');h.classList.toggle('a11y-glare',get('glare'));h.classList.toggle('a11y-read',get('read'));h.classList.toggle('a11y-ptr',get('pointer'));
