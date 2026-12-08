@@ -496,14 +496,7 @@ function runLoop(now){const R=RUN;if(!R||R.over)return;if(!$('#runcv')){R.over=t
   else if(R.phase==='result'&&R.gate){runCoins(R,null,dz,Math.round(R.x));R.gate.z-=dz;R.gate.t+=dt;for(const o of R.objs)o.z-=dz;if(!R.wait&&R.gate.t>=RUN_BREAK){runSegStart();return}}
   else if(R.phase==='run'){if(runSegStep(R,dt,dz))return}
   else if(R.phase==='tokwarn'){R.warn-=dt;if(R.warn<=0){runToken();return}}
-  runHudFade(R);runRender(R)}
-/* fade the side HUD cards while a gate sign or the CODE ROOM door is close, so they never cover it (opacity only; CSS .nearsign) */
-const RUN_FADE_G=18,RUN_FADE_D=28;
-function runHudFade(R){const st=$('#runstage');if(!st)return;let near=false;const S=R.seg;
-  if(R.phase==='approach'&&R.gate&&R.gate.z!=null)near=R.gate.z<RUN_FADE_G;
-  else if(R.phase==='result'&&R.gate&&R.gate.z!=null)near=R.gate.z>.3;
-  else if(R.phase==='run'&&S&&S.v&&S.dz!=null)near=S.dz<RUN_FADE_D;
-  if(near!==!!R._nsign){R._nsign=near;st.classList.toggle('nearsign',near)}}
+  runRender(R)}
 function runAnsOf(q){try{
   if(q.o){const c=q.o.filter(o=>o[1]);return{a:c.map(o=>runTxt(o[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.fmt==='num')return{a:`${q.ans} ${q.unit||''}`,w:runTxt(q.hint||q.st)};
@@ -512,7 +505,7 @@ function runAnsOf(q){try{
   if(q.p){const c=q.p.filter(x=>typeof x!=='string'&&x[1]);return{a:c.map(x=>runTxt(x[0])).join('; '),w:runTxt(c[0]&&c[0][2])}}
   if(q.rows){return{a:q.rows.map(r=>runTxt(r[0])+': '+[].concat(r[1]).map(i=>q.cols[i]).join(', ')).join('; '),w:runTxt(q.st)}}
   }catch(e){}return{a:'',w:runTxt(q.st)}}
-function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun','nearsign')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
+function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#runstage');if(sg)sg.classList.remove('segrun')}cancelAnimationFrame(R.raf);runAudio.music(false);if(!$('#runover'))return;RUN_LAST=R;
   const best=store.get('runbest',{});const sc=Math.floor(R.score);const nb=!R.review&&sc>(best[R.th]||0);if(nb){best[R.th]=sc;store.set('runbest',best)}
   ['#runlanes','#runq','#runread','#runflash','#runseg','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;
