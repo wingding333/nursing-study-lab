@@ -378,26 +378,36 @@
   "id": "m57-11",
   "mk": "57",
   "tp": "b27",
-  "fmt": "mc",
-  "fx": "Hyperthyroidism history contraindicates methylphenidate",
-  "stem": "A nurse is reviewing the chart of Hector, 40, before he starts methylphenidate. Which condition should the nurse report to the provider as a contraindication?",
-  "st": "Look for a condition that already speeds the heart and nervous system.",
+  "fmt": "sata",
+  "fx": "Methylphenidate contraindications: heart disease, drug misuse, hyperthyroidism",
+  "stem": "A nurse is reviewing the chart of Hector, 40, before he starts methylphenidate. Which findings should the nurse report to the provider as contraindications? Select all that apply.",
+  "st": "Look for heart, thyroid, and substance history.",
   "src": "Ch 57 S10",
   "o": [
    [
+    "Hyperthyroidism",
+    1,
+    "Added stimulation can worsen tachycardia and dysrhythmias."
+   ],
+   [
     "Narcolepsy",
     0,
-    "Narcolepsy is an indication for methylphenidate."
+    "This is an indication for methylphenidate."
+   ],
+   [
+    "Past misuse of prescription drugs",
+    1,
+    "A history of drug misuse raises the risk of dependence."
+   ],
+   [
+    "Coronary artery disease",
+    1,
+    "Cardiovascular conditions contraindicate the drug."
    ],
    [
     "Hypothyroidism",
     0,
-    "The listed thyroid contraindication is overactivity, not underactivity."
-   ],
-   [
-    "Hyperthyroidism",
-    1,
-    "Hyperthyroidism is listed as a contraindication; added stimulation can worsen tachycardia and dysrhythmias."
+    "The listed thyroid contraindication is overactivity."
    ],
    [
     "Osteoarthritis",
@@ -745,31 +755,37 @@
   "id": "m57-20",
   "mk": "57",
   "tp": "b26",
-  "fmt": "mc",
-  "fx": "Cataplexy is sudden loss of muscle tone triggered by emotion",
-  "stem": "A nurse is taking a history from Whitney, 26, who has narcolepsy and takes dextroamphetamine. Which report describes cataplexy?",
-  "st": "Match the term to its trigger: emotion, then loss of tone.",
+  "fmt": "mx",
+  "fx": "Differentiate narcolepsy manifestations: cataplexy, sleep paralysis, hypnagogic hallucinations",
+  "stem": "A nurse is taking a history from Whitney, 26, who has narcolepsy and takes dextroamphetamine. For each report, specify the manifestation it describes.",
+  "st": "Emotion with weakness, unable to move on waking, or vivid dreamlike images.",
   "src": "Ch 57 S5",
-  "o": [
+  "rowHead": "Report",
+  "cols": [
+   "Cataplexy",
+   "Sleep paralysis",
+   "Hypnagogic hallucination"
+  ],
+  "rows": [
    [
-    "I fell asleep in the middle of a work meeting.",
-    0,
-    "This is a sleep attack."
-   ],
-   [
-    "I see frightening shapes as I am dozing off.",
-    0,
-    "This is a hypnagogic hallucination."
+    "I see frightening figures as I am dozing off.",
+    2,
+    "Vivid dreamlike experiences while falling asleep are hypnagogic hallucinations."
    ],
    [
     "I cannot move or speak for a moment when I wake.",
-    0,
-    "This is sleep paralysis."
+    1,
+    "Temporary inability to move or talk on waking is sleep paralysis."
    ],
    [
-    "My knees suddenly give way when I laugh hard.",
-    1,
-    "Cataplexy is a sudden loss of muscle tone that emotions can trigger."
+    "My jaw goes slack when I am suddenly startled.",
+    0,
+    "A sudden emotional reaction with loss of tone is cataplexy."
+   ],
+   [
+    "My knees give way when I laugh hard.",
+    0,
+    "Emotion-triggered loss of muscle tone is cataplexy."
    ]
   ]
  },

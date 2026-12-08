@@ -312,31 +312,41 @@
   "id": "m56-10",
   "mk": "56",
   "tp": "b30",
-  "fmt": "mc",
+  "fmt": "sata",
   "fx": "Third-trimester haloperidol exposure causes newborn EPS and withdrawal",
-  "stem": "A nurse is caring for a newborn whose mother, Yesenia, 30, took haloperidol throughout the third trimester. For which findings should the nurse monitor the newborn?",
-  "st": "The FDA warning for newborns names two problem groups.",
+  "stem": "A nurse is teaching Yesenia, 30, who is 29 weeks pregnant and takes haloperidol, and is planning care for her newborn. Which statements should the nurse include? Select all that apply.",
+  "st": "The newborn warning names a timing and two problem groups.",
   "src": "Ch 56 S9",
   "o": [
    [
-    "Tooth bud staining and slowed growth of long bones",
+    "The main newborn risk from this drug is stained primary teeth.",
     0,
-    "These are tetracycline effects and are unrelated to haloperidol."
+    "Tooth staining is a tetracycline effect."
    ],
    [
-    "Low absolute neutrophil count and signs of infection",
+    "Stop your tablets today so that your baby has no risk.",
     0,
-    "Agranulocytosis is the major concern with clozapine, not the newborn warning for haloperidol."
+    "Abrupt stopping risks relapse; Yesenia must discuss any change with her provider."
    ],
    [
-    "High blood glucose and a large weight for gestation",
-    0,
-    "Hyperglycemia and weight gain are metabolic effects tied to clozapine."
-   ],
-   [
-    "Extrapyramidal signs and drug withdrawal symptoms",
+    "Use of the drug in the last 3 months of pregnancy is the concern for withdrawal.",
     1,
-    "The FDA warns of extrapyramidal and withdrawal symptoms in newborns exposed to haloperidol, especially in the third trimester."
+    "The FDA warning links newborn withdrawal to third-trimester use."
+   ],
+   [
+    "Your baby will be watched for signs of drug withdrawal.",
+    1,
+    "Withdrawal symptoms can occur after third-trimester exposure."
+   ],
+   [
+    "Your baby will need weekly neutrophil counts for this exposure.",
+    0,
+    "Neutrophil monitoring relates to clozapine therapy."
+   ],
+   [
+    "Your baby will be watched for abnormal muscle movements.",
+    1,
+    "Newborns exposed to haloperidol can have extrapyramidal symptoms."
    ]
   ]
  },
@@ -497,31 +507,41 @@
   "id": "m56-15",
   "mk": "56",
   "tp": "b31",
-  "fmt": "mc",
-  "fx": "Clozapine severe constipation can progress to bowel emergency",
-  "stem": "A nurse is assessing Julian, 50, who takes clozapine. Which finding requires immediate follow-up?",
-  "st": "Find the finding that signals a complication, not a nuisance effect.",
+  "fmt": "sata",
+  "fx": "Clozapine severe constipation: prevention and reporting",
+  "stem": "A nurse is teaching Julian, 50, who takes clozapine, about bowel health. Which instructions should the nurse include? Select all that apply.",
+  "st": "Prevent early and report early; do not add anything that slows the gut.",
   "src": "Ch 56 S11, Std",
   "o": [
    [
-    "No bowel movement for 5 days with a firm, distended abdomen",
+    "Drink enough fluid and stay physically active.",
     1,
-    "Clozapine can cause severe constipation that progresses to obstruction or ileus; Julian needs urgent evaluation."
+    "Both support bowel motility."
    ],
    [
-    "Drooling that dampens his pillow most nights",
-    0,
-    "Excess salivation is a common clozapine effect that is bothersome but not usually urgent."
+    "Ask your provider about a laxative if stools become less frequent.",
+    1,
+    "Early treatment helps prevent severe constipation."
    ],
    [
-    "A weight gain of 0.5 kg (1.1 lb) since last month",
-    0,
-    "Weight must be tracked, but this small change is not urgent."
+    "Keep a record of how often you have a bowel movement.",
+    1,
+    "Tracking detects slowing before it becomes severe."
    ],
    [
-    "Daytime sleepiness during the first week of therapy",
+    "Wait 1 week without a stool before you call the clinic.",
     0,
-    "Early sedation is expected and should be monitored for safety."
+    "A week's delay could allow a bowel emergency."
+   ],
+   [
+    "Report abdominal swelling, pain, or vomiting right away.",
+    1,
+    "These can signal obstruction or ileus."
+   ],
+   [
+    "Take diphenhydramine to ease any cramping.",
+    0,
+    "Its anticholinergic effect slows the bowel further."
    ]
   ]
  },
@@ -817,31 +837,36 @@
   "id": "m56-23",
   "mk": "56",
   "tp": "b30",
-  "fmt": "mc",
-  "fx": "Delusion is a fixed false belief despite evidence",
-  "stem": "A nurse is caring for Victor, 55, who has schizophrenia and takes haloperidol. Which statement by Victor should the nurse document as a delusion?",
+  "fmt": "mx",
+  "fx": "Differentiate delusions from hallucinations before documenting",
+  "stem": "A nurse is documenting statements from Victor, 55, who has schizophrenia and takes haloperidol. For each statement, specify whether it reflects a delusion or a hallucination.",
   "st": "A delusion is a belief; a hallucination is a sensation.",
   "src": "Ch 56 S3-S4",
-  "o": [
+  "rowHead": "Statement",
+  "cols": [
+   "Delusion",
+   "Hallucination"
+  ],
+  "rows": [
    [
-    "I hear two voices arguing about me when the room is completely quiet.",
-    0,
-    "Hearing absent voices is an auditory hallucination."
-   ],
-   [
-    "The mayor installed a device in my tooth to record my thoughts.",
+    "I see a man standing by my bed when no one is there.",
     1,
-    "A false belief that persists without evidence is a delusion."
+    "He is perceiving an object that is not present."
    ],
    [
-    "My legs feel so restless from this medicine that I have to keep walking.",
+    "The mayor put a device in my tooth to record my thoughts.",
     0,
-    "This describes akathisia, a real adverse effect."
+    "This is a fixed false belief without evidence."
    ],
    [
-    "I can see a man standing by my bed, even though you say no one is there.",
+    "I smell smoke that nobody else can detect.",
+    1,
+    "This is a sensory perception without an external source."
+   ],
+   [
+    "I am the rightful owner of this entire hospital.",
     0,
-    "Seeing something that is not present is a visual hallucination."
+    "This is a false belief, not a sensory experience."
    ]
   ]
  },
