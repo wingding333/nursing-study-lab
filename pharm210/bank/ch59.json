@@ -1,0 +1,997 @@
+[
+ {
+  "id": "m59-01",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Nasolacrimal occlusion: press over lacrimal sac 1-2 minutes",
+  "stem": "A nurse has just instilled atropine drops for Felix Grunwald, 64. Which action should the nurse take next to limit systemic absorption?",
+  "st": "Block the drain that carries drops into the nose and bloodstream.",
+  "src": "Ch 59 S5",
+  "o": [
+   [
+    "Press over the lacrimal sac for 1 to 2 minutes",
+    1,
+    "Occluding the tear drainage system keeps atropine in Felix's eye and out of the circulation."
+   ],
+   [
+    "Ask him to blink rapidly for 1 to 2 minutes",
+    0,
+    "Blinking pumps medication into the drainage duct and increases absorption."
+   ],
+   [
+    "Rub the closed eyelid gently for 1 to 2 minutes",
+    0,
+    "Rubbing can irritate the eye and does not occlude the duct."
+   ],
+   [
+    "Press on the outer corner of the eye for 10 seconds",
+    0,
+    "The lacrimal sac is at the inner corner, and 10 seconds is too short."
+   ]
+  ]
+ },
+ {
+  "id": "m59-02",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "sata",
+  "fx": "Correct eye drop instillation steps",
+  "stem": "A nurse is teaching Mei Lin Zhou, 40, to instill her atropine eye drops. Which steps should the nurse include? Select all that apply.",
+  "st": "Think clean, accurate placement, and keeping the drop in the eye.",
+  "src": "Ch 59 S5, S12; Std",
+  "o": [
+   [
+    "Wash hands before handling the bottle",
+    1,
+    "Hand hygiene prevents introducing organisms."
+   ],
+   [
+    "Tilt the head back and look up",
+    1,
+    "This position helps the drop land in the eye."
+   ],
+   [
+    "Pull the lower lid down to form a pocket",
+    1,
+    "The conjunctival sac holds the drop."
+   ],
+   [
+    "Keep the dropper tip from touching the eye or lashes",
+    1,
+    "Contact contaminates the bottle."
+   ],
+   [
+    "Place the drop directly onto the center of the cornea",
+    0,
+    "The cornea is sensitive; the drop belongs in the lower conjunctival sac."
+   ],
+   [
+    "Squeeze the eyes tightly shut after the drop",
+    0,
+    "Squeezing pushes medication out of the eye; close the lids gently."
+   ],
+   [
+    "Rinse the dropper tip with tap water after use",
+    0,
+    "Tap water can contaminate the dropper."
+   ]
+  ]
+ },
+ {
+  "id": "m59-03",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Separate different eye drops by 5 to 10 minutes",
+  "stem": "Ibrahim Saleh, 70, is prescribed atropine drops and a second ophthalmic solution in the same eye, both due at 0900. How should the nurse give them?",
+  "st": "The second drop should not wash out the first.",
+  "src": "Ch 59 S12",
+  "o": [
+   [
+    "Give one drop, wait 5 to 10 minutes, then give the other",
+    1,
+    "Spacing different drops allows the first to be absorbed before the second is added."
+   ],
+   [
+    "Give one drop and follow it immediately with the other",
+    0,
+    "The second drop would dilute and flush out the first."
+   ],
+   [
+    "Draw both solutions into one dropper and give them together",
+    0,
+    "Mixing contaminates the products and alters the dose."
+   ],
+   [
+    "Give one drop, wait 30 seconds, then give the other one",
+    0,
+    "Thirty seconds is not long enough for Ibrahim to absorb the first drop."
+   ]
+  ]
+ },
+ {
+  "id": "m59-04",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Hyperemia and inflammation increase ophthalmic drug absorption",
+  "stem": "A nurse is preparing to give atropine drops to Carmen Reyes, 33, whose eye is red and inflamed from uveitis. Which consideration should guide the nurse?",
+  "st": "Think about what extra blood flow does to absorption.",
+  "src": "Ch 59 S12",
+  "o": [
+   [
+    "Absorption is increased, so punctal occlusion is especially important",
+    1,
+    "Hyperemia and inflammation raise absorption, increasing the chance of systemic effects in Carmen."
+   ],
+   [
+    "Absorption is decreased, so an extra drop should be instilled each time",
+    0,
+    "Inflammation increases absorption, and adding drops without a prescription is unsafe."
+   ],
+   [
+    "Absorption is unchanged, so no special technique is needed for this eye",
+    0,
+    "Blood flow changes absorption, and technique still matters."
+   ],
+   [
+    "Absorption is blocked, so the drops should wait until redness resolves",
+    0,
+    "Atropine is used to treat uveitis, so it is given despite inflammation."
+   ]
+  ]
+ },
+ {
+  "id": "m59-05",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Bimatoprost lowers IOP by increasing aqueous humor outflow",
+  "stem": "Dorothy Engstrom, 68, has open-angle glaucoma and asks how her new bimatoprost drops work. Which explanation should the nurse give?",
+  "st": "Prostaglandin analogs open the drain.",
+  "src": "Ch 59 S6",
+  "o": [
+   [
+    "\"They increase the outflow of fluid from your eye to lower its pressure.\"",
+    1,
+    "Bimatoprost is a prostaglandin analog that increases aqueous humor outflow, lowering IOP."
+   ],
+   [
+    "\"They block beta receptors so that your eye produces less fluid.\"",
+    0,
+    "This describes timolol."
+   ],
+   [
+    "\"They constrict your pupil by stimulating cholinergic receptors.\"",
+    0,
+    "This describes pilocarpine."
+   ],
+   [
+    "\"They stimulate alpha receptors so that your eye makes less fluid.\"",
+    0,
+    "This describes brimonidine."
+   ]
+  ]
+ },
+ {
+  "id": "m59-06",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "sata",
+  "fx": "Bimatoprost causes pigmentation changes and eyelash growth",
+  "stem": "A nurse is teaching Alicia Fontaine, 59, about changes she may notice with bimatoprost drops. Which should the nurse include? Select all that apply.",
+  "st": "This drug affects pigment and hair growth as well as pressure.",
+  "src": "Ch 59 S6",
+  "o": [
+   [
+    "The colored part of the eye may become darker",
+    1,
+    "Iris hyperpigmentation can occur."
+   ],
+   [
+    "The eyelid skin may become darker",
+    1,
+    "Lid hyperpigmentation can occur."
+   ],
+   [
+    "Eyelashes may grow longer",
+    1,
+    "The drug prolongs the growth phase of lashes."
+   ],
+   [
+    "The eye may tear or feel sensitive to light",
+    1,
+    "Tearing and photophobia are listed adverse effects."
+   ],
+   [
+    "The pupil will stay very small",
+    0,
+    "Miosis is caused by pilocarpine."
+   ],
+   [
+    "The eyelashes will fall out",
+    0,
+    "Bimatoprost promotes lash growth rather than loss."
+   ],
+   [
+    "The white of the eye will turn yellow",
+    0,
+    "Yellow sclera suggests liver dysfunction, not this drug."
+   ]
+  ]
+ },
+ {
+  "id": "m59-07",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Bimatoprost lengthens the eyelash growth phase",
+  "stem": "Sienna Marsh, 26, with normal eye pressure, is prescribed topical bimatoprost for sparse eyelashes. Which statement should the nurse use to explain its action on the lashes?",
+  "st": "The cosmetic use depends on the hair growth cycle.",
+  "src": "Ch 59 S6",
+  "o": [
+   [
+    "It keeps lashes in the growth phase longer and increases pigment",
+    1,
+    "Applied topically, bimatoprost lengthens the growth phase and darkens lashes."
+   ],
+   [
+    "It thickens lashes by increasing tear production along the lid",
+    0,
+    "Tearing is an adverse effect and does not cause growth."
+   ],
+   [
+    "It reduces inflammation at the follicles so that lashes return",
+    0,
+    "Reducing inflammation describes a corticosteroid such as dexamethasone."
+   ],
+   [
+    "It blocks beta receptors that normally slow the growth of hair",
+    0,
+    "Beta blockade is the action of timolol, not bimatoprost."
+   ]
+  ]
+ },
+ {
+  "id": "m59-08",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "cloze",
+  "fx": "Bimatoprost is a prostaglandin analog; normal IOP below 21",
+  "stem": "A nurse is reviewing the plan for a client with ocular hypertension who takes bimatoprost. Complete the statement.",
+  "st": "Name the drug class, then the pressure target.",
+  "src": "Ch 59 S4, S6",
+  "s": "Bimatoprost belongs to the {0} class, and a normal intraocular pressure is below {1}.",
+  "b": [
+   [
+    [
+     "prostaglandin analog",
+     1,
+     "Bimatoprost is the prototype prostaglandin analog."
+    ],
+    [
+     "beta-adrenergic blocker",
+     0,
+     "Timolol is the prototype beta blocker."
+    ],
+    [
+     "alpha2-adrenergic agonist",
+     0,
+     "Brimonidine is the prototype alpha2 agonist."
+    ]
+   ],
+   [
+    [
+     "21 mm Hg",
+     1,
+     "Normal intraocular pressure is below 21 mm Hg."
+    ],
+    [
+     "31 mm Hg",
+     0,
+     "A pressure of 31 mm Hg is elevated and threatens the optic nerve."
+    ],
+    [
+     "41 mm Hg",
+     0,
+     "This is markedly elevated."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m59-09",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Timolol drops are contraindicated in asthma",
+  "stem": "A nurse is reviewing the histories of four clients who have new prescriptions for timolol eye drops. For which client should the nurse question the prescription?",
+  "st": "An eye beta blocker can still act on the lungs.",
+  "src": "Ch 59 S7; Std",
+  "o": [
+   [
+    "A 24-year-old who uses an inhaler for persistent asthma",
+    1,
+    "Absorbed timolol blocks beta2 receptors and can cause severe bronchospasm."
+   ],
+   [
+    "A 50-year-old who takes levothyroxine for low thyroid",
+    0,
+    "Hypothyroidism is not a contraindication."
+   ],
+   [
+    "A 67-year-old who had cataract surgery 2 years ago",
+    0,
+    "Timolol is also used for aphakic glaucoma, so cataract surgery is not a barrier."
+   ],
+   [
+    "A 45-year-old who has seasonal allergic rhinitis",
+    0,
+    "Nasal allergy alone does not involve the bronchospasm risk of asthma."
+   ]
+  ]
+ },
+ {
+  "id": "m59-10",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "sata",
+  "fx": "Cardiac conditions that contraindicate timolol eye drops",
+  "stem": "A nurse is reviewing the chart of Harold Quint, 76, before giving a first dose of timolol eye drops. Which findings should the nurse report before giving the drug? Select all that apply.",
+  "st": "Beta blockers slow the heart and weaken contraction.",
+  "src": "Ch 59 S7; Std",
+  "o": [
+   [
+    "Heart rate of 48/min",
+    1,
+    "Timolol can worsen bradycardia."
+   ],
+   [
+    "Second-degree heart block",
+    1,
+    "Beta blockade further slows conduction."
+   ],
+   [
+    "Decompensated heart failure",
+    1,
+    "Reduced contractility can worsen failure."
+   ],
+   [
+    "Ocular hypertension",
+    0,
+    "This is an indication for timolol."
+   ],
+   [
+    "Chronic open-angle glaucoma",
+    0,
+    "This is an indication for timolol."
+   ],
+   [
+    "History of a corneal abrasion that has healed",
+    0,
+    "A healed abrasion does not contraindicate the drug."
+   ]
+  ]
+ },
+ {
+  "id": "m59-11",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Bradycardia signals systemic absorption of timolol",
+  "stem": "A nurse is assessing Yvonne Pritchard, 72, one week after she started timolol eye drops. Which finding requires immediate follow-up?",
+  "st": "Separate local irritation from a systemic effect.",
+  "src": "Ch 59 S7; Std",
+  "o": [
+   [
+    "Dizziness with a heart rate of 44/min",
+    1,
+    "This indicates systemic beta blockade and risks falls and poor perfusion."
+   ],
+   [
+    "Brief stinging after each drop is instilled",
+    0,
+    "Burning and stinging are common local effects."
+   ],
+   [
+    "Intraocular pressure of 18 mm Hg (below 21)",
+    0,
+    "This is within the normal range and shows the drug is working."
+   ],
+   [
+    "Heart rate of 72/min with no new symptoms",
+    0,
+    "This is a normal heart rate."
+   ]
+  ]
+ },
+ {
+  "id": "m59-12",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "bow",
+  "fx": "Systemic beta blockade from timolol drops causing bronchospasm and bradycardia",
+  "stem": "Clarence Whitaker, 79, has COPD and began timolol eye drops 3 days ago. Today he has new wheezing, shortness of breath, and fatigue. Heart rate is 50/min, respirations 28/min, SpO2 89%, and temperature 36.8 C (98.2 F). Complete the diagram: the most likely problem, 2 actions, and 2 parameters to monitor.",
+  "st": "New symptoms soon after a new drug, with no fever: think drug effect.",
+  "src": "Ch 59 S7; Std",
+  "c": [
+   [
+    "Systemic beta-blocker effects from timolol",
+    1,
+    "Wheezing and a heart rate of 50/min in a client with COPD fit systemic absorption of timolol."
+   ],
+   [
+    "Bacterial pneumonia",
+    0,
+    "He is afebrile and the timing and bradycardia point to the drug."
+   ],
+   [
+    "Allergic conjunctivitis",
+    0,
+    "This does not cause wheezing or bradycardia."
+   ],
+   [
+    "Atropine toxicity",
+    0,
+    "Atropine would cause tachycardia, and he is not taking it."
+   ]
+  ],
+  "a": [
+   [
+    "Hold the timolol and notify the provider",
+    1,
+    "Removing the cause is necessary, and an alternative glaucoma drug is needed."
+   ],
+   [
+    "Raise the head of the bed and apply prescribed oxygen",
+    1,
+    "This supports breathing with an SpO2 of 89%."
+   ],
+   [
+    "Instill a second timolol drop",
+    0,
+    "More drug would worsen the bronchospasm."
+   ],
+   [
+    "Have him lie flat to rest",
+    0,
+    "Lying flat increases the work of breathing."
+   ],
+   [
+    "Give a prescribed oral beta blocker",
+    0,
+    "Another beta blocker would worsen both problems."
+   ]
+  ],
+  "m": [
+   [
+    "Breath sounds and oxygen saturation",
+    1,
+    "These show whether bronchospasm is resolving."
+   ],
+   [
+    "Heart rate and blood pressure",
+    1,
+    "These track the cardiac effects of beta blockade."
+   ],
+   [
+    "Eyelash length",
+    0,
+    "This relates to bimatoprost."
+   ],
+   [
+    "Pupil diameter",
+    0,
+    "Pupil size does not reflect the systemic problem."
+   ],
+   [
+    "Daily urine ketones",
+    0,
+    "Ketones are unrelated to this reaction."
+   ]
+  ]
+ },
+ {
+  "id": "m59-13",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Ophthalmic ciprofloxacin treats bacterial conjunctivitis",
+  "stem": "Tobias Lindqvist, 19, has a red eye with thick yellow drainage and is diagnosed with bacterial conjunctivitis. Which prescription should the nurse expect?",
+  "st": "Bacterial infection needs an antibacterial.",
+  "src": "Ch 59 S10",
+  "o": [
+   [
+    "Ciprofloxacin ophthalmic drops",
+    1,
+    "Ciprofloxacin is a fluoroquinolone used for bacterial conjunctivitis."
+   ],
+   [
+    "Dexamethasone ophthalmic drops",
+    0,
+    "A corticosteroid treats allergic conjunctivitis and iritis but does not kill bacteria."
+   ],
+   [
+    "Brimonidine ophthalmic drops",
+    0,
+    "Brimonidine lowers pressure in glaucoma."
+   ],
+   [
+    "Atropine ophthalmic drops",
+    0,
+    "Atropine dilates the pupil for uveitis and examinations."
+   ]
+  ]
+ },
+ {
+  "id": "m59-14",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Ophthalmic antibacterials can cause superinfection",
+  "stem": "Ruth Abernathy, 63, has used ciprofloxacin drops for bacterial conjunctivitis longer than prescribed. She now has new white patches on the eye surface and worsening redness. Which complication should the nurse suspect?",
+  "st": "Long antibiotic use removes normal organisms.",
+  "src": "Ch 59 S10",
+  "o": [
+   [
+    "Superinfection with a resistant organism or fungus",
+    1,
+    "Prolonged antibacterial use allows other organisms to overgrow."
+   ],
+   [
+    "Expected clearing of the original bacterial infection",
+    0,
+    "New patches and worse redness are not signs of improvement."
+   ],
+   [
+    "Hyperpigmentation caused by the eye drops",
+    0,
+    "Pigment change is associated with bimatoprost."
+   ],
+   [
+    "Rise in eye pressure from a corticosteroid",
+    0,
+    "She is using an antibacterial, and pressure rise would not cause white patches."
+   ]
+  ]
+ },
+ {
+  "id": "m59-15",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "sata",
+  "fx": "Prevent spread and recurrence of bacterial conjunctivitis",
+  "stem": "A school nurse is teaching the parent of Noah Bergeron, 8, who is being treated for bacterial conjunctivitis. Which instructions should the nurse include? Select all that apply.",
+  "st": "Stop spread to others and finish treatment.",
+  "src": "Std",
+  "o": [
+   [
+    "Wash hands before and after touching the eyes",
+    1,
+    "Hand hygiene limits spread."
+   ],
+   [
+    "Give Noah his own towel and washcloth",
+    1,
+    "Shared linens spread bacteria."
+   ],
+   [
+    "Complete the prescribed course of drops",
+    1,
+    "Stopping early can allow the infection to return."
+   ],
+   [
+    "Wipe drainage with a fresh clean cloth or tissue each time",
+    1,
+    "This avoids reintroducing organisms."
+   ],
+   [
+    "Share the drops with a sibling who develops redness",
+    0,
+    "Sharing spreads organisms and treats without a diagnosis."
+   ],
+   [
+    "Save the leftover drops for the next infection",
+    0,
+    "Leftover antibiotics may be contaminated or inappropriate."
+   ],
+   [
+    "Stop the drops once the redness starts to fade",
+    0,
+    "Improvement does not mean the infection is cleared."
+   ]
+  ]
+ },
+ {
+  "id": "m59-16",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Fluoroquinolone hypersensitivity: question ciprofloxacin drops",
+  "stem": "A nurse is about to give a first dose of ciprofloxacin drops to Latoya Simmons, 48, for a corneal ulcer. Which history should cause the nurse to hold the drug and contact the provider?",
+  "st": "Cross-reaction occurs within the same drug class.",
+  "src": "Std",
+  "o": [
+   [
+    "Hives and throat swelling after taking levofloxacin",
+    1,
+    "Levofloxacin is also a fluoroquinolone, so Latoya could have a serious hypersensitivity reaction."
+   ],
+   [
+    "Nausea after taking an oral iron supplement",
+    0,
+    "This is a side effect of an unrelated drug."
+   ],
+   [
+    "Wearing contact lenses for the past 10 years",
+    0,
+    "Lens wear is a risk factor for corneal ulcer; lenses are removed, but the drug is not held."
+   ],
+   [
+    "Seasonal itching of both eyes each spring",
+    0,
+    "Seasonal allergy is not a fluoroquinolone allergy."
+   ]
+  ]
+ },
+ {
+  "id": "m59-17",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "No driving until atropine blurred vision clears",
+  "stem": "A nurse has taught Peter Nowak, 54, about atropine eye drops. Which client statement indicates a need for further teaching?",
+  "st": "Further teaching: find the unsafe plan.",
+  "src": "Ch 59 S5; Std",
+  "o": [
+   [
+    "\"I can drive home right after my drops are put in.\"",
+    1,
+    "Atropine blurs vision and causes light sensitivity, so Peter should not drive until vision clears."
+   ],
+   [
+    "\"I will wear sunglasses when I go outside.\"",
+    0,
+    "Sunglasses reduce photophobia."
+   ],
+   [
+    "\"The stinging should lessen over time.\"",
+    0,
+    "Stinging diminishes with time."
+   ],
+   [
+    "\"My pupil will probably look larger than usual.\"",
+    0,
+    "Mydriasis is the expected action."
+   ]
+  ]
+ },
+ {
+  "id": "m59-18",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mx",
+  "fx": "Expected atropine ocular effects versus findings to report",
+  "stem": "A nurse is following up with Angela Moretti, 37, who is using atropine drops for uveitis. For each finding, specify whether it is expected or should be reported.",
+  "st": "Anticholinergic: dilated and blurry is expected; whole-body signs are not.",
+  "src": "Ch 59 S5; Std",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected",
+   "Report"
+  ],
+  "rows": [
+   [
+    "Stinging when the drop goes in",
+    0,
+    "This is a common local effect that diminishes."
+   ],
+   [
+    "Sensitivity to bright light",
+    0,
+    "The dilated pupil lets in more light."
+   ],
+   [
+    "Blurred near vision",
+    0,
+    "Cycloplegia blurs vision."
+   ],
+   [
+    "Heart rate 128/min at rest",
+    1,
+    "Tachycardia suggests systemic absorption."
+   ],
+   [
+    "Confusion and restlessness",
+    1,
+    "CNS changes suggest anticholinergic toxicity."
+   ],
+   [
+    "Severe eye pain with halos around lights",
+    1,
+    "This suggests an acute rise in eye pressure."
+   ]
+  ]
+ },
+ {
+  "id": "m59-19",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "Systemic atropine toxicity: fever, flushing, tachycardia, confusion",
+  "stem": "A nurse is assessing Mateo Alvarez, 4, one hour after atropine eye drops. Mateo's skin is flushed and dry, temperature is 39.2 C (102.6 F), heart rate is 172/min, and he is not making sense. Which condition should the nurse suspect?",
+  "st": "Hot, dry, red, fast, and confused is the anticholinergic picture.",
+  "src": "Std",
+  "o": [
+   [
+    "Systemic anticholinergic toxicity",
+    1,
+    "These findings reflect atropine absorbed into Mateo's circulation; young children are especially vulnerable."
+   ],
+   [
+    "Allergic conjunctivitis",
+    0,
+    "This causes local itching and redness, not fever and confusion."
+   ],
+   [
+    "Cholinergic excess",
+    0,
+    "Cholinergic excess causes salivation, sweating, and diarrhea."
+   ],
+   [
+    "Expected mydriatic response",
+    0,
+    "The expected response is limited to the eye."
+   ]
+  ]
+ },
+ {
+  "id": "m59-20",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "Question atropine drops in narrow-angle glaucoma",
+  "stem": "A nurse is reviewing a prescription for atropine eye drops for Bernard Ochoa, 66, before a refraction exam. Which history should cause the nurse to question the prescription?",
+  "st": "Dilating the pupil can close an already narrow angle.",
+  "src": "Std",
+  "o": [
+   [
+    "Narrow-angle glaucoma",
+    1,
+    "Mydriasis can block aqueous outflow and cause an acute rise in pressure."
+   ],
+   [
+    "Presbyopia",
+    0,
+    "This age-related focusing problem is a refractive error and not a contraindication."
+   ],
+   [
+    "Myopia",
+    0,
+    "Atropine can be used when measuring refractive errors."
+   ],
+   [
+    "Healed blepharitis",
+    0,
+    "A resolved lid inflammation does not prevent dilation."
+   ]
+  ]
+ },
+ {
+  "id": "m59-21",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "sata",
+  "fx": "Brimonidine: MAOI and severe cardiovascular contraindications, BP and pruritus",
+  "stem": "A nurse is preparing to teach Nadia Kuznetsova, 62, who has a new prescription for brimonidine eye drops. Which statements about this medication are correct? Select all that apply.",
+  "st": "Alpha2 agonists have systemic effects and one key drug interaction.",
+  "src": "Ch 59 S8",
+  "o": [
+   [
+    "It should not be used if an MAO inhibitor was taken in the past 14 days",
+    1,
+    "Recent MAOI use is a contraindication."
+   ],
+   [
+    "Severe cardiovascular disease is a reason to avoid it",
+    1,
+    "This is a listed contraindication."
+   ],
+   [
+    "It can change blood pressure",
+    1,
+    "Blood pressure may rise or fall."
+   ],
+   [
+    "Itching is a fairly common effect",
+    1,
+    "Pruritus affects about 10 to 20% of clients."
+   ],
+   [
+    "It works by constricting the pupil",
+    0,
+    "Miosis is the action of pilocarpine."
+   ],
+   [
+    "It is used to treat bacterial eye infections",
+    0,
+    "It is a glaucoma drug, not an antibacterial."
+   ],
+   [
+    "It permanently darkens the iris",
+    0,
+    "Iris pigmentation is associated with bimatoprost."
+   ]
+  ]
+ },
+ {
+  "id": "m59-22",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "sata",
+  "fx": "Pilocarpine adverse effects: cholinergic signs and retinal detachment",
+  "stem": "A nurse is monitoring Vernon Hughes, 71, who uses pilocarpine eye drops. Which findings should the nurse recognize as possible adverse effects of this medication? Select all that apply.",
+  "st": "Cholinergic means wet; also watch the retina.",
+  "src": "Ch 59 S9",
+  "o": [
+   [
+    "Increased salivation",
+    1,
+    "This is a systemic cholinergic effect."
+   ],
+   [
+    "Nausea and diarrhea",
+    1,
+    "Cholinergic stimulation increases GI activity."
+   ],
+   [
+    "Excess tearing and eye burning",
+    1,
+    "Lacrimation and burning are listed effects."
+   ],
+   [
+    "Sudden flashes of light and a curtain over vision",
+    1,
+    "These suggest retinal detachment, which requires urgent care."
+   ],
+   [
+    "Widely dilated pupil",
+    0,
+    "Pilocarpine constricts the pupil."
+   ],
+   [
+    "Dry mouth",
+    0,
+    "This is an anticholinergic effect."
+   ],
+   [
+    "Constipation",
+    0,
+    "Cholinergic drugs increase bowel motility."
+   ]
+  ]
+ },
+ {
+  "id": "m59-23",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Ophthalmic dexamethasone can raise intraocular pressure",
+  "stem": "Gloria Tan, 57, will use dexamethasone eye drops for iritis. Which follow-up should the nurse tell her is most important?",
+  "st": "Name the serious eye effect of a steroid.",
+  "src": "Ch 59 S11",
+  "o": [
+   [
+    "Checks of the pressure inside her eye",
+    1,
+    "Corticosteroid drops can increase intraocular pressure."
+   ],
+   [
+    "Checks of her heart conduction by ECG",
+    0,
+    "This is not the main risk of the eye steroid."
+   ],
+   [
+    "Checks of changes in her eyelash length",
+    0,
+    "Lash growth is associated with bimatoprost."
+   ],
+   [
+    "Checks of her tendons for pain or swelling",
+    0,
+    "Tendon problems are associated with fluoroquinolones."
+   ]
+  ]
+ },
+ {
+  "id": "m59-24",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mx",
+  "fx": "Match brimonidine, pilocarpine, and dexamethasone to actions",
+  "stem": "A nurse is reviewing ophthalmic drugs with a student. For each description, select the matching medication.",
+  "st": "Sort by class: alpha2 agonist, cholinergic, corticosteroid.",
+  "src": "Ch 59 S8, S9, S11",
+  "rowHead": "Description",
+  "cols": [
+   "Brimonidine",
+   "Pilocarpine",
+   "Dexamethasone"
+  ],
+  "rows": [
+   [
+    "Alpha2 agonist that lowers aqueous humor production",
+    0,
+    "Brimonidine reduces production and increases outflow."
+   ],
+   [
+    "Produces miosis by stimulating cholinergic receptors",
+    1,
+    "Pilocarpine constricts the pupil."
+   ],
+   [
+    "Decreases neutrophils and inflammatory mediators",
+    2,
+    "This is the anti-inflammatory action of dexamethasone."
+   ],
+   [
+    "Used for acute angle-closure glaucoma",
+    1,
+    "Pilocarpine is used for angle-closure glaucoma."
+   ],
+   [
+    "Used for allergic conjunctivitis",
+    2,
+    "Dexamethasone decreases the allergic inflammation."
+   ]
+  ]
+ },
+ {
+  "id": "m59-25",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "cloze",
+  "fx": "Myopia versus presbyopia refractive errors",
+  "stem": "A nurse is explaining refractive errors to a client who is scheduled for an eye examination with atropine. Complete the statement.",
+  "st": "Match each term to the distance that is hard to see.",
+  "src": "Ch 59 S4",
+  "s": "A person who sees near objects well but distant objects poorly has {0}, while the age-related loss of near focus noticed around age 40 is {1}.",
+  "b": [
+   [
+    [
+     "myopia",
+     1,
+     "Myopia is nearsightedness."
+    ],
+    [
+     "hyperopia",
+     0,
+     "Hyperopia is farsightedness."
+    ],
+    [
+     "glaucoma",
+     0,
+     "Glaucoma is optic nerve damage, not a refractive error."
+    ]
+   ],
+   [
+    [
+     "presbyopia",
+     1,
+     "Presbyopia causes blurred near vision around age 40."
+    ],
+    [
+     "myopia",
+     0,
+     "Myopia affects distance vision."
+    ],
+    [
+     "blepharitis",
+     0,
+     "Blepharitis is inflammation of the eyelid."
+    ]
+   ]
+  ]
+ }
+]
