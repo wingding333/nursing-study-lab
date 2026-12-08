@@ -8,7 +8,7 @@ function alertHTML(){return `<div class=alertbar id=alertbar onpointerenter="ALH
 function alertStep(d){const ts=topics();if(!ts.length)return;ALI=(ALI+d+ts.length)%ts.length;const t=ts[ALI];const e=$('#al-txt');if(!e)return;
   $('#alertbar').classList.remove('fadein');void $('#alertbar').offsetWidth;$('#alertbar').classList.add('fadein');
   $('#al-pos').textContent=`${ALI+1} of ${ts.length}`;
-  $('#al-top').innerHTML=`<a href="#topic-${t.id}">Ch ${t.ch} ${label(t)} · ${esc(t.title)}</a>`;e.textContent=t.kc;
+  $('#al-top').innerHTML=`<a href="#topic-${t.id}">${chTag(t)} ${label(t)} · ${esc(t.title)}</a>`;e.textContent=t.kc;
   ALTOT=20000+Math.min(15000,Math.max(0,t.kc.length-140)*60);ALLEFT=ALTOT}
 function alertPause(){ALPAUSE=!ALPAUSE;store.set('alpause',ALPAUSE);const b=$('#al-pause');if(b){b.textContent=ALPAUSE?'▶':'❚❚';b.setAttribute('aria-label',ALPAUSE?'Resume alerts':'Pause alerts')}}
 function alertStart(){clearInterval(ALT);ALI=Math.floor(Math.random()*Math.max(1,topics().length));alertStep(0);
@@ -30,7 +30,7 @@ function spin(){const ts=swTopics();if(!ts.length)return;const t=swPick(ts),i=ts
   $('#swbtn').disabled=true;setTimeout(()=>{SPUN.add(t.id);store.set('spun',[...SPUN]);SWCUR={t,qs:SW.filter(q=>q.tp===t.id).slice(0,2),k:0};swShow();$('#swbtn').disabled=false},2700)}
 function swShow(){const h=$('#swq');if(!SWCUR||!h)return;const {t,qs,k}=SWCUR;
   if(k>=qs.length){h.innerHTML=`<div class=swdone>Done with <b>${esc(t.title)}</b>. <a href="#topic-${t.id}">Review the guide</a> or spin again.</div>`;return}
-  h.innerHTML=`<div class=swhead><span class="pill ${CH[t.ch].cls}">Landed on Ch ${t.ch} ${label(t)}</span><b>${esc(t.title)}</b><span class=pill>Question ${k+1} of ${qs.length}</span></div><div id=swqq></div>`;
+  h.innerHTML=`<div class=swhead><span class="pill ${CH[t.ch].cls}">Landed on ${chTag(t)} ${label(t)}</span><b>${esc(t.title)}</b><span class=pill>Question ${k+1} of ${qs.length}</span></div><div id=swqq></div>`;
   renderQ(qs[k],$('#swqq'),{onDone:()=>{const n=document.createElement('div');n.className='pager';n.innerHTML=`<span></span><button class="btn primary" onclick="SWCUR.k++;swShow()">${k+1<qs.length?'Next question →':'Finish'}</button>`;$('#swqq').appendChild(n)}})}
 function swSection(){const ts=swTopics();if(!ts.length)return'';const left=ts.filter(t=>!SPUN.has(t.id)).length;
   return `<div class="card spin"><div class=sec-h><h2>Spin the wheel</h2><p>2 fresh questions per spin · unspun first</p></div>

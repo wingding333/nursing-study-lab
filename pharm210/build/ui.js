@@ -30,7 +30,7 @@ function doSearch(q){if(!SIDX)buildIndex();q=q.trim();const box=$('#sres');if(q.
     let sc=terms.reduce((a,w)=>a+(ti.includes(w)?10:0)+Math.min(5,T.split(w).length-1),0);const p=T.indexOf(terms[0]);
     const st=Math.max(0,p-60),snip=(st?'…':'')+e.text.slice(st,st+170)+'…';return{e,sc,snip}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,12);
   const mark=s=>{let h=esc(s);terms.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
-  box.innerHTML=hits.length?hits.map(h=>`<button class=sr-it onclick="goSearch('${h.e.go}','${esc(terms[0]).replace(/'/g,'')}')"><span class=sr-top><span class="pill ${CH[h.e.ch].cls}">Ch ${h.e.ch}</span><span class=pill>${h.e.kind}</span><b>${mark(h.e.title)}</b></span><small>${mark(h.snip)}</small></button>`).join(''):`<div class=sr-none>No matches for "${esc(q)}"</div>`;
+  box.innerHTML=hits.length?hits.map(h=>`<button class=sr-it onclick="goSearch('${h.e.go}','${esc(terms[0]).replace(/'/g,'')}')"><span class=sr-top><span class="pill ${CH[h.e.ch].cls}">${CH[h.e.ch].tag}</span><span class=pill>${h.e.kind}</span><b>${mark(h.e.title)}</b></span><small>${mark(h.snip)}</small></button>`).join(''):`<div class=sr-none>No matches for "${esc(q)}"</div>`;
   box.classList.remove('hidden')}
 function goSearch(go,term){$('#sres').classList.add('hidden');document.body.classList.remove('sopen');location.hash=go;
   setTimeout(()=>{const root=$('#main');const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;

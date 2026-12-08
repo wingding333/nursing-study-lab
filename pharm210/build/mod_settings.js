@@ -1,5 +1,5 @@
 /* ---------- Settings (backlog #6): one place for every preference ----------
-   ADR: settings live in the existing n316e4:* localStorage keys (no new storage layer). Each control writes its key and
+   ADR: settings live in the existing n210e4:* localStorage keys (no new storage layer). Each control writes its key and
    calls the owning module's own API (Intr.setOn/setPace, Gx.setCalm/setGoal, applyTheme, LabCursor.set), so modules stay
    the source of truth and nothing here duplicates their logic. Alternative considered: a central settings object that
    modules read on every use — rejected because it would require edits across focus.js/app.js/run.js and re-plumbing.
@@ -8,7 +8,7 @@
    breakMin 5|10|15, landing <view>. */
 const SET=(()=>{
   const LAND=[['home','Home'],['guide','Study guide'],['quiz','Quiz bank'],['mock','Mock exam'],['ngn','NGN cases'],['sim','Sim lab'],['run','Code Run'],['cram','Cram sheet'],['night','Night before'],['redo','Redo missed']];
-  const PROGRESS=['gx','qres','reviewed','intrSeen','intrMiss','mockhist','ngndone','simdone','pmseen','runbest','rfbest','tribest','xbest','drills','meds','spun','cramflag','burnsim'];
+  const PROGRESS=['gx','qres','reviewed','intrSeen','intrMiss','mockhist','ngndone','simdone','pmseen','runbest','rfbest','tribest','xbest','drills','meds','spun','cramflag'];
   let confirmReset=false;
   const reducedOS=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
   const get={
@@ -104,14 +104,14 @@ const SET=(()=>{
         if(a==='test'){if(typeof Intr!=='undefined')Intr.fire();return}
         if(a==='reset'){confirmReset=true;paint();const d=r.querySelector('[data-act=cancelreset]');if(d)d.focus();return}
         if(a==='cancelreset'){confirmReset=false;paint();return}
-        if(a==='doreset'){PROGRESS.forEach(k=>{try{localStorage.removeItem('n316e4:'+k)}catch(x){}});
+        if(a==='doreset'){PROGRESS.forEach(k=>{try{localStorage.removeItem('n210e4:'+k)}catch(x){}});
           if(typeof Gx!=='undefined'){const keep={calm:Gx.S.calm,goal:Gx.S.goal};store.set('gx',{xp:0,days:[],daily:{},goal:keep.goal,best:0,calm:keep.calm})}
           confirmReset=false;location.hash='home';setTimeout(()=>location.reload(),60);return}}
       const k=b.dataset.k;if(!k||!set[k])return;
       if(b.getAttribute('role')==='switch')set[k](!get[k]());else if(b.dataset.v!=null)set[k](b.dataset.v);
       paint()});
     r.addEventListener('change',e=>{const s=e.target.closest('select[data-k]');if(s&&set[s.dataset.k]){set[s.dataset.k](s.value);paint()}})}
-  /* Rail entry (self-injecting; same pattern as addBurnSim in mod_nav.js). Placed last, after the Rest group. */
+  /* Rail entry (self-injecting; runtime injection). Placed last, after the Rest group. */
   function addNav(){const rail=document.querySelector('nav.rail');if(!rail||typeof rail.querySelector!=='function'||rail.querySelector('button[data-v=settings]'))return;
     const btn=document.createElement('button');btn.title='Settings';btn.dataset.v='settings';btn.setAttribute('onclick',"location.hash='settings'");
     btn.innerHTML=`<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><circle cx=12 cy=12 r=3 /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span>`;

@@ -26,3 +26,6 @@ function qbShow(){const host=$('#qbhost');if(!QBS)return;
 function trSection(tid){const qs=TR.filter(q=>q.tp===tid);if(!qs.length)return'';
   return `<section class="card trsec"><div class=trhead><b class=lab>Check yourself</b><span class=s>${qs.length} questions written only for this topic — not repeated in the quiz bank, wheel or monitor</span></div>${qs.map((q,i)=>`<div class=trq id="trq-${q.id}"></div>`).join('')}</section>`}
 VIEWS.topic.after=(tid)=>{const qs=TR.filter(q=>q.tp===tid);qs.forEach((q,i)=>{const h=document.getElementById('trq-'+q.id);if(h)renderQ(q,h,{counter:`Check ${i+1} of ${qs.length}`})})};
+
+/* The question card pill from qengine.js prints the internal chapter slot; show the lecture chapter instead. */
+{const base=renderQ;renderQ=function(q,host,opts){const uid=base(q,host,opts);const t=TOPIC(q.tp);const p=t&&document.querySelector('#'+uid+' .qmeta .pill');if(p)p.textContent=chTag(t)+' · '+label(t);return uid}}
