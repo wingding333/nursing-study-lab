@@ -2625,6 +2625,65 @@ html[data-ts="130"] .st-grid,html[data-ts="150"] .st-grid{grid-template-columns:
   html.a11y-ptr :is(a[href],button,select,summary,label,[role=button],[role=switch],[onclick],button *,a[href] *,[onclick] *){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='18' cy='18' r='15' fill='none' stroke='%23000' stroke-width='5'/%3E%3Ccircle cx='18' cy='18' r='15' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M18 18v26l7-6 5 9 7-3-5-9h10z' fill='%23FFE100' stroke='%23000' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18,pointer!important}
   html.a11y-ptr :is(input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='40' viewBox='0 0 32 40'%3E%3Cpath d='M8 4h16M8 36h16M16 4v32' fill='none' stroke='%23000' stroke-width='8'/%3E%3Cpath d='M8 4h16M8 36h16M16 4v32' fill='none' stroke='%23FFE100' stroke-width='4'/%3E%3C/svg%3E") 16 20,text!important}
 }
+
+/* ---- Decoration off (reduce glare and high contrast): gradient text, background bubbles ---- */
+html:is(.a11y-glare,.a11y-hc) :is(.dr-big,.bk-kick){background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+html:is(.a11y-glare,.a11y-hc) :is(.blob,.lava,.tubes,.wy-field,.wy-orb,.bk-aura,.bubbles-bg,.run-flashfx){display:none!important}
+html:is(.a11y-glare,.a11y-hc) .b-ways .way i::before,html:is(.a11y-glare,.a11y-hc) .b-ways .way i::after{display:none!important}
+
+/* ---- High contrast: no background images, then restore the few that carry meaning ---- */
+html.a11y-hc body *:not(select,.sk-sw,canvas),html.a11y-hc body *::before,html.a11y-hc body *::after{background-image:none!important}
+html.a11y-hc select{background-image:none!important;appearance:auto!important;-webkit-appearance:menulist!important;padding-right:8px!important}
+html.a11y-hc :is(.progressbar i,.xpbar em,.sp-bar i,.bs-prog i,.dr-bar i,.dr-tbar i,.xh-bar i,.ix-meter em,.cg-bar i,.simbar i){background-color:var(--accent)!important}
+
+/* literal colours that bypass tokens: solid-colour chips and buttons become outlined chips */
+html.a11y-hc body :is(.crl,.tri-kind,.gh,th.kh,.rf-o.no,.bs-bt button,.bs-chip,.bs-act-b,.bl-num,.bl-sp span,.xm-intro .btn.primary,.xm-intro .btn.primary span,.run-go,#runstartbtn,.ro-opt em,.rl em){
+  background-color:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important}
+html.a11y-hc body :is(header>b,.gt small,.xh-n b,.xh-sc,.rf-score,.xppop,.call-kind,td.flagH,td.flagL,.bs-flags,.bs-flags b){color:var(--ink)!important;opacity:1}
+html.a11y-hc body td.flagH,html.a11y-hc body td.flagL{font-weight:800;text-decoration:underline}
+/* dark monitor panels stay dark in both modes: light labels */
+html.a11y-hc body :is(.bmon-bar,.bm-who,.bm-vit,.bs-mh,.v) :is(span,small){color:#ECEAE3!important}
+html.a11y-hc body :is(.bm-vit .v.al,.bm-vit .v.al b,.v.bp b,.v.sp b,.v.hr b){color:#FFD470!important}
+html.a11y-hc body .bmon-lab{color:var(--crit)!important}
+html.a11y-hc body .run-vol input{background:var(--surface)!important;color:var(--ink)!important}
+/* SVG labels */
+html.a11y-hc #wheel text{fill:var(--on-accent)!important}
+html.a11y-hc g.simpin circle{fill:var(--accent)!important}
+html.a11y-hc g.simpin text{fill:var(--on-accent)!important}
+html.a11y-hc text.bsim-pct{fill:#fff!important;stroke:#000;stroke-width:4px;paint-order:stroke}
+/* dimmed (off) settings rows stay readable */
+html.a11y-hc .st-row.st-off{opacity:1}
+html.a11y-hc .st-row.st-off .st-ctl{border-left:3px dashed var(--line);padding-left:8px}
+/* control edges and selected state */
+html.a11y-hc body :is(.btn,.opt,.cell,.hlx,.chip,.ro-opt,.rl,input,select,textarea,.st-sw,.st-seg button){border:2px solid var(--line-strong)!important}
+html.a11y-hc .st-sw[aria-checked=false] .st-knob{background:var(--ink)}
+html.a11y-hc .st-sw[aria-checked=true] .st-knob{background:var(--on-accent)}
+html.a11y-hc body :is(.st-seg button,.chip,.ctabs button)[aria-checked=true],html.a11y-hc body :is(.chip[aria-pressed=true],.ctabs button[aria-selected=true],.xt.on,nav button[aria-current=page]){
+  background:var(--accent)!important;color:var(--on-accent)!important}
+html.a11y-hc body :is(.chip[aria-pressed=true],nav button[aria-current=page]) *{color:var(--on-accent)!important}
+html.a11y-hc mark,html.a11y-hc .hlx.on{background:#FFE100!important;color:#000!important}
+
+/* ---- Answer states never rely on colour alone ---- */
+.opt.on>span:last-child::after{content:" \2713 Selected";font-weight:800;white-space:nowrap;font-size:.85em}
+.graded .opt.on>span:last-child::after{content:" \2713 Your answer"}
+.cell.on::after{content:"\2713";display:block;font:900 calc(14px*var(--ts,1))/1 sans-serif;color:var(--on-accent)}
+.hlx.on::before{content:"\2713 ";font-weight:900}
+.ro-opt.sel::after{content:"\2713 Selected";font-weight:800;margin-left:auto;white-space:nowrap}
+.badge.bc::before,:is(.dr-opt,.sim-opt,.rf-o,.ix-chc.pick).ok::after{content:"\2713 ";font-weight:900}
+.badge.bi::before{content:"\2717 ";font-weight:900}
+:is(.dr-opt,.sim-opt,.rf-o).no::after,.ix-chc.pick.bad::after{content:"\2717 ";font-weight:900}
+:is(.sim-chip,.sim-slot,.tri-act,.tri-row,.tri-pt,.bs-act-b,.bs-sbo,.dr-chip).ok::before,:is(.tri-act,.tri-row,.tri-pt).right::before,.ix-z.ok::before,.ix-card.ok::before{content:"\2713 ";font-weight:900}
+:is(.sim-chip,.sim-slot,.bs-act-b,.bs-sbo,.dr-chip).no::before,:is(.tri-act,.tri-row,.tri-pt).wrong::before,.ix-z.bad::before,.ix-card.bad::before,.ix-mi.wrong::before{content:"\2717 ";font-weight:900}
+html.a11y-hc body .btn.primary{background:var(--accent)!important;color:var(--on-accent)!important}
+html.a11y-hc body .btn.primary *{color:var(--on-accent)!important}
+html.a11y-hc body .xppop{opacity:1!important}
+html.a11y-hc body :is(.gl-az button,.ix-grip,.copt,.bs-pb,.run-fs,.run-ab,.run-pz,.bs-act-b){border:2px solid var(--line-strong)!important}
+html.a11y-hc body :is(.run-fs,.run-ab,.run-pz){background:#1A1A1D!important;color:#ECEAE3!important;border-color:#A3A3AD!important}
+html.a11y-hc body :is(.bs-bt button,.bs-act-b,.bs-flags){opacity:1!important}
+html.a11y-hc body :is(.bs-act-b,.bs-bt button):disabled{border-style:dashed!important}
+html.a11y-hc input:is([type=checkbox],[type=radio]){accent-color:var(--accent);width:18px;height:18px;outline:1px solid var(--line-strong)}
+.run-th{min-width:0;overflow-wrap:anywhere}
+html[data-ts="130"] .run-th,html[data-ts="150"] .run-th,.run-th small{white-space:normal}
 </style>
 <script id=a11yboot>
 /* Accessibility prefs: applied here, in <head>, so the first paint is already correct. A11Y_DEFAULT is the only place defaults live. */

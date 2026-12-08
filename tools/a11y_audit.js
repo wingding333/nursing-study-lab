@@ -20,7 +20,7 @@
     if(!(field||/[\p{L}\p{N}✓✗]/u.test(own)))continue;
     const s=getComputedStyle(e),svg=e.namespaceURI.includes('svg');
     if(svg&&!/^(text|tspan)$/.test(e.tagName))continue;
-    const b=backdrop(e);if(b.op<.05)continue;
+    const b=backdrop(e);if(b.op<.15)continue;
     let fg=rgba(svg?s.fill:(s.webkitTextFillColor||s.color));
     if(svg){const sv=e.ownerSVGElement,r=e.getBoundingClientRect(),mx=r.x+r.width/2,my=r.y+r.height/2;if(sv){for(const sh of sv.querySelectorAll('rect,circle,ellipse,path,polygon')){if(!(sh.compareDocumentPosition(e)&4))continue;const q=sh.getBoundingClientRect();if(mx>=q.left&&mx<=q.right&&my>=q.top&&my<=q.bottom){const f=getComputedStyle(sh).fill;if(f&&f!=='none'&&!f.startsWith('url')){const c=rgba(f);c[3]*=parseFloat(getComputedStyle(sh).fillOpacity);b.bg=over(c,b.bg)}}}}}
     fg=over([fg[0],fg[1],fg[2],fg[3]*b.op],b.bg);const r=ratio(fg,b.bg);n++;

@@ -62,7 +62,7 @@ async def main():
                     await go(v); await audit(v, True)
                     await pg.evaluate(ANSWER); await audit(v + ':sel'); await pg.evaluate(SUBMIT); await pg.wait_for_timeout(60); await audit(v + ':graded')
                     if v in ('settings', 'more'): continue
-                    for i in range(4):
+                    for i in range(int(os.environ.get('STARTS','4'))):
                         await go(v)
                         if not await pg.evaluate(START, i): break
                         await pg.wait_for_timeout(250); await audit(f'{v}:c{i}', i == 0)
