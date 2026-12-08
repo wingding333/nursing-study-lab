@@ -1,0 +1,43 @@
+/* ===== Accessibility layer (loaded last). Scoped to html classes set in template.html, so "Standard + switches off" is V41.
+   ADR: override design tokens, then neutralise decoration, then patch the literal colours that bypass tokens.
+   Alternative: a second full stylesheet (rejected: drifts from the app). ===== */
+html:root[data-contrast=hcd]{
+  --bg:#121214;--surface:#1A1A1D;--surface2:#232327;--surface3:#35353B;--line:#7C7C86;--line-strong:#A3A3AD;
+  --ink:#ECEAE3;--ink2:#ECEAE3;--muted:#D6D3CA;--faint:#C4C1B8;--accent:#A8D1FF;--accent-hover:#C6E0FF;--accent-weak:#1E2A3C;--accent-ring:#A8D1FF;--on-accent:#0B1220;
+  --accent2:#7FE3F5;--pop:#FFB3D9;--ok:#86E8B0;--ok-bg:#12281D;--warn:#FFD470;--warn-bg:#2C2410;--crit:#FFB0A8;--crit-bg:#331A1A;--crit-text:#FFB0A8;--std:#8BE9FD;
+  --c50:#FFD470;--c50-bg:#2C2410;--c51:#79EBD8;--c51-bg:#102926;--c21:#FFBBDD;--c21-bg:#301A27;
+  --ms-bg:#1A1A1D;--ms-edge:#7C7C86;--grad:linear-gradient(#A8D1FF,#A8D1FF);--grad-soft:linear-gradient(#1A1A1D,#1A1A1D);color-scheme:dark}
+html:root[data-contrast=hcl]{
+  --bg:#F3F1E9;--surface:#FAF8F1;--surface2:#EDEADF;--surface3:#DDD9CB;--line:#68665E;--line-strong:#4A4943;
+  --ink:#111111;--ink2:#161616;--muted:#2B2B28;--faint:#3A3935;--accent:#0A357F;--accent-hover:#07265C;--accent-weak:#DCE5F6;--accent-ring:#0A357F;--on-accent:#FFFFFF;
+  --accent2:#07404F;--pop:#7A0C45;--ok:#044029;--ok-bg:#DDEFE2;--warn:#552B00;--warn-bg:#F6E8C8;--crit:#7F0E0E;--crit-bg:#F7DEDA;--crit-text:#7F0E0E;--std:#07404F;
+  --c50:#552B00;--c50-bg:#F6E8C8;--c51:#06403B;--c51-bg:#D8ECE7;--c21:#7A0C45;--c21-bg:#F5DDE8;
+  --ms-bg:#FAF8F1;--ms-edge:#68665E;--grad:linear-gradient(#0A357F,#0A357F);--grad-soft:linear-gradient(#FAF8F1,#FAF8F1);color-scheme:light}
+
+/* ---- Reduce glare (also always on in high contrast) ---- */
+html:is(.a11y-glare,.a11y-hc) *,html:is(.a11y-glare,.a11y-hc) *::before,html:is(.a11y-glare,.a11y-hc) *::after{
+  text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:is(.a11y-glare,.a11y-hc) body *:not(.cell,.run-stage){box-shadow:none!important}
+
+/* ---- Easier reading ---- */
+html.a11y-read body{font-weight:500;line-height:1.75;letter-spacing:.025em;word-spacing:.08em}
+html.a11y-read :is(p,li,td,th,dd,small,.stem,.opt,.ro-opt,.rorat,.rl,.hint){line-height:1.75!important;letter-spacing:.025em}
+html.a11y-read :is(p,li,td,.stem,.opt,.ro-opt,.rorat){font-weight:500}
+html.a11y-read .stem{font-weight:600}
+html.a11y-read a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+html:is(.a11y-read,.a11y-hc) body :focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px!important}
+html.a11y-read body :focus-visible{outline-width:5px!important}
+
+/* ---- Top-bar button and settings section ---- */
+.a11ybtn{font-weight:800;font-size:calc(16px*var(--ts,1));min-width:44px;justify-content:center;border-width:2px}
+.st-a11y{grid-column:1/-1;border-width:2px}
+.st-a11y .st-seg{flex-wrap:wrap}
+.st-a11y .st-seg button{white-space:normal;min-height:44px}
+html[data-ts="130"] .st-grid,html[data-ts="150"] .st-grid{grid-template-columns:minmax(0,1fr)}
+
+/* ---- Large high-contrast pointer (mouse/trackpad) ---- */
+@media (pointer:fine){
+  html.a11y-ptr,html.a11y-ptr *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M5 3v36l9-8 6 14 8-4-6-13h13z' fill='%23FFE100' stroke='%23000' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M5 3v36l9-8 6 14 8-4-6-13h13z' fill='none' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto!important}
+  html.a11y-ptr :is(a[href],button,select,summary,label,[role=button],[role=switch],[onclick],button *,a[href] *,[onclick] *){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='18' cy='18' r='15' fill='none' stroke='%23000' stroke-width='5'/%3E%3Ccircle cx='18' cy='18' r='15' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M18 18v26l7-6 5 9 7-3-5-9h10z' fill='%23FFE100' stroke='%23000' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18,pointer!important}
+  html.a11y-ptr :is(input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='40' viewBox='0 0 32 40'%3E%3Cpath d='M8 4h16M8 36h16M16 4v32' fill='none' stroke='%23000' stroke-width='8'/%3E%3Cpath d='M8 4h16M8 36h16M16 4v32' fill='none' stroke='%23FFE100' stroke-width='4'/%3E%3C/svg%3E") 16 20,text!important}
+}

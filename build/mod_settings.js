@@ -17,7 +17,11 @@ const SET=(()=>{
     calm:()=>typeof Gx!=='undefined'?!!Gx.S.calm:false,
     theme:()=>store.get('theme',null)||'auto',
     sound:()=>store.get('sound',true)!==false,
-    cursor:()=>store.get('cursor','default')==='bubbles'?'bubbles':'default',
+    contrast:()=>A11Y.get('contrast'),
+    textsize:()=>String(A11Y.get('text')),
+    glare:()=>A11Y.get('glare'),
+    easyread:()=>A11Y.get('read'),
+    pointer:()=>A11Y.get('pointer'),
     breakMode:()=>store.get('breakMode','alternate'),
     breakMin:()=>String(store.get('breakMin',5)),
     goal:()=>String(typeof Gx!=='undefined'?Gx.S.goal:25),
@@ -30,7 +34,11 @@ const SET=(()=>{
     calm:v=>{if(typeof Gx!=='undefined')Gx.setCalm(v)},
     theme:v=>{store.set('theme',v==='auto'?null:v);if(typeof applyTheme==='function')applyTheme()},
     sound:v=>{store.set('sound',v);store.set('runmute',!v);try{window.LabAudio&&window.LabAudio.setEnabled&&window.LabAudio.setEnabled(v)}catch(e){}},
-    cursor:v=>{typeof LabCursor!=='undefined'?LabCursor.set(v):store.set('cursor',v)},
+    contrast:v=>{A11Y.set('contrast',v);if(typeof applyTheme==='function')applyTheme()},
+    textsize:v=>A11Y.set('text',Number(v)),
+    glare:v=>A11Y.set('glare',v),
+    easyread:v=>A11Y.set('read',v),
+    pointer:v=>{typeof LabCursor!=='undefined'?LabCursor.set(v):A11Y.set('pointer',v)},
     breakMode:v=>store.set('breakMode',v),
     breakMin:v=>store.set('breakMin',Number(v)),
     goal:v=>{if(typeof Gx!=='undefined'){Gx.S.goal=Number(v);store.set('gx',Gx.S);if(Gx.paintChip)Gx.paintChip()}},
@@ -38,6 +46,7 @@ const SET=(()=>{
     guard:v=>{typeof LabGuard!=='undefined'?LabGuard.set(v):store.set('guard',v?'on':'off')},
     landing:v=>store.set('landing',v)};
   const IC={
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx=12 cy=12 r=3 />',
     bell:'<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0"/>',
     leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/>',
     sun:'<circle cx=12 cy=12 r=4 /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -56,14 +65,19 @@ const SET=(()=>{
   const group=(icon,title,body,cls='')=>`<section class="card st-group ${cls}"><h3>${ic(icon)}<span>${title}</span></h3>${body}</section>`;
   function body(){const ion=get.intrOn(),calm=get.calm(),ch=typeof Intr!=='undefined'?Intr.activeCh():null;
     return `<div class=st-grid>
+    ${group('eye','Accessibility',
+      row('Contrast','High contrast dark is the default.',seg('contrast',[['std','Standard'],['hcl','High contrast light'],['hcd','High contrast dark']],'Contrast'),' st-wide')+
+      row('Text size','',seg('textsize',[['100','100%'],['115','115%'],['130','130%'],['150','150%']],'Text size'),' st-wide')+
+      row('Reduce glare','Solid surfaces. No blur, glows, text shadows, gradient text or background bubbles.',sw('glare','Reduce glare'))+
+      row('Easier reading','Heavier text, wider spacing, underlined links, thicker focus outline.',sw('easyread','Easier reading'))+
+      row('Large pointer with bubble trail','Mouse and trackpad. The trail stops in calm mode or with reduced motion.',sw('pointer','Large pointer with bubble trail')),'st-a11y')}
     ${group('bell','Shift interruptions',
       row('Interruptions','Incoming calls while you study. In a chapter, calls come from that chapter.',sw('intrOn','Interruptions'))+
       row('Pace','Low = about half as often (default).',seg('intrPace',[['low','Low'],['normal','Normal']],'Interruption pace'),ion?'':' st-off')+
       row('Try one now','',`<button class="btn st-test" data-act=test ${ion?'':'disabled'}>Ring a call</button>`,ion?'':' st-off'))}
     ${group('leaf','Motion & look',
       row('Calm mode','Stops background animation, bubbles and confetti.'+(reducedOS()?' Your device already asks for reduced motion.':''),sw('calm','Calm mode'))+
-      row('Theme','',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'))+
-      row('Cursor','Bubbles trail your mouse. Mouse/trackpad only.',seg('cursor',[['default','Default'],['bubbles','Bubbles']],'Cursor style'),calm||reducedOS()?' st-off':''))}
+      row('Theme',get.contrast()==='std'?'':'Set by Contrast. Choose Standard to use Theme.',seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Theme'),get.contrast()==='std'?'':' st-off'))}
     ${group('breath','Breaks',
       row('Break visual','Alternate rotates breathing circle, box breathing and mandala.',seg('breakMode',[['alternate','Alternate'],['circle','Circle'],['box','Box'],['mandala','Mandala']],'Break visual'),' st-wide')+
       row('Break length','',seg('breakMin',[['5','5 min'],['10','10 min'],['15','15 min']],'Break length')))}
@@ -102,6 +116,9 @@ const SET=(()=>{
   /* Default landing: only when the page opens with no hash (a shared deep link still wins). Runs before boot()'s first route(). */
   function landing(){if(typeof history==='undefined'||!history.replaceState)return;const l=store.get('landing','home');if(!location.hash&&l!=='home'&&LAND.some(x=>x[0]===l))history.replaceState(null,'','#'+l)}
   landing();
+  /* Top-bar "Aa": one tap to the Accessibility section from any view. */
+  if(typeof window!=='undefined')window.openA11y=()=>{const go=()=>{const s=document.querySelector('.st-a11y');if(!s)return;s.scrollIntoView({block:'start'});const b=s.querySelector('[aria-checked=true]')||s.querySelector('button');if(b)b.focus({preventScroll:true})};
+    if(location.hash==='#settings')go();else{location.hash='settings';setTimeout(go,60)}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addNav);else addNav();
   return {view,after,paint,get,set}})();
 VIEWS.settings=()=>SET.view();

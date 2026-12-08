@@ -40,7 +40,7 @@ async def run(b, w, h, sch, tag):
     # defaults
     check(await pg.evaluate("Intr.pace()") == 'low', f'{tag} default pace low')
     # segmented controls persist
-    segs = {'intrPace': ('normal', 'normal'), 'theme': ('dark', 'dark'), 'cursor': ('bubbles', 'bubbles'),
+    segs = {'intrPace': ('normal', 'normal'), 'contrast': ('std', None), 'theme': ('dark', 'dark'), 'textsize': ('115', None),
             'breakMode': ('box', 'box'), 'breakMin': ('10', 10), 'goal': ('40', None)}
     for k, (v, exp) in segs.items():
         await pg.click(f'.st-seg button[data-k={k}][data-v="{v}"]'); await pg.wait_for_timeout(80)
@@ -62,7 +62,7 @@ async def run(b, w, h, sch, tag):
     check(await ls(pg, 'landing') == 'quiz', f'{tag} landing stored')
     # persistence across reload
     await pg.reload(); await pg.wait_for_timeout(400)
-    for k, v in [('intrPace', 'normal'), ('theme', 'dark'), ('cursor', 'bubbles'), ('breakMode', 'box'), ('breakMin', '10'), ('goal', '40')]:
+    for k, v in [('intrPace', 'normal'), ('theme', 'dark'), ('textsize', '115'), ('breakMode', 'box'), ('breakMin', '10'), ('goal', '40')]:
         check(await pg.evaluate(f"document.querySelector('.st-seg button[data-k={k}][data-v=\"{v}\"]').getAttribute('aria-checked')") == 'true', f'{tag} reload {k}')
     # landing on empty hash
     await pg.goto(URL); await pg.wait_for_timeout(400)
@@ -78,7 +78,7 @@ async def run(b, w, h, sch, tag):
         check(await pg.evaluate("document.documentElement.classList.contains('calm')"), f'{tag} calm applied')
         check(not await pg.evaluate("LabCursor.active()"), f'{tag} cursor off under calm')
         await pg.click('.st-sw[data-k=calm]'); await pg.wait_for_timeout(80)
-        await pg.click('.st-seg button[data-k=cursor][data-v=default]'); await pg.mouse.move(500, 500, steps=6)
+        await pg.click('.st-sw[data-k=pointer]'); await pg.mouse.move(500, 500, steps=6)
         check(not await pg.evaluate("LabCursor.active()"), f'{tag} cursor default unmounted')
     else:
         await pg.evaluate("document.dispatchEvent(new Event('x'))")
