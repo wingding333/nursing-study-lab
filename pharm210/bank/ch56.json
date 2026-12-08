@@ -1,0 +1,942 @@
+[
+ {
+  "id": "m56-01",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Haloperidol is indicated for Tourette syndrome",
+  "stem": "A nurse is reviewing new prescriptions for haloperidol. For which client is the prescription consistent with an approved use of the drug?",
+  "st": "Match the drug to its listed uses, then screen out dementia and non-psychotic complaints.",
+  "src": "Ch 56 S8",
+  "o": [
+   [
+    "Devon, 29, who has generalized anxiety disorder with difficulty falling asleep",
+    0,
+    "Anxiety and insomnia are not indications; the drug's adverse effects would not be justified for Devon."
+   ],
+   [
+    "Mateo, 16, who has Tourette syndrome with frequent motor and vocal tics",
+    1,
+    "Tourette syndrome is a listed use of haloperidol, along with acute psychosis and chronic schizophrenia."
+   ],
+   [
+    "Renee, 41, who has major depression with loss of pleasure and low motivation",
+    0,
+    "These are mood symptoms; haloperidol is not an antidepressant and does little for anhedonia or low motivation."
+   ],
+   [
+    "Harold, 84, who has Alzheimer disease with delusions that staff steal from him",
+    0,
+    "Haloperidol is not approved for dementia-related psychosis and raises the risk of death in older adults like Harold."
+   ]
+  ]
+ },
+ {
+  "id": "m56-02",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Haloperidol works best against positive symptoms of schizophrenia",
+  "stem": "A nurse is evaluating Priya, 24, who has schizophrenia and has taken haloperidol for 6 weeks. Which change best indicates the effect this drug is most likely to produce?",
+  "st": "First-generation agents mainly treat positive symptoms: things added to behavior.",
+  "src": "Ch 56 S6-S8",
+  "o": [
+   [
+    "She now starts conversations and shows a wider range of facial expression",
+    0,
+    "Blunted affect and poor speech are negative symptoms, which respond less to haloperidol than to atypical agents."
+   ],
+   [
+    "She has begun showering daily and choosing clean clothes without prompting",
+    0,
+    "Poor hygiene is a negative symptom; improvement can occur but is not the most likely effect of haloperidol."
+   ],
+   [
+    "She reports renewed enjoyment of painting, which she had given up last year",
+    0,
+    "Anhedonia is a negative symptom and is less responsive to first-generation drugs."
+   ],
+   [
+    "She no longer reports voices telling her that her food is poisoned",
+    1,
+    "Hallucinations and delusions are positive symptoms, which first-generation antipsychotics treat most effectively."
+   ]
+  ]
+ },
+ {
+  "id": "m56-03",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Acute psychosis: IM first, oral after control in 48 to 72 hours",
+  "stem": "A nurse is caring for Andre, 33, who was admitted with acute psychosis and is receiving IM haloperidol. His sister asks how long he will need injections. Which response should the nurse make?",
+  "st": "Recall the usual window for symptom control before the route changes.",
+  "src": "Ch 56 S14",
+  "o": [
+   [
+    "He will receive injections for 2 to 4 weeks, until the drug reaches its full effect.",
+    0,
+    "The 2 to 4 week onset applies to antidepressants; acute psychotic symptoms are usually controlled much sooner."
+   ],
+   [
+    "He will stay on injections for at least 1 year to prevent another acute episode.",
+    0,
+    "At least 1 year is the minimum duration of drug therapy after a first episode, not the duration of injections."
+   ],
+   [
+    "He can switch to tablets after the first injection if he agrees to swallow them.",
+    0,
+    "Agreement alone does not determine the switch; Andre's symptoms must first be controlled."
+   ],
+   [
+    "Symptoms are usually controlled in 48 to 72 hours, and then he takes it by mouth.",
+    1,
+    "Initial IM therapy is typically followed by oral dosing once symptoms are controlled, usually within 48 to 72 hours."
+   ]
+  ]
+ },
+ {
+  "id": "m56-04",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Maintenance antipsychotic is preferably once daily at bedtime",
+  "stem": "A nurse is preparing discharge teaching for Lucia, 27, who is moving from acute treatment to oral haloperidol maintenance. Which dosing schedule should the nurse expect to teach?",
+  "st": "Maintenance schedules favor adherence and sleeping through sedation.",
+  "src": "Ch 56 S14",
+  "o": [
+   [
+    "One dose only on days when voices return",
+    0,
+    "As-needed use invites relapse; maintenance therapy is continuous."
+   ],
+   [
+    "One dose each day, taken at bedtime",
+    1,
+    "Once-daily bedtime dosing is preferred for maintenance; it simplifies adherence and places sedation during sleep."
+   ],
+   [
+    "One dose each morning before going to work",
+    0,
+    "Once daily is correct, but morning dosing places sedation during Lucia's working hours."
+   ],
+   [
+    "Divided doses taken three times each day",
+    0,
+    "Multiple daily doses add burden and are not the preferred maintenance schedule."
+   ]
+  ]
+ },
+ {
+  "id": "m56-05",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "sata",
+  "fx": "Haloperidol plan: appropriate uses and limits in practice",
+  "stem": "A nurse is teaching a newly licensed nurse about the use of haloperidol. Which statements should the nurse include? Select all that apply.",
+  "st": "Judge each statement alone: use, route, limit, or symptom target.",
+  "src": "Ch 56 S8, S14",
+  "o": [
+   [
+    "It is approved to control agitation caused by dementia-related psychosis.",
+    0,
+    "It is not approved for this and increases the risk of death in older adults with dementia."
+   ],
+   [
+    "It can be stopped once hallucinations have been absent for 1 week.",
+    0,
+    "Therapy is indicated for at least 1 year after a first episode because relapse is common."
+   ],
+   [
+    "It relieves negative symptoms better than the atypical agents do.",
+    0,
+    "The reverse is true: atypical agents are more effective for negative symptoms."
+   ],
+   [
+    "It can be given IM when treatment of an acute episode begins.",
+    1,
+    "Initial therapy for acute episodes may require IM administration and hospitalization."
+   ],
+   [
+    "It can be used for acute psychotic episodes.",
+    1,
+    "Acute psychosis is a listed use."
+   ],
+   [
+    "It can be used long term for chronic schizophrenia.",
+    1,
+    "Chronic schizophrenia is a listed use, and therapy often continues for years."
+   ]
+  ]
+ },
+ {
+  "id": "m56-06",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Dystonia: neck twisting and upward eye deviation is priority",
+  "stem": "A nurse is caring for four clients who take haloperidol. Which client should the nurse assess first?",
+  "st": "Prioritize airway threat and sudden onset over slow or expected effects.",
+  "src": "Ch 56 S10",
+  "o": [
+   [
+    "Kofi, 22, whose neck has suddenly twisted to one side with his eyes rolled upward",
+    1,
+    "This is acute dystonia; muscle spasm can extend to the tongue and throat and threaten the airway, so it needs immediate treatment."
+   ],
+   [
+    "Gloria, 70, who walks with a shuffling gait and has a hand tremor while resting",
+    0,
+    "These are drug-induced parkinsonism signs; she needs fall precautions but is not the most urgent."
+   ],
+   [
+    "Marta, 57, who has had lip smacking and tongue protrusion for the past 3 months",
+    0,
+    "This is tardive dyskinesia; it must be reported but has developed slowly and is not an immediate threat."
+   ],
+   [
+    "Sunil, 45, who is pacing the hall and says that he cannot make his legs be still",
+    0,
+    "This is akathisia; it is distressing and needs follow-up after the airway risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56-07",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Fever and rigidity on haloperidol signals neuroleptic malignant syndrome",
+  "stem": "A nurse is caring for Terrence, 38, who started haloperidol 5 days ago. He is confused and diaphoretic with a temperature of 39.8 C (103.6 F), heart rate 128/min, and rigid arms and legs. Which action should the nurse take first?",
+  "st": "Fever plus rigidity plus confusion on an antipsychotic: stop the cause first.",
+  "src": "Ch 56 S10, Std",
+  "o": [
+   [
+    "Give the prescribed benztropine and reassess in 30 minutes",
+    0,
+    "Anticholinergics treat dystonia and parkinsonism; they do not treat this syndrome and can impair heat loss."
+   ],
+   [
+    "Hold the haloperidol and notify the provider immediately",
+    1,
+    "Terrence's findings indicate neuroleptic malignant syndrome; the antipsychotic must be stopped and emergency care started."
+   ],
+   [
+    "Apply soft restraints and move him to a quiet, dim room",
+    0,
+    "His confusion has a medical cause; restraints add muscle injury and delay treatment."
+   ],
+   [
+    "Give acetaminophen and the next scheduled haloperidol dose",
+    0,
+    "Another dose worsens the reaction, and an antipyretic does not remove the cause."
+   ]
+  ]
+ },
+ {
+  "id": "m56-08",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mx",
+  "fx": "Distinguishing tardive dyskinesia, akathisia, and parkinsonism findings",
+  "stem": "A nurse is assessing Ingrid, 61, who has taken haloperidol for several years. For each finding, specify whether it indicates tardive dyskinesia, akathisia, or parkinsonism.",
+  "st": "Involuntary face movements, inability to sit still, or slowed and stiff.",
+  "src": "Ch 56 S10",
+  "rowHead": "Finding",
+  "cols": [
+   "Tardive dyskinesia",
+   "Akathisia",
+   "Parkinsonism"
+  ],
+  "rows": [
+   [
+    "Masked facial expression with drooling",
+    2,
+    "Masked facies and drooling are parkinsonism signs."
+   ],
+   [
+    "Frequent facial grimacing while at rest",
+    0,
+    "Involuntary facial grimaces are typical of tardive dyskinesia."
+   ],
+   [
+    "Repeated lip smacking and tongue protrusion",
+    0,
+    "Repetitive mouth and tongue movements are typical of tardive dyskinesia."
+   ],
+   [
+    "Small shuffling steps with muscle rigidity",
+    2,
+    "Shuffling gait and rigidity are parkinsonism signs."
+   ],
+   [
+    "Rocks from foot to foot and cannot remain seated",
+    1,
+    "Motor restlessness and inability to be still define akathisia."
+   ]
+  ]
+ },
+ {
+  "id": "m56-09",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Haloperidol QT prolongation risks torsades; check ECG",
+  "stem": "A nurse is reviewing data for Walter, 66, who is prescribed haloperidol. His ECG shows a QTc of 520 ms (expected under 450 ms), and his potassium is 3.0 mEq/L (3.5 to 5.0). Which action should the nurse take?",
+  "st": "Two risks for the same dysrhythmia: question the drug before giving it.",
+  "src": "Ch 56 S9",
+  "o": [
+   [
+    "Give the dose and repeat the ECG at the next routine visit",
+    0,
+    "Giving it now exposes him to torsades de pointes and sudden death."
+   ],
+   [
+    "Give the dose at bedtime so that he is resting during the peak",
+    0,
+    "Bedtime dosing addresses sedation, not a ventricular dysrhythmia."
+   ],
+   [
+    "Withhold the dose and report both findings to the provider",
+    1,
+    "Haloperidol prolongs the QT interval; with Walter's long QTc and low potassium it could trigger torsades de pointes."
+   ],
+   [
+    "Give the dose by the IM route to avoid any effect on the heart",
+    0,
+    "Changing the route does not remove the cardiac risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56-10",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Third-trimester haloperidol exposure causes newborn EPS and withdrawal",
+  "stem": "A nurse is caring for a newborn whose mother, Yesenia, 30, took haloperidol throughout the third trimester. For which findings should the nurse monitor the newborn?",
+  "st": "The FDA warning for newborns names two problem groups.",
+  "src": "Ch 56 S9",
+  "o": [
+   [
+    "Tooth bud staining and slowed growth of long bones",
+    0,
+    "These are tetracycline effects and are unrelated to haloperidol."
+   ],
+   [
+    "Low absolute neutrophil count and signs of infection",
+    0,
+    "Agranulocytosis is the major concern with clozapine, not the newborn warning for haloperidol."
+   ],
+   [
+    "High blood glucose and a large weight for gestation",
+    0,
+    "Hyperglycemia and weight gain are metabolic effects tied to clozapine."
+   ],
+   [
+    "Extrapyramidal signs and drug withdrawal symptoms",
+    1,
+    "The FDA warns of extrapyramidal and withdrawal symptoms in newborns exposed to haloperidol, especially in the third trimester."
+   ]
+  ]
+ },
+ {
+  "id": "m56-11",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "sata",
+  "fx": "Older adult with dementia: haloperidol raises mortality risk",
+  "stem": "A nurse is questioning a prescription for haloperidol for Eleanor, 86, who has vascular dementia and paranoid delusions. Which information supports the nurse's concern? Select all that apply.",
+  "st": "Separate the boxed warning facts from other haloperidol facts that do not fit her.",
+  "src": "Ch 56 S8-S9",
+  "o": [
+   [
+    "The drug carries a boxed warning for older adults with dementia-related psychosis.",
+    1,
+    "The boxed warning applies directly to Eleanor."
+   ],
+   [
+    "The warning applies only when the drug is given by the IM route.",
+    0,
+    "The warning is not limited to one route."
+   ],
+   [
+    "The drug is not approved to treat dementia-related psychosis.",
+    1,
+    "Haloperidol lacks FDA approval for this use."
+   ],
+   [
+    "Deaths in such clients have been higher than in those given a placebo.",
+    1,
+    "Studies showed increased mortality compared with placebo."
+   ],
+   [
+    "Reported deaths were caused mainly by severe loss of neutrophils.",
+    0,
+    "Fatal agranulocytosis is associated with clozapine."
+   ],
+   [
+    "Reported deaths were related to cardiovascular or infectious causes.",
+    1,
+    "These were the causes identified in the warning."
+   ]
+  ]
+ },
+ {
+  "id": "m56-12",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "cloze",
+  "fx": "Name the extrapyramidal reaction and drug-induced restlessness correctly",
+  "stem": "A nurse is documenting findings for two clients who take haloperidol: Rashad, 19, and Helen, 52.",
+  "st": "Twisting spasm and restlessness have different names.",
+  "src": "Ch 56 S10",
+  "s": "Rashad's twisting, repetitive contractions of the neck and tongue should be documented as {0}. Helen's inner restlessness with constant pacing should be documented as {1}.",
+  "b": [
+   [
+    [
+     "dystonia",
+     1,
+     "Twisting, repetitive movements of the neck and tongue describe dystonia."
+    ],
+    [
+     "tardive dyskinesia",
+     0,
+     "Tardive dyskinesia appears as lip smacking, tongue protrusion, and grimacing."
+    ],
+    [
+     "parkinsonism",
+     0,
+     "Parkinsonism causes rigidity, tremor, and slowed movement."
+    ]
+   ],
+   [
+    [
+     "dystonia",
+     0,
+     "Dystonia is a sustained or twisting spasm, not pacing."
+    ],
+    [
+     "psychotic agitation",
+     0,
+     "Her restlessness is a motor adverse effect; mislabeling it can lead to a dose increase that worsens it."
+    ],
+    [
+     "akathisia",
+     1,
+     "Motor restlessness and inability to be still describe akathisia."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m56-13",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine fever and sore throat suggests agranulocytosis",
+  "stem": "A nurse in a clinic receives a call from Dominic, 35, who has taken clozapine for 2 months. He reports a sore throat and a temperature of 38.6 C (101.5 F). Which instruction should the nurse give?",
+  "st": "Infection signs on clozapine require a blood count now.",
+  "src": "Ch 56 S11, Std",
+  "o": [
+   [
+    "Stop clozapine on your own and restart it when your throat is better",
+    0,
+    "He needs testing; unsupervised stopping and restarting is unsafe and does not assess the count."
+   ],
+   [
+    "Rest, drink fluids, and call back if the fever lasts more than 3 days",
+    0,
+    "Waiting 3 days could allow an overwhelming infection."
+   ],
+   [
+    "Come in today to have a white blood cell and neutrophil count drawn",
+    1,
+    "Fever and sore throat may signal fatal agranulocytosis; Dominic needs an immediate blood count."
+   ],
+   [
+    "Take acetaminophen and keep the routine laboratory visit next week",
+    0,
+    "Masking the fever delays detection of neutropenia."
+   ]
+  ]
+ },
+ {
+  "id": "m56-14",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine low ANC requires holding the dose",
+  "stem": "A nurse is reviewing morning data for Beatrice, 44, who takes clozapine. Her absolute neutrophil count is 800/mm3 (2,500 to 8,000), compared with 3,100/mm3 at the previous draw. Which action should the nurse take?",
+  "st": "A sharp fall in neutrophils is a stop-and-report finding.",
+  "src": "Ch 56 S11, Std",
+  "o": [
+   [
+    "Give the clozapine and teach her to eat more foods that contain iron",
+    0,
+    "Iron supports red blood cells and does not correct drug-induced neutropenia."
+   ],
+   [
+    "Give the clozapine and recheck the count at the next monthly draw",
+    0,
+    "Continuing the drug could drop her count further with fatal results."
+   ],
+   [
+    "Give half of the dose and document the count as an expected effect",
+    0,
+    "This is a dangerous adverse effect, and nurses do not change doses without a prescription."
+   ],
+   [
+    "Hold the clozapine, notify the provider, and protect her from infection",
+    1,
+    "An ANC below 1,000/mm3 calls for interrupting clozapine and watching closely for infection."
+   ]
+  ]
+ },
+ {
+  "id": "m56-15",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine severe constipation can progress to bowel emergency",
+  "stem": "A nurse is assessing Julian, 50, who takes clozapine. Which finding requires immediate follow-up?",
+  "st": "Find the finding that signals a complication, not a nuisance effect.",
+  "src": "Ch 56 S11, Std",
+  "o": [
+   [
+    "No bowel movement for 5 days with a firm, distended abdomen",
+    1,
+    "Clozapine can cause severe constipation that progresses to obstruction or ileus; Julian needs urgent evaluation."
+   ],
+   [
+    "Drooling that dampens his pillow most nights",
+    0,
+    "Excess salivation is a common clozapine effect that is bothersome but not usually urgent."
+   ],
+   [
+    "A weight gain of 0.5 kg (1.1 lb) since last month",
+    0,
+    "Weight must be tracked, but this small change is not urgent."
+   ],
+   [
+    "Daytime sleepiness during the first week of therapy",
+    0,
+    "Early sedation is expected and should be monitored for safety."
+   ]
+  ]
+ },
+ {
+  "id": "m56-16",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine myocarditis: chest pain, dyspnea, tachycardia, fever",
+  "stem": "A nurse is caring for Simone, 28, who began clozapine 3 weeks ago. She reports fatigue, chest pain, and shortness of breath. Her heart rate is 124/min and temperature is 38.1 C (100.6 F). Which complication should the nurse suspect?",
+  "st": "Chest symptoms early in clozapine therapy point to the heart.",
+  "src": "Ch 56 S11",
+  "o": [
+   [
+    "Myocarditis",
+    1,
+    "Early chest pain, dyspnea, tachycardia, and fever fit clozapine-associated myocarditis and need immediate evaluation."
+   ],
+   [
+    "Diabetic ketoacidosis",
+    0,
+    "Clozapine can raise glucose, but she has chest pain without thirst, polyuria, or acidotic findings."
+   ],
+   [
+    "Akathisia with anxiety",
+    0,
+    "Akathisia causes restlessness, not fever and chest pain."
+   ],
+   [
+    "Neuroleptic malignant syndrome",
+    0,
+    "That syndrome features marked muscle rigidity and confusion, which Simone does not have."
+   ]
+  ]
+ },
+ {
+  "id": "m56-17",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "sata",
+  "fx": "Clozapine metabolic monitoring and hyperglycemia findings",
+  "stem": "A nurse is planning follow-up for Marcus, 39, who takes clozapine and has a fasting glucose of 118 mg/dL (74 to 106). Which actions should the nurse include? Select all that apply.",
+  "st": "Think metabolic: glucose, weight, and diabetes symptoms.",
+  "src": "Ch 56 S11, Std",
+  "o": [
+   [
+    "Track weight and waist measurement over time",
+    1,
+    "Weight gain is a significant clozapine risk."
+   ],
+   [
+    "Teach him to report increased thirst and frequent urination",
+    1,
+    "These are symptoms of worsening hyperglycemia."
+   ],
+   [
+    "Advise him to drink fruit juice before each dose",
+    0,
+    "Juice would raise his already high glucose."
+   ],
+   [
+    "Review food choices and a plan for regular activity",
+    1,
+    "Diet and exercise help limit weight gain and high glucose."
+   ],
+   [
+    "Tell him to stop clozapine until the glucose is normal",
+    0,
+    "Stopping on his own risks relapse; the provider decides on drug changes."
+   ],
+   [
+    "Monitor fasting glucose or A1C at scheduled intervals",
+    1,
+    "Clozapine can cause hyperglycemia, and Marcus's value is already high."
+   ]
+  ]
+ },
+ {
+  "id": "m56-18",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine increases seizure risk",
+  "stem": "A nurse is reviewing the history of Noor, 31, before the first dose of clozapine. Which finding should the nurse report to the provider before giving the drug?",
+  "st": "Match each history item to a clozapine boxed risk.",
+  "src": "Ch 56 S11",
+  "o": [
+   [
+    "A family history of age-related hearing loss",
+    0,
+    "Hearing loss is not linked to clozapine's serious effects."
+   ],
+   [
+    "A wrist fracture that healed 2 years ago",
+    0,
+    "A healed fracture does not affect clozapine safety."
+   ],
+   [
+    "A seizure disorder diagnosed in adolescence",
+    1,
+    "Clozapine carries a boxed warning for seizures, so Noor's history requires review and precautions."
+   ],
+   [
+    "Seasonal allergies treated with a nasal spray",
+    0,
+    "This history does not match a major clozapine risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56-19",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "bow",
+  "fx": "Bow-tie: recognize and respond to clozapine agranulocytosis",
+  "stem": "A nurse is caring for Cedric, 47, who takes clozapine and reports weakness and mouth sores for 2 days. Temperature 39.0 C (102.2 F), WBC 1,600/mm3 (5,000 to 10,000), absolute neutrophil count 400/mm3 (2,500 to 8,000). Select the condition he is most likely experiencing, 2 actions to take, and 2 parameters to monitor.",
+  "st": "Start with the count; it names the condition and drives actions and monitoring.",
+  "src": "Ch 56 S11, Std",
+  "c": [
+   [
+    "Hyperglycemic crisis",
+    0,
+    "No glucose findings, thirst, or polyuria are present."
+   ],
+   [
+    "Neuroleptic malignant syndrome",
+    0,
+    "He has fever but no rigidity or confusion, and the syndrome does not cause this neutrophil loss."
+   ],
+   [
+    "Agranulocytosis",
+    1,
+    "A neutrophil count of 400/mm3 with fever and mouth sores indicates agranulocytosis."
+   ],
+   [
+    "Myocarditis",
+    0,
+    "He reports no chest pain or dyspnea."
+   ]
+  ],
+  "a": [
+   [
+    "Give the next clozapine dose with food",
+    0,
+    "Any further dose can deepen the neutropenia."
+   ],
+   [
+    "Give benztropine for muscle rigidity",
+    0,
+    "He has no rigidity, and benztropine does not raise neutrophils."
+   ],
+   [
+    "Place him on neutropenic precautions",
+    1,
+    "He has very little defense against infection."
+   ],
+   [
+    "Stop clozapine and notify the provider",
+    1,
+    "The causative drug must be discontinued."
+   ],
+   [
+    "Obtain a rectal temperature every hour",
+    0,
+    "Rectal measurement can injure mucosa and seed infection in a neutropenic client."
+   ]
+  ],
+  "m": [
+   [
+    "Absolute neutrophil count",
+    1,
+    "Shows whether bone marrow is recovering."
+   ],
+   [
+    "Signs of infection and temperature trend",
+    1,
+    "Detects sepsis early."
+   ],
+   [
+    "Serum lithium level",
+    0,
+    "He takes no lithium."
+   ],
+   [
+    "Abnormal involuntary movement score",
+    0,
+    "Useful for tardive dyskinesia, not this acute problem."
+   ],
+   [
+    "Daily abdominal girth",
+    0,
+    "Not related to loss of neutrophils."
+   ]
+  ]
+ },
+ {
+  "id": "m56-20",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Atypical agents carry lower EPS and tardive dyskinesia risk",
+  "stem": "A nurse is explaining to Hana, 26, why her provider is changing her from a first-generation antipsychotic to clozapine. Which advantage of clozapine should the nurse describe?",
+  "st": "Pick the benefit; the other choices reverse a known clozapine risk.",
+  "src": "Ch 56 S11",
+  "o": [
+   [
+    "It removes the need for routine blood tests during long-term therapy",
+    0,
+    "Neutrophil monitoring is required because of agranulocytosis."
+   ],
+   [
+    "It is less likely to cause weight gain and increases in blood glucose",
+    0,
+    "Clozapine is associated with significant weight gain and hyperglycemia."
+   ],
+   [
+    "It is less likely to cause abnormal movements such as tardive dyskinesia",
+    1,
+    "Second-generation agents like clozapine have a lower risk of extrapyramidal effects and tardive dyskinesia."
+   ],
+   [
+    "It lowers the chance of seizures in people who have had one before",
+    0,
+    "Clozapine increases seizure risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56-21",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "First-week goal: decrease symptoms, normalize sleeping and eating",
+  "stem": "A nurse is writing a care plan for Owen, 21, who was admitted 1 day ago with acute psychosis and started on haloperidol. Which goal is most appropriate for the first week?",
+  "st": "Early goals are basic and physiological; social and vocational goals come later.",
+  "src": "Ch 56 S12",
+  "o": [
+   [
+    "He will manage all self-care and daily living tasks independently",
+    0,
+    "Improved self-care follows initial stabilization, and full function is a long-term goal."
+   ],
+   [
+    "He will use new coping skills to return to full-time college classes",
+    0,
+    "Coping with the environment is a long-term goal."
+   ],
+   [
+    "He will take part in two group social activities each day",
+    0,
+    "Increased socialization is a later goal."
+   ],
+   [
+    "Symptoms will decrease and he will resume regular sleeping and eating",
+    1,
+    "The first-week goal is to reduce symptoms and normalize sleep and eating patterns."
+   ]
+  ]
+ },
+ {
+  "id": "m56-22",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Therapy duration: at least 1 year after first episode",
+  "stem": "A nurse is teaching Amara, 23, who is taking haloperidol after her first psychotic episode and now feels well. Which statement by Amara indicates understanding?",
+  "st": "Separate first-episode duration from the duration after repeated episodes.",
+  "src": "Ch 56 S15",
+  "o": [
+   [
+    "I can stop the medication after I feel well for 1 month.",
+    0,
+    "Early stopping leads to a high rate of relapse."
+   ],
+   [
+    "I should expect to stay on medication for at least 1 year.",
+    1,
+    "Drug therapy is indicated for at least 1 year after the initial episode."
+   ],
+   [
+    "I only need to restart it if the voices come back again.",
+    0,
+    "Low-dose continuous therapy, not intermittent use, prevents recurrence."
+   ],
+   [
+    "I must take it for at least 5 years because of this episode.",
+    0,
+    "At least 5 years or lifelong applies after multiple episodes."
+   ]
+  ]
+ },
+ {
+  "id": "m56-23",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Delusion is a fixed false belief despite evidence",
+  "stem": "A nurse is caring for Victor, 55, who has schizophrenia and takes haloperidol. Which statement by Victor should the nurse document as a delusion?",
+  "st": "A delusion is a belief; a hallucination is a sensation.",
+  "src": "Ch 56 S3-S4",
+  "o": [
+   [
+    "I hear two voices arguing about me when the room is completely quiet.",
+    0,
+    "Hearing absent voices is an auditory hallucination."
+   ],
+   [
+    "The mayor installed a device in my tooth to record my thoughts.",
+    1,
+    "A false belief that persists without evidence is a delusion."
+   ],
+   [
+    "My legs feel so restless from this medicine that I have to keep walking.",
+    0,
+    "This describes akathisia, a real adverse effect."
+   ],
+   [
+    "I can see a man standing by my bed, even though you say no one is there.",
+    0,
+    "Seeing something that is not present is a visual hallucination."
+   ]
+  ]
+ },
+ {
+  "id": "m56-24",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "sata",
+  "fx": "Negative symptoms of schizophrenia that atypical agents target",
+  "stem": "A nurse is documenting a baseline for Chloe, 32, who is starting clozapine. Which findings should the nurse record as negative symptoms of schizophrenia? Select all that apply.",
+  "st": "Negative symptoms are losses of normal function.",
+  "src": "Ch 56 S7",
+  "o": [
+   [
+    "Speaks in a jumbled, disorganized way",
+    0,
+    "Disorganized speech is listed as a positive symptom."
+   ],
+   [
+    "Has stopped bathing and changing clothes",
+    1,
+    "Poor grooming and hygiene are negative symptoms."
+   ],
+   [
+    "Hears a voice commenting on her actions",
+    0,
+    "Hallucinations are positive symptoms."
+   ],
+   [
+    "Does not start or complete daily tasks",
+    1,
+    "Avolition is a negative symptom."
+   ],
+   [
+    "Has no interest in activities she once enjoyed",
+    1,
+    "Anhedonia is a negative symptom."
+   ],
+   [
+    "Believes her neighbors are poisoning her",
+    0,
+    "Delusions are positive symptoms."
+   ],
+   [
+    "Shows little emotional expression",
+    1,
+    "Blunted affect is a negative symptom."
+   ]
+  ]
+ },
+ {
+  "id": "m56-25",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "cloze",
+  "fx": "Dopamine activity linked to positive versus negative symptoms",
+  "stem": "A nurse is explaining schizophrenia symptoms to the family of Elijah, 20, who has been prescribed haloperidol.",
+  "st": "Positive means excess activity; haloperidol blocks the receptor involved.",
+  "src": "Ch 56 S6-S8",
+  "s": "Elijah's hallucinations are linked to {0} activity of dopamine, and haloperidol is thought to act by {1} dopamine receptors in the brain.",
+  "b": [
+   [
+    [
+     "absent",
+     0,
+     "Dopamine activity is not absent in schizophrenia."
+    ],
+    [
+     "decreased",
+     0,
+     "Underactivity is associated with negative symptoms."
+    ],
+    [
+     "increased",
+     1,
+     "Positive symptoms relate to overactivity of dopamine."
+    ]
+   ],
+   [
+    [
+     "stimulating",
+     0,
+     "Stimulating dopamine receptors would be expected to worsen positive symptoms."
+    ],
+    [
+     "blocking",
+     1,
+     "First-generation antipsychotics block postsynaptic dopamine receptors."
+    ],
+    [
+     "increasing the number of",
+     0,
+     "The drug's proposed action is blockade, not creating receptors."
+    ]
+   ]
+  ]
+ }
+]
