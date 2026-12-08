@@ -1,0 +1,113 @@
+=== Ch 57 S1 ===
+Chapter 57
+
+Drug Therapy for Attention Deficit Hyperactivity Disorder and Narcolepsy
+
+=== Ch 57 S2 ===
+ADHD
+2
+Attention deficit hyperactivity disorder
+One of the most common mental disorders affecting children
+Usually diagnosed between 3 and 8 years of age
+Continues into adolescence and adulthood in 20% to 30% of cases
+Diagnosis of ADHD in adults has greatly increased in recent years.
+Characterized by inattention, impulsiveness, and overactivity
+
+=== Ch 57 S3 ===
+Clinical Manifestations 
+3
+ Occurs in various and multiple environments in the child’s life- school, home, places of worship, recreational activities. Needs to happen in two or more settings for diagnosis. 
+ Hyperactivity- fidgeting, squirming in seats, excessive running/climbing even when inappropriate, disruptive play during quiet activities. Inattention: messy work, careless mistakes, appearance of daydreaming. 
+Can lead to low self-esteem and strained peer relations. 
+Symptoms worsen in situations that require sustained attention.
+Early diagnosis and treatment are essential.
+Evidence suggests that behavior management combined with pharmacotherapy yields the best outcomes.
+
+=== Ch 57 S4 ===
+Goals of ADHD Therapy
+4
+Control symptoms
+
+Facilitate learning
+
+Promote social development and peer relationships
+
+Treatment based on individual signs and symptoms
+
+=== Ch 57 S5 ===
+Narcolepsy 
+5
+Common chronic sleep disorder of daytime sleepiness with:
+Cataplexy episodic: sudden loss of muscle tone that emotional reactions may trigger
+Hypnagogic hallucinations: vivid, often frightening, dreamlike experiences that occur while dozing, falling asleep, or awakening.
+Sleep paralysis: temporary inability to move or talk on waking.
+Excessive sleepiness and sleep attacks at inappropriate times- like at work. 
+Affects males and females equally
+Not to be confused with insomnia
+
+=== Ch 57 S6 ===
+Treatment of Narcolepsy
+6
+Based on individual symptoms and therapeutic response
+Prevention of sleep deprivation
+Regular sleep and waking times
+Avoiding shift work
+Short naps might be helpful.
+
+=== Ch 57 S7 ===
+Stimulants
+7
+Act by facilitating the initiation and transmission of nerve impulses that excite other cells
+Include amphetamines, amphetamine-related drugs, and xanthines
+In ADHD, the drugs improve academic performance, behavior, and interpersonal relationships.
+In narcolepsy, the drugs improve the performance of daily activities.
+Misuse and abuse can occur.
+Overdoses may occur.
+
+=== Ch 57 S8 ===
+Amphetamines 
+8
+Prototype: dextroamphetamine (ProCentra)
+Schedule II drugs
+High potential for drug misuse and dependence
+Sold as street drugs and misused often
+Action: acts in the CNS to release norepinephrine from nerves and increases norepinephrine, dopamine, dopamine and serotonin in the brain.  Increases alertness, elevates mood, suppresses appetite, and improves physical performance. In those with ADHD, has a paradoxical effect which is not well understood. 
+Use: ADHD and narcolepsy. 
+Adverse effects: tachycardia, dysrhythmias, HTN.  Can cause anxiety, NVD, anorexia.  Black box warning for misuse potential, which can cause sudden death from CV events. 
+Should get ECG and BP reading before starting. 
+Contraindicated in those with CV disorders- angina, dysrhythmias, hypertension, severe agitation/anxiety, pregnancy, history of illicit drug use. 
+
+=== Ch 57 S9 ===
+Question 
+9
+Which finding is indicative of an adverse effect of dextroamphetamine?
+a. increased appetite
+b. respiratory depression
+c. sedation
+d. cardiac dysrhythmias
+
+=== Ch 57 S10 ===
+Amphetamine-Related Drugs
+10
+Prototype: methylphenidate
+ Resembles amphetamines and has the same effects
+Schedule II drugs
+Risk of abuse and dependence
+Action: blocks reuptake of norepinephrine and dopamine- suppresses appetite, increases alertness, elevates mood. The efficacy in ADHD is paradoxical and not well understood. 
+Use: Can be used for ADHD and narcolepsy- there are extended- and immediate-release options
+Adverse effects: tachycardia, dysrhythmias, HTN, anxiety, hyperactivity, insomnia, alopecia, exfoliative dermatitis, leukopenia, anemia, weight loss. Priapism is possible 
+Contraindicated: CV conditions, history of drug misuse, hyperthyroidism. 
+Black box warning: risk of dependence
+
+
+=== Ch 57 S11 ===
+Other Medications
+11
+Selective norepinephrine reuptake inhibitor
+Prototype: atomoxetine (Strattera) 
+Second-line drug for the treatment of ADHD- low risk of misuse/dependance- not controlled. Black box warning for children/young adults: increased risk of SI. 
+Antihypertensive drug
+Prototype: guanfacine
+Used for ADHD- thought to delay-related firing in the prefrontal cortex, affecting behavioral inhibition. Lowers BP and HR/ Can cause bradycardia/hypotension. 
+Sodium oxybate (prototype); sodium salt of GABA
+For treatment of cataplexy and excessive daytime sleepiness with narcolepsy. Black box warning: potential CNS depression/ abuse and misuse; only used in those not responsive to other means. 

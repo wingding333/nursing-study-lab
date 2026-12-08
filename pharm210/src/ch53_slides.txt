@@ -1,0 +1,263 @@
+=== Ch 53 S1 ===
+Chapter 53
+
+Drug Therapy for Seizure Disorders and Skeletal Muscle Disorders
+
+=== Ch 53 S2 ===
+Seizure Disorders
+2
+Seizure: brief episode of abnormal electrical activity in the brain’s nerve cells
+May occur as a single event- when would that be seen? 
+May occur in a chronic, recurrent pattern
+Epilepsy- usually begins in childhood or adolescence. If it begins in adulthood, usually from a secondary cause like a brain tumor. 
+Convulsion: tonic–clonic type of seizure characterized by spasmodic contractions of involuntary muscles
+Muscle spasm: sudden, involuntary, painful muscle contraction that occurs with musculoskeletal trauma
+Spasticity: increased muscle tone or contraction and stiff, awkward movements
+
+=== Ch 53 S3 ===
+Epilepsy 
+3
+Usually requires long-term therapy
+
+Characterized by sudden, abnormal, hypersynchronous firing of neurons
+
+Diagnosed by
+Clinical signs and symptoms of seizure activity
+Presence of abnormal brain wave patterns on EEG
+
+=== Ch 53 S4 ===
+Seizure Classifications #1
+4
+Partial seizures
+Begin in a specific area of the brain
+Often indicate a localized brain lesion
+Birth injury, Trauma, Stroke, Tumor
+Partial seizures (continued)
+Symptoms range from simple motor and sensory effects to More complex abnormal movements and bizarre behavior
+
+
+
+=== Ch 53 S5 ===
+Seizure Classifications 
+5
+Partial seizures (continued)
+Movements are usually
+Automatic
+Repetitive
+Inappropriate to the situation
+Chewing, swallowing
+Aversive movements (automatisms)
+Partial seizures (continued)
+Simple partial seizures
+Consciousness not impaired
+Complex partial seizures
+Level of consciousness is decreased.
+
+
+=== Ch 53 S6 ===
+Seizure Classifications #5
+6
+Generalized seizures
+Bilateral
+Symmetric
+No discernible point of origin in the brain
+Most common type
+Tonic–clonic: stiffening/jerking; normally lasts 1-2 minutes 
+Aura can be present
+
+=== Ch 53 S7 ===
+Seizure Classifications #6
+7
+Generalized seizures (continued)
+Absence seizure
+Alteration in consciousness that lasts only a few seconds
+Myoclonic
+Contraction of a muscle or group of muscles
+Akinetic
+Absence of movement- “drop seizures” sudden loss of muscle tone- lasting about 15 seconds
+
+=== Ch 53 S8 ===
+Seizure Classifications #7
+8
+Status epilepticus
+Life-threatening emergency
+Characteristics include:
+Generalized tonic–clonic convulsions lasting for several minutes (usually longer than 5 minutes) 
+Or 
+Generalized tonic–clonic convulsions occurring at close intervals, during which consciousness is not regained 
+
+=== Ch 53 S9 ===
+Seizure Classifications #8
+9
+Status epilepticus (continued)
+Characteristics include (continued):
+Hypotension, hypoxia, and cardiac dysrhythmias
+High risk of permanent brain damage and death
+Unless prompt, appropriate treatment is instituted
+
+=== Ch 53 S10 ===
+Seizure Classifications #9
+10
+Status epilepticus (continued)
+Causes
+Abruptly stopping AEDs in diagnosed seizure disorders
+Brain trauma or tumors
+Systemic or CNS infections
+Alcohol withdrawal, drug overdose
+
+=== Ch 53 S11 ===
+Antiseizure Drugs
+11
+Usually controls seizure activity
+Do not cure the underlying disorder
+Difficulties
+Trials of different drugs
+Monotherapy versus combination therapy
+Titrating dosage
+Difficulties (continued)
+Lack of seizure control during drug selection and titration
+Social stigma
+Adverse medication effects
+Often leading to poor adherence
+Undesirable drug interactions
+
+
+=== Ch 53 S12 ===
+Barbiturates
+12
+Prototype: phenobarbital
+Action: Depresses the CNS by inhibiting the conduction of impulses in the ascending reticular activating system, thus depressing the cerebral cortex and cerebellar function
+Used as a sedative and antiepileptic agent in the treatment of generalized tonic–clonic and partial seizures
+Parenteral form used to control acute seizures
+
+=== Ch 53 S13 ===
+Barbiturate Adverse Effects
+13
+CNS depression
+Cognitive impairment with sedation
+Somnolence, agitation, confusion, vertigo, and nightmares
+Stevens-Johnson syndrome
+Black box warning: possible dependence even when taken at standard dosages, potential for life-threatening withdrawal, CNS depression/respiratory depression, and increased risk of SI. 
+Contraindications: liver failure, pregnancy, any state that causes respiratory depression 
+
+=== Ch 53 S14 ===
+Benzodiazepines
+14
+Prototype: diazepam
+Action: exact mechanism unknown; thought to act on the limbic system to produce skeletal muscle relaxation. 
+Used as antidepressants, antiepileptics, or skeletal muscle relaxants
+In those with seizures: Used for the treatment of severe recurrent convulsive seizures and status epilepticus 
+
+=== Ch 53 S15 ===
+Benzodiazepines 
+15
+Adverse effects: depression, disorientation, restlessness, and confusion. In the first 2 weeks of treatment, paradoxical excitatory reactions may occur. The most serious cardiovascular adverse effect is cardiovascular collapse with bradycardia and hypotension. Also, potentially life-threatening tachycardia may occur. There is a Black Boxed Warning: possible misuse, abuse, addiction, life-threatening withdrawal; combining these medications with opioids increases the risk of respiratory arrest. 
+Contraindications include acute narrow-angle glaucoma, shock, coma, acute alcohol intoxication, and pregnancy.
+Teaching: do not skip doses; do not stop abruptly- will need a slow taper. 
+
+=== Ch 53 S16 ===
+Question 
+16
+A patient is taking phenobarbital for a seizure disorder. Which of the following statements indicates that the patient should be seen by a healthcare provider immediately?
+a. “I have a rash that started on my trunk, and now it is on my arms and legs.”
+b. “I will rest if I feel tired.”
+c. “I take my medication routinely and do not skip doses.”
+d. “I have my blood levels checked if my breathing decreases.”
+
+=== Ch 53 S17 ===
+Gamma-Aminobutyric Acid Structural Analogs
+17
+Prototype: gabapentin
+Used as an adjunct in the treatment of partial seizures and postherpetic neuralgia (FDA-approved)
+Many off-label uses, including alcohol withdrawal, chronic refractory cough, generalized anxiety disorder, fibromyalgia, hiccups, neuropathic pain, and restless leg syndrome
+Action: Ability to inhibit postsynaptic responses and block post-tetanic potentiation, which can both quiet the receiving neuron’s response and prevent the synapse from temporarily strengthening after use- keeping synaptic transmission in check. 
+
+
+=== Ch 53 S18 ===
+Gamma-Aminobutyric Acid Structural Analogs
+18
+Adverse effects: dizziness, somnolence, insomnia, and ataxia. Other reported adverse effects are pruritus, dry mouth, dyspepsia, nausea, vomiting, and suicidal ideation.
+Teaching: do not stop abruptly; take with food to lessen GI upset. 
+
+=== Ch 53 S19 ===
+Hydantoins
+19
+Prototype: phenytoin
+Oldest and most widely used antiepileptic
+Often the drug of choice, especially in adults
+Action: Stabilizes the neuronal membrane by delaying the influx of sodium ions into the neurons and preventing the excitability caused by excessive stimulation
+Use:  to control tonic–clonic seizures, psychomotor seizures, and non-epileptic seizures
+
+=== Ch 53 S20 ===
+Hydantoin Adverse Effects 
+20
+Ataxia, drowsiness, lethargy, Nausea and vomiting, Gingival hyperplasia (common especially in children: , increased risk of osteoporosis (with long term use- effects vitamin D metabolism. 
+Uncommon reactions: Allergy, hepatitis, nephritis, bone marrow depression, and mental confusion
+Patient teaching: wear a medical alert bracelet stating seizure disorder. Do not stop suddenly. Take contraceptives if able to become pregnant and sexually active, as this medication is known to cause birth defects. Get regular dental checkups. 
+Needs drug levels monitored! Low levels= seizure risk. High levels= nystagmus, lethargy, coma, and death. 
+
+=== Ch 53 S21 ===
+Histone Deacetylase Inhibitor 
+21
+Prototype: Valproate (Depakote, Depakote ER
+Pharmacokinetics
+Action: of valproate is not understood, but it is thought to produce antiepileptic activity by increasing GABA effects, thus decreasing electrical activity.
+
+Use: alone or in combination with other AEDs for the treatment of simple and complex absence seizures, and prescribers also order the drug for the treatment of seizures related to Lennox–Gastaut syndrome (a rare, severe form of childhood-onset epilepsy. It is marked by multiple types of hard-to-treat seizures, distinct brain wave patterns, and developmental delays)
+
+=== Ch 53 S22 ===
+Histone Deacetylase Inhibitor 
+22
+Adverse effects: The most life-threatening adverse effects are pancreatitis and hepatic failure. Other significant adverse effects include altered bleeding time, thrombocytopenia, bruising, and hemorrhage. GI adverse effects are nausea, vomiting, indigestion, diarrhea, and abdominal cramps. CNS adverse effects include sedation, tremor, emotional upset, weakness, and suicidal ideation, as well as brain atrophy.
+Black box warnings Instructs patients to discontinue valproate at any sign of pancreatitis. The development of this condition is life-threatening. 2. Points out that valproate is a teratogenic medication. Patients of childbearing age should not take the drug without using two forms of birth control. Valproate can cause major congenital malformations, particularly neural tube defects. 3. Instruct the patient to check for signs of bleeding or bruising. Altered bleeding times may occur. The nurse should tell the patient to have platelet counts, bleeding time determination, and clotting times according to the prescriber’s orders. 
+Contraindications: include significant hepatic impairment as well as a hypersensitivity reaction to the drug.
+Needs drug levels checked! High levels are associated with pancreatitis, liver failure, and lethargy. Low levels: seizure risk 
+
+=== Ch 53 S23 ===
+Monitoring Antiepileptic Drug Therapy 
+23
+Periodic measurement of serum drug levels
+Document blood levels and connections with
+Drug dosages, seizure control, or adverse drug effects
+Assess
+Therapeutic failures
+Drug malabsorption
+Client noncompliance
+Guide dosage adjustments.
+Evaluate possible drug-related adverse effects.
+
+=== Ch 53 S24 ===
+Drug Therapy Failure
+24
+Causes
+Nonadherence, inadequate drug dosage
+Incorrect diagnosis or medication for seizure type
+Too frequent changes or premature withdrawal
+Drug overdoses, use of alcohol, or recreational drugs
+
+=== Ch 53 S25 ===
+Skeletal Muscle Relaxants #1
+25
+Used to decrease muscle spasms or spasticity that occurs in neurologic and musculoskeletal disorders- in SCI, MS, ALS, acute muscle injury/spasm. 
+Mechanism of action
+General depression of the CNS
+May involve blockage of nerve impulses
+
+=== Ch 53 S26 ===
+Skeletal Muscle Relaxants #2
+26
+Goal: relieve pain, muscle spasm, and muscle spasticity without impairing the ability to perform self-care activities
+
+Contraindications for use
+Abnormal kidney function or impaired hepatic function
+Respiratory depression
+Clients who must be alert for activities of daily living
+
+=== Ch 53 S27 ===
+Skeletal Muscle Relaxants #3
+27
+GABA derivatives (prototype: baclofen)
+Action:  exact mechanism of action unknown. It appears to reduce impulse transmission from the spinal cord to the skeletal muscle, thus decreasing muscle spasms.
+Use: primarily used to alleviate signs and symptoms of spasticity in patients with multiple sclerosis
+Adverse effects: transient drowsiness, dizziness, weakness, fatigue, confusion, headache, insomnia, hypotension, and urinary frequency. Elevated blood sugar may occur, requiring the administration of an oral hypoglycemic agent.
+Contraindications include known hypersensitivity to the drug and skeletal muscle spasms resulting from rheumatic disorders.

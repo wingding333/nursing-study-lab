@@ -1,0 +1,207 @@
+=== Ch 54 S1 ===
+Chapter 54
+
+Drug Therapy for Anxiety and Insomnia
+
+=== Ch 54 S2 ===
+Anxiolytics, Sedatives, and Hypnotics 
+2
+Anxiolytics: anti-anxiety drugs
+Sedatives: drugs that promote relaxation and ease agitation
+Hypnotics: drugs that produce sleep
+All CNS depressants with similar effects
+Effects depend largely on dosage
+Used (among other medications) to treat
+Anxiety
+Insomnia
+
+These symptoms (anxiety and insomnia) often coexist and overlap. 
+
+=== Ch 54 S3 ===
+Anxiety #1
+3
+Common disorder; an unpleasant feeling that may be referred to as
+Nervousness
+Tension
+Worry
+Occurs when a situation is perceived as threatening to 
+Physical well-being
+Emotional well-being
+Social well-being
+Economic well-being
+
+=== Ch 54 S4 ===
+Anxiety #2
+4
+May occur in association with everyday events related to
+Home, work, school, social activities, and chronic illness
+
+May occur episodically in association with
+Acute illness, death, divorce, losing or starting employment, and taking a test
+
+=== Ch 54 S5 ===
+Anxiety #3
+5
+Situational anxiety
+Normal response to a stressful situation
+Can be beneficial when it motivates toward constructive, problem-solving, and coping activities
+
+Anxiety disorder
+Severe, prolonged anxiety that impairs the ability to function in usual activities of daily living
+
+Posttraumatic stress disorder (PTSD) is a condition that is a stress-related disorder that has mutual clinical manifestations, drug therapy, and nursing conditions with anxiety disorders. 
+
+=== Ch 54 S6 ===
+Anxiety #4
+6
+Pathophysiology is unknown.
+Excess of excitatory neurotransmitters
+Norepinephrine
+Deficiency of inhibitory neurotransmitters
+GABA
+Neuroendocrine factors
+Hypothalamic–pituitary–adrenal axis and corticotropin-releasing factor (CRF)
+Serotonin system
+
+=== Ch 54 S7 ===
+Anxiety #5
+7
+Clinical manifestations
+Motor tension:
+Muscle tension, restlessness, trembling, and fatigue
+Overactivity of the autonomic nervous system:
+Dyspnea, palpitations, tachycardia, sweating, dry mouth, dizziness, nausea, and diarrhea
+Increased vigilance (feeling fearful, nervous, or keyed up), difficulty concentrating, irritability, and insomnia
+
+=== Ch 54 S8 ===
+Sleep and Insomnia #1
+8
+Sleep
+Recurrent periods of decreased mental and physical activity during which a person is relatively unresponsive to sensory and environmental stimuli
+Normal sleep allows rest, renewal of energy for performing activities of daily living, and alertness on awakening.
+Occasional sleeplessness is a normal response to many stimuli, and itself is not harmful 
+Insomnia
+Prolonged difficulty in going to sleep or staying asleep long enough to feel rested
+Most common sleep disorder
+Chronic when it lasts longer than 1 month
+
+=== Ch 54 S9 ===
+Sleep and Insomnia #2
+9
+Chronic insomnia affects 57% of older adults in the United States.
+Older adults with poor sleep quality have almost twice the mortality rate from stroke, cancer, and heart disease than those who sleep well.
+Causes
+Medical disorders (chronic pain syndromes; fibromyalgia)
+Neurologic disorders (movement disorders; headaches)
+Psychiatric conditions and substance abuse
+Environmental factors
+Stress-related factors
+Medications
+
+=== Ch 54 S10 ===
+Sleep and Insomnia #3
+10
+Sleep cycle progresses from drowsiness (stage I) to deep sleep (stages III and IV).
+Deep sleep (stages III and IV) is characterized by depressed body functions, nonrapid eye movement (non-REM), and nondreaming
+Physically restorative
+Increased tissue repair, synthesis of skeletal muscle protein, and secretion of growth hormone
+Decreased body temperature, metabolic rate, glucose consumption, and production of catabolic hormones
+
+=== Ch 54 S11 ===
+Sleep and Insomnia #5
+11
+Clinical manifestations of insomnia:
+Fatigue, lack of energy, irritability
+Diminished work performance and decreased concentration
+Clients tend to be overconcerned about their inability to fall asleep.
+The more they try to sleep, the more agitated they become, and the less they can fall asleep.
+
+=== Ch 54 S12 ===
+Sleep and Insomnia: Drug Therapy
+12
+Benzodiazepines
+Nonbenzodiazepine hypnotics
+Dual orexin receptor antagonists
+Over-the-counter (OTC) sleep aids
+Antihistamines alone or in combination with pain relievers
+Herbal supplements
+
+=== Ch 54 S13 ===
+Anxiety: Drug Therapy
+13
+Benzodiazepines
+Useful for short-term treatment of symptoms of acute anxiety in response to stressful situations
+Not recommended for use among the pediatric population
+
+Antidepressants
+Selective serotonin reuptake inhibitors, tricyclic antidepressants, and newer miscellaneous drugs
+Preferred as first-line drugs for long-term treatment of most chronic anxiety disorders
+
+=== Ch 54 S14 ===
+Benzodiazepines #1
+14
+Diazepam (prototype)
+Wide margin of safety between therapeutic and toxic doses
+Rarely fatal, even in overdose, unless combined with other CNS depressant drugs – opioids or alcohol
+Schedule IV drugs; may cause physiologic dependence
+Withdrawal symptoms occur if these drugs are stopped abruptly. Should be tapered in dose and gradually discontinued
+Black box warning for combining with opioids and risk of respiratory arrest. 
+
+=== Ch 54 S15 ===
+Benzodiazepines #2
+15
+Major uses
+Antianxiety- Effective for anxiety; however, long-term use is associated with concerns of tolerance, dependency, and withdrawal, and is not effective in treating comorbid depression. 
+ Hypnotic- for sleep
+ Anticonvulsant- acute focus  
+Preoperative sedation
+Prevention of agitation and delirium tremens in acute alcohol withdrawal and treatment of anxiety associated with depression, acute psychosis, or mania
+Often given concurrently with antidepressants, antipsychotics, and mood stabilizers
+
+=== Ch 54 S16 ===
+Benzodiazepines #3
+16
+If used with opioid analgesics, the analgesic dose should be initially reduced and gradually increased to avoid excessive CNS depression.
+Older adults: metabolize more slowly than in younger adults
+Action: enhances inhibitory effect of GABA- to relieve anxiety/ tension/nervousness and promote sleep. 
+Adverse effects: related to CNS depression- drowsiness, memory issues, confusion, disinhibition, depression, restlessness, irritability. If signs of overdose: labored breathing, weakness, stupor, coma- flumazenil is the reversal agent. 
+Contraindications: severe breathing issues (COPD), sleep apnea, ETOH use. Severe hepatic disease. Use of other depressants. 
+
+=== Ch 54 S17 ===
+Question 
+17
+Which baseline laboratory tests should a patient receive prior to starting a benzodiazepine?
+a. blood glucose level
+b. liver enzymes
+c. lipid profile
+d. thyroid panel
+
+=== Ch 54 S18 ===
+Nonbenzodiazepine Sedative–Hypnotic Agents
+18
+Only used when insomnia causes significant distress and resists management by nonpharmacologic means
+Goal of treatment
+To relieve anxiety or sleeplessness without permitting sensory perception, responsiveness to the environment, or alertness to drop below safe levels
+No specific prototype; 4 examples- 
+Eszopiclone- approved for long-term insomnia- helps fall asleep faster and increases total sleep time- does not reduce nighttime awakenings. Rapid onset, so take right before bed. Supposed effect is on GABA receptors. Do not take with a high-fat meal as it delays onset. Adverse reactions: behavioral changes – aggression, depression, anterograde amnesia (short-term memory loss). It is a controlled substance. Can be used long term. 
+
+=== Ch 54 S19 ===
+Nonbenzodiazepine Sedative–Hypnotic Agents
+19
+Ramelteon, a melatonin agonist (mimics melatonin) helps those with difficulty falling asleep; not a controlled substance; rapid action. Avoid with high-fat meals. Adverse effects: headache, fatigue, dizziness, nausea. Decreased testosterone levels. Use with caution with depression/impaired respiratory function. Avoid use with alcohol due to risk of excessive sedation. Can be used long term 
+Zaleplon- short-term approval only (7-10 days). Helps people get to sleep; may not increase total sleep time or number of awakenings. Enhances the inhibitory effects of GABA. Controlled substance- due to abuse potential. Adverse effects: depression, dizziness, impaired coordination, memory impairment. Caution with breathing issues. Do not take with other depressants. 
+
+
+=== Ch 54 S20 ===
+Nonbenzodiazepine Sedative–Hypnotic Agents
+20
+Zolpidem: produces similar effects to benzos but is structurally different. Helps patients fall asleep. Approved for short-term use only. Controlled medication. Adverse effects: daytime drowsiness, dizziness, nausea, anterograde amnesia. Hallucinations have been reported. Increased risk of intentional overdose; need to screen for depression. Rebound insomnia for 1-2 nights after stopping; withdrawal symptoms if stopped abruptly after a week or more. 
+
+
+=== Ch 54 S21 ===
+Dual receptor antagonists 
+21
+Prototype: Belsomra 
+Action: suppression of the wake drive by blocking wake-promoting peptides orexin A and B. 
+Use: maintain sleep. 
+Adverse reactions: abnormal dreams, drowsiness, headache, sleep paralysis, depression, suicidal ideation. Contraindicated in those diagnosed with narcolepsy. 

@@ -1,0 +1,123 @@
+=== Ch 59 S1 ===
+Chapter 59
+
+Drug Therapy for Disorders of the Eye
+
+=== Ch 59 S2 ===
+Basic Structure and Function of the Eye #1
+2
+Major sensory organ through which we receive information about our external environment
+
+Eyelids and lacrimal system function to protect the eye.
+
+ The eyeball is composed of the sclera, cornea, choroid, retina, and special refractive tissues
+
+ Pupillary constriction: miosis
+ Pupillary dilatation: mydriasis.
+
+
+=== Ch 59 S3 ===
+Basic Structure and Function of the Eye #2
+3
+For vision to occur
+Light enters the eye through the cornea
+Travels through the pupil, lens, and vitreous body
+Focuses on the retina
+
+Function of the eyeball is further influenced by the lens, aqueous humor- clear, watery fluid inside the front of the eye that nourishes the eye and maintains pressure, and vitreous body- gel-like substance that fills the space between the lens and the retina, giving the eye its round shape 
+
+=== Ch 59 S4 ===
+Eye Disorders
+4
+Refractive errors
+ Myopia- nearsightedness (can see near)
+Hyperopia- farsightedness (can see far) 
+Presbyopia- blurry when looking at nearby objects; noted around age 40.
+Glaucoma- leading cause of blindness in the US. 
+- Is it characterized by: optic nerve damage and 
+Changes in visual fields. Caused by increased intraocular pressure. Normal is below 21 mm Hg. 
+Infections and inflammation
+Conjunctivitis, blepharitis, keratitis
+Corneal ulcers
+Fungal infections
+
+=== Ch 59 S5 ===
+Drugs Used in Ophthalmology
+5
+Anticholinergic drugs
+Prototype: atropine sulfate
+Action: blocks acetylcholine; has a mydriatic effect- relaxes the pupil. 
+Use:  involves production of mydriasis and cycloplegia–pupillary dilation in acute and inflammatory conditions of the iris and uveal tract. Other uses include measurement of refractive errors and treatment of uveitis.
+Side effects: stinging, photophobia- wear sunglasses. Can cause blurred vision- all will diminish over time.
+Provide Nasolacrimal occlusion to prevent systemic absorption. Press over the lacrimal sac for 1-2 minutes after instilling drops to reduce the risk of systemic effects. 
+
+=== Ch 59 S6 ===
+Drugs for Glaucoma 
+6
+Prostaglandin analogs
+Prototype: bimatoprost
+Most widely prescribed glaucoma drugs
+Action: produces ocular hypotensive effects to decrease intraocular pressure and increase outflow of aqueous humor. Also, if used topically, can increase pigmentation and duration of eyelash hairs in the growth phase. 
+Use: in those with glaucoma and ocular hypertension to decrease IOP. For eyelash growth. 
+Adverse effects/contraindication: hyperpigmentation of the iris/lid. Photophobia, pain, tearing. Pregnancy risk: increased risk of miscarriage and major congenital anomalies. 
+For open-angle glaucoma, ocular hypertension
+
+=== Ch 59 S7 ===
+Drugs for Glaucoma
+7
+Beta-adrenergic blockers
+Prototype: timolol maleate
+Action: blocks receptors to reduce IOP by reducing aqueous humor production and increasing outflow. 
+Use: for chronic open-angle glaucoma, ocular hypertension. 
+For chronic open-angle glaucoma, aphakic glaucoma, secondary glaucoma, and ocular hypertension
+Adverse effects: burning/stinging. Systemic effects are most common in those with respiratory or cardiac disease who may not be able to take this class. 
+Alpha2-adrenergic agonists
+Prototype: brimonidine
+For open-angle glaucoma, ocular hypertension
+
+
+=== Ch 59 S8 ===
+Drugs for Glaucoma 
+8
+Alpha2-adrenergic agonists
+Prototype: brimonidine
+Action: reduces aqueous humor production and increases outflow. 
+Use: For open-angle glaucoma, ocular hypertension.
+Adverse reactions: blood pressure changes (up and down), bradycardia, headache, dizziness, insomnia, cough, stinging of the eye, conjunctival edema/hemorrhage. Pruritus affects 10-20% of patients. 
+ Contraindications: use of MAOI in the last 14 days, those with severe cardiovascular disease. 
+
+
+=== Ch 59 S9 ===
+Drugs for Glaucoma 
+9
+Cholinergic drugs
+Prototype: pilocarpine
+Action: stimulates cholinergic receptors in the eye, causing miosis (pupillary constriction). 
+Use: For chronic simple glaucoma; chronic and acute angle-closure glaucoma
+Adverse effects: burning, lacrimation, lens opacity, retinal detachment. Hypertension, tachycardia, pulmonary edema. NVD, salivation. 
+
+=== Ch 59 S10 ===
+Drugs for Ocular Infections and Inflammation
+10
+Antibacterial drugs
+Fluoroquinolone (prototype: ciprofloxacin)
+Most commonly prescribed drug
+For corneal ulcers and bacterial conjunctivitis
+Adverse reactions: when given with any other fluoroquinolones, increased risk of hypersensitivity, tendon inflammation/tendon rupture. Superinfections. 
+
+=== Ch 59 S11 ===
+Drugs for Ocular Infections and Inflammation 
+11
+Corticosteroids
+Prototype: dexamethasone
+Action: decreases inflammation, decreases neutrophils, and decreases the production of mediators of inflammation. 
+Use: Decreases inflammation in allergic conjunctivitis and iritis. 
+Adverse effects: blurred vision, increased IOP. 
+
+=== Ch 59 S12 ===
+General Guidelines for Ophthalmic Drug Therapy
+12
+Correct administration is essential for optimal therapeutic effects
+Systemic absorption can be decreased by occluding the lacrimal duct with punctal occlusions. 
+Multiple drop types need 5- to 10-minute intervals between administrations.
+Absorption increases with hyperemia and inflammation

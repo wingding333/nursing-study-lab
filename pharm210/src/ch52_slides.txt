@@ -1,0 +1,140 @@
+=== Ch 52 S1 ===
+Chapter 52
+
+Drug Therapy for Migraines and Other Headaches
+
+=== Ch 52 S2 ===
+Headaches
+2
+Cluster headaches- severe, unilateral headache- in the orbitotemproal area- patient will report pain behind the eye. These tend to come in a “cluster” pattern- every day at the same time for several weeks.  Can be triggered by stress. 
+Migraine headaches- severe and disabling neurologic disorder- episodic and chronic. Can have an aura. Associated with vertigo, nausea, vomiting, and photophobia. Can be triggered by menstruation.
+Tension-type headaches-Most common in the general population. Intermittent, mild, often indistinct. Can be triggered by stress. 
+Medication overuse headaches-  happens when taking- acute medications 10-15 more days a month for 3 months. 
+
+=== Ch 52 S3 ===
+Treatment #1
+3
+Treatment of cluster headaches involves subcutaneous sumatriptan and 100% FIO2 – the high oxygen concentration causes cerebral vasoconstriction. 
+
+Acute therapy for tension headaches uses nonpharmacologic methods such as rest, relaxation, or stress reduction strategies, as well as medication. Pharmacologic treatment of tension headaches includes acetaminophen, aspirin, and NSAIDs.
+
+=== Ch 52 S4 ===
+Treatment #2
+4
+Drug therapy to manage a migraine is guided mainly by several factors:
+Severity of the attacks
+Presence of associated symptoms, such as nausea and vomiting
+Type of treatment setting (outpatient or inpatient)
+Patient-specific factors
+Abortive therapy- take at the first sign of a migraine
+Treatment of existing migraine headaches
+Preventive therapy- for those with debilitating symptoms/high frequency: more than 8 headache days a month. Need to take frequent medication throughout the month. 
+Treatment to prevent the development of migraine
+
+=== Ch 52 S5 ===
+Question
+5
+A 34-year-old man presents with severe, stabbing pain behind his right eye. Over the past 5 weeks, he has had attacks nearly every night, waking him at about the same time. Each attack lasts 45 to 60 minutes. During attacks, he paces the room and cannot lie still. Exam during an attack shows right-sided conjunctival injection, tearing, nasal congestion, and mild ptosis. His neurologic exam is otherwise normal, and he has no history of cardiovascular disease. His blood pressure is 118/74 mm Hg.
+Which of the following is the most appropriate first-line treatment for acute attacks?
+A. Oral sumatriptan 100 mg at attack onset
+B. Oral ibuprofen 800 mg at attack onset
+C. 100% oxygen at 12 to 15 L/min by non-rebreather mask, with subcutaneous sumatriptan 6 mg available if oxygen is not enough
+D. Oral verapamil 80 mg three times daily as needed during attacks
+E. Intravenous dihydroergotamine plus an opioid at attack onset
+
+=== Ch 52 S6 ===
+Nonsteroidal Anti-inflammatory Agents
+6
+Prototype: naproxen/naproxen sodium
+Used to reduce the pain resulting from an acute migraine/headache 
+Adverse effects are most severe: bronchospasm and anaphylaxis. GI bleeding; nausea, dyspepsia, and GI upset are also seen. 
+Black box warning stating that naproxen sodium may put patients at increased risk for cardiovascular events and GI bleeding.
+Contraindications include a known allergy to aspirin or other nonsteroidal anti-inflammatory drugs, as well as pregnancy and lactation. Avoid in patients with a history of renal disease.  Use cautiously with a history of asthma, CV dysfunction, HTN, GI bleeding, or peptic ulcer. 
+
+=== Ch 52 S7 ===
+Acetaminophen, Aspirin, and Caffeine 
+7
+Used in combination to reduce pain related to migraine or tension headaches
+Action: acetaminophen- analgesic. ASA: inhibits prostaglandins. Caffeine causes narrowing of blood vessels. 
+Each component has adverse effects and contraindications. Acetaminophen- chest pain, hepatic impairment. ASA- GI effects- dyspepsia, occult blood loss, tinnitus. Caffeine- insomnia, restlessness, tremors, cardiovascular effects like tachycardia. 
+
+Patient teaching regarding each medication: avoid taking other OTC medications with acetaminophen/ASA concurrently. Take with meals if possible. Do not taken in excessive PO intake of caffeine concurrently. 
+
+=== Ch 52 S8 ===
+Ergot Alkaloids
+8
+Prototype: ergotamine tartrate
+Preventive or abortive therapy for migraine, cluster, or vascular headaches
+Action: Produces stimulation of the cranial and peripheral vascular smooth muscles while depressing the effects of the central vasomotor centers, which regulate the diameter of the blood vessels- which stops hyperactive/painful vascular shifts 
+
+
+=== Ch 52 S9 ===
+Ergot Alkaloids
+9
+Adverse effects: absence of pulse, bradycardia, valvular fibrosis, cyanosis, hypertension, chest pain, vasospasm. MSK: numbness, paresthesia, weakness. Vertigo, N/V, pulmonary fibrosis, genitourinary, gastrointestinal, and peritoneal fibrosis. 
+ Contraindications: history of PVD, hepatic/renal disease, CAD, HTN. Black boxed warning: with potent inhibitors of CYP3A4 medications including- azole antifungals- some macrolide antibiotics- using these medications together can cause vasospasm which could cause cerebral/limb ischemia. Pregnancy/lactation. 
+
+=== Ch 52 S10 ===
+Triptans
+10
+Prototype: sumatriptan
+
+Binds to the serotonin receptors 5-HT1D, producing vascular constriction of the cranial blood vessels and relieving the pain of a migraine headache
+Also relieves the nausea, vomiting, photophobia, and phonophobia that accompany the migraine headache
+Adverse effects: dizziness, vertigo, headache, anxiety, malaise, myalgias, and fatigue. CV effects include changes in blood pressure, chest pain, and cardiogenic shock. 
+Contraindications: coronary artery disease, severe hepatic impairment 
+
+=== Ch 52 S11 ===
+Sumatriptan
+11
+At the onset of migraine symptoms
+
+With the administration of all sumatriptan preparations, it is necessary to monitor blood pressure for hypertension and assess for chest pain, shock, dizziness, and vertigo.
+
+Patient teaching- can lead to serotonin syndrome- do not combine with other medications that raise serotonin syndrome.
+
+Black box warnings for sumatriptan-naproxen- 1. Cardiovascular risk from sumatriptan: increased risk of MI, stroke. 2. GI irritation, inflammation, ulceration, bleeding, and perforation. 
+
+=== Ch 52 S12 ===
+Estrogen
+12
+Prototype: estradiol
+
+Used in the treatment of menstrual migraines- most common 2 days prior to menses through 3rd day of bleeding. 
+Action: Prophylactic administration minimizes the premenstrual decline in estrogen that precipitates the development of the migraine headache.
+Adverse effects: associated with the administration of estrogen preparations: thromboembolic disorders. 
+Contraindications: incomplete bone growth, estrogen-sensitive cancers, thromboembolic disorders, pregnancy. 
+Teach: report any calf or chest pain right away. 
+
+=== Ch 52 S13 ===
+Ubrogepant
+13
+Calcitonin gene-related peptide receptor antagonist (GEPANTS)
+Action: calcitonin gene-related peptide antagonist- this peptide normally surges in an acute migraine
+Use: treatment of episodic migraines with or without aura
+Adverse effects: drowsiness, nausea, xerostomia
+Contraindicated with concomitant use of strong CYP3A4 inhibitors; avoid grapefruit juice. 
+Patient teaching: taking this medication with a high-fat meal will delay absorption by 2 hours and reduce the concentration by about 22%. So avoid high-fat foods.
+
+=== Ch 52 S14 ===
+Preventive Therapy for Migraine Headaches #1
+14
+Carboxylic acid derivative- usually used for seizure disorders- valproic acid
+Beta-adrenergic blocking agents
+Propranolol- given for migraine prevention – who would this medication NOT be appropriate for? 
+Tricyclic antidepressants
+Imipramine; amitriptyline- can help with migraines/tension headaches. Can have sedating effects- take at night
+Vitamins
+Magnesium; riboflavin- moderate efficacy in prevention shown in studies. 
+
+=== Ch 52 S15 ===
+Adjuvant Medications 
+15
+Antiemetics
+To control symptoms of nausea and vomiting related to migraine, tension-type, and cluster headaches
+Chlorpromazine hydrochloride
+Metoclopramide
+Prochlorperazine
+
+Opioid analgesics
+Controversial

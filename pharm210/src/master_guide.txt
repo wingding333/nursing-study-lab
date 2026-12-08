@@ -1,0 +1,668 @@
+                                                                                                            NURS210 | Exam 4 | Master Study Guide
+
+
+
+
+NURS 210 - Exam 4
+MASTER Study Guide
+Pharmacology • Chapters 54–61 • Blueprint order within each chapter
+How to read this guide
+  KEY POINTS     What the drug/disorder is and how it works
+ SIDE EFFECTS    Adverse effects
+  RED FLAGS      Black box warnings and emergencies
+    TEACH        Client teaching
+ WHAT TO DO      Nursing actions
+    AVOID        Contraindications and what not to combine
+Blue bold = key term · red = danger · orange = category · chip = drug · (standard) = not on your slides
+
+  HEADACHES AND MIGRAINE (not in Ch 54–61 slides; all standard)
+
+   ★ BLUEPRINT #1         CLUSTER AND TENSION HEADACHE: RISK FACTORS                                                               standard
+
+                    Cluster: severe one-sided pain around the eye with tearing, runny nose, eyelid droop; often
+  KEY POINTS        at night (standard)
+                    Tension: band-like pressure on both sides, mild to moderate (standard)
+                    Cluster: male, ages 20–50, smoking, alcohol during a cluster period, family history (standard)
+ RISK FACTORS       Tension: stress, anxiety, fatigue, poor sleep, skipped meals, eyestrain, neck/shoulder strain
+                    or poor posture (standard)
+
+   ★ BLUEPRINT #2         100% OXYGEN FOR CLUSTER HEADACHES                                                                        standard
+
+                     100% O2 high-flow (10–15 L/min, non-rebreather mask, about 15 min) can abort an attack
+                    (standard)
+  KEY POINTS        Thought to work by constricting cerebral vessels (exact mechanism not fully known)
+                    (standard)
+                    No drug side effects, so it is a safe first-line rescue (standard)
+
+   ★ BLUEPRINT #3         SUMATRIPTAN: CONTRAINDICATIONS                                                                           standard
+
+                     Sumatriptan = 5-HT1B/1D agonist; it vasoconstricts, so avoid it when heart/brain ischemia
+  KEY POINTS        is a risk (standard)
+                    Take at onset of migraine; abortive, not preventive (standard)
+                    Coronary artery disease, angina (incl. Prinzmetal), prior MI, uncontrolled HTN, stroke/TIA,
+                    peripheral vascular disease (standard)
+    AVOID           Hemiplegic or basilar migraine; severe liver impairment (standard)
+                    MAOI within 14 days; another triptan or ergot within 24 h; SSRI/SNRI = watch for serotonin
+                    syndrome (standard)
+
+
+
+                                       NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 1 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+  ★ BLUEPRINT #4     NAPROXEN: RISK FACTORS                                                                                  standard
+
+               GI bleeding/ulcer: older adults, prior ulcer, alcohol, steroids, anticoagulants (standard)
+               CV thrombotic events (MI, stroke): boxed warning; fluid retention, HTN, heart failure
+RISK FACTORS   (standard)
+               Kidney injury (dehydration, CKD); aspirin/NSAID allergy, asthma; avoid in 3rd trimester
+               (standard)
+
+   TEACH       Take with food; frequent use can cause medication-overuse headache (standard)
+
+CH 61: DRUGS FOR THE SKIN Pharm Ch 61 slides 2–17
+
+  ★ BLUEPRINT #5     TOPICAL HYDROCORTISONE: CORRECT USE                                                               Ch 61 slide 13
+
+               Corticosteroids can be topical, oral or IV; most often topical for skin. No one prototype;
+KEY POINTS      hydrocortisone is common
+               Used for redness, psoriasis, seborrheic dermatitis; reduces itching
+               Start with the lowest potency and shortest duration
+               Apply only to affected areas: AVOID healthy skin
+WHAT TO DO
+               Usual rule: 4 weeks or less; if longer is needed, sometimes a vacation off the medication
+               Thin layer, wash hands after, avoid face/groin/underarms unless prescribed (standard)
+
+ RED FLAGS
+               Hypersensitivity at site; high-potency steroids can cause Cushing syndrome, more likely
+               with an occlusive dressing and long-term use
+
+  ★ BLUEPRINT #6     DOXYCYCLINE: GI UPSET AND SIDE EFFECTS                                                            Ch 61 slide 14
+
+KEY POINTS
+               Tetracycline for acne/rosacea (slide also asks: who should not take it? what teaching? how
+               to avoid GI upset?)
+               Epigastric pain, GI distress, photosensitivity
+SIDE EFFECTS
+               Esophagitis if taken lying down; yeast superinfection (standard)
+               Full glass of water, stay upright 30 min; take with food if stomach upset (standard)
+WHAT TO DO     Separate from dairy, antacids, calcium, iron, magnesium by about 2 h (standard)
+               Sunscreen and protective clothing (standard)
+   AVOID       Pregnancy and children under 8 (tooth discoloration) (standard)
+
+  ★ BLUEPRINT #7     ACYCLOVIR WITH HSV                                                                            Ch 61 slides 6, 15
+
+                Acyclovir antiviral for warts/herpes: HSV1 (face/neck), HSV2 (genitalia), shingles,
+KEY POINTS     chickenpox
+               Applied topically or given orally
+               It reduces length/severity of symptoms: not curative. HSV1/2 are both chronic
+   TEACH
+               Start at first tingle; stay hydrated (standard)
+
+
+
+
+                                 NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 2 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ BLUEPRINT #8     ISOTRETINOIN: SIDE EFFECTS AND TEACHING                                                            Ch 61 slide 17
+
+                Isotretinoin : strong retinoid derived from vitamin A for severe acne not responding to
+               topical/other oral agents
+KEY POINTS
+               Shrinks sebaceous glands, lowers oil, reduces acne bacteria and inflammation, keeps pores
+               from clogging
+               Most important: birth defects → need 2 forms of birth control
+  TEACH        Do not take with any other vitamin A supplement
+               Pregnancy tests before and monthly (iPLEDGE) (standard)
+SIDE EFFECTS   Very dry lips, skin, eyes; sun sensitivity
+ RED FLAGS     Monitor liver function; advise on possible depression / suicidal ideation
+
+ ★ ALSO ON SLIDES      OTHER SKIN DRUGS (SLIDES 12–16)                                                            Ch 61 slides 12–16
+
+               Classes: antimicrobials (clindamycin, erythromycin), antiseptics, corticosteroids, emollients,
+               immunosuppressants, keratolytics, retinoids (isotretinoin), sunscreens
+               Antibiotics: cellulitis/folliculitis/impetigo (strep/staph); cephalexin (Keflex); IV ceftriaxone;
+               amoxicillin; bacitracin topical; clindamycin topical for acne
+               Antifungals: Candida albicans (often superinfection after broad-spectrum antibiotics);
+KEY POINTS     nystatin for thrush/skin; ketoconazole for cutaneous candida/seborrheic dermatitis
+               Immunosuppressants: tacrolimus ointment, pimecrolimus cream; boxed warning: skin
+               cancer/lymphoma, infection
+               Biologics: etanercept, infliximab, dupilumab: boxed warning infection
+               Antihistamines for urticaria (wheal, itchy, pale center, red border): diphenhydramine (1st
+               gen, sedating); loratadine (2nd gen, less sedating)
+
+ ★ ALSO ON SLIDES      SKIN DISORDERS OVERVIEW (SLIDES 2–11)                                                                     Ch 61
+
+               Primary skin disorders start in skin (acne, sunburn); secondary come from a systemic
+               condition (measles, adverse drug reactions)
+               Dermatitis/eczema: immune-mediated; erythema, pruritus, lesions; atopic, contact,
+               seborrheic
+               Urticaria (hives); psoriasis (rapid epidermal turnover); rosacea (erythema, telangiectases,
+               acne-like lesions); Stevens-Johnson (blistering/sloughing from medications or infections)
+               Bacterial: cellulitis, folliculitis, furuncles, carbuncles, impetigo. Fungal: Candida (thrush,
+KEY POINTS
+               vaginal, intertrigo, tinea). Viral: warts, HSV1 (face/neck), HSV2 (genitalia), varicella, zoster
+               Trauma/circulation: lacerations, abrasions, punctures, incisions, burns, pressure injury,
+               venous stasis ulcers. Anorectal: hemorrhoids, fissures
+               Acne: excess sebum + blocked follicles → comedones; face, upper back, chest; causes:
+               puberty, medications, products, genetics, stress
+               Goals: relieve symptoms, improve lesions, promote healing, restore skin integrity, prevent
+               recurrence
+               Topical drugs act locally when systemic absorption is undesirable; choice depends on acuity,
+               severity, location, extent; dose depends on strength, area, method
+
+
+
+
+                                 NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 3 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+CH 60: DRUGS FOR THE EAR Pharm Ch 60 slides 2–11
+
+ ★ BLUEPRINT #9     CIPRO: SIDE EFFECTS AND WHAT TO DO                                                Ch 60 slide 8 · Ch 59 slide 10
+
+KEY POINTS
+                Ciprofloxacin fluoroquinolone; drug of choice for necrotizing otitis externa: IV until stable,
+               then PO
+
+SIDE EFFECTS
+               N/V, cramping, photosensitivity; superinfections; hypersensitivity (higher with other
+               fluoroquinolones)
+
+ RED FLAGS
+               Black box: tendinitis / tendon rupture, peripheral neuropathy, CNS effects (seizures,
+               psychosis, SI), exacerbation of myasthenia gravis, QT prolongation
+
+WHAT TO DO
+               Stop and call the provider at first tendon pain/swelling; rest, avoid exercise (standard)
+               Separate from dairy/antacids/iron by 2 h; hydrate; sunscreen (standard)
+
+ ★ BLUEPRINT #10      NEOMYCIN–POLYMYXIN B–HYDROCORTISONE: WHY USED Ch 60 slide 6
+               Combination otic drug: neomycin (aminoglycoside) + polymyxin B (misc. anti-infective) +
+               steroid (hydrocortisone)
+KEY POINTS     Used for outer ear infection by Pseudomonas aeruginosa, Proteus, Staph aureus
+               Why: antibiotics kill bacteria; the steroid reduces inflammation/itching/pain; topical delivers
+               high concentration at the infected tissue (standard)
+SIDE EFFECTS   Burning, stinging
+   AVOID       Fungal infection is a contraindication
+
+ ★ BLUEPRINT #11     AMOXICILLIN: SIDE EFFECTS                                                                          Ch 60 slide 9
+
+KEY POINTS
+                Amoxicillin (penicillin), oral; bactericidal: inhibits cell wall synthesis → cell death
+               Slide: active against Pseudomonas, H. influenzae, S. pyogenes
+               Rash, glossitis, stomatitis, gastritis, sore throat, N/V/D; superinfections
+SIDE EFFECTS
+               Common medication for hypersensitivity
+
+
+
+
+                                 NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 4 of 13
+                                                                                                           NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ BLUEPRINT #12         OTITIS MEDIA VS OTITIS EXTERNA: TREATMENT                                               Ch 60 slides 2–5, 10–11
+
+                 Externa (swimmer’s ear): moisture in canal (swimming without plugs, hearing aids, earbuds,
+                 psoriasis allergy, scratching/trauma); itchy, red, tender; otalgia, otorrhea; may have
+                 intermittent hearing loss
+KEY POINTS       Necrotizing externa: progressive, can be fatal; Pseudomonas; large purulent drainage; think
+                 of it when not responding to antibiotics
+                 Media: more common in children; eustachian tube alteration; URI congestion, inflammation,
+                 allergy; bacteria via nasopharynx secretions or perforated TM; otalgia, diminished hearing
+
+  TEACH
+                 Take entire course; adjuvants for pain/fever (aspirin, acetaminophen, ibuprofen); nothing
+                 in the ear; earplugs when swimming; dry ear after bathing/swimming
+Otitis media vs otitis externa: treatment compared
+                               Otitis EXTERNA                                                          Otitis MEDIA
+  Part of ear                  Outer canal / pinna                                                     Middle ear
+
+  Who/why                      Moisture, hearing aids, earbuds, trauma                                 Children; eustachian tube
+                                                                                                       problem
+  First-line treatment         Topical agents (high concentration at site)                             Oral amoxicillin
+
+  Allergic / more severe       Systemic if deep tissue or immunocompromised; oral                      Cephalosporins if
+                               anti-infectives if it reaches the pinna                                 penicillin-allergic
+  Necrotizing                  Ciprofloxacin IV then PO                                                —
+
+
+CH 59: DRUGS FOR THE EYE Pharm Ch 59 slides 2–12
+
+ ★ BLUEPRINT #13         GIVING ATROPINE EYE DROPS PROPERLY                                                             Ch 59 slides 5, 12
+
+                 Nasolacrimal occlusion: press over the lacrimal sac 1–2 minutes after instilling drops to
+                 reduce systemic absorption
+WHAT TO DO
+                 Multiple drop types: 5–10 minutes apart
+                 Hands washed, head back, pull lower lid, don’t touch tip to eye (standard)
+KEY POINTS       Absorption increases with hyperemia and inflammation
+
+ ★ BLUEPRINT #14         ATROPINE DROPS: SIDE EFFECTS AND TEACHING                                                           Ch 59 slide 5
+
+KEY POINTS
+                  Atropine sulfate anticholinergic: blocks acetylcholine → mydriasis and cycloplegia
+                 Uses: acute/inflammatory iris and uveal tract conditions, measuring refractive errors, uveitis
+SIDE EFFECTS     Stinging, photophobia, blurred vision: diminish over time
+  TEACH          Wear sunglasses; nasolacrimal occlusion 1–2 min; no driving until vision clears (standard)
+
+
+
+
+                                  NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 5 of 13
+                                                                                                        NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ BLUEPRINT #15         BIMATOPROST: MOA                                                                                 Ch 59 slide 6
+
+                   Bimatoprost prostaglandin analog; most widely prescribed glaucoma drug
+KEY POINTS      MOA: ocular hypotensive effect: decreases IOP by increasing outflow of aqueous humor
+                Also increases pigmentation and duration of eyelash growth phase
+SIDE EFFECTS    Iris/lid hyperpigmentation, photophobia, pain, tearing
+   AVOID        Pregnancy: miscarriage and major congenital anomalies
+
+ ★ BLUEPRINT #16         TIMOLOL DROPS: CONTRAINDICATED IN WHOM                                                           Ch 59 slide 7
+
+KEY POINTS
+                   Timolol maleate beta-blocker: reduces aqueous humor production and increases outflow;
+                chronic open-angle, aphakic, secondary glaucoma, ocular hypertension
+                Those with respiratory or cardiac disease: systemic effects are most common
+   AVOID
+                Specifically asthma/COPD, bradycardia, heart block, heart failure (standard)
+SIDE EFFECTS    Burning/stinging
+
+ ★ BLUEPRINT #17         TREATMENT FOR BACTERIAL CONJUNCTIVITIS                                                          Ch 59 slide 10
+
+KEY POINTS      Fluoroquinolone: ciprofloxacin , most commonly prescribed; also for corneal ulcers
+SIDE EFFECTS    Hypersensitivity, tendon inflammation/rupture with other fluoroquinolones, superinfections
+
+ ★ ALSO ON SLIDES        OTHER EYE DRUGS AND ANATOMY (SLIDES 2–11)                                                                Ch 59
+
+                Miosis = constriction; mydriasis = dilation. Glaucoma = leading cause of blindness, optic
+                nerve damage, IOP normal below 21 mm Hg
+                Brimonidine (alpha2 agonist): ↓ aqueous production, ↑ outflow; BP up/down, bradycardia,
+KEY POINTS      headache, pruritus 10–20%; no MAOI in last 14 days
+                Pilocarpine (cholinergic): miosis; chronic simple and acute angle-closure glaucoma; lens
+                opacity, retinal detachment, HTN, tachycardia, pulmonary edema, salivation
+                Dexamethasone: ↓ inflammation in allergic conjunctivitis and iritis; blurred vision, ↑ IOP
+Other eye drugs and anatomy (slides 2–11) compared
+  Glaucoma drug               Prototype                          Effect
+  Prostaglandin analog        bimatoprost                        ↑ outflow of aqueous humor
+  Beta-blocker                timolol                            ↓ aqueous production, ↑ outflow
+  Alpha2 agonist              brimonidine                        ↓ production, ↑ outflow
+  Cholinergic                 pilocarpine                        Miosis; opens outflow
+
+
+
+
+                                   NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 6 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+CH 58: SUBSTANCE USE Pharm Ch 58 slides 2–15
+
+ ★ BLUEPRINT #18     NALOXONE: INTENDED EFFECT                                                                     Ch 58 slides 3, 15
+
+               Naloxone (Narcan) = antidote for opioids; most common cause of opioid death is
+               respiratory depression
+KEY POINTS     Sample Q: suspected opioid overdose in the ED → naloxone
+               Reverses sedation and respiratory depression; short-acting so repeat doses; may precipitate
+               withdrawal (standard)
+
+ ★ BLUEPRINT #19     CHLORDIAZEPOXIDE: WHAT NOT TO TAKE WITH IT
+                                                                                                     Ch 58 slide 11 · Ch 54 slide 16
+               Opioids (black box: respiratory depression)
+   AVOID       Alcohol (contraindicated in acute EtOH intoxication), shock, narrow-angle glaucoma
+               Other CNS depressants; severe COPD/sleep apnea; severe hepatic disease
+KEY POINTS     Antidote for benzodiazepine overdose: flumazenil
+
+ ★ BLUEPRINT #20      CHLORDIAZEPOXIDE FOR ETOH WITHDRAWAL                                                             Ch 58 slide 11
+
+               Prototype for EtOH use disorder (acute withdrawal): helps tremors, agitation, delirium
+KEY POINTS     tremens
+               Sedation + anticonvulsant effect
+SIDE EFFECTS   Sedation, depression, lethargy, disorientation, delirium
+
+ ★ BLUEPRINT #21     DISULFIRAM: MOA, SIDE EFFECTS AND WHY                                                             Ch 58 slide 12
+
+               MOA: inhibits aldehyde dehydrogenase → blocks oxidation of alcohol → acetaldehyde
+KEY POINTS     accumulates 5–10× normal
+               Starts in 15–30 min; lasts 1–2 weeks (stored in fat); does NOT reduce cravings
+
+SIDE EFFECTS
+               With EtOH: sweating, N/V, blurred vision, confusion, seizure, chest pain, dysrhythmias, CV
+               collapse, HF, MI, death
+
+ RED FLAGS
+               Black box: not within 12 h of alcohol; never without patient’s knowledge/consent; avoid in
+               cardiac disease
+  TEACH        Avoid all alcohol: mouthwash, cold meds, topical products, perfume, hand sanitizer
+
+
+
+
+                                NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 7 of 13
+                                                                                                         NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ BLUEPRINT #22       MEDS FOR OPIATE DEPENDENCE / WITHDRAWAL                                                       Ch 58 slides 13–14
+
+                 Methadone : ↓ cravings, blocks euphoria, daily single dose at a clinic; critics: substitutes
+                 one drug for another
+                  Naltrexone : pure opioid antagonist; also ↓ alcohol cravings; black box hepatocellular
+                 injury: LFTs
+KEY POINTS
+                  Buprenorphine : agonist/antagonist, sublingual (don’t swallow); fatal with CNS depressants;
+                 respiratory depression
+                  Buprenorphine/naloxone : can precipitate withdrawal in someone actively using
+                 Clonidine for autonomic symptoms (standard)
+Meds for opiate dependence / withdrawal compared
+ Drug                         Type                                       Key point
+ Methadone                    Full agonist                               QT prolongation; clinic daily
+ Naltrexone                   Pure antagonist                            LFTs; alcohol and opioid cravings
+ Buprenorphine                Agonist/antagonist                         Sublingual; respiratory depression
+ Bup/naloxone                 Combo                                      May precipitate withdrawal
+
+
+ ★ BLUEPRINT #23       METHADONE: CARDIAC RISKS                                                                           Ch 58 slide 13
+
+                 Life-threatening QT prolongation; dangerous heart rhythm changes
+RED FLAGS        Also respiratory problems, addiction/overdose, accidental exposure, interactions, newborn
+                 withdrawal
+WHAT TO DO       Baseline/follow-up ECG; avoid other QT drugs; keep K/Mg normal (standard)
+
+ ★ ALSO ON SLIDES       SUBSTANCE USE BASICS (SLIDES 2–10)                                                                         Ch 58
+
+                 Substance use disorder: maladaptive pattern → impairment/distress; dependence, organ
+                 damage, reduced function
+                 Depressants: alcohol, benzodiazepines (antidote flumazenil), sedative-hypnotics, opioids
+                 (antidote naloxone). Stimulants: cocaine, methamphetamine, methylphenidate, nicotine.
+                 Mind-altering: marijuana, MDMA
+                 Tolerance: dose must rise for pleasure and to avoid withdrawal. Psychological dependence
+                 = craving/satisfaction; physical = withdrawal if stopped
+KEY POINTS
+                 Dopaminergic: alcohol, amphetamines, cocaine, nicotine, opiates. Noradrenergic:
+                 amphetamines, cocaine
+                 Risk factors: specific drug, amount/frequency/route, genetics (alcohol), environment, peer
+                 pressure
+                 Prevention: decrease availability and demand, appropriate prescribing, home education
+                 Treatment goals: detoxification, abstinence, relapse prevention; psychotherapy, self-help
+                 groups, counseling
+
+
+
+
+                                 NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 8 of 13
+                                                                                                     NURS210 | Exam 4 | Master Study Guide
+
+
+
+CH 57: ADHD AND NARCOLEPSY Pharm Ch 57 slides 2–11
+
+ ★ BLUEPRINT #24      DEXTROAMPHETAMINE: MONITORING, TEACHING, SIDE EFFECTS
+                                                                                                                   Ch 57 slides 8–9
+                Dextroamphetamine Schedule II; high misuse/dependence; street drug; ADHD and
+KEY POINTS
+               narcolepsy
+               Releases norepinephrine; ↑ NE, dopamine, serotonin → alertness, mood, suppresses
+               appetite
+               Tachycardia, dysrhythmias, HTN; anxiety, N/V/D, anorexia
+SIDE EFFECTS
+               Question: adverse effect = cardiac dysrhythmias
+               Black box: misuse potential → sudden death from CV events
+ RED FLAGS
+               Contraindicated: CV disorders, severe agitation/anxiety, pregnancy, history of illicit drug use
+               ECG and BP before starting
+WHAT TO DO
+               Take in the morning; monitor growth/weight in children (standard)
+
+ ★ BLUEPRINT #25      METHYLPHENIDATE: MONITOR AND DIVERSION Ch 57 slide 10 · Ch 58 slide 4
+KEY POINTS
+               Methylphenidate : blocks reuptake of NE and dopamine; Schedule II; immediate- and
+               extended-release; ADHD and narcolepsy
+
+SIDE EFFECTS
+               Tachycardia, dysrhythmias, HTN, anxiety, hyperactivity, insomnia, alopecia, exfoliative
+               dermatitis, leukopenia, anemia, weight loss, priapism
+WHAT TO DO     Monitor: BP/HR, weight, height/growth in children, CBC, sleep, mood (standard)
+
+ RED FLAGS
+               Black box: dependence. Diversion = drug given/sold to others (street drug): lock up, count
+               tablets, never share (standard)
+
+ ★ ALSO ON SLIDES      ADHD, NARCOLEPSY AND OTHER DRUGS (SLIDES 2–7, 11)                                                        Ch 57
+
+               ADHD: ages 3–8 diagnosis; 20–30% persists; symptoms in 2+ settings; best outcome:
+               behavior management + drugs
+               Narcolepsy: daytime sleepiness, cataplexy, hypnagogic hallucinations, sleep paralysis;
+               not insomnia
+KEY POINTS      Atomoxetine (Strattera): SNRI, 2nd-line, not controlled; black box SI in children/young
+               adults
+                Guanfacine : antihypertensive; ↓ BP/HR, bradycardia/hypotension
+                Sodium oxybate : GABA salt for cataplexy/daytime sleepiness; black box CNS
+               depression/abuse
+
+
+
+
+                                NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 9 of 13
+                                                                                                        NURS210 | Exam 4 | Master Study Guide
+
+
+
+CH 56: PSYCHOTIC DISORDERS Pharm Ch 56 slides 2–15
+
+ ★ BLUEPRINT #26        HALOPERIDOL: USE                                                                            Ch 56 slides 8, 14
+
+                 Haloperidol first-generation (typical); blocks postsynaptic dopamine receptors
+KEY POINTS
+                 Use: acute psychosis, chronic schizophrenia, Tourette syndrome; better for positive
+                 symptoms
+                 Not approved for dementia-related psychosis
+
+WHAT TO DO
+                 Acute: IM and hospitalization; controlled in 48–72 h, then oral; maintenance once daily at
+                 bedtime
+
+ ★ BLUEPRINT #27       HALOPERIDOL: SIDE EFFECTS                                                                     Ch 56 slides 8–10
+
+                 Black box: increased death in older adults with dementia-related psychosis
+ RED FLAGS       Neuroleptic malignant syndrome: fever, rigidity, respiratory failure, AKI, confusion
+                 QT prolongation, torsades, sudden death; newborn EPS/withdrawal (3rd trimester)
+SIDE EFFECTS     Tardive dyskinesia (lip smacking, tongue protrusion), dystonia, akathisia, parkinsonism
+Haloperidol: side effects compared
+  EPS effect                   What it looks like
+  Tardive dyskinesia           Lip smacking, tongue protrusion, grimaces
+  Dystonia                     Twisting, repetitive movements neck/face/eyes/tongue
+  Akathisia                    Motor restlessness, can’t be still
+  Parkinsonism                 Rigidity, tremor, shuffling gait, mask face, drooling
+  NMS                          Fever, rigidity, resp failure, AKI, confusion
+
+
+ ★ BLUEPRINT #28        CLOZAPINE: SIDE EFFECTS                                                                          Ch 56 slide 11
+
+KEY POINTS       Clozapine second-generation (atypical): ↓ EPS and TD risk; better for negative symptoms
+SIDE EFFECTS     ECG changes, myocarditis, MI, severe constipation
+
+ RED FLAGS
+                 Black box: dementia mortality, seizures, fatal agranulocytosis, hyperglycemia and weight
+                 gain
+WHAT TO DO       Regular ANC/WBC monitoring (standard)
+
+ ★ ALSO ON SLIDES        SCHIZOPHRENIA BASICS (SLIDES 2–7, 12–15)                                                                 Ch 56
+
+                 Positive: hallucinations, delusions, disorganized speech/thought (↑ dopamine). Negative:
+                 anhedonia, blunted affect, avolition, withdrawal, poor hygiene
+                 Starts adolescence/early adulthood (earlier in males)
+KEY POINTS       Goals: week 1 ↓ symptoms and normalize sleep/eating; then self-care and socialization; long
+                 term prevent relapse
+                 Duration: ≥1 year after first episode; ≥5 years or life after multiple episodes; relapse is high
+                 when stopped
+
+
+
+                                  NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 10 of 13
+                                                                                                           NURS210 | Exam 4 | Master Study Guide
+
+
+
+CH 54–55: SLEEP, ANXIETY, MOOD Pharm Ch 54–55
+
+ ★ BLUEPRINT #29      FLUOXETINE: HOW TO TAKE IT AND WHO NEEDS EXTRA CARE
+                                                                                                                            Ch 55 slide 12
+                Fluoxetine SSRI, first choice for depression; also anxiety, OCD, bulimia, PMDD
+KEY POINTS
+               2–4 weeks to work; taper over 6–8 weeks to avoid discontinuation syndrome
+               Morning dosing (insomnia worse with fluoxetine) (standard)
+  TEACH
+               Don’t combine with MAOIs: serotonin syndrome
+ RED FLAGS     Extra care: children/young adults (black box SI), diabetics (hypoglycemia), GI bleeding risk
+SIDE EFFECTS   GI upset, sexual dysfunction, anxiety, nervousness, insomnia
+
+ ★ BLUEPRINT #30      VENLAFAXINE: MOA                                                                                      Ch 55 slide 13
+
+KEY POINTS     Venlafaxine SNRI: prevents reuptake of serotonin and norepinephrine
+
+SIDE EFFECTS
+               Dizziness, anxiety, insomnia, anorexia, weight loss, N/V, HTN, tachycardia, sexual
+               dysfunction, sweating
+   AVOID       MAOI: stop 14 days apart
+
+ ★ BLUEPRINT #31     PHENELZINE: DIET                                                                                       Ch 55 slide 14
+
+KEY POINTS     Phenelzine MAOI: irreversible; third-line; ↑ epinephrine, NE, serotonin, dopamine
+               Tyramine foods → hypertensive crisis: aged cheese, cured/smoked meats, tap beer, red
+   AVOID       wine, soy sauce, sauerkraut, fermented foods, fava beans (standard)
+               No elective surgery
+SIDE EFFECTS   Dysrhythmias, drowsiness, dizziness, sexual dysfunction, orthostatic hypotension
+
+ ★ BLUEPRINT #32      BUPROPION: ADVERSE EFFECTS                                                                            Ch 55 slide 15
+
+KEY POINTS     Bupropion (Wellbutrin): dopamine/NE/serotonin; depression, SAD, smoking cessation
+SIDE EFFECTS   Seizures, agitation, anxiety, excitement, restlessness (may need a sedative at first)
+ RED FLAGS     Black box: neuropsychiatric reactions when used for smoking
+
+ ★ BLUEPRINT #33      ACUTE ETOH USE AND BENZODIAZEPINES                                              Ch 54 slides 14–16 · Ch 58 slide 11
+
+               Benzos contraindicated in acute EtOH intoxication (additive CNS/respiratory depression)
+   AVOID
+               Black box: with opioids → respiratory arrest
+               But chlordiazepoxide treats alcohol withdrawal (not intoxication)
+KEY POINTS
+               Benzos enhance GABA; antidote flumazenil ; taper, never stop abruptly
+
+
+
+
+                                NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 11 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ BLUEPRINT #34      ZOLPIDEM: RISK WITH EXTENDED USE                                                                Ch 54 slide 20
+
+KEY POINTS      Zolpidem not a benzo; short-term only; controlled; helps you fall asleep
+                Rebound insomnia 1–2 nights; withdrawal if stopped after a week or more
+ RED FLAGS
+                Anterograde amnesia, hallucinations; screen for depression (intentional overdose risk)
+SIDE EFFECTS    Daytime drowsiness, dizziness, nausea; sleep behaviors (standard)
+Zolpidem: risk with extended use compared
+  Sleep drug                 Key point
+  Eszopiclone                Long-term OK; not with high-fat meal; amnesia
+  Ramelteon                  Melatonin agonist; not controlled; ↓ testosterone
+  Zaleplon                   7–10 days only; controlled
+  Zolpidem                   Short-term only; rebound insomnia
+  Suvorexant (Belsomra)      Orexin blocker; no narcolepsy
+
+
+ ★ ALSO ON SLIDES         BENZODIAZEPINES AND SLEEP DRUGS (CH 54)                                                               Ch 54
+
+                 Diazepam prototype: wide safety margin; rarely fatal unless combined with opioids/alcohol;
+                Schedule IV; taper, don’t stop abruptly
+                Uses: anxiety (short term, not for children, not for comorbid depression), hypnotic,
+                anticonvulsant, preop sedation, alcohol withdrawal/DTs
+                With opioids: reduce the analgesic dose initially; older adults metabolize slowly
+                Side effects: drowsiness, memory problems, confusion, disinhibition, depression; overdose
+                (labored breathing, stupor, coma) → flumazenil
+KEY POINTS      First-line for chronic anxiety: SSRIs, TCAs, newer antidepressants
+                Quiz: baseline lab before a benzo = liver enzymes
+                 Eszopiclone : long-term OK, take right before bed, not with high-fat meal, behavior changes,
+                anterograde amnesia
+                 Ramelteon : melatonin agonist, not controlled, headache/fatigue, ↓ testosterone, no alcohol
+                 Zaleplon : 7–10 days only, controlled
+                 Suvorexant (Belsomra) : blocks orexin A/B to maintain sleep; abnormal dreams, sleep
+                paralysis, SI; contraindicated in narcolepsy
+
+
+
+
+                                NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 12 of 13
+                                                                                                      NURS210 | Exam 4 | Master Study Guide
+
+
+
+ ★ ALSO ON SLIDES      TCAS, LITHIUM AND OTHER MOOD DRUGS (CH 55)                                                               Ch 55
+
+               Depression: ≥2 weeks, impairs function; women 2× men; antidepressants take 2–4 weeks;
+               also for anxiety, enuresis, neuropathic pain
+               Bipolar I: depression + mania; II: depression + hypomania; cyclothymia
+                Imipramine (TCA): blocks NE/serotonin reuptake; 2nd-line; sedation, orthostatic
+               hypotension, dysrhythmias, anticholinergic; overdose 1–4 h → death by cardiac/respiratory
+               failure; cholinergic rebound if stopped abruptly
+KEY POINTS
+                Mirtazapine : drowsiness, ↑ appetite/weight, dry mouth; agranulocytosis/neutropenia.
+                Trazodone : mostly sedation/sleep
+               SSRI: serotonin syndrome = high fever, HTN, agitation, delirium, seizures
+                Lithium : manic episodes; metallic taste, tremors, N/V/D, polyuria, polydipsia, weakness,
+               edema, weight gain; thyroid checks; level below 1.5 mEq/L, several times weekly at first then
+               every 3 months; narrow therapeutic window
+               Discontinuation syndrome: dizziness, GI upset, lethargy/anxiety, sleep problems, headache;
+               severe: aggression, hypomania, SI; taper 6–8 weeks
+
+ANTICONVULSANTS AND MUSCLE RELAXANTS (not in Ch 54–61 slides; all standard)
+
+ ★ BLUEPRINT #35      PHENYTOIN: TEACHING                                                                                    standard
+
+               Gingival hyperplasia: soft brush, oral hygiene, dental visits (standard)
+  TEACH        Never stop abruptly; level 10–20 mcg/mL; toxicity = nystagmus, ataxia, confusion (standard)
+               Medical alert ID; avoid alcohol; hirsutism; teratogenic (standard)
+               Rash (SJS) → call right away (standard)
+ RED FLAGS
+               IV: slow push, saline only, watch BP/rhythm (standard)
+
+ ★ BLUEPRINT #36      VALPROATE: SEVERE RISK                                                                                 standard
+
+ RED FLAGS     Boxed: hepatotoxicity, pancreatitis, teratogenicity (neural tube defects) (standard)
+               Monitor LFTs, platelets, ammonia; level 50–100 mcg/mL (standard)
+WHAT TO DO
+               Report abdominal pain, N/V, jaundice, bruising (standard)
+
+ ★ BLUEPRINT #37      BACLOFEN: SIDE EFFECTS                                                                                 standard
+
+SIDE EFFECTS   Drowsiness, dizziness, weakness, fatigue, confusion, hypotension, nausea (standard)
+ RED FLAGS     Abrupt stop: high fever, altered mental status, rebound spasticity, seizures (standard)
+   AVOID       Alcohol/CNS depressants; caution in renal impairment (standard)
+
+ ★ BLUEPRINT #38      GABAPENTIN: GUIDANCE                                                                                   standard
+
+KEY POINTS     Partial seizures, postherpetic neuralgia, neuropathic pain (standard)
+SIDE EFFECTS   Drowsiness, dizziness, ataxia, peripheral edema, weight gain (standard)
+               Taper to stop; adjust for kidney function; antacids 2 h apart (standard)
+  TEACH
+               Avoid alcohol/CNS depressants; watch mood/SI (standard)
+
+
+                                NURS 210 Exam 4 MASTER Study Guide | Chapters 54–61 | Page 13 of 13
+

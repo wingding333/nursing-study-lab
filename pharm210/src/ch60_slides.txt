@@ -1,0 +1,105 @@
+=== Ch 60 S1 ===
+Chapter 60
+
+Drug Therapy for Disorders of the Ear
+
+=== Ch 60 S2 ===
+Otitis Externa #1
+2
+Disorder of the external ear that causes inflammation
+Known as swimmer’s ear
+Causes include moisture in the ear canal- swimming without earplugs, wearing hearing aids, wearing earbuds, allergic reactions such as psoriasis, or trauma of the ear canal related to itching or scratching
+Otalgia
+Otorrhea
+
+=== Ch 60 S3 ===
+Otitis Externa #2
+3
+Involves the presence of moisture in the external ear canal
+Leads to inflammation of the pinna and canal
+ The canal becomes itchy, red, and tender.
+May have watery or purulent drainage
+Intermittent hearing loss may result.
+Necrotizing otitis externa is progressive and may be fatal.
+Invasive soft tissue infection of the external auditory canal and skull- caused by Pseudomonas aeruginosa- will have large amounts of purulent drainage. Considered when not responding to antibiotics. 
+
+
+=== Ch 60 S4 ===
+Otitis Media 
+4
+More common in children than in adults
+Pathogens enter the middle ear because of an alteration in the eustachian tube.
+Can be caused by upper respiratory congestion, inflammation, or an allergic reaction.
+Bacteria may enter the middle ear from contaminated secretions of the nasopharynx or through a perforation of the tympanic membrane.
+Symptoms include
+Otalgia
+Diminished hearing
+
+=== Ch 60 S5 ===
+Drug Therapy #1
+5
+Otitis Externa
+Use of topical agents is most common, effective way to deliver high concentrations of medication to infected tissue.
+Systemic medications are used if deep tissue infection develops outside the external canal or if the patient is immunocompromised.
+When infection extends to the pinna, oral anti-infective agents are used.
+Otitis Media
+Oral amoxicillin is the drug of choice.
+Those allergic to penicillins may take cephalosporins.
+
+=== Ch 60 S6 ===
+Drug Therapy #2
+6
+Prototype: neomycin–polymyxin B–hydrocortisone, an otic drug
+Combination drug: antibiotics – neomycin, an aminoglycoside. Polymyxin B- miscellaneous anti-infective. and steroid
+Use: For acute external otitis media- caused by Pseudomonas aeruginosa, Proteus, and staph aureus. 
+Adverse reactions: burning, stinging. Fungal infection is a contraindication. 
+
+=== Ch 60 S7 ===
+Question 
+7
+Which of the following patients are at risk for the development of otitis externa?
+A. a patient who wears ear plugs while swimming
+B. a patient who has hearing loss
+C. a patient who wears a hearing aid
+D. a patient with labyrinthitis
+
+=== Ch 60 S8 ===
+Drug Therapy #3
+8
+Fluoroquinolone
+Prototype: ciprofloxacin
+Drug of choice for necrotizing otitis externa- given IV initially until stable, then PO. 
+Use: treatment of pseudomembranous necrotizing otitis media. 
+Adverse effects: GI- NV, cramping, photosensitivity. Black box warning for: risk of tendinitis and tendon rupture/peripheral neuropathy, CNS effects- rare but can cause seizures, psychosis, SI, exacerbation of MG, QT  prolongation. 
+
+=== Ch 60 S9 ===
+Drug Therapy 
+9
+Antibacterial agent
+Prototype: amoxicillin (a penicillin)- oral 
+Use: For acute otitis media – active against Pseudomonas, H. influenzae, and S. pyogenes. 
+Action: Bactericidal- inhibits cell wall synthesis of susceptible organisms, resulting in cell death
+Adverse effects: rash, glossitis, stomatitis, gastritis, sore throat, NVD. Development of superinfections. 
+Common med for hypersensitivity. 
+
+
+
+=== Ch 60 S10 ===
+Adjuvant Medications 
+10
+To treat pain and fever related to infections of the ear
+Salicylates
+Prototype: aspirin
+Nonnarcotic analgesic antipyretic
+Acetaminophen
+NSAIDS
+Ibuprofen
+
+=== Ch 60 S11 ===
+Patient Guidelines
+11
+Take the entire course of anti-infective agents.
+Take adjuvant medications to reduce pain and fever.
+Do not insert items in the ear.
+Use earplugs when swimming.
+Dry ear carefully after bathing or swimming.
