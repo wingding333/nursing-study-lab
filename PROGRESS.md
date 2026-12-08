@@ -1,3 +1,4 @@
+LAST PUBLISHED: 1796695465-0140 (V42, 12/7 — repo 4328d70: V39 visuals + readability fix + rigged blue-scrubs nurse + V41 mock fixes; Lia: "publish before i reach limit". REVERT: git show baabe54:dist/index.html, republish; backup page claude.ai/artifact/ShcLzvv5QbTWpHHNBnHJ6Y = V41)
 LAST PUBLISHED: 1796686320-1da1 (V41, 12/7 — repo baabe54: mock rationales shown right after every answer + all-question review + resume after reload; Lia: "i dont want rationales locked")
 LAST PUBLISHED: 1796686091-efbc (V40, 12/7 — repo 678bdd9 = V38 + mock fixes: rationales for all questions after each mock, resume after reload, two-tap End exam; Lia said publish now)
 LAST PUBLISHED: 1796684926-c319 (12/7 ROLLBACK to V38 content == repo 51108de sources; V39 glass build (1796684871-b428, commit 06510d5, branch v39-glass) pulled: Lia reported "CANT READ QUESTIONS"/broken)
