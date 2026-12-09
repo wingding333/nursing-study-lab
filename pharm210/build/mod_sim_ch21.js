@@ -1,487 +1,509 @@
-/* Sim Lab module data — Ch 21 Skin, Hair, Nails & Burns (b28–b46). Engine: mod_sim.js (SIM[] auto-pushes checks to XQ).
-   Every step/check targets the topic's blueprint focus; fx = tested fact. Burn math uses numbers not used in any other pool. */
+/* Sim Lab module data: Eye, Ear & Skin (Ch 59-61), topics b5-b18. Engine: mod_sim.js (SIM.push auto-adds checks to XQ).
+   Every step and check targets that topic's blueprint focus (TOPICS.md). fx = tested fact. Sources: src/ch59-61_slides.txt,
+   src/master_guide.txt; anything else marked Std. Angles chosen to differ from QB/SW/PM/TR/MK/NGN/XR items on the same topics. */
 {
 const S21=[
-/* ---------- #28 Pressure injury staging: S&S ---------- */
-{id:'sim-b28',tp:'b28',title:'Pressure injury staging rounds',region:'skin',
-intro:'You are rounding with the wound nurse on a long-term care unit. Stage what you see (Ch 21 S20–24, 27).',
+/* ---------- #5 Topical hydrocortisone: correct use ---------- */
+{id:'sim-b5',tp:'b5',title:'Hydrocortisone cream: coach the routine',region:'skin',
+intro:'Ms. Okonkwo-Lind, 34, has red, scaly seborrheic dermatitis patches on both forearms. The provider prescribed hydrocortisone 1% cream twice daily. You coach correct use at the dermatology clinic (Ch 61 S11, S13).',
 steps:[
-{kind:'sort',prompt:'Stage each wound.',buckets:['Stage 1','Stage 2','Stage 3','Stage 4','Unstageable','Deep-tissue injury'],items:[
-['Intact skin, red area over the sacrum that stays red when pressed',0,'Non-blanchable erythema of intact skin (S20).'],
-['Shallow open area, pink moist bed, no slough, dermis exposed',1,'Partial thickness with exposed dermis (S21).'],
-['Crater with yellow fat visible, rolled edges, no bone',2,'Adipose visible = Stage 3 (S22).'],
-['Tendon visible at the base of a heel wound',3,'Exposed tendon/fascia/muscle/bone = Stage 4 (S23).'],
-['Base completely covered by black eschar',4,'Base obscured = unstageable (S24).'],
-['Intact heel skin, persistent maroon discoloration',5,'Deep red/maroon/purple = suspected DTI (S24).']]},
-{kind:'pick',prompt:'Mr. Oyelowo-Banks, 82, has dark skin. Which finding is a Stage 1 cue for him?',scene:'<p>Sacral skin is intact. The nurse compares it with the surrounding skin.</p>',options:[
-['An intact area whose color differs from the surrounding skin',1,'Dark skin: Stage 1 shows as color different from surrounding tissue (S20).'],
-['An intact area that is bright red and blanches',0,'Blanching redness is not a pressure injury.'],
-['A shiny, shallow open area without slough',0,'Shiny partial-thickness loss in dark skin = Stage 2 (S21).'],
-['An intact purple area with a blood-filled blister',0,'Purple/maroon = suspected DTI (S20, 24).']]},
-{kind:'sort',prompt:'Wound bed vocabulary: match each finding.',buckets:['Granulation','Eschar','Undermining','Cellulitis'],items:[
-['Beefy red, moist, slightly spongy tissue',0,'Healthy granulation (S27).'],
-['Dry, leathery black-brown tissue',1,'Eschar = necrotic collagen (S27).'],
-['Skin at the margin separated from the tissue beneath',2,'Undermining (S27).'],
-['Warm, red skin extending 3 cm beyond the wound edge',3,'Inflammation beyond the injury (S27).']]}],
+{kind:'sort',prompt:'She describes her plan. Sort each part.',buckets:['Correct use','Needs correction'],items:[
+['A thin layer on the red, scaly patches only',0,'Apply only to affected areas (Ch 61 S13).'],
+['Spreading it 5 cm onto normal skin around each patch “to stop it spreading”',1,'Healthy skin gains nothing and adds absorption: avoid healthy skin (S13).'],
+['Wrapping both forearms in plastic wrap overnight “to seal it in”',1,'Occlusion raises absorption and the risk of Cushing syndrome (S13).'],
+['Using her sister’s leftover clobetasol because it is “stronger”',1,'Start with the lowest potency (S13); clobetasol is a very high-potency steroid (Std).'],
+['Calling the provider if the patches are not better by about 4 weeks',0,'Usual rule is 4 weeks or less (S13).'],
+['Washing her hands after each application',0,'Keeps steroid off the face and eyes (Std).']]},
+{kind:'order',prompt:'Put her application routine in order.',items:[
+['Perform hand hygiene',"Clean hands first (Std)."],
+['Gently clean the patch and pat it dry',"Clean, dry skin; no rubbing that irritates the lesion (Std)."],
+['Apply a thin film to the patch only',"Affected area only (S13); dose depends on area and method (S11)."],
+['Rub it in gently until it disappears',"A thin layer is enough (Std)."],
+['Wash hands and leave the area uncovered unless prescribed',"No occlusion unless ordered (S13)."]]},
+{kind:'pick',prompt:'Day 26: the patches are 80% better. She wants to keep using the cream daily “for months so it never comes back.” Best response?',scene:'<p>Forearm skin: faint pink, no scale. No new patches.</p>',options:[
+['Topical steroids are usually used 4 weeks or less; let’s ask the provider about a plan or a break',1,'Usual rule is 4 weeks or less; longer courses may use a vacation off the drug (S13).'],
+['That is fine, because 1% hydrocortisone is low potency and safe long term',0,'Low potency still follows the shortest-duration rule (S13).'],
+['Apply it to all of your forearm skin from now on to prevent new patches',0,'Never apply to healthy skin (S13).'],
+['Stop it today and never use a steroid cream again',0,'Overstates the risk; the provider sets the plan, and a break can be used if longer therapy is needed (S13).']]}],
 check:[
-{fmt:'mc',stem:`<p>The nurse assesses a pressure injury on the right greater trochanter of Mr. Fenwick-Lowe, 77. The wound is full thickness with tunneling at 2 o'clock, and the probe touches a hard, smooth surface at the base.</p><p>How should the nurse document the stage?</p>`,
-o:[["Stage 3, because tunneling is present",0,"Your response is incorrect: tunneling and undermining occur in both Stage 3 and Stage 4 (S22–23); depth decides."],
-["Stage 4, because bone is palpable at the base",1,"Your response is correct: exposed or palpable bone makes Mr. Fenwick-Lowe's wound Stage 4 (S23)."],
-["Unstageable, because the full depth cannot be seen",0,"Your response is incorrect: unstageable means the base is obscured by slough or eschar (S24); his base was reached."],
-["Deep-tissue injury, because the damage is below the skin",0,"Your response is incorrect: DTI is intact or blistered skin with maroon or purple color (S24)."]],
-st:"Palpable bone/tendon/fascia = Stage 4; tunneling alone doesn't decide.",src:"Ch 21 S22–24",fx:'palpable bone = Stage 4 despite tunneling'},
-{fmt:'mx',stem:`<p>A nurse is teaching assistive personnel which skin findings to report for possible pressure injury.</p><p>For each finding, specify whether it fits a Stage 1 or a Stage 2 pressure injury.</p>`,
-cols:['Stage 1','Stage 2'],rowHead:'Finding',rows:[
-["Intact red area over the coccyx that stays red after pressure is relieved",0,"Non-blanchable erythema of intact skin (S20)."],
-["Shallow crater with a pink, moist base and no slough",1,"Partial-thickness loss with exposed dermis (S21, 181)."],
-["Intact clear blister over the heel from pressure",1,"Stage 2 may look like a blister (S181)."],
-["Area on the hip that looks like a scrape where the skin is open",1,"Abrasion-like partial-thickness loss (S181)."],
-["Intact patch on dark skin that is darker than the surrounding skin",0,"Stage 1 in dark skin = color different from surrounding tissue (S20)."]],
-st:"Intact = Stage 1; open or blistered partial thickness = Stage 2.",src:"Ch 21 S20–21, 181",fx:'Stage 1 vs Stage 2 by skin integrity'}]},
+{fmt:'mc',fx:'Larger treated area raises total topical steroid dose: no extra amount or frequency',stem:`<p>Mr. Delacroix-Hayes, 58, has itchy psoriasis plaques covering both legs and much of his back. He is prescribed hydrocortisone 1% cream.</p><p>Which statement shows he understands correct use?</p>`,
+o:[["“My patches cover a lot of skin, so I will use only the prescribed amount.”",1,"Your response is correct: dose depends on drug strength, area and method (Ch 61 S11); a large area already means more absorbed drug."],
+["“I will put extra on the biggest plaques so they clear faster.”",0,"Your response is incorrect: thicker layers add absorption without faster clearing (Std)."],
+["“I will cover my legs with plastic wrap at night to help it soak in.”",0,"Your response is incorrect: occlusion raises absorption and Cushing risk (S13)."],
+["“I will rub it on the clear skin between plaques to prevent new ones.”",0,"Your response is incorrect: apply only to affected areas; avoid healthy skin (S13)."]],
+st:"Big area = big dose already. Thin, prescribed amount, affected skin only.",src:"Ch 61 S11, S13"},
+{fmt:'mx',fx:'Home hydrocortisone: prescribed frequency only, healthy facial skin excluded, site reaction reported',stem:`<p>Ms. Halvorsen-Tate, 41, uses hydrocortisone 1% cream twice daily for contact dermatitis on her wrist. She describes her week at a follow-up visit.</p><p>For each action, specify whether it is correct use or needs more teaching.</p>`,
+cols:['Correct use','Needs more teaching'],rowHead:'Client action',rows:[
+["Applies a thin film twice daily as prescribed",0,"Matches the prescription; lowest potency, affected area (S13)."],
+["Adds a third and fourth application on days the itch is worse",1,"More applications than prescribed raise absorption, not speed of healing (Std)."],
+["Applies it to the wrist rash but not the normal skin of her palm",0,"Affected areas only (S13)."],
+["Rubs the leftover cream on her face to prevent a rash there",1,"Healthy skin must be avoided (S13); facial skin is thin and absorbs more (Std)."],
+["Calls the clinic about new burning and redness where she applies it",0,"Hypersensitivity at the site is a listed adverse reaction; reporting it is correct (S13)."]],
+st:"Prescribed amount, prescribed times, affected skin only; report site reactions.",src:"Ch 61 S13"}]},
 
-/* ---------- #29 Preventing skin breakdown ---------- */
-{id:'sim-b29',tp:'b29',title:'Skin breakdown prevention bundle',region:'skin',
-intro:'Mrs. Castellanos-Reid, 86, was admitted today after a hip fracture. Braden 10. Build her prevention plan (Ch 21 S9–12).',
+/* ---------- #6 Doxycycline: how to take to reduce GI upset ---------- */
+{id:'sim-b6',tp:'b6',title:'Doxycycline: rebuild the dosing routine',region:'skin',
+intro:'Mr. Bekele, 20, started doxycycline 100 mg orally twice daily for inflammatory acne. After two days he reports epigastric burning and nausea after each dose. You rebuild his routine (Ch 61 S14).',
 steps:[
-{kind:'pick',prompt:'What does her Braden score of 10 mean?',scene:'<p>Assessed 6 hours after admission.</p>',options:[
-['Extremely high risk',1,'11 or less = extremely high risk; lower score = higher risk (S12).'],
-['Low risk',0,'Lower Braden = higher risk (S12).'],
-['Moderate risk; reassess in a week',0,'≤11 is extremely high risk.'],
-['The score is invalid after surgery',0,'Not stated.']]},
-{kind:'sort',prompt:'Sort each action.',buckets:['Prevents breakdown','Causes harm — correct it'],items:[
-['30° side-lying tilt',0,'Not 90° (S10).'],
-['Float heels off the bed',0,'S10.'],
-['HOB no higher than 30°',0,'Reduces shear (S10).'],
-['Pat skin dry after cleaning with warm water and mild soap',0,'S11.'],
-['Massage reddened sacral skin to restore circulation',1,'Do NOT massage reddened areas (S11).'],
-['Donut cushion under the sacrum',1,'Donuts damage capillary beds (S10).'],
-['Drag her up in bed by the sheet',1,'Friction tears fragile epithelium (S4).']]},
-{kind:'sort',prompt:'Nutrition and hydration orders.',buckets:['Fits the bundle','Does not'],items:[
-['RDN consult',0,'S9.'],['Fluids 2,000–3,000 mL/day unless contraindicated',0,'S9.'],['Protein and calorie support',0,'S9.'],['Monitor serum sodium and osmolality',0,'S9.'],['Limit fluids to 1,000 mL/day to reduce incontinence',1,'Dehydration harms skin; moisture is managed with care, not fluid restriction.']]}],
+{kind:'pick',prompt:'Which change best reduces his GI upset?',scene:'<p>His current routine: 0700 dose on an empty stomach before his run; 2300 dose with a sip of water, then straight to bed.</p>',options:[
+['Move the doses to breakfast and dinner, each with a full glass of water',1,'Food lessens doxycycline GI distress, and a full glass of water with no bedtime dose prevents esophageal irritation (S14; Std).'],
+['Take both doses together at bedtime so he sleeps through the nausea',0,'Lying down after a dose causes esophagitis, and doubling up was not prescribed (Std).'],
+['Take each dose with a glass of milk to coat the stomach',0,'Calcium binds doxycycline and lowers absorption (Std).'],
+['Take a calcium antacid with each dose',0,'Antacids bind doxycycline; separate by about 2 hours (Std).']]},
+{kind:'sort',prompt:'Sort what he can have with the dose and what must be kept about 2 hours apart.',buckets:['OK with the dose','Keep about 2 h apart'],items:[
+['A full 8-oz (240 mL) glass of water',0,'Washes the capsule into the stomach (Std).'],
+['Toast with jam',0,'Non-dairy food reduces GI distress (Std).'],
+['Rice and chicken dinner',0,'Non-dairy meal (Std).'],
+['Yogurt',1,'Dairy calcium binds the drug (Std).'],
+['Iron supplement',1,'Iron binds the drug (Std).'],
+['Magnesium antacid',1,'Magnesium binds the drug (Std).']]},
+{kind:'order',prompt:'Order his new evening dose routine.',items:[
+['Sit upright at the table for dinner',"Upright position from the start (Std)."],
+['Swallow the capsule with a full glass of water during the meal',"Food + water reduce GI upset and esophageal contact (S14; Std)."],
+['Stay sitting or standing for at least 30 minutes',"Prevents reflux of the capsule into the esophagus (Std)."],
+['Lie down for sleep hours later',"No dose right before bed (Std)."]]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Haugland, 79, sits in a wheelchair most of the day after a stroke. He can bear weight with help.</p><p>Which instruction should the nurse give assistive personnel to prevent a pressure injury?</p>`,
-o:[["Help him stand and march in place 5 steps every hour",1,"Your response is correct: chair-bound clients stand and march in place 5 steps per hour (S10), relieving pressure on Mr. Haugland's ischial areas."],
-["Return him to bed only when his skin looks red",0,"Your response is incorrect: waiting for redness means injury has begun."],
-["Place a foam donut ring on the wheelchair seat",0,"Your response is incorrect: donut devices damage capillary beds (S10); a tilt-in-space chair with an air-cell cushion is recommended."],
-["Rub lotion briskly over his sacrum after he transfers",0,"Your response is incorrect: reddened areas are not massaged (S11)."]],
-st:"Chair clients: shift weight hourly (5 steps/hr).",src:"Ch 21 S10–11",fx:'chair client: stand and march 5 steps/hour'},
-{fmt:'mc',stem:`<p>A nurse is caring for Ms. Delacroix-Hunt, 74, who has urinary incontinence and a Braden score of 12.</p><p>Which skin-care action is appropriate?</p>`,
-o:[["Wash with deodorant soap and rub dry with a towel",0,"Your response is incorrect: use warm water and mild soap, don't scrub, pat dry (S11)."],
-["Apply a dimethicone or zinc oxide barrier after cleaning",1,"Your response is correct: moisturizers/barriers such as dimethicone or zinc oxide protect Ms. Delacroix-Hunt's skin from moisture (S11)."],
-["Leave a plastic-backed pad under her to keep linens dry",0,"Your response is incorrect: no skin on plastic (S11)."],
-["Check her brief for wetness every 4 hours",0,"Your response is incorrect: inspect under incontinence products at least every 2 hours (S11)."]],
-st:"Moisture: clean promptly, pat dry, barrier, check q2h.",src:"Ch 21 S11",fx:'moisture barrier for incontinence (dimethicone/zinc)'}]},
+{fmt:'mc',fx:'Night-shift worker: take doxycycline with a meal at least 30 min before lying down, not at sleep time',stem:`<p>Ms. Ferreira-Nunes, 23, takes doxycycline twice daily for rosacea. She works nights and sleeps from 0800 to 1500. She has nausea after doses.</p><p>Which plan for her first daily dose should the nurse recommend?</p>`,
+o:[["With her meal at 0630, then stay up at least 30 minutes",1,"Your response is correct: a meal reduces GI distress (S14; Std), and staying upright prevents esophagitis (Std)."],
+["Right as she lies down at 0800 so the nausea passes during sleep",0,"Your response is incorrect: lying down after a dose lets the capsule irritate the esophagus (Std)."],
+["At 0800 with a glass of milk to settle her stomach",0,"Your response is incorrect: dairy binds doxycycline, and 0800 is her bedtime (Std)."],
+["On waking at 1500, before she eats anything",0,"Your response is incorrect: an empty stomach worsens epigastric pain (S14; Std)."]],
+st:"Doxycycline: with food, full glass of water, upright 30 min. Bedtime = the person’s sleep time, whatever the clock says.",src:"Ch 61 S14; Std"},
+{fmt:'sata',fx:'Teen athlete taking doxycycline in the car: GI routine SATA (water, non-dairy food, upright, not before bed)',stem:`<p>Kai Nakamura, 17, takes doxycycline for acne. He swallows it in the car on the way to practice, usually with a sports drink and nothing to eat. He reports epigastric pain.</p><p>Which instructions should the nurse include to reduce his GI upset? <b>Select all that apply.</b></p>`,
+o:[["Take it with a full glass of water",1,"Correct: reduces esophageal and gastric irritation (Std)."],
+["Take it with a non-dairy snack or meal",1,"Correct: food lessens GI distress, a listed effect (S14; Std)."],
+["Stay sitting or standing at least 30 minutes after the dose",1,"Correct: prevents esophagitis (Std)."],
+["Avoid taking it right before lying down for the night",1,"Correct: bedtime doses with lying down cause esophageal injury (Std)."],
+["Take it with a protein shake made with milk",0,"Incorrect: milk calcium binds doxycycline (Std)."],
+["Chew an antacid tablet with each dose",0,"Incorrect: antacids bind doxycycline; separate by about 2 hours (Std)."],
+["Swallow it with just enough liquid to get it down",0,"Incorrect: too little fluid leaves the capsule in the esophagus (Std)."]],
+st:"Water, non-dairy food, upright, not at bedtime.",src:"Ch 61 S14; Std"}]},
 
-/* ---------- #30 Non-healing wound: plan of care ---------- */
-{id:'sim-b30',tp:'b30',title:'Why won\'t it heal? Build the plan',region:'skin',
-intro:'Mr. Ravensworth, 68, has a sacral wound unchanged for 8 weeks. Find the barriers and pick the treatment (Ch 21 S29–43, 101–103).',
+/* ---------- #7 Doxycycline: side effects ---------- */
+{id:'sim-b7',tp:'b7',title:'Doxycycline triage line',region:'skin',
+intro:'Ms. Lindqvist-Obi, 26, is in week 3 of doxycycline for acne. She calls the clinic triage line with several concerns (Ch 61 S14).',
 steps:[
-{kind:'sort',prompt:'Sort each cause of impaired healing.',buckets:['Impaired blood supply','Local proliferation problem','Systemic factor'],items:[
-['Arteriosclerosis',0,'S101.'],['Venous insufficiency',0,'S101.'],['Necrotic tissue in the bed',1,'S102.'],['Maceration from incontinence',1,'S102.'],['High-dose corticosteroids',2,'S103.'],['Uremia',2,'S103.']]},
-{kind:'pick',prompt:'Which labs best evaluate his capacity to heal?',scene:'<p>He eats about 40% of meals.</p>',options:[
-['Prealbumin, albumin, total protein',1,'S29.'],['Routine wound culture',0,'Not routine; open wounds are colonized (S29).'],['Amylase and lipase',0,'Pancreatic labs.'],['PT/INR',0,'Not the healing-capacity labs.']]},
-{kind:'sort',prompt:'Match each client to the adjuvant or debridement choice.',buckets:['Avoid electrical stimulation','NPWT (wound vac)','HBOT','Enzymatic debridement'],items:[
-['Client with a pacemaker',0,'E-stim is avoided with a pacemaker (S38).'],
-['Deep wound needing more granulation and less edema',1,'NPWT ↑blood flow, ↓edema, ↑granulation (S40).'],
-['Diabetic ulcer with necrotizing infection',2,'HBOT (S41).'],
-['Frail client with HF, eschar, too ill for surgery',3,'Professor\'s ARS (S189–190).']]}],
+{kind:'sort',prompt:'Sort each concern she reports.',buckets:['Expected: teach and continue','Report today'],items:[
+['Mild epigastric discomfort after doses',0,'Epigastric pain and GI distress are listed side effects (S14); manage with food and water.'],
+['Burns faster than usual on her forearms in the sun',0,'Photosensitivity is a listed side effect (S14): sunscreen and clothing.'],
+['Thick white vaginal discharge with itching',1,'Yeast superinfection needs treatment (Std).'],
+['Severe headache with blurred vision',1,'Possible intracranial hypertension (Std).'],
+['A positive home pregnancy test',1,'Tetracyclines affect fetal teeth and bone: stop and notify (Std).'],
+['Pain behind the breastbone when swallowing',1,'Esophagitis (Std).']]},
+{kind:'pick',prompt:'She is going on a beach vacation next week. Best teaching?',scene:'<p>She plans to be outdoors most afternoons.</p>',options:[
+['Broad-spectrum sunscreen, a hat, long sleeves, and shade at midday',1,'Photosensitivity is a slide-listed effect; protection prevents burns (S14; Std).'],
+['Stop the doxycycline during the trip, then restart',0,'Interrupting therapy is not the fix; sun protection is.'],
+['A tanning bed beforehand will build a protective base tan',0,'UV from tanning beds triggers the same reaction (Std).'],
+['Photosensitivity only happens in the first week, so she is safe now',0,'It lasts as long as she takes the drug (Std).']]},
+{kind:'pick',prompt:'She asks whether her 6-year-old son can use her leftover doxycycline for a skin infection.',scene:'<p>Her son has a few red bumps on his leg.</p>',options:[
+['No: under age 8 it can permanently stain developing teeth',1,'Doxycycline discolors developing teeth (Std).'],
+['Yes, at half her dose',0,'Never share prescriptions; tooth staining risk under 8 (Std).'],
+['Yes, if he takes it with milk',0,'Milk binds the drug and does not change the tooth risk (Std).'],
+['Only if he has no allergies',0,'Allergy history is not the main barrier here (Std).']]}],
 check:[
-{fmt:'mc',stem:`<p>Ms. Kirchner, 71, has a non-healing pressure injury. The wound nurse plans to start negative-pressure wound therapy.</p><p>Which statement by the nurse about the dressing is accurate?</p>`,
-o:[["“The foam is cut to fit the wound and sealed under an adhesive film.”",1,"Your response is correct: NPWT foam is cut to fit and placed under adhesive; suction then shrinks the foam (S40)."],
-["“The foam is packed tightly so it overlaps onto your healthy skin.”",0,"Your response is incorrect: foam is cut to fit the wound, not the surrounding skin (S40)."],
-["“The suction stays off at night so the wound can rest.”",0,"Your response is incorrect: suction is continuous or intermittent as prescribed (S40)."],
-["“The foam should stay the same size when the suction starts.”",0,"Your response is incorrect: the foam shrinks up to 80% under suction (S40)."]],
-st:"NPWT: cut to fit, seal, foam collapses.",src:"Ch 21 S40",fx:'NPWT foam fit and collapse'},
-{fmt:'mc',stem:`<p>A wound team is choosing debridement for Mr. Ojukwu, 64, whose wound bed is now mostly red granulation with a thin strip of slough. He reports uncontrolled pain at dressing changes.</p><p>Which method should the nurse expect the team to avoid?</p>`,
-o:[["Autolytic debridement under a moisture-retentive dressing",0,"Your response is incorrect: autolytic uses the body's own fluids and is gentle (S34, 39)."],
-["Mechanical debridement with wet-to-dry gauze",1,"Your response is correct: mechanical debridement is avoided when there is more granulation than devitalized tissue and with uncontrolled pain (S35); both apply to Mr. Ojukwu."],
-["Wet-to-damp dressings to protect granulation",0,"Your response is incorrect: wet-to-damp causes less trauma than wet-to-dry (S39)."],
-["Hydrosurgical debridement for precision",0,"Your response is incorrect: no avoid criteria are listed for hydrosurgical (S35)."]],
-st:"Wet-to-dry pulls off healthy granulation and hurts.",src:"Ch 21 S34–35, 39",fx:'avoid mechanical debridement with mostly granulation + pain'}]},
+{fmt:'mx',fx:'Older adult on doxycycline for rosacea: expected effects vs findings needing follow-up',stem:`<p>Mr. Achterberg, 66, has taken doxycycline for rosacea for 10 days. He reports several symptoms at a clinic visit.</p><p>For each finding, specify whether it is an expected effect to manage or needs provider follow-up.</p>`,
+cols:['Expected: manage','Needs follow-up'],rowHead:'Finding',rows:[
+["Burning in the upper abdomen after doses",0,"Epigastric pain is a listed side effect (S14)."],
+["Reddened neck after mowing the lawn",0,"Photosensitivity is listed (S14); teach protection."],
+["White patches on the tongue that do not wipe off",1,"Oral candidiasis = superinfection (Ch 61 S15)."],
+["Six watery stools a day with cramping and fever",1,"Possible C. difficile superinfection (Std)."],
+["Mild nausea that eases when he takes it with lunch",0,"GI distress managed with food (S14)."]],
+st:"GI distress and sun sensitivity are expected; superinfection signs are not.",src:"Ch 61 S14–15; Std"},
+{fmt:'mc',fx:'Outdoor worker on doxycycline: photosensitivity is the job-related teaching priority',stem:`<p>Mr. Ruiz-Calder, 44, is a landscaper starting doxycycline for rosacea.</p><p>Which side effect should the nurse emphasize most in relation to his job?</p>`,
+o:[["Photosensitivity",1,"Your response is correct: listed doxycycline effect (S14); he is in the sun all day, so sunscreen, hat and long sleeves matter most."],
+["Tooth discoloration",0,"Your response is incorrect: risk is in children under 8 (Std)."],
+["Tendon rupture",0,"Your response is incorrect: a fluoroquinolone boxed warning (Ch 60 S8)."],
+["Hearing loss",0,"Your response is incorrect: not a doxycycline effect."]],
+st:"Doxycycline slide trio: epigastric pain, GI distress, photosensitivity.",src:"Ch 61 S14"}]},
 
-/* ---------- #31 Slow healing: signs of improvement & treatment ---------- */
-{id:'sim-b31',tp:'b31',title:'Is it healing? Weekly wound check',region:'skin',
-intro:'Ms. Albescu, 59, has a leg wound healing by second intention. Compare this week with last week (Ch 21 S27–28, 44, 46–51).',
+/* ---------- #8 Acyclovir use with HSV ---------- */
+{id:'sim-b8',tp:'b8',title:'Acyclovir: cold sore action plan',region:'skin',
+intro:'Mr. Iwasaki, 31, has recurrent cold sores (HSV-1) on his lip. He was prescribed oral acyclovir to start with his next outbreak (Ch 61 S6, S15).',
 steps:[
-{kind:'sort',prompt:'Improving or report?',buckets:['Sign of improvement','Report to provider'],items:[
-['Granulation changing from pale pink to beefy red',0,'S27, 51.'],['New pink epithelium creeping in from the edges',0,'Epithelialization (S51).'],['Length decreased from 4.2 to 3.1 cm',0,'Reduced size (S51).'],['Sudden increase in depth',1,'S44.'],['Exudate changed from amber to green with a fruity odor',1,'Change in color/odor (S44); Pseudomonas (S28).'],['Granulation turned dusky and friable',1,'Change in color/texture of granulation (S44).']]},
-{kind:'order',prompt:'Order the weekly measurement routine.',items:[
-['Remove the dressing and cleanse per order','Visualize the bed first.'],['Measure length and width (paper tape or tracing)','S46–50.'],['Measure depth with a cotton-tipped applicator','S47–50.'],['Compare with the first measurement and document','S47–50.']]},
-{kind:'sort',prompt:'Match each exudate to its meaning.',buckets:['Normal early','Staphylococcus','Pseudomonas','Proteus'],items:[
-['Blood-tinged amber, first 48 hr',0,'Serosanguineous (S28).'],['Creamy yellow pus',1,'S28.'],['Greenish-blue, fruity odor',2,'S28.'],['Beige, fishy odor',3,'S28.']]}],
+{kind:'sort',prompt:'What can acyclovir do for him?',buckets:['Acyclovir can do this','Acyclovir cannot do this'],items:[
+['Shorten this outbreak',0,'Reduces length of symptoms (S15).'],
+['Make the sores less severe',0,'Reduces severity (S15).'],
+['Come as an oral or topical form',0,'Applied topically or given orally (S15).'],
+['Remove the virus from his body',1,'Not curative: HSV-1 is chronic (S15).'],
+['Guarantee no future outbreaks',1,'HSV recurs; the drug treats episodes (S15).'],
+['Clear a yeast rash in a skin fold',1,'Candida is treated with an antifungal such as nystatin (S15).']]},
+{kind:'order',prompt:'Order his plan for the next outbreak.',items:[
+['Notices tingling or burning at the lip border',"Prodrome signals the start (Std)."],
+['Starts acyclovir right away as prescribed',"Earliest start gives the most benefit (Std)."],
+['Avoids kissing and sharing cups until the sore heals',"Lesions spread HSV (Std)."],
+['Finishes the prescribed course even after the sore crusts',"Complete the course (Std)."]]},
+{kind:'pick',prompt:'He asks, “Is this the same herpes as genital herpes?” Best answer?',scene:'<p>He looks worried and lowers his voice.</p>',options:[
+['HSV-1 usually affects the face and neck, HSV-2 the genitals; acyclovir treats both',1,'HSV-1 face/neck, HSV-2 genitalia (S6); acyclovir is used for both (S15).'],
+['Yes, they are the same virus, so you also have genital herpes',0,'Type 1 vs type 2 differ by usual site (S6).'],
+['Acyclovir only works on genital herpes',0,'It treats HSV-1 and HSV-2 (S15).'],
+['Cold sores are bacterial, so this is different',0,'Cold sores are viral (S6).']]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Lindahl-Moss, 66, has a sacral wound healing by second intention. Last week it measured 5.0 × 3.8 × 1.2 cm.</p><p>Which finding this week indicates improvement?</p>`,
-o:[["5.0 × 3.8 × 1.6 cm with moist red granulation",0,"Your response is incorrect: depth increased from 1.2 to 1.6 cm, a deterioration to report (S44)."],
-["4.1 × 3.0 × 0.8 cm with new epithelium at the margins",1,"Your response is correct: every dimension decreased and epithelialization is occurring (S51)."],
-["5.0 × 3.8 × 1.2 cm with less odor than last week",0,"Your response is incorrect: unchanged size is not improvement, even with less odor."],
-["4.6 × 3.5 × 1.2 cm with new beige, fishy-smelling drainage",0,"Your response is incorrect: a new fishy exudate suggests Proteus (S28) and is reported (S44)."]],
-st:"Smaller in every dimension + epithelium = healing.",src:"Ch 21 S28, 44, 51",fx:'measurement trend + epithelialization = improvement'},
-{fmt:'mc',stem:`<p>A nurse is caring for Ms. Teague, 52, on post-operative day 2 after an abdominal incision closed by primary intention.</p><p>Which finding should the nurse report?</p>`,
-o:[["Edges approximated with a thin pink line",0,"Your response is incorrect: approximation is expected with primary intention (S95)."],
-["Redness extending 2.5 cm on each side of the incision",1,"Your response is correct: erythema more than 1 cm on each side is a monitored sign of infection (S46–47), so Ms. Teague's 2.5 cm needs reporting."],
-["Mild tenderness when she coughs",0,"Your response is incorrect: expected incisional discomfort."],
-["Scant serosanguineous drainage on the dressing",0,"Your response is incorrect: normal for the first 48 hours (S28)."]],
-st:"Incision check: erythema > 1 cm each side = report.",src:"Ch 21 S28, 46–47",fx:'incision erythema >1 cm each side'}]},
+{fmt:'hl',fx:'Highlight acyclovir misconceptions in a client portal message (cure, late start, stopping early)',stem:`<p>The nurse reads a patient-portal message from Ms. Oyelaran-Diaz, 27, who has genital HSV-2 and a new acyclovir prescription.</p><p><b>Click to highlight the statements that show she misunderstands acyclovir.</b></p>`,
+p:["“I picked up the pills today. ",["I will take them only once the blisters are fully out",1,"Misunderstanding: starting at the first tingle gives the most benefit (Std)."],". ",["I know this should make outbreaks shorter and less painful",0,"Correct: reduces length and severity (S15)."],". ",["After this course the virus will be gone for good",1,"Misunderstanding: not curative; HSV-2 is chronic (S15)."],". ",["I will stop the pills as soon as the sores stop hurting",1,"Misunderstanding: finish the prescribed course (Std)."],". ",["I will drink plenty of water while taking them",0,"Correct: hydration protects the kidneys with oral acyclovir (Std)."],".”"],
+st:"Acyclovir: start early, finish the course, shortens and eases outbreaks, does not cure.",src:"Ch 61 S15; Std"},
+{fmt:'mc',fx:'Answering “why treat if it is not curable?”: acyclovir shortens and eases each HSV outbreak',stem:`<p>Mr. Delgado-Pryce, 52, has his first HSV-1 outbreak on his chin. He asks, “Why take acyclovir if it can’t cure herpes?”</p><p>Which response by the nurse is best?</p>`,
+o:[["“It makes this outbreak shorter and less severe.”",1,"Your response is correct: acyclovir reduces length and severity of symptoms; HSV is chronic (Ch 61 S15)."],
+["“It prevents you from ever passing the virus to anyone.”",0,"Your response is incorrect: it does not remove the virus or end transmission (S15; Std)."],
+["“It will cure you if you take every dose.”",0,"Your response is incorrect: not curative (S15)."],
+["“It treats the bacteria that infect the sores.”",0,"Your response is incorrect: acyclovir is an antiviral (S15)."]],
+st:"Purpose = shorter, milder outbreaks. Not a cure.",src:"Ch 61 S15"}]},
 
-/* ---------- #32 Inhalation injury: symptoms ---------- */
-{id:'sim-b32',tp:'b32',title:'Inhalation injury: listen and look',region:'lungs',
-intro:'Mr. Okafor-Price, 41, escaped a basement fire 30 minutes ago. His only visible burn is on one hand. Screen his airway (Ch 21 S120, 132, 140, 145).',
+/* ---------- #9 Isotretinoin: side effects & teaching ---------- */
+{id:'sim-b9',tp:'b9',title:'Isotretinoin start-of-therapy visit',region:'skin',
+intro:'Ms. Brannigan, 19, has severe nodular acne that did not respond to topical agents or doxycycline. She is starting isotretinoin today (Ch 61 S17).',
 steps:[
-{kind:'sort',prompt:'Which findings suggest inhalation injury?',buckets:['Suggests inhalation injury','Does not'],items:[
-['Soot in the nares and mouth',0,'S132.'],['Hoarse voice',0,'S145.'],['Drooling and difficulty swallowing',0,'S145.'],['Stridor',0,'S145.'],['Singed nasal hairs',0,'<b class=std>Std</b>.'],['Pain in the burned hand',1,'Expected with the burn, not an airway cue.'],['Burn on the dorsum of the hand',1,'Not an airway cue.']]},
-{kind:'vitals',prompt:'45 minutes later: wheezes heard earlier are now gone. He is agitated. Action?',mon:{who:'Mr. Okafor-Price, 41',dx:'Suspected inhalation injury',hr:128,bp:'142/88',spo2:89,rr:32,t:'37.0 °C (98.6 °F)',alarm:['spo2','rr','hr']},options:[
-['Call for immediate intubation: disappearing wheezes mean obstruction',1,'Air can\'t pass → wheezing disappears = obstruction → immediate intubation (S145).'],
-['Document improvement in his breath sounds',0,'Silent chest here is not improvement.'],
-['Give a nebulized bronchodilator and recheck',0,'Obstruction from edema needs an airway.'],
-['Lay him flat to rest',0,'Upright positioning (S145).']]},
-{kind:'pick',prompt:'Where does airway edema most often form?',scene:'<p>His wife asks why his breathing is getting worse even though the fire is out.</p>',options:[
-['Trachea and mainstem bronchi',1,'S145.'],['Alveoli only',0,'Lung tissue injury is a separate process (S120).'],['The nasal sinuses',0,'Not stated.'],['The diaphragm',0,'Not airway.']]}],
+{kind:'pick',prompt:'You have 5 minutes before she leaves. Which teaching comes first?',scene:'<p>She is sexually active and uses condoms “most of the time.”</p>',options:[
+['Two forms of birth control because of the risk of birth defects',1,'Patient teaching most important: birth defects → 2 forms of birth control (S17).'],
+['Use lip balm for dry lips',0,'Dryness is common but not the priority (S17).'],
+['Wear sunscreen outdoors',0,'Sun sensitivity matters, but birth defects come first (S17).'],
+['Acne may flare in the first weeks',0,'Not the safety priority (Std).']]},
+{kind:'sort',prompt:'Sort what she may notice on isotretinoin.',buckets:['Common: manage','Report promptly'],items:[
+['Very dry, cracked lips',0,'Listed common effect (S17).'],
+['Dry, gritty eyes',0,'Listed common effect (S17); artificial tears (Std).'],
+['Sunburns more easily',0,'Sun sensitivity is listed (S17).'],
+['Yellow eyes and dark urine',1,'Liver injury: liver function is monitored (S17).'],
+['Feeling hopeless and withdrawn',1,'Depression or suicidal ideation (S17).'],
+['A missed period',1,'Possible pregnancy: birth defect risk (S17).']]},
+{kind:'pick',prompt:'She shows you her “hair, skin and nails” gummy. The label lists vitamin A 3,000 mcg. What do you say?',scene:'<p>She takes 2 gummies daily.</p>',options:[
+['Stop the gummy: no other vitamin A supplements with isotretinoin',1,'Isotretinoin is a vitamin A derivative; additive toxicity (S17).'],
+['Keep taking it: it helps the dry skin',0,'Vitamin A supplements are not allowed (S17).'],
+['Take it at a different time of day',0,'Spacing does not remove additive vitamin A (S17).'],
+['Cut back to one gummy',0,'Still extra vitamin A (S17).']]}],
 check:[
-{fmt:'mc',stem:`<p>Ms. Brightman, 29, was in a kitchen fire in a closed apartment. She has a small burn on her forearm. Her voice was normal on arrival 1 hour ago.</p><p>Which new finding indicates possible inhalation injury?</p>`,
-o:[["Pain rated 7/10 at the forearm burn",0,"Your response is incorrect: pain is expected with her partial-thickness burn and is not an airway cue."],
-["Her voice is now hoarse and she coughs often",1,"Your response is correct: new hoarseness and cough are listed cues of inhalation injury (S132, 145) in Ms. Brightman's indoor fire."],
-["HR 104/min while she is anxious",0,"Your response is incorrect: tachycardia with anxiety and pain is nonspecific."],
-["Redness around the forearm dressing edges",0,"Your response is incorrect: a skin finding, not a respiratory cue."]],
-st:"Indoor fire + new voice change = airway.",src:"Ch 21 S120, 132, 145",fx:'new hoarseness/cough after indoor fire'},
-{fmt:'mc',stem:`<p>Mr. Halvorsen-Ruiz, 44, has full-thickness circumferential burns of the chest after a gasoline flash fire. SpO₂ is falling and his breaths are shallow. His airway is clear.</p><p>Which cause of respiratory failure does the nurse suspect?</p>`,
-o:[["Upper airway edema from smoke",0,"Your response is incorrect: his airway is clear; edema would cause stridor or hoarseness (S145)."],
-["Chest burns restricting chest wall movement",1,"Your response is correct: chest burns that restrict movement are a listed cause of respiratory failure (S120); circumferential eschar limits Mr. Halvorsen-Ruiz's expansion."],
-["Carbon monoxide binding to hemoglobin",0,"Your response is incorrect: CO impairs O₂ delivery but SpO₂ reads falsely normal <b class=std>Std</b>; it does not cause shallow breaths."],
-["Pulmonary capillary leak from fluid overload",0,"Your response is incorrect: possible later in resuscitation (S120), but restricted movement fits a circumferential chest burn."]],
-st:"Circumferential chest burn → can't expand → escharotomy concern.",src:"Ch 21 S120",fx:'chest burn restricting movement causes respiratory failure'}]},
+{fmt:'mc',fx:'Male on isotretinoin: depression/SI teaching applies; the two-contraception rule is for clients who can become pregnant',stem:`<p>Mr. Oduya, 18, starts isotretinoin for severe acne.</p><p>Which teaching should the nurse include for him?</p>`,
+o:[["Report sadness or thoughts of self-harm right away",1,"Your response is correct: advise on possible depression or suicidal ideation (Ch 61 S17) for every client."],
+["Use two forms of birth control during therapy",0,"Your response is incorrect: that rule protects a pregnancy in a client who can become pregnant (S17)."],
+["Add a vitamin A supplement to boost results",0,"Your response is incorrect: no other vitamin A supplements (S17)."],
+["Stop the drug if his lips become dry",0,"Your response is incorrect: dry lips are an expected effect (S17)."]],
+st:"Mood/SI and liver monitoring apply to everyone on isotretinoin.",src:"Ch 61 S17"},
+{fmt:'cloze',fx:'Isotretinoin dry eyes in a contact lens wearer: artificial tears, glasses if lenses become uncomfortable',stem:`<p>Ms. Teodoro, 22, wears contact lenses daily and starts isotretinoin.</p>`,
+s:'Isotretinoin commonly causes {0}, so the nurse teaches her to {1}.',
+b:[[["very dry eyes",1,"Dry lips, skin and eyes are listed common effects (S17)."],["excess tearing",0,"The drug reduces oil and moisture."],["pupil dilation",0,"That is an anticholinergic eye effect (Ch 59 S5)."]],
+[["use artificial tears and switch to glasses if lenses feel uncomfortable",1,"Std: lubricate and protect the dry cornea."],["stop isotretinoin if her eyes feel dry",0,"Dryness is expected, not a reason to stop (S17)."],["wear lenses overnight to keep the eyes moist",0,"Overnight wear raises corneal injury risk (Std)."]]],
+st:"Dry lips, skin and eyes are expected; manage them.",src:"Ch 61 S17; Std"}]},
 
-/* ---------- #33 Burn priorities ---------- */
-{id:'sim-b33',tp:'b33',title:'Burn priorities by phase',region:'skin',
-intro:'Three clients, three phases. Set the priorities (Ch 21 S143–144, 149–151, 191–192).',
+/* ---------- #10 Ciprofloxacin: side effects & what to do ---------- */
+{id:'sim-b10',tp:'b10',title:'Ciprofloxacin on the ENT unit',region:'ear',
+intro:'Mr. Abernathy, 72, has type 2 diabetes and takes prednisone for COPD. He is admitted with necrotizing otitis externa (Pseudomonas) and receives ciprofloxacin IV (Ch 60 S3, S8).',
 steps:[
-{kind:'order',prompt:'Order the emergent-phase priorities.',items:[
-['Secure the airway','S144.'],['Support circulation and perfusion','S144.'],['Maintain body temperature','S144.'],['Keep the client comfortable with analgesics','S144.'],['Provide emotional support','S144.']]},
-{kind:'sort',prompt:'Which phase is each client in?',buckets:['Emergent','Acute','Rehabilitative'],items:[
-['Hour 6: fluids running, capillary leak ongoing',0,'Injury → fluid shift resolution (S143).'],['Hour 60: diuresis has begun; wounds being debrided',1,'Acute begins 36–48 hr after injury (S150).'],['Month 4: wounds closed; fitting for pressure garments',2,'Wound closure → highest function (S151).'],['Day 10: grafting planned, nutrition focus',1,'Acute until wound closure (S150).']]},
-{kind:'sort',prompt:'The professor\'s SATA: which are priorities?',buckets:['Priority','Important, not a priority'],items:[
-['ABCs',0,'S191–192.'],['Fluid resuscitation',0,'S191–192.'],['Prevent infection',0,'S191–192.'],['Increase calories',0,'S191–192.'],['Early mobilization',1,'Not a priority on the SATA (S192).'],['Promote self-ADLs',1,'Not a priority (S192).']]}],
+{kind:'sort',prompt:'Sort each finding during his ciprofloxacin course.',buckets:['Expected: teach and continue','Hold and notify now'],items:[
+['Nausea after the dose',0,'GI effects (N/V, cramping) are listed (S8).'],
+['Mild abdominal cramping',0,'Listed GI effect (S8).'],
+['Sunburn after 15 minutes outdoors',0,'Photosensitivity is listed (S8): protect skin.'],
+['Pain and swelling at the back of the heel',1,'Boxed warning: tendinitis or tendon rupture (S8).'],
+['Burning and numbness in both feet',1,'Boxed warning: peripheral neuropathy (S8).'],
+['New hallucinations at night',1,'Boxed warning CNS effects: psychosis, seizures, SI (S8).']]},
+{kind:'vitals',prompt:'Day 3: he says his heart is “fluttering” and he feels lightheaded. What do you do first?',mon:{who:'Mr. Abernathy, 72',dx:'Necrotizing otitis externa on IV ciprofloxacin',hr:116,bp:'102/60',spo2:95,rr:20,t:'37.2 °C (99.0 °F)',alarm:['hr']},options:[
+['Obtain a 12-lead ECG, hold the next dose, and notify the provider',1,'Ciprofloxacin carries a boxed warning for QT prolongation (S8).'],
+['Reassure him that palpitations are expected with antibiotics',0,'Palpitations with a QT-prolonging drug need evaluation (S8).'],
+['Give the next dose early to clear the infection faster',0,'Increases drug exposure.'],
+['Encourage him to walk to the bathroom to see if it passes',0,'Lightheaded = fall risk; assess the rhythm first.']]},
+{kind:'pick',prompt:'He goes home on oral ciprofloxacin and prednisone. Which tendon instruction is most important?',scene:'<p>He walks 2 miles daily.</p>',options:[
+['At the first heel or ankle pain, stop exercising, rest the leg and call the provider',1,'Boxed warning: tendon rupture; age over 60 and steroids raise the risk (S8; Std).'],
+['Stretch the calf hard each morning to prevent tendon pain',0,'Exercise does not prevent drug-related tendinopathy (Std).'],
+['Double the prednisone if his tendons ache',0,'Steroids increase tendon risk (Std).'],
+['Tendon pain is expected and will pass',0,'Tendon pain is a boxed-warning red flag (S8).']]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Thackeray, 57, is 3 weeks into the acute phase after a 30% TBSA burn. His wounds are almost closed. He asks when he will start “getting his life back.”</p><p>Which focus begins in the next phase?</p>`,
-o:[["Fluid resuscitation and perfusion",0,"Your response is incorrect: emergent-phase focus (S144)."],
-["Daily wound care and nutrition",0,"Your response is incorrect: acute-phase focus (S150)."],
-["Preventing contractures and resuming work and family roles",1,"Your response is correct: the rehabilitative phase runs from wound closure to highest function and includes contracture prevention and role resumption (S151)."],
-["Securing the airway and maintaining body temperature",0,"Your response is incorrect: emergent-phase priorities (S144)."]],
-st:"Wound closed → rehabilitative.",src:"Ch 21 S144, 150–151",fx:'rehabilitative phase focus after wound closure'},
-{fmt:'mc',stem:`<p>A nurse is caring for Ms. Quintana-Lee, 33, at hour 30 after a 40% TBSA burn.</p><p>Which finding indicates she is transitioning from the emergent to the acute phase?</p>`,
-o:[["Edema is increasing and urine output is 30 mL/hr",0,"Your response is incorrect: ongoing leak with low output is still emergent."],
-["Her capillary leak has resolved and diuresis is beginning",1,"Your response is correct: the acute phase begins about 36–48 hours after injury, when fluid shift resolves (S143, 150)."],
-["Her wounds have closed and she is walking the hallway",0,"Your response is incorrect: wound closure starts the rehabilitative phase (S151)."],
-["She requires increasing IV fluid to maintain urine output",0,"Your response is incorrect: rising fluid need suggests sepsis (S146), not phase transition."]],
-st:"Emergent ends when the fluid shift resolves.",src:"Ch 21 S143, 150",fx:'emergent→acute transition cue'}]},
+{fmt:'mc',fx:'New-onset seizure during ciprofloxacin therapy = CNS boxed-warning effect: protect, hold next dose, report',stem:`<p>Mr. Ibekwe, 69, has no seizure history. On day 2 of IV ciprofloxacin for necrotizing otitis externa, he has a 60-second tonic-clonic seizure. He is now drowsy, side-lying, with SpO₂ 95%.</p><p>How should the nurse interpret and act on this event?</p>`,
+o:[["A CNS boxed-warning effect: hold the next dose and report",1,"Your response is correct: ciprofloxacin carries a boxed warning for CNS effects, including seizures (Ch 60 S8)."],
+["Spread of the ear infection: give the next dose early",0,"Your response is incorrect: a new seizure on this drug must be treated as a drug effect first (S8)."],
+["Low blood sugar from fasting: give juice now",0,"Your response is incorrect: he is drowsy (aspiration risk); check glucose, but the drug link must be reported (S8)."],
+["An expected effect: document it and continue",0,"Your response is incorrect: seizures are not an expected effect (S8)."]],
+st:"Cipro boxed warnings: tendons, nerves, CNS, myasthenia gravis, QT.",src:"Ch 60 S8"},
+{fmt:'mx',fx:'Outpatient ciprofloxacin triage: teach-and-continue vs hold-and-notify for five reports',stem:`<p>Ms. Quintero-Bell, 64, calls on day 4 of oral ciprofloxacin for an ear infection with several symptoms.</p><p>For each report, specify the nurse’s action.</p>`,
+cols:['Teach and continue','Hold and notify'],rowHead:'Report',rows:[
+["Mild nausea after the morning dose",0,"Listed GI effect (S8)."],
+["Her arms sunburned faster than usual",0,"Photosensitivity (S8): sunscreen and clothing."],
+["Swelling over the Achilles tendon",1,"Boxed warning: tendinitis or rupture (S8)."],
+["New nightmares and feeling that people are watching her",1,"Boxed warning CNS effects: psychosis (S8)."],
+["Drooping eyelids and trouble chewing (history of myasthenia gravis)",1,"Boxed warning: exacerbation of myasthenia gravis (S8)."]],
+st:"GI and sun = teach. Tendon, nerve, mind, muscle weakness, heart rhythm = hold and call.",src:"Ch 60 S8"}]},
 
-/* ---------- #34 Risk factors for burns ---------- */
-{id:'sim-b34',tp:'b34',title:'Home safety visit: burn risk hunt',region:'skin',
-intro:'You are a home health nurse visiting Mr. Abernathy-Shaw, 74, who lives alone, smokes and takes a sleep aid. Find the burn risks (Ch 21 S141–142, 152–153).',
+/* ---------- #11 Neomycin–polymyxin B–hydrocortisone: why used ---------- */
+{id:'sim-b11',tp:'b11',title:'Otic combination drops: why each part',region:'ear',
+intro:'Mr. Fairbanks-Oyo, 24, is a competitive swimmer with a red, itchy, tender ear canal and purulent drainage. Culture grows Pseudomonas aeruginosa. Neomycin–polymyxin B–hydrocortisone otic drops are prescribed (Ch 60 S2–3, S5–6).',
 steps:[
-{kind:'sort',prompt:'Which findings are burn risk factors?',buckets:['Burn risk','Not a burn risk'],items:[
-['Smokes in bed after taking his sleep aid',0,'Never smoke in bed or when taking sleep-inducing drugs (S142).'],['Water heater set at 140°F (60°C)',0,'Keep below 120°F (49°C) (S142).'],['Smoke detector battery removed',0,'No working detector ↑injuries and deaths (S153).'],['Space heater beside the recliner',0,'Use with extreme caution (S142).'],['Lighter fluid used to restart the grill',0,'Never add accelerants to a flame (S142).'],['Non-slip mat in the shower',1,'Fall prevention, not burns.'],['Grab bars by the toilet',1,'Fall prevention.']]},
-{kind:'pick',prompt:'Which finding does the nurse address first?',scene:'<p>All of the above are present.</p>',options:[
-['Smoking in bed while sedated',1,'Highest immediate fire risk (S142).'],['Space heater location',0,'Important, but smoking while sedated is the most immediate.'],['Water heater temperature',0,'Scald risk, but less immediate.'],['Smoke detector checked every 6 months',0,'Fix the battery, but the ignition source comes first.']]},
-{kind:'sort',prompt:'Occupational and behavioral risks: match the type.',buckets:['Chemical','Electrical','Contact','Radiation'],items:[
-['Pool-chemical technician',0,'S128.'],['Lineworker repairing power lines',1,'S130.'],['Roofer handling hot tar',2,'S129.'],['Radiation therapy technologist',3,'S133.']]}],
+{kind:'sort',prompt:'Which part of the drop does each job?',buckets:['Antibiotic part (neomycin + polymyxin B)','Steroid part (hydrocortisone)'],items:[
+['Kills Pseudomonas, Proteus and Staph aureus',0,'The two anti-infectives treat the bacteria (S6).'],
+['Neomycin is an aminoglycoside',0,'Listed component (S6).'],
+['Polymyxin B is a miscellaneous anti-infective',0,'Listed component (S6).'],
+['Reduces canal swelling',1,'Steroid reduces inflammation (S6; Std).'],
+['Eases the itching',1,'Anti-inflammatory effect (Std).'],
+['Lessens pain caused by inflammation',1,'Anti-inflammatory effect (Std).']]},
+{kind:'pick',prompt:'He asks why he cannot just take a pill. Best answer?',scene:'<p>He dislikes putting drops in his ear.</p>',options:[
+['Drops deliver a high drug concentration right to the infected canal',1,'Topical agents are the most common, effective way to reach infected tissue in otitis externa (S5).'],
+['Pills do not work on Pseudomonas',0,'Some oral drugs do; the point is concentration at the site (S5).'],
+['Drops have no side effects at all',0,'Burning and stinging occur (S6).'],
+['Pills are only for children',0,'Not a reason (S5).']]},
+{kind:'pick',prompt:'Which other client is also a good candidate for this drop?',scene:'<p>Four ear clients in urgent care.</p>',options:[
+['A hearing-aid user with an itchy, red canal; culture: Staph aureus',1,'Acute otitis externa from Staph aureus fits the indication (S6).'],
+['A swimmer whose canal has fluffy white-black debris (fungal)',0,'Fungal infection is a contraindication (S6).'],
+['A 2-year-old with a bulging eardrum after a cold',0,'Otitis media: oral amoxicillin (S5).'],
+['A 79-year-old with skull pain and infection that failed antibiotics',0,'Necrotizing otitis externa: IV ciprofloxacin (S3, S8).']]}],
 check:[
-{fmt:'mc',stem:`<p>Four adults complete a home-safety survey at a community event.</p><p>Whose answer signals the highest likelihood of a flame burn?</p>`,
-o:[["Ms. Okonkwo-Hale, 35, who keeps matches in a locked cabinet",0,"Your response is incorrect: storing matches away from children reduces risk (S142)."],
-["Mr. Delgado-Price, 28, whose urine drug screen is positive for illicit drugs",1,"Your response is correct: a positive illicit drug screen is linked to more flame burns and larger burn size (S153)."],
-["Mr. Hu, 50, who tests his smoke detectors every 6 months",0,"Your response is incorrect: checking detectors every 6 months is protective (S142)."],
-["Ms. Varga-Stone, 62, whose water heater is set at 118°F (47.8°C)",0,"Your response is incorrect: below 120°F (49°C) is the safe setting (S142)."]],
-st:"Unsafe behaviors = risk; protective habits are distractors.",src:"Ch 21 S142, 153",fx:'illicit drug use → more and larger flame burns'},
-{fmt:'mc',stem:`<p>A nurse is counseling clients about seasonal burn risk.</p><p>Which statement about fireworks is accurate?</p>`,
-o:[["Burns are the most common fireworks injury seen in emergency departments",1,"Your response is correct: burns account for 37% of fireworks ED visits (S153)."],
-["Eye injuries are more common from fireworks than burns",0,"Your response is incorrect: burns are the most common fireworks injury (S153)."],
-["Fireworks injuries occur mainly in adults over 65",0,"Your response is incorrect: not stated; unsafe behavior, not age, is the risk theme."],
-["Sparklers are safe for children because they burn at low heat",0,"Your response is incorrect: not supported; children with fire sources are a listed risk (S142)."]],
-st:"Fireworks → burns are #1.",src:"Ch 21 S142, 153",fx:'fireworks: burns most common injury'}]},
+{fmt:'mc',fx:'Why hydrocortisone is in the otic combination: it reduces inflammation, swelling, itching and pain',stem:`<p>A nursing student asks why neomycin–polymyxin B–hydrocortisone otic drops contain a steroid when the problem is a bacterial infection of the outer ear.</p><p>Which explanation should the nurse give?</p>`,
+o:[["It reduces canal inflammation, swelling and itching",1,"Your response is correct: the steroid component controls inflammation while the two antibiotics kill bacteria (Ch 60 S6; Std)."],
+["It kills the Pseudomonas that resists neomycin",0,"Your response is incorrect: hydrocortisone is not an anti-infective (S6)."],
+["It prevents a fungal infection from starting",0,"Your response is incorrect: steroids do not treat fungi; fungal infection is a contraindication (S6)."],
+["It dries the moisture in the ear canal",0,"Your response is incorrect: drying is done by teaching, not by the steroid (S11)."]],
+st:"Two antibiotics kill bacteria; the steroid calms inflammation.",src:"Ch 60 S6; Std"},
+{fmt:'mx',fx:'Indication matrix for neomycin–polymyxin B–hydrocortisone across five ear conditions',stem:`<p>A nurse in an ENT clinic reviews five clients.</p><p>For each condition, specify whether neomycin–polymyxin B–hydrocortisone otic drops are indicated.</p>`,
+cols:['Indicated','Not indicated'],rowHead:'Condition',rows:[
+["Acute swimmer’s ear, culture Pseudomonas aeruginosa",0,"Listed indication (S6)."],
+["Outer ear infection with Proteus after scratching the canal",0,"Proteus is a listed organism (S6)."],
+["Outer ear infection with fungal debris",1,"Fungal infection is a contraindication (S6)."],
+["Acute otitis media in a toddler with an intact eardrum",1,"Oral amoxicillin is the drug of choice (S5)."],
+["Necrotizing otitis externa spreading toward the skull",1,"IV ciprofloxacin until stable, then PO (S8)."]],
+st:"Combo drops = acute bacterial otitis EXTERNA (Pseudomonas, Proteus, Staph). Not fungal, not middle ear, not necrotizing.",src:"Ch 60 S5–6, S8"}]},
 
-/* ---------- #35 Skin inflammation: recognizing conditions ---------- */
-{id:'sim-b35',tp:'b35',title:'Dermatology clinic: name that rash',region:'skin',
-intro:'Four clients, four itchy rashes. Use look and distribution to identify each (Ch 21 S52–62).',
+/* ---------- #12 Amoxicillin: side effects ---------- */
+{id:'sim-b12',tp:'b12',title:'Amoxicillin: first dose to day 5',region:'ear',
+intro:'Ms. Haddad brings her daughter Lina, 4 (16 kg), to pediatric urgent care with acute otitis media. Oral amoxicillin is prescribed. You give the first dose in clinic and follow up by phone (Ch 60 S5, S9).',
 steps:[
-{kind:'sort',prompt:'Identify each condition.',buckets:['Contact dermatitis','Atopic dermatitis','Drug eruption','Urticaria'],items:[
-['Rash with a sharp, rectangular border under a new watch band',0,'Geometric margins where the allergen touched (S59).'],['Lichenified, scaly patches in both antecubital fossae; Dennie-Morgan lines',1,'S60.'],['Bright red confluent macules that started on the trunk 5 days after a new antibiotic',2,'S61.'],['White-red raised wheals that appeared after a bee sting and move around',3,'Edematous papules/plaques from histamine release (S56).']]},
-{kind:'sort',prompt:'Match the allergen site to the contact source.',buckets:['Hair products','Shoes/rubber','Mouthwash/toothpaste','Airborne (paint, ragweed)'],items:[
-['Scalp',0,'S59.'],['Dorsum of the feet',1,'S59.'],['Perioral',2,'S59.'],['Generalized',3,'S59.']]},
-{kind:'pick',prompt:'Which finding is the hallmark of chronic adult atopic dermatitis?',scene:'<p>Mr. Nkemelu, 30, has had itchy skin since childhood.</p>',options:[
-['Lichenification with scaling and excoriation',1,'Adult hallmark (S60).'],['Linear streaks of vesicles',0,'Poison ivy (S59).'],['Silvery plaques on elbows',0,'Psoriasis <b class=std>Std</b>.'],['Grouped vesicles on a red base',0,'Herpes simplex (S81).']]}],
+{kind:'sort',prompt:'Sort each possible finding on amoxicillin.',buckets:['Listed effect: manage and monitor','Superinfection: report','Hypersensitivity: stop now'],items:[
+['Nausea after doses',0,'N/V/D are listed (S9).'],
+['Red, sore, smooth tongue',0,'Glossitis is listed (S9).'],
+['Small painful mouth sores',0,'Stomatitis is listed (S9).'],
+['White patches on the tongue that do not wipe off',1,'Thrush: superinfection (S9; Ch 61 S15).'],
+['Bright red diaper-area rash with satellite spots',1,'Candidal superinfection (S9; Std).'],
+['Hives with wheezing',2,'Amoxicillin is a common medication for hypersensitivity (S9).'],
+['Swelling of the lips and tongue',2,'Angioedema: hypersensitivity (S9; Std).']]},
+{kind:'vitals',prompt:'20 minutes after the first dose, Lina has hives on her trunk and a hoarse cry. What do you do first?',mon:{who:'Lina Haddad, 4',dx:'Acute otitis media, first amoxicillin dose',hr:152,bp:'80/48',spo2:91,rr:38,t:'37.9 °C (100.2 °F)',alarm:['spo2','hr','rr']},options:[
+['Call for help and give IM epinephrine per protocol',1,'Hypersensitivity with airway signs and low BP = anaphylaxis (S9; Std).'],
+['Give oral diphenhydramine and recheck in 30 minutes',0,'Too slow for airway involvement (Std).'],
+['Give the next amoxicillin dose with food',0,'Never re-expose during a reaction (Std).'],
+['Document the rash as an expected effect',0,'Rash with hoarseness and low SpO₂ is not expected (S9).']]},
+{kind:'pick',prompt:'Another child, Omar, 6, is on day 5 of amoxicillin. His father reports a red, sore tongue and mouth sores. He eats less. Best response?',scene:'<p>No fever, no white patches, drinking well.</p>',options:[
+['These are listed amoxicillin effects: soft, cool foods, gentle mouth care, and call if white patches or poor drinking',1,'Glossitis and stomatitis are listed (S9); watch for superinfection (S9).'],
+['Stop the amoxicillin today',0,'Not a reason to stop without the provider; finish the course (Ch 60 S11).'],
+['Use an alcohol mouthwash to clean the sores',0,'Alcohol irritates stomatitis (Std).'],
+['These mean he is allergic to penicillin',0,'Glossitis/stomatitis are adverse effects, not hypersensitivity (S9).']]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Ferreira, 46, has a bright red, confluent macular rash that began on his chest and back and is now spreading to his thighs. He started allopurinol 8 days ago. He is afebrile.</p><p>Which condition should the nurse suspect?</p>`,
-o:[["Atopic dermatitis",0,"Your response is incorrect: atopic dermatitis shows lichenification in flexures (S60), not new truncal macules."],
-["Contact dermatitis",0,"Your response is incorrect: contact dermatitis has geometric borders where an allergen touched (S59)."],
-["Drug eruption",1,"Your response is correct: bright red confluent macules starting on the trunk and moving distally after a new drug fit a drug eruption; fever is rare (S61)."],
-["Urticaria",0,"Your response is incorrect: hives are raised edematous wheals (S56), not flat confluent macules."]],
-st:"Trunk first, then distal, after a new drug = drug eruption.",src:"Ch 21 S56, 59–61",fx:'drug eruption pattern: trunk → distal'},
-{fmt:'mc',stem:`<p>A nurse examines Ms. Adebayo-Ross, 23, who has a rash only around her mouth. It began after she switched to a new whitening toothpaste.</p><p>Which description should the nurse expect?</p>`,
-o:[["A localized eruption with well-defined margins in the perioral area",1,"Your response is correct: contact dermatitis is localized with well-defined margins; mouthwash or toothpaste causes a perioral pattern (S59)."],
-["Lichenified plaques with Dennie-Morgan lines under both eyes",0,"Your response is incorrect: atopic dermatitis features (S60)."],
-["Grouped vesicles on a red base that recur at the lip border",0,"Your response is incorrect: herpes simplex type 1 (S81)."],
-["Bright red macules spreading from the trunk to the legs",0,"Your response is incorrect: drug eruption (S61)."]],
-st:"Contact dermatitis maps the contact site.",src:"Ch 21 S59–61, 81",fx:'toothpaste contact dermatitis → perioral, sharp borders'}]},
+{fmt:'mc',fx:'Sore throat and glossitis are slide-listed amoxicillin effects; inspect the mouth for superinfection',stem:`<p>Ms. Varga, 52, is on day 4 of oral amoxicillin for otitis media. She reports a sore throat and a burning, red tongue. She has no rash or breathing difficulty.</p><p>Which action should the nurse take next?</p>`,
+o:[["Inspect her mouth for white patches",1,"Your response is correct: sore throat and glossitis are listed effects, and superinfection (thrush) must be ruled out (Ch 60 S9)."],
+["Tell her to stop the drug for a penicillin allergy",0,"Your response is incorrect: no hives, swelling or wheezing; these are adverse effects, not hypersensitivity (S9)."],
+["Give an antacid with each dose",0,"Your response is incorrect: does not address mouth findings."],
+["Teach her to gargle with hot salt water",0,"Your response is incorrect: heat worsens glossitis (Std)."]],
+st:"Amoxicillin list: rash, glossitis, stomatitis, gastritis, sore throat, N/V/D, superinfection.",src:"Ch 60 S9"},
+{fmt:'sata',fx:'Pick slide-listed amoxicillin adverse effects out of other antibiotics’ effects (SATA)',stem:`<p>A pediatric clinic nurse writes a one-page handout for parents whose children go home with amoxicillin suspension for middle-ear infections.</p><p>Which effects belong on the handout? <b>Select all that apply.</b></p>`,
+o:[["Rash",1,"Correct: listed (S9)."],
+["Stomatitis",1,"Correct: listed (S9)."],
+["Gastritis",1,"Correct: listed (S9)."],
+["Nausea, vomiting and diarrhea",1,"Correct: listed (S9)."],
+["Achilles tendon pain",0,"Incorrect: ciprofloxacin boxed warning (S8)."],
+["Permanent tooth staining in young children",0,"Incorrect: tetracyclines such as doxycycline (Std)."],
+["Burning and stinging in the ear canal",0,"Incorrect: otic neomycin–polymyxin B–hydrocortisone (S6)."]],
+st:"Amoxicillin: GI + mouth + rash + superinfection + hypersensitivity.",src:"Ch 60 S6, S8–9"}]},
 
-/* ---------- #36 Chronic wound: plan of care ---------- */
-{id:'sim-b36',tp:'b36',title:'Chronic wound: care plan to discharge',region:'skin',
-intro:'Mr. Castellano-Wright, 73, has a chronic venous leg wound and will go home in 2 days (Ch 21 S25–26, 30–33, 44, 51).',
+/* ---------- #13 Otitis media vs otitis externa: treatment ---------- */
+{id:'sim-b13',tp:'b13',title:'Two ears, two plans',region:'ear',
+intro:'Mr. Kaplan, 38, has an itchy, tender ear canal after daily earbud use at the gym. His son Eli, 5, came with him: ear pain after a week of congestion, and his eardrum bulges (Ch 60 S2–5, S10–11).',
 steps:[
-{kind:'sort',prompt:'Best practice or not?',buckets:['Best practice','Not best practice'],items:[
-['Comprehensive ongoing assessment including pain',0,'S32.'],['Standardized measurement',0,'S32.'],['Nonpharmacologic pain relief first-line',0,'S32.'],['Cleanse skin around the wound gently with normal saline',0,'S32.'],['Select dressings with the certified wound care nurse',0,'S33.'],['Scrub the surrounding skin with povidone-iodine daily',1,'Gentle NS cleansing; antimicrobials only for infection (S32).'],['Choose the dressing the client likes best, regardless of assessment',1,'Based on assessment, goals and ability (S33).']]},
-{kind:'pick',prompt:'The wound now has exposed bone that feels soft. Next step?',scene:'<p>Healing has stalled for 4 weeks.</p>',options:[
-['Evaluate for osteomyelitis and report',1,'S33.'],['Apply a thicker foam dressing',0,'Does not address possible bone infection.'],['Increase dressing changes to twice daily',0,'Same.'],['Document as expected',0,'Soft bone is not expected.']]},
-{kind:'sort',prompt:'Discharge plan: match each need.',buckets:['Social services/case worker','Home care nurse','Client/caregiver teach-back'],items:[
-['Cannot afford dressing supplies',0,'S26.'],['Caregiver cannot safely do the dressing change',1,'S26.'],['Going home without home care',2,'Client or caregiver demonstrates the dressing change (S51).']]}],
+{kind:'sort',prompt:'Which ear problem does each statement fit?',buckets:['Otitis externa (father)','Otitis media (Eli)'],items:[
+['Topical antibiotic drops are first-line',0,'Topical agents are the most common, effective treatment (S5).'],
+['Oral amoxicillin is the drug of choice',1,'S5.'],
+['A cephalosporin if penicillin-allergic',1,'S5.'],
+['Oral anti-infective added if infection spreads to the pinna',0,'S5.'],
+['Follows congestion and a eustachian tube problem',1,'S4.'],
+['Moisture in the canal from earbuds or swimming',0,'S2.']]},
+{kind:'pick',prompt:'Eli’s chart: hives with penicillin last year. Which prescription do you expect?',scene:'<p>Allergy band: penicillin (hives).</p>',options:[
+['An oral cephalosporin',1,'Penicillin-allergic clients with otitis media may take cephalosporins (S5).'],
+['Oral amoxicillin at a lower dose',0,'Amoxicillin is a penicillin (S9).'],
+['Neomycin–polymyxin B–hydrocortisone ear drops',0,'For otitis externa (S6).'],
+['IV ciprofloxacin',0,'For necrotizing otitis externa (S8).']]},
+{kind:'pick',prompt:'For Eli’s fever and pain, which adjuvant do you question?',scene:'<p>Temp 38.8 °C (101.8 °F).</p>',options:[
+['Aspirin',1,'Aspirin is a listed adjuvant (S10) but is avoided in children (Reye syndrome, Std).'],
+['Acetaminophen',0,'Appropriate adjuvant (S10).'],
+['Ibuprofen',0,'Appropriate adjuvant (S10).'],
+['Finishing the full antibiotic course',0,'Correct teaching (S11).']]}],
 check:[
-{fmt:'mc',stem:`<p>A nurse is caring for Ms. Brannigan, 81, who has peripheral arterial disease and a chronic lower-leg wound. Before the dressing change she rates her pain 5/10.</p><p>Which action best follows the chronic-wound best-practice list?</p>`,
-o:[["Give an IV opioid and start the dressing change immediately",0,"Your response is incorrect: nonpharmacologic pain management is first-line (S32)."],
-["Distraction and gentle handling first, then medicate if needed",1,"Your response is correct: comprehensive assessment includes pain, and nonpharmacologic pain management is first-line (S32) for Ms. Brannigan."],
-["Postpone the dressing change until her pain is rated 0/10",0,"Your response is incorrect: wound care continues with pain addressed."],
-["Document pain only if she asks for medication",0,"Your response is incorrect: pain is part of ongoing assessment (S32)."]],
-st:"Chronic wound pain: assess it, nonpharmacologic first.",src:"Ch 21 S32",fx:'nonpharmacologic pain relief first-line'},
-{fmt:'mc',stem:`<p>The nurse reviews the chronic wound of Mr. Iwasaki, 69. The necrotic tissue has increased and exudate has doubled since yesterday.</p><p>Which action should the nurse take?</p>`,
-o:[["Continue the current dressing and recheck next week",0,"Your response is incorrect: wounds with tissue loss are checked at least every 24 hours (S50), and changes are reported."],
-["Report the necrotic tissue and exudate change to the provider",1,"Your response is correct: the nurse assesses necrotic tissue and exudate amount and reports to the provider (S32)."],
-["Apply a heavier absorbent pad and document",0,"Your response is incorrect: absorbs drainage but leaves the change unreported."],
-["Obtain a swab culture without a prescription",0,"Your response is incorrect: cultures aren't routine; a tissue biopsy is ordered if infection/biofilm is suspected (S29, 33)."]],
-st:"Necrosis or exudate change → report.",src:"Ch 21 S29, 32–33, 50",fx:'report necrotic tissue/exudate changes'}]},
+{fmt:'mx',fx:'Family case: oral amoxicillin for the child’s otitis media, topical otic drops and drying for the parent’s otitis externa',stem:`<p>A nurse reviews the plan for Ms. Alvarez-Ng, 36, who has otitis externa, and her daughter Rosa, 3, who has otitis media. Neither is allergic to penicillin.</p><p>For each item, specify who it is for.</p>`,
+cols:['Ms. Alvarez-Ng (externa)','Rosa (media)','Neither'],rowHead:'Plan item',rows:[
+["Oral amoxicillin suspension",1,"Drug of choice for otitis media (S5)."],
+["Neomycin–polymyxin B–hydrocortisone ear drops",0,"Topical therapy for bacterial otitis externa (S5–6)."],
+["Dry the ear carefully after swimming or bathing",0,"Prevention of otitis externa (S11)."],
+["IV ciprofloxacin until stable",2,"Only for necrotizing otitis externa (S8)."],
+["Chewable aspirin for fever",2,"Avoid aspirin in children (Std); the adult is not febrile."]],
+st:"Externa = topical + keep dry. Media = oral amoxicillin.",src:"Ch 60 S5–6, S8, S11; Std"},
+{fmt:'mc',fx:'Why the routes differ: middle ear is behind the eardrum (oral amoxicillin); outer canal is reachable (topical drops)',stem:`<p>Ms. Sorensen, 33, has otitis externa and was given ear drops. Her son has otitis media and was given an oral antibiotic. She asks why her son cannot use her drops.</p><p>Which response is best?</p>`,
+o:[["“His infection is behind the eardrum, where ear drops cannot reach.”",1,"Your response is correct: otitis media is a middle-ear infection treated with oral amoxicillin; topical drops act on the outer canal (Ch 60 S4–5)."],
+["“Ear drops are only safe for adults.”",0,"Your response is incorrect: age is not the reason."],
+["“His infection is caused by a fungus.”",0,"Your response is incorrect: otitis media is bacterial in this case (S4)."],
+["“Drops work only on Pseudomonas, which children never get.”",0,"Your response is incorrect: not accurate (S6, S9)."]],
+st:"Outer canal = topical. Middle ear = oral amoxicillin.",src:"Ch 60 S4–5"}]},
 
-/* ---------- #37 Inhalation burns: CO, cyanide & smoke ---------- */
-{id:'sim-b37',tp:'b37',title:'CO, cyanide and smoke: the hidden poisons',region:'lungs',
-intro:'Two fire victims arrive together. One breathed CO; one breathed burning foam (Ch 21 S135–140, 145).',
+/* ---------- #14 Atropine eye drops: proper administration ---------- */
+{id:'sim-b14',tp:'b14',title:'Atropine drops at the eye clinic',region:'eye',
+intro:'Ms. Nwachukwu, 46, has uveitis of the right eye. She is prescribed atropine 1% ophthalmic drops plus dexamethasone ophthalmic drops, both due at 0900. The right eye is red and inflamed (Ch 59 S5, S11–12).',
 steps:[
-{kind:'sort',prompt:'Match each COHb level to its severity.',buckets:['Mild (11–20%)','Moderate (21–40%)','Severe (41–60%)','Fatal (61–80%)'],items:[
-['Headache, ↓visual acuity, slight breathlessness',0,'S137.'],['Tinnitus, vertigo, confusion, ↓BP, ST depression',1,'S137.'],['Coma and convulsions',2,'S138.'],['Death',3,'S138.']]},
-{kind:'vitals',prompt:'Ms. Barlow-Kent: COHb 26%. SpO₂ looks normal. Action?',mon:{who:'Ms. Barlow-Kent, 48',dx:'House fire, CO exposure',hr:118,bp:'98/60',spo2:99,rr:24,t:'36.9 °C (98.4 °F)',alarm:['hr']},options:[
-['100% O₂ by non-rebreather; SpO₂ is falsely normal',1,'COHb reads as oxyhemoglobin on pulse oximetry <b class=std>Std</b>; give 100% O₂.'],['SpO₂ 99%: room air is fine',0,'Pulse ox is unreliable in CO poisoning.'],['2 L nasal cannula',0,'Too little O₂.'],['Observe only; level is mild',0,'26% = moderate (S137).']]},
-{kind:'pick',prompt:'Mr. Sandoval-Reyes was in a fire with a burning wool rug and polyurethane couch. HR fell from 124 to 50, RR from 30 to 8. Suspect?',scene:'<p>COHb is only 9%.</p>',options:[
-['Cyanide poisoning',1,'Wool/silk/polyurethane; tachycardia → bradycardia, tachypnea → bradypnea (S139).'],['Mild CO poisoning',0,'COHb 9% does not explain this.'],['Upper airway edema',0,'Would cause stridor, not bradycardia.'],['Hypovolemic shock',0,'Shock causes tachycardia.']]},
-{kind:'pick',prompt:'Smoke inhalation is suspected and he is still alert. Airway plan?',scene:'<p>SpO₂ 95%.</p>',options:[
-['Upright, O₂, prepare for early intubation',1,'Many are intubated when injury is first suspected; waiting for hypoxia may make it impossible (S145).'],['Wait for SpO₂ below 90% before intubating',0,'Waiting can make intubation impossible (S145).'],['Flat with legs raised',0,'Upright (S145).'],['Encourage oral fluids',0,'Not airway management.']]}],
+{kind:'order',prompt:'Put the atropine instillation in order.',items:[
+['Check the label says ophthalmic and confirm the right eye',"Right drug, right route, right site (Std)."],
+['Perform hand hygiene',"Std."],
+['Tilt her head back and have her look up',"Std."],
+['Pull the lower lid down to form a pouch',"Std."],
+['Instill the drop into the pouch without touching the tip to the eye',"Prevents contamination (Std)."],
+['Press over the lacrimal sac at the inner corner for 1–2 minutes',"Nasolacrimal occlusion reduces systemic absorption (S5, S12)."]]},
+{kind:'pick',prompt:'Atropine is in. When do you instill the dexamethasone?',scene:'<p>Clock: 0901.</p>',options:[
+['After waiting 5–10 minutes',1,'Multiple drop types need 5- to 10-minute intervals (S12).'],
+['Right away so both are on time',0,'The second drop washes out the first (S12).'],
+['Mix both into one drop',0,'Never mix ophthalmic drugs (Std).'],
+['At 1300, 4 hours later',0,'Unnecessary delay (S12).']]},
+{kind:'pick',prompt:'Why does her red, inflamed eye make the lacrimal pressure step more important today?',scene:'<p>Conjunctiva: injected (hyperemic).</p>',options:[
+['Absorption increases with hyperemia and inflammation',1,'S12: more absorption = more systemic anticholinergic risk.'],
+['Inflamed eyes absorb less drug',0,'Opposite (S12).'],
+['Pressure lowers her intraocular pressure',0,'Occlusion limits systemic absorption, not IOP (S5).'],
+['Pressure dilates the pupil faster',0,'Not the purpose (S5).']]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Ostrowski-Lane, 55, was found in a smoke-filled hallway. His COHb is 46%. He is unresponsive.</p><p>Which additional finding should the nurse anticipate at this level?</p>`,
-o:[["Mild headache with slightly reduced visual acuity",0,"Your response is incorrect: 11–20% = mild (S137)."],
-["Tinnitus, vertigo and irritability",0,"Your response is incorrect: 21–40% = moderate (S137)."],
-["Convulsions and cardiopulmonary instability",1,"Your response is correct: 41–60% is severe, with coma, convulsions and cardiopulmonary instability (S138); Mr. Ostrowski-Lane is at 46%."],
-["No findings until the level exceeds 80%",0,"Your response is incorrect: findings begin in the mild range (S137)."]],
-st:"41–60% = coma, seizures, instability.",src:"Ch 21 S137–138",fx:'COHb 41–60% findings'},
-{fmt:'mc',stem:`<p>A nurse is explaining to a family why their father's skin looked “cherry red” after a house fire.</p><p>Which explanation is accurate?</p>`,
-o:[["CO takes oxygen's place on hemoglobin, forming carboxyhemoglobin",1,"Your response is correct: COHb gives the cherry-red color and impairs O₂ unloading at the tissues (S135–136)."],
-["Heat from the fire dilated every blood vessel in his skin",0,"Your response is incorrect: the color comes from COHb, not heat."],
-["Cyanide in the smoke turned his blood bright red permanently",0,"Your response is incorrect: cyanide mimics CO symptoms (S139); cherry red is the CO description on the slide."],
-["His blood oxygen level is high, so the bright color is reassuring",0,"Your response is incorrect: tissue oxygen delivery is impaired (S136)."]],
-st:"Cherry red = COHb.",src:"Ch 21 S135–136",fx:'cherry-red color mechanism (COHb)'}]},
+{fmt:'mc',fx:'Nasolacrimal occlusion location: inner corner (lacrimal sac), not the outer corner of the eye',stem:`<p>In the ophthalmology clinic, a charge nurse supervises a nursing student giving atropine 1% to Mr. Lindgren, 67, before his refraction exam.</p><p>Which student action must the charge nurse correct?</p>`,
+o:[["Presses on the outer corner of the eye for 1 minute",1,"Your response is correct: pressure goes over the lacrimal sac at the inner corner to block drainage into the nasolacrimal duct (Ch 59 S5, S12)."],
+["Asks him to look up before instilling",0,"Your response is incorrect: looking up protects the cornea (Std)."],
+["Drops the medication into the lower conjunctival pouch",0,"Your response is incorrect: correct site (Std)."],
+["Holds the dropper tip above the eye without touching",0,"Your response is incorrect: prevents contamination (Std)."]],
+st:"Occlusion = inner corner, 1–2 minutes.",src:"Ch 59 S5, S12"},
+{fmt:'num',fx:'Three ophthalmic drug types at minimum 5-minute spacing: the third drop goes in 10 minutes after the first',stem:`<p>Mr. Esposito, 59, has three different eye drops due at the same time: atropine, dexamethasone and ciprofloxacin.</p><p>Using the shortest interval the slides allow between drop types, how many minutes after the first drop can the third drop be instilled?</p>`,
+ans:10,tol:0,unit:'minutes',hint:'Two gaps between three drops.',steps:'<ol><li>Minimum interval between different drop types: 5 minutes (Ch 59 S12).</li><li>Drop 1 at 0 min → drop 2 at 5 min → drop 3 at 10 min.</li></ol>',
+st:"Different drops: 5–10 minutes apart.",src:"Ch 59 S12"}]},
 
-/* ---------- #38 Fluid resuscitation (Parkland) ---------- */
-{id:'sim-b38',tp:'b38',title:'Parkland at the bedside',region:'iv',
-intro:'Ms. Whitcombe weighs 72 kg and has a 45% TBSA partial- and full-thickness burn. She was burned at 1400 and arrives at 1600 with no fluid given (Ch 21 S118, 147).',
+/* ---------- #15 Bimatoprost: MOA ---------- */
+{id:'sim-b15',tp:'b15',title:'Bimatoprost: follow the fluid',region:'eye',
+intro:'Mr. Afolabi, 61, has open-angle glaucoma. IOP is 27 mm Hg in both eyes (normal below 21 mm Hg). Bimatoprost is prescribed. You explain how it works (Ch 59 S3–4, S6).',
 steps:[
-{kind:'calc',prompt:'What is her 24-hour Parkland total (mL)?',ans:12960,tol:0,unit:'mL',steps:'<ol><li>4 mL × 72 kg × 45 = 12,960 mL over 24 hr (S147).</li></ol>'},
-{kind:'calc',prompt:'Half is due in the first 8 hours after the burn, and she has 6 hours left. What rate (mL/hr) runs until 2200?',ans:1080,tol:0,unit:'mL/hr',steps:'<ol><li>First half = 12,960 ÷ 2 = 6,480 mL.</li><li>The 8 hr counts from the burn (1400) → ends 2200; 6 hr remain.</li><li>6,480 ÷ 6 = 1,080 mL/hr.</li></ol>'},
-{kind:'calc',prompt:'What rate (mL/hr) runs for the next 16 hours?',ans:405,tol:0,unit:'mL/hr',steps:'<ol><li>Second half = 6,480 mL.</li><li>6,480 ÷ 16 = 405 mL/hr.</li></ol>'},
-{kind:'sort',prompt:'Match each finding to when it is expected.',buckets:['Early (capillary leak)','48–72 hr (remobilization)'],items:[
-['Hemoconcentration with ↑viscosity',0,'S118.'],['Edema forming in unburned tissue',0,'Third spacing (S118).'],['Diuresis with weight returning toward baseline',1,'S118.'],['Hyponatremia',1,'Develops in this phase (S118).']]}],
+{kind:'sort',prompt:'Sort each action.',buckets:['Bimatoprost does this','Another eye drug does this'],items:[
+['Increases outflow of aqueous humor',0,'S6.'],
+['Lowers intraocular pressure',0,'Ocular hypotensive effect (S6).'],
+['Lengthens the eyelash growth phase',0,'S6.'],
+['Blocks beta receptors to make less aqueous humor',1,'Timolol (S7).'],
+['Constricts the pupil (miosis)',1,'Pilocarpine (S9).'],
+['Dilates the pupil (mydriasis)',1,'Atropine (S5).']]},
+{kind:'order',prompt:'Follow the chain from drop to protected vision.',items:[
+['Prostaglandin analog drop is instilled',"Bimatoprost class (S6)."],
+['Outflow of aqueous humor increases',"MOA (S6)."],
+['Intraocular pressure falls toward below 21 mm Hg',"S4, S6."],
+['Less pressure on the optic nerve',"Glaucoma = optic nerve damage from raised IOP (S4)."],
+['Visual field loss is slowed',"S4."]]},
+{kind:'pick',prompt:'He has limited health literacy. Which explanation is accurate and plain?',scene:'<p>He asks, “How does this drop work?”</p>',options:[
+['It helps the fluid inside your eye drain out, so the pressure goes down',1,'Increased aqueous outflow lowers IOP (S6).'],
+['It makes your eye produce less fluid',0,'Production ↓ is timolol or brimonidine (S7–8).'],
+['It shrinks your pupil to open the drain',0,'Miosis is pilocarpine (S9).'],
+['It calms swelling inside the eye',0,'Anti-inflammatory = dexamethasone (S11).']]}],
 check:[
-{fmt:'num',stem:`<p>The flight nurse hands off Mr. Vollmer-Tate (209 lb). His injury happened 15 minutes ago; 24% of his body surface has partial- and full-thickness involvement.</p><p>What hourly rate does the nurse program on the pump to deliver the first Parkland half on time?</p>`,
-ans:570,tol:0,unit:'mL/hr',hint:'lb ÷ 2.2 = kg; 4 × kg × %TBSA; half in the first 8 hr.',steps:'<ol><li>209 ÷ 2.2 = 95 kg.</li><li>4 × 95 × 24 = 9,120 mL/24 hr.</li><li>Half = 4,560 mL in the first 8 hr after the burn.</li><li>He arrived within 15 min, so the full 8 hr remain: 4,560 ÷ 8 = 570 mL/hr.</li></ol>',
-st:"Convert lb first; count hours from the burn.",src:"Ch 21 S147",fx:'Parkland first-8-hr rate from pounds'},
-{fmt:'mc',stem:`<p>Ms. Dunmore, 39, is 56 hours after a 48% TBSA burn. Her urine output has risen to 140 mL/hr and her weight is falling toward baseline.</p><p>Which laboratory change should the nurse anticipate during this phase?</p>`,
-o:[["Sodium 129 mEq/L (136 to 145 mEq/L)",1,"Your response is correct: hyponatremia develops during fluid remobilization at 48–72 hours (S118), the phase Ms. Dunmore is in."],
-["Hematocrit 58% (female 37% to 47%)",0,"Your response is incorrect: hemoconcentration is an early capillary-leak finding (S118)."],
-["Potassium 5.8 mEq/L (3.5 to 5.0 mEq/L)",0,"Your response is incorrect: high K⁺ from cell lysis is early <b class=std>Std</b>."],
-["Specific gravity 1.035 (1.005 to 1.030)",0,"Your response is incorrect: concentrated urine fits the early low-output phase (S124–125), not diuresis."]],
-st:"Diuresis phase → dilutional hyponatremia.",src:"Ch 21 S118",fx:'hyponatremia during remobilization'}]},
+{fmt:'mc',fx:'Why bimatoprost is added to timolol: a different mechanism (outflow) on top of reduced production',stem:`<p>Ms. Dobrev, 70, still has an IOP of 25 mm Hg after 3 months of timolol. The ophthalmologist adds bimatoprost at bedtime. She asks what the second bottle will do that the first one does not.</p><p>Which reply is accurate?</p>`,
+o:[["It increases drainage of aqueous humor",1,"Your response is correct: bimatoprost increases aqueous outflow (Ch 59 S6), adding to timolol’s reduced production (S7)."],
+["It blocks beta receptors in the eye",0,"Your response is incorrect: that is timolol (S7)."],
+["It constricts the pupil to open the angle",0,"Your response is incorrect: that is pilocarpine (S9)."],
+["It stops the eye from making vitreous",0,"Your response is incorrect: glaucoma drugs act on aqueous humor, not vitreous (S3)."]],
+st:"Bimatoprost = prostaglandin analog → ↑ aqueous outflow → ↓ IOP.",src:"Ch 59 S3, S6–7, S9"},
+{fmt:'hl',fx:'Highlight the inaccurate mechanism statements in a student care plan for bimatoprost',stem:`<p>A nurse reviews a student’s care plan for Mr. Saito, 66, who uses bimatoprost for ocular hypertension.</p><p><b>Click to highlight the statements about how the drug works that are inaccurate.</b></p>`,
+p:["Drug: bimatoprost. Class: ",["prostaglandin analog",0,"Correct class (S6)."],". Action: ",["decreases production of aqueous humor",1,"Inaccurate: it increases aqueous outflow (S6); decreased production is timolol (S7)."],"; ",["increases outflow of aqueous humor",0,"Correct (S6)."],"; ",["constricts the pupil to lower pressure",1,"Inaccurate: miosis is pilocarpine (S9)."],". Expected result: ",["intraocular pressure falls",0,"Correct ocular hypotensive effect (S6)."],"."],
+st:"Bimatoprost moves fluid OUT; it does not change production or pupil size.",src:"Ch 59 S6–7, S9"}]},
 
-/* ---------- #39 Rule of nines (math) ---------- */
-{id:'sim-b39',tp:'b39',title:'Rule of Nines: map the burn',region:'skin',
-intro:'Mr. Delacroix-Bain was burned in a garage fire. Map his burns on the adult chart: head 9, chest 9, abdomen 9, upper back 9, lower back 9, each arm 9, each leg anterior 9 / posterior 9, perineum 1 (Ch 21 S107).',
+/* ---------- #16 Timolol eye drops: contraindicated in whom ---------- */
+{id:'sim-b16',tp:'b16',title:'Timolol: screen before the first drop',region:'eye',
+intro:'You staff a glaucoma clinic. Timolol maleate 0.5% drops are prescribed for several clients with open-angle glaucoma. Systemic effects are most common in clients with respiratory or cardiac disease (Ch 59 S7).',
 steps:[
-{kind:'sort',prompt:'Count or drop each area?',buckets:['Count in %TBSA','Do not count'],items:[
-['Entire head — partial thickness',0,'Partial thickness counts (S107).'],['Entire left arm — full thickness',0,'Counts.'],['Anterior right leg — deep partial',0,'Counts.'],['Upper back — superficial partial with blisters',0,'Partial thickness counts.'],['Perineum — partial thickness',0,'Counts (1%).'],['Abdomen — red, dry, no blisters (superficial)',1,'Superficial (1st-degree) burns are not counted <b class=std>Std</b>.']]},
-{kind:'calc',prompt:'Calculate his %TBSA.',ans:37,tol:0,unit:'%',steps:'<ol><li>Head 9 + left arm 9 + anterior right leg 9 + upper back 9 + perineum 1 = 37%.</li><li>Abdomen is superficial → excluded.</li></ol>'},
-{kind:'calc',prompt:'He weighs 64 kg. What is his 24-hour Parkland total (mL)?',ans:9472,tol:0,unit:'mL',steps:'<ol><li>4 × 64 × 37 = 9,472 mL.</li></ol>'}],
+{kind:'sort',prompt:'Sort each client before the first timolol drop.',buckets:['OK to give','Question the prescription'],items:[
+['Open-angle glaucoma, no other history',0,'Indication without contraindication (S7).'],
+['Ocular hypertension and seasonal allergies',0,'No cardiac or respiratory disease (S7).'],
+['Asthma using an albuterol inhaler',1,'Respiratory disease: beta-blockade causes bronchospasm (S7; Std).'],
+['Resting apical pulse 46/min',1,'Cardiac: bradycardia worsens (S7; Std).'],
+['Second-degree heart block',1,'Cardiac conduction disease (S7; Std).'],
+['Heart failure with ankle edema and crackles',1,'Cardiac disease (S7; Std).']]},
+{kind:'pick',prompt:'Which admission question best screens for timolol contraindications?',scene:'<p>New client, no records yet.</p>',options:[
+['“Do you have asthma, COPD, a slow heartbeat or any heart problem?”',1,'Systemic effects are most common in respiratory or cardiac disease (S7).'],
+['“Are you allergic to sulfa?”',0,'Not the timolol screen.'],
+['“Have you taken an MAOI in the last 14 days?”',0,'That screens for brimonidine (S8).'],
+['“Do you wear contact lenses?”',0,'Practical, but not a contraindication screen.']]},
+{kind:'vitals',prompt:'Mr. Kessler, 64, did not mention his COPD. 20 minutes after his first timolol drop he is wheezing. What do you do first?',mon:{who:'Mr. Kessler, 64',dx:'Open-angle glaucoma; first timolol dose',hr:52,bp:'106/64',spo2:88,rr:28,t:'36.8 °C (98.2 °F)',alarm:['spo2','rr','hr']},options:[
+['Sit him upright, apply oxygen per protocol, and notify the provider',1,'Systemic beta-blockade from eye drops: bronchospasm in respiratory disease (S7).'],
+['Instill the second eye now to finish the dose',0,'More beta-blocker worsens bronchospasm.'],
+['Have him lie flat to raise his heart rate',0,'Flat worsens breathing.'],
+['Reassure him that burning and stinging are expected',0,'Burning/stinging is local; wheezing is systemic (S7).']]}],
 check:[
-{fmt:'num',stem:`<p>Ms. Prendergast's burn map: blistered injury covering her whole right arm, her whole left leg front and back, and her lower back; a dry, pink sunburn over her chest.</p><p>What percentage does the nurse record?</p>`,
-ans:36,tol:0,unit:'%',hint:'Each leg = 18 (anterior 9 + posterior 9). Superficial burns are not counted.',steps:'<ol><li>Right arm 9.</li><li>Left leg front 9 + back 9 = 18.</li><li>Lower back 9.</li><li>Chest (superficial) = 0.</li><li>9 + 18 + 9 = 36%.</li></ol>',
-st:"Whole leg = 18; drop superficial areas.",src:"Ch 21 S107",fx:'Rule of Nines with whole leg + superficial exclusion'},
-{fmt:'mc',stem:`<p>A burn nurse estimates a small, scattered burn on Mr. Kaminski's forearm and hand.</p><p>Which method fits an irregular area too small for the Rule of Nines?</p>`,
-o:[["The client's own palm equals about 1% of TBSA",1,"Your response is correct: the rule of palms estimates scattered or small areas (S107)."],
-["Each fingertip counts as 1% of TBSA",0,"Your response is incorrect: not a listed method."],
-["The whole forearm counts as 9%",0,"Your response is incorrect: an entire arm is 9%; a forearm patch is far less."],
-["Only burns larger than 9% can be estimated",0,"Your response is incorrect: the rule of palms covers small areas."]],
-st:"Palm ≈ 1%.",src:"Ch 21 S107",fx:'rule of palms'}]},
+{fmt:'mc',fx:'Home inhaler (ipratropium) reveals chronic bronchitis: question timolol eye drops',stem:`<p>During medication reconciliation, a nurse reads the home lists of four adults who are each starting timolol 0.5% eye drops.</p><p>Whose home list should make the nurse contact the prescriber?</p>`,
+o:[["A client using an ipratropium inhaler for chronic bronchitis",1,"Your response is correct: respiratory disease is the group in which systemic timolol effects (bronchospasm) are most common (Ch 59 S7)."],
+["A client taking atorvastatin for high cholesterol",0,"Your response is incorrect: not a cardiac or respiratory contraindication."],
+["A client taking levothyroxine for hypothyroidism",0,"Your response is incorrect: not a listed concern."],
+["A client using loratadine for seasonal allergies",0,"Your response is incorrect: not a lung or heart disease."]],
+st:"Timolol: question in lung disease (asthma, COPD) and heart disease (bradycardia, block, HF).",src:"Ch 59 S7"},
+{fmt:'sata',fx:'Glaucoma clinic screening SATA: bradycardia, wheeze, heart block, HF signs → withhold timolol',stem:`<p>Pre-dose screening data were gathered on several clinic clients today. Each is due for a first instillation of timolol.</p><p>Which data warrant holding that instillation and calling the ophthalmologist? <b>Select all that apply.</b></p>`,
+o:[["Apical pulse 48/min",1,"Correct: cardiac; beta-blockade slows the rate further (S7; Std)."],
+["Expiratory wheezes",1,"Correct: respiratory disease; bronchospasm risk (S7)."],
+["History of second-degree heart block",1,"Correct: cardiac conduction disease (S7; Std)."],
+["Bilateral crackles with 2+ ankle edema",1,"Correct: heart failure signs (S7; Std)."],
+["Blood pressure 128/78 mm Hg",0,"Incorrect: normal."],
+["IOP 26 mm Hg (normal below 21 mm Hg)",0,"Incorrect: this is the reason for the drug (S4, S7)."],
+["Mild seasonal allergic rhinitis",0,"Incorrect: not lung or heart disease."]],
+st:"Heart and lungs decide timolol safety.",src:"Ch 59 S4, S7"}]},
 
-/* ---------- #40 Blistery rash: which type? ---------- */
-{id:'sim-b40',tp:'b40',title:'Blistery rash: which one is it?',region:'skin',
-intro:'Urgent care has four clients with blisters. Identify each and the key action (Ch 21 S59, 81, 83, 171–174).',
+/* ---------- #17 Bacterial conjunctivitis: treatment ---------- */
+{id:'sim-b17',tp:'b17',title:'Red eye clinic: pick the right drop',region:'eye',
+intro:'Ms. Pellegrini, 29, has had a red right eye for 2 days with thick yellow-green discharge; her lids were stuck together this morning. Bacterial conjunctivitis is diagnosed (Ch 59 S4, S10–11).',
 steps:[
-{kind:'sort',prompt:'Identify each blistering rash.',buckets:['Herpes simplex','Herpes zoster','Contact (poison ivy)','SJS/TEN'],items:[
-['Grouped vesicles on a red base at the same lip spot as last spring',0,'Recurs in the same area (S81).'],['Band of vesicles on the left chest only, burning pain for 3 days before',1,'Unilateral dermatome; pain precedes eruption (S83).'],['Linear streaks of vesicles on the forearm after yard work',2,'S59.'],['Spreading blisters with skin sloughing, mouth sores, “my eyes burn,” new carbamazepine',3,'S171–174.']]},
-{kind:'pick',prompt:'The SJS/TEN client: first action?',scene:'<p>Detachment covers about 35% BSA.</p>',options:[
-['Stop the suspected drug and prepare for burn-unit/ICU care',1,'Stop the drug; TEN (>30%) → ICU/burn unit (S172–174).'],['Apply calamine and send home',0,'Life-threatening.'],['Start acyclovir',0,'Antiviral for herpes (S83).'],['Give the next carbamazepine dose',0,'Continue = worsen.']]},
-{kind:'sort',prompt:'Classify by % body surface detachment.',buckets:['SJS (<10%)','Overlap (10–30%)','TEN (>30%)'],items:[
-['6%',0,'NCLEX standard.'],['18%',1,'NCLEX standard.'],['42%',2,'NCLEX standard.']]}],
+{kind:'sort',prompt:'Which drop fits each eye problem?',buckets:['Ciprofloxacin ophthalmic','Dexamethasone ophthalmic','A glaucoma drug'],items:[
+['Thick yellow-green discharge, lids stuck shut',0,'Bacterial conjunctivitis: fluoroquinolone (S10).'],
+['Corneal ulcer in a contact lens wearer',0,'Corneal ulcers: ciprofloxacin (S10).'],
+['Itchy, watery eyes in allergy season',1,'Allergic conjunctivitis: corticosteroid (S11).'],
+['Iritis',1,'Dexamethasone for iritis (S11).'],
+['IOP 29 mm Hg with visual field changes',2,'Glaucoma (S4, S6–9).']]},
+{kind:'pick',prompt:'Which prescription do you expect for Ms. Pellegrini?',scene:'<p>Purulent discharge, no eye pain, normal vision.</p>',options:[
+['Ciprofloxacin ophthalmic drops',1,'Fluoroquinolone: most commonly prescribed for bacterial conjunctivitis (S10).'],
+['Dexamethasone ophthalmic drops alone',0,'Reduces inflammation but does not kill bacteria (S11).'],
+['Atropine ophthalmic drops',0,'Mydriatic for uveitis and refraction (S5).'],
+['Timolol drops',0,'Glaucoma drug (S7).']]},
+{kind:'pick',prompt:'She asks if her roommate, whose eye is now red too, can use her drops.',scene:'<p>They share a bathroom.</p>',options:[
+['No: the roommate needs her own evaluation; do not share drops or towels',1,'Shared bottles spread infection; treatment is per diagnosis (Std).'],
+['Yes, one drop in each eye',0,'Sharing contaminates the bottle (Std).'],
+['Yes, if she rinses the tip first',0,'Still contaminated; not her prescription (Std).'],
+['Only if the roommate has no allergies',0,'Diagnosis is needed first (Std).']]}],
 check:[
-{fmt:'mc',stem:`<p>Ms. Ferrante-Cole, 34, has a cluster of painful vesicles on a red base at the corner of her mouth. She says, “It shows up in this exact spot whenever I'm stressed or sunburned.”</p><p>Which condition should the nurse suspect?</p>`,
-o:[["Herpes zoster",0,"Your response is incorrect: zoster follows a unilateral dermatome and does not keep recurring at one lip spot (S83)."],
-["Herpes simplex type 1",1,"Your response is correct: grouped vesicles on an erythematous base that recur in the same area, reactivated by UV light and stress, fit herpes simplex; type 1 affects the face (S81)."],
-["Contact dermatitis",0,"Your response is incorrect: contact dermatitis follows an allergen's contact pattern (S59)."],
-["Drug eruption",0,"Your response is incorrect: drug eruptions start on the trunk (S61)."]],
-st:"Same spot, recurrent, triggered by sun/stress = HSV.",src:"Ch 21 S59, 61, 81, 83",fx:'HSV recurs in the same location with triggers'},
-{fmt:'mc',stem:`<p>Mr. Okoro, 72, has a painful band of vesicles along one side of his lower back that appeared 5 days ago.</p><p>Which statement about antiviral therapy is accurate?</p>`,
-o:[["Antivirals are most helpful when started within 72 hours of the eruption",1,"Your response is correct: acyclovir, valacyclovir and famciclovir work best within 72 hours (S83); Mr. Okoro is past that window."],
-["Antivirals must be started within 7 days to have any effect",0,"Your response is incorrect: the slide window is 72 hours (S83)."],
-["Antivirals are not used for zoster, only for herpes simplex",0,"Your response is incorrect: they are the zoster treatment (S83)."],
-["Antivirals cure the infection and prevent all future pain",0,"Your response is incorrect: postherpetic neuralgia is common in older adults (S83)."]],
-st:"Zoster antivirals: within 72 hr.",src:"Ch 21 S83",fx:'zoster antiviral 72-hr window'}]},
+{fmt:'mc',fx:'Improvement then new worsening discharge on day 5 of ciprofloxacin drops = possible superinfection',stem:`<p>Jaden Brooks, 16, has used ciprofloxacin eye drops for bacterial conjunctivitis. By day 3 the discharge had cleared. On day 5 the eye is red again with new, thick white discharge.</p><p>What should the nurse suspect?</p>`,
+o:[["A superinfection",1,"Your response is correct: superinfections are a listed adverse reaction of ophthalmic ciprofloxacin (Ch 59 S10)."],
+["Normal healing",0,"Your response is incorrect: new discharge after clearing is not expected."],
+["Increased intraocular pressure",0,"Your response is incorrect: a dexamethasone effect (S11)."],
+["Tendon inflammation",0,"Your response is incorrect: risk rises with other fluoroquinolones; it does not cause eye discharge (S10)."]],
+st:"Better, then worse with new discharge = superinfection.",src:"Ch 59 S10"},
+{fmt:'cloze',fx:'Ciprofloxacin ophthalmic indications: bacterial conjunctivitis and corneal ulcers',stem:`<p>A nurse is preparing a teaching card about ophthalmic antibacterial drugs.</p>`,
+s:'For bacterial conjunctivitis the most commonly prescribed drop is a {0}, which is also used for {1}.',
+b:[[["fluoroquinolone such as ciprofloxacin",1,"S10."],["corticosteroid such as dexamethasone",0,"For allergic conjunctivitis and iritis (S11)."],["prostaglandin analog",0,"Glaucoma (S6)."]],
+[["corneal ulcers",1,"S10."],["open-angle glaucoma",0,"Glaucoma drugs (S6–9)."],["measuring refractive errors",0,"Atropine (S5)."]]],
+st:"Ophthalmic cipro: bacterial conjunctivitis + corneal ulcers.",src:"Ch 59 S10–11"}]},
 
-/* ---------- #41 Psoriasis: signs & symptoms ---------- */
-{id:'sim-b41',tp:'b41',title:'Psoriasis: spot the plaques',region:'skin',
-intro:'Ms. Haldane, 36, has a rash that comes and goes. Recognize psoriasis signs and its triggers (Ch 21 S63–66).',
+/* ---------- #18 Atropine eye drops: side effects & teaching ---------- */
+{id:'sim-b18',tp:'b18',title:'Atropine drops: after the dilation',region:'eye',
+intro:'Teo Marchetti, 5, received atropine 1% eye drops for a cycloplegic refraction exam. His father asks what to expect at home (Ch 59 S2, S5).',
 steps:[
-{kind:'sort',prompt:'Which findings fit plaque psoriasis?',buckets:['Fits psoriasis','Fits another condition'],items:[
-['Well-demarcated red, raised plaques with silvery-white scales',0,'<b class=std>Std</b>; scaled lesions over dermal inflammation (S63).'],['Lesions on the elbows, knees and scalp',0,'<b class=std>Std</b>.'],['Flares after a strep throat infection',0,'Infection is a trigger (S63).'],['Flares during a stressful job change',0,'Stress (S63).'],['Grouped vesicles on a red base',1,'HSV (S81).'],['Annular patches with central clearing',1,'Tinea (S88).']]},
-{kind:'pick',prompt:'Which history item is most relevant?',scene:'<p>The nurse takes her history (S65).</p>',options:[
-['Her father had the same scaly plaques',1,'Family history: genetic (S65).'],['She recently traveled abroad',0,'Not a listed factor.'],['She drinks two cups of coffee daily',0,'Not listed.'],['She had chickenpox as a child',0,'Zoster history, not psoriasis.']]},
-{kind:'sort',prompt:'Match the type.',buckets:['Plaque','Nail','Erythrodermic'],items:[
-['Most common type',0,'S66.'],['Pitting and changes of the nails',1,'S66 type list.'],['Widespread redness over most of the body',2,'S66 type list <b class=std>Std</b>.']]}],
+{kind:'sort',prompt:'Sort what his father might see.',buckets:['Expected: teach','Report now'],items:[
+['Stinging right after the drop',0,'Listed; diminishes over time (S5).'],
+['Squinting in bright light',0,'Photophobia from mydriasis (S2, S5).'],
+['Blurred vision up close',0,'Cycloplegia; diminishes over time (S5).'],
+['Hot, flushed, dry skin with fever',1,'Systemic anticholinergic absorption (S5; Std).'],
+['Racing heart and confusion',1,'Systemic anticholinergic toxicity (Std).'],
+['Sudden severe eye pain with nausea',1,'Possible angle-closure attack from dilation (Std).']]},
+{kind:'vitals',prompt:'40 minutes later Teo is flushed, restless and warm. What do you do?',mon:{who:'Teo Marchetti, 5',dx:'Atropine eye drops for refraction',hr:146,bp:'104/66',spo2:98,rr:26,t:'38.6 °C (101.5 °F)',alarm:['hr']},options:[
+['Hold further drops, notify the provider, and cool him',1,'Systemic anticholinergic effects; nasolacrimal occlusion is meant to prevent this (S5; Std).'],
+['Give another drop to finish the dilation',0,'Adds anticholinergic load.'],
+['Tell his father this is expected photophobia',0,'Photophobia is light sensitivity, not fever and tachycardia (S5).'],
+['Give diphenhydramine for the flushing',0,'Diphenhydramine is also anticholinergic (Std).']]},
+{kind:'pick',prompt:'Which home instruction fits atropine’s expected effects?',scene:'<p>Sunny afternoon outside.</p>',options:[
+['Sunglasses or a hat outside; blurring and stinging lessen over time',1,'Photophobia → sunglasses; effects diminish over time (S5).'],
+['Rinse his eyes with water to stop the dilation',0,'Rinsing does not reverse it (Std).'],
+['Add an extra drop tonight if his vision is still blurry',0,'More drug = more effect and toxicity risk.'],
+['Keep him in a dark room until the pupils return to normal',0,'Unnecessary; sunglasses are enough (S5).']]}],
 check:[
-{fmt:'mc',stem:`<p>Mr. Okafor-Dean, 41, has had psoriasis in remission for 2 years. He now has new plaques.</p><p>Which recent event is most likely a trigger?</p>`,
-o:[["He changed to a fragrance-free shampoo",0,"Your response is incorrect: not a listed trigger."],
-["He had a deep scrape on his knee 3 weeks ago",1,"Your response is correct: skin injury is a listed psoriasis trigger (S63); plaques can appear at the injured site."],
-["He started walking 30 minutes a day",0,"Your response is incorrect: not a trigger."],
-["He began eating more leafy greens",0,"Your response is incorrect: not a listed trigger."]],
-st:"Triggers: environment, stress, skin injury, meds, infection.",src:"Ch 21 S63",fx:'skin injury as psoriasis trigger'},
-{fmt:'mc',stem:`<p>A student asks what causes the thick plaques of psoriasis.</p><p>Which explanation is accurate?</p>`,
-o:[["Immune cells drive rapid epidermal growth over inflamed dermis",1,"Your response is correct: T cells, dendritic cells and cytokines drive a hyperproliferative epidermis with underlying dermal inflammation (S63)."],
-["A fungal infection spreads outward and leaves central clearing",0,"Your response is incorrect: that describes tinea (S88)."],
-["An allergen touches the skin and creates sharp geometric borders",0,"Your response is incorrect: contact dermatitis (S59)."],
-["A dormant virus reactivates along a single sensory dermatome",0,"Your response is incorrect: herpes zoster (S83)."]],
-st:"Psoriasis = autoimmune hyperproliferation.",src:"Ch 21 S63",fx:'psoriasis pathophysiology → plaques'}]},
-
-/* ---------- #42 Burn classifications ---------- */
-{id:'sim-b42',tp:'b42',title:'Burn depth sorter',region:'skin',
-intro:'The burn unit admits five areas from three clients. Classify each by depth (Ch 21 S109–116).',
-steps:[
-{kind:'sort',prompt:'Classify each burn.',buckets:['Superficial','Superficial partial','Deep partial','Full thickness','Fourth degree'],items:[
-['Dry, pink, painful, no blisters',0,'S111.'],['Moist, red, blanching, blistered, very painful',1,'S111.'],['Less moist, less blanching, soft dry eschar',2,'S114.'],['White, leathery, painless, hard inelastic eschar',3,'S114.'],['Black, with tendon and bone exposed',4,'S116.']]},
-{kind:'sort',prompt:'Healing course.',buckets:['Heals without graft','Requires grafting','Grafting does not work'],items:[
-['Superficial (about 1 week)',0,'S111.'],['Superficial partial (about 2 weeks)',0,'S111.'],['Full thickness',1,'S114.'],['Fourth degree',2,'S116.']]},
-{kind:'pick',prompt:'What three things determine how deep a burn goes?',scene:'<p>A family asks why two similar spills caused different depths.</p>',options:[
-['Agent, temperature and exposure time',1,'S109.'],['Age, sex and skin color',0,'Not the slide factors.'],['Location, size and pain level',0,'Not the slide factors.'],['Time of day, clothing and weather',0,'Not listed.']]}],
-check:[
-{fmt:'mc',stem:`<p>Mr. Halloway, 38, has a burn on his thigh from a motorcycle exhaust pipe. The area is yellow-brown, dry and leathery, and he cannot feel a pinprick in it.</p><p>How should the nurse classify this burn?</p>`,
-o:[["Superficial partial thickness",0,"Your response is incorrect: superficial partial burns are moist, red, blistered and very painful (S111)."],
-["Deep partial thickness",0,"Your response is incorrect: deep partial burns have some pain and soft, dry eschar (S114)."],
-["Full thickness",1,"Your response is correct: any color (including yellow or brown), hard leathery eschar and no sensation fit full thickness (S114)."],
-["Fourth degree",0,"Your response is incorrect: fourth-degree burns involve muscle, tendon or bone and look black (S116)."]],
-st:"No sensation + leathery = full thickness; any color.",src:"Ch 21 S111, 114, 116",fx:'full thickness can be yellow/brown and insensate'},
-{fmt:'mc',stem:`<p>Two clients each have a 20% TBSA burn. Mr. Dalby's is superficial partial thickness; Mr. Kessler's is full thickness.</p><p>Which statement about their fluid loss is accurate?</p>`,
-o:[["Mr. Kessler loses more fluid by evaporation because loss rises with depth",1,"Your response is correct: evaporative loss is proportional to both %TBSA and depth (S106); same size, deeper burn = more loss."],
-["Both lose the same amount because only %TBSA determines fluid loss",0,"Your response is incorrect: depth also matters (S106)."],
-["Mr. Dalby loses more because his blisters leak fluid continuously",0,"Your response is incorrect: blisters are present, but the deeper burn loses more barrier function (S106)."],
-["Neither loses fluid until eschar separates from the wound bed",0,"Your response is incorrect: barrier loss causes fluid loss immediately (S106)."]],
-st:"Fluid loss ∝ %TBSA × depth.",src:"Ch 21 S106",fx:'evaporative loss proportional to depth and TBSA'}]},
-
-/* ---------- #43 Priority interventions: burns ---------- */
-{id:'sim-b43',tp:'b43',title:'Burn admission: priority interventions',region:'skin',
-intro:'Mr. Vasquez-Hall, 34, arrives with 32% TBSA flame burns to the chest and arms. Act in priority order (Ch 21 S144–148, 154–157).',
-steps:[
-{kind:'order',prompt:'Order the slide\'s priority problems for analysis.',items:[
-['Impaired gas exchange','Listed first (S156).'],['Life-threatening fluid/electrolyte complications','S156.'],['Compromised tissue integrity','S156.'],['Potential for infection','S156.'],['Pain','S156.']]},
-{kind:'vitals',prompt:'Hour 2. Which action comes first?',mon:{who:'Mr. Vasquez-Hall, 34',dx:'32% TBSA flame burn',hr:126,bp:'96/58',spo2:94,rr:24,t:'35.9 °C (96.6 °F)',alarm:['hr','bp','t']},options:[
-['Airway is patent; run Parkland fluids and track hourly urine output',1,'Circulation/perfusion after airway (S144); hourly urine output <b class=std>Std</b>.'],['Warm the room before starting fluids',0,'Temperature matters but follows circulation (S144).'],['Give IM morphine for pain',0,'IV, not IM: poor absorption <b class=std>Std</b>.'],['Order a high-calorie tray',0,'Nutrition comes later.']]},
-{kind:'sort',prompt:'Day 7: which findings suggest sepsis?',buckets:['Sepsis cue','Not a sepsis cue'],items:[
-['Increasing fluid needs to keep urine output at goal',0,'S146.'],['Glucose 268 mg/dL (74 to 106 mg/dL)',0,'Hyperglycemia (S146).'],['Platelets 72,000/mm³ (150,000 to 400,000/mm³)',0,'Thrombocytopenia (S146).'],['WBC 3,100/mm³ (5,000 to 10,000/mm³)',0,'WBC change above OR below normal (S146).'],['Pain 4/10 after premedication',1,'Expected pain control.'],['Weight down 1 kg this week',1,'Nutrition concern, not a sepsis cue.']]},
-{kind:'pick',prompt:'Nutrition plan?',scene:'<p>He eats 50% of trays.</p>',options:[
-['High-calorie, 3 meals plus 2–3 snacks; PEG if intake stays low',1,'S148.'],['Three meals only, to avoid overeating',0,'Snacks are added (S148).'],['Clear liquids until wounds close',0,'Hypermetabolism needs calories.'],['Low-protein diet to protect kidneys',0,'Protein is needed.']]}],
-check:[
-{fmt:'mc',stem:`<p>Ms. Lindgren-Oduya, 45, is admitted with 25% TBSA burns from a kitchen grease fire. The nurse completes the admission history.</p><p>Which question is a priority to ask?</p>`,
-o:[["“When was your last tetanus shot?”",1,"Your response is correct: immunizations are part of the burn admission history (S154–155); tetanus status is checked for burn wounds <b class=std>Std</b>."],
-["“What is your favorite meal so we can order it?”",0,"Your response is incorrect: nutrition matters later; it is not part of the initial history focus."],
-["“Have you ever had a skin graft before?”",0,"Your response is incorrect: not a listed history item."],
-["“Who will help you with dressings at home?”",0,"Your response is incorrect: discharge planning is later (S158–160)."]],
-st:"Burn history: allergies, meds, immunizations, circumstances.",src:"Ch 21 S154–155",fx:'immunization (tetanus) in burn admission history'},
-{fmt:'mc',stem:`<p>Mr. Sorensen, 51, is on day 9 after a 38% TBSA burn. His WBC dropped from 11,200 to 3,400/mm³ (5,000 to 10,000/mm³). He has new diarrhea and abdominal distention.</p><p>How should the nurse interpret these findings?</p>`,
-o:[["Expected adverse effects of his burn wound dressings",0,"Your response is incorrect: dressings do not cause these changes."],
-["Possible sepsis; a low WBC counts as a change just like a high one",1,"Your response is correct: WBC change above OR below normal and GI dysfunction are listed sepsis cues in burns (S146)."],
-["A sign his infection risk is decreasing because WBC is falling",0,"Your response is incorrect: a falling WBC below normal is a warning, not improvement (S146)."],
-["Normal hypermetabolism of the acute phase",0,"Your response is incorrect: hypermetabolism raises calorie needs (S122); it doesn't drop WBC."]],
-st:"Burn sepsis: WBC high OR low + GI dysfunction.",src:"Ch 21 S146",fx:'leukopenia + GI dysfunction = burn sepsis cue'}]},
-
-/* ---------- #44 Assessment of burns: partial thickness ---------- */
-{id:'sim-b44',tp:'b44',title:'Partial-thickness assessment: superficial vs deep',region:'skin',
-intro:'Ms. Romano-Fitch, 31, has a hot-oil burn on her forearm. Compare two zones of the wound (Ch 21 S99, 111–115).',
-steps:[
-{kind:'sort',prompt:'Assign each feature.',buckets:['Superficial partial','Deep partial'],items:[
-['Moist, red, blanches quickly',0,'S111.'],['Blisters present',0,'S111.'],['Very painful',0,'S111.'],['Mild to moderate edema',0,'S111.'],['Less moist, less blanching',1,'S114.'],['Blisters rare',1,'S114.'],['Soft, dry eschar',1,'S114.'],['Moderate edema',1,'S114.']]},
-{kind:'pick',prompt:'Which healing course fits the deep partial zone?',scene:'<p>She asks how long the darker, drier center will take.</p>',options:[
-['2–6 weeks with scarring; may need a graft',1,'S114.'],['About 1 week; the skin peels',0,'Superficial (S111).'],['About 2 weeks by re-epithelialization',0,'Superficial partial (S111).'],['It will never heal without amputation',0,'Not stated.']]},
-{kind:'pick',prompt:'Why does the blistered zone hurt more than the deeper zone?',scene:'<p>"The outer part is killing me but the middle just aches."</p>',options:[
-['Nerve endings are exposed in the superficial zone and partly destroyed deeper',1,'S106; pain much (superficial partial) vs some (deep partial) (S111, 114).'],['The deeper zone is healing faster',0,'Not the reason.'],['Blisters contain irritating acid',0,'Not stated.'],['The deeper zone is infected',0,'Not supported.']]}],
-check:[
-{fmt:'mc',stem:`<p>Mr. Achebe-Lund, 27, has a scald on his forearm. The nurse presses on a red, moist, blistered area.</p><p>Which finding confirms superficial partial-thickness depth?</p>`,
-o:[["The area stays white after pressure and is not painful",0,"Your response is incorrect: no blanch-refill and no pain suggest full thickness (S114)."],
-["It blanches, refills quickly and is severely painful",1,"Your response is correct: superficial partial burns are moist, red, blanching, blistered and very painful (S111)."],
-["The area is dry with a soft brown eschar",0,"Your response is incorrect: soft, dry eschar is deep partial (S114)."],
-["The area is dry and pink with no blisters at all",0,"Your response is incorrect: superficial (1st-degree) (S111)."]],
-st:"Blanching + blisters + severe pain = superficial partial.",src:"Ch 21 S111, 114",fx:'blanch test confirms superficial partial'},
-{fmt:'mx',stem:`<p>A nurse documents two burns on Ms. Iverson-Clark, 44.</p><p>For each finding, specify the depth it describes.</p>`,
-cols:['Superficial partial','Deep partial'],rowHead:'Finding',rows:[
-["Edema described as mild",0,"Mild–moderate edema (S111)."],
-["Eschar present, soft and dry",1,"S114."],
-["Expected to heal by re-epithelialization from skin adnexa",0,"S111."],
-["Expected to heal with scar deposition and contraction",1,"S114."]],
-st:"Eschar and scarring = deep partial.",src:"Ch 21 S111, 114",fx:'edema/eschar/healing mechanism by partial depth'}]},
-
-/* ---------- #45 >50% TBSA ---------- */
-{id:'sim-b45',tp:'b45',title:'Major burn (>50% TBSA): every system',region:'skin',
-intro:'Mr. Brandt-Okeke, 95 kg, has a 56% TBSA burn. Manage the whole body (Ch 21 S118–126, 144–148).',
-steps:[
-{kind:'calc',prompt:'What rate (mL/hr) runs during hours 9–24 after the burn?',ans:665,tol:0,unit:'mL/hr',steps:'<ol><li>4 × 95 × 56 = 21,280 mL.</li><li>Second half = 10,640 mL.</li><li>10,640 ÷ 16 = 665 mL/hr.</li></ol>'},
-{kind:'sort',prompt:'Match each change to the system.',buckets:['GI','Metabolic','Immune','Cardiac'],items:[
-['↓Gastric mucus, ↑H⁺ → ulcers',0,'S121.'],['Hypermetabolism → ↑O₂ and calorie needs',1,'S122.'],['Barrier lost; immune function suppressed',2,'S123.'],['↓Cardiac output that lags fluid replacement',3,'S119.']]},
-{kind:'vitals',prompt:'Hour 3: left forearm is circumferentially burned. Fingers are cool, radial pulse weak. Action?',mon:{who:'Mr. Brandt-Okeke, 41',dx:'56% TBSA burn, hour 3',hr:132,bp:'94/56',spo2:95,rr:26,t:'36.1 °C (97.0 °F)',alarm:['hr','bp']},options:[
-['Report for possible escharotomy; check distal pulses hourly',1,'Circumferential burns → check distal pulses (escharotomy) <b class=std>Std</b>.'],['Elevate the arm on pillows and recheck tomorrow',0,'Compromised perfusion needs report now.'],['Wrap the arm tighter to reduce edema',0,'Worsens compression.'],['Expected; document',0,'Weak pulses are not expected.']]},
-{kind:'sort',prompt:'Which prescriptions fit his bundle?',buckets:['Anticipate','Question'],items:[
-['Pantoprazole IV',0,'Over 30% TBSA → H2/PPI (S121).'],['Early enteral feeding',0,'S121.'],['Warmed IV fluids and a warm room',0,'Prevent hypothermia <b class=std>Std</b>.'],['Foley for hourly urine output',0,'<b class=std>Std</b>.'],['IM morphine q4h',1,'IV, not IM <b class=std>Std</b>.'],['NPO for 7 days',1,'Early enteral feeding (S121).']]}],
-check:[
-{fmt:'mc',stem:`<p>The daughter of Mr. Engebretsen, 47, who has a 62% TBSA burn, asks why he is not receiving antibiotics “just in case” when his skin barrier is gone.</p><p>Which response is accurate?</p>`,
-o:[["“Antibiotics can further suppress his already weakened immune response.”",1,"Your response is correct: with major burns the barrier is lost and immune functions are suppressed; antibiotics further reduce immunity (S123), so they are used for infection, not routinely."],
-["“His immune system is stronger than normal after a burn, so he doesn't need them.”",0,"Your response is incorrect: immune functions are suppressed (S123)."],
-["“Burn wounds are sterile for the first month, so infection is unlikely.”",0,"Your response is incorrect: infection prevention is a priority (S191–192)."],
-["“Antibiotics are avoided only because they would raise his urine output.”",0,"Your response is incorrect: not the reason; immunity is."]],
-st:"Major burn: immunity ↓, antibiotics ↓ it further.",src:"Ch 21 S123",fx:'antibiotics further reduce immunity in major burns'},
-{fmt:'mc',stem:`<p>Ms. Ferraro-Byrne, 53, is going home after recovering from a 54% TBSA burn. Her husband asks who will coordinate her care.</p><p>Which response is accurate?</p>`,
-o:[["“An experienced home burn nurse will arrange equipment, physical therapy and rehab.”",1,"Your response is correct: the slide states an experienced home burn nurse arranges equipment, PT and rehab during the long recovery (S158–160)."],
-["“She won't need follow-up because her wounds are closed.”",0,"Your response is incorrect: recovery is long, and rehabilitation can take years (S151, 158)."],
-["“You'll handle everything; services aren't offered after discharge.”",0,"Your response is incorrect: home burn nursing is part of the plan (S158–160)."],
-["“Only her surgeon will see her, once a year.”",0,"Your response is incorrect: care is multidisciplinary."]],
-st:"Major burn discharge = home burn nurse + PT + rehab.",src:"Ch 21 S158–160",fx:'home burn nurse coordinates discharge care'}]},
-
-/* ---------- #46 Melanoma identification ---------- */
-{id:'sim-b46',tp:'b46',title:'Melanoma: spot the dangerous lesion',region:'skin',
-intro:'Skin-check day at the clinic. Identify which lesions are suspicious for melanoma (Ch 21 S161–168).',
-steps:[
-{kind:'sort',prompt:'Suspicious for melanoma?',buckets:['Suspicious','Less concerning'],items:[
-['Irregular, pigmented plaque with red, white and blue tones',0,'Variegated colors (S163–164).'],['Mole that has doubled in size over 2 months',0,'Sudden change in size (S163).'],['Mole that itches and bleeds',0,'S163.'],['Border that is notched and blurred',0,'B = border irregular (S168).'],['Symmetric, uniformly tan 4 mm mole unchanged for years',1,'Stable and symmetric.'],['Rough, scaly patch on the forehead of a farmer',1,'Actinic keratosis (premalignant) (S161).']]},
-{kind:'sort',prompt:'ABCDE: match each letter.',buckets:['A','B','C','D','E'],items:[
-['Asymmetry',0,'S168.'],['Border irregularity',1,'S168.'],['Color variation',2,'S168.'],['Diameter over 6 mm',3,'S168.'],['Evolving',4,'S168.']]},
-{kind:'pick',prompt:'Mr. Mensah, 54, has dark skin. Where is melanoma most likely?',scene:'<p>He asks where to check.</p>',options:[
-['Soles and palms',1,'Dark-skinned people: soles and palms (S164).'],['Upper back only',0,'Common in lighter skin (S164).'],['Scalp only',0,'Not listed.'],['Earlobes',0,'Not listed.']]}],
-check:[
-{fmt:'mc',stem:`<p>A nurse inspects a lesion on the lower leg of Ms. Calloway, 49. It is 9 mm, has one smooth half and one notched half, and is brown with a blue-black area. She says it was “a small freckle last summer.”</p><p>How many ABCDE criteria does this lesion meet?</p>`,
-o:[["Two",0,"Your response is incorrect: more than two criteria are present."],
-["Three",0,"Your response is incorrect: count again: asymmetry, border, color, diameter and evolving all apply."],
-["Four",0,"Your response is incorrect: diameter over 6 mm and evolving both apply too."],
-["Five",1,"Your response is correct: asymmetric halves (A), notched border (B), brown and blue-black (C), 9 mm (D) and change from a small freckle (E) (S168)."]],
-st:"Check each letter against the data.",src:"Ch 21 S163–164, 168",fx:'apply all five ABCDE criteria to one lesion'},
-{fmt:'mc',stem:`<p>A nurse is reviewing four skin lesions documented at a clinic.</p><p>Which lesion is most suspicious for melanoma?</p>`,
-o:[["A pearly papule on the nose that has grown slowly for years",0,"Your response is incorrect: suggests basal cell carcinoma <b class=std>Std</b>, which rarely metastasizes (S162)."],
-["A rough, scaly, sun-damaged patch on the scalp",0,"Your response is incorrect: actinic keratosis, a premalignant lesion (S161)."],
-["A pigmented upper-back plaque that now itches and bleeds",1,"Your response is correct: itching or bleeding in a pigmented lesion, commonly on the upper back, is suspicious for melanoma (S163–164)."],
-["A uniform tan mole that has looked exactly the same for 10 years",0,"Your response is incorrect: stable and uniform lesions are not suspicious."]],
-st:"Pigmented + changing (itch/bleed/size) = melanoma until proven otherwise.",src:"Ch 21 S161–164",fx:'pigmented lesion that itches/bleeds on upper back'}]}
+{fmt:'mc',fx:'Teen playing outdoor soccer the day after atropine drops: sunglasses for photophobia',stem:`<p>Dana Whitfield, 15, uses atropine eye drops for uveitis. She has an outdoor soccer game tomorrow afternoon.</p><p>Which instruction should the nurse give?</p>`,
+o:[["Wear sunglasses during the game",1,"Your response is correct: atropine causes photophobia; sunglasses are the slide teaching (Ch 59 S5)."],
+["Skip tomorrow’s dose so her pupil is normal",0,"Your response is incorrect: stopping therapy is not the fix."],
+["Put a cold compress on the eye to shrink the pupil",0,"Your response is incorrect: does not reverse mydriasis."],
+["Wear an eye patch over both eyes",0,"Your response is incorrect: unsafe and unnecessary."]],
+st:"Atropine: stinging, photophobia (sunglasses), blurred vision; all diminish.",src:"Ch 59 S5"},
+{fmt:'mx',fx:'Atropine discharge teach-back matrix: sunglasses, occlusion, temporary stinging vs driving and extra drops',stem:`<p>Mr. Harlan, 54, had atropine drops instilled for uveitis and goes home with a bottle. Before leaving, he repeats back what he learned.</p><p>Classify each thing he says.</p>`,
+cols:['Understands','Needs more teaching'],rowHead:'Client statement',rows:[
+["“I will wear sunglasses outside.”",0,"Photophobia (S5)."],
+["“I will press the inner corner of my eye after each drop.”",0,"Nasolacrimal occlusion 1–2 minutes (S5)."],
+["“The stinging should get better over time.”",0,"Effects diminish over time (S5)."],
+["“I can drive myself home right after the appointment.”",1,"Blurred vision: no driving until it clears (Std)."],
+["“If my vision stays blurry I can use an extra drop.”",1,"Blur is an expected effect; extra drops add toxicity."]],
+st:"Atropine teaching: sunglasses, occlusion, no driving while blurred, effects fade.",src:"Ch 59 S5; Std"}]}
 ];
 SIM.push(...S21);
 }

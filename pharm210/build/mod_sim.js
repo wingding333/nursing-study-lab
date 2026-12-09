@@ -11,7 +11,7 @@ const SIM=[];
 SIM.push=function(...ms){ms.forEach(m=>{if(!m||!m.id)return;(m.check||[]).forEach((q,k)=>{q.id=q.id||m.id+'-c'+(k+1);q.tp=q.tp||m.tp;
   if(typeof XQ!=='undefined'&&!XQ.some(x=>x.id===q.id))XQ.push(q)})});return Array.prototype.push.apply(this,ms)};
 /* Pharm regions (NURS 210 Exam 4): pin x/y sit on the 200x400 body map in simBody(). lungs/iv kept only as fallbacks. */
-const SIMREG={brain:{c:'#8B5CF6',x:100,y:30},eye:{c:'#0EA5E9',x:84,y:58},ear:{c:'#D97706',x:126,y:60},skin:{c:'#DB2777',x:150,y:170},
+const SIMREG={brain:{c:'#8B5CF6',x:100,y:26},eye:{c:'#0EA5E9',x:78,y:62},ear:{c:'#D97706',x:128,y:64},skin:{c:'#DB2777',x:150,y:170},
   muscle:{c:'#0D9488',x:80,y:300},meds:{c:'#7C3AED',x:168,y:52},lungs:{c:'#2563EB',x:100,y:138},iv:{c:'#2563EB',x:46,y:186}};
 const SIM_ORDER=['brain','eye','ear','skin','muscle','meds','lungs','iv'];
 const SIMROUTE={eye:'Ophthalmic',ear:'Otic',skin:'Topical / oral',brain:'Oral',muscle:'Oral',meds:'Oral'};
@@ -76,8 +76,9 @@ const simFocus=()=>!!store.get('simFocus',false), simLow=()=>!!store.get('simLow
 function simPt(m){const intro=simTxt(m.intro);const vm=m.steps.find(s=>s.mon);const mon=vm&&vm.mon;
   let name='',age='';const r=intro.match(/^((?:Mr|Mrs|Ms|Mx|Dr)\.?\s+[\w'’\-]+),?\s*(\d{1,3})?/);
   if(mon&&mon.who){const w=mon.who.split(',');name=w[0].trim();age=(w[1]||'').trim()}else if(r){name=r[1];age=r[2]||''}
-  const sent=intro.split(/(?<=[.?!])\s+/);
-  return {name:name||'Simulated client',age:age?age+' years':'Age per scenario',hx:mon&&mon.dx?mon.dx:(sent[0]||'').slice(0,90),pres:(sent.slice(name?1:0).join(' ')||intro).slice(0,200)}}
+  /* strip a leading "Mr. Name, 34," and never split sentences after a title (Mr./Ms./Dr.) */
+  let rest=r&&name===r[1]?intro.slice(r[0].length).replace(/^[,\s]+/,''):intro;rest=rest.charAt(0).toUpperCase()+rest.slice(1);const sent=rest.split(/(?<!\b(?:Mr|Mrs|Ms|Mx|Dr))(?<=[.?!])\s+/);
+  return {name:name||'Simulated client',age:age?age+' years':'Age per scenario',hx:mon&&mon.dx?mon.dx:(sent[0]||'').slice(0,90),pres:((mon&&mon.dx?sent:sent.slice(1)).join(' ')||rest).slice(0,200)}}
 function simObjs(m){return m.steps.map(s=>{const t=simTxt(s.prompt);let f=t.split(/(?<=[.?!])\s/)[0];if(f.length>64)f=f.slice(0,61).replace(/\s+\S*$/,'')+'…';return f})}
 function simVitBase(m,i){const s=m.steps[i];const mon=(s&&s.mon)||(m.steps.find(x=>x.mon)||{}).mon;
   if(!mon)return {...SIMNORM};const bp=String(mon.bp||'').split('/');return {hr:+mon.hr||78,spo2:+mon.spo2||97,rr:+mon.rr||16,sys:+bp[0]||118,dia:+bp[1]||72}}
