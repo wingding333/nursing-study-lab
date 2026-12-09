@@ -374,6 +374,13 @@ body:`
 {id:'x21a',ch:'21',bp:0,title:'Also on Ch 61: skin disorders & therapy goals',region:'skin',slides:'Ch 61 S2–11',
 kc:'Primary disorders start in skin; secondary come from a systemic cause. Topical drugs act locally when systemic absorption is unwanted.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Skin is the body's <b>barrier</b>. Some disorders <b>start in the skin</b> (primary: acne, sunburn). Others are the skin <b>showing a body-wide problem</b> (secondary: measles, drug reactions) <span class=s>Ch 61 S2</span>. When the barrier breaks down or gets inflamed, you see redness, itch, lesions, and infection risk <span class=s>Ch 61 S3–7</span>.</p>
+<p><b>How drug therapy fixes it.</b> Most skin drugs are applied <b>topically</b>: they act <b>locally</b> on the problem when <b>absorption into the body is not wanted</b> <span class=s>Ch 61 S10</span>. The drug matches the cause: inflammation → steroid; bacteria → antibiotic; fungus → antifungal; virus → antiviral; fast cell turnover (psoriasis) → drugs that slow proliferating cells <span class=s>Ch 61 S11–12</span>.</p>
+<p><b>Why dosing details matter.</b> The amount absorbed depends on <b>drug strength, area covered, and how it is applied</b> <span class=s>Ch 61 S11</span>. A large area, broken skin, or a covered area means more reaches the blood. That is the same reason hydrocortisone (#5) is limited to small areas without occlusion.</p>
+<div class=card><p><b>How the exam asks it.</b> A client has a skin finding, and the question asks which drug class fits. Example: thick, scaly plaques from rapid cell turnover.</p>
+<p><b>Reasoning:</b> name the <b>cause</b> first (immune, bacterial, fungal, viral, cell turnover), then pick the class that targets it. Psoriasis = rapid epidermal turnover → steroid or immunosuppressant, not an antibiotic <span class=s>Ch 61 S4, S13, S16</span>.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Topical = no systemic effects." It is less, not zero.</li><li>Stevens-Johnson syndrome as a simple rash. Blistering and sloughing from a drug is an emergency <span class=s>Ch 61 S4</span>.</li></ul></div>
 <ul><li><b>Primary</b>: originate in skin or mucous membranes (acne, sunburn). <b>Secondary</b>: result from a systemic condition (measles, adverse drug reactions). Can be a mix of the two <span class=s>Ch 61 S2</span>.</li></ul>
 <table class=t><tr><th>Disorder</th><th>Key feature</th><th>Slide</th></tr>
 <tr><td>Dermatitis / eczema: atopic, contact, seborrheic</td><td>Immune-mediated inflammatory response to irritants, allergens, or trauma with an overreactive immune response; <b>erythema, pruritus, lesions</b>; acute or chronic</td><td>Ch 61 S3</td></tr>
@@ -398,6 +405,15 @@ body:`
 {id:'x21b',ch:'21',bp:0,title:'Also on Ch 61: other skin drugs',region:'skin',slides:'Ch 61 S12, S14–16',
 kc:'Cellulitis: cephalexin (ceftriaxone if IV). Candida: nystatin or ketoconazole. Tacrolimus/pimecrolimus boxed: skin cancer/lymphoma, infection. Biologics boxed: infection. Urticaria: diphenhydramine (sedating) or loratadine (less sedating).',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Each skin drug class targets a different cause. When you learn the target, you can predict the warnings.</p>
+<ul><li><b>Antibiotics</b> (cephalexin, ceftriaxone IV, doxycycline, bacitracin, clindamycin) kill strep or staph in cellulitis, impetigo, and acne <span class=s>Ch 61 S14</span>. Killing normal flora → <b>yeast overgrowth</b>. That is why <i>Candida</i> is a <b>superinfection after broad-spectrum antibiotics</b> <span class=s>Ch 61 S15</span>.</li>
+<li><b>Antifungals</b> (nystatin, ketoconazole) treat yeast: thrush, skin folds, seborrheic dermatitis <span class=s>Ch 61 S15</span>. Nystatin suspension: <b>swish, then swallow</b>, so it coats the mouth <b class=std>Std</b>.</li>
+<li><b>Immunosuppressants and biologics</b> (tacrolimus, pimecrolimus, etanercept, infliximab, dupilumab) calm an overactive immune system in psoriasis and eczema <span class=s>Ch 61 S16</span>. A weaker immune system can't clear germs or abnormal cells as well → boxed warnings for <b>infection</b> and, for tacrolimus/pimecrolimus, <b>skin cancer and lymphoma</b> <span class=s>Ch 61 S16</span>.</li>
+<li><b>Antihistamines</b> block histamine, which causes the itchy <b>wheal</b> of urticaria <span class=s>Ch 61 S16</span>. <b>Diphenhydramine</b> enters the brain → drowsy. <b>Loratadine</b> mostly stays out of the brain → <b>less sedating</b> <span class=s>Ch 61 S16</span>.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "A client using a biologic for psoriasis. Which finding needs follow-up?" or "Which antihistamine is best for a client who drives for work?"</p>
+<p><b>Reasoning:</b> go from mechanism to risk. Immune suppressed → <b>fever, sore throat, or a new skin lesion</b> needs follow-up. Driving → choose the <b>2nd-generation, less sedating</b> antihistamine (loratadine).</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Treating thrush with an antibiotic. Yeast needs an antifungal.</li><li>Diphenhydramine for someone who must stay alert.</li></ul></div>
 <h4>Classes <span class=s>Ch 61 S12</span></h4><p>Antimicrobials (<b>clindamycin, erythromycin</b>), antiseptics, corticosteroids, emollients and moisturizers, immunosuppressants, keratolytics, retinoids (<b>isotretinoin</b>), sunscreens.</p>
 <h4>Antibiotics <span class=s>Ch 61 S14</span></h4>
 <p>For bacterial skin infections, usually strep/staph (cellulitis, folliculitis, impetigo); oral, topical, or IV.</p>
@@ -422,6 +438,15 @@ body:`
 {id:'x21c',ch:'21',bp:0,title:'Also on Ch 59: eye anatomy, disorders, other drugs',region:'eye',slides:'Ch 59 S2–4, S8–9, S11',
 kc:'Miosis = constriction, mydriasis = dilation. Glaucoma: increased IOP (normal below 21 mm Hg). Brimonidine: no MAOI within 14 days. Pilocarpine: miosis. Dexamethasone can raise IOP.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Light passes through the cornea, pupil, lens, and vitreous to the retina <span class=s>Ch 59 S3</span>. The pupil works like a camera aperture: <b>miosis = small</b>, <b>mydriasis = large</b> <span class=s>Ch 59 S2</span>. In glaucoma, aqueous humor builds up, IOP rises above 21 mm Hg, and the optic nerve is damaged <span class=s>Ch 59 S4</span>.</p>
+<p><b>How the other eye drugs fix it, using the sink picture</b> (faucet = production, drain = outflow).</p>
+<ul><li><b>Brimonidine</b> (alpha2 agonist): faucet down + drain open <span class=s>Ch 59 S8</span>. It acts on adrenergic signaling, so it affects <b>BP and heart rate</b>. MAOIs also raise adrenergic signaling, which is why an <b>MAOI within 14 days</b> and <b>severe cardiovascular disease</b> are contraindications <span class=s>Ch 59 S8</span>.</li>
+<li><b>Pilocarpine</b> (cholinergic): mimics acetylcholine → <b>miosis</b> <span class=s>Ch 59 S9</span>. A small pupil pulls the iris away from the drainage angle and opens it, so it is used in <b>acute angle-closure</b> glaucoma <span class=s>Ch 59 S9</span>. Cholinergic signals elsewhere → salivation, tearing, N/V/D <span class=s>Ch 59 S9</span>. It is the opposite of atropine.</li>
+<li><b>Dexamethasone</b> (steroid): turns down inflammation in allergic conjunctivitis and iritis. It can <b>raise IOP</b> <span class=s>Ch 59 S11</span>, which matters for a client with glaucoma.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "A client takes phenelzine. Which glaucoma drop should the nurse question?" or "Which drop is used for acute angle-closure glaucoma?"</p>
+<p><b>Reasoning:</b> MAOI + brimonidine → question it. Angle-closure needs the iris pulled away from the drain → <b>pilocarpine (miosis)</b>, never atropine (mydriasis).</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Mixing up miosis and mydriasis. Remember: mi<b>O</b>sis has an O for "pupil clOses down."</li><li>Thinking a steroid drop is harmless in glaucoma. It can raise IOP.</li></ul></div>
 <h4>Anatomy <span class=s>Ch 59 S2–3</span></h4>
 <ul><li>Major sensory organ for information about the environment. <b>Eyelids and lacrimal system protect</b> the eye.</li><li>Eyeball: sclera, cornea, choroid, retina, special refractive tissues.</li><li>Light: cornea → pupil → lens → vitreous body → focuses on retina.</li><li><b>Aqueous humor</b>: clear watery fluid in the front of the eye; nourishes and <b>maintains pressure</b>. <b>Vitreous body</b>: gel between lens and retina; keeps the round shape.</li><li><b>Miosis</b> = constriction; <b>mydriasis</b> = dilation.</li></ul>
 <h4>Disorders <span class=s>Ch 59 S4</span></h4>
