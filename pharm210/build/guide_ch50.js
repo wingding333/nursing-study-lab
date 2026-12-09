@@ -134,7 +134,7 @@ body:`
 </ul>
 <div class=card><b>How the exam asks it</b>
 <p>Pattern: "which history finding puts this client at highest risk from naproxen?" or "which client should the nurse question the prescription for?"</p>
-<p>Worked example: a 63-year-old wants naproxen for headaches. His history: well-controlled hypothyroidism, cataract surgery, <b>a bleeding duodenal ulcer two years ago</b>, and daily low-dose aspirin. Reasoning: naproxen strips the stomach's prostaglandin protection, and aspirin adds bleeding risk. The ulcer history plus aspirin is the highest-risk finding; thyroid and cataract history are unrelated to prostaglandins.</p></div>
+<p>Worked example: a 58-year-old wants naproxen for headaches. His history: well-controlled hypothyroidism, cataract surgery, seasonal allergies, and <b>stage 3 chronic kidney disease treated with lisinopril and furosemide</b>. Reasoning: his kidneys depend on prostaglandins to keep blood flowing in; naproxen removes them, and the ACE inhibitor plus diuretic already lower kidney perfusion → high risk of acute kidney injury. Renal disease is the slide's <b>avoid</b> factor; thyroid, cataract and allergy history are unrelated to prostaglandins.</p></div>
 <div class=trap><b>Don't fall for</b>
 <ul><li><b>"Take on an empty stomach for faster relief":</b> take it with food to protect the stomach <b class=std>Std</b>.</li>
 <li><b>Mixing up levels:</b> aspirin/NSAID allergy, pregnancy, lactation = <b>contraindicated</b>; renal disease = <b>avoid</b>; asthma, HTN, CV disease, ulcer = <b>caution</b>.</li>
@@ -318,6 +318,29 @@ body:`
 {id:'x50a',ch:'50',bp:0,title:'Also on Ch 52: headache types & other drugs',region:'brain',slides:'Ch 52: 2–4, 7–9, 12–15',
 kc:'Abortive = at first sign. Preventive = debilitating or more than 8 headache days a month. Medication overuse headache = acute drugs 10–15+ days a month for 3 months. Ergotamine + strong CYP3A4 inhibitor = ischemia.',
 body:`
+<h4>Learn it <span class=s>Ch 52 S2, S4, S8–S14</span></h4>
+<p><b>The problem.</b> In a <b>migraine</b>, the trigeminal nerve around the brain's blood vessels fires and releases <b>CGRP</b>, a messenger that <b>widens vessels and inflames them</b> <b class=std>Std</b>. Result: throbbing pain, nausea, light and sound sensitivity, sometimes an aura first. Triggers include the <b>estrogen drop before menstruation</b> (slide).</p>
+<p><b>Two jobs, two drug groups</b> (S4):</p>
+<ul>
+<li><b>Abortive</b> = put out a fire already burning. Take at the <b>first sign</b>. Triptans, ergotamine, gepants, NSAIDs, acetaminophen-aspirin-caffeine.</li>
+<li><b>Preventive</b> = fireproof the house. Taken regularly when migraines are debilitating or <b>more than 8 headache days a month</b>. Propranolol, TCAs, valproate, magnesium/riboflavin, menstrual estradiol.</li>
+</ul>
+<p><b>How each drug's risk follows from its mechanism.</b></p>
+<ul>
+<li><b>Ergotamine</b> clamps vessels everywhere, not just in the head → <b>vasospasm, absent pulses, cyanosis, chest pain</b> (S8). Add a strong <b>CYP3A4 inhibitor</b> (azole antifungal, some macrolides) and the liver cannot clear it → level climbs → <b>limb or brain ischemia</b> (boxed, S9). Same logic: contraindicated in CAD, PVD, HTN.</li>
+<li><b>Ubrogepant</b> blocks the <b>CGRP receptor</b> (S13), so the surge of CGRP during an attack cannot widen and inflame vessels. It is cleared by CYP3A4 → <b>avoid grapefruit juice</b> and strong inhibitors. A high-fat meal slows absorption.</li>
+<li><b>Estradiol</b> keeps estrogen from dropping before menses, which removes the trigger (S12). Estrogen raises clotting → <b>thromboembolism</b> → teach to report <b>calf or chest pain</b>.</li>
+<li><b>Propranolol</b> blocks beta receptors: slows the heart and can tighten airways → not for <b>asthma/COPD, bradycardia, heart block</b> <b class=std>Std</b>.</li>
+<li><b>TCAs</b> are sedating → take at night (S14).</li>
+<li><b>Medication overuse headache</b>: using acute drugs too often (<b>10–15+ days a month for 3 months</b>, S2) keeps the pain system primed → daily rebound headaches. Fix = limit acute drugs, add a preventive <b class=std>Std</b>.</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which prescription should the nurse question?" or "which client needs preventive therapy?"</p>
+<p>Worked example: a client taking ergotamine for migraines is started on <b>ketoconazole</b> for a fungal infection and now has cold, pale, numb fingers. Reasoning: ketoconazole is a strong CYP3A4 inhibitor → ergotamine builds up → vasospasm. Priority: hold ergotamine and notify the provider. The cold fingers are ischemia, not anxiety or a cold room.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Abortive vs preventive swap:</b> propranolol and TCAs are <b>preventive</b>; triptans and gepants are <b>abortive</b>.</li>
+<li><b>Caffeine "relaxes vessels":</b> in the combo product caffeine <b>narrows</b> blood vessels (S7).</li>
+<li><b>Grapefruit rule:</b> it belongs to <b>ubrogepant</b> (CYP3A4), not to acetaminophen or naproxen.</li></ul></div>
 <h4>Other headache types <span class=s>Ch 52 S2</span></h4>
 <ul><li><b>Migraine:</b> severe, disabling neurologic disorder; episodic or chronic; aura possible; vertigo, nausea, vomiting, photophobia; can be triggered by <b>menstruation</b>.</li>
 <li><b>Medication overuse:</b> taking acute drugs <b>10–15+ days a month for 3 months</b>.</li></ul>
@@ -359,6 +382,30 @@ body:`
 {id:'x50b',ch:'50',bp:0,title:'Also on Ch 53: seizures, other drugs, muscle relaxants',region:'brain',slides:'Ch 53: 2–16, 23–26',
 kc:'Status epilepticus = tonic–clonic over 5 minutes or repeated without regaining consciousness. Antiseizure drugs control but do not cure. Abruptly stopping them is a cause of status. Phenobarbital + spreading rash = see provider now (SJS).',
 body:`
+<h4>Learn it <span class=s>Ch 53 S2–S16, S25, S26</span></h4>
+<p><b>The problem.</b> A seizure is <b>sudden, hypersynchronous firing</b>: many neurons fire together when they should not (S3). Where it starts and how far it spreads decides the type: <b>partial</b> starts in one area; <b>generalized</b> involves both sides at once (S4–S7). <b>Status epilepticus</b> = tonic–clonic seizures over 5 minutes or back-to-back without waking (S8): the brain runs out of oxygen and fuel → brain damage or death.</p>
+<p><b>How the drugs fix it.</b> Every antiseizure drug does one of two things <b class=std>Std</b>:</p>
+<ul>
+<li><b>Lower the gas</b>: slow excitatory firing (phenytoin delays sodium entry).</li>
+<li><b>Press the brake</b>: boost the calming signal GABA or depress the CNS (diazepam, phenobarbital, valproate, gabapentin's dampening).</li>
+</ul>
+<p>They <b>control</b> seizures; they <b>do not cure</b> the disorder (S11).</p>
+<p><b>Why the nursing rules follow.</b></p>
+<ul>
+<li><b>Never stop abruptly</b>: the brain adapts to the brake. Remove it → rebound firing → <b>status epilepticus</b> (S10). Same reason for "do not skip doses" with diazepam (S15).</li>
+<li><b>Status needs the fastest brake</b>: IV <b>diazepam</b> (benzodiazepine, S14) or parenteral phenobarbital (S12).</li>
+<li><b>Brake drugs stack</b>: benzodiazepines, barbiturates, opioids and alcohol all depress breathing → <b>respiratory depression/arrest</b> (boxed, S13, S15). That is why diazepam is contraindicated in <b>acute alcohol intoxication</b> (S15).</li>
+<li><b>Phenobarbital + a spreading rash</b> = possible <b>Stevens-Johnson syndrome</b>: see the provider immediately (S16).</li>
+<li><b>Serum levels</b> show whether the dose is right, absorbed and actually taken (S23). Therapy fails most often from <b>nonadherence</b>, wrong drug for the type, or changes made too fast (S24).</li>
+<li><b>Muscle relaxants</b> are general CNS depressants (S25) → goal is relief <b>without impairing self-care</b>; avoid in respiratory depression or clients who must be alert (S26).</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which statement requires immediate follow-up?" or "what is the priority action?"</p>
+<p>Worked example: a client's tonic–clonic seizure has continued for 6 minutes and he has not woken between jerking episodes. Reasoning: over 5 minutes without regaining consciousness = <b>status epilepticus</b>, an emergency. Priority: airway, oxygen, and an <b>IV benzodiazepine</b> as prescribed. Checking a drug level or documenting first comes later; the level explains the cause but does not stop the seizure.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Benzodiazepines as antidepressants:</b> the slide wording says so, but they are <b>anxiolytics</b>, antiseizure drugs and muscle relaxants <b class=std>Std</b> (see flag below).</li>
+<li><b>Simple vs complex partial:</b> simple = consciousness <b>intact</b>; complex = consciousness <b>decreased</b>.</li>
+<li><b>Sedation vs respiratory depression:</b> tiredness on phenobarbital is expected; slowed breathing is an emergency.</li></ul></div>
 <h4>Terms <span class=s>Ch 53 S2, S3</span></h4>
 <ul><li><b>Seizure:</b> brief episode of abnormal electrical activity in brain nerve cells; single event or chronic recurrent pattern. Single events occur with fever, hypoglycemia, hyponatremia, head injury, alcohol/drug withdrawal <b class=std>Std</b> (slide asks "when would that be seen?").</li>
 <li><b>Epilepsy:</b> usually begins in <b>childhood or adolescence</b>; adult onset usually has a secondary cause such as a <b>brain tumor</b>. Sudden, abnormal, <b>hypersynchronous</b> neuron firing; usually needs <b>long-term therapy</b>; diagnosed by clinical signs plus abnormal <b>EEG</b>.</li>
