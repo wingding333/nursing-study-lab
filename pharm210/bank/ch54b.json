@@ -248,41 +248,40 @@
   "mk": "54",
   "tp": "b36",
   "fmt": "mx",
-  "fx": "anxiety manifestations: motor tension, autonomic overactivity, increased vigilance",
-  "stem": "A nurse is assessing Ondine, 32, who reports anxiety. For each finding, specify the category of anxiety manifestation.",
-  "st": "Sort each finding into muscle, autonomic, or mental-alertness category.",
-  "src": "Ch 54 S7",
+  "fx": "alcohol plus benzodiazepine: adverse CNS effects versus overdose signs",
+  "stem": "A nurse is monitoring clients who took a benzodiazepine after drinking alcohol. For each finding, specify whether it is an adverse CNS depressant effect to monitor or a sign of overdose requiring emergency action.",
+  "st": "Labored breathing, stupor, and coma mark overdose.",
+  "src": "Ch 54 S16",
   "rowHead": "Finding",
   "cols": [
-   "Motor tension",
-   "Autonomic overactivity",
-   "Increased vigilance"
+   "Adverse effect to monitor",
+   "Overdose: act now"
   ],
   "rows": [
    [
-    "Trembling hands",
+    "Drowsiness and confusion",
     0,
-    "Trembling is listed under motor tension."
+    "Drowsiness and confusion are listed adverse effects from CNS depression."
    ],
    [
-    "Heart rate 112/min with palpitations",
-    1,
-    "Tachycardia and palpitations reflect autonomic overactivity."
-   ],
-   [
-    "Sweating and dry mouth",
-    1,
-    "Both are listed autonomic findings."
-   ],
-   [
-    "Feels keyed up and irritable",
-    2,
-    "Feeling keyed up and irritable reflect increased vigilance."
-   ],
-   [
-    "Restlessness and muscle tension",
+    "Disinhibited, impulsive behavior",
     0,
-    "Both are listed under motor tension."
+    "Disinhibition is a listed adverse effect."
+   ],
+   [
+    "Labored breathing",
+    1,
+    "Labored breathing is a listed overdose sign; flumazenil may be needed."
+   ],
+   [
+    "Responds only to painful stimuli",
+    1,
+    "Stupor is a listed overdose sign."
+   ],
+   [
+    "Unresponsive to any stimulus",
+    1,
+    "Coma is a listed overdose sign."
    ]
   ]
  },
@@ -291,30 +290,30 @@
   "mk": "54",
   "tp": "b36",
   "fmt": "mc",
-  "fx": "situational anxiety is normal; anxiety disorder impairs daily functioning",
-  "stem": "A nurse is assessing four clients who report anxiety. Which client's findings are most consistent with an anxiety disorder rather than situational anxiety?",
-  "st": "The difference is severity, duration, and impact on daily function.",
-  "src": "Ch 54 S5",
+  "fx": "alcohol and benzodiazepines both depress the CNS, so effects add together",
+  "stem": "Priya, 41, takes lorazepam for anxiety. She asks the nurse, \"One glass of wine does not make me sleepy, so why can I not have it with my pill?\" Which response by the nurse is appropriate?",
+  "st": "Pick the answer that explains additive CNS depression.",
+  "src": "Ch 54 S14, S16",
   "o": [
    [
-    "Elspeth, 22, feels nervous the night before her board exam",
-    0,
-    "Test anxiety is a normal response to a stressful situation."
-   ],
-   [
-    "Dorian, 40, worried before a job interview and prepared extra notes",
-    0,
-    "Anxiety that motivates problem-solving is situational and can be beneficial."
-   ],
-   [
-    "Philippa, 36, has had months of worry that keeps her from working or shopping",
+    "Both depress the brain, so together they can slow your breathing.",
     1,
-    "Severe, prolonged anxiety that impairs daily activities defines an anxiety disorder."
+    "Benzodiazepines enhance GABA; alcohol adds CNS depression, risking respiratory depression."
    ],
    [
-    "Ansel, 58, felt tense for a week after his divorce was finalized",
+    "Wine speeds up the pill's metabolism, so it stops working.",
     0,
-    "Short-lived anxiety after divorce is an expected episodic response."
+    "The danger is added sedation, not loss of effect."
+   ],
+   [
+    "Alcohol is only a concern if you drink more than 3 glasses.",
+    0,
+    "Slides list alcohol use as a contraindication without a safe amount."
+   ],
+   [
+    "Wine is safe if you take the pill 1 hour before drinking.",
+    0,
+    "Timing does not remove the additive CNS depression."
    ]
   ]
  },
@@ -323,30 +322,30 @@
   "mk": "54",
   "tp": "b36",
   "fmt": "mc",
-  "fx": "benzodiazepines are not recommended for pediatric anxiety",
-  "stem": "A nurse is reviewing a prescription for lorazepam for Ellery, 9, who has ongoing anxiety about school. Which action should the nurse take?",
-  "st": "Check the population limits on benzodiazepines.",
-  "src": "Ch 54 S13",
+  "fx": "hidden alcohol in OTC liquid cold remedies adds to benzodiazepine sedation",
+  "stem": "Walter, 63, takes clonazepam nightly. He asks the nurse whether he may use an OTC nighttime liquid cold remedy that contains alcohol and an antihistamine. Which response by the nurse is appropriate?",
+  "st": "Alcohol counts no matter the source.",
+  "src": "Ch 54 S16; Std",
   "o": [
    [
-    "Give the dose before school each morning",
-    0,
-    "Benzodiazepines are not recommended for children."
-   ],
-   [
-    "Question the prescription with the provider",
+    "Avoid it; its alcohol and antihistamine add to the sedation.",
     1,
-    "The slides state benzodiazepines are not recommended for the pediatric population."
+    "Alcohol and other depressants are contraindicated with benzodiazepines; both ingredients deepen CNS depression."
    ],
    [
-    "Give the dose with juice to improve taste",
+    "It is safe because the alcohol is a small, medicinal amount.",
     0,
-    "Administration details do not address the safety concern."
+    "Any alcohol adds CNS depression to a benzodiazepine."
    ],
    [
-    "Teach the parent to give an extra dose on test days",
+    "Take it in the morning instead so the effects do not overlap.",
     0,
-    "Extra doses increase risk; the drug is not recommended for children."
+    "Clonazepam has a long duration, so effects still overlap."
+   ],
+   [
+    "Use it but skip the clonazepam that night instead.",
+    0,
+    "Skipping doses without guidance risks withdrawal and still exposes him to alcohol."
    ]
   ]
  },
@@ -550,30 +549,30 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "mc",
-  "fx": "zaleplon helps sleep onset, approved 7 to 10 days only",
-  "stem": "A nurse is reviewing a sleep plan for Osgood, 61, who has trouble falling asleep and plans to take zaleplon every night for the next 3 months. Which statement by the nurse is accurate?",
-  "st": "Recall zaleplon's approval period and what it helps.",
-  "src": "Ch 54 S19",
+  "fx": "poor sleep for 1 to 2 nights after stopping zolpidem is rebound insomnia",
+  "stem": "Tomas, 38, took zolpidem nightly for 3 weeks during a work trip and stopped when he got home. He calls the clinic after 2 nights of poor sleep. Which explanation should the nurse give?",
+  "st": "Know the 1 to 2 night window.",
+  "src": "Ch 54 S20",
   "o": [
    [
-    "Zaleplon is approved for long-term nightly use",
-    0,
-    "Eszopiclone and ramelteon can be used long term; zaleplon cannot."
-   ],
-   [
-    "Zaleplon is approved only for short-term use of 7 to 10 days",
+    "This is rebound insomnia, which usually lasts 1 to 2 nights.",
     1,
-    "Zaleplon has short-term approval only and mainly helps people fall asleep."
+    "Slides describe rebound insomnia for 1 to 2 nights after stopping zolpidem."
    ],
    [
-    "Zaleplon is not a controlled substance",
+    "This means you need zolpidem long-term for chronic insomnia.",
     0,
-    "Zaleplon is controlled because of abuse potential."
+    "Zolpidem is approved for short-term use only."
    ],
    [
-    "Zaleplon mainly reduces how often you wake during the night",
+    "This is a sign of an allergic reaction to zolpidem.",
     0,
-    "Zaleplon helps sleep onset and may not reduce awakenings."
+    "Poor sleep after stopping is rebound, not allergy."
+   ],
+   [
+    "Restart zolpidem at double the dose for 1 night.",
+    0,
+    "Doubling increases adverse effects and prolongs use."
    ]
   ]
  },
@@ -582,30 +581,30 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "mc",
-  "fx": "insomnia is chronic when it lasts longer than 1 month",
-  "stem": "A nurse is documenting the sleep history of Valentin, 46, who has had difficulty staying asleep. At what point does his insomnia meet the slide definition of chronic insomnia?",
-  "st": "Recall the time threshold for chronic insomnia.",
-  "src": "Ch 54 S8",
+  "fx": "further teaching: zolpidem is not for indefinite use because it is short-term only and controlled",
+  "stem": "Harriet, 56, a night-shift pharmacist with trouble falling asleep after work, received her first zolpidem prescription today. Which statement by Harriet during discharge review shows she needs more teaching?",
+  "st": "Find the statement that ignores the short-term approval.",
+  "src": "Ch 54 S20",
   "o": [
    [
-    "After 3 nights of poor sleep",
-    0,
-    "Occasional sleeplessness is a normal response and not chronic."
-   ],
-   [
-    "After 2 weeks of poor sleep",
-    0,
-    "Two weeks is short of the threshold."
-   ],
-   [
-    "After more than 1 month of poor sleep",
+    "Since it is not a benzodiazepine, I can take it for years.",
     1,
-    "Insomnia is chronic when it lasts longer than 1 month."
+    "Zolpidem is approved for short-term use and is controlled; it has benzodiazepine-like effects."
    ],
    [
-    "After 1 year of poor sleep",
+    "I might not remember things I do after I take it.",
     0,
-    "The threshold is much shorter than a year."
+    "Anterograde amnesia is a listed adverse effect; this is correct."
+   ],
+   [
+    "I may feel drowsy or dizzy the next day.",
+    0,
+    "Daytime drowsiness and dizziness are listed adverse effects."
+   ],
+   [
+    "I should not stop it suddenly if I have used it a while.",
+    0,
+    "Withdrawal can occur when stopped abruptly after a week or more."
    ]
   ]
  },
@@ -683,30 +682,30 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "mc",
-  "fx": "deep sleep stages III and IV are physically restorative",
-  "stem": "A nurse is explaining to Cosima, 70, why deep sleep matters during her recovery from hip surgery. Which statement by the nurse is accurate?",
-  "st": "Deep non-REM sleep is the restorative phase.",
-  "src": "Ch 54 S10",
+  "fx": "complex nighttime activity without memory on zolpidem requires follow-up",
+  "stem": "Lucia's husband phones the sleep clinic about Lucia, 61, who has used zolpidem since spring, roughly 5 months. Which of his reports warrants the nurse's urgent attention?",
+  "st": "Amnesia for actions is a safety risk, not a nuisance.",
+  "src": "Ch 54 S20; Std",
   "o": [
    [
-    "Deep sleep is when most dreaming occurs",
-    0,
-    "Deep sleep stages III and IV are non-REM and nondreaming."
-   ],
-   [
-    "Deep sleep raises your metabolic rate and body temperature",
-    0,
-    "Deep sleep decreases body temperature and metabolic rate."
-   ],
-   [
-    "Deep sleep increases tissue repair and growth hormone release",
+    "She cooked at 2 a.m. and has no memory of it.",
     1,
-    "Stages III and IV are physically restorative, with more tissue repair and growth hormone secretion."
+    "Anterograde amnesia with activity she cannot recall poses burn, fall, and injury risk."
    ],
    [
-    "Deep sleep is the first, lightest stage of the cycle",
+    "She has mild nausea after taking her dose.",
     0,
-    "Stage I is drowsiness; deep sleep is stages III and IV."
+    "Nausea is a listed adverse effect and is not urgent."
+   ],
+   [
+    "She falls asleep faster than before treatment.",
+    0,
+    "This is the intended effect."
+   ],
+   [
+    "She feels a little drowsy until mid-morning.",
+    0,
+    "Daytime drowsiness is a listed effect to monitor; amnesia is more dangerous."
    ]
   ]
  }

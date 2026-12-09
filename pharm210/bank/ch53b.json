@@ -317,36 +317,40 @@
   "mk": "53",
   "tp": "b39",
   "fmt": "mx",
-  "fx": "valproate uses: absence seizures and Lennox-Gastaut",
-  "stem": "A nurse is reviewing antiseizure prescriptions on a pediatric neurology unit. For each client, specify the drug the slides list for that use.",
-  "st": "Match each seizure type or use to the drug the slides name for it.",
-  "src": "Ch 53 S12, S14, S17, S21",
-  "rowHead": "Client",
+  "fx": "valproate findings: life-threatening pancreatitis, hepatic failure, bleeding versus common GI effects",
+  "stem": "A nurse is reviewing findings for clients who take valproate. For each finding, specify whether it signals a severe valproate risk to report immediately or a common adverse effect to monitor.",
+  "st": "Pancreas, liver, and bleeding are the severe risks.",
+  "src": "Ch 53 S22",
+  "rowHead": "Finding",
   "cols": [
-   "Valproate",
-   "Diazepam",
-   "Gabapentin"
+   "Severe risk: report now",
+   "Common effect: monitor"
   ],
   "rows": [
    [
-    "Ivy, 8, has staring spells lasting a few seconds many times a day",
+    "Severe epigastric pain radiating to the back with vomiting",
     0,
-    "Valproate is used for simple and complex absence seizures."
+    "These suggest pancreatitis; the boxed warning says stop valproate at any sign."
    ],
    [
-    "Malik, 11, has Lennox-Gastaut syndrome with several hard-to-treat seizure types",
+    "Yellow sclera and dark amber urine",
     0,
-    "The slides list valproate for Lennox-Gastaut seizures."
+    "These suggest hepatic failure, a life-threatening valproate effect."
    ],
    [
-    "Corbin, 15, has a seizure that has continued for 7 minutes",
+    "Platelets 48,000/mm3 (150,000 to 400,000/mm3) with gum bleeding",
+    0,
+    "Thrombocytopenia with bleeding is a significant valproate risk."
+   ],
+   [
+    "Mild indigestion after morning doses",
     1,
-    "Diazepam treats severe recurrent convulsive seizures and status epilepticus."
+    "Indigestion is a listed GI adverse effect."
    ],
    [
-    "Juno, 17, needs adjunct therapy for partial seizures",
-    2,
-    "Gabapentin is approved as an adjunct for partial seizures."
+    "Fine hand tremor",
+    1,
+    "Tremor is a listed CNS adverse effect, monitored but not an emergency."
    ]
   ]
  },
@@ -419,44 +423,44 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "cloze",
-  "fx": "skeletal muscle relaxant goal: relieve spasm without impairing self-care",
-  "stem": "A nurse is evaluating baclofen therapy for Horatio, 39, who has a spinal cord injury. Complete the following sentence.",
-  "st": "The slides define success as symptom relief that preserves function.",
-  "src": "Ch 53 S26",
-  "s": "Therapy is effective if Horatio has {0} while he is still able to {1}.",
+  "fx": "baclofen drowsiness is transient; baclofen can raise blood glucose",
+  "stem": "A nurse is teaching Yolanda, 52, who has type 2 diabetes and spasticity from multiple sclerosis, about her new baclofen prescription.",
+  "st": "Recall the word the slide uses for baclofen drowsiness and the lab it raises.",
+  "src": "Ch 53 S27",
+  "s": "The nurse explains that drowsiness from baclofen is usually {0} and that Yolanda should check her {1} more closely while taking it.",
   "b": [
    [
     [
-     "less muscle spasticity",
+     "transient",
      1,
-     "Relief of spasm and spasticity is the therapeutic goal."
+     "Slides list transient drowsiness as a baclofen adverse effect."
     ],
     [
-     "deeper sleep at night",
+     "permanent",
      0,
-     "Sedation is an adverse effect, not the goal."
+     "Baclofen drowsiness typically eases."
     ],
     [
-     "a lower blood glucose",
+     "a sign of overdose",
      0,
-     "Baclofen can raise, not lower, blood glucose."
+     "Drowsiness is an expected effect at usual doses."
     ]
    ],
    [
     [
-     "perform his own self-care",
+     "blood glucose",
      1,
-     "The goal is relief without impairing the ability to perform self-care."
+     "Baclofen can elevate blood glucose and may require an oral hypoglycemic."
     ],
     [
-     "sleep through physical therapy",
+     "serum potassium",
      0,
-     "Sleeping through therapy would indicate oversedation."
+     "Baclofen does not have a listed effect on potassium."
     ],
     [
-     "stop all other medications",
+     "INR",
      0,
-     "Stopping other drugs is not a goal of muscle relaxant therapy."
+     "Baclofen does not affect clotting."
     ]
    ]
   ]
@@ -466,40 +470,45 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "sata",
-  "fx": "skeletal muscle relaxant contraindications: renal or hepatic impairment, respiratory depression, need for alertness",
-  "stem": "A nurse is reviewing clients who have new prescriptions for skeletal muscle relaxants. Which findings should the nurse report to the provider before giving the drug? Select all that apply.",
-  "st": "The slides list organ, breathing, and alertness concerns as contraindications.",
-  "src": "Ch 53 S26",
+  "fx": "attributing findings to baclofen versus other neuro drugs",
+  "stem": "A nurse is assessing Ahmed, 48, who began baclofen 1 week ago for spasticity after a spinal cord injury. Which findings should the nurse recognize as adverse effects of baclofen? Select all that apply.",
+  "st": "Baclofen raises glucose and causes frequency, not retention.",
+  "src": "Ch 53 S20, S27",
   "o": [
    [
-    "Rory, 66, creatinine 2.9 mg/dL (0.6 to 1.2 mg/dL)",
+    "Headache",
     1,
-    "Abnormal kidney function is a listed contraindication."
+    "Headache is a listed baclofen adverse effect."
    ],
    [
-    "Ines, 48, ALT 260 units/L (7 to 56 units/L)",
+    "Difficulty falling asleep",
     1,
-    "Impaired hepatic function is a listed contraindication."
+    "Insomnia is a listed baclofen adverse effect."
    ],
    [
-    "Tobias, 71, respiratory rate 9/min after opioid doses",
+    "New confusion in the afternoon",
     1,
-    "Respiratory depression is a listed contraindication."
+    "Confusion is a listed baclofen adverse effect."
    ],
    [
-    "Mireille, 35, a crane operator who must stay alert at work",
+    "Fasting glucose 162 mg/dL (70 to 99 mg/dL)",
     1,
-    "Clients who must be alert for daily activities are listed as a contraindication."
+    "Baclofen can elevate blood glucose."
    ],
    [
-    "Abdi, 40, sodium 139 mEq/L (136 to 145 mEq/L)",
+    "Swollen, overgrown gums",
     0,
-    "A normal sodium is not a contraindication."
+    "Gingival hyperplasia is a phenytoin effect."
    ],
    [
-    "Freya, 29, muscle spasm after a lifting injury",
+    "Urinary retention",
     0,
-    "Acute muscle injury with spasm is an indication."
+    "Baclofen causes urinary frequency, not retention."
+   ],
+   [
+    "Fasting glucose 58 mg/dL (70 to 99 mg/dL)",
+    0,
+    "Baclofen raises rather than lowers glucose."
    ]
   ]
  },
@@ -508,30 +517,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "diazepam paradoxical excitation can occur in the first 2 weeks",
-  "stem": "A nurse is caring for Lazarus, 63, who started diazepam 6 days ago for muscle spasm. His daughter reports he has become restless and agitated. Which explanation should the nurse give?",
-  "st": "The slides note a time-limited unexpected reaction to benzodiazepines.",
-  "src": "Ch 53 S15",
+  "fx": "baclofen hypotension with dizziness on standing requires follow-up",
+  "stem": "A nurse is caring for Evelyn, 66, on day 3 of baclofen therapy for multiple sclerosis spasticity. Which finding requires immediate follow-up?",
+  "st": "Expected transient effects versus a finding that risks a fall.",
+  "src": "Ch 53 S27; Std",
   "o": [
    [
-    "Paradoxical excitement can occur in the first 2 weeks of diazepam",
+    "BP 84/52 mm Hg, lightheaded on standing",
     1,
-    "The slides list paradoxical excitatory reactions in the first 2 weeks of treatment."
+    "Hypotension is a listed baclofen effect; this level with symptoms creates fall and perfusion risk."
    ],
    [
-    "Agitation shows he has developed tolerance and needs a higher dose",
+    "Mild drowsiness after the morning dose",
     0,
-    "Increasing the dose is not the response to a paradoxical reaction."
+    "Drowsiness is transient and expected early in therapy."
    ],
    [
-    "Restlessness means the spasm is returning as the drug wears off",
+    "Headache relieved by acetaminophen",
     0,
-    "This explanation ignores a recognized adverse reaction."
+    "Headache is a listed, minor adverse effect."
    ],
    [
-    "Agitation is a sign of narrow-angle glaucoma from diazepam",
+    "Fewer leg spasms during transfers",
     0,
-    "Narrow-angle glaucoma is a contraindication, not a cause of agitation."
+    "This is the therapeutic effect."
    ]
   ]
  },
@@ -732,40 +741,40 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mx",
-  "fx": "gabapentin approved versus off-label uses",
-  "stem": "A nurse is reviewing reasons gabapentin was prescribed for several clients. For each use, specify whether it is FDA-approved or off-label according to the slides.",
-  "st": "The slides list two approved uses and many off-label uses.",
-  "src": "Ch 53 S17",
-  "rowHead": "Use",
+  "fx": "gabapentin guidance: appropriate instructions versus ones needing correction",
+  "stem": "A nurse is reviewing discharge instructions a student nurse prepared for Terrence, 35, who is starting gabapentin as adjunct therapy for partial seizures. For each instruction, specify whether it is appropriate or needs correction.",
+  "st": "Food, no abrupt stop, report mood change and unsteady gait.",
+  "src": "Ch 53 S17, S18",
+  "rowHead": "Instruction",
   "cols": [
-   "FDA-approved",
-   "Off-label"
+   "Appropriate",
+   "Needs correction"
   ],
   "rows": [
    [
-    "Adjunct therapy for partial seizures",
+    "Take each dose with food",
     0,
-    "This is an FDA-approved use."
+    "Taking gabapentin with food lessens GI upset."
    ],
    [
-    "Hiccups",
+    "Stop the drug once you go 1 month without a seizure",
     1,
-    "Listed as off-label."
+    "Gabapentin must not be stopped abruptly; stopping risks breakthrough seizures."
    ],
    [
-    "Chronic refractory cough",
-    1,
-    "Listed as off-label."
+    "Report any thoughts of harming yourself",
+    0,
+    "Suicidal ideation is a listed adverse effect."
    ],
    [
-    "Generalized anxiety disorder",
+    "Take an extra dose if you feel dizzy or unsteady",
     1,
-    "Listed as off-label."
+    "Dizziness and ataxia are adverse effects; more drug worsens them."
    ],
    [
-    "Alcohol withdrawal",
-    1,
-    "Listed as off-label."
+    "Report new trouble walking steadily",
+    0,
+    "Ataxia increases fall risk and should be reported."
    ]
   ]
  }

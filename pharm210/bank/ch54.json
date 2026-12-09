@@ -386,30 +386,30 @@
   "mk": "54",
   "tp": "b36",
   "fmt": "mc",
-  "fx": "Liver enzymes are the baseline test before a benzodiazepine",
-  "stem": "A nurse is preparing Vikram Sethi, 50, who reports years of heavy drinking and has been abstinent for 2 months, for possible benzodiazepine therapy. Which baseline laboratory test is most important to review?",
-  "st": "Think about which organ clears the drug.",
-  "src": "Ch 54 S17",
+  "fx": "alprazolam plus alcohol: shallow slow respirations need immediate follow-up",
+  "stem": "A nurse in the emergency department is assessing Jordan, 23, brought in from a party with an empty alprazolam bottle in his pocket. Blood alcohol is 0.18% (0%). Which finding requires immediate follow-up?",
+  "st": "Combined CNS depressants kill through the airway.",
+  "src": "Ch 54 S14, S16",
   "o": [
    [
-    "Liver enzymes",
+    "Respirations 8/min and shallow",
     1,
-    "Severe hepatic disease is a contraindication, and his drinking history raises the risk of liver damage."
+    "Benzodiazepines are rarely fatal alone but alcohol adds CNS depression; slow shallow breathing signals overdose."
    ],
    [
-    "Thyroid function panel",
+    "Slurred speech and an unsteady gait",
     0,
-    "Thyroid monitoring is important with lithium."
+    "These reflect intoxication and sedation but do not threaten life as directly as breathing."
    ],
    [
-    "Fasting lipid profile",
+    "Laughing and making inappropriate remarks",
     0,
-    "Lipids are not a baseline requirement for benzodiazepines."
+    "Disinhibition is an expected CNS depressant effect."
    ],
    [
-    "Fasting blood glucose",
+    "Cannot recall arriving at the party",
     0,
-    "Relevant to drugs such as fluoxetine in diabetes, not the key baseline here."
+    "Memory impairment is an adverse effect that is not immediately dangerous."
    ]
   ]
  },
@@ -630,45 +630,40 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "sata",
-  "fx": "Eszopiclone administration and adverse effect teaching",
-  "stem": "A nurse is teaching Dana Whitcomb, 31, who is switching to eszopiclone for long-term insomnia. Which information should the nurse include? Select all that apply.",
-  "st": "Rapid-onset, controlled hypnotic: timing and behavior.",
-  "src": "Ch 54 S18",
+  "fx": "findings of extended zolpidem use: tolerance, withdrawal, misuse, overdose risk",
+  "stem": "A nurse is assessing Carmen, 52, who has taken zolpidem every night for 5 months. Which findings should the nurse recognize as risks of extended use? Select all that apply.",
+  "st": "Short-term approval; long-term use brings dependence and overdose risk.",
+  "src": "Ch 54 S20; Std",
   "o": [
    [
-    "Take it with supper so it builds up by bedtime",
+    "States she now needs 2 tablets to fall asleep",
+    1,
+    "Needing more drug suggests tolerance, a risk of extended use of a controlled hypnotic."
+   ],
+   [
+    "Feels shaky and anxious on nights she skips a dose",
+    1,
+    "Withdrawal symptoms occur when stopped abruptly after a week or more."
+   ],
+   [
+    "Requests refills earlier than prescribed",
+    1,
+    "Zolpidem is controlled; early refills suggest misuse."
+   ],
+   [
+    "Says she has been saving pills and feels hopeless",
+    1,
+    "Slides note increased risk of intentional overdose; screen for depression."
+   ],
+   [
+    "Falls asleep within 20 minutes of a dose",
     0,
-    "Early dosing risks impairment before bed, and food can delay onset."
+    "Helping clients fall asleep is the intended effect."
    ],
    [
-    "Report new aggression or low mood",
-    1,
-    "Behavioral changes such as aggression and depression can occur."
-   ],
-   [
-    "Take it right before getting into bed",
-    1,
-    "Onset is rapid, so it is taken immediately before bed."
-   ],
-   [
-    "This drug is not a controlled substance",
+    "Takes the dose right before getting into bed",
     0,
-    "Eszopiclone is a controlled substance; ramelteon is the one that is not."
-   ],
-   [
-    "It is limited to 7 to 10 days of use",
-    0,
-    "That limit describes zaleplon; eszopiclone can be used long term."
-   ],
-   [
-    "You might not remember events after taking a dose",
-    1,
-    "Anterograde amnesia is a listed adverse reaction."
-   ],
-   [
-    "Avoid taking it with a high-fat meal",
-    1,
-    "A high-fat meal delays onset."
+    "This is correct administration, not a risk."
    ]
   ]
  },
@@ -751,44 +746,44 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "cloze",
-  "fx": "Persistent insomnia needs evaluation; nondrug measures come first",
-  "stem": "A nurse is counseling Omari Fields, 40, who finished a short course of zolpidem and still cannot sleep. Complete the statement.",
-  "st": "Hypnotics are for distress that resists nondrug care.",
-  "src": "Ch 54 S8, S9, S18",
-  "s": "Continued insomnia should prompt {0}, and the nurse should reinforce {1}.",
+  "fx": "before renewing zolpidem, screen for depression because of overdose risk",
+  "stem": "A nurse is preparing Desmond, 47, for a visit to renew the zolpidem he has taken nightly for 4 months.",
+  "st": "Zolpidem slide: screen for one condition because of one risk.",
+  "src": "Ch 54 S20",
+  "s": "Before the renewal, the nurse screens Desmond for {0} because zolpidem carries an increased risk of {1}.",
   "b": [
    [
     [
-     "evaluation for an underlying cause",
+     "depression",
      1,
-     "Pain, psychiatric conditions, substances, stress, and medications can all drive insomnia."
+     "Slides direct screening for depression in clients taking zolpidem."
     ],
     [
-     "adding a benzodiazepine",
+     "hypothyroidism",
      0,
-     "Combining depressants raises the risk of oversedation."
+     "Thyroid screening is not a zolpidem requirement."
     ],
     [
-     "an automatic dose increase",
+     "hypertension",
      0,
-     "Raising the dose increases harm without addressing the cause."
+     "Blood pressure is not the zolpidem safety screen."
     ]
    ],
    [
     [
-     "a nightcap before bed",
-     0,
-     "Alcohol is a CNS depressant that adds risk."
-    ],
-    [
-     "nonpharmacologic sleep measures",
+     "intentional overdose",
      1,
-     "Hypnotics are reserved for distressing insomnia that resists nondrug management."
+     "Slides list increased risk of intentional overdose."
     ],
     [
-     "staying in bed trying harder to sleep",
+     "serotonin syndrome",
      0,
-     "Trying harder tends to increase agitation and worsen insomnia."
+     "Zolpidem is not serotonergic."
+    ],
+    [
+     "agranulocytosis",
+     0,
+     "Agranulocytosis is a clozapine and mirtazapine concern."
     ]
    ]
   ]
@@ -894,45 +889,40 @@
   "mk": "54",
   "tp": "b37",
   "fmt": "sata",
-  "fx": "Ramelteon: melatonin agonist adverse effects and precautions",
-  "stem": "A nurse is teaching Sergio Palmieri, 59, about a new prescription for ramelteon for trouble falling asleep. Which information should the nurse include? Select all that apply.",
-  "st": "Recall what is specific to the melatonin agonist.",
-  "src": "Ch 54 S19",
+  "fx": "nursing actions for an older adult on extended zolpidem: falls, amnesia, taper, depression screen",
+  "stem": "A nurse in a long-term care facility is caring for Wilma, 79, who has taken zolpidem nightly for 8 months. Which actions by the nurse are appropriate? Select all that apply.",
+  "st": "Short-term drug used long-term: protect, screen, and taper.",
+  "src": "Ch 54 S16, S20; Std",
   "o": [
    [
-    "It can lower testosterone levels",
+    "Use a bed alarm and keep a night-light on",
     1,
-    "Decreased testosterone is a listed adverse effect."
+    "Drowsiness and dizziness raise fall risk, especially in older adults."
    ],
    [
-    "Headache, fatigue, or dizziness may occur",
+    "Ask staff about night activity she cannot recall",
     1,
-    "These are listed adverse effects."
+    "Anterograde amnesia can leave her with no memory of nighttime actions."
    ],
    [
-    "Do not take it with or right after a high-fat meal",
+    "Discuss a gradual taper plan with the provider",
     1,
-    "High-fat food should be avoided with ramelteon."
+    "Zolpidem is approved for short-term use; abrupt stopping after a week or more causes withdrawal."
    ],
    [
-    "It blocks orexin to keep you from waking",
+    "Screen her for depression",
+    1,
+    "Slides direct depression screening because of intentional overdose risk."
+   ],
+   [
+    "Stop the zolpidem tonight",
     0,
-    "Orexin blocking describes suvorexant."
+    "Abrupt discontinuation after months can cause withdrawal."
    ],
    [
-    "Avoid alcohol while taking it",
-    1,
-    "Alcohol can cause excessive sedation."
-   ],
-   [
-    "It works slowly, so take it with your morning medicines",
+    "Give a second dose if she wakes at 3 a.m.",
     0,
-    "It acts rapidly and is for sleep onset, so it is taken near bedtime."
-   ],
-   [
-    "It is a controlled substance with strict refill limits",
-    0,
-    "Ramelteon is not controlled."
+    "Redosing worsens next-day drowsiness, falls, and amnesia."
    ]
   ]
  },

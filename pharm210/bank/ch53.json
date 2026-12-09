@@ -677,30 +677,30 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "gabapentin is approved for postherpetic neuralgia",
-  "stem": "Luis, 72, who has never had a seizure, asks why he was prescribed gabapentin after a shingles outbreak. Which response should the nurse make?",
-  "st": "Recall the two FDA-approved uses.",
-  "src": "Ch 53 S17",
+  "fx": "gabapentin for postherpetic neuralgia must not be stopped abruptly once pain eases",
+  "stem": "Nadia, 70, has taken gabapentin for 6 weeks for postherpetic neuralgia. She tells the nurse, \"My pain is gone, so I am going to stop the pills tomorrow.\" Which response by the nurse is appropriate?",
+  "st": "Gabapentin guidance: never stop abruptly.",
+  "src": "Ch 53 S17, S18",
   "o": [
    [
-    "\"It kills the shingles virus that is still in the nerve.\"",
-    0,
-    "Antivirals such as acyclovir act on the virus; gabapentin does not."
-   ],
-   [
-    "\"It prevents the seizures that shingles usually causes.\"",
-    0,
-    "Shingles does not usually cause seizures."
-   ],
-   [
-    "\"It reduces the skin swelling like a steroid cream does.\"",
-    0,
-    "Gabapentin is not an anti-inflammatory."
-   ],
-   [
-    "\"It treats the nerve pain that can linger after shingles.\"",
+    "Do not stop on your own; your provider will plan a gradual taper.",
     1,
-    "Postherpetic neuralgia is an FDA-approved use of gabapentin."
+    "Slides teach not to stop gabapentin abruptly; it is tapered."
+   ],
+   [
+    "Stopping is fine because it was not prescribed for seizures.",
+    0,
+    "The abrupt-stop warning applies regardless of indication."
+   ],
+   [
+    "Cut the dose in half tomorrow, then stop the next day.",
+    0,
+    "A self-directed 2-day reduction is still abrupt and not prescribed."
+   ],
+   [
+    "Take it only on days when the pain comes back.",
+    0,
+    "PRN use is not how gabapentin is prescribed and causes on-off withdrawal."
    ]
   ]
  },
@@ -905,30 +905,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "baclofen is contraindicated for spasms from rheumatic disorders",
-  "stem": "A nurse is reviewing four new prescriptions for baclofen. For which client should the nurse question the prescription?",
-  "st": "Separate neurologic spasticity from joint disease.",
+  "fx": "baclofen drowsiness and weakness are transient expected effects",
+  "stem": "A nurse is evaluating teaching for Curtis, 39, who has multiple sclerosis and started baclofen 4 days ago. Which statement by the client indicates understanding of the adverse effects of this medication?",
+  "st": "Baclofen: transient drowsiness, weakness; it raises, not lowers, glucose.",
   "src": "Ch 53 S27",
   "o": [
    [
-    "Owen, 31, who has spasticity after a spinal cord injury",
-    0,
-    "Spinal cord injury spasticity is a reason to use a skeletal muscle relaxant."
-   ],
-   [
-    "Salma, 44, who has spasticity from multiple sclerosis",
-    0,
-    "This is the primary use of baclofen."
-   ],
-   [
-    "Harold, 69, who has muscle spasms from a rheumatic disorder",
+    "I may feel drowsy and weak at first, and that often eases.",
     1,
-    "Spasms resulting from rheumatic disorders are a listed contraindication."
+    "Slides describe baclofen drowsiness as transient; weakness and fatigue are listed effects."
    ],
    [
-    "June, 57, who has stiffness from amyotrophic lateral sclerosis",
+    "Baclofen may lower my blood sugar, so I will carry candy.",
     0,
-    "ALS is a neurologic disorder for which muscle relaxants are used."
+    "Baclofen can elevate blood glucose, not lower it."
+   ],
+   [
+    "If I cannot sleep, I can take an extra dose at bedtime.",
+    0,
+    "Insomnia is a listed adverse effect; extra doses increase CNS depression."
+   ],
+   [
+    "Needing to urinate more means I should stop it right away.",
+    0,
+    "Urinary frequency is a listed effect to report, not a reason to stop abruptly."
    ]
   ]
  }

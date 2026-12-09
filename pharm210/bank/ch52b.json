@@ -508,30 +508,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "ubrogepant: avoid high-fat meals and grapefruit juice",
-  "stem": "A nurse is teaching Rosalba, 35, who has a new prescription for ubrogepant for migraine. Which statement by the client indicates understanding?",
-  "st": "Gepant teaching centers on food and CYP3A4 interactions.",
-  "src": "Ch 52 S13",
+  "fx": "prior coronary stent is a contraindication to sumatriptan",
+  "stem": "A nurse is preparing to give sumatriptan to Hector, 58, who has an acute migraine. Which finding in his history should the nurse report to the provider before giving the medication?",
+  "st": "Triptans constrict vessels; find the coronary history.",
+  "src": "Ch 52 S10",
   "o": [
    [
-    "I will take it with a cheeseburger so it absorbs better",
-    0,
-    "A high-fat meal delays absorption by about 2 hours and lowers the concentration by about 22%."
-   ],
-   [
-    "I will skip my morning grapefruit juice while I take this",
+    "Coronary artery stent placed 2 years ago",
     1,
-    "Grapefruit juice is a CYP3A4 inhibitor; ubrogepant is contraindicated with strong CYP3A4 inhibitors."
+    "Coronary artery disease is a contraindication; vasoconstriction can cause MI."
    ],
    [
-    "I will take it every day to stop migraines from starting",
+    "Mild intermittent asthma using an inhaler monthly",
     0,
-    "Ubrogepant treats episodic migraine attacks; it is not a daily preventive."
+    "Asthma is a caution for naproxen, not sumatriptan."
    ],
    [
-    "I can take it with the azole antifungal for my yeast infection",
+    "Seasonal allergies treated with loratadine",
     0,
-    "Azole antifungals are strong CYP3A4 inhibitors and must not be combined with ubrogepant."
+    "Loratadine has no relevant interaction with sumatriptan."
+   ],
+   [
+    "Visual zigzag lines before his headaches",
+    0,
+    "An aura describes migraine and does not contraindicate a triptan."
    ]
   ]
  },

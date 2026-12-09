@@ -100,30 +100,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Maintenance antipsychotic is preferably once daily at bedtime",
-  "stem": "A nurse is preparing discharge teaching for Lucia, 27, who is moving from acute treatment to oral haloperidol maintenance. Which dosing schedule should the nurse expect to teach?",
-  "st": "Maintenance schedules favor adherence and sleeping through sedation.",
-  "src": "Ch 56 S14",
+  "fx": "haloperidol is indicated for acute psychosis",
+  "stem": "A nurse in a psychiatric emergency unit is caring for Kevin, 27, who is agitated, hearing voices commanding him to fight, and believes staff are poisoning him. Which prescription should the nurse anticipate?",
+  "st": "Match the drug to the indication on the slide.",
+  "src": "Ch 56 S6, S8",
   "o": [
    [
-    "One dose only on days when voices return",
-    0,
-    "As-needed use invites relapse; maintenance therapy is continuous."
-   ],
-   [
-    "One dose each day, taken at bedtime",
+    "Haloperidol for acute psychosis",
     1,
-    "Once-daily bedtime dosing is preferred for maintenance; it simplifies adherence and places sedation during sleep."
+    "Haloperidol is used for acute psychosis and targets positive symptoms such as hallucinations and delusions."
    ],
    [
-    "One dose each morning before going to work",
+    "Bupropion for agitation",
     0,
-    "Once daily is correct, but morning dosing places sedation during Lucia's working hours."
+    "Bupropion causes agitation and is an antidepressant, not an antipsychotic."
    ],
    [
-    "Divided doses taken three times each day",
+    "Zolpidem to reduce hallucinations",
     0,
-    "Multiple daily doses add burden and are not the preferred maintenance schedule."
+    "Zolpidem is a hypnotic and has caused hallucinations."
+   ],
+   [
+    "Methylphenidate to improve focus",
+    0,
+    "Stimulants raise dopamine activity and can worsen psychosis."
    ]
   ]
  },
@@ -774,30 +774,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "First-week goal: decrease symptoms, normalize sleeping and eating",
-  "stem": "A nurse is writing a care plan for Owen, 21, who was admitted 1 day ago with acute psychosis and started on haloperidol. Which goal is most appropriate for the first week?",
-  "st": "Early goals are basic and physiological; social and vocational goals come later.",
-  "src": "Ch 56 S12",
+  "fx": "expected outcome of haloperidol: fewer hallucinations and delusions",
+  "stem": "A nurse is evaluating the response of Bianca, 32, who has chronic schizophrenia and takes haloperidol. Which finding best indicates the medication is having its intended effect?",
+  "st": "Haloperidol works best on positive symptoms.",
+  "src": "Ch 56 S6, S8",
   "o": [
    [
-    "He will manage all self-care and daily living tasks independently",
-    0,
-    "Improved self-care follows initial stabilization, and full function is a long-term goal."
-   ],
-   [
-    "He will use new coping skills to return to full-time college classes",
-    0,
-    "Coping with the environment is a long-term goal."
-   ],
-   [
-    "He will take part in two group social activities each day",
-    0,
-    "Increased socialization is a later goal."
-   ],
-   [
-    "Symptoms will decrease and he will resume regular sleeping and eating",
+    "She no longer reports voices telling her she is evil",
     1,
-    "The first-week goal is to reduce symptoms and normalize sleep and eating patterns."
+    "Reduced hallucinations reflect haloperidol's effect on positive symptoms."
+   ],
+   [
+    "She has gained 2 kg (4.4 lb) this month",
+    0,
+    "Weight change is not a therapeutic outcome."
+   ],
+   [
+    "She sits quietly with a flat, blunted affect",
+    0,
+    "Blunted affect is a negative symptom, which typical agents treat less well."
+   ],
+   [
+    "She paces the hall and cannot stay seated",
+    0,
+    "This is akathisia, an extrapyramidal adverse effect."
    ]
   ]
  },
@@ -806,67 +806,72 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Therapy duration: at least 1 year after first episode",
-  "stem": "A nurse is teaching Amara, 23, who is taking haloperidol after her first psychotic episode and now feels well. Which statement by Amara indicates understanding?",
-  "st": "Separate first-episode duration from the duration after repeated episodes.",
-  "src": "Ch 56 S15",
+  "fx": "haloperidol is not approved for dementia-related psychosis",
+  "stem": "A nurse in a memory care unit receives a prescription for haloperidol for Ruth, 86, who has Alzheimer disease and new paranoid delusions. Which action should the nurse take?",
+  "st": "Haloperidol use excludes one population on the slide.",
+  "src": "Ch 56 S8, S9",
   "o": [
    [
-    "I can stop the medication after I feel well for 1 month.",
-    0,
-    "Early stopping leads to a high rate of relapse."
-   ],
-   [
-    "I should expect to stay on medication for at least 1 year.",
+    "Question the prescription with the provider",
     1,
-    "Drug therapy is indicated for at least 1 year after the initial episode."
+    "Haloperidol is not approved for dementia-related psychosis and raises risk of death in older adults with dementia."
    ],
    [
-    "I only need to restart it if the voices come back again.",
+    "Give it because it treats positive symptoms",
     0,
-    "Low-dose continuous therapy, not intermittent use, prevents recurrence."
+    "Effect on positive symptoms does not override the dementia warning."
    ],
    [
-    "I must take it for at least 5 years because of this episode.",
+    "Give it IM because oral doses work slowly",
     0,
-    "At least 5 years or lifelong applies after multiple episodes."
+    "Route does not change the dementia-related mortality risk."
+   ],
+   [
+    "Give it at bedtime to reduce sedation",
+    0,
+    "Timing does not address that the use is not approved."
    ]
   ]
  },
  {
   "id": "m56-23",
   "mk": "56",
-  "tp": "b30",
+  "tp": "b29",
   "fmt": "mx",
-  "fx": "Differentiate delusions from hallucinations before documenting",
-  "stem": "A nurse is documenting statements from Victor, 55, who has schizophrenia and takes haloperidol. For each statement, specify whether it reflects a delusion or a hallucination.",
-  "st": "A delusion is a belief; a hallucination is a sensation.",
-  "src": "Ch 56 S3-S4",
-  "rowHead": "Statement",
+  "fx": "appropriate versus inappropriate haloperidol uses",
+  "stem": "A nurse is reviewing haloperidol prescriptions for several clients. For each client, specify whether haloperidol is an appropriate use or the nurse should question it.",
+  "st": "Acute psychosis, chronic schizophrenia, and Tourette: yes. Dementia psychosis: no.",
+  "src": "Ch 56 S5, S8",
+  "rowHead": "Client",
   "cols": [
-   "Delusion",
-   "Hallucination"
+   "Appropriate use",
+   "Question the use"
   ],
   "rows": [
    [
-    "I see a man standing by my bed when no one is there.",
-    1,
-    "He is perceiving an object that is not present."
-   ],
-   [
-    "The mayor put a device in my tooth to record my thoughts.",
+    "Adolescent with Tourette syndrome and frequent vocal tics",
     0,
-    "This is a fixed false belief without evidence."
+    "Tourette syndrome is a listed haloperidol use."
    ],
    [
-    "I smell smoke that nobody else can detect.",
-    1,
-    "This is a sensory perception without an external source."
-   ],
-   [
-    "I am the rightful owner of this entire hospital.",
+    "Adult with chronic schizophrenia and persistent delusions",
     0,
-    "This is a false belief, not a sensory experience."
+    "Chronic schizophrenia is a listed use; delusions are positive symptoms."
+   ],
+   [
+    "Adult brought in with acute psychosis and hallucinations",
+    0,
+    "Acute psychosis is a listed use."
+   ],
+   [
+    "Older adult with dementia and nighttime paranoia",
+    1,
+    "Haloperidol is not approved for dementia-related psychosis."
+   ],
+   [
+    "Adult with schizophrenia whose main symptoms are avolition and withdrawal",
+    1,
+    "These negative symptoms respond better to atypical agents; typical agents work best on positive symptoms."
    ]
   ]
  },
