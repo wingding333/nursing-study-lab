@@ -1,5 +1,5 @@
 /* Sim Lab engine. Data files (mod_sim_ch50.js, mod_sim_ch51.js, mod_sim_ch21.js) call SIM.push({...}).
-   Module schema: {id:'sim-b5', tp:'b5', title, region:'liver'|'lungs'|'brain'|'gut'|'skin'|'iv'|'meds', intro, steps:[...], check:[renderQ questions]}
+   Module schema: {id:'sim-b5', tp:'b5', title, region:'brain'|'eye'|'ear'|'skin'|'muscle'|'meds', intro, steps:[...], check:[renderQ questions]}
    Step kinds (every choice/item carries a rationale):
      {kind:'sort', prompt, buckets:[..], items:[[text,bucketIndex,rationale],...]}
      {kind:'order', prompt, items:[[text,rationale],...]}            (data lists the CORRECT order; engine shuffles)
@@ -10,9 +10,11 @@
 const SIM=[];
 SIM.push=function(...ms){ms.forEach(m=>{if(!m||!m.id)return;(m.check||[]).forEach((q,k)=>{q.id=q.id||m.id+'-c'+(k+1);q.tp=q.tp||m.tp;
   if(typeof XQ!=='undefined'&&!XQ.some(x=>x.id===q.id))XQ.push(q)})});return Array.prototype.push.apply(this,ms)};
-const SIMREG={brain:{c:'#8B5CF6',x:100,y:50},lungs:{c:'#0EA5E9',x:100,y:138},liver:{c:'#D97706',x:86,y:184},gut:{c:'#0D9488',x:112,y:230},
-  skin:{c:'#DB2777',x:150,y:170},iv:{c:'#2563EB',x:46,y:186},meds:{c:'#7C3AED',x:166,y:52}};
-const SIM_ORDER=['brain','lungs','liver','gut','iv','skin','meds'];
+/* Pharm regions (NURS 210 Exam 4): pin x/y sit on the 200x400 body map in simBody(). lungs/iv kept only as fallbacks. */
+const SIMREG={brain:{c:'#8B5CF6',x:100,y:30},eye:{c:'#0EA5E9',x:84,y:58},ear:{c:'#D97706',x:126,y:60},skin:{c:'#DB2777',x:150,y:170},
+  muscle:{c:'#0D9488',x:80,y:300},meds:{c:'#7C3AED',x:168,y:52},lungs:{c:'#2563EB',x:100,y:138},iv:{c:'#2563EB',x:46,y:186}};
+const SIM_ORDER=['brain','eye','ear','skin','muscle','meds','lungs','iv'];
+const SIMROUTE={eye:'Ophthalmic',ear:'Otic',skin:'Topical / oral',brain:'Oral',muscle:'Oral',meds:'Oral'};
 let SIMS=null;
 const simDone=()=>store.get('simdone',{});
 const simMods=()=>SIM.filter(m=>{const t=TOPIC(m.tp);return t&&inFilter(t)});
@@ -52,7 +54,7 @@ VIEWS.sim=(arg)=>{if(arg){const m=SIM.find(x=>x.id==='sim-'+arg||x.id===arg);if(
     return `<span class="simkey ${CH[c].cls}"><i></i>${esc(CH[c].name)} <b>${d}/${ms.length}</b>${ms.length&&d===ms.length?' <em class=simmedal title="Chapter complete">★</em>':''}</span>`}).join('');
   const stations=SIM_ORDER.filter(r=>counts[r]).map(r=>`<section class=simst id="simst-${r}" style="--rc:${SIMREG[r].c}"><h3><span class=rdot></span>${esc(simRegName(r))}<small>${counts[r]} module${counts[r]>1?'s':''}</small></h3>
     <div class=simgrid>${mods.filter(m=>m.region===r).map(m=>{const t=TOPIC(m.tp),d=done[m.id];
-      return `<button class="simtile ${CH[t.ch].cls}${d?' done':''}" onclick="location.hash='sim-${simKey(m)}'"><span class=simtile-top><span class="pill ${CH[t.ch].cls}">Ch ${t.ch} · ${esc(label(t))}</span>${d?`<span class=simbadge>✓ ${d.best}%</span>`:'<span class=simnew>New</span>'}</span>
+      return `<button class="simtile ${CH[t.ch].cls}${d?' done':''}" onclick="location.hash='sim-${simKey(m)}'"><span class=simtile-top><span class="pill ${CH[t.ch].cls}">${esc(CH[t.ch].short||CH[t.ch].name)} · ${esc(label(t))}</span>${d?`<span class=simbadge>✓ ${d.best}%</span>`:'<span class=simnew>New</span>'}</span>
       <b>${esc(m.title)}</b><small>${m.steps.length} steps · ${(m.check||[]).length} check questions</small><span class=simkinds>${[...new Set(m.steps.map(s=>s.kind))].map(k=>`<i>${SIMKIND[k]||k}</i>`).join('')}</span></button>`}).join('')}</div></section>`).join('');
   return `<div class=sec-h><h2>Sim Lab</h2><p>One hands-on module per blueprint topic, placed where it acts on the body. Sort, sequence, read the monitor, decide, then answer 2–3 check questions.</p></div>
   ${simLevelBar()}
@@ -102,7 +104,7 @@ function simRun(m){const t=TOPIC(m.tp);if(!SIMS||SIMS.id!==m.id)SIMS={id:m.id,i:
   const fo=simFocus(),lo=simLow();
   const roles=SIMROLES.map((r,i)=>`<div class="simrole" data-k="${r[2].join(' ')}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
   const equip=vent?`<div class="simeq glass"><h4>Ventilator <small>A/C VC · illustrative</small></h4><div class=simeq-g><span><small>Vt</small>450 mL</span><span><small>RR set</small>14</span><span><small>FiO₂</small>0.40</span><span><small>PEEP</small>5 cmH₂O</span></div></div>`
-   :`<div class="simeq glass"><h4>Infusion pump <small>Channel 1 · illustrative</small></h4><div class=simeq-g><span><small>Rate</small>75 mL/h</span><span><small>Status</small><i class=simrun></i>Running</span><span><small>Line</small>Primed</span></div></div>`;
+   :`<div class="simeq glass"><h4>Medication pass <small>MAR · illustrative</small></h4><div class=simeq-g><span><small>Route</small>${SIMROUTE[m.region]||'Oral'}</span><span><small>Status</small><i class=simrun></i>Due now</span><span><small>Rights</small>Verified</span></div></div>`;
   return `<div class=sim-head><a href="#sim" class=small>← Sim Lab</a></div>
   <div class="simroom${fo?' focus':''}${lo?' lowd':''}" id=simroom>${simRoomSVG(m)}
   <div class=simhud>
