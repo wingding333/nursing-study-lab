@@ -250,6 +250,17 @@ body:`
 {id:'b14',ch:'21',bp:14,title:'#14 Atropine eye drops: proper administration',region:'eye',slides:'Ch 59 S5, S12',
 kc:'After the drop, press over the lacrimal sac (inner corner) 1–2 minutes (nasolacrimal/punctal occlusion) to limit systemic absorption. Different drops: wait 5–10 minutes between.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> An eye drop does not stay only in the eye. Tears drain through a tiny opening at the <b>inner corner</b> (the punctum) into the tear duct and then into the <b>nose</b> <b class=std>Std</b>. The nasal lining has many blood vessels, so drug that drains there gets into the <b>bloodstream</b> and can act on the whole body.</p>
+<p><b>How correct technique fixes it.</b> <b>Press gently on the inner corner (over the lacrimal sac) for 1–2 minutes</b> after the drop. This blocks the drain: <b>punctal / nasolacrimal occlusion</b> <span class=s>Ch 59 S5, S12</span>. The drug stays in the eye longer (better effect) and less reaches the blood (fewer systemic effects). For atropine, that means less dry mouth, fast heart rate, flushing, and confusion <b class=std>Std</b>.</p>
+<p><b>Why the other steps follow.</b></p>
+<ul><li><b>Into the lower conjunctival sac, tip touching nothing</b> <b class=std>Std</b>: the sac holds the drop; a touched tip contaminates the bottle.</li>
+<li><b>Close the eyes gently</b>, no squeezing or rubbing <b class=std>Std</b>: squeezing pushes the drop out.</li>
+<li><b>Wait 5–10 minutes between different drops</b> <span class=s>Ch 59 S12</span>: the eye holds only about one drop, so a second drop too soon washes out the first.</li>
+<li><b>Inflamed, red eye absorbs more</b> <span class=s>Ch 59 S12</span>: more blood flow (hyperemia) carries more drug into the body, so occlusion matters more.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "After instilling atropine drops, which action should the nurse take next?" or "Which step by the caregiver shows correct technique?"</p>
+<p><b>Reasoning:</b> ask what keeps the drug <b>in the eye and out of the blood</b>. The answer is <b>pressure on the inner canthus for 1–2 minutes</b>. Reject actions that push the drug out (squeezing, blinking hard) or move it into the system.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Pressing the <b>outer</b> corner. The drain is at the inner corner, by the nose.</li><li>Dropping straight onto the cornea instead of into the lower lid pocket.</li><li>Giving a second eye drop 1 minute after the first. Wait 5–10 minutes.</li></ul></div>
 <h4>Steps</h4>
 <ol><li>Wash hands; glove if drainage <b class=std>Std</b>.</li>
 <li>Head back, look up, pull down the lower lid <b class=std>Std</b>.</li>
@@ -266,6 +277,14 @@ body:`
 {id:'b15',ch:'21',bp:15,title:'#15 Bimatoprost: MOA',region:'eye',slides:'Ch 59 S6',
 kc:'Prostaglandin analog: ocular hypotensive effect; lowers intraocular pressure by INCREASING OUTFLOW of aqueous humor.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> The front of the eye is filled with <b>aqueous humor</b>, a clear fluid that nourishes the eye and <b>maintains pressure</b> <span class=s>Ch 59 S3</span>. The eye makes it constantly and drains it constantly. In glaucoma, fluid builds up faster than it drains, so <b>intraocular pressure (IOP) rises</b> (normal is below 21 mm Hg) and slowly damages the optic nerve <span class=s>Ch 59 S4</span>.</p>
+<p><b>Picture a sink.</b> There are only two ways to lower the water level: <b>turn down the faucet</b> (make less fluid) or <b>open the drain</b> (let more fluid out).</p>
+<p><b>How bimatoprost fixes it.</b> Bimatoprost is a <b>prostaglandin analog</b>, so it <b>opens the drain</b>. It <b>increases outflow of aqueous humor</b> → IOP falls (an "ocular hypotensive effect") <span class=s>Ch 59 S6</span>. It works through an extra drainage route through the tissues around the ciliary muscle <b class=std>Std</b>. It is the most widely prescribed glaucoma drug <span class=s>Ch 59 S6</span>.</p>
+<p><b>Why its other effects follow.</b> The same prostaglandin signal also acts on pigment cells and hair follicles. Result: <b>darker iris or lid</b> (can be permanent <b class=std>Std</b>) and <b>longer lashes</b> (lashes stay in the growth phase), which is why it is also used for eyelash growth <span class=s>Ch 59 S6</span>.</p>
+<div class=card><p><b>How the exam asks it.</b> "How does bimatoprost lower intraocular pressure?" Every option sounds like a real glaucoma drug action.</p>
+<p><b>Reasoning:</b> match the class to the sink. Prostaglandin analog = <b>drain only (↑ outflow)</b>. Timolol and brimonidine = faucet down AND drain open. Pilocarpine = <b>pupil constriction (miosis)</b>. Atropine = pupil dilation, which is not a glaucoma treatment.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Decreases aqueous humor production." That is timolol or brimonidine.</li><li>"Constricts the pupil." That is pilocarpine.</li><li>Answering a side effect (iris darkening) when the question asks <b>how it works</b>.</li></ul></div>
 <h4>Mechanism <span class=s>Ch 59 S6</span></h4>
 <p>Produces <b>ocular hypotensive effects</b>: <b>↑ outflow of aqueous humor → ↓ intraocular pressure</b>. Used topically, it also increases <b>pigmentation</b> and the <b>duration of eyelash hairs in the growth phase</b>.</p>
 <h4>Contrast the glaucoma MOAs <span class=s>Ch 59 S6–9</span></h4>
@@ -281,6 +300,20 @@ body:`
 {id:'b16',ch:'21',bp:16,title:'#16 Timolol eye drops: contraindicated in whom',region:'eye',slides:'Ch 59 S7',
 kc:'Clients with respiratory or cardiac disease (asthma, COPD, bradycardia, heart block, heart failure): the beta-blocker is absorbed systemically, and they may not be able to take this class.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Glaucoma = too much aqueous humor → high eye pressure <span class=s>Ch 59 S4</span>. Timolol is a <b>beta-blocker</b>. It lowers pressure by <b>reducing aqueous humor production</b> (faucet down) and <b>increasing outflow</b> <span class=s>Ch 59 S7</span>.</p>
+<p><b>What beta receptors do in the rest of the body</b> <b class=std>Std</b>.</p>
+<ul><li><b>Beta-1 (heart)</b>: speed up the heart rate and strengthen each beat.</li>
+<li><b>Beta-2 (lungs)</b>: keep the airways open (bronchodilation).</li></ul>
+<p>Timolol is <b>nonselective</b>: it blocks both <b class=std>Std</b>.</p>
+<p><b>Why "it's just an eye drop" is not safe.</b> The drop drains through the tear duct into the nose and enters the blood (see #14), which causes a <b>body-wide beta block</b>. The slide puts it plainly: systemic effects are most common in clients with <b>respiratory or cardiac disease</b>, who <b>may not be able to take this class</b> <span class=s>Ch 59 S7</span>.</p>
+<ul><li>Block beta-2 in someone with <b>asthma or COPD</b> → airways tighten → <b>bronchospasm</b> <b class=std>Std</b>.</li>
+<li>Block beta-1 in someone with <b>bradycardia, heart block, or heart failure</b> → the heart slows further and pumps more weakly → decompensation <b class=std>Std</b>.</li>
+<li>Diabetes: blocks the fast heartbeat that warns of low blood sugar (masks hypoglycemia) <b class=std>Std</b>.</li>
+<li>Nursing actions follow from this: <b>check the apical pulse</b>, use <b>punctal occlusion</b> <span class=s>Ch 59 S12</span>, and ask about breathing and heart history before the first dose.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "The nurse reviews the history of a client prescribed timolol eye drops. Which condition should the nurse report to the provider before giving it?"</p>
+<p><b>Reasoning:</b> say "beta-blocker" to yourself and scan for lungs and heart. <b>Asthma, COPD, slow heart rate, heart block, heart failure</b> = question the order. Conditions a beta-blocker does not worsen (hypertension, migraine, glaucoma itself) are distractors.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Eye drops act only locally, so asthma doesn't matter."</li><li><b>Hypertension</b> as the contraindication. Beta-blockers lower BP.</li><li>Mixing up classes: brimonidine's contraindication is an <b>MAOI within 14 days</b> <span class=s>Ch 59 S8</span>.</li></ul></div>
 <h4>Who <span class=s>Ch 59 S7</span></h4>
 <p>Systemic effects are most common in clients with <b>respiratory or cardiac disease</b>, who <b>may not be able to take this class</b>.</p>
 <h4>Specific histories <b class=std>Std</b></h4>
@@ -294,6 +327,17 @@ body:`
 {id:'b17',ch:'21',bp:17,title:'#17 Bacterial conjunctivitis: treatment',region:'eye',slides:'Ch 59 S4, S10',
 kc:'Ophthalmic fluoroquinolone (ciprofloxacin), the most commonly prescribed drug; also for corneal ulcers. Watch superinfection and hypersensitivity. Finish the course; do not share towels or touch the dropper to the eye.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> In bacterial conjunctivitis, bacteria infect the <b>conjunctiva</b>, the thin layer over the white of the eye and inside the lids <span class=s>Ch 59 S4</span>. Std signs: red eye, <b>thick yellow-green discharge</b>, and lids crusted shut in the morning. It is <b>very contagious</b> <b class=std>Std</b>.</p>
+<p><b>How the drug fixes it.</b> An <b>ophthalmic fluoroquinolone</b>, prototype <b>ciprofloxacin</b>, is the most commonly prescribed drug for bacterial conjunctivitis and corneal ulcers <span class=s>Ch 59 S10</span>. It blocks the enzyme bacteria need to copy their DNA, so they cannot multiply and die <b class=std>Std</b>. As a drop it goes straight to the infection.</p>
+<p><b>Why the safety points and teaching follow.</b></p>
+<ul><li><b>Superinfection</b> <span class=s>Ch 59 S10</span>: killing normal eye bacteria lets fungi or resistant organisms grow, so use it only as prescribed and only for as long as prescribed.</li>
+<li><b>Hypersensitivity, tendon inflammation or rupture</b> when combined with other fluoroquinolones <span class=s>Ch 59 S10</span>: the drug load from every source adds up.</li>
+<li><b>Hygiene teaching</b> <b class=std>Std</b>: the discharge is infectious. Wash hands, don't share towels or pillowcases, throw out eye makeup, no contacts until cleared, and never let the dropper touch the eye.</li>
+<li><b>Finish the course</b> <b class=std>Std</b>: stopping early leaves surviving bacteria.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which medication does the nurse expect for a client with bacterial conjunctivitis?" The options are eye drugs from the same chapter.</p>
+<p><b>Reasoning:</b> name the cause, then match the drug. Bacteria → <b>antibacterial (ciprofloxacin ophthalmic)</b>. Allergic or iritis → steroid (dexamethasone) <span class=s>Ch 59 S11</span>. Glaucoma drops (timolol, bimatoprost) and atropine do not treat infection.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li><b>Dexamethasone</b> drops for a bacterial infection. A steroid lowers defenses and can raise IOP <span class=s>Ch 59 S11</span>.</li><li>Stopping once the eye looks clear.</li><li>Watery, itchy eyes in both eyes with allergies: that is the <b>allergic</b> picture, not bacterial <b class=std>Std</b>.</li></ul></div>
 <h4>Treatment <span class=s>Ch 59 S10</span></h4>
 <ul><li>Antibacterial: <b>fluoroquinolone</b>, prototype <b>ciprofloxacin</b>; <b>most commonly prescribed</b>.</li><li>For <b>bacterial conjunctivitis</b> and <b>corneal ulcers</b>.</li>
 <li>Adverse: <b>superinfections</b>; when given with any other fluoroquinolone, ↑ risk of <b>hypersensitivity</b> and <b>tendon inflammation/rupture</b>.</li></ul>
@@ -306,6 +350,18 @@ body:`
 {id:'b18',ch:'21',bp:18,title:'#18 Atropine eye drops: side effects & teaching',region:'eye',slides:'Ch 59 S2, S5',
 kc:'Stinging, photophobia (wear sunglasses), blurred vision: all diminish over time. Press the lacrimal sac 1–2 minutes to avoid systemic effects.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem it is used for.</b> To examine the eye or treat inflammation of the iris and uveal tract (uveitis), the provider needs the pupil <b>wide open</b> and the focusing muscle <b>at rest</b> <span class=s>Ch 59 S5</span>.</p>
+<p><b>How the drug works.</b> <b>Acetylcholine</b> normally does two jobs in the eye <b class=std>Std</b>: it <b>squeezes the pupil smaller</b> and it <b>tightens the focusing (ciliary) muscle</b> for close vision. Atropine is an <b>anticholinergic</b>: it <b>blocks acetylcholine</b> <span class=s>Ch 59 S5</span>. The pupil stays wide (<b>mydriasis</b>) and focusing is paralyzed (<b>cycloplegia</b>).</p>
+<p><b>Why every side effect and teaching point follows.</b></p>
+<ul><li><b>Photophobia → wear sunglasses</b> <span class=s>Ch 59 S5</span>: a wide pupil cannot shrink, so too much light gets in.</li>
+<li><b>Blurred vision</b> <span class=s>Ch 59 S5</span>: the focusing muscle is paralyzed. No driving until vision clears <b class=std>Std</b>.</li>
+<li><b>Stinging</b> <span class=s>Ch 59 S5</span>: from the drop itself. <b>All of these diminish over time</b> <span class=s>Ch 59 S5</span>.</li>
+<li><b>Systemic absorption → press the lacrimal sac 1–2 min</b> <span class=s>Ch 59 S5</span>: atropine in the blood blocks acetylcholine everywhere, causing dry mouth, flushing, fever, fast heart rate, urinary retention, and confusion. Children and older adults are at highest risk <b class=std>Std</b>.</li>
+<li><b>Angle-closure glaucoma</b> <b class=std>Std</b>: a dilated iris bunches up and blocks the drainage angle → pressure spikes. Avoid.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which statement by the client shows understanding of teaching about atropine eye drops?" or "Which side effect should the nurse tell the client to expect?"</p>
+<p><b>Reasoning:</b> start from <b>blocked acetylcholine = big pupil + no focus</b>. Correct statements are about sunglasses, not driving, pressing the inner corner, and the fact that effects fade. A statement that the drug "makes my pupils small" or that light sensitivity "means I must stop the drops" needs more teaching.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Atropine causing <b>miosis</b>. That is pilocarpine (cholinergic) <span class=s>Ch 59 S9</span>.</li><li>Photophobia as an allergic reaction. It is expected, and it fades.</li><li>Ignoring a flushed, hot, confused child after the drops. That is systemic absorption: report it.</li></ul></div>
 <h4>Drug <span class=s>Ch 59 S5</span></h4>
 <ul><li><b>Anticholinergic</b>; prototype <b>atropine sulfate</b>.</li><li>Action: <b>blocks acetylcholine</b>; <b>mydriatic</b> effect (dilates/relaxes the pupil).</li><li>Use: <b>mydriasis and cycloplegia</b> in acute and inflammatory conditions of the <b>iris and uveal tract</b>; <b>measuring refractive errors</b>; <b>uveitis</b>.</li><li>Mydriasis = dilation; miosis = constriction <span class=s>Ch 59 S2</span>.</li></ul>
 <h4>Side effects and teaching <span class=s>Ch 59 S5</span></h4>
