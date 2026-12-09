@@ -1,0 +1,662 @@
+[
+ {
+  "id": "m58b-01",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Naloxone reverses opioids only; no effect on benzodiazepine sedation",
+  "stem": "A nurse in the emergency department is caring for Tamsin Reyes, 42, who took an unknown number of alprazolam tablets with no opioids found on the urine drug screen. She is drowsy with respirations of 11/min. The provider gives one dose of naloxone as a precaution. Which outcome should the nurse anticipate?",
+  "st": "Match the antidote to the drug class. Naloxone answers to opioids only.",
+  "src": "Ch 58 S3, S15",
+  "o": [
+   [
+    "Little or no change in her level of sedation",
+    1,
+    "Naloxone blocks opioid receptors. Alprazolam is a benzodiazepine, so Tamsin's sedation is not expected to reverse; flumazenil is the benzodiazepine antidote."
+   ],
+   [
+    "Full arousal within 2 minutes of the dose",
+    0,
+    "Rapid arousal is the expected response in opioid toxicity, not in a benzodiazepine overdose like Tamsin's."
+   ],
+   [
+    "Acute withdrawal with vomiting and agitation",
+    0,
+    "Precipitated withdrawal occurs in opioid-dependent clients. Her screen shows no opioids, so withdrawal is not expected."
+   ],
+   [
+    "Worsening respiratory depression after the dose",
+    0,
+    "Naloxone does not depress breathing; it has essentially no effect in a client without opioids on board."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-02",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Postoperative opioid oversedation: titrate small naloxone doses to keep analgesia",
+  "stem": "A nurse is caring for Harold Brisk, 71, on postoperative day 1 after a hip replacement. He has a morphine PCA, is difficult to arouse, and has respirations of 8/min. The provider prescribes naloxone IV. Which approach reflects the intended effect of naloxone for this client?",
+  "st": "In a client who still needs pain control, the goal is breathing, not zero opioid effect.",
+  "src": "Std",
+  "o": [
+   [
+    "Give small diluted doses until respirations improve",
+    1,
+    "Titrating small doses restores Harold's breathing and alertness while leaving some analgesia, avoiding sudden severe pain and withdrawal."
+   ],
+   [
+    "Give the full adult overdose dose as a rapid IV push",
+    0,
+    "A large bolus reverses all analgesia at once, causing severe pain, hypertension and tachycardia in a fresh surgical client."
+   ],
+   [
+    "Give it only if his oxygen saturation drops below 85%",
+    0,
+    "Respirations of 8/min with sedation already meet the need for reversal; waiting for severe hypoxemia delays treatment."
+   ],
+   [
+    "Give it to keep him pain-free while the PCA runs",
+    0,
+    "Naloxone blocks opioid analgesia; it does not add pain relief."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-03",
+  "mk": "58",
+  "tp": "b19",
+  "fmt": "mc",
+  "fx": "Bystander naloxone is safe when unsure whether opioids caused collapse",
+  "stem": "A nurse is teaching Rosa Delgado, whose 19-year-old son uses opioids, how to use intranasal naloxone. Rosa asks, \"What if I give it and he did not actually take anything?\" Which response by the nurse is correct?",
+  "st": "Weigh harm of giving versus harm of withholding in a possible overdose.",
+  "src": "Std",
+  "o": [
+   [
+    "\"It will not harm him if no opioid is in his system.\"",
+    1,
+    "Naloxone has no meaningful effect without opioids present, so giving it when unsure is safe and may save his life."
+   ],
+   [
+    "\"It can stop his breathing if he took nothing.\"",
+    0,
+    "Naloxone does not cause respiratory depression; this belief could delay a life-saving dose."
+   ],
+   [
+    "\"Wait to see if his lips turn blue before giving it.\"",
+    0,
+    "Cyanosis is a late sign of hypoxia. Rosa should give naloxone when he is unresponsive with slow or no breathing."
+   ],
+   [
+    "\"Only give it after an emergency crew confirms opioids.\"",
+    0,
+    "Waiting for confirmation delays reversal; naloxone is given first and emergency services are called."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-04",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "mc",
+  "fx": "Chlordiazepoxide is contraindicated in narrow-angle glaucoma",
+  "stem": "A nurse is reviewing the history of Desmond Achebe, 58, before giving the first dose of chlordiazepoxide for alcohol withdrawal. Which finding should the nurse report to the provider before giving the drug?",
+  "st": "Look for the condition the drug label names as a contraindication.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Narrow-angle glaucoma diagnosed last year",
+    1,
+    "Chlordiazepoxide is contraindicated in narrow-angle glaucoma, so Desmond's history needs provider review before the dose."
+   ],
+   [
+    "Coarse tremor of both hands",
+    0,
+    "Tremor is a withdrawal symptom that chlordiazepoxide is given to treat."
+   ],
+   [
+    "Heart rate 112/min with diaphoresis",
+    0,
+    "Tachycardia and sweating are expected withdrawal signs and support the need for the drug."
+   ],
+   [
+    "Last alcoholic drink 14 hours ago",
+    0,
+    "Withdrawal begins hours after the last drink; this timing is consistent with the indication, not a contraindication."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-05",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "mc",
+  "fx": "Question chlordiazepoxide in severe hepatic disease",
+  "stem": "A nurse is reviewing prescriptions for clients on a medical unit. For which client should the nurse question a prescription for chlordiazepoxide?",
+  "st": "This drug is cleared by the liver; find the client who cannot clear it.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Client with decompensated cirrhosis and ascites",
+    1,
+    "Severe hepatic disease is a listed caution; a failing liver lets chlordiazepoxide and its metabolites accumulate, causing prolonged sedation."
+   ],
+   [
+    "Client with generalized anxiety and insomnia",
+    0,
+    "Anxiety is an approved use of chlordiazepoxide."
+   ],
+   [
+    "Client with hypertension controlled on lisinopril",
+    0,
+    "Controlled hypertension is not a contraindication."
+   ],
+   [
+    "Client in early alcohol withdrawal with tremor",
+    0,
+    "Alcohol withdrawal is the prototype indication on the slides."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-06",
+  "mk": "58",
+  "tp": "b20",
+  "fmt": "mc",
+  "fx": "Flumazenil is the antidote for benzodiazepine overdose",
+  "stem": "A nurse is caring for Priya Nandakumar, 33, who took extra chlordiazepoxide capsules with no other substances. She is difficult to arouse with respirations of 10/min. Which medication should the nurse prepare to administer?",
+  "st": "Each depressant class has its own antidote.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Flumazenil",
+    1,
+    "Flumazenil reverses benzodiazepine effects such as Priya's sedation from chlordiazepoxide."
+   ],
+   [
+    "Naloxone",
+    0,
+    "Naloxone is the opioid antidote and will not reverse a benzodiazepine."
+   ],
+   [
+    "Naltrexone",
+    0,
+    "Naltrexone is an oral opioid antagonist used for dependence, not an overdose antidote."
+   ],
+   [
+    "Atropine",
+    0,
+    "Atropine treats bradycardia and cholinergic toxicity, not benzodiazepine sedation."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-07",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "sata",
+  "fx": "Safety measures for sedation and disorientation from chlordiazepoxide",
+  "stem": "A nurse is caring for Walter Kowalczyk, 66, who is receiving chlordiazepoxide for alcohol withdrawal. Which actions should the nurse include in his plan of care? Select all that apply.",
+  "st": "Plan for the drug's expected effects: sedation, lethargy and disorientation.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "Implement fall precautions",
+    1,
+    "Sedation and disorientation increase Walter's fall risk, especially at 66."
+   ],
+   [
+    "Assist him when getting out of bed",
+    1,
+    "Lethargy and unsteadiness make unassisted ambulation unsafe."
+   ],
+   [
+    "Assess level of consciousness before each dose",
+    1,
+    "Holding a dose when he is oversedated prevents excess CNS depression."
+   ],
+   [
+    "Check respiratory rate before each dose",
+    1,
+    "Benzodiazepines depress respirations; a low rate means hold and notify."
+   ],
+   [
+    "Encourage a glass of wine with dinner to ease sleep",
+    0,
+    "Alcohol adds CNS depression and defeats the purpose of withdrawal treatment."
+   ],
+   [
+    "Withhold doses until a seizure occurs",
+    0,
+    "The drug is given to prevent seizures and delirium tremens; waiting for a seizure is unsafe."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-08",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "mc",
+  "fx": "Withdrawal scale scores guide symptom-triggered chlordiazepoxide dosing",
+  "stem": "A nurse is caring for Lorenzo Pike, 50, admitted 10 hours after his last drink. He has a symptom-triggered prescription for chlordiazepoxide. Which nursing action determines when the next dose is given?",
+  "st": "Symptom-triggered means the assessment drives the dose.",
+  "src": "Std",
+  "o": [
+   [
+    "Scoring his withdrawal signs on a standardized scale",
+    1,
+    "A withdrawal scale (such as CIWA-Ar) scores tremor, sweating, agitation and anxiety; a score above the set threshold triggers Lorenzo's dose."
+   ],
+   [
+    "Checking his blood alcohol level every hour",
+    0,
+    "Blood alcohol level does not measure withdrawal severity."
+   ],
+   [
+    "Waiting until he asks for medication",
+    0,
+    "Clients in withdrawal may be too confused to ask; objective scoring is required."
+   ],
+   [
+    "Giving it every 4 hours whether or not symptoms occur",
+    0,
+    "That is fixed scheduling, not the symptom-triggered approach that was prescribed."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-09",
+  "mk": "58",
+  "tp": "b21",
+  "fmt": "mc",
+  "fx": "Teach not to drive while taking chlordiazepoxide after discharge",
+  "stem": "A nurse is providing discharge teaching to Celeste Moreau, 45, who will finish a short chlordiazepoxide taper at home after alcohol withdrawal. Which statement by Celeste indicates understanding?",
+  "st": "Sedation is the main side effect; pick the statement that respects it.",
+  "src": "Ch 58 S11",
+  "o": [
+   [
+    "\"I won't drive until I know how drowsy it makes me.\"",
+    1,
+    "Sedation and lethargy impair driving; Celeste shows understanding of safe use."
+   ],
+   [
+    "\"I can stop it all at once if I feel fine.\"",
+    0,
+    "A taper reduces the risk of rebound withdrawal and seizures; stopping abruptly is unsafe."
+   ],
+   [
+    "\"One beer at dinner is fine with this medicine.\"",
+    0,
+    "Any alcohol adds CNS depression and undermines recovery."
+   ],
+   [
+    "\"I can double the dose if I can't sleep.\"",
+    0,
+    "Extra doses increase oversedation and respiratory depression risk."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-10",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "mc",
+  "fx": "Disulfiram reaction begins 15 to 30 minutes after drinking",
+  "stem": "A nurse is teaching Marcus Ogunleye, 39, who started disulfiram. He asks how quickly he would feel sick if he drank. Which response is accurate?",
+  "st": "Recall the onset of the disulfiram-alcohol reaction.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "\"Within about 15 to 30 minutes of drinking.\"",
+    1,
+    "Acetaldehyde builds quickly, so the reaction starts within 15 to 30 minutes of alcohol intake."
+   ],
+   [
+    "\"Only after several days of daily drinking.\"",
+    0,
+    "One exposure is enough; the reaction does not require repeated drinking."
+   ],
+   [
+    "\"About 12 hours later, the next morning.\"",
+    0,
+    "The 12-hour figure is the minimum time since the last drink before a disulfiram dose, not the onset of a reaction."
+   ],
+   [
+    "\"Only if you drink more than four drinks.\"",
+    0,
+    "Even small amounts, including hidden alcohol, can trigger a reaction."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-11",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "mc",
+  "fx": "Flushing and throbbing headache result from acetaldehyde buildup",
+  "stem": "A nurse is caring for Fiona Abernathy, 52, who takes disulfiram and drank two glasses of wine 20 minutes ago. She has facial flushing, throbbing headache and nausea. She asks why this is happening. Which explanation is correct?",
+  "st": "The symptoms come from a toxic intermediate that cannot be broken down.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "A toxic alcohol breakdown product is building up",
+    1,
+    "Disulfiram blocks aldehyde dehydrogenase, so acetaldehyde rises 5 to 10 times normal and causes Fiona's flushing, headache and nausea."
+   ],
+   [
+    "An allergic reaction to the wine is occurring",
+    0,
+    "This is a predictable drug-alcohol reaction, not an allergy."
+   ],
+   [
+    "Her blood alcohol is higher than usual",
+    0,
+    "Disulfiram does not raise blood alcohol; it blocks the step after alcohol is converted."
+   ],
+   [
+    "Disulfiram is causing early liver failure",
+    0,
+    "Liver injury does not produce sudden flushing 20 minutes after a drink."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-12",
+  "mk": "58",
+  "tp": "b22",
+  "fmt": "mc",
+  "fx": "Avoid disulfiram in clients with cardiac disease",
+  "stem": "A nurse is reviewing the history of Gerald Mbeki, 61, who is being considered for disulfiram therapy. Which finding should the nurse report to the provider?",
+  "st": "A disulfiram reaction strains the heart; find the client who cannot tolerate that.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "Myocardial infarction 8 months ago",
+    1,
+    "A reaction can cause dysrhythmias, cardiovascular collapse and MI; disulfiram is avoided in cardiac disease, so Gerald's history needs review."
+   ],
+   [
+    "Strong motivation to stop drinking",
+    0,
+    "Motivation supports disulfiram therapy."
+   ],
+   [
+    "Last drink 3 days ago",
+    0,
+    "More than 12 hours have passed, so timing does not prevent the first dose."
+   ],
+   [
+    "Seasonal allergies treated with loratadine",
+    0,
+    "Loratadine does not contain alcohol and is not a cardiac concern."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-13",
+  "mk": "58",
+  "tp": "b23",
+  "fmt": "mc",
+  "fx": "Disulfiram must never be given without the client's knowledge and consent",
+  "stem": "The spouse of Dale Hutchins, 47, asks the nurse whether she can crush disulfiram into his morning coffee because he refuses treatment. Which response by the nurse is correct?",
+  "st": "Recall the boxed warning about how disulfiram may be given.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "\"It must never be given without his knowledge.\"",
+    1,
+    "The boxed warning prohibits giving disulfiram without the client's full knowledge, because a hidden reaction could be fatal."
+   ],
+   [
+    "\"Yes, as long as he is not drinking that day.\"",
+    0,
+    "Covert administration is prohibited regardless of whether he drinks."
+   ],
+   [
+    "\"Only if you mix it with food rather than coffee.\"",
+    0,
+    "The vehicle does not matter; consent is required."
+   ],
+   [
+    "\"Yes, it will reduce his craving without him noticing.\"",
+    0,
+    "Disulfiram does not reduce cravings, and covert dosing is never acceptable."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-14",
+  "mk": "58",
+  "tp": "b23",
+  "fmt": "mc",
+  "fx": "Disulfiram works as a deterrent and needs a motivated client",
+  "stem": "A nurse is discussing disulfiram with Ines Valverde, 36, who has alcohol use disorder. Which client statement best indicates she understands how the drug helps her stay abstinent?",
+  "st": "Disulfiram makes drinking unpleasant; it changes nothing about the urge.",
+  "src": "Ch 58 S12",
+  "o": [
+   [
+    "\"Knowing I'll get sick will help me not drink.\"",
+    1,
+    "Disulfiram is an aversive deterrent; it works only when Ines takes it daily and chooses not to drink."
+   ],
+   [
+    "\"This pill will take away my urge to drink.\"",
+    0,
+    "Disulfiram does not reduce cravings; naltrexone does."
+   ],
+   [
+    "\"It will help me drink less without getting drunk.\"",
+    0,
+    "Any amount of alcohol triggers a reaction; the goal is abstinence, not controlled drinking."
+   ],
+   [
+    "\"It will calm my withdrawal shakes this week.\"",
+    0,
+    "Withdrawal tremor is treated with a benzodiazepine such as chlordiazepoxide."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-15",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Clonidine relieves autonomic symptoms of opioid withdrawal; monitor BP",
+  "stem": "A nurse is caring for Javier Montoya, 31, who is withdrawing from heroin and is prescribed clonidine. Which assessment is the priority before each dose?",
+  "st": "Know why clonidine is used here, then its main adverse effect.",
+  "src": "Std",
+  "o": [
+   [
+    "Blood pressure",
+    1,
+    "Clonidine calms sweating, tachycardia and anxiety by lowering sympathetic outflow; it can cause hypotension, so Javier's BP is checked first."
+   ],
+   [
+    "Pupil size",
+    0,
+    "Pupil size helps rate withdrawal but does not decide whether clonidine is safe to give."
+   ],
+   [
+    "Blood glucose",
+    0,
+    "Clonidine does not cause clinically important glucose changes."
+   ],
+   [
+    "Liver enzymes",
+    0,
+    "Liver enzymes are monitored with naltrexone, not with clonidine."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-16",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Buprenorphine with benzodiazepines can cause fatal respiratory depression",
+  "stem": "A nurse is reviewing the home medications of Keisha Lawrence, 34, who takes sublingual buprenorphine for opioid use disorder. Which medication requires immediate follow-up with the provider?",
+  "st": "Buprenorphine plus another CNS depressant is the deadly combination.",
+  "src": "Ch 58 S13-14",
+  "o": [
+   [
+    "Lorazepam 1 mg for anxiety",
+    1,
+    "Buprenorphine combined with a benzodiazepine can cause fatal respiratory depression."
+   ],
+   [
+    "Sertraline 50 mg daily",
+    0,
+    "Sertraline is not a CNS depressant and is not a priority interaction here."
+   ],
+   [
+    "Ibuprofen 400 mg as needed",
+    0,
+    "Ibuprofen does not depress respirations."
+   ],
+   [
+    "Prenatal vitamin daily",
+    0,
+    "A vitamin does not interact with buprenorphine."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-17",
+  "mk": "58",
+  "tp": "b24",
+  "fmt": "mc",
+  "fx": "Opioid withdrawal is rarely fatal; alcohol withdrawal can be life-threatening",
+  "stem": "A nurse on a detoxification unit receives report on four clients. Which client should the nurse assess first?",
+  "st": "Compare which withdrawal syndrome can kill.",
+  "src": "Std",
+  "o": [
+   [
+    "Client 2 days after his last drink with new confusion",
+    1,
+    "New confusion 2 days after alcohol cessation suggests developing delirium tremens, which can be fatal."
+   ],
+   [
+    "Client in heroin withdrawal with yawning and rhinorrhea",
+    0,
+    "Opioid withdrawal is very uncomfortable but rarely life-threatening."
+   ],
+   [
+    "Client on methadone asking about clinic hours",
+    0,
+    "This is a teaching need, not an unstable finding."
+   ],
+   [
+    "Client in opioid withdrawal with diarrhea and cramps",
+    0,
+    "GI symptoms are expected in opioid withdrawal and can be treated after the urgent client."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-18",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "mc",
+  "fx": "QTc above 500 ms on methadone: hold and notify",
+  "stem": "A nurse is caring for Brandon Tsai, 44, who takes methadone 120 mg daily. A follow-up ECG shows a QTc of 520 ms (expected less than 450 ms for males). Which action should the nurse take?",
+  "st": "A prolonged QT on methadone is a torsades warning.",
+  "src": "Ch 58 S13",
+  "o": [
+   [
+    "Hold the dose and notify the provider",
+    1,
+    "A QTc above 500 ms greatly raises the risk of torsades de pointes; the provider needs to adjust Brandon's dose before more is given."
+   ],
+   [
+    "Give the dose and repeat the ECG next month",
+    0,
+    "Continuing without review exposes him to a dangerous dysrhythmia."
+   ],
+   [
+    "Give the dose with a potassium-rich snack",
+    0,
+    "Food potassium does not correct an existing QTc of 520 ms."
+   ],
+   [
+    "Double the next dose to prevent withdrawal",
+    0,
+    "Higher doses lengthen the QT further."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-19",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "mc",
+  "fx": "Vomiting and diarrhea lowering potassium and magnesium raise methadone torsades risk",
+  "stem": "A nurse is caring for Adaeze Nwosu, 38, who takes methadone and has had vomiting and diarrhea for 3 days. Which laboratory result requires immediate follow-up?",
+  "st": "Low electrolytes plus a QT-prolonging drug equals rhythm risk.",
+  "src": "Ch 58 S13",
+  "o": [
+   [
+    "Magnesium 1.2 mg/dL (1.6 to 2.6 mg/dL)",
+    1,
+    "Low magnesium, together with methadone, raises the risk of QT prolongation and torsades de pointes."
+   ],
+   [
+    "Sodium 137 mEq/L (135 to 145 mEq/L)",
+    0,
+    "This sodium level is normal."
+   ],
+   [
+    "Glucose 104 mg/dL (70 to 110 mg/dL)",
+    0,
+    "This glucose level is within range."
+   ],
+   [
+    "Hemoglobin 13.1 g/dL (12 to 16 g/dL)",
+    0,
+    "This hemoglobin level is normal and unrelated to the cardiac risk."
+   ]
+  ]
+ },
+ {
+  "id": "m58b-20",
+  "mk": "58",
+  "tp": "b25",
+  "fmt": "sata",
+  "fx": "Methadone cardiac risk factors: high dose, low electrolytes, heart disease",
+  "stem": "A nurse is reviewing charts of clients who take methadone. Which client factors increase the risk of a dangerous methadone-related heart rhythm? Select all that apply.",
+  "st": "List what lengthens the QT interval or makes the heart more irritable.",
+  "src": "Ch 58 S13",
+  "o": [
+   [
+    "Daily methadone dose of 150 mg",
+    1,
+    "QT prolongation from methadone is dose related; higher doses carry more risk."
+   ],
+   [
+    "Potassium 3.0 mEq/L (3.5 to 5.0 mEq/L)",
+    1,
+    "Hypokalemia lengthens the QT interval."
+   ],
+   [
+    "Known structural heart disease",
+    1,
+    "Underlying heart disease increases dysrhythmia risk."
+   ],
+   [
+    "Taking an antibiotic known to prolong the QT",
+    1,
+    "Additive QT-prolonging drugs increase torsades risk."
+   ],
+   [
+    "Taking methadone at the same time each morning",
+    0,
+    "Consistent timing does not raise cardiac risk."
+   ],
+   [
+    "Potassium 4.2 mEq/L (3.5 to 5.0 mEq/L)",
+    0,
+    "This potassium level is normal."
+   ]
+  ]
+ }
+]
