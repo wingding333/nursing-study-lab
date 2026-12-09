@@ -4,30 +4,30 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "male smoker with family history carries highest cluster headache risk",
-  "stem": "A nurse in a neurology clinic is reviewing the histories of four clients who report new headaches. Which client has the strongest risk profile for cluster headache?",
-  "st": "Cluster headache has a distinct demographic: think male, young to middle adult, smoker.",
-  "src": "Std",
+  "fx": "medication-overuse headache threshold: acute drugs 10-15+ days a month for 3 months",
+  "stem": "A nurse in a headache clinic reviews the analgesic use of four clients who have tension-type headaches. Which client is at greatest risk for medication-overuse headache?",
+  "st": "Apply the slide threshold: frequency (days per month) AND duration (months) must both be met.",
+  "src": "Ch 52 S2",
   "o": [
    [
-    "Terrence, 71, who stopped smoking 30 years ago and has neck arthritis",
+    "Lena, 41, who takes ibuprofen 4 days a month and has for 2 years",
     0,
-    "Age is above the usual 20 to 50 range, smoking is remote, and neck arthritis points toward tension or neck-related pain."
+    "Four days a month is well below the 10 to 15 days a month that defines overuse, even over years."
    ],
    [
-    "Mateo, 32, who smokes daily and has a father with the same headaches",
+    "Kofi, 28, who took acetaminophen daily for 6 days after a dental extraction",
+    0,
+    "A short course for a time-limited cause does not meet the 3-month pattern of medication-overuse headache."
+   ],
+   [
+    "Marisol, 52, who takes an acetaminophen-aspirin-caffeine product 15 days a month for 4 months",
     1,
-    "Male sex, age 20 to 50, current smoking, and family history are all cluster headache risk factors."
+    "Acute headache drugs taken 10 to 15 or more days a month for 3 months meets the definition of medication-overuse headache."
    ],
    [
-    "Priya, 29, whose headaches begin 2 days before each menstrual period",
+    "Devon, 35, who takes naproxen 8 days a month and started 2 months ago",
     0,
-    "Onset tied to menses suggests menstrual migraine, which follows a premenstrual fall in estrogen."
-   ],
-   [
-    "Lorraine, 45, who sits at a computer 10 hours a day and skips lunch",
-    0,
-    "Posture, eyestrain, and skipped meals are triggers for tension-type headache, not the cluster profile."
+    "Both the frequency (8 days) and the duration (2 months) fall short of the 10 to 15 days for 3 months threshold."
    ]
   ]
  },
@@ -83,30 +83,30 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "alcohol during a cluster period can provoke attacks",
-  "stem": "A nurse is providing teaching to Gregory, 38, who is 1 week into a cluster headache period. Which statement by Gregory indicates a need for further teaching?",
-  "st": "Further teaching means find the statement that raises risk.",
-  "src": "Std",
+  "fx": "cluster headache pattern: same time daily for weeks, stress-triggered",
+  "stem": "A nurse is taking a history from Rafael, 38, who reports stabbing pain behind his left eye. Which additional finding best supports cluster headache rather than tension-type headache?",
+  "st": "Cluster = unilateral orbitotemporal pain in a daily same-time pattern for weeks; tension = mild, intermittent, indistinct.",
+  "src": "Ch 52 S2",
   "o": [
    [
-    "\"I will write down the time each attack starts in a diary.\"",
+    "Mild, band-like pain that comes and goes on both sides of his head",
     0,
-    "Cluster attacks often recur at the same time daily, so a timed diary is appropriate."
+    "Intermittent, mild, indistinct pain describes tension-type headache."
    ],
    [
-    "\"I will look for a program to help me stop using cigarettes.\"",
-    0,
-    "Smoking is a cluster headache risk factor, so cessation is appropriate."
-   ],
-   [
-    "\"A few beers in the evening will help me sleep through it.\"",
+    "Attacks at about 2 a.m. nearly every night for 3 weeks during a stressful audit",
     1,
-    "Alcohol during a cluster period commonly provokes an attack, so Gregory should avoid it until the period ends."
+    "Cluster headaches recur daily at the same time for several weeks and can be triggered by stress."
    ],
    [
-    "\"I will practice stress reduction while this cycle lasts.\"",
+    "Pain that began 2 days before his partner's menstrual period",
     0,
-    "Stress can trigger cluster headaches, so stress reduction is appropriate."
+    "Menstruation is a migraine trigger for the person who menstruates; it is unrelated to his headaches."
+   ],
+   [
+    "Daily dull headache after taking analgesics 20 days a month since spring",
+    0,
+    "Frequent acute analgesic use over months points to medication-overuse headache."
    ]
   ]
  },
@@ -268,45 +268,40 @@
   "mk": "52",
   "tp": "b2",
   "fmt": "sata",
-  "fx": "home oxygen for cluster: start at onset, sit upright, no flames",
-  "stem": "A nurse is providing teaching to Omar, 44, who will use home oxygen for cluster headache attacks. Which of the following instructions should the nurse include? Select all that apply.",
-  "st": "Combine abortive-therapy timing with oxygen fire safety.",
-  "src": "Std",
+  "fx": "nurse explanation of oxygen for cluster: 100% high-flow, cerebral vasoconstriction",
+  "stem": "A nurse is precepting a student who is explaining oxygen therapy to Omar, 44, during an active cluster headache. Which statements by the student are accurate? Select all that apply.",
+  "st": "Every correct statement must be consistent with oxygen working by constricting cerebral vessels at a high concentration.",
+  "src": "Ch 52 S3, S5",
   "o": [
    [
-    "Start the oxygen as soon as an attack begins",
+    "\"The very high oxygen concentration narrows the blood vessels in your head.\"",
     1,
-    "Oxygen is abortive therapy and works best when started at the onset."
+    "S3: 100% FiO2 causes cerebral vasoconstriction, which relieves cluster pain."
    ],
    [
-    "Sit upright and lean slightly forward while breathing it",
+    "\"You will breathe 100% oxygen through a non-rebreather mask at 12 to 15 liters.\"",
     1,
-    "This is the usual position for oxygen therapy during a cluster attack."
+    "S5 gives 100% oxygen at 12 to 15 L/min by non-rebreather mask as first-line therapy."
    ],
    [
-    "Use it for about 15 minutes, then reassess the pain",
+    "\"If oxygen is not enough, a sumatriptan injection under the skin is the next step.\"",
     1,
-    "A trial of about 15 minutes is the usual duration to abort an attack."
+    "S3 and S5 pair oxygen with subcutaneous sumatriptan when oxygen alone does not relieve the attack."
    ],
    [
-    "Keep smoking materials and open flames away from it",
-    1,
-    "Oxygen supports combustion; this is especially important because many clients with cluster headache smoke."
-   ],
-   [
-    "Wear it all night, every night, to prevent attacks",
+    "\"Oxygen helps because your oxygen level dropped and caused this headache.\"",
     0,
-    "Oxygen is used to treat an active attack, not as continuous preventive therapy."
+    "Cluster headache is not caused by hypoxemia; the benefit comes from vasoconstriction."
    ],
    [
-    "Switch to a nasal cannula if the mask feels warm",
+    "\"Oxygen opens up the vessels behind your eye so more blood can reach it.\"",
     0,
-    "A cannula cannot deliver the high concentration required, so the treatment would fail."
+    "This reverses the mechanism; oxygen constricts, not dilates, cerebral vessels."
    ],
    [
-    "Apply petroleum jelly under the mask to protect skin",
+    "\"Two liters by nasal cannula works the same way and is more comfortable.\"",
     0,
-    "Petroleum products are flammable and should not be used around oxygen."
+    "Low-flow oxygen cannot deliver the high concentration needed to cause vasoconstriction."
    ]
   ]
  },
@@ -347,30 +342,30 @@
   "mk": "52",
   "tp": "b2",
   "fmt": "mc",
-  "fx": "oxygen is preferred for cluster relief when coronary disease exists",
+  "fx": "with coronary disease, oxygen is the cluster option because triptans and ergots are contraindicated",
   "stem": "A nurse is reviewing options for Walter, 49, who has an acute cluster headache and had a myocardial infarction last year. Which treatment should the nurse anticipate for this attack?",
-  "st": "Choose the abortive therapy that does not threaten the heart.",
-  "src": "Std",
+  "st": "Eliminate every option the slides contraindicate in coronary artery disease.",
+  "src": "Ch 52 S3, S9, S10, S12",
   "o": [
    [
     "Subcutaneous sumatriptan",
     0,
-    "Sumatriptan constricts coronary vessels and is contraindicated after Walter's myocardial infarction."
+    "S10: coronary artery disease contraindicates sumatriptan because it constricts vessels and can cause chest pain or MI."
    ],
    [
     "Ergotamine tartrate",
     0,
-    "Ergot alkaloids cause vasospasm and are contraindicated with coronary artery disease."
+    "S9: CAD is a contraindication to ergot alkaloids, which cause vasospasm and chest pain."
    ],
    [
     "High-flow 100% oxygen",
     1,
-    "Oxygen aborts cluster attacks without the coronary risk that Walter's history creates for vasoconstrictor drugs."
+    "S3: oxygen relieves cluster pain through cerebral vasoconstriction and is not a drug contraindicated in CAD."
    ],
    [
     "Oral estradiol",
     0,
-    "Estradiol is used for menstrual migraine and raises thromboembolic risk."
+    "S12: estradiol prevents menstrual migraine and does not abort a cluster attack."
    ]
   ]
  },
@@ -426,30 +421,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "no sumatriptan within 24 hours of an ergot drug",
-  "stem": "A nurse in an urgent care center is caring for Imani, 31, who reports that she took ergotamine for a migraine 6 hours ago without relief. Which prescription should the nurse question?",
-  "st": "Two vasoconstrictors close together add up.",
-  "src": "Std",
+  "fx": "severe hepatic impairment contraindicates sumatriptan",
+  "stem": "A nurse is reviewing prescriptions for four clients with migraine. Which prescription for sumatriptan should the nurse question?",
+  "st": "S10 names two sumatriptan contraindications: coronary artery disease and severe hepatic impairment.",
+  "src": "Ch 52 S10",
   "o": [
    [
-    "Metoclopramide for nausea",
+    "Jonah, 29, with seasonal allergies who takes loratadine",
     0,
-    "An antiemetic is an appropriate adjunct and does not add vasoconstriction."
+    "Seasonal allergies and loratadine are not contraindications to sumatriptan."
    ],
    [
-    "A dark, quiet treatment room",
-    0,
-    "This supports a client with migraine and photophobia."
-   ],
-   [
-    "Sumatriptan by injection now",
+    "Bettina, 57, with cirrhosis, bilirubin 4.2 mg/dL (0.1 to 1.2) and ascites",
     1,
-    "A triptan must not be given within 24 hours of an ergot drug because additive vasospasm can occur."
+    "Severe hepatic impairment is a listed contraindication to sumatriptan."
    ],
    [
-    "Intravenous fluids for hydration",
+    "Hollis, 34, with well-controlled asthma using an albuterol inhaler",
     0,
-    "Hydration is not harmful after ergotamine."
+    "Asthma is a caution for naproxen and propranolol, not sumatriptan."
+   ],
+   [
+    "Celeste, 40, with migraine that includes photophobia and nausea",
+    0,
+    "Sumatriptan also relieves the nausea and photophobia of migraine, so this is an expected use."
    ]
   ]
  },
@@ -458,30 +453,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "triptans are contraindicated within 14 days of an MAOI",
-  "stem": "A nurse is reconciling medications for Victor, 40, who has a new prescription for sumatriptan. Which medication in his history requires the nurse to contact the prescriber before the first dose?",
-  "st": "Look for the drug that blocks triptan breakdown.",
-  "src": "Std",
+  "fx": "sumatriptan with venlafaxine risks serotonin syndrome",
+  "stem": "A nurse is reviewing the medication list of Delphine, 45, who has a new prescription for sumatriptan. Which home medication should prompt the nurse to contact the provider?",
+  "st": "S11: do not combine sumatriptan with other drugs that raise serotonin.",
+  "src": "Ch 52 S11; Ch 55 S13",
   "o": [
    [
-    "Phenelzine, stopped 5 days ago",
+    "Venlafaxine 75 mg daily for depression",
     1,
-    "Sumatriptan is contraindicated within 14 days of an MAOI; Victor is only 5 days past his last dose."
+    "Venlafaxine raises serotonin and norepinephrine; combined with sumatriptan it can cause serotonin syndrome."
    ],
    [
-    "Acetaminophen, taken yesterday",
+    "Calcium carbonate 500 mg as needed for heartburn",
     0,
-    "Acetaminophen has no interaction that prevents sumatriptan use."
+    "An antacid does not raise serotonin and is not a listed sumatriptan interaction."
    ],
    [
-    "Loratadine, taken daily",
+    "Magnesium oxide 400 mg daily for migraine prevention",
     0,
-    "Loratadine does not affect serotonin or blood vessels in a way that matters here."
+    "Magnesium is a slide-listed preventive vitamin and does not add serotonin."
    ],
    [
-    "Omeprazole, taken daily",
+    "Loratadine 10 mg daily for seasonal allergies",
     0,
-    "Omeprazole does not contraindicate sumatriptan."
+    "Loratadine is not serotonergic and is not a listed sumatriptan concern."
    ]
   ]
  },
@@ -576,30 +571,30 @@
   "mk": "52",
   "tp": "b4",
   "fmt": "mc",
-  "fx": "anticoagulant use raises naproxen bleeding risk",
-  "stem": "A nurse is caring for Eleanor, 74, who takes warfarin for atrial fibrillation and tells the nurse she plans to take naproxen for headaches. Which response should the nurse make?",
-  "st": "Combine age, anticoagulant, and NSAID: the risk is bleeding.",
-  "src": "Std",
+  "fx": "asthma history: use naproxen cautiously; bronchospasm is its most severe effect",
+  "stem": "A nurse administers the first dose of naproxen to Imani, 27, who has asthma, for a tension-type headache. Which finding requires immediate follow-up?",
+  "st": "Asthma is a naproxen caution because bronchospasm is one of its most severe adverse effects.",
+  "src": "Ch 52 S6",
   "o": [
    [
-    "\"Take it on an empty stomach so a smaller dose will work.\"",
+    "Mild dyspepsia 30 minutes after the dose",
     0,
-    "An empty stomach increases GI irritation and does nothing to lower bleeding risk."
+    "Dyspepsia and GI upset are common naproxen effects; report if persistent, but not the priority."
    ],
    [
-    "\"Check with your provider first because it raises bleeding risk.\"",
+    "Wheezing with a respiratory rate of 30/min",
     1,
-    "Naproxen with warfarin, at age 74, greatly increases the risk of serious bleeding."
+    "Bronchospasm is among the most severe naproxen effects, and asthma is a listed caution."
    ],
    [
-    "\"It is fine as long as you space it 2 hours from warfarin.\"",
+    "Headache pain decreased from 7 to 3 out of 10",
     0,
-    "Spacing the doses does not remove the additive bleeding effect."
+    "Reduced pain is the intended effect of naproxen."
    ],
    [
-    "\"It is safe because it is sold without a prescription.\"",
+    "Nausea without vomiting after the dose",
     0,
-    "Over-the-counter status does not mean it is safe with anticoagulants."
+    "Nausea is a common GI effect of naproxen and is not life-threatening."
    ]
   ]
  },

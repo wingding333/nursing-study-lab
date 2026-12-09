@@ -507,30 +507,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "abrupt baclofen withdrawal causes fever, confusion, seizures",
-  "stem": "A nurse is assessing Teresa, 52, who has multiple sclerosis and ran out of oral baclofen 2 days ago. She is confused, has severe muscle stiffness, and has a temperature of 39.4 C (102.9 F). Which condition should the nurse suspect?",
-  "st": "Link the timing of the missed drug to the new findings.",
-  "src": "Std",
+  "fx": "new confusion on baclofen is a listed adverse effect: protect safety and report",
+  "stem": "A nurse is caring for Harold, 74, who has multiple sclerosis and started baclofen 4 days ago. His daughter reports he is newly confused about the day and his medications. Which action should the nurse take first?",
+  "st": "Baclofen adverse effects include confusion, dizziness, and weakness; safety first, then report.",
+  "src": "Ch 53 S26, S27",
   "o": [
    [
-    "Baclofen overdose",
+    "Tell the daughter confusion is part of MS progression",
     0,
-    "Overdose causes CNS and respiratory depression with low muscle tone, and she has had no drug for 2 days."
+    "Attributing new confusion to the disease misses a listed baclofen adverse effect."
    ],
    [
-    "Baclofen withdrawal",
+    "Implement fall precautions and notify the provider of the confusion",
     1,
-    "Abrupt stopping can cause high fever, altered mental status, rebound spasticity, and seizures."
+    "Confusion is a baclofen adverse effect that, with dizziness and weakness, raises fall risk and impairs self-care."
    ],
    [
-    "Neuroleptic malignant syndrome",
+    "Give the next dose early so spasticity stays controlled",
     0,
-    "This is linked to antipsychotic drugs, which she is not reported to take."
+    "More drug would deepen CNS depression and worsen confusion."
    ],
    [
-    "Expected progression of multiple sclerosis",
+    "Encourage fluids because urinary frequency causes confusion",
     0,
-    "The sudden high fever and confusion after stopping the drug point to withdrawal."
+    "Urinary frequency is a baclofen effect, but it does not explain new confusion."
    ]
   ]
  },
@@ -539,30 +539,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "alcohol with baclofen adds CNS depression",
-  "stem": "A nurse is providing teaching to Andre, 35, who has a spinal cord injury and a new prescription for baclofen. Which statement by Andre indicates a need for further teaching?",
-  "st": "Look for a statement that adds a second CNS depressant.",
-  "src": "Std",
+  "fx": "baclofen drowsiness is often transient: avoid driving until it eases",
+  "stem": "Keisha, 36, who has MS and started baclofen 3 days ago, says, \"I feel so sleepy that I am thinking of skipping it.\" Which response by the nurse is appropriate?",
+  "st": "The slide calls baclofen drowsiness transient; pair that with a safety instruction.",
+  "src": "Ch 53 S26, S27",
   "o": [
    [
-    "\"I will change positions slowly in case I feel lightheaded.\"",
+    "\"Sleepiness means the dose is too high, so take half until it passes.\"",
     0,
-    "This protects against falls from dizziness and hypotension."
+    "Self-adjusting the dose is unsafe; drowsiness is an expected, usually transient effect."
    ],
    [
-    "\"I will not drive until I know how this drug affects me.\"",
-    0,
-    "Drowsiness can impair driving."
-   ],
-   [
-    "\"I will talk with my provider before I ever stop taking it.\"",
-    0,
-    "Baclofen must be tapered."
-   ],
-   [
-    "\"A glass of wine at bedtime will help my muscles relax more.\"",
+    "\"The drowsiness often lessens as you adjust; avoid driving until it does.\"",
     1,
-    "Alcohol adds to CNS depression and can cause excessive sedation."
+    "Baclofen drowsiness is described as transient; avoiding hazardous activity protects her until it eases."
+   ],
+   [
+    "\"Drowsiness is rare with baclofen, so you should be tested for a sleep problem.\"",
+    0,
+    "Drowsiness is the first adverse effect listed for baclofen."
+   ],
+   [
+    "\"Drink a cup of coffee with each dose to cancel the sleepiness.\"",
+    0,
+    "Caffeine does not reverse baclofen CNS depression and adds its own adverse effects."
    ]
   ]
  },
@@ -603,30 +603,30 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "separate gabapentin from antacids by 2 hours",
-  "stem": "A nurse is teaching Stanley, 66, who takes gabapentin and uses an aluminum-magnesium antacid for heartburn. Which instruction should the nurse include?",
-  "st": "Some antacids lower absorption.",
-  "src": "Std",
+  "fx": "gabapentin ataxia and dizziness: teach fall prevention and report unsteady gait",
+  "stem": "A nurse is giving discharge guidance to Florence, 78, who is starting gabapentin for neuropathic pain. Which instruction is the priority?",
+  "st": "Gabapentin adverse effects include dizziness, somnolence, and ataxia; in an older adult, prioritize falls.",
+  "src": "Ch 53 S17, S18",
   "o": [
    [
-    "\"Take both at the same time to protect your stomach.\"",
+    "\"Rinse your mouth often with water if it feels dry.\"",
     0,
-    "Taking them together lowers gabapentin absorption."
+    "Dry mouth is a listed minor effect; comfort teaching is not the priority."
    ],
    [
-    "\"Take gabapentin at least 2 hours after the antacid.\"",
+    "\"Rise slowly, use your walker, report unsteadiness.\"",
     1,
-    "Aluminum-magnesium antacids reduce gabapentin absorption, so doses should be separated."
+    "Dizziness, somnolence, and ataxia make falls the greatest risk for an older adult on gabapentin."
    ],
    [
-    "\"Stop gabapentin on days you need the antacid.\"",
+    "\"Expect itching for the first few days.\"",
     0,
-    "Skipping doses risks seizures or return of symptoms."
+    "Pruritus is a reported effect but is not the main safety risk."
    ],
    [
-    "\"Double the gabapentin dose when you use the antacid.\"",
+    "\"Take each dose on an empty stomach.\"",
     0,
-    "Self-adjusting the dose can cause toxicity."
+    "Gabapentin should be taken with food to lessen GI upset."
    ]
   ]
  },
@@ -634,31 +634,41 @@
   "id": "m53-17",
   "mk": "53",
   "tp": "b41",
-  "fmt": "mc",
-  "fx": "gabapentin dose must be reduced with kidney impairment",
-  "stem": "A nurse is reviewing a prescription for a standard adult dose of gabapentin for Beatrice, 81. Which finding should the nurse report to the prescriber before giving the drug?",
-  "st": "Gabapentin leaves the body unchanged through one organ.",
-  "src": "Std",
-  "o": [
+  "fmt": "mx",
+  "fx": "gabapentin guidance: expected minor effects versus findings to report",
+  "stem": "A nurse is teaching Rashid, 50, about gabapentin. For each finding, indicate whether it is an expected minor effect he can manage or a finding to report promptly.",
+  "st": "Minor GI and mouth effects are managed; mood changes and loss of balance are reported.",
+  "src": "Ch 53 S18",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected, manage at home",
+   "Report promptly"
+  ],
+  "rows": [
    [
-    "Creatinine clearance 28 mL/min (90 to 120 mL/min)",
+    "Dry mouth",
+    0,
+    "Dry mouth is a listed minor effect managed with fluids and oral care."
+   ],
+   [
+    "Mild indigestion after doses",
+    0,
+    "Dyspepsia is a listed effect; taking gabapentin with food lessens it."
+   ],
+   [
+    "Thoughts that life is not worth living",
     1,
-    "Gabapentin is eliminated by the kidneys, so her reduced clearance requires a lower dose."
+    "Gabapentin can cause suicidal ideation, which must be reported right away."
    ],
    [
-    "ALT 30 units/L (4 to 36 units/L)",
-    0,
-    "This liver value is normal, and gabapentin is not significantly metabolized by the liver."
+    "Staggering gait with a near-fall",
+    1,
+    "Ataxia creates fall risk and needs evaluation."
    ],
    [
-    "Platelets 210,000/mm3 (150,000 to 400,000/mm3)",
+    "Mild itching without rash",
     0,
-    "This is normal."
-   ],
-   [
-    "Sodium 139 mEq/L (136 to 145 mEq/L)",
-    0,
-    "This is normal."
+    "Pruritus is a reported minor effect; report only if a rash or swelling develops."
    ]
   ]
  },

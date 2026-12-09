@@ -4,30 +4,30 @@
   "mk": "53",
   "tp": "b38",
   "fmt": "mc",
-  "fx": "IV phenytoin: mix only with normal saline and give slowly",
-  "stem": "A nurse is preparing to give IV phenytoin to Eamon, 46, who had a tonic-clonic seizure after a head injury. Which action should the nurse take?",
-  "st": "IV phenytoin is irritating and precipitates easily; think compatibility and rate.",
-  "src": "Std",
+  "fx": "phenytoin levels checked because low risks seizures and high causes nystagmus, lethargy, coma",
+  "stem": "Teodora, 23, who takes phenytoin, asks why she needs blood draws when she feels fine. Which explanation by the nurse is accurate?",
+  "st": "S20: low levels = seizure risk; high levels = nystagmus, lethargy, coma, death.",
+  "src": "Ch 53 S20, S23",
   "o": [
    [
-    "Flush the line with normal saline before and after the dose",
+    "\"The test checks whether the drug is slowly damaging your kidneys over time.\"",
+    0,
+    "Nephritis is an uncommon reaction, but kidney screening is not the purpose of a drug level."
+   ],
+   [
+    "\"Low levels risk seizures; high levels cause serious toxicity.\"",
     1,
-    "Phenytoin precipitates in dextrose; saline flushes prevent crystals and phlebitis."
+    "Phenytoin levels guide dosing: low levels risk seizures; high levels cause nystagmus, lethargy, coma, and death."
    ],
    [
-    "Dilute the dose in dextrose 5% in water",
+    "\"The level is only needed during your first month on the drug.\"",
     0,
-    "Phenytoin precipitates in dextrose solutions."
+    "S23 calls for periodic measurement throughout therapy."
    ],
    [
-    "Push the dose rapidly to stop seizures sooner",
+    "\"It shows whether your gums are overgrowing.\"",
     0,
-    "Rapid IV phenytoin can cause hypotension and dysrhythmias; it is given slowly with monitoring."
-   ],
-   [
-    "Give it through the same line as a running insulin drip",
-    0,
-    "Phenytoin is not mixed with other drugs in the line."
+    "Gingival hyperplasia is checked with dental visits, not blood levels."
    ]
   ]
  },
@@ -646,84 +646,84 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "bow",
-  "fx": "gabapentin plus opioid: respiratory depression",
-  "stem": "A nurse is caring for Cyprian, 70, who takes gabapentin and oxycodone after spinal surgery. He is difficult to arouse, his respiratory rate is 8/min, and his SpO2 is 86% (95 to 100%). Complete the diagram by selecting the condition the client is most likely experiencing, 2 actions the nurse should take, and 2 parameters the nurse should monitor.",
-  "st": "Two CNS depressants together can stop breathing.",
-  "src": "Std",
+  "fx": "ran out of gabapentin abruptly: breakthrough seizure risk, resume and monitor",
+  "stem": "Lionel, 41, takes gabapentin as an adjunct for partial seizures. He calls the clinic: he ran out 2 days ago, feels anxious, and had a brief episode of lip smacking his wife noticed. Complete the diagram: the condition, two actions, and two parameters to monitor.",
+  "st": "Abruptly stopping an antiseizure drug is a slide-listed cause of status epilepticus.",
+  "src": "Ch 53 S5, S10, S18",
   "c": [
    [
-    "Respiratory depression from combined gabapentin and opioid",
+    "Seizure risk from abrupt gabapentin discontinuation",
     1,
-    "Gabapentin added to an opioid increases the risk of serious respiratory depression, especially in older adults."
+    "He stopped gabapentin suddenly and now has automatisms (lip smacking), signaling breakthrough partial seizures."
    ],
    [
-    "Status epilepticus",
+    "Expected gabapentin somnolence",
     0,
-    "There is no seizure activity described."
+    "Somnolence is an effect of taking the drug, not stopping it."
    ],
    [
     "Serotonin syndrome",
     0,
-    "Serotonin syndrome causes agitation and hyperthermia, not slowed breathing."
+    "He takes no serotonergic drugs and has no fever or agitation pattern."
    ],
    [
-    "Expected postoperative fatigue",
+    "Generalized anxiety disorder",
     0,
-    "RR 8 and SpO2 86% are not expected findings."
+    "Anxiety alone does not explain new automatisms."
    ]
   ],
   "a": [
    [
-    "Stimulate the client and support his airway",
+    "Arrange a same-day refill and resume the prescribed dose per the provider",
     1,
-    "Arousal and airway support come first with a low respiratory rate."
+    "S18: do not stop abruptly; restoring the drug reduces seizure risk."
    ],
    [
-    "Give naloxone as prescribed and notify the provider",
+    "Teach the wife seizure precautions and when to call 911",
     1,
-    "Naloxone reverses the opioid part of the depression; the provider must reassess the regimen."
+    "Prolonged seizures over 5 minutes are status epilepticus, a life-threatening emergency."
    ],
    [
-    "Give the next gabapentin dose to prevent nerve pain",
+    "Tell him to take a double dose tonight",
     0,
-    "More CNS depressant would worsen breathing."
+    "Doubling is not a slide instruction and adds dizziness and ataxia."
    ],
    [
-    "Place him flat in bed to rest",
+    "Advise him to wait until his next routine visit",
     0,
-    "Lying flat can worsen ventilation; the head of the bed should be raised."
+    "Abrupt AED stopping can trigger status epilepticus; delay is unsafe."
    ],
    [
-    "Recheck him in 1 hour",
+    "Substitute an OTC sleep aid for the anxiety",
     0,
-    "Delaying care is unsafe with RR 8."
+    "An added CNS depressant does not protect against seizures."
    ]
   ],
   "m": [
    [
-    "Respiratory rate and depth",
+    "Frequency and length of seizure episodes",
     1,
-    "Tracks response to treatment and recurrence."
+    "Increasing episodes or one lasting over 5 minutes requires emergency care."
    ],
    [
-    "Level of consciousness",
+    "Level of consciousness during episodes",
     1,
-    "Shows CNS depression improving or worsening."
+    "Decreased consciousness marks complex partial or generalized seizure activity."
    ],
    [
-    "Serum gabapentin level",
+    "Serum potassium",
     0,
-    "Gabapentin levels are not routinely used to guide care."
+    "Potassium is not related to gabapentin withdrawal."
    ],
    [
-    "Bowel sounds",
+    "Blood glucose before meals",
     0,
-    "Not a priority for respiratory depression."
+    "Glucose monitoring relates to baclofen, not gabapentin."
    ],
    [
-    "Urine specific gravity",
+    "Gingival overgrowth",
     0,
-    "Not related to this emergency."
+    "Gingival hyperplasia is a phenytoin effect."
    ]
   ]
  },
