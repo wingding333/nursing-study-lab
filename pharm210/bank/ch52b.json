@@ -1,0 +1,777 @@
+[
+ {
+  "id": "m52b-01",
+  "mk": "52",
+  "tp": "b1",
+  "fmt": "mc",
+  "fx": "stress is a trigger shared by cluster and tension-type headache",
+  "stem": "A nurse is reviewing headache triggers with Rafael, 36, who has cluster headaches, and his sister Inez, 33, who has tension-type headaches. Which trigger do the slides list for both of their headache types?",
+  "st": "Look for the one trigger the slides attach to more than one headache type.",
+  "src": "Ch 52 S2",
+  "o": [
+   [
+    "Menstruation",
+    0,
+    "The slides list menstruation as a migraine trigger, not a cluster or tension-type trigger."
+   ],
+   [
+    "Stress",
+    1,
+    "The slides state that both cluster headaches and tension-type headaches can be triggered by stress."
+   ],
+   [
+    "Aura before the pain",
+    0,
+    "An aura is a feature of migraine, not a trigger of either of their headaches."
+   ],
+   [
+    "Taking acute pain relievers on 10 or more days a month",
+    0,
+    "This pattern causes medication-overuse headache; it is not listed as a trigger of cluster headache."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-02",
+  "mk": "52",
+  "tp": "b1",
+  "fmt": "mc",
+  "fx": "tension-type headache is the most common headache in the general population",
+  "stem": "A nurse is giving a community talk on headaches. A participant asks which headache type is most common in the general population. Which response by the nurse is accurate?",
+  "st": "Pick the headache type the slides call most common, not the most severe.",
+  "src": "Ch 52 S2",
+  "o": [
+   [
+    "Migraine, because it is both episodic and chronic",
+    0,
+    "Migraine is described as a severe, disabling disorder; the slides do not call it the most common type."
+   ],
+   [
+    "Cluster headache, because attacks recur daily for weeks",
+    0,
+    "Cluster headache is severe and recurrent, but it is far less common than tension-type headache."
+   ],
+   [
+    "Tension-type headache, which is usually mild and intermittent",
+    1,
+    "The slides state tension-type headaches are the most common in the general population and are intermittent and mild."
+   ],
+   [
+    "Medication-overuse headache, because analgesics are widely used",
+    0,
+    "Medication-overuse headache is a secondary headache in people already taking frequent acute medication; it is not the most common type."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-03",
+  "mk": "52",
+  "tp": "b1",
+  "fmt": "mc",
+  "fx": "smoking is the modifiable cluster headache risk factor to target",
+  "stem": "A nurse is caring for Desmond, 41, who has cluster headaches. He smokes 1 pack of cigarettes a day, his father had cluster headaches, and he works rotating shifts. He asks what he can change to lower his risk. Which risk factor should the nurse address?",
+  "st": "Separate risk factors the client can change from those he cannot.",
+  "src": "Std",
+  "o": [
+   [
+    "His family history of cluster headache",
+    0,
+    "Family history is a cluster risk factor, but it cannot be modified."
+   ],
+   [
+    "His male sex and his age of 41",
+    0,
+    "Male sex and age 20 to 50 are cluster risk factors that cannot be changed."
+   ],
+   [
+    "His daily cigarette smoking",
+    1,
+    "Smoking is a cluster headache risk factor that he can change; cessation support is the actionable teaching."
+   ],
+   [
+    "His habit of skipping breakfast on night shifts",
+    0,
+    "Skipped meals are a trigger for tension-type headache, not a recognized cluster risk factor."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-04",
+  "mk": "52",
+  "tp": "b1",
+  "fmt": "sata",
+  "fx": "eyestrain, anxiety, fatigue and neck strain are tension headache risk factors",
+  "stem": "A nurse is assessing Chiamaka, 27, a medical coder who reports a dull pressure around both temples most afternoons. Which findings in her history are risk factors for tension-type headache? Select all that apply.",
+  "st": "Tension-type risk factors are muscle, posture, strain and emotional load, not vascular or hormonal factors.",
+  "src": "Std",
+  "o": [
+   [
+    "Reads small print on two monitors for 9 hours without breaks",
+    1,
+    "Prolonged eyestrain is a tension-type headache risk factor."
+   ],
+   [
+    "Reports constant worry about losing her job",
+    1,
+    "Anxiety is a tension-type headache risk factor."
+   ],
+   [
+    "Feels exhausted most days from caring for a newborn",
+    1,
+    "Fatigue is a tension-type headache risk factor."
+   ],
+   [
+    "Holds her phone between her ear and shoulder during calls",
+    1,
+    "Neck and shoulder muscle strain from poor posture is a tension-type risk factor."
+   ],
+   [
+    "Headaches begin 2 days before her menstrual period",
+    0,
+    "Headaches tied to the premenstrual estrogen drop point to menstrual migraine."
+   ],
+   [
+    "Her brother has cluster headaches",
+    0,
+    "Family history is a cluster headache risk factor, not a tension-type risk factor."
+   ],
+   [
+    "Sees flashing zigzag lines before the pain starts",
+    0,
+    "An aura is a feature of migraine, not a tension-type risk factor."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-05",
+  "mk": "52",
+  "tp": "b1",
+  "fmt": "mx",
+  "fx": "sorting headache triggers: menstruation migraine, alcohol in cluster period cluster",
+  "stem": "A nurse is reviewing a headache diary for three clients. For each trigger, specify the headache type the trigger is most associated with.",
+  "st": "Match each trigger to the one headache type it most clearly provokes.",
+  "src": "Ch 52 S2; Std",
+  "rowHead": "Trigger",
+  "cols": [
+   "Migraine",
+   "Cluster headache",
+   "Tension-type headache"
+  ],
+  "rows": [
+   [
+    "Onset of menstrual bleeding",
+    0,
+    "The slides list menstruation as a migraine trigger."
+   ],
+   [
+    "A glass of wine during a weeks-long attack period",
+    1,
+    "Alcohol during an active cluster period commonly provokes an attack."
+   ],
+   [
+    "Hunching over a laptop for hours",
+    2,
+    "Poor posture and neck strain are tension-type triggers."
+   ],
+   [
+    "Skipping lunch during a busy shift",
+    2,
+    "Skipped meals are a tension-type trigger."
+   ],
+   [
+    "Smoking a pack of cigarettes a day",
+    1,
+    "Smoking is a recognized cluster headache risk factor."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-06",
+  "mk": "52",
+  "tp": "b2",
+  "fmt": "mc",
+  "fx": "cluster oxygen is given for about 15 minutes per attack",
+  "stem": "A nurse in the emergency department starts 100% oxygen by non-rebreather mask for Kofi, 38, during a cluster headache attack. He asks how long he will need the mask. Which response by the nurse is accurate?",
+  "st": "Recall how long a single oxygen treatment for cluster headache usually runs.",
+  "src": "Std",
+  "o": [
+   [
+    "About 15 minutes, which is usually enough to stop the attack",
+    1,
+    "High-flow 100% oxygen is typically given for about 15 minutes and often aborts the attack in that time."
+   ],
+   [
+    "Until your oxygen saturation rises above 95%",
+    0,
+    "Cluster oxygen is not titrated to saturation; it is given at high concentration for its vascular effect."
+   ],
+   [
+    "Continuously for 24 hours to prevent the next attack",
+    0,
+    "Oxygen is an abortive treatment for an attack, not a continuous preventive therapy."
+   ],
+   [
+    "About 2 minutes, because longer use causes oxygen toxicity",
+    0,
+    "A short course of about 15 minutes is standard; 2 minutes is too brief to abort the attack."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-07",
+  "mk": "52",
+  "tp": "b2",
+  "fmt": "mc",
+  "fx": "low-flow nasal cannula is too dilute to vasoconstrict and abort cluster pain",
+  "stem": "A nurse is following up with Bartholomew, 46, who used his spare 2 L/min nasal cannula during a cluster headache at home and had no relief. Which explanation should the nurse give?",
+  "st": "The benefit depends on the oxygen concentration delivered to the brain's vessels.",
+  "src": "Ch 52 S3; Std",
+  "o": [
+   [
+    "Cluster headaches do not respond to oxygen once the pain has started",
+    0,
+    "Oxygen is an abortive treatment started at attack onset; it does work after pain begins."
+   ],
+   [
+    "A low flow does not deliver enough oxygen to constrict brain blood vessels",
+    1,
+    "Relief comes from cerebral vasoconstriction caused by a high oxygen concentration, which a 2 L/min cannula cannot provide."
+   ],
+   [
+    "Nasal cannula oxygen dries the sinuses and worsens the eye pain",
+    0,
+    "Drying of the nasal passages is not the reason the treatment failed."
+   ],
+   [
+    "Oxygen works only when it is taken together with sumatriptan",
+    0,
+    "Oxygen alone can abort an attack; sumatriptan is a separate option if oxygen is not enough."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-08",
+  "mk": "52",
+  "tp": "b2",
+  "fmt": "cloze",
+  "fx": "oxygen has no drug adverse effects, so it is a safe repeated cluster rescue",
+  "stem": "A nurse is explaining treatment choices to Leopold, 52, who has cluster headaches and well-controlled type 2 diabetes. Complete the following sentence.",
+  "st": "Oxygen's advantage is that it is not a drug with systemic side effects.",
+  "src": "Ch 52 S3; Std",
+  "s": "100% oxygen is a preferred first rescue because it works by {0}, and it can be repeated for several attacks a day because it {1}.",
+  "b": [
+   [
+    [
+     "causing cerebral vasoconstriction",
+     1,
+     "High-concentration oxygen narrows the dilated cerebral vessels, which relieves the attack."
+    ],
+    [
+     "blocking serotonin 5-HT1D receptors",
+     0,
+     "That is how sumatriptan works, not oxygen."
+    ],
+    [
+     "inhibiting prostaglandin synthesis",
+     0,
+     "That is how NSAIDs and aspirin relieve pain."
+    ]
+   ],
+   [
+    [
+     "has no systemic drug side effects",
+     1,
+     "Oxygen does not add drug adverse effects, so repeated use is safe in most clients."
+    ],
+    [
+     "lowers blood glucose",
+     0,
+     "Oxygen does not affect blood glucose."
+    ],
+    [
+     "builds tolerance after the first use",
+     0,
+     "Oxygen does not cause tolerance."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m52b-09",
+  "mk": "52",
+  "tp": "b2",
+  "fmt": "sata",
+  "fx": "nursing actions during ED oxygen therapy for an active cluster attack",
+  "stem": "A nurse is caring for Thaddeus, 30, who has an active cluster headache and has 100% oxygen prescribed. Which actions should the nurse take? Select all that apply.",
+  "st": "Choose actions that deliver a high oxygen concentration quickly and safely.",
+  "src": "Ch 52 S3, S5; Std",
+  "o": [
+   [
+    "Fill the reservoir bag before placing the non-rebreather mask",
+    1,
+    "A filled reservoir lets the mask deliver near 100% oxygen from the first breath."
+   ],
+   [
+    "Set the flow at 12 to 15 L/min",
+    1,
+    "High flow keeps the reservoir from collapsing and maintains a high concentration."
+   ],
+   [
+    "Let him sit up and move as he wishes rather than lie flat",
+    1,
+    "Clients with cluster attacks are restless and pace; sitting upright is comfortable and does not reduce oxygen benefit."
+   ],
+   [
+    "Reassess pain about 15 minutes after starting oxygen",
+    1,
+    "Relief is expected within about 15 minutes; reassessment shows whether a second-line drug is needed."
+   ],
+   [
+    "Start oxygen by nasal cannula at 4 L/min",
+    0,
+    "A nasal cannula cannot deliver the high concentration needed for vasoconstriction."
+   ],
+   [
+    "Wait to start oxygen until his SpO2 is measured below 92%",
+    0,
+    "Oxygen is used for its vascular effect, not for hypoxemia; waiting delays relief."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-10",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "Prinzmetal (vasospastic) angina contraindicates sumatriptan",
+  "stem": "A nurse is reviewing a new prescription for sumatriptan for Ottilie, 47, who has migraine. Which finding in her history should prompt the nurse to question the prescription?",
+  "st": "Sumatriptan constricts blood vessels; look for a condition made worse by vessel spasm.",
+  "src": "Ch 52 S10; Std",
+  "o": [
+   [
+    "Prinzmetal angina treated with a calcium channel blocker",
+    1,
+    "Vasospastic angina is a coronary condition; sumatriptan's vasoconstriction can trigger coronary spasm and MI."
+   ],
+   [
+    "Seasonal allergic rhinitis treated with a nasal spray",
+    0,
+    "Allergic rhinitis is not a contraindication to sumatriptan."
+   ],
+   [
+    "Hypothyroidism controlled on levothyroxine",
+    0,
+    "Controlled hypothyroidism is not a contraindication to sumatriptan."
+   ],
+   [
+    "Migraine with photophobia and phonophobia",
+    0,
+    "Photophobia and phonophobia are migraine symptoms that sumatriptan also relieves."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-11",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "hemiplegic migraine contraindicates sumatriptan",
+  "stem": "A nurse in a neurology clinic is caring for Soren, 24, whose migraines begin with weakness of his right arm and face that lasts for an hour. His provider documents hemiplegic migraine. He asks for a sumatriptan prescription. Which response by the nurse is appropriate?",
+  "st": "Some migraine subtypes carry a stroke-like risk that vasoconstrictors can worsen.",
+  "src": "Std",
+  "o": [
+   [
+    "It is avoided in your migraine type because it narrows brain vessels",
+    1,
+    "Hemiplegic migraine is a contraindication; triptan vasoconstriction raises the risk of cerebral ischemia."
+   ],
+   [
+    "Sumatriptan is safe if you take it before the weakness starts",
+    0,
+    "Timing does not remove the contraindication in hemiplegic migraine."
+   ],
+   [
+    "It is safe at your age as long as you have no heart disease at all",
+    0,
+    "Even without heart disease, hemiplegic migraine contraindicates triptans."
+   ],
+   [
+    "Sumatriptan should be taken daily to prevent the weakness",
+    0,
+    "Sumatriptan is an abortive drug, and it is contraindicated in this migraine type."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-12",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "uncontrolled hypertension contraindicates sumatriptan",
+  "stem": "A nurse in an urgent care center is preparing to give subcutaneous sumatriptan to Gwendolyn, 58, for an acute migraine. Which finding should prompt the nurse to withhold the dose and contact the provider?",
+  "st": "Look for the vascular finding that makes vasoconstriction dangerous today.",
+  "src": "Ch 52 S10, S11; Std",
+  "o": [
+   [
+    "Nausea with sensitivity to light",
+    0,
+    "Nausea and photophobia accompany migraine and are relieved by sumatriptan."
+   ],
+   [
+    "Blood pressure 178/108 mm Hg",
+    1,
+    "Uncontrolled hypertension is a contraindication; sumatriptan can raise blood pressure further and increase stroke and MI risk."
+   ],
+   [
+    "Pain rated 8 on a scale of 0 to 10",
+    0,
+    "Severe migraine pain is the reason sumatriptan is given."
+   ],
+   [
+    "She took acetaminophen 4 hours ago",
+    0,
+    "Acetaminophen does not interact with sumatriptan."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-13",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "chest pressure radiating to the jaw after sumatriptan needs immediate follow-up",
+  "stem": "A nurse gave subcutaneous sumatriptan 6 mg to Marisa, 44, 20 minutes ago. Which finding requires immediate follow-up?",
+  "st": "Separate expected transient sensations from signs of cardiac ischemia.",
+  "src": "Ch 52 S10, S11",
+  "o": [
+   [
+    "Brief warmth and tingling at the injection site",
+    0,
+    "Injection-site reactions and tingling are common and transient."
+   ],
+   [
+    "Mild dizziness when she stands",
+    0,
+    "Dizziness is a listed adverse effect; use fall precautions, but it is not an emergency."
+   ],
+   [
+    "Chest pressure that spreads to her jaw",
+    1,
+    "The slides direct the nurse to assess for chest pain; pressure radiating to the jaw suggests coronary vasospasm or MI."
+   ],
+   [
+    "Fatigue and a desire to sleep",
+    0,
+    "Fatigue is an expected adverse effect, and sleep is common after migraine relief."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-14",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "sata",
+  "fx": "sumatriptan-naproxen boxed warnings: cardiovascular events and GI bleeding",
+  "stem": "A nurse is teaching Augustin, 50, about a new combination tablet of sumatriptan and naproxen. Which findings should the nurse instruct him to report because they reflect the boxed warnings for this product? Select all that apply.",
+  "st": "Each ingredient brings its own boxed warning: one vascular, one gastrointestinal.",
+  "src": "Ch 52 S11",
+  "o": [
+   [
+    "Chest pain or pressure",
+    1,
+    "Sumatriptan carries cardiovascular risk, including MI."
+   ],
+   [
+    "Sudden weakness on one side of the body",
+    1,
+    "Stroke is part of the cardiovascular boxed warning."
+   ],
+   [
+    "Black, tarry stools",
+    1,
+    "Naproxen carries a boxed warning for GI bleeding."
+   ],
+   [
+    "Vomiting material that looks like coffee grounds",
+    1,
+    "Coffee-ground emesis signals upper GI bleeding."
+   ],
+   [
+    "Mild drowsiness after a dose",
+    0,
+    "Drowsiness is an expected effect, not a boxed warning."
+   ],
+   [
+    "Relief of light sensitivity",
+    0,
+    "Relief of photophobia is a therapeutic effect."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-15",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "mc",
+  "fx": "ubrogepant: avoid high-fat meals and grapefruit juice",
+  "stem": "A nurse is teaching Rosalba, 35, who has a new prescription for ubrogepant for migraine. Which statement by the client indicates understanding?",
+  "st": "Gepant teaching centers on food and CYP3A4 interactions.",
+  "src": "Ch 52 S13",
+  "o": [
+   [
+    "I will take it with a cheeseburger so it absorbs better",
+    0,
+    "A high-fat meal delays absorption by about 2 hours and lowers the concentration by about 22%."
+   ],
+   [
+    "I will skip my morning grapefruit juice while I take this",
+    1,
+    "Grapefruit juice is a CYP3A4 inhibitor; ubrogepant is contraindicated with strong CYP3A4 inhibitors."
+   ],
+   [
+    "I will take it every day to stop migraines from starting",
+    0,
+    "Ubrogepant treats episodic migraine attacks; it is not a daily preventive."
+   ],
+   [
+    "I can take it with the azole antifungal for my yeast infection",
+    0,
+    "Azole antifungals are strong CYP3A4 inhibitors and must not be combined with ubrogepant."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-16",
+  "mk": "52",
+  "tp": "b3",
+  "fmt": "bow",
+  "fx": "ergotamine overuse causes limb ischemia: hold, report, assess perfusion",
+  "stem": "A nurse is caring for Benedikt, 49, who has taken ergotamine several times this week for migraine. His right foot is cool and pale, the dorsalis pedis pulse is absent, and he reports numbness and tingling in the toes. Complete the diagram by selecting the condition the client is most likely experiencing, 2 actions the nurse should take, and 2 parameters the nurse should monitor.",
+  "st": "Ergot vasoconstriction can cut off blood flow to a limb.",
+  "src": "Ch 52 S9",
+  "c": [
+   [
+    "Peripheral ischemia from ergot-induced vasospasm",
+    1,
+    "Absent pulse, coolness, pallor and paresthesia are listed ergot adverse effects from vasospasm."
+   ],
+   [
+    "Serotonin syndrome",
+    0,
+    "Serotonin syndrome causes agitation, hyperthermia and muscle rigidity, not an absent pedal pulse."
+   ],
+   [
+    "Deep vein thrombosis",
+    0,
+    "DVT causes a warm, swollen limb, not a cool, pulseless foot."
+   ],
+   [
+    "Diabetic peripheral neuropathy",
+    0,
+    "Neuropathy causes numbness but does not abolish pulses acutely."
+   ]
+  ],
+  "a": [
+   [
+    "Withhold further ergotamine doses",
+    1,
+    "The vasoconstricting drug must be stopped."
+   ],
+   [
+    "Notify the provider immediately",
+    1,
+    "Limb ischemia is an emergency needing prompt treatment."
+   ],
+   [
+    "Elevate the leg above heart level",
+    0,
+    "Elevation reduces arterial flow to an ischemic limb."
+   ],
+   [
+    "Apply a heating pad to the foot",
+    0,
+    "Heat on an ischemic, numb foot risks burns."
+   ],
+   [
+    "Give a dose of sumatriptan for the migraine",
+    0,
+    "Sumatriptan also vasoconstricts and is not given within 24 hours of an ergot."
+   ]
+  ],
+  "m": [
+   [
+    "Pedal pulses with Doppler",
+    1,
+    "Return of pulses shows restored perfusion."
+   ],
+   [
+    "Capillary refill, color and temperature of the foot",
+    1,
+    "These track limb perfusion."
+   ],
+   [
+    "Serum sodium",
+    0,
+    "Sodium does not reflect limb perfusion."
+   ],
+   [
+    "Pupil size",
+    0,
+    "Pupil size is not relevant to ergot ischemia."
+   ],
+   [
+    "Bowel sounds",
+    0,
+    "Bowel sounds do not reflect limb perfusion."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-17",
+  "mk": "52",
+  "tp": "b4",
+  "fmt": "mc",
+  "fx": "naproxen is contraindicated in pregnancy and lactation",
+  "stem": "A nurse is reviewing a prescription for naproxen for Fiorella, 30, who has tension-type headaches. Which finding should prompt the nurse to question the prescription?",
+  "st": "Recall the life stages listed as naproxen contraindications.",
+  "src": "Ch 52 S6",
+  "o": [
+   [
+    "She is 7 months pregnant",
+    1,
+    "The slides list pregnancy and lactation as naproxen contraindications."
+   ],
+   [
+    "She takes an oral contraceptive",
+    0,
+    "Oral contraceptives are not a naproxen contraindication."
+   ],
+   [
+    "She has mild seasonal allergies",
+    0,
+    "Seasonal allergies are not a contraindication; aspirin or NSAID allergy would be."
+   ],
+   [
+    "She drinks two cups of coffee a day",
+    0,
+    "Moderate caffeine is not a naproxen risk factor."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-18",
+  "mk": "52",
+  "tp": "b4",
+  "fmt": "mc",
+  "fx": "heart failure: naproxen causes sodium and fluid retention",
+  "stem": "A nurse is caring for Cornelius, 69, who has heart failure and has taken naproxen daily for 3 weeks for headaches. Which finding requires immediate follow-up?",
+  "st": "NSAIDs retain sodium and water; look for decompensation.",
+  "src": "Std",
+  "o": [
+   [
+    "Weight gain of 2.3 kg (5 lb) in 3 days with new ankle edema",
+    1,
+    "NSAIDs cause sodium and fluid retention that can worsen heart failure; rapid weight gain signals decompensation."
+   ],
+   [
+    "Mild heartburn after taking the tablet without food",
+    0,
+    "Dyspepsia is a common NSAID effect; teach to take with food."
+   ],
+   [
+    "Headache relief within 1 hour of each dose",
+    0,
+    "Headache relief is the therapeutic effect."
+   ],
+   [
+    "Occasional nausea in the morning",
+    0,
+    "Nausea is a common, non-urgent GI effect."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-19",
+  "mk": "52",
+  "tp": "b4",
+  "fmt": "sata",
+  "fx": "NSAIDs contraindicated after CABG; SSRIs and dehydration add naproxen risk",
+  "stem": "A nurse is reviewing four clients who request naproxen for headache. Which client findings increase the risk of harm from naproxen? Select all that apply.",
+  "st": "Think about bleeding, cardiovascular, and kidney risk added by each finding.",
+  "src": "Std",
+  "o": [
+   [
+    "Ignatius, 64, had coronary artery bypass surgery 5 days ago",
+    1,
+    "NSAIDs are contraindicated for pain right after CABG because of increased MI and stroke risk."
+   ],
+   [
+    "Willa, 52, takes sertraline daily",
+    1,
+    "SSRIs impair platelet function; combined with an NSAID, GI bleeding risk increases."
+   ],
+   [
+    "Pavel, 33, has had vomiting and diarrhea for 2 days and little fluid intake",
+    1,
+    "Dehydration plus an NSAID reduces kidney blood flow and can cause acute kidney injury."
+   ],
+   [
+    "Tamsin, 26, has occasional tension headaches and no other history",
+    0,
+    "No added risk factors; naproxen is a reasonable choice taken with food."
+   ],
+   [
+    "Kwabena, 40, uses a daily multivitamin",
+    0,
+    "A multivitamin does not raise naproxen risk."
+   ],
+   [
+    "Lucinda, 58, takes prednisone for an arthritis flare",
+    1,
+    "Corticosteroids with an NSAID markedly increase peptic ulcer and GI bleeding risk."
+   ]
+  ]
+ },
+ {
+  "id": "m52b-20",
+  "mk": "52",
+  "tp": "b4",
+  "fmt": "mx",
+  "fx": "naproxen severe adverse effects: bronchospasm and anaphylaxis vs common GI upset",
+  "stem": "A nurse is monitoring Philippa, 39, after her first dose of naproxen for headache. For each finding, specify whether it requires immediate action or is an expected or minor effect.",
+  "st": "The slides name bronchospasm and anaphylaxis as the most severe adverse effects.",
+  "src": "Ch 52 S6",
+  "rowHead": "Finding",
+  "cols": [
+   "Requires immediate action",
+   "Expected or minor effect"
+  ],
+  "rows": [
+   [
+    "Wheezing and chest tightness",
+    0,
+    "Bronchospasm is one of the most severe naproxen adverse effects."
+   ],
+   [
+    "Swelling of the lips and tongue with hives",
+    0,
+    "These are signs of anaphylaxis."
+   ],
+   [
+    "Mild stomach upset after the dose",
+    1,
+    "Dyspepsia and GI upset are common; take with food."
+   ],
+   [
+    "Slight nausea that passes in an hour",
+    1,
+    "Nausea is a common, minor effect."
+   ],
+   [
+    "Vomiting bright red blood",
+    0,
+    "Hematemesis indicates GI bleeding, a boxed warning effect."
+   ]
+  ]
+ }
+]
