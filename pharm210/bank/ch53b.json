@@ -1,0 +1,772 @@
+[
+ {
+  "id": "m53b-01",
+  "mk": "53",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "IV phenytoin: mix only with normal saline and give slowly",
+  "stem": "A nurse is preparing to give IV phenytoin to Eamon, 46, who had a tonic-clonic seizure after a head injury. Which action should the nurse take?",
+  "st": "IV phenytoin is irritating and precipitates easily; think compatibility and rate.",
+  "src": "Std",
+  "o": [
+   [
+    "Flush the line with normal saline before and after the dose",
+    1,
+    "Phenytoin precipitates in dextrose; saline flushes prevent crystals and phlebitis."
+   ],
+   [
+    "Dilute the dose in dextrose 5% in water",
+    0,
+    "Phenytoin precipitates in dextrose solutions."
+   ],
+   [
+    "Push the dose rapidly to stop seizures sooner",
+    0,
+    "Rapid IV phenytoin can cause hypotension and dysrhythmias; it is given slowly with monitoring."
+   ],
+   [
+    "Give it through the same line as a running insulin drip",
+    0,
+    "Phenytoin is not mixed with other drugs in the line."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-02",
+  "mk": "53",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "breakthrough seizure with low phenytoin level: assess adherence first",
+  "stem": "A nurse is caring for Lucian, 33, who takes phenytoin and had a seizure yesterday. His phenytoin level is 6 mcg/mL (10 to 20 mcg/mL). Which question should the nurse ask first?",
+  "st": "A low level with seizures points to the most common cause of therapy failure.",
+  "src": "Ch 53 S20, S24",
+  "o": [
+   [
+    "How many doses have you missed in the past week?",
+    1,
+    "Nonadherence is the leading cause of drug therapy failure and low levels; low levels raise seizure risk."
+   ],
+   [
+    "Have you noticed any swelling of your gums?",
+    0,
+    "Gingival hyperplasia is an adverse effect; it does not explain a low level."
+   ],
+   [
+    "Do you see double or have jerking eye movements?",
+    0,
+    "Nystagmus is a sign of high, not low, phenytoin levels."
+   ],
+   [
+    "Have you had any recent dental work?",
+    0,
+    "Dental visits are routine teaching and do not affect the level."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-03",
+  "mk": "53",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "phenytoin teaching: avoid alcohol, which lowers seizure control",
+  "stem": "A nurse is teaching Quentin, 29, who started phenytoin after a first seizure. Which statement by the client indicates a need for further teaching?",
+  "st": "Find the statement that adds a cause of drug therapy failure.",
+  "src": "Ch 53 S24; Std",
+  "o": [
+   [
+    "I will keep a seizure diary to show my provider",
+    0,
+    "A seizure diary helps the provider link levels and dosing to seizure control."
+   ],
+   [
+    "I will still have a few beers on weekends with my friends",
+    1,
+    "Alcohol use is a listed cause of antiseizure drug failure and adds CNS depression; he should avoid it."
+   ],
+   [
+    "I will get my blood drawn when the provider orders a level",
+    0,
+    "Phenytoin needs periodic level monitoring."
+   ],
+   [
+    "I will use a soft toothbrush and floss every day",
+    0,
+    "Oral hygiene reduces gingival hyperplasia."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-04",
+  "mk": "53",
+  "tp": "b38",
+  "fmt": "sata",
+  "fx": "report sore throat, fever, bruising, jaundice: phenytoin marrow and liver reactions",
+  "stem": "A nurse is teaching Delphine, 55, who has taken phenytoin for 2 years. Which findings should the nurse instruct her to report promptly because they can signal an uncommon but serious reaction? Select all that apply.",
+  "st": "The slides list allergy, hepatitis, nephritis, bone marrow depression, and confusion as uncommon reactions.",
+  "src": "Ch 53 S20",
+  "o": [
+   [
+    "Sore throat with fever",
+    1,
+    "These can signal bone marrow depression with low white cells."
+   ],
+   [
+    "Easy bruising or tiny red spots on the skin",
+    1,
+    "Bruising or petechiae can signal bone marrow depression with low platelets."
+   ],
+   [
+    "Yellowing of the skin or eyes",
+    1,
+    "Jaundice can signal hepatitis."
+   ],
+   [
+    "New confusion or trouble thinking",
+    1,
+    "Mental confusion is a listed uncommon reaction and can also reflect toxicity."
+   ],
+   [
+    "Mild gum overgrowth",
+    0,
+    "Gingival hyperplasia is common and is managed with oral hygiene and dental visits."
+   ],
+   [
+    "Increased hair growth on the arms",
+    0,
+    "Hirsutism is a common cosmetic effect, not an urgent reaction."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-05",
+  "mk": "53",
+  "tp": "b38",
+  "fmt": "mc",
+  "fx": "phenytoin action: delays sodium influx to stabilize neuronal membranes",
+  "stem": "A nursing student asks how phenytoin controls seizures. Which explanation by the nurse is accurate?",
+  "st": "Match the hydantoin to its ion channel.",
+  "src": "Ch 53 S19",
+  "o": [
+   [
+    "It increases GABA effects to decrease electrical activity",
+    0,
+    "This is the proposed action of valproate."
+   ],
+   [
+    "It depresses the reticular activating system and cerebral cortex",
+    0,
+    "This is the action of barbiturates such as phenobarbital."
+   ],
+   [
+    "It delays sodium influx into neurons, stabilizing the membrane",
+    1,
+    "Phenytoin stabilizes the neuronal membrane by delaying sodium influx and preventing excess excitability."
+   ],
+   [
+    "It blocks post-tetanic potentiation at the synapse",
+    0,
+    "This describes gabapentin."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-06",
+  "mk": "53",
+  "tp": "b39",
+  "fmt": "mc",
+  "fx": "valproate level above 100 mcg/mL with lethargy: hold dose and notify",
+  "stem": "A nurse is caring for Annelise, 38, who takes valproate. She is difficult to keep awake. Her valproate level is 142 mcg/mL (50 to 100 mcg/mL). Which action should the nurse take?",
+  "st": "High valproate levels are linked to lethargy, pancreatitis, and liver failure.",
+  "src": "Ch 53 S22",
+  "o": [
+   [
+    "Give the scheduled dose with food to reduce GI upset",
+    0,
+    "Giving more drug with a toxic level worsens toxicity."
+   ],
+   [
+    "Hold the next dose and notify the provider",
+    1,
+    "A level above range with lethargy indicates toxicity; the dose must be held and the provider notified."
+   ],
+   [
+    "Encourage fluids and recheck the level in 1 week",
+    0,
+    "Waiting a week delays care for toxicity."
+   ],
+   [
+    "Document lethargy as an expected effect of valproate",
+    0,
+    "Sedation can occur, but lethargy with a high level is toxicity."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-07",
+  "mk": "53",
+  "tp": "b39",
+  "fmt": "mc",
+  "fx": "valproate requires two forms of birth control in childbearing age",
+  "stem": "A nurse is teaching Saoirse, 20, who is sexually active and is starting valproate for absence seizures. Which statement by the nurse is accurate?",
+  "st": "The boxed warning is specific about contraception.",
+  "src": "Ch 53 S22",
+  "o": [
+   [
+    "You must use two forms of birth control while taking this drug",
+    1,
+    "The boxed warning states clients of childbearing age should use two forms of birth control because valproate is teratogenic."
+   ],
+   [
+    "One form of birth control is enough while you take this drug",
+    0,
+    "The boxed warning calls for two forms."
+   ],
+   [
+    "Birth control is needed only during the first month of therapy",
+    0,
+    "Teratogenic risk continues the whole time she takes the drug."
+   ],
+   [
+    "You may stop valproate on your own if you think you are pregnant",
+    0,
+    "Abrupt stopping risks seizures; she should contact her provider at once."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-08",
+  "mk": "53",
+  "tp": "b39",
+  "fmt": "mc",
+  "fx": "check platelets and bleeding time before surgery on valproate",
+  "stem": "A nurse is preparing Barnaby, 51, who takes valproate, for a scheduled tooth extraction. Which result should the nurse review before the procedure?",
+  "st": "Valproate alters bleeding time and lowers platelets.",
+  "src": "Ch 53 S22",
+  "o": [
+   [
+    "Serum potassium",
+    0,
+    "Potassium is not affected by valproate in a way that alters procedure safety."
+   ],
+   [
+    "Platelet count and bleeding time",
+    1,
+    "Valproate can cause thrombocytopenia and altered bleeding times; these must be checked before an invasive procedure."
+   ],
+   [
+    "Serum lipid panel",
+    0,
+    "Lipids do not affect bleeding risk during extraction."
+   ],
+   [
+    "Thyroid-stimulating hormone",
+    0,
+    "TSH is unrelated to valproate bleeding risk."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-09",
+  "mk": "53",
+  "tp": "b39",
+  "fmt": "sata",
+  "fx": "valproate: lethargy, vomiting with high ammonia; monitor LFTs, platelets, ammonia",
+  "stem": "A nurse is creating a monitoring plan for Clementine, 44, who is starting valproate. Which items should the nurse include? Select all that apply.",
+  "st": "Monitoring follows the severe risks: liver, pancreas, blood, and drug level.",
+  "src": "Ch 53 S22; Std",
+  "o": [
+   [
+    "Liver function tests",
+    1,
+    "Hepatic failure is a life-threatening valproate effect."
+   ],
+   [
+    "Platelet count",
+    1,
+    "Valproate can cause thrombocytopenia."
+   ],
+   [
+    "Serum ammonia if she becomes lethargic or confused",
+    1,
+    "Valproate can raise ammonia, causing lethargy and confusion."
+   ],
+   [
+    "Serum valproate level",
+    1,
+    "Levels guide dosing; high levels cause toxicity and low levels allow seizures."
+   ],
+   [
+    "Mood and thoughts of self-harm",
+    1,
+    "Suicidal ideation is a listed CNS adverse effect."
+   ],
+   [
+    "Serum digoxin level",
+    0,
+    "Digoxin levels are unrelated to valproate therapy."
+   ],
+   [
+    "Visual acuity every month",
+    0,
+    "Monthly vision checks are not part of valproate monitoring."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-10",
+  "mk": "53",
+  "tp": "b39",
+  "fmt": "mx",
+  "fx": "valproate uses: absence seizures and Lennox-Gastaut",
+  "stem": "A nurse is reviewing antiseizure prescriptions on a pediatric neurology unit. For each client, specify the drug the slides list for that use.",
+  "st": "Match each seizure type or use to the drug the slides name for it.",
+  "src": "Ch 53 S12, S14, S17, S21",
+  "rowHead": "Client",
+  "cols": [
+   "Valproate",
+   "Diazepam",
+   "Gabapentin"
+  ],
+  "rows": [
+   [
+    "Ivy, 8, has staring spells lasting a few seconds many times a day",
+    0,
+    "Valproate is used for simple and complex absence seizures."
+   ],
+   [
+    "Malik, 11, has Lennox-Gastaut syndrome with several hard-to-treat seizure types",
+    0,
+    "The slides list valproate for Lennox-Gastaut seizures."
+   ],
+   [
+    "Corbin, 15, has a seizure that has continued for 7 minutes",
+    1,
+    "Diazepam treats severe recurrent convulsive seizures and status epilepticus."
+   ],
+   [
+    "Juno, 17, needs adjunct therapy for partial seizures",
+    2,
+    "Gabapentin is approved as an adjunct for partial seizures."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-11",
+  "mk": "53",
+  "tp": "b40",
+  "fmt": "mc",
+  "fx": "baclofen is primarily used for spasticity in multiple sclerosis",
+  "stem": "A nurse is reviewing clients on a neurology unit. For which client is baclofen most likely prescribed?",
+  "st": "Baclofen's main use is spasticity of central origin.",
+  "src": "Ch 53 S27",
+  "o": [
+   [
+    "Gideon, 44, who has multiple sclerosis with leg spasticity",
+    1,
+    "Baclofen is primarily used to relieve spasticity in multiple sclerosis."
+   ],
+   [
+    "Aurora, 50, who has muscle pain from rheumatoid arthritis",
+    0,
+    "Spasms from rheumatic disorders are a contraindication to baclofen."
+   ],
+   [
+    "Lars, 30, who has absence seizures",
+    0,
+    "Absence seizures are treated with valproate, not baclofen."
+   ],
+   [
+    "Odette, 62, who has postherpetic neuralgia",
+    0,
+    "Gabapentin is approved for postherpetic neuralgia."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-12",
+  "mk": "53",
+  "tp": "b40",
+  "fmt": "mc",
+  "fx": "baclofen orthostatic hypotension and dizziness: rise slowly",
+  "stem": "A nurse is caring for Winifred, 57, who has multiple sclerosis and started baclofen 4 days ago. She reports feeling light-headed when she gets out of bed. Which instruction should the nurse give?",
+  "st": "Hypotension and dizziness are listed baclofen side effects; prevent falls.",
+  "src": "Ch 53 S27; Std",
+  "o": [
+   [
+    "Sit on the edge of the bed for a minute before standing",
+    1,
+    "Baclofen can cause hypotension and dizziness; rising slowly reduces fall risk."
+   ],
+   [
+    "Skip tonight's dose and restart it tomorrow",
+    0,
+    "Skipping doses can cause rebound spasticity; doses are not changed without the provider."
+   ],
+   [
+    "Drink a glass of wine at dinner to relax your muscles",
+    0,
+    "Alcohol adds CNS depression and worsens dizziness."
+   ],
+   [
+    "Increase activity quickly to build tolerance to dizziness",
+    0,
+    "Rapid activity increases fall risk."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-13",
+  "mk": "53",
+  "tp": "b40",
+  "fmt": "cloze",
+  "fx": "skeletal muscle relaxant goal: relieve spasm without impairing self-care",
+  "stem": "A nurse is evaluating baclofen therapy for Horatio, 39, who has a spinal cord injury. Complete the following sentence.",
+  "st": "The slides define success as symptom relief that preserves function.",
+  "src": "Ch 53 S26",
+  "s": "Therapy is effective if Horatio has {0} while he is still able to {1}.",
+  "b": [
+   [
+    [
+     "less muscle spasticity",
+     1,
+     "Relief of spasm and spasticity is the therapeutic goal."
+    ],
+    [
+     "deeper sleep at night",
+     0,
+     "Sedation is an adverse effect, not the goal."
+    ],
+    [
+     "a lower blood glucose",
+     0,
+     "Baclofen can raise, not lower, blood glucose."
+    ]
+   ],
+   [
+    [
+     "perform his own self-care",
+     1,
+     "The goal is relief without impairing the ability to perform self-care."
+    ],
+    [
+     "sleep through physical therapy",
+     0,
+     "Sleeping through therapy would indicate oversedation."
+    ],
+    [
+     "stop all other medications",
+     0,
+     "Stopping other drugs is not a goal of muscle relaxant therapy."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m53b-14",
+  "mk": "53",
+  "tp": "b40",
+  "fmt": "sata",
+  "fx": "skeletal muscle relaxant contraindications: renal or hepatic impairment, respiratory depression, need for alertness",
+  "stem": "A nurse is reviewing clients who have new prescriptions for skeletal muscle relaxants. Which findings should the nurse report to the provider before giving the drug? Select all that apply.",
+  "st": "The slides list organ, breathing, and alertness concerns as contraindications.",
+  "src": "Ch 53 S26",
+  "o": [
+   [
+    "Rory, 66, creatinine 2.9 mg/dL (0.6 to 1.2 mg/dL)",
+    1,
+    "Abnormal kidney function is a listed contraindication."
+   ],
+   [
+    "Ines, 48, ALT 260 units/L (7 to 56 units/L)",
+    1,
+    "Impaired hepatic function is a listed contraindication."
+   ],
+   [
+    "Tobias, 71, respiratory rate 9/min after opioid doses",
+    1,
+    "Respiratory depression is a listed contraindication."
+   ],
+   [
+    "Mireille, 35, a crane operator who must stay alert at work",
+    1,
+    "Clients who must be alert for daily activities are listed as a contraindication."
+   ],
+   [
+    "Abdi, 40, sodium 139 mEq/L (136 to 145 mEq/L)",
+    0,
+    "A normal sodium is not a contraindication."
+   ],
+   [
+    "Freya, 29, muscle spasm after a lifting injury",
+    0,
+    "Acute muscle injury with spasm is an indication."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-15",
+  "mk": "53",
+  "tp": "b40",
+  "fmt": "mc",
+  "fx": "diazepam paradoxical excitation can occur in the first 2 weeks",
+  "stem": "A nurse is caring for Lazarus, 63, who started diazepam 6 days ago for muscle spasm. His daughter reports he has become restless and agitated. Which explanation should the nurse give?",
+  "st": "The slides note a time-limited unexpected reaction to benzodiazepines.",
+  "src": "Ch 53 S15",
+  "o": [
+   [
+    "Paradoxical excitement can occur in the first 2 weeks of diazepam",
+    1,
+    "The slides list paradoxical excitatory reactions in the first 2 weeks of treatment."
+   ],
+   [
+    "Agitation shows he has developed tolerance and needs a higher dose",
+    0,
+    "Increasing the dose is not the response to a paradoxical reaction."
+   ],
+   [
+    "Restlessness means the spasm is returning as the drug wears off",
+    0,
+    "This explanation ignores a recognized adverse reaction."
+   ],
+   [
+    "Agitation is a sign of narrow-angle glaucoma from diazepam",
+    0,
+    "Narrow-angle glaucoma is a contraindication, not a cause of agitation."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-16",
+  "mk": "53",
+  "tp": "b41",
+  "fmt": "mc",
+  "fx": "take gabapentin with food to lessen GI upset",
+  "stem": "A nurse is caring for Philomena, 59, who takes gabapentin for neuropathic pain and reports nausea and indigestion after each dose. Which instruction should the nurse give?",
+  "st": "The slides give one simple administration tip for gabapentin GI effects.",
+  "src": "Ch 53 S18",
+  "o": [
+   [
+    "Take each dose with food",
+    1,
+    "The slides teach taking gabapentin with food to lessen GI upset."
+   ],
+   [
+    "Stop the drug until the nausea passes",
+    0,
+    "Gabapentin should not be stopped abruptly."
+   ],
+   [
+    "Take it with an antacid to coat the stomach",
+    0,
+    "Antacids lower gabapentin absorption and should be separated by 2 hours."
+   ],
+   [
+    "Take the whole day's dose at bedtime",
+    0,
+    "Changing the schedule is a provider decision and does not address GI upset."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-17",
+  "mk": "53",
+  "tp": "b41",
+  "fmt": "mc",
+  "fx": "gabapentin can cause suicidal ideation: report mood changes",
+  "stem": "A nurse is following up by phone with Ambrose, 42, who started gabapentin for partial seizures 3 weeks ago. Which report requires immediate follow-up?",
+  "st": "Rank listed adverse effects by danger.",
+  "src": "Ch 53 S18",
+  "o": [
+   [
+    "I feel a little dizzy when I first get up in the morning",
+    0,
+    "Dizziness is common; teach fall safety."
+   ],
+   [
+    "My mouth feels dry",
+    0,
+    "Dry mouth is a listed minor adverse effect."
+   ],
+   [
+    "Everyone would be better off without me",
+    1,
+    "Suicidal ideation is a listed gabapentin adverse effect and needs immediate assessment."
+   ],
+   [
+    "I have had some trouble falling asleep",
+    0,
+    "Insomnia is a listed, non-urgent adverse effect."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-18",
+  "mk": "53",
+  "tp": "b41",
+  "fmt": "sata",
+  "fx": "gabapentin guidance: no driving until response known, avoid alcohol, report edema",
+  "stem": "A nurse is providing guidance to Henrietta, 61, who has a new prescription for gabapentin for postherpetic neuralgia. Which instructions should the nurse include? Select all that apply.",
+  "st": "Guidance follows the drug's CNS effects and peripheral effects.",
+  "src": "Ch 53 S18; Std",
+  "o": [
+   [
+    "Do not drive until you know how this drug affects you",
+    1,
+    "Dizziness, somnolence and ataxia impair driving."
+   ],
+   [
+    "Avoid alcohol while taking this drug",
+    1,
+    "Alcohol adds CNS depression."
+   ],
+   [
+    "Report swelling in your ankles or rapid weight gain",
+    1,
+    "Peripheral edema and weight gain occur with gabapentin."
+   ],
+   [
+    "Hold on to railings because it can affect your balance",
+    1,
+    "Ataxia increases fall risk."
+   ],
+   [
+    "Take an extra dose whenever pain flares",
+    0,
+    "Extra doses increase sedation and ataxia; follow the prescribed schedule."
+   ],
+   [
+    "Expect the drug to cure the shingles virus",
+    0,
+    "Gabapentin treats nerve pain; it does not treat the virus."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-19",
+  "mk": "53",
+  "tp": "b41",
+  "fmt": "bow",
+  "fx": "gabapentin plus opioid: respiratory depression",
+  "stem": "A nurse is caring for Cyprian, 70, who takes gabapentin and oxycodone after spinal surgery. He is difficult to arouse, his respiratory rate is 8/min, and his SpO2 is 86% (95 to 100%). Complete the diagram by selecting the condition the client is most likely experiencing, 2 actions the nurse should take, and 2 parameters the nurse should monitor.",
+  "st": "Two CNS depressants together can stop breathing.",
+  "src": "Std",
+  "c": [
+   [
+    "Respiratory depression from combined gabapentin and opioid",
+    1,
+    "Gabapentin added to an opioid increases the risk of serious respiratory depression, especially in older adults."
+   ],
+   [
+    "Status epilepticus",
+    0,
+    "There is no seizure activity described."
+   ],
+   [
+    "Serotonin syndrome",
+    0,
+    "Serotonin syndrome causes agitation and hyperthermia, not slowed breathing."
+   ],
+   [
+    "Expected postoperative fatigue",
+    0,
+    "RR 8 and SpO2 86% are not expected findings."
+   ]
+  ],
+  "a": [
+   [
+    "Stimulate the client and support his airway",
+    1,
+    "Arousal and airway support come first with a low respiratory rate."
+   ],
+   [
+    "Give naloxone as prescribed and notify the provider",
+    1,
+    "Naloxone reverses the opioid part of the depression; the provider must reassess the regimen."
+   ],
+   [
+    "Give the next gabapentin dose to prevent nerve pain",
+    0,
+    "More CNS depressant would worsen breathing."
+   ],
+   [
+    "Place him flat in bed to rest",
+    0,
+    "Lying flat can worsen ventilation; the head of the bed should be raised."
+   ],
+   [
+    "Recheck him in 1 hour",
+    0,
+    "Delaying care is unsafe with RR 8."
+   ]
+  ],
+  "m": [
+   [
+    "Respiratory rate and depth",
+    1,
+    "Tracks response to treatment and recurrence."
+   ],
+   [
+    "Level of consciousness",
+    1,
+    "Shows CNS depression improving or worsening."
+   ],
+   [
+    "Serum gabapentin level",
+    0,
+    "Gabapentin levels are not routinely used to guide care."
+   ],
+   [
+    "Bowel sounds",
+    0,
+    "Not a priority for respiratory depression."
+   ],
+   [
+    "Urine specific gravity",
+    0,
+    "Not related to this emergency."
+   ]
+  ]
+ },
+ {
+  "id": "m53b-20",
+  "mk": "53",
+  "tp": "b41",
+  "fmt": "mx",
+  "fx": "gabapentin approved versus off-label uses",
+  "stem": "A nurse is reviewing reasons gabapentin was prescribed for several clients. For each use, specify whether it is FDA-approved or off-label according to the slides.",
+  "st": "The slides list two approved uses and many off-label uses.",
+  "src": "Ch 53 S17",
+  "rowHead": "Use",
+  "cols": [
+   "FDA-approved",
+   "Off-label"
+  ],
+  "rows": [
+   [
+    "Adjunct therapy for partial seizures",
+    0,
+    "This is an FDA-approved use."
+   ],
+   [
+    "Hiccups",
+    1,
+    "Listed as off-label."
+   ],
+   [
+    "Chronic refractory cough",
+    1,
+    "Listed as off-label."
+   ],
+   [
+    "Generalized anxiety disorder",
+    1,
+    "Listed as off-label."
+   ],
+   [
+    "Alcohol withdrawal",
+    1,
+    "Listed as off-label."
+   ]
+  ]
+ }
+]
