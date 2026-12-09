@@ -236,30 +236,30 @@
   "mk": "all",
   "tp": "b6",
   "fmt": "mc",
-  "fx": "Separate doxycycline from calcium and iron while reducing GI upset",
-  "stem": "Harper, 22, starts doxycycline for acne. Her home medications include ferrous sulfate and calcium carbonate. Which statement shows that she understands how to take doxycycline?",
-  "st": "A correct answer must handle both the stomach and the minerals.",
-  "src": "Std",
+  "fx": "Doxycycline for acne: epigastric pain is a known effect",
+  "stem": "Hal, 23, started doxycycline for acne and reports upper abdominal burning. Which response by the nurse is accurate?",
+  "st": "Recognize a listed GI side effect.",
+  "src": "Ch 61 S14",
   "o": [
    [
-    "\"I'll swallow it together with my iron each morning so I remember all of them.\"",
-    0,
-    "Iron chelates doxycycline; the doses need to be separated."
-   ],
-   [
-    "\"I'll take it with a glass of milk and my calcium so my stomach stays settled.\"",
-    0,
-    "Milk and calcium bind doxycycline and reduce absorption."
-   ],
-   [
-    "\"I'll take it upright with a full glass of water, hours apart from my iron and calcium.\"",
+    "Upper abdominal pain is a known side effect of this drug.",
     1,
-    "Water and an upright position protect the esophagus, and spacing prevents the minerals from binding the drug."
+    "Epigastric pain is listed for doxycycline."
    ],
    [
-    "\"I'll take it at bedtime with a sip of water and lie down so I sleep through nausea.\"",
+    "This means the acne is spreading inside.",
     0,
-    "Lying down with little water invites pill esophagitis."
+    "Acne does not cause GI pain."
+   ],
+   [
+    "This is a sign of a serious tendon problem.",
+    0,
+    "Tendon effects belong to fluoroquinolones."
+   ],
+   [
+    "This means you are allergic and must never take it again.",
+    0,
+    "GI distress is not an allergy."
    ]
   ]
  },
@@ -343,30 +343,30 @@
   "mk": "all",
   "tp": "b9",
   "fmt": "mc",
-  "fx": "Tetracyclines with isotretinoin risk intracranial hypertension",
-  "stem": "Julian, 19, takes isotretinoin for severe nodular acne. He was seen at a walk-in clinic and brings new prescriptions to the nurse. Which one should the nurse question?",
-  "st": "Look for a drug that shares a rare but serious toxicity.",
-  "src": "Std",
+  "fx": "Isotretinoin sun sensitivity requires protection",
+  "stem": "Sage, 18, on isotretinoin, plans a beach vacation. Which instruction should the nurse give?",
+  "st": "Recall the photosensitivity effect.",
+  "src": "Ch 61 S17",
   "o": [
    [
-    "Lubricating eye drops as needed",
-    0,
-    "These relieve the dry eyes isotretinoin commonly causes."
-   ],
-   [
-    "Doxycycline 100 mg twice daily",
+    "Use sunscreen and cover up; you burn more easily.",
     1,
-    "Combining a tetracycline with isotretinoin raises the risk of intracranial hypertension."
+    "Sun sensitivity is a common isotretinoin side effect."
    ],
    [
-    "Petrolatum lip balm several times daily",
+    "Sun exposure will speed acne healing.",
     0,
-    "This treats the expected dry, cracked lips."
+    "Sun sensitivity raises burn risk."
    ],
    [
-    "Broad-spectrum sunscreen each morning",
+    "Stop taking isotretinoin while you are on the trip.",
     0,
-    "Sunscreen is appropriate because isotretinoin increases sun sensitivity."
+    "Stopping is not the teaching."
+   ],
+   [
+    "Take a vitamin A supplement to protect skin.",
+    0,
+    "Vitamin A supplements are avoided."
    ]
   ]
  },
