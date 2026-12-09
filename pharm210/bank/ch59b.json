@@ -1,0 +1,662 @@
+[
+ {
+  "id": "m59b-01",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Eye ointment: thin ribbon into lower conjunctival sac, inner to outer canthus",
+  "stem": "A nurse is preparing to apply an ophthalmic ointment for Agnes Thornbury, 77, after giving her atropine drops. Which technique is correct?",
+  "st": "Ointment goes in the same pocket as drops, in a line, without touching the eye.",
+  "src": "Std",
+  "o": [
+   [
+    "Squeeze a thin ribbon along the lower lid pocket from inner to outer corner",
+    1,
+    "Placing a thin ribbon in the lower conjunctival sac from the inner to the outer canthus spreads the drug evenly and keeps the tip off Agnes's eye."
+   ],
+   [
+    "Apply a thick line along the upper lid margin from outer to inner corner",
+    0,
+    "The lower conjunctival sac is the target, and moving outer to inner pushes material toward the tear duct."
+   ],
+   [
+    "Place a pea-sized amount directly on the center of the cornea",
+    0,
+    "Placing medication on the cornea is uncomfortable and can injure it."
+   ],
+   [
+    "Rub the ointment into the closed eyelid with a gloved fingertip",
+    0,
+    "Rubbing the lid does not deliver the drug into the eye and risks contamination."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-02",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "If an eye drop misses the eye, instill another drop",
+  "stem": "A nurse instills one drop of atropine 1% into the right eye of Kenji Watanabe, 8, but sees the drop land on his cheek. Which action should the nurse take?",
+  "st": "The dose did not reach the conjunctival sac.",
+  "src": "Std",
+  "o": [
+   [
+    "Instill another drop into the lower conjunctival sac",
+    1,
+    "A drop that lands on the skin was not absorbed by the eye, so it is repeated to give Kenji the prescribed dose."
+   ],
+   [
+    "Document the dose as given because some may have entered",
+    0,
+    "Documenting a dose that was not delivered is inaccurate; the drop must reach the sac."
+   ],
+   [
+    "Wait until the next scheduled dose",
+    0,
+    "Skipping the dose leaves him without the intended effect."
+   ],
+   [
+    "Give two drops now to make sure enough is absorbed",
+    0,
+    "Two drops exceed the prescribed dose and raise systemic anticholinergic risk in a child."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-03",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Verify the bottle is ophthalmic, not otic, before instilling eye drops",
+  "stem": "A nurse is preparing atropine eye drops for Lucia Ferrante, 52, and finds two similar small bottles in her bin. Which action best prevents a medication error?",
+  "st": "Only one preparation is safe for the eye.",
+  "src": "Std",
+  "o": [
+   [
+    "Confirm the label reads \"ophthalmic\" before instilling",
+    1,
+    "Only ophthalmic products are sterile and formulated for the eye; an otic product can injure Lucia's eye."
+   ],
+   [
+    "Choose the bottle with the most liquid left in it",
+    0,
+    "Volume does not identify the correct preparation."
+   ],
+   [
+    "Ask Lucia which bottle she used last at home",
+    0,
+    "The nurse must verify the label; the client may not know."
+   ],
+   [
+    "Use whichever bottle has a dropper tip",
+    0,
+    "Both ear and eye products may have dropper tips."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-04",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "mc",
+  "fx": "Wash hands and use a separate tissue for each eye to prevent cross-contamination",
+  "stem": "A nurse is giving atropine eye drops to both eyes of Ruben Castellanos, 60, who has uveitis in the right eye only. Which action prevents spreading infection or inflammation between eyes?",
+  "st": "Think contamination, not dose.",
+  "src": "Std",
+  "o": [
+   [
+    "Use a separate clean tissue to blot each eye",
+    1,
+    "A separate tissue for each eye prevents carrying drainage from Ruben's affected right eye to the left."
+   ],
+   [
+    "Blot both eyes with the same tissue, starting with the right",
+    0,
+    "Starting with the affected eye transfers material to the unaffected eye."
+   ],
+   [
+    "Touch the dropper tip to the lower lid to steady it",
+    0,
+    "Touching the lid contaminates the tip and the bottle."
+   ],
+   [
+    "Instill the drops into the inner corner of each eye",
+    0,
+    "The inner corner drains to the tear duct and increases systemic absorption; drops go into the lower sac."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-05",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Evaluate bimatoprost by a fall in intraocular pressure",
+  "stem": "A nurse is reviewing the record of Oluwaseun Adeyemi, 64, who started bimatoprost 6 weeks ago for open-angle glaucoma. Which finding best indicates the drug is working as intended?",
+  "st": "The drug acts on aqueous humor; measure the pressure it creates.",
+  "src": "Ch 59 S6",
+  "o": [
+   [
+    "IOP decreased from 28 to 17 mm Hg",
+    1,
+    "Bimatoprost increases aqueous outflow to lower IOP; a drop to 17 mm Hg (normal less than 21) shows the intended effect."
+   ],
+   [
+    "Eyelashes are noticeably longer",
+    0,
+    "Eyelash growth is a side effect, not proof that IOP is controlled."
+   ],
+   [
+    "Iris color has become browner",
+    0,
+    "Iris pigmentation is an adverse effect, not the therapeutic outcome."
+   ],
+   [
+    "Pupils are constricted in bright light",
+    0,
+    "Bimatoprost does not act by causing miosis; that is the action of pilocarpine."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-06",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Bimatoprost lowers IOP without causing miosis, unlike pilocarpine",
+  "stem": "A nurse is teaching Margaret Holloway, 70, whose glaucoma therapy is changing from pilocarpine to bimatoprost. She asks whether her night vision will still be dim. Which response is correct?",
+  "st": "Compare how the two drugs lower pressure.",
+  "src": "Ch 59 S6, S9",
+  "o": [
+   [
+    "\"Bimatoprost improves drainage and does not shrink your pupil.\"",
+    1,
+    "Bimatoprost increases aqueous humor outflow; it does not cause the miosis that made Margaret's vision dim with pilocarpine."
+   ],
+   [
+    "\"Bimatoprost also shrinks the pupil, so dim vision will continue.\"",
+    0,
+    "Pupillary constriction is pilocarpine's cholinergic action, not bimatoprost's."
+   ],
+   [
+    "\"Bimatoprost widens the pupil, so expect glare at night.\"",
+    0,
+    "Pupil dilation is an anticholinergic effect such as atropine, not bimatoprost."
+   ],
+   [
+    "\"Bimatoprost slows fluid production, which keeps the pupil small.\"",
+    0,
+    "Reducing production describes timolol; neither drug keeps the pupil small."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-07",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Lowering IOP with bimatoprost protects the optic nerve from damage",
+  "stem": "Jonah Reiss, 58, with ocular hypertension asks why he needs bimatoprost when his vision is fine. Which explanation should the nurse give?",
+  "st": "Connect the drug action to the organ it protects.",
+  "src": "Ch 59 S4, S6",
+  "o": [
+   [
+    "\"Draining fluid lowers eye pressure that can damage the optic nerve.\"",
+    1,
+    "Elevated IOP gradually damages the optic nerve; bimatoprost increases outflow to lower pressure before Jonah loses vision."
+   ],
+   [
+    "\"It strengthens the eye muscles so you can focus better.\"",
+    0,
+    "Bimatoprost does not act on focusing muscles."
+   ],
+   [
+    "\"It kills bacteria that cause pressure to build.\"",
+    0,
+    "Glaucoma is not an infection; antibacterials do not lower IOP."
+   ],
+   [
+    "\"It reduces swelling of the lens so light passes through.\"",
+    0,
+    "Lens swelling is not the mechanism or the target."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-08",
+  "mk": "59",
+  "tp": "b15",
+  "fmt": "mc",
+  "fx": "Bimatoprost is used for open-angle glaucoma and ocular hypertension",
+  "stem": "A nurse is reviewing prescriptions for clients in an eye clinic. For which client is bimatoprost appropriate based on its mechanism?",
+  "st": "An outflow drug fits a condition where the drainage angle is open.",
+  "src": "Ch 59 S6",
+  "o": [
+   [
+    "Client with open-angle glaucoma and IOP 26 mm Hg",
+    1,
+    "Bimatoprost increases aqueous outflow and is indicated for open-angle glaucoma and ocular hypertension."
+   ],
+   [
+    "Client with bacterial conjunctivitis and purulent drainage",
+    0,
+    "An infection needs an ophthalmic antibacterial such as ciprofloxacin."
+   ],
+   [
+    "Client needing pupil dilation for an eye exam",
+    0,
+    "Pupil dilation requires an anticholinergic such as atropine."
+   ],
+   [
+    "Client with allergic conjunctivitis and itching",
+    0,
+    "Allergic inflammation is treated with an anti-inflammatory, not a glaucoma drug."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-09",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Timolol eye drops are contraindicated in severe COPD",
+  "stem": "A nurse is reviewing a new prescription for timolol eye drops for Edwin Strand, 73. Which finding in his history should prompt the nurse to contact the provider?",
+  "st": "Beta blockade can narrow airways; look for the lung condition.",
+  "src": "Ch 59 S7",
+  "o": [
+   [
+    "Severe COPD with home oxygen",
+    1,
+    "Systemic absorption of timolol can block beta2 receptors in the lungs and cause bronchospasm; severe COPD is a contraindication."
+   ],
+   [
+    "Controlled hypertension on amlodipine",
+    0,
+    "Amlodipine is not a beta blocker; controlled hypertension is not a contraindication."
+   ],
+   [
+    "Osteoarthritis of both knees",
+    0,
+    "Osteoarthritis is unrelated to timolol safety."
+   ],
+   [
+    "Mild cataract in the left eye",
+    0,
+    "A mild cataract does not contraindicate timolol."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-10",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Timolol drops plus an oral beta blocker cause additive bradycardia and hypotension",
+  "stem": "A nurse is reconciling medications for Beatrice Lund, 69, who has a new prescription for timolol eye drops. Which home medication should the nurse question?",
+  "st": "Two beta blockers by different routes still add together.",
+  "src": "Ch 59 S7",
+  "o": [
+   [
+    "Metoprolol 50 mg orally twice daily",
+    1,
+    "Timolol is absorbed systemically; combined with oral metoprolol it can cause additive bradycardia, hypotension and heart block."
+   ],
+   [
+    "Atorvastatin 20 mg at bedtime",
+    0,
+    "A statin does not add beta-blocking effects."
+   ],
+   [
+    "Calcium carbonate 500 mg daily",
+    0,
+    "Calcium does not interact with ophthalmic timolol."
+   ],
+   [
+    "Artificial tears as needed",
+    0,
+    "Lubricating drops are safe; separate them from timolol by several minutes."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-11",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Timolol can mask hypoglycemia in clients with diabetes",
+  "stem": "Hector Ruiz, 62, has type 1 diabetes and a new prescription for timolol eye drops. Which teaching is most important for the nurse to include?",
+  "st": "Beta blockers hide the warning signs driven by adrenaline.",
+  "src": "Std",
+  "o": [
+   [
+    "Check glucose often; shakiness and racing heart may not appear",
+    1,
+    "Absorbed timolol can blunt tachycardia and tremor, so Hector may not notice hypoglycemia; frequent glucose checks are needed."
+   ],
+   [
+    "Stop insulin on days the eye drops are used",
+    0,
+    "Stopping insulin causes hyperglycemia and ketoacidosis in type 1 diabetes."
+   ],
+   [
+    "Expect the drops to raise his blood glucose markedly",
+    0,
+    "Timolol is not known for causing marked hyperglycemia; the concern is masked hypoglycemia."
+   ],
+   [
+    "Take the eye drops only when glucose is above 200 mg/dL",
+    0,
+    "Glaucoma drops are taken on schedule regardless of glucose level."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-12",
+  "mk": "59",
+  "tp": "b16",
+  "fmt": "mc",
+  "fx": "Identify the client who can safely receive timolol eye drops",
+  "stem": "A nurse is caring for four clients with open-angle glaucoma. Which client is the best candidate for timolol eye drops?",
+  "st": "Rule out the lungs and the heart conduction system first.",
+  "src": "Ch 59 S7",
+  "o": [
+   [
+    "Client with hyperlipidemia and heart rate 76/min",
+    1,
+    "This client has no respiratory or cardiac conduction disease and a normal heart rate, so timolol is appropriate."
+   ],
+   [
+    "Client with asthma using an albuterol inhaler",
+    0,
+    "Asthma is a contraindication because timolol can cause bronchospasm."
+   ],
+   [
+    "Client with sinus bradycardia, heart rate 50/min",
+    0,
+    "Bradycardia worsens with systemic beta blockade."
+   ],
+   [
+    "Client with third-degree heart block awaiting a pacemaker",
+    0,
+    "Advanced heart block is a contraindication to beta blockers."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-13",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Purulent discharge suggests bacterial conjunctivitis needing an antibacterial drop",
+  "stem": "A nurse in a school clinic assesses two students with red eyes. Delia, 10, has thick yellow discharge with crusted lashes. Theo, 11, has watery eyes with intense itching and sneezing. Which treatment does the nurse anticipate for Delia?",
+  "st": "Match drainage type to cause, then cause to drug class.",
+  "src": "Ch 59 S10",
+  "o": [
+   [
+    "An ophthalmic antibacterial such as ciprofloxacin",
+    1,
+    "Thick purulent drainage with crusting points to bacterial conjunctivitis, which is treated with an ophthalmic antibacterial."
+   ],
+   [
+    "An oral antihistamine for allergy symptoms",
+    0,
+    "Antihistamines suit Theo's itchy, watery allergic picture, not Delia's purulent infection."
+   ],
+   [
+    "A prostaglandin analog to lower eye pressure",
+    0,
+    "Glaucoma drugs do not treat infection."
+   ],
+   [
+    "An anticholinergic drop to dilate the pupil",
+    0,
+    "Atropine dilates the pupil and does not treat bacterial infection."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-14",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "No contact lenses during bacterial conjunctivitis treatment",
+  "stem": "A nurse is teaching Simone Achterberg, 24, who wears soft contact lenses and has bacterial conjunctivitis treated with ophthalmic ciprofloxacin. Which statement indicates understanding?",
+  "st": "Lenses can harbor bacteria and hold the drug against the eye.",
+  "src": "Std",
+  "o": [
+   [
+    "\"I will wear my glasses until the infection clears.\"",
+    1,
+    "Lenses can trap bacteria and reinfect the eye; Simone should avoid them during treatment and replace contaminated lenses or cases."
+   ],
+   [
+    "\"I can put my lenses in right after each drop.\"",
+    0,
+    "Inserting lenses during an active infection risks reinfection and corneal injury."
+   ],
+   [
+    "\"I will store my lenses in tap water overnight.\"",
+    0,
+    "Tap water can contain organisms that cause serious eye infection."
+   ],
+   [
+    "\"I can wear the same lenses once the redness fades.\"",
+    0,
+    "Lenses worn during infection may be contaminated and should be replaced."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-15",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Ophthalmic ciprofloxacin plus another fluoroquinolone raises tendon rupture risk",
+  "stem": "A nurse is caring for Arnold Feeney, 68, who uses ciprofloxacin eye drops for bacterial conjunctivitis and was just prescribed oral levofloxacin for pneumonia. Which teaching is most important?",
+  "st": "Two drugs from the same class add their boxed-warning risks.",
+  "src": "Ch 59 S10",
+  "o": [
+   [
+    "Report heel or calf pain and rest the limb",
+    1,
+    "Using ciprofloxacin drops with another fluoroquinolone increases the risk of tendon inflammation and rupture, especially in older adults like Arnold."
+   ],
+   [
+    "Expect his eye drops to stain his teeth",
+    0,
+    "Tooth staining is a tetracycline effect, not a fluoroquinolone effect."
+   ],
+   [
+    "Stop the eye drops when the oral antibiotic begins",
+    0,
+    "Each drug treats a different infection; stopping without a prescription is unsafe."
+   ],
+   [
+    "Take both medications with milk to prevent upset",
+    0,
+    "Calcium binds fluoroquinolones and reduces absorption of the oral drug."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-16",
+  "mk": "59",
+  "tp": "b17",
+  "fmt": "mc",
+  "fx": "Eye ointment temporarily blurs vision; apply at bedtime when possible",
+  "stem": "Clara Benedetti, 35, receives an antibacterial eye ointment for conjunctivitis. She reports that her vision is blurry for several minutes after each application. Which response by the nurse is appropriate?",
+  "st": "Distinguish an expected vehicle effect from a red flag.",
+  "src": "Std",
+  "o": [
+   [
+    "\"This is expected; avoid driving until it clears.\"",
+    1,
+    "Ointment forms a film that blurs vision briefly; it is expected and Clara should wait for vision to clear before driving."
+   ],
+   [
+    "\"Stop the ointment and switch to eye drops.\"",
+    0,
+    "Brief blurring does not require stopping a prescribed medication."
+   ],
+   [
+    "\"This means the infection has spread to the cornea.\"",
+    0,
+    "Blurring right after ointment is from the medication film, not a sign of spread."
+   ],
+   [
+    "\"Rinse your eye with water right after applying it.\"",
+    0,
+    "Rinsing washes away the drug before it can work."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-17",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "Atropine eye drops can cause urinary retention in older men with BPH",
+  "stem": "A nurse is caring for Frederick Olsen, 79, who has benign prostatic hyperplasia and receives atropine eye drops for uveitis. Which finding requires follow-up?",
+  "st": "Systemic anticholinergic effects include the bladder.",
+  "src": "Std",
+  "o": [
+   [
+    "Has not voided in 9 hours with lower abdominal fullness",
+    1,
+    "Absorbed atropine blocks bladder contraction; in a man with BPH this can cause acute urinary retention."
+   ],
+   [
+    "Reports stinging when the drops are instilled",
+    0,
+    "Stinging is an expected local effect."
+   ],
+   [
+    "Wears sunglasses because light is bothersome",
+    0,
+    "Photophobia is expected; sunglasses are the correct response."
+   ],
+   [
+    "Reports blurred near vision",
+    0,
+    "Blurred vision from cycloplegia is expected and diminishes over time."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-18",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "mc",
+  "fx": "Atropine dilation can last a week or more; plan around blurred vision",
+  "stem": "A nurse is teaching the parent of Nadia Petrov, 6, who received atropine eye drops for a refraction exam. Which teaching should the nurse include?",
+  "st": "Atropine is the longest-acting dilating drop.",
+  "src": "Ch 59 S5",
+  "o": [
+   [
+    "Blurred vision and light sensitivity may last several days",
+    1,
+    "Atropine's mydriasis and cycloplegia can last 1 to 2 weeks; Nadia may need sunglasses and help with close work at school."
+   ],
+   [
+    "Vision will return to normal within 1 hour",
+    0,
+    "Atropine's effects last much longer than short-acting dilating drops."
+   ],
+   [
+    "Report light sensitivity right away as an emergency",
+    0,
+    "Photophobia is an expected effect that is managed with sunglasses."
+   ],
+   [
+    "Keep her in a dark room until the pupils return to normal",
+    0,
+    "Sunglasses are enough; isolation in a dark room is not needed."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-19",
+  "mk": "59",
+  "tp": "b18",
+  "fmt": "sata",
+  "fx": "Atropine reduces sweating: prevent overheating in children",
+  "stem": "A nurse is teaching the parent of Mateo Alvarez, 4, who is receiving atropine eye drops at home. Which instructions should the nurse include? Select all that apply.",
+  "st": "Atropine blocks acetylcholine everywhere it reaches, including sweat glands.",
+  "src": "Ch 59 S5; Std",
+  "o": [
+   [
+    "Keep him from overheating during hot weather play",
+    1,
+    "Absorbed atropine reduces sweating, so young children can overheat."
+   ],
+   [
+    "Press on the inner corner of the eye after each drop",
+    1,
+    "Nasolacrimal occlusion limits systemic absorption in a small child."
+   ],
+   [
+    "Report a flushed, hot, dry face with a racing heart",
+    1,
+    "These signs suggest systemic anticholinergic toxicity."
+   ],
+   [
+    "Offer sunglasses when he goes outside",
+    1,
+    "Sunglasses manage expected photophobia from pupil dilation."
+   ],
+   [
+    "Give an extra drop if his pupils look small",
+    0,
+    "Extra doses increase toxicity risk; give only as prescribed."
+   ],
+   [
+    "Expect heavy drooling while using the drops",
+    0,
+    "Atropine causes dry mouth, not drooling."
+   ]
+  ]
+ },
+ {
+  "id": "m59b-20",
+  "mk": "59",
+  "tp": "b14",
+  "fmt": "sata",
+  "fx": "Pediatric eye drop administration: positioning and restraint for safety",
+  "stem": "A nurse is instilling atropine eye drops in Liam Okonkwo, 3, who is crying and moving his head. Which actions are appropriate? Select all that apply.",
+  "st": "Safe positioning comes before precision.",
+  "src": "Std",
+  "o": [
+   [
+    "Have a parent hold him with his head stabilized",
+    1,
+    "Stabilizing the head prevents the tip from touching or injuring the eye."
+   ],
+   [
+    "Rest the hand holding the bottle on his forehead",
+    1,
+    "Bracing the hand moves with the child and keeps the tip from striking the eye."
+   ],
+   [
+    "Pull down the lower lid and drop into the pocket",
+    1,
+    "The lower conjunctival sac is the correct target."
+   ],
+   [
+    "Wait until he is calm if the dose is not time-critical",
+    1,
+    "A calmer child allows safer instillation."
+   ],
+   [
+    "Pry his eye open and drop onto the cornea",
+    0,
+    "Dropping onto the cornea is painful and can injure it."
+   ],
+   [
+    "Rinse the dropper tip under the tap afterward",
+    0,
+    "Rinsing contaminates the tip; replace the cap without touching it."
+   ]
+  ]
+ }
+]
