@@ -4,6 +4,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);
 URL=SERVE+'/dist/index.html'
 from playwright.async_api import async_playwright
 ANSQ="""()=>{const r=document.querySelector('#simq .q:not(.graded)');if(!r)return;const o=[...r.querySelectorAll('.qbody .opt')];
+ if(r.querySelector('.bowgrid')){const n={a:2,c:1,m:2};for(const k in n)[...r.querySelectorAll(`.opt[data-k=${k}]`)].slice(0,n[k]).forEach(x=>x.click());return}
  if(o.length){o[0].click();if(o[2]&&!r.querySelector('.box:not(:empty)'))o[2].click();return}
  r.querySelectorAll('tr[data-r]').forEach(t=>t.querySelector('.cell').click());r.querySelectorAll('.dd').forEach(s=>{s.selectedIndex=1;s.dispatchEvent(new Event('change'))});
  const ni=r.querySelector('.numin');if(ni){ni.value='5';ni.dispatchEvent(new Event('input'))}
@@ -52,7 +53,8 @@ async def kbd(b):
     await pg.goto(URL+'#sim');await pg.wait_for_timeout(300)
     for kind in ['sort','order']:
         mid,si=await pg.evaluate(f"(()=>{{for(const m of SIM){{const i=m.steps.findIndex(s=>s.kind==='{kind}');if(i>=0)return [m.id,i]}}}})()")
-        await pg.evaluate(f"SIMS=null;location.hash='{mid}'");await pg.wait_for_timeout(150)
+        await pg.evaluate(f"SIMS=null;if(location.hash==='#{mid}')route();else location.hash='{mid}'");await pg.wait_for_timeout(300)
+        await pg.wait_for_function("typeof SIMS!=='undefined'&&SIMS",timeout=5000)
         await pg.evaluate(f"SIMS.i={si};simPaint(simCur())");await pg.wait_for_timeout(50)
         fi="(document.activeElement&&document.activeElement.classList.contains('sim-chip'))?(document.activeElement.dataset.it||document.activeElement.dataset.i):null"
         where="(()=>{const a=document.activeElement;return a.closest('.sim-tray')?'tray':a.closest('.sim-bucket')?'b'+a.closest('.sim-bucket').dataset.b:a.closest('.sim-seq')?'seq'+a.dataset.q:'none'})()"

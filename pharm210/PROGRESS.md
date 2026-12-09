@@ -1,5 +1,6 @@
 # NURS 210 Pharm Exam 4 lab — progress (exam Thu 12/10/2026)
 Artifact: https://claude.ai/artifact/S1Ptj7Jg7n3mfUSn8jPzK1 (index.html + nurse.b64.txt). Source branch: pharm210-takeover (mirrored to lbc/great-hawking-u89lvy).
+PENDING PUBLISH (12/9 scheduled resume): 94262c3 + copy-protection password lock (71662bd from branch pharm210-takeover, cherry-picked). Tests: smoke 32 views x (1512 light, 390 dark) 0 errors/overflow; lock test ok; play_sim2 28 modules + KEYBOARD FAILS [] (test fixed: bowtie answers, same-hash route, pharm210/tools/_serve.py added so scripts serve pharm210 not the 316 page). play_mock_crash.py/play_nav.py are stale 316 scripts (fail identically on live 94262c3).
 LAST PUBLISHED: 1796808782-225d (12/9 ~10:15 UTC) = commit 94262c3 full build, no PENDING: every section is pharm (NGN 41 cases, Sim Lab 41 modules, Interactions 22 sets, mock bank 501).
 PREVIOUS: 1796808478-ee2c (12/9 ~10:00 UTC) = commit fc6e17d built with PENDING_FILES='mod_sim_*' PENDING_VIEWS=sim
   (41 NGN cases rewritten for pharm, Interactions rewritten, near-dup cleanup in mock bank/meds; Sim Lab still hidden while rewritten).
