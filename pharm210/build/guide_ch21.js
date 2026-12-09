@@ -5,6 +5,18 @@ G.push(
 {id:'b5',ch:'21',bp:5,title:'#5 Topical hydrocortisone: correct use',region:'skin',slides:'Ch 61 S13',
 kc:'Lowest potency, shortest time. Affected skin only, never healthy skin. Usually 4 weeks or less, then a "vacation" if longer is needed. Occlusive dressings and long use of high-potency steroids raise the risk of Cushing syndrome.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> In dermatitis, psoriasis, and seborrheic dermatitis the immune system overreacts in the skin <span class=s>Ch 61 S3</span>. Immune cells release inflammatory chemicals, so the skin turns <b>red, swollen, and itchy</b>.</p>
+<p><b>How the drug fixes it.</b> Hydrocortisone is a corticosteroid: it moves into skin cells and <b>switches off the genes that make inflammatory chemicals</b>. Less inflammation → less redness and itch <span class=s>Ch 61 S13</span>. Think of it as turning down the volume on the immune response in that patch of skin.</p>
+<p><b>Why the rules follow from that.</b></p>
+<ul><li><b>Lowest potency, shortest time</b>: steroids also <b>thin the skin</b> and slow healing. The less you use, the less damage.</li>
+<li><b>Affected skin only</b>: healthy skin has nothing to calm, so it only gets the harm (thinning).</li>
+<li><b>No occlusive dressing</b> unless prescribed: plastic wrap or a tight diaper traps the drug against the skin, so <b>far more is absorbed into the blood</b> → steroid excess, <b>Cushing syndrome</b> <span class=s>Ch 61 S13</span>.</li>
+<li><b>Not on infected skin</b>: the steroid also turns down the defense against germs, so an infection can spread.</li>
+<li><b>4 weeks or less, then a "vacation"</b>: limits thinning and absorption <span class=s>Ch 61 S13</span>.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which action shows the client is using topical hydrocortisone correctly?" You get options about amount, area, covering, and time.</p>
+<p><b>Reasoning:</b> pick the option that keeps exposure LOW: a <b>thin film on the red patches only</b>. Reject anything that adds more drug (thick layer, healthy skin "to prevent spread", plastic wrap overnight, using it for months).</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"A thicker layer works faster." More drug = more absorption, not faster healing.</li><li>Covering the area "to keep the cream on." That is an occlusive dressing.</li><li>Cushing from any steroid cream. The slide ties it to <b>high potency, occlusion, long-term use</b>.</li></ul></div>
 <h4>Drug <span class=s>Ch 61 S13</span></h4>
 <ul><li>Corticosteroids can be <b>topical, oral, or IV</b>; most often <b>topical</b> for skin problems.</li>
 <li><b>No one prototype</b>; <b>hydrocortisone</b> is a commonly used topical preparation.</li></ul>
@@ -23,6 +35,17 @@ body:`
 {id:'b6',ch:'21',bp:6,title:'#6 Doxycycline: how to take to reduce GI upset',region:'skin',slides:'Ch 61 S14',
 kc:'Full glass of water, stay upright at least 30 minutes, may take with food if the stomach is upset. Keep dairy, antacids, calcium, iron and magnesium about 2 hours apart.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Acne and rosacea involve bacteria and inflammation in the hair follicles <span class=s>Ch 61 S8, S14</span>. Doxycycline is a tetracycline antibiotic that calms both <b class=std>Std</b>. The catch: the <b>pill itself irritates</b> the esophagus and stomach, giving <b>epigastric pain and GI distress</b> <span class=s>Ch 61 S14</span>.</p>
+<p><b>How the irritation happens</b> <b class=std>Std</b>. If the capsule sticks in the esophagus it dissolves there and causes a <b>chemical burn</b> (pill esophagitis). Lying down lets it sit there or reflux back up. In the stomach it irritates the lining, which causes nausea.</p>
+<p><b>Why each instruction fixes it</b> <b class=std>Std</b>.</p>
+<ul><li><b>Full glass of water</b> → washes the pill all the way down.</li>
+<li><b>Upright at least 30 minutes, not right before bed</b> → gravity keeps it out of the esophagus.</li>
+<li><b>With food is OK</b> if the stomach is upset → food buffers the lining, and food lowers doxycycline absorption only slightly.</li>
+<li><b>But NOT with milk, antacids, calcium, iron, or magnesium</b> → tetracyclines <b>bind (chelate) these minerals</b> into a clump the gut cannot absorb. The drug stops working. Separate by about 2 hours.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which statement by the client requires further teaching?" One option will sound sensible but uses dairy or an antacid to settle the stomach.</p>
+<p><b>Reasoning:</b> sort options into <b>helps GI upset AND keeps absorption</b> (water, upright, a meal without dairy) versus <b>blocks absorption</b> (milk, yogurt, antacid, iron pill). The second group is wrong.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Take it with milk to protect your stomach." Milk binds the drug.</li><li>"Take it at bedtime so you sleep through the nausea." Lying down → esophagitis.</li><li>"Always take it on an empty stomach." True for older tetracycline; doxycycline may be taken with food.</li></ul></div>
 <h4>Context <span class=s>Ch 61 S14</span></h4>
 <p><b>Tetracycline</b> for <b>acne and rosacea</b>. Side effects on the slide: <b>epigastric pain</b>, <b>GI distress</b>, photosensitivity. The slide asks: <i>How to avoid GI upset? Who should not take this? What teaching can we give?</i></p>
 <h4>How to take it <b class=std>Std</b></h4>
@@ -37,6 +60,16 @@ body:`
 {id:'b7',ch:'21',bp:7,title:'#7 Doxycycline: side effects',region:'skin',slides:'Ch 61 S14',
 kc:'Epigastric pain, GI distress, photosensitivity (slide). Also superinfection (yeast, C. diff) and esophagitis. Avoid in pregnancy and children under 8 (tooth discoloration).',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Doxycycline treats acne and rosacea by stopping bacteria from building proteins <b class=std>Std</b>. Its side effects come from <b>where it goes in the body and what else it hits</b>.</p>
+<p><b>Why each side effect happens.</b></p>
+<ul><li><b>Epigastric pain, GI distress</b> <span class=s>Ch 61 S14</span>: the pill irritates the esophagus and stomach (see #6).</li>
+<li><b>Photosensitivity</b> <span class=s>Ch 61 S14</span>: drug in the skin absorbs UV light and damages skin cells → a <b>sunburn that is worse and faster</b> than usual <b class=std>Std</b>. Fix: sunscreen, hat, sleeves, no tanning beds.</li>
+<li><b>Superinfection</b> <b class=std>Std</b>: it is broad-spectrum, so it also kills the "good" bacteria that keep yeast and <i>C. difficile</i> in check. Result: thrush, vaginal yeast, or watery diarrhea with fever (<i>C. diff</i>: report).</li>
+<li><b>Tooth discoloration</b> <b class=std>Std</b>: tetracyclines bind calcium in <b>developing teeth and bone</b>. That is why it is avoided in <b>pregnancy and children under 8</b>, not an adult problem.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which finding should the nurse report to the provider?" The options mix <b>expected</b> effects (mild nausea, slight stomach upset) with a <b>red flag</b>.</p>
+<p><b>Reasoning:</b> expected = manage with teaching. Red flag = a new problem the drug caused that can get dangerous, such as <b>several watery stools a day with fever</b> (<i>C. diff</i>) or a blistering burn after brief sun.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Sunscreen means tanning beds are fine." UV from any source triggers the reaction.</li><li>Treating new watery diarrhea with fever as "normal GI upset."</li><li>Thinking tooth staining is a risk for an adult. It is a pregnancy and under-8 issue.</li></ul></div>
 <h4>Side effects <span class=s>Ch 61 S14</span></h4>
 <ul><li><b>Epigastric pain</b></li><li><b>GI distress</b></li><li><b>Photosensitivity</b> → sunscreen, hat, covering clothes; no tanning beds <b class=std>Std</b></li></ul>
 <h4>Also <b class=std>Std</b></h4>
@@ -49,6 +82,17 @@ body:`
 {id:'b8',ch:'21',bp:8,title:'#8 Acyclovir use with HSV',region:'skin',slides:'Ch 61 S6, S15',
 kc:'Acyclovir reduces the length and severity of symptoms; it does NOT cure. HSV-1 and HSV-2 are both chronic. Topical or oral.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> After the first infection, herpes simplex <b>hides in nerve cells for life</b> <b class=std>Std</b>. Stress, illness, or sun can wake it up. It travels down the nerve to the skin and makes painful blisters: HSV-1 on the face and neck, HSV-2 on the genitals <span class=s>Ch 61 S6</span>.</p>
+<p><b>How the drug fixes it</b> <b class=std>Std</b>. Acyclovir is a <b>fake DNA building block</b>. Only virus-infected cells activate it. The virus grabs it while copying its DNA, and the chain stops. Fewer new viruses → the outbreak is <b>shorter and milder</b> <span class=s>Ch 61 S15</span>.</p>
+<p><b>Why the teaching follows from that.</b></p>
+<ul><li><b>Not a cure</b> <span class=s>Ch 61 S15</span>: the sleeping virus in the nerve is not copying, so the drug cannot touch it. HSV-1 and HSV-2 stay chronic.</li>
+<li><b>Start at the first tingle or burning</b> <b class=std>Std</b>: the virus copies fastest early, so the drug works best then.</li>
+<li><b>Still contagious</b> <b class=std>Std</b>: virus can shed with or without sores. No sex during lesions or tingling; condoms between outbreaks.</li>
+<li><b>Fluids with oral or IV doses</b> <b class=std>Std</b>: the drug can form crystals in the kidneys.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which statement shows the client understands acyclovir?" The options set "cure" or "can't spread it now" against "shortens outbreaks."</p>
+<p><b>Reasoning:</b> the correct statement matches the slide: it <b>reduces how long and how bad</b> symptoms are. Any statement that says the virus is gone, or that there is no risk of spreading it, needs more teaching.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Finish every pill so the virus is gone." That is antibiotic logic; the virus stays.</li><li>"No sores = no risk of spreading it."</li><li>Confusing antivirals with antifungals (nystatin, ketoconazole) or antibiotics.</li></ul></div>
 <h4>Teaching <span class=s>Ch 61 S15</span></h4>
 <ul><li>Advise the client it <b>reduces length and severity</b> of symptoms.</li><li><b>Not curative</b>: <b>HSV-1 and HSV-2 are both chronic</b>.</li><li>Applied <b>topically</b> or given <b>orally</b>.</li></ul>
 <h4>Viral skin infections <span class=s>Ch 61 S6, S15</span></h4>
@@ -60,6 +104,19 @@ body:`
 {id:'b9',ch:'21',bp:9,title:'#9 Isotretinoin: side effects & teaching',region:'skin',slides:'Ch 61 S12, S17',
 kc:'Birth defects: 2 forms of birth control (most important teaching). No other vitamin A supplements. Very dry lips, skin, eyes; sun sensitivity. Monitor liver function; watch for depression and suicidal ideation.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Acne happens when <b>too much oil (sebum)</b> and dead cells plug hair follicles, bacteria grow in the plug, and the area gets inflamed <span class=s>Ch 61 S8</span>. Severe acne that topical and other oral drugs have not helped needs a stronger fix <span class=s>Ch 61 S17</span>.</p>
+<p><b>How the drug fixes it.</b> Isotretinoin is a strong <b>vitamin A derivative</b>. It <b>shrinks the oil glands</b>, so less oil → fewer plugs, fewer bacteria, less inflammation <span class=s>Ch 61 S17</span>. It turns off the oil supply at the source.</p>
+<p><b>Why the side effects and teaching follow.</b></p>
+<ul><li><b>Very dry lips, skin, eyes</b> <span class=s>Ch 61 S17</span>: oil is cut everywhere, not just on pimples. Expected; manage with lip balm, moisturizer, artificial tears <b class=std>Std</b>.</li>
+<li><b>Sun sensitivity</b> <span class=s>Ch 61 S17</span>: drier, more fragile skin burns easily → sunscreen.</li>
+<li><b>Birth defects → 2 forms of birth control</b> <span class=s>Ch 61 S17</span>: vitamin A–type signals control how a fetus forms, so even short exposure can cause severe defects. Two methods because one can fail. Same reason: <b>no blood donation</b> during therapy and for 1 month after (blood could go to a pregnant person) <b class=std>Std</b>.</li>
+<li><b>No other vitamin A</b> <span class=s>Ch 61 S17</span>: stacking vitamin A → toxicity.</li>
+<li><b>Monitor liver function</b> <span class=s>Ch 61 S17</span>: it can raise liver enzymes (and triglycerides <b class=std>Std</b>).</li>
+<li><b>Depression / suicidal ideation</b> <span class=s>Ch 61 S17</span>: reported with this drug; the cause is not fully understood. Teach the client and family to report mood changes.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "Which teaching is the priority for a client of childbearing potential starting isotretinoin?" Several options are true (dry lips, sunscreen, liver labs).</p>
+<p><b>Reasoning:</b> rank by harm. Dry lips are uncomfortable; a birth defect is permanent. Priority = <b>two forms of contraception</b>. If the question asks for a side effect to <b>report now</b>, pick <b>mood change or suicidal thoughts</b> over dryness.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Dry lips as a reason to stop the drug. It is expected.</li><li>"My multivitamin is fine." Check it for vitamin A.</li><li>Adding a tetracycline (doxycycline) for acne. Together they can raise intracranial pressure <b class=std>Std</b>.</li></ul></div>
 <h4>Drug <span class=s>Ch 61 S12, S17</span></h4>
 <ul><li><b>Retinoid</b> (listed under retinoids <span class=s>Ch 61 S12</span>); a <b>strong retinoid derived from vitamin A</b>.</li>
 <li>For <b>severe acne unresponsive to topical and other oral agents</b>.</li>
@@ -79,6 +136,19 @@ body:`
 {id:'b10',ch:'21',bp:10,title:'#10 Ciprofloxacin: side effects & what to do',region:'ear',slides:'Ch 60 S8 · Ch 59 S10',
 kc:'Tendon pain or swelling: stop and call. Boxed: tendinitis/tendon rupture, peripheral neuropathy, CNS effects (seizures, psychosis, SI), worse myasthenia gravis, QT prolongation. Also N/V, cramping, photosensitivity, superinfection.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> Necrotizing otitis externa is an ear canal infection that has <b>invaded soft tissue and the skull</b>, usually <i>Pseudomonas aeruginosa</i>. It can be fatal <span class=s>Ch 60 S3</span>. Drops cannot reach bone, so it needs a systemic drug: <b>ciprofloxacin IV until stable, then PO</b> <span class=s>Ch 60 S8</span>.</p>
+<p><b>How the drug fixes it</b> <b class=std>Std</b>. Bacteria must unwind and copy their DNA to multiply. Cipro (a fluoroquinolone) <b>jams the enzymes that do this</b> (DNA gyrase), so the bacteria die. It gets into bone and is well absorbed by mouth, which is why IV can switch to PO.</p>
+<p><b>Why the boxed-warning effects follow</b> <span class=s>Ch 60 S8</span>. The drug is not perfectly selective; it also harms some human tissues <b class=std>Std</b>:</p>
+<ul><li><b>Tendons</b> (collagen tissue) → tendinitis, <b>rupture</b> (often the Achilles). Risk is higher over 60 and with corticosteroids <b class=std>Std</b>. Action: <b>stop activity, rest the limb, call the provider</b> at the first pain or swelling.</li>
+<li><b>Nerves</b> → peripheral neuropathy (numbness, tingling, burning): report.</li>
+<li><b>Brain</b> → seizures, psychosis, suicidal ideation (rare): urgent.</li>
+<li><b>Nerve-to-muscle signaling</b> → worsens <b>myasthenia gravis</b> weakness, including breathing muscles.</li>
+<li><b>Heart rhythm</b> → <b>QT prolongation</b>: ECG; avoid other QT drugs.</li>
+<li>Expected and minor: nausea, vomiting, cramping, <b>photosensitivity</b> → sunscreen.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> A client taking cipro reports a new problem. "What should the nurse tell the client to do first?" or "Which report requires immediate follow-up?"</p>
+<p><b>Reasoning:</b> decide whether the complaint is <b>expected</b> (mild nausea: take with water, small meals) or a <b>boxed-warning sign</b> (heel or calf pain, tingling feet, palpitations, fainting). For tendon pain, the action is <b>stop exercising, rest, call</b>, not "ice it and keep going."</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Calling heel pain "just soreness from walking." On a fluoroquinolone, treat it as a tendon warning.</li><li>Taking cipro with an antacid or milk for nausea. Minerals bind it, like doxycycline <b class=std>Std</b>.</li><li>Cipro <b>eye or ear drops</b> carrying the same systemic risk. Drops have little absorption <b class=std>Std</b>; the boxed warning is about IV/PO.</li></ul></div>
 <h4>Drug <span class=s>Ch 60 S8</span></h4>
 <p><b>Fluoroquinolone</b>, prototype ciprofloxacin. <b>Drug of choice for necrotizing otitis externa</b>: <b>IV until stable, then PO</b>.</p>
 <h4>Side effects</h4>
@@ -100,6 +170,18 @@ body:`
 {id:'b11',ch:'21',bp:11,title:'#11 Neomycin–polymyxin B–hydrocortisone: why used',region:'ear',slides:'Ch 60 S5–6',
 kc:'Otic combination for external ear infection (Pseudomonas aeruginosa, Proteus, Staph aureus): two antibiotics kill bacteria, the steroid reduces inflammation. Burning, stinging. Contraindicated with fungal infection.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> In otitis externa, <b>moisture</b> in the canal (swimming, hearing aids, earbuds) softens the skin. Bacteria such as <i>Pseudomonas aeruginosa</i>, <i>Proteus</i>, and <i>Staph aureus</i> grow there <span class=s>Ch 60 S2, S6</span>. The canal gets red, itchy, swollen, and painful, and it may drain <span class=s>Ch 60 S2–3</span>.</p>
+<p><b>How the drug fixes it.</b> It works as a three-part team placed <b>right on the infected skin</b>, which gives a high drug level exactly where it is needed <span class=s>Ch 60 S5</span>:</p>
+<ul><li><b>Neomycin</b> (aminoglycoside) and <b>polymyxin B</b> kill the bacteria <span class=s>Ch 60 S6</span>. Two antibiotics with different targets cover more organisms, and polymyxin covers <i>Pseudomonas</i> <b class=std>Std</b>.</li>
+<li><b>Hydrocortisone</b> (steroid) <b>calms the swelling, itching, and pain</b> <b class=std>Std</b>. As the canal opens, the drops reach the infection.</li></ul>
+<p><b>Why the safety points follow.</b></p>
+<ul><li><b>Burning, stinging</b> <span class=s>Ch 60 S6</span>: liquid on raw, inflamed skin. Expected.</li>
+<li><b>Contraindicated with fungal infection</b> <span class=s>Ch 60 S6</span>: antibiotics do not kill fungi, and the steroid lowers local defenses, so the fungus spreads <b class=std>Std</b>.</li>
+<li><b>Not with a perforated eardrum</b> <b class=std>Std</b>: drops would reach the middle and inner ear, and neomycin can damage hearing (ototoxic).</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "The client asks why the ear drops contain hydrocortisone" or "why this drug was prescribed." The answer has to explain the purpose.</p>
+<p><b>Reasoning:</b> match each part to its job. Antibiotics = kill the external-ear bacteria. Steroid = reduce inflammation (it does not kill germs). The <b>best answer</b> names the infection type (<b>external ear, bacterial</b>) and gives the steroid's role.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"It treats a middle-ear infection." Drops cannot pass an intact eardrum; otitis media gets oral amoxicillin.</li><li>"The steroid fights the infection." It only calms inflammation.</li><li>Using it on a fungal ear infection.</li></ul></div>
 <h4>What each part does <span class=s>Ch 60 S6</span></h4>
 <table class=t><tr><th>Part</th><th>Class / role</th></tr>
 <tr><td>Neomycin</td><td>Antibiotic: <b>aminoglycoside</b></td></tr>
@@ -115,6 +197,17 @@ body:`
 {id:'b12',ch:'21',bp:12,title:'#12 Amoxicillin: side effects',region:'ear',slides:'Ch 60 S5, S9',
 kc:'Rash, glossitis, stomatitis, gastritis, sore throat, N/V/D, superinfection. A common medication for hypersensitivity: check penicillin allergy.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem.</b> In acute otitis media, bacteria from the nose and throat reach the <b>middle ear</b> through the eustachian tube. They are trapped behind the eardrum, which causes pain and decreased hearing <span class=s>Ch 60 S4</span>. Oral amoxicillin is the drug of choice <span class=s>Ch 60 S5</span>.</p>
+<p><b>How the drug fixes it.</b> A bacterium is held together by a <b>cell wall</b>, like a brick wall. Amoxicillin (a penicillin) <b>stops the wall from being built</b>, so the bacterium bursts and dies: it is <b>bactericidal</b> <span class=s>Ch 60 S9</span>.</p>
+<p><b>Why the side effects follow</b> <span class=s>Ch 60 S9</span>.</p>
+<ul><li><b>Nausea, vomiting, diarrhea, gastritis</b>: the drug irritates the gut and kills normal gut bacteria <b class=std>Std</b>.</li>
+<li><b>Superinfection</b>: with the "good" bacteria gone, yeast (thrush, vaginal yeast) or <i>C. difficile</i> overgrow <b class=std>Std</b>.</li>
+<li><b>Glossitis, stomatitis, sore throat</b>: the mouth's normal flora is disrupted too.</li>
+<li><b>Rash / hypersensitivity</b> ("common med for hypersensitivity"): the immune system can mistake penicillin for an invader. Mild = rash. Severe = <b>hives, wheezing, throat or lip swelling = anaphylaxis</b>: stop, call for help, epinephrine <b class=std>Std</b>.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> "A child taking amoxicillin for an ear infection. Which finding requires immediate follow-up?" The options include loose stools, mild nausea, a few flat spots, and <b>noisy breathing with lip swelling</b>.</p>
+<p><b>Reasoning:</b> use ABCs. GI effects are expected (teach, monitor). A finding that threatens the <b>airway</b> is anaphylaxis and comes first. Before the first dose, the key check is <b>penicillin allergy</b>.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>"Stop the drug when the ear stops hurting." Finish the course <span class=s>Ch 60 S11</span>.</li><li>Ranking mild diarrhea above airway swelling.</li><li>Giving another penicillin to a penicillin-allergic client. The slide alternative is a <b>cephalosporin</b> <span class=s>Ch 60 S5</span>.</li></ul></div>
 <h4>Adverse effects <span class=s>Ch 60 S9</span></h4>
 <ul><li><b>Rash</b></li><li>Mouth and GI: <b>glossitis, stomatitis</b>, <b>gastritis</b>, <b>sore throat</b>, <b>nausea, vomiting, diarrhea</b></li><li>Development of <b>superinfections</b></li><li>"<b>Common med for hypersensitivity</b>"</li></ul>
 <h4>Act on <b class=std>Std</b></h4>
@@ -127,6 +220,16 @@ body:`
 {id:'b13',ch:'21',bp:13,title:'#13 Otitis media vs otitis externa: treatment',region:'ear',slides:'Ch 60 S2–5, S7, S10–11',
 kc:'Externa: topical drops first (oral if it reaches the pinna; systemic if deep tissue or immunocompromised; necrotizing = ciprofloxacin IV then PO). Media: oral amoxicillin; cephalosporin if penicillin-allergic.',
 body:`
+<h4>Learn it</h4>
+<p><b>The problem: it is all about the eardrum.</b> The eardrum is a wall. <b>Otitis externa</b> is <b>outside</b> the wall: the canal and pinna, usually from moisture <span class=s>Ch 60 S2</span>. <b>Otitis media</b> is <b>behind</b> the wall in the middle ear, usually after a cold blocks the eustachian tube, and it is more common in children <span class=s>Ch 60 S4</span>.</p>
+<p><b>How treatment follows from where the infection is.</b></p>
+<ul><li><b>Externa → drops.</b> The canal can be reached directly, so topical drops put a high concentration right on the infection <span class=s>Ch 60 S5</span>.</li>
+<li><b>Media → by mouth.</b> Drops cannot pass an intact eardrum, so the drug has to come through the blood: <b>oral amoxicillin</b>, or a <b>cephalosporin</b> if allergic to penicillin <span class=s>Ch 60 S5</span>.</li>
+<li><b>Externa escalation</b> follows how far it has spread: to the pinna → add <b>oral</b>; deep tissue or immunocompromised → <b>systemic</b>; into the skull (<b>necrotizing</b>) → <b>ciprofloxacin IV, then PO</b> <span class=s>Ch 60 S5, S8</span>.</li>
+<li><b>Prevention</b> fights moisture and trauma: earplugs when swimming, dry ears carefully, put nothing in the ear <span class=s>Ch 60 S11</span>.</li></ul>
+<div class=card><p><b>How the exam asks it.</b> Two clients with ear pain: a teen swimmer with an itchy, tender canal and drainage, and a toddler with ear pain and decreased hearing after a cold. "Which treatment does the nurse expect for each?"</p>
+<p><b>Reasoning:</b> first place the infection (canal = outside the eardrum; middle ear = behind it), then match the route: <b>canal → otic drops; middle ear → oral amoxicillin</b>. Pain when the pinna is pulled points to externa <b class=std>Std</b>.</p></div>
+<div class=trap><b>Don't fall for:</b><ul><li>Ear drops for otitis media.</li><li>Oral antibiotics for a simple canal infection. Topical comes first.</li><li><b>Aspirin</b> for a child's ear pain or fever. Reye syndrome risk <b class=std>Std</b>; use acetaminophen or ibuprofen <span class=s>Ch 60 S10</span>.</li></ul></div>
 <h4>Compare</h4>
 <table class=t><tr><th></th><th>Otitis externa ("swimmer's ear")</th><th>Otitis media</th></tr>
 <tr><td>Where</td><td>External ear: inflamed <b>pinna and canal</b> <span class=s>Ch 60 S2–3</span></td><td><b>Middle ear</b> <span class=s>Ch 60 S4</span></td></tr>
