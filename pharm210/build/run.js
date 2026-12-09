@@ -201,7 +201,7 @@ function runBank(){if(RUN_BANK)return RUN_BANK;const gates=[],qs=[],seen=new Set
   const add=q=>{const t=TOPIC(q.tp);if(!t||!q.id||seen.has(q.id))return;seen.add(q.id);
     if(runGateOK(q)){const c=q.o.find(o=>o[1]),rat={};q.o.forEach(o=>rat[runTxt(o[0])]=runTxt(o[2]));const std=/class=['"]?std/.test(q.stem);gates.push([runTxt(q.stem.replace(/<b class=['"]?std['"]?>[^<]*<\/b>/g,'')),runTxt(c[0]),q.o.filter(o=>!o[1]).map(o=>runTxt(o[0])),t.ch,(q.src||'')+(std?(q.src?' · ':'')+'Std':''),runTxt(c[2]),{id:q.id,rat}])}
     else{let x=q;if(q.mon){const m=q.mon;x=Object.assign({},q,{stem:`<p class=run-mon><b>${esc(m.who)}</b> · ${esc(m.dx)}<br>HR ${m.hr} · BP ${esc(m.bp)} · SpO₂ ${m.spo2}% · RR ${m.rr} · T ${esc(m.t)}</p>`+q.stem})}qs.push({q:x,ch:t.ch})}};
-  const pools=[typeof QB!=='undefined'&&QB,typeof SW!=='undefined'&&SW,typeof PM!=='undefined'&&PM,typeof TR!=='undefined'&&TR,typeof MK!=='undefined'&&MK,typeof XQ!=='undefined'&&XQ];
+  const pools=[typeof XR!=='undefined'&&XR,typeof QB!=='undefined'&&QB,typeof SW!=='undefined'&&SW,typeof PM!=='undefined'&&PM,typeof TR!=='undefined'&&TR,typeof MK!=='undefined'&&MK,typeof XQ!=='undefined'&&XQ];
   pools.forEach(p=>p&&p.forEach(add));
   if(typeof NGN!=='undefined')NGN.forEach(c=>{const t=TOPIC(c.tp);if(!t)return;c.items.forEach((q,i)=>{const id=c.id+'-i'+i;qs.push({q:Object.assign({},q,{id,tp:c.tp,stem:runChart(c,i)+q.stem}),ch:t.ch})})});
   return RUN_BANK={gates,qs}}
@@ -289,6 +289,7 @@ Chapter: 50</pre>
 function runTake(kind){const pool=kind==='g'?runPool():runQPool();if(!pool.length)return null;const id=x=>kind==='g'?x[6].id:x.id;
   const all=store.get('runseen',{});let seen=new Set(all[kind]||[]),fresh=pool.filter(x=>!seen.has(id(x)));
   if(!fresh.length){pool.forEach(x=>seen.delete(id(x)));fresh=pool}
+  const xr=fresh.filter(x=>/^xr-/.test(id(x)));if(xr.length)fresh=xr;/* Code Run pool (build/xr_run.js) first */
   const it=fresh[Math.floor(Math.random()*fresh.length)];seen.add(id(it));all[kind]=[...seen];store.set('runseen',all);return it}
 function runStart(review){const th=store.get('runtheme','hall'),sp=RUN_SPEEDS[store.get('runspeed','chill')]||RUN_SPEEDS.chill;
   const queue=review&&RUN_LAST?[...RUN_LAST.missRF.map(m=>({k:'rf',it:m.it})),...RUN_LAST.missQ.map(q=>({k:'q',q}))]:null;
