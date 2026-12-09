@@ -29,6 +29,11 @@
   document.addEventListener('pointerdown',apply,true);
   window.addEventListener('hashchange',apply);
   window.addEventListener('focus',apply);
-  window.LabGuard={isOn:on,set(v){try{localStorage.setItem(KEY,v?'on':'off')}catch(_){}apply()},apply};
+  /* Password lock (Lia 12/9): the setting can only be changed after unlocking. Only the SHA-256 hash is stored.
+     The lock lasts until the page is reloaded or Lock is pressed. Deterrent only, like the guard itself. */
+  const HASH='6bf8b31baab6a02a5d2810f6e335dcaaff83ec5504809f21eac6d1cc2a52e446';let unlocked=false;
+  async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  async function unlock(pw){try{unlocked=(await sha(String(pw||'')))===HASH}catch(_){unlocked=false}return unlocked}
+  window.LabGuard={isOn:on,isUnlocked:()=>unlocked,unlock,lock(){unlocked=false},set(v){if(!unlocked)return;try{localStorage.setItem(KEY,v?'on':'off')}catch(_){}apply()},apply};
   apply();
 })();

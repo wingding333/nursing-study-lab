@@ -9,7 +9,7 @@
 const SET=(()=>{
   const LAND=[['home','Home'],['guide','Study guide'],['quiz','Quiz bank'],['mock','Mock exam'],['ngn','NGN cases'],['sim','Sim lab'],['run','Code Run'],['cram','Cram sheet'],['night','Night before'],['redo','Redo missed']];
   const PROGRESS=['gx','qres','reviewed','intrSeen','intrMiss','mockhist','ngndone','simdone','pmseen','runbest','rfbest','tribest','xbest','drills','meds','spun','cramflag'];
-  let confirmReset=false;
+  let gErr=false,confirmReset=false;
   const reducedOS=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
   const get={
     intrOn:()=>typeof Intr!=='undefined'?Intr.isOn():store.get('intrOn',true),
@@ -88,7 +88,9 @@ const SET=(()=>{
       row('Daily goal','Questions per day.',seg('goal',[['15','15'],['25','25'],['40','40']],'Daily goal'))+
       row('Sound','Game and break audio.',sw('sound','Sound'))+
       row('Code Run party mode','Confetti and color bursts on streaks.',sw('party','Code Run party mode'))+
-      row('Copy protection','Blocks selecting, copying and right-click on study content. Deters casual copying only.',sw('guard','Copy protection')))}
+      row('Copy protection',(typeof LabGuard!=='undefined'&&LabGuard.isUnlocked()?'Unlocked. Blocks selecting, copying and right-click on study content.':'Locked. Enter the password to change this setting.')+(gErr?' <b style="color:var(--bad,#c62828)">Wrong password.</b>':''),
+        typeof LabGuard!=='undefined'&&LabGuard.isUnlocked()?sw('guard','Copy protection')+` <button class=btn data-act=glock>Lock</button>`
+        :`<span class=st-lock style="display:flex;gap:6px;align-items:center"><span aria-hidden=true>🔒</span><input type=password id=gpw autocomplete=off aria-label="Copy protection password" placeholder="Password" style="width:150px;padding:9px 12px;border-radius:10px;border:1px solid var(--line,#8886);background:transparent;color:inherit;font:inherit"><button class=btn data-act=gunlock>Unlock</button></span>`,' st-wide'))}
     ${group('home','Start-up',
       row('Open the lab on','',`<select class=st-sel data-k=landing aria-label="Default section">${LAND.map(([v,l])=>`<option value=${v}${get.landing()===v?' selected':''}>${l}</option>`).join('')}</select>`))}
     ${group('reset','Progress',
@@ -101,6 +103,8 @@ const SET=(()=>{
   function after(){const r=document.getElementById('stroot');if(!r)return;
     r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!r.contains(b))return;
       if(b.dataset.act){const a=b.dataset.act;
+        if(a==='gunlock'){const i=r.querySelector('#gpw');LabGuard.unlock(i?i.value:'').then(ok=>{gErr=!ok;paint();const f=r.querySelector(ok?'[data-k=guard]':'#gpw');if(f)f.focus()});return}
+        if(a==='glock'){LabGuard.lock();gErr=false;paint();return}
         if(a==='test'){if(typeof Intr!=='undefined')Intr.fire();return}
         if(a==='reset'){confirmReset=true;paint();const d=r.querySelector('[data-act=cancelreset]');if(d)d.focus();return}
         if(a==='cancelreset'){confirmReset=false;paint();return}
@@ -110,6 +114,7 @@ const SET=(()=>{
       const k=b.dataset.k;if(!k||!set[k])return;
       if(b.getAttribute('role')==='switch')set[k](!get[k]());else if(b.dataset.v!=null)set[k](b.dataset.v);
       paint()});
+    r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gpw'){e.preventDefault();const b=r.querySelector('[data-act=gunlock]');if(b)b.click()}});
     r.addEventListener('change',e=>{const s=e.target.closest('select[data-k]');if(s&&set[s.dataset.k]){set[s.dataset.k](s.value);paint()}})}
   /* Rail entry (self-injecting; runtime injection). Placed last, after the Rest group. */
   function addNav(){const rail=document.querySelector('nav.rail');if(!rail||typeof rail.querySelector!=='function'||rail.querySelector('button[data-v=settings]'))return;
