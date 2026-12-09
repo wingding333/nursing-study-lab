@@ -36,30 +36,30 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "tension-type headache is the most common headache in the general population",
-  "stem": "A nurse is giving a community talk on headaches. A participant asks which headache type is most common in the general population. Which response by the nurse is accurate?",
-  "st": "Pick the headache type the slides call most common, not the most severe.",
+  "fx": "Mild, intermittent, indistinct pressure headaches fit tension-type headache, the most common type",
+  "stem": "Talia, 16, tells the school nurse she gets mild, on-and-off headaches during exam weeks that feel like vague pressure, with no nausea or light sensitivity. She asks whether she has migraines like her mother. Which response by the nurse is accurate?",
+  "st": "Match the pattern (severity, timing, symptoms) to the headache type before thinking about family history.",
   "src": "Ch 52 S2",
   "o": [
    [
-    "Migraine, because it is both episodic and chronic",
-    0,
-    "Migraine is described as a severe, disabling disorder; the slides do not call it the most common type."
-   ],
-   [
-    "Cluster headache, because attacks recur daily for weeks",
-    0,
-    "Cluster headache is severe and recurrent, but it is far less common than tension-type headache."
-   ],
-   [
-    "Tension-type headache, which is usually mild and intermittent",
+    "This fits tension-type headache, the most common type, often set off by stress.",
     1,
-    "The slides state tension-type headaches are the most common in the general population and are intermittent and mild."
+    "The slides describe tension-type headache as the most common type: intermittent, mild, often indistinct, and triggered by stress."
    ],
    [
-    "Medication-overuse headache, because analgesics are widely used",
+    "This fits migraine, because migraine runs in families and comes and goes in episodes.",
     0,
-    "Medication-overuse headache is a secondary headache in people already taking frequent acute medication; it is not the most common type."
+    "Migraine is severe and disabling with nausea, vertigo or photophobia; she has none of these."
+   ],
+   [
+    "This fits cluster headache, because yours happen during certain weeks of the year.",
+    0,
+    "Cluster headache is severe, one-sided pain behind the eye at the same time daily for weeks."
+   ],
+   [
+    "This fits medication-overuse headache, which is the usual type in teenagers.",
+    0,
+    "Medication-overuse headache needs acute drug use 10 to 15 or more days a month for 3 months."
    ]
   ]
  },
@@ -191,7 +191,7 @@
   "tp": "b2",
   "fmt": "mc",
   "fx": "cluster oxygen is given for about 15 minutes per attack",
-  "stem": "A nurse in the emergency department starts 100% oxygen by non-rebreather mask for Kofi, 38, during a cluster headache attack. He asks how long he will need the mask. Which response by the nurse is accurate?",
+  "stem": "During his third week of cluster attacks, Kofi, 38, receives high-flow oxygen through a face mask in the emergency department. Pacing the room, he wants to know when the treatment will end. Which response by the nurse is accurate?",
   "st": "Recall how long a single oxygen treatment for cluster headache usually runs.",
   "src": "Std",
   "o": [
@@ -344,7 +344,7 @@
   "tp": "b3",
   "fmt": "mc",
   "fx": "Prinzmetal (vasospastic) angina contraindicates sumatriptan",
-  "stem": "A nurse is reviewing a new prescription for sumatriptan for Ottilie, 47, who has migraine. Which finding in her history should prompt the nurse to question the prescription?",
+  "stem": "Ottilie, 47, a teacher with migraine attacks twice a month, is offered sumatriptan by her new primary care provider. While reviewing her cardiology notes, which history finding should the nurse bring to the provider before the first dose?",
   "st": "Sumatriptan constricts blood vessels; look for a condition made worse by vessel spasm.",
   "src": "Ch 52 S10; Std",
   "o": [

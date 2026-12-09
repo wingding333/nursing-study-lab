@@ -274,7 +274,7 @@
   "tp": "b7",
   "fmt": "sata",
   "fx": "Doxycycline side effects",
-  "stem": "A nurse is teaching Aaliyah Grant, 24, about doxycycline. Which side effects should the nurse include? Select all that apply.",
+  "stem": "Aaliyah Grant, 24, starts oral doxycycline for moderate acne and asks what problems the pills might cause. Which effects should the nurse describe? Select all that apply.",
   "st": "Tetracyclines: stomach, sun, and superinfection.",
   "src": "Ch 61 S14; Std",
   "o": [
@@ -353,7 +353,7 @@
   "tp": "b7",
   "fmt": "mc",
   "fx": "Doxycycline is avoided in pregnancy",
-  "stem": "A nurse is reviewing new doxycycline prescriptions for skin conditions. For which client should the nurse question the prescription?",
+  "stem": "A dermatology office nurse is calling four clients to confirm their new doxycycline orders for rosacea, acne, and other skin problems. Whose order should the nurse hold and question?",
   "st": "Tetracyclines affect developing teeth and bone.",
   "src": "Ch 61 S14; Std",
   "o": [
@@ -481,7 +481,7 @@
   "tp": "b8",
   "fmt": "sata",
   "fx": "Acyclovir teaching: glove application, transmission precautions, hydration",
-  "stem": "A nurse is teaching Rafael Quintero, 42, who has an HSV outbreak and is prescribed acyclovir. Which instructions should the nurse include? Select all that apply.",
+  "stem": "Rafael Quintero, 42, has painful genital herpes blisters and leaves the clinic with oral and topical acyclovir. What self-care instructions does the nurse include? Select all that apply.",
   "st": "Protect others, protect the kidneys, and prevent self-spread.",
   "src": "Ch 61 S15; Std",
   "o": [
@@ -694,7 +694,7 @@
   "tp": "b9",
   "fmt": "sata",
   "fx": "Isotretinoin teaching: vitamin A, dryness, testing, no blood donation",
-  "stem": "A nurse is providing teaching to Olivia Standish, 25, who is beginning isotretinoin. Which instructions should the nurse include? Select all that apply.",
+  "stem": "Olivia Standish, 25, has severe nodular acne and picks up her first month of isotretinoin capsules today. Which instructions should the nurse include? Select all that apply.",
   "st": "Think vitamin A toxicity, pregnancy risk, and dryness.",
   "src": "Ch 61 S17; Std",
   "o": [

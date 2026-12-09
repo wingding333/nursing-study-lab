@@ -116,7 +116,7 @@
   "tp": "b10",
   "fmt": "mc",
   "fx": "Question ciprofloxacin in myasthenia gravis",
-  "stem": "A nurse is reviewing new prescriptions for oral ciprofloxacin. For which client should the nurse question the prescription?",
+  "stem": "An urgent care nurse is checking allergy lists and problem lists for four adults being sent home with ciprofloxacin tablets for infection. Whose discharge prescription should the nurse question?",
   "st": "Match the boxed warning to a history item.",
   "src": "Ch 60 S8",
   "o": [
@@ -412,7 +412,7 @@
   "tp": "b12",
   "fmt": "mc",
   "fx": "Amoxicillin hypersensitivity with airway signs is priority",
-  "stem": "A nurse is caring for four clients taking oral amoxicillin. Which client should the nurse see first?",
+  "stem": "In an ear, nose, and throat clinic, four clients taking oral amoxicillin for ear or sinus infections call the nurse line. Which caller should the nurse speak with first?",
   "st": "Airway and breathing outrank GI and mouth complaints.",
   "src": "Ch 60 S9; Std",
   "o": [

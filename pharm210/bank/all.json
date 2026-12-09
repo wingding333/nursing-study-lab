@@ -3,31 +3,46 @@
   "id": "mall-01",
   "mk": "all",
   "tp": "b1",
-  "fmt": "mc",
-  "fx": "Cluster headache risk profile versus tension and migraine profiles",
-  "stem": "A nurse in a neurology clinic is reviewing intake notes for four new clients who report recurring headaches. Which client's history is most consistent with risk for cluster headache?",
-  "st": "Match sex, age, habits and timing to one headache type before looking at symptoms.",
-  "src": "Std",
+  "fmt": "sata",
+  "fx": "Cluster headache risk factors in one client: male 20 to 50, smoking, alcohol during a cluster period, stress",
+  "stem": "Rashad, 31, a firefighter, describes stabbing pain behind his right eye that wakes him at 2 a.m. every night for the past 3 weeks. Which details from his history are risk factors for this type of headache? Select all that apply.",
+  "st": "Name the headache type from the pattern first, then sort each detail by the headache type it belongs to.",
+  "src": "Ch 52 S2; Std",
   "o": [
    [
-    "Priya, 27, whose throbbing headaches with light sensitivity start before each menses",
-    0,
-    "A menstrual trigger with photophobia fits migraine, not cluster headache."
-   ],
-   [
-    "Marisol, 41, a bookkeeper with neck strain who feels a tight band after long shifts",
-    0,
-    "Neck strain, posture and long screen work with band-like pressure fit tension-type headache."
-   ],
-   [
-    "Devon, 34, a man who smokes and has attacks at the same hour nightly for weeks",
+    "He has smoked a pack of cigarettes a day since age 18",
     1,
-    "Male sex, age 20 to 50, tobacco use and a clock-like daily cluster period all point to cluster headache."
+    "Tobacco use is a cluster headache risk factor."
    ],
    [
-    "Walter, 66, who has dull daily pain after taking analgesics 18 days a month",
+    "He drinks two beers each night to help him fall asleep",
+    1,
+    "Alcohol during a cluster period can provoke attacks."
+   ],
+   [
+    "He is a man in his early thirties",
+    1,
+    "Cluster headache is more common in men aged 20 to 50 (Std)."
+   ],
+   [
+    "He reports high stress since a promotion last month",
+    1,
+    "Stress is a listed trigger for cluster headache (Ch 52 S2)."
+   ],
+   [
+    "His headaches began after he got new reading glasses",
     0,
-    "Frequent acute medication use for months describes medication overuse headache."
+    "Eyestrain is a tension-type headache risk factor."
+   ],
+   [
+    "He takes ibuprofen for back pain 20 days each month",
+    0,
+    "Frequent acute analgesic use is a risk for medication-overuse headache."
+   ],
+   [
+    "His sister's headaches start with each menstrual period",
+    0,
+    "Menstruation triggers migraine, and it does not apply to him."
    ]
   ]
  },
@@ -93,30 +108,30 @@
   "mk": "all",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "Do not give a triptan within 24 hours of an ergot",
-  "stem": "Ingrid, 38, comes to urgent care with a migraine that began 7 hours ago. She says she took ergotamine at home 6 hours ago without relief. Her blood pressure is 128/78 mm Hg. Which new prescription should the nurse question?",
-  "st": "When a rescue drug failed, check whether the next one overlaps with it.",
+  "fx": "Ergot-to-triptan spacing: calculate the 24-hour wait before sumatriptan",
+  "stem": "Ingrid, 38, uses ergotamine for some migraine attacks and was just prescribed sumatriptan for others. She took ergotamine at 0800 on Monday and asks when she may first use sumatriptan if that migraine returns. Which response by the nurse is accurate?",
+  "st": "Two vasoconstrictors need a fixed gap; count the hours.",
   "src": "Std",
   "o": [
    [
-    "Dim the room and apply a cool compress",
-    0,
-    "Reducing light helps photophobia and carries no interaction risk."
-   ],
-   [
-    "0.9% sodium chloride 500 mL IV bolus",
-    0,
-    "Fluid is reasonable supportive care and does not interact with ergotamine."
-   ],
-   [
-    "Sumatriptan 6 mg subcutaneously now",
+    "No earlier than 0800 on Tuesday",
     1,
-    "A triptan within 24 hours of an ergot causes additive vasoconstriction and risk of ischemia."
+    "A triptan is not given within 24 hours of an ergot because the combined vasoconstriction can cause ischemia."
    ],
    [
-    "Metoclopramide 10 mg IV for nausea",
+    "As soon as she is sure the ergotamine has failed",
     0,
-    "An antiemetic is a listed adjuvant for migraine nausea and does not add vasoconstriction."
+    "Failure of the ergot does not remove its vasoconstriction; the 24-hour gap still applies."
+   ],
+   [
+    "Any time after 1200 on Monday",
+    0,
+    "Four hours is far short of the required 24-hour separation."
+   ],
+   [
+    "Not until 2 weeks have passed",
+    0,
+    "A 14-day gap applies to MAOIs, not ergot drugs."
    ]
   ]
  },
@@ -158,7 +173,7 @@
   "tp": "b4",
   "fmt": "sata",
   "fx": "Histories that make a naproxen prescription unsafe",
-  "stem": "A nurse is reviewing new prescriptions for naproxen. For which clients should the nurse question the prescription before giving it?",
+  "stem": "A preoperative holding-area nurse finds that the anesthesia team has ordered oral naproxen for postoperative pain for seven clients. For which clients should the nurse question the order before giving it? Select all that apply.",
   "st": "Screen each client for kidney, bleeding, heart, airway and pregnancy risk.",
   "src": "Ch 52 S6",
   "o": [
@@ -311,30 +326,30 @@
   "mk": "all",
   "tp": "b8",
   "fmt": "mc",
-  "fx": "Acyclovir does not cure HSV or end transmission",
-  "stem": "Nadia, 26, is finishing oral acyclovir for a first outbreak of genital herpes. Which statement indicates that she needs further teaching?",
-  "st": "Watch for any statement implying cure.",
-  "src": "Ch 61 S15",
+  "fx": "Acyclovir does not make HSV-1 sores non-contagious: no contact sports until lesions crust",
+  "stem": "Mila, 15, a high school wrestler, has a cluster of cold sores on her lip and starts oral acyclovir. Which instruction by the nurse is accurate?",
+  "st": "Acyclovir shortens the outbreak; ask whether it changes contagiousness.",
+  "src": "Ch 61 S15; Std",
   "o": [
    [
-    "\"I could have more outbreaks later and need treatment again.\"",
-    0,
-    "Recurrence is expected because HSV persists."
-   ],
-   [
-    "\"I'll start my prescribed dose when I first feel tingling.\"",
-    0,
-    "Starting early at the prodrome gives the best effect."
-   ],
-   [
-    "\"This medicine can make an outbreak shorter and less severe.\"",
-    0,
-    "That is the intended effect of acyclovir."
-   ],
-   [
-    "\"Once the sores heal, the virus is gone and my partner is safe.\"",
+    "Avoid skin-to-skin contact sports until the sores fully crust over",
     1,
-    "HSV is chronic; acyclovir shortens outbreaks but does not cure, and the virus can still be passed on."
+    "Acyclovir shortens and eases the outbreak but does not cure HSV or stop spread while lesions are open."
+   ],
+   [
+    "You can wrestle tomorrow because the pills make the sores non-contagious",
+    0,
+    "Acyclovir does not make active lesions non-contagious."
+   ],
+   [
+    "Stop the pills as soon as the tingling and pain go away",
+    0,
+    "The prescribed course should be finished for the best effect."
+   ],
+   [
+    "Borrow a teammate's antiviral cream if you run out",
+    0,
+    "Sharing medication and applicators spreads infection and is unsafe."
    ]
   ]
  },
@@ -445,12 +460,12 @@
   "src": "Std",
   "o": [
    [
-    "Keep the ear dry while bathing",
+    "Keep the ear dry with a petroleum jelly cotton ball when bathing",
     0,
     "Keeping the ear dry is correct for both the infection and the perforation."
    ],
    [
-    "Acetaminophen by mouth for ear pain",
+    "Acetaminophen by mouth every 6 hours for ear pain",
     0,
     "Acetaminophen is an appropriate adjuvant for pain."
    ],
@@ -460,7 +475,7 @@
     "Neomycin is an aminoglycoside that can be ototoxic if it reaches the middle and inner ear through a perforation."
    ],
    [
-    "Return visit to recheck the eardrum",
+    "Return visit in 2 weeks to recheck the eardrum",
     0,
     "Follow-up is appropriate and carries no risk."
    ]
@@ -682,7 +697,7 @@
   "tp": "b17",
   "fmt": "mc",
   "fx": "Question a steroid-only eye drop for bacterial conjunctivitis",
-  "stem": "Sunita, 44, has a red eye with thick yellow discharge and lids stuck shut on waking. Bacterial conjunctivitis is diagnosed. Which prescription should the nurse question?",
+  "stem": "Sunita, 44, a kindergarten teacher, is diagnosed with bacterial conjunctivitis after several children in her class had pink eye. The nurse reviews her discharge orders. Which order should the nurse question?",
   "st": "Separate drugs that kill organisms from drugs that only quiet inflammation.",
   "src": "Std",
   "o": [
@@ -1226,30 +1241,30 @@
   "mk": "all",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Choose noncontrolled atomoxetine with a history of stimulant misuse",
-  "stem": "Jasper, 17, has ADHD and a history of selling prescription stimulants. Which medication order should the nurse expect as the most appropriate choice?",
-  "st": "Pick the option without controlled-substance status.",
-  "src": "Ch 57 S11",
+  "fx": "Dispose of leftover stimulants through a take-back program to prevent diversion",
+  "stem": "Jasper, 17, has switched from methylphenidate to atomoxetine. His mother has 40 leftover methylphenidate tablets and asks what to do with them. Which response by the nurse is best?",
+  "st": "Unused Schedule II tablets are a diversion supply until they are gone.",
+  "src": "Std",
   "o": [
    [
-    "Atomoxetine, with monitoring of mood",
+    "Take them to a drug take-back site or pharmacy kiosk",
     1,
-    "Atomoxetine is not a controlled substance and has low misuse potential; watch for suicidal ideation."
+    "Take-back disposal removes the supply so it cannot be diverted or misused."
    ],
    [
-    "Dextroamphetamine solution, given by a parent",
+    "Keep them locked up in case he needs them again later",
     0,
-    "Dextroamphetamine is Schedule II with high misuse potential."
+    "Stockpiling unused Schedule II tablets keeps the diversion risk; a new prescription would be needed anyway."
    ],
    [
-    "Extended-release methylphenidate, counted weekly",
+    "Give them to a relative whose child also has ADHD",
     0,
-    "Methylphenidate is Schedule II and remains divertible."
+    "Sharing a controlled substance is illegal and dangerous."
    ],
    [
-    "Sodium oxybate at bedtime",
+    "Toss the bottle in the kitchen trash with the label on",
     0,
-    "Sodium oxybate treats narcolepsy and carries an abuse warning."
+    "Pills in household trash can be retrieved and diverted."
    ]
   ]
  },
@@ -1259,7 +1274,7 @@
   "tp": "b29",
   "fmt": "mc",
   "fx": "Haloperidol suits acute positive symptoms better than negative symptoms",
-  "stem": "A nurse is receiving report on four clients. For which client is haloperidol the most expected prescription?",
+  "stem": "At the start of an evening shift on a mixed psychiatric and medical unit, a nurse gets handoff on four clients. Which client is most likely to have haloperidol ordered?",
   "st": "First-generation drugs work best on added behaviors, not lost ones.",
   "src": "Ch 56 S8, S14",
   "o": [
@@ -1290,30 +1305,30 @@
   "mk": "all",
   "tp": "b30",
   "fmt": "mc",
-  "fx": "Prioritize acute dystonia affecting the throat over other EPS",
-  "stem": "Four clients taking haloperidol report new problems. Which client should the nurse see first?",
-  "st": "Among movement effects, ask which one can block the airway.",
-  "src": "Ch 56 S10; Std",
+  "fx": "Syncope with palpitations and low potassium on haloperidol signals QT prolongation: priority over chronic EPS",
+  "stem": "A nurse in a community mental health clinic returns four phone messages from clients who take oral haloperidol. Which client should the nurse call first?",
+  "st": "Ask which effect can cause sudden death, not just discomfort.",
+  "src": "Ch 56 S9-10",
   "o": [
    [
-    "Herman, with a shuffling gait and drooling",
+    "Herman, 61, whose hands tremble and whose steps have become short and shuffling",
     0,
-    "Drug-induced parkinsonism needs follow-up and fall precautions."
+    "Drug-induced parkinsonism needs follow-up and fall precautions but is not immediately life-threatening."
    ],
    [
-    "Quentin, with a twisted neck, upward gaze and trouble swallowing",
+    "Dolores, 52, who fainted after a racing heartbeat; potassium 3.1 mEq/L (3.5 to 5.0)",
     1,
-    "Acute dystonia involving the neck and throat can compromise the airway and needs an anticholinergic promptly."
+    "Haloperidol prolongs the QT interval; syncope with palpitations and hypokalemia suggests torsades, which can cause sudden death."
    ],
    [
-    "Sasha, who paces the hall and says she cannot sit still",
+    "Sasha, 29, who paces all day and says her legs will not let her sit still",
     0,
-    "Akathisia is distressing and needs treatment but does not threaten the airway."
+    "Akathisia is distressing and needs treatment but is not life-threatening."
    ],
    [
-    "Odile, with lip smacking that began months ago",
+    "Odile, 66, whose tongue has darted in and out of her mouth for several months",
     0,
-    "Tardive dyskinesia must be reported but develops slowly."
+    "Tardive dyskinesia must be reported but develops slowly and is not an emergency."
    ]
   ]
  },
@@ -1800,17 +1815,17 @@
     "These suggest pancreatitis, a life-threatening boxed warning that requires stopping valproate and urgent evaluation."
    ],
    [
-    "Simon, on valproate, with a fine hand tremor",
+    "Simon, on valproate, with a fine hand tremor that started last month",
     0,
     "Tremor is a known effect that can be addressed at follow-up."
    ],
    [
-    "Greta, on gabapentin, with mild sleepiness",
+    "Greta, on gabapentin, with mild sleepiness after her evening dose",
     0,
     "Somnolence is an expected effect."
    ],
    [
-    "Louis, on phenytoin, with puffy, overgrown gums",
+    "Louis, on phenytoin, with puffy, overgrown gums at his dental visit",
     0,
     "Gingival hyperplasia needs dental care and is not urgent."
    ]
@@ -1885,30 +1900,30 @@
   "mk": "all",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "Abrupt baclofen withdrawal causes fever and rebound spasticity",
-  "stem": "Solveig, 36, takes baclofen for spasticity and ran out 2 days ago. She is confused, has a temperature of 39.4 C (102.9 F) and severe muscle stiffness. What should the nurse suspect?",
-  "st": "Timing after the last dose is the clue.",
+  "fx": "Baclofen omitted during an NPO admission: clarify to prevent an abrupt-withdrawal reaction",
+  "stem": "Ingeborg, 44, has multiple sclerosis and takes oral baclofen 20 mg three times daily. She is admitted for bowel surgery and is NPO, and the admission orders leave out baclofen. Which action should the nurse take?",
+  "st": "Ask what happens when a GABA derivative is stopped suddenly.",
   "src": "Std",
   "o": [
    [
-    "Usual transient drowsiness",
-    0,
-    "Drowsiness does not explain fever and rigidity."
-   ],
-   [
-    "Baclofen withdrawal",
+    "Ask the provider how baclofen will be continued while she is NPO",
     1,
-    "Abrupt stopping can cause high fever, altered mental status, rebound spasticity and seizures."
+    "Suddenly missing doses can cause withdrawal: high fever, confusion, rebound spasticity and seizures."
    ],
    [
-    "Baclofen overdose",
+    "Hold baclofen until she can eat, then restart the home dose",
     0,
-    "Overdose causes flaccidity and CNS depression, and she has had no drug for 2 days."
+    "Several days without baclofen can trigger withdrawal."
    ],
    [
-    "Neuroleptic malignant syndrome",
+    "Give her home dose with a full glass of water before surgery",
     0,
-    "NMS follows antipsychotic use, which she does not take."
+    "Giving an oral drug against NPO orders without a prescription is outside the plan; the provider decides the route."
+   ],
+   [
+    "Document the omission as an expected result of NPO status",
+    0,
+    "The omission is not benign; it needs clarification, not just documentation."
    ]
   ]
  },

@@ -356,7 +356,7 @@
   "tp": "b37",
   "fmt": "sata",
   "fx": "zolpidem adverse effects: daytime drowsiness, dizziness, nausea, anterograde amnesia",
-  "stem": "A nurse is reviewing adverse effects with Rosamund, 49, who has taken zolpidem nightly for several months. Which effects are listed for zolpidem? Select all that apply.",
+  "stem": "Rosamund, 49, has taken zolpidem nightly for insomnia for several months and wonders whether her symptoms are drug-related. Which effects are listed for zolpidem? Select all that apply.",
   "st": "Recall the slide list; reject effects of other sleep drug classes.",
   "src": "Ch 54 S20, S19, S21",
   "o": [
@@ -398,7 +398,7 @@
   "tp": "b37",
   "fmt": "mc",
   "fx": "hallucinations reported with zolpidem require follow-up",
-  "stem": "A nurse is following up with Horace, 66, who has taken zolpidem for 3 months. Which statement requires the nurse's immediate follow-up?",
+  "stem": "Horace, 66, a retired widower, has taken zolpidem every night for 3 months. During a home visit he mentions several things. Which statement requires the nurse's immediate follow-up?",
   "st": "Separate expected adverse effects from a serious reported reaction.",
   "src": "Ch 54 S20",
   "o": [

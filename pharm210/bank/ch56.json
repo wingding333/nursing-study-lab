@@ -5,7 +5,7 @@
   "tp": "b29",
   "fmt": "mc",
   "fx": "Haloperidol is indicated for Tourette syndrome",
-  "stem": "A nurse is reviewing new prescriptions for haloperidol. For which client is the prescription consistent with an approved use of the drug?",
+  "stem": "An outpatient psychiatry nurse reviews four referrals in which haloperidol has been ordered. Which referral matches an approved indication for haloperidol?",
   "st": "Match the drug to its listed uses, then screen out dementia and non-psychotic complaints.",
   "src": "Ch 56 S8",
   "o": [
@@ -133,7 +133,7 @@
   "tp": "b29",
   "fmt": "sata",
   "fx": "Haloperidol plan: appropriate uses and limits in practice",
-  "stem": "A nurse is teaching a newly licensed nurse about the use of haloperidol. Which statements should the nurse include? Select all that apply.",
+  "stem": "During unit orientation, a charge nurse precepting a newly licensed nurse explains the clinical role of haloperidol on an acute psychiatric unit. Which statements should the charge nurse include? Select all that apply.",
   "st": "Judge each statement alone: use, route, limit, or symptom target.",
   "src": "Ch 56 S8, S14",
   "o": [
@@ -175,7 +175,7 @@
   "tp": "b30",
   "fmt": "mc",
   "fx": "Dystonia: neck twisting and upward eye deviation is priority",
-  "stem": "A nurse is caring for four clients who take haloperidol. Which client should the nurse assess first?",
+  "stem": "On an inpatient psychiatric unit, four clients receiving haloperidol each report a new movement problem at shift change. Which client should the nurse assess first?",
   "st": "Prioritize airway threat and sudden onset over slow or expected effects.",
   "src": "Ch 56 S10",
   "o": [
@@ -509,7 +509,7 @@
   "tp": "b31",
   "fmt": "sata",
   "fx": "Clozapine severe constipation: prevention and reporting",
-  "stem": "A nurse is teaching Julian, 50, who takes clozapine, about bowel health. Which instructions should the nurse include? Select all that apply.",
+  "stem": "Julian, 50, has taken clozapine for treatment-resistant schizophrenia for 2 years and says his bowel movements have slowed. Which instructions should the nurse include? Select all that apply.",
   "st": "Prevent early and report early; do not add anything that slows the gut.",
   "src": "Ch 56 S11, Std",
   "o": [
@@ -625,7 +625,7 @@
   "tp": "b31",
   "fmt": "mc",
   "fx": "Clozapine increases seizure risk",
-  "stem": "A nurse is reviewing the history of Noor, 31, before the first dose of clozapine. Which finding should the nurse report to the provider before giving the drug?",
+  "stem": "Noor, 31, has treatment-resistant schizophrenia and is admitted to begin clozapine titration. While completing the admission database, which part of her history should the nurse bring to the provider before the first dose?",
   "st": "Match each history item to a clozapine boxed risk.",
   "src": "Ch 56 S11",
   "o": [

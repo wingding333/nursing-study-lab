@@ -261,7 +261,7 @@
   "tp": "b16",
   "fmt": "mc",
   "fx": "Timolol eye drops are contraindicated in severe COPD",
-  "stem": "A nurse is reviewing a new prescription for timolol eye drops for Edwin Strand, 73. Which finding in his history should prompt the nurse to contact the provider?",
+  "stem": "Edwin Strand, 73, is newly diagnosed with open-angle glaucoma, and his eye surgeon orders timolol drops. Which finding in his medical history should prompt the nurse to call the surgeon?",
   "st": "Beta blockade can narrow airways; look for the lung condition.",
   "src": "Ch 59 S7",
   "o": [
@@ -581,7 +581,7 @@
   "tp": "b18",
   "fmt": "sata",
   "fx": "Atropine reduces sweating: prevent overheating in children",
-  "stem": "A nurse is teaching the parent of Mateo Alvarez, 4, who is receiving atropine eye drops at home. Which instructions should the nurse include? Select all that apply.",
+  "stem": "Mateo Alvarez, 4, is receiving atropine eye drops at home for amblyopia treatment in July. Which instructions should the nurse give his parent? Select all that apply.",
   "st": "Atropine blocks acetylcholine everywhere it reaches, including sweat glands.",
   "src": "Ch 59 S5; Std",
   "o": [

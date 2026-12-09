@@ -37,7 +37,7 @@
   "tp": "b26",
   "fmt": "mc",
   "fx": "Cardiac dysrhythmia is an adverse effect of dextroamphetamine",
-  "stem": "A nurse is monitoring Aaliyah, 24, who takes dextroamphetamine for narcolepsy. Which finding requires immediate follow-up?",
+  "stem": "Aaliyah, 24, a graduate student with narcolepsy, has taken dextroamphetamine for 6 weeks. At her clinic visit, which finding needs urgent follow-up?",
   "st": "Separate expected stimulant effects from cardiac red flags.",
   "src": "Ch 57 S8-S9",
   "o": [
@@ -101,7 +101,7 @@
   "tp": "b26",
   "fmt": "sata",
   "fx": "Dextroamphetamine contraindications from client history",
-  "stem": "A nurse is reviewing the history of Carmen, 29, who has a new prescription for dextroamphetamine. Which findings should the nurse report as contraindications? Select all that apply.",
+  "stem": "Carmen, 29, is referred for dextroamphetamine. Which items in her intake history are contraindications the nurse should report? Select all that apply.",
   "st": "Screen for heart, blood pressure, agitation, pregnancy, and drug use history.",
   "src": "Ch 57 S8",
   "o": [
@@ -333,7 +333,7 @@
   "tp": "b27",
   "fmt": "sata",
   "fx": "Methylphenidate monitoring: vital signs, sleep, blood counts, skin",
-  "stem": "A nurse is creating a monitoring plan for Grace, 34, who takes extended-release methylphenidate for ADHD. Which items should the nurse include? Select all that apply.",
+  "stem": "Grace, 34, takes extended-release methylphenidate for ADHD. Her nurse practitioner asks the nurse to draft an ongoing monitoring plan. Which items belong in it? Select all that apply.",
   "st": "Tie each item to a listed adverse effect.",
   "src": "Ch 57 S10",
   "o": [
@@ -380,7 +380,7 @@
   "tp": "b27",
   "fmt": "sata",
   "fx": "Methylphenidate contraindications: heart disease, drug misuse, hyperthyroidism",
-  "stem": "A nurse is reviewing the chart of Hector, 40, before he starts methylphenidate. Which findings should the nurse report to the provider as contraindications? Select all that apply.",
+  "stem": "Hector, 40, an accountant, was recently diagnosed with adult ADHD, and methylphenidate is planned. Which items in his medical record are contraindications to this drug? Select all that apply.",
   "st": "Look for heart, thyroid, and substance history.",
   "src": "Ch 57 S10",
   "o": [
@@ -636,7 +636,7 @@
   "tp": "b28",
   "fmt": "sata",
   "fx": "Home measures that prevent stimulant diversion",
-  "stem": "A nurse is teaching the parents of Marcos, 15, how to prevent diversion of his methylphenidate. Which instructions should the nurse include? Select all that apply.",
+  "stem": "The parents of Marcos, 15, worry that classmates might ask him for his methylphenidate pills. How can the family keep his stimulant from being diverted? Select all that apply.",
   "st": "Choose actions that limit access and make missing tablets visible.",
   "src": "Std",
   "o": [
@@ -891,7 +891,7 @@
   "tp": "b27",
   "fmt": "sata",
   "fx": "Guanfacine lowers blood pressure and heart rate",
-  "stem": "A nurse is monitoring Priscilla, 8, whose provider has prescribed guanfacine for ADHD in place of methylphenidate. Which findings should the nurse recognize as possible adverse effects of guanfacine? Select all that apply.",
+  "stem": "Priscilla, 8, has switched from methylphenidate to guanfacine for ADHD. At her 2-week check, which findings could be caused by guanfacine? Select all that apply.",
   "st": "Guanfacine is an antihypertensive: its effects run opposite to a stimulant.",
   "src": "Ch 57 S11, Std",
   "o": [

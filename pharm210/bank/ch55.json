@@ -68,40 +68,45 @@
   "mk": "55",
   "tp": "b32",
   "fmt": "sata",
-  "fx": "Clients needing extra care with fluoxetine",
-  "stem": "A nurse is reviewing a list of clients newly prescribed fluoxetine. Which clients need extra monitoring or provider follow-up? Select all that apply.",
-  "st": "Think boxed warning, glucose, bleeding, and interactions.",
+  "fx": "Fluoxetine extra care found in one client's medication list: anticoagulant, NSAID, insulin, recent MAOI",
+  "stem": "Before Rosa Delgado, 66, starts fluoxetine for depression, the nurse reconciles her home medication list. Which items should the nurse bring to the provider's attention? Select all that apply.",
+  "st": "Screen each item for bleeding, glucose, and serotonin risks.",
   "src": "Ch 55 S12",
   "o": [
    [
-    "Mr. Duarte, 54, with diabetes treated with insulin",
-    1,
-    "Fluoxetine can cause hypoglycemia in clients with diabetes."
-   ],
-   [
-    "Mrs. Ferris, 68, taking warfarin",
+    "Warfarin 5 mg daily for atrial fibrillation",
     1,
     "SSRIs can cause GI bleeding, and an anticoagulant raises that risk."
    ],
    [
-    "Paul, 39, with a healed ankle fracture and no current medicines",
-    0,
-    "No added risk factor is present."
-   ],
-   [
-    "Leila, 45, with seasonal allergies treated with a nasal saline rinse",
-    0,
-    "Neither the condition nor the treatment creates a concern."
-   ],
-   [
-    "Joaquin, 37, who stopped phenelzine 3 days ago",
+    "Insulin glargine at bedtime for diabetes",
     1,
-    "An MAOI is contraindicated with fluoxetine, and 3 days is far too short a washout."
+    "Fluoxetine can cause hypoglycemia in clients with diabetes; glucose needs closer monitoring."
    ],
    [
-    "Kaia, 17, with major depression",
+    "Phenelzine, stopped 4 days ago",
     1,
-    "Children and young adults have a boxed warning for increased suicidal thinking."
+    "Fluoxetine cannot be taken with an MAOI; 4 days is far too short a washout and risks serotonin syndrome."
+   ],
+   [
+    "Ibuprofen 400 mg most days for knee arthritis",
+    1,
+    "An NSAID with an SSRI adds to GI bleeding risk."
+   ],
+   [
+    "Calcium carbonate with vitamin D each morning",
+    0,
+    "This supplement has no interaction of concern with fluoxetine."
+   ],
+   [
+    "Artificial tears for dry eyes",
+    0,
+    "Lubricating eye drops create no added risk."
+   ],
+   [
+    "Levothyroxine 50 mcg before breakfast",
+    0,
+    "Thyroid replacement is not a listed concern with fluoxetine."
    ]
   ]
  },
@@ -372,7 +377,7 @@
   "tp": "b33",
   "fmt": "mx",
   "fx": "Match antidepressant to its mechanism of action",
-  "stem": "A nurse is preparing a teaching chart. For each drug, select its main mechanism of action.",
+  "stem": "To build a one-page antidepressant review, a nurse lists four drugs. For each antidepressant, choose the way it works in the brain.",
   "st": "Class determines mechanism.",
   "src": "Ch 55 S11-S14",
   "rowHead": "Drug",
@@ -410,7 +415,7 @@
   "tp": "b33",
   "fmt": "sata",
   "fx": "Expected adverse effects from venlafaxine serotonin and norepinephrine activity",
-  "stem": "A nurse is teaching Priscilla Vance, 38, about adverse effects of venlafaxine. Which effects should the nurse include? Select all that apply.",
+  "stem": "Priscilla Vance, 38, is starting venlafaxine extended-release for major depression and generalized anxiety and asks what she might feel during treatment. Which effects should the nurse include? Select all that apply.",
   "st": "Think stimulating, sympathetic effects.",
   "src": "Ch 55 S13",
   "o": [
@@ -461,50 +466,50 @@
   "mk": "55",
   "tp": "b34",
   "fmt": "sata",
-  "fx": "Tyramine-rich foods to avoid with phenelzine",
-  "stem": "A nurse is teaching Benedikt Rausch, 51, who is starting phenelzine. Which foods should the client avoid? Select all that apply.",
-  "st": "Aged, cured, and fermented foods hold tyramine.",
+  "fx": "Phenelzine at a cookout: identify tap beer, soy marinade, sauerkraut, and aged cheese",
+  "stem": "Benedikt Rausch, 51, started phenelzine 3 weeks ago and is hosting a backyard barbecue this weekend. Which items should he leave off his own plate? Select all that apply.",
+  "st": "Aged, cured, and fermented foods and drinks hold tyramine.",
   "src": "Ch 55 S14; Std",
   "o": [
    [
-    "Freshly cooked chicken breast",
-    0,
-    "Fresh meat is low in tyramine."
-   ],
-   [
-    "White rice",
-    0,
-    "Rice contains negligible tyramine."
-   ],
-   [
-    "Aged cheddar cheese",
-    1,
-    "Aging produces high tyramine."
-   ],
-   [
-    "Sauerkraut",
-    1,
-    "Fermented vegetables are high in tyramine."
-   ],
-   [
-    "Salami",
-    1,
-    "Cured meats are high in tyramine."
-   ],
-   [
-    "Soy sauce",
-    1,
-    "Fermented soy products are high in tyramine."
-   ],
-   [
-    "Draft beer",
+    "Draft beer from the keg",
     1,
     "Tap beer contains significant tyramine."
    ],
    [
-    "Fresh cottage cheese",
+    "Kebabs marinated overnight in soy sauce",
+    1,
+    "Fermented soy products are high in tyramine."
+   ],
+   [
+    "Sauerkraut on a grilled sausage",
+    1,
+    "Fermented vegetables are high in tyramine."
+   ],
+   [
+    "Aged cheddar slices for the burgers",
+    1,
+    "Aging produces high tyramine."
+   ],
+   [
+    "A freshly grilled hamburger patty",
     0,
-    "Fresh, unaged cheese is low in tyramine."
+    "Fresh meat cooked and eaten right away is low in tyramine."
+   ],
+   [
+    "Corn on the cob with butter",
+    0,
+    "Fresh vegetables and butter are low in tyramine."
+   ],
+   [
+    "Fresh watermelon slices",
+    0,
+    "Fresh fruit is low in tyramine."
+   ],
+   [
+    "Potato salad made that morning",
+    0,
+    "Freshly made foods are low in tyramine."
    ]
   ]
  },
@@ -657,7 +662,7 @@
   "tp": "b35",
   "fmt": "mc",
   "fx": "Question bupropion in a client with a seizure disorder",
-  "stem": "A nurse is reviewing a new prescription for bupropion. Which client history requires the nurse to question the prescription?",
+  "stem": "A family medicine nurse reviews the history of Desmond, 37, before he picks up his first bupropion prescription for depression and smoking cessation. Which history item requires the nurse to question the prescription?",
   "st": "Recall bupropion's most serious adverse effect.",
   "src": "Ch 55 S15; Std",
   "o": [

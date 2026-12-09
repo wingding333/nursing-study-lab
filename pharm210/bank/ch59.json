@@ -37,7 +37,7 @@
   "tp": "b14",
   "fmt": "sata",
   "fx": "Correct eye drop instillation steps",
-  "stem": "A nurse is teaching Mei Lin Zhou, 40, to instill her atropine eye drops. Which steps should the nurse include? Select all that apply.",
+  "stem": "Mei Lin Zhou, 40, will put atropine drops into her own eye twice daily for uveitis. What steps should the nurse demonstrate? Select all that apply.",
   "st": "Think clean, accurate placement, and keeping the drop in the eye.",
   "src": "Ch 59 S5, S12; Std",
   "o": [
@@ -306,7 +306,7 @@
   "tp": "b16",
   "fmt": "mc",
   "fx": "Timolol drops are contraindicated in asthma",
-  "stem": "A nurse is reviewing the histories of four clients who have new prescriptions for timolol eye drops. For which client should the nurse question the prescription?",
+  "stem": "An ophthalmology clinic nurse is screening four clients with open-angle glaucoma before they leave with new timolol eye drop prescriptions. For which client should the nurse question the prescription?",
   "st": "An eye beta blocker can still act on the lungs.",
   "src": "Ch 59 S7; Std",
   "o": [
@@ -338,7 +338,7 @@
   "tp": "b16",
   "fmt": "sata",
   "fx": "Cardiac conditions that contraindicate timolol eye drops",
-  "stem": "A nurse is reviewing the chart of Harold Quint, 76, before giving a first dose of timolol eye drops. Which findings should the nurse report before giving the drug? Select all that apply.",
+  "stem": "Harold Quint, 76, has open-angle glaucoma, and his ophthalmologist ordered timolol eye drops. Before the first drop, which items in his cardiac history should the nurse report? Select all that apply.",
   "st": "Beta blockers slow the heart and weaken contraction.",
   "src": "Ch 59 S7; Std",
   "o": [

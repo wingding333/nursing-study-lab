@@ -333,7 +333,7 @@
   "tp": "b33",
   "fmt": "mc",
   "fx": "Question imipramine in a client with dysrhythmias",
-  "stem": "A nurse is reviewing new antidepressant prescriptions. Which prescription should the nurse question?",
+  "stem": "During morning chart review on an inpatient geriatric psychiatry unit, a nurse finds four antidepressant orders written overnight by the covering provider. Which order should the nurse clarify before the 0900 medication pass?",
   "st": "TCAs: think heart rhythm and overdose toxicity.",
   "src": "Ch 55 S11",
   "o": [
@@ -365,7 +365,7 @@
   "tp": "b33",
   "fmt": "sata",
   "fx": "Managing imipramine anticholinergic and orthostatic effects",
-  "stem": "A nurse is teaching Dorothea Klein, 74, who takes imipramine. Which instructions should the nurse include? Select all that apply.",
+  "stem": "Dorothea Klein, 74, lives alone and takes imipramine, a tricyclic antidepressant, for depression. During a home health visit she reports dizziness when getting up and a dry mouth. Which instructions should the home health nurse include? Select all that apply.",
   "st": "TCAs: anticholinergic plus orthostatic hypotension plus sedation.",
   "src": "Ch 55 S11; Std",
   "o": [
@@ -545,7 +545,7 @@
   "tp": "b35",
   "fmt": "mc",
   "fx": "Bupropion is contraindicated in eating disorders",
-  "stem": "A nurse is reviewing a prescription for bupropion for Selene Varga, 19. Which finding in her history should the nurse report to the provider before the first dose?",
+  "stem": "Selene Varga, 19, a college freshman, asks her campus health center for bupropion to treat depression and help her quit smoking. Which item in her history should the nurse bring to the provider before the first dose?",
   "st": "Bupropion: anything that lowers the seizure threshold.",
   "src": "Std",
   "o": [

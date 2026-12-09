@@ -84,7 +84,7 @@
   "tp": "b1",
   "fmt": "mc",
   "fx": "alcohol during a cluster period can provoke attacks",
-  "stem": "A nurse is providing teaching to Gregory, 38, who is 1 week into a cluster headache period. Which statement by Gregory indicates a need for further teaching?",
+  "stem": "Gregory, 38, is 1 week into a cluster headache period that usually lasts about 6 weeks. He shares his plan for getting through it. Which part of his plan needs correction?",
   "st": "Further teaching means find the statement that raises risk.",
   "src": "Std",
   "o": [
@@ -720,7 +720,7 @@
   "tp": "b4",
   "fmt": "mc",
   "fx": "naproxen carries a boxed warning for MI and stroke",
-  "stem": "A nurse is following up by phone with Leonard, 67, who has hypertension and has taken naproxen daily for 2 weeks. Which report requires immediate follow-up?",
+  "stem": "Leonard, 67, has hypertension and has used over-the-counter naproxen every day for 2 weeks for knee pain. He calls the clinic nurse line describing several new symptoms. Which report requires immediate follow-up?",
   "st": "Separate nuisance effects from the boxed warnings.",
   "src": "Ch 52 S6",
   "o": [
@@ -752,7 +752,7 @@
   "tp": "b3",
   "fmt": "mc",
   "fx": "ergotamine with CYP3A4 inhibitors causes vasospasm and ischemia",
-  "stem": "A nurse is reviewing prescriptions for Mei, 39, who takes ergotamine for migraine and now has a sinus infection. Which new prescription should the nurse question?",
+  "stem": "Mei, 39, takes ergotamine for migraine attacks. Today she sees her primary care provider for a sinus infection, and four new medications are ordered. Which new prescription should the nurse question?",
   "st": "Boxed warning: watch for strong CYP3A4 inhibitors such as some macrolides and azoles.",
   "src": "Ch 52 S9",
   "o": [

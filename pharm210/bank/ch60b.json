@@ -5,7 +5,7 @@
   "tp": "b10",
   "fmt": "mc",
   "fx": "Ciprofloxacin can cause hypoglycemia in clients with diabetes; check glucose",
-  "stem": "A nurse is caring for Winston Abara, 70, who takes glipizide for type 2 diabetes and started oral ciprofloxacin for necrotizing otitis externa. He is sweaty, shaky and confused. Which action should the nurse take first?",
+  "stem": "Winston Abara, 70, has type 2 diabetes managed with glipizide. On day 3 of oral ciprofloxacin for necrotizing otitis externa, his daughter finds him sweaty, shaky and confused at lunchtime. What should the nurse do first?",
   "st": "Fluoroquinolones disturb glucose; check before you treat.",
   "src": "Std",
   "o": [
@@ -110,30 +110,30 @@
   "mk": "60",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Frequent watery diarrhea on ciprofloxacin: report for C. difficile testing",
-  "stem": "A nurse is caring for Gordon Fairweather, 66, on day 6 of IV ciprofloxacin. He has had 7 watery stools in 24 hours with cramping and temperature 38.4 C (101.1 F). Which action should the nurse take?",
-  "st": "Separate mild GI upset from a superinfection.",
-  "src": "Ch 60 S8; Std",
+  "fx": "New burning and tingling in the feet on ciprofloxacin (boxed peripheral neuropathy): hold and report",
+  "stem": "Gordon Fairweather, 66, is on day 6 of oral ciprofloxacin for necrotizing otitis externa. He reports new burning and pins-and-needles in both feet. He does not have diabetes. Which action should the nurse take?",
+  "st": "Sort expected effects from boxed-warning effects.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Notify the provider and obtain a stool sample",
+    "Hold the next dose and notify the provider today",
     1,
-    "Frequent watery stool with fever suggests Clostridioides difficile infection after antibiotic therapy and needs testing."
+    "Peripheral neuropathy is a boxed-warning effect of ciprofloxacin and can become permanent."
    ],
    [
-    "Give loperamide and continue to monitor",
+    "Reassure him that tingling is expected and will fade",
     0,
-    "Antidiarrheals can retain toxin and worsen C. difficile colitis."
+    "Neuropathy is not an expected, self-limited effect."
    ],
    [
-    "Document expected mild GI upset from the drug",
+    "Give the next dose with food to lessen the tingling",
     0,
-    "Seven stools with fever is more than mild GI upset."
+    "Food eases GI upset but does nothing for nerve injury."
    ],
    [
-    "Encourage yogurt and recheck stool in 2 days",
+    "Apply warm soaks to his feet and recheck tomorrow",
     0,
-    "Delaying evaluation risks dehydration and severe colitis."
+    "Delaying evaluation risks permanent nerve damage."
    ]
   ]
  },
@@ -526,30 +526,30 @@
   "mk": "60",
   "tp": "b13",
   "fmt": "mc",
-  "fx": "Avoid aspirin for ear pain and fever in children because of Reye syndrome",
-  "stem": "A nurse is caring for Ethan Brooks, 6, who has otitis media and a temperature of 38.9 C (102 F). Which prescription should the nurse question?",
-  "st": "One adjuvant on the slides is unsafe for children with viral illness.",
-  "src": "Ch 60 S10; Std",
+  "fx": "Otitis media adjuvant after a GI bleed: acetaminophen for pain and fever, not aspirin or an NSAID",
+  "stem": "Lorraine Pike, 58, has acute otitis media and starts oral amoxicillin. She had a bleeding duodenal ulcer last year and asks what she can take for ear pain and a temperature of 38.3 C (100.9 F). Which adjuvant should the nurse expect the provider to recommend?",
+  "st": "Adjuvants treat pain and fever; choose the one that fits her GI history.",
+  "src": "Ch 60 S9-10; Std",
   "o": [
    [
-    "Aspirin 325 mg orally every 6 hours",
+    "Acetaminophen every 6 hours as needed",
     1,
-    "Aspirin in children is linked to Reye syndrome; acetaminophen or ibuprofen is used for pain and fever."
+    "Acetaminophen relieves pain and fever without the GI bleeding risk of salicylates and NSAIDs."
    ],
    [
-    "Amoxicillin suspension twice daily",
+    "Aspirin 650 mg every 4 hours as needed",
     0,
-    "Oral amoxicillin is the drug of choice for otitis media."
+    "Aspirin irritates the stomach lining and impairs platelets, so it is risky after a bleeding ulcer."
    ],
    [
-    "Acetaminophen by weight every 6 hours",
+    "Ibuprofen 400 mg every 6 hours as needed",
     0,
-    "Acetaminophen is a safe adjuvant for pain and fever in children."
+    "NSAIDs raise the risk of a recurrent GI bleed."
    ],
    [
-    "Ibuprofen by weight every 8 hours",
+    "Neomycin-polymyxin B-hydrocortisone ear drops",
     0,
-    "Ibuprofen is a safe adjuvant for children with otitis media."
+    "These drops treat otitis externa; they do not treat a middle-ear infection behind an intact eardrum."
    ]
   ]
  },

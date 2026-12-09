@@ -101,7 +101,7 @@
   "tp": "b38",
   "fmt": "sata",
   "fx": "report sore throat, fever, bruising, jaundice: phenytoin marrow and liver reactions",
-  "stem": "A nurse is teaching Delphine, 55, who has taken phenytoin for 2 years. Which findings should the nurse instruct her to report promptly because they can signal an uncommon but serious reaction? Select all that apply.",
+  "stem": "Delphine, 55, has taken phenytoin for 2 years. At her annual epilepsy visit, the nurse reviews rare but serious reactions. Which symptoms should Delphine call about promptly? Select all that apply.",
   "st": "The slides list allergy, hepatitis, nephritis, bone marrow depression, and confusion as uncommon reactions.",
   "src": "Ch 53 S20",
   "o": [
@@ -540,30 +540,30 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "take gabapentin with food to lessen GI upset",
-  "stem": "A nurse is caring for Philomena, 59, who takes gabapentin for neuropathic pain and reports nausea and indigestion after each dose. Which instruction should the nurse give?",
-  "st": "The slides give one simple administration tip for gabapentin GI effects.",
+  "fx": "Evaluate the client's gabapentin routine: doses with meals lessen GI upset",
+  "stem": "Philomena, 59, has diabetic neuropathy and started gabapentin last week. On a follow-up phone call, the nurse asks how she has been taking it. Which statement indicates correct understanding?",
+  "st": "The slides give one administration tip for gabapentin; find the routine that follows it.",
   "src": "Ch 53 S18",
   "o": [
    [
-    "Take each dose with food",
+    "\"I take my capsule with breakfast and with supper.\"",
     1,
-    "The slides teach taking gabapentin with food to lessen GI upset."
+    "Taking gabapentin with food lessens GI upset (Ch 53 S18)."
    ],
    [
-    "Stop the drug until the nausea passes",
+    "\"I take it on an empty stomach so it works faster.\"",
     0,
-    "Gabapentin should not be stopped abruptly."
+    "An empty stomach increases nausea and dyspepsia; the slides teach taking it with food."
    ],
    [
-    "Take it with an antacid to coat the stomach",
+    "\"I swallow it with my antacid to protect my stomach.\"",
     0,
-    "Antacids lower gabapentin absorption and should be separated by 2 hours."
+    "Antacids reduce gabapentin absorption; doses are separated by 2 hours."
    ],
    [
-    "Take the whole day's dose at bedtime",
+    "\"I skip the evening dose whenever my stomach is upset.\"",
     0,
-    "Changing the schedule is a provider decision and does not address GI upset."
+    "Skipping doses is not the fix for GI upset, and gabapentin should not be stopped abruptly."
    ]
   ]
  },
@@ -604,40 +604,45 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "sata",
-  "fx": "gabapentin guidance: no driving until response known, avoid alcohol, report edema",
-  "stem": "A nurse is providing guidance to Henrietta, 61, who has a new prescription for gabapentin for postherpetic neuralgia. Which instructions should the nurse include? Select all that apply.",
-  "st": "Guidance follows the drug's CNS effects and peripheral effects.",
-  "src": "Ch 53 S18; Std",
+  "fx": "Gabapentin travel guidance: carry enough to avoid an abrupt stop, take with food, manage dry mouth, report suicidal thoughts",
+  "stem": "Ezekiel, 47, takes gabapentin for restless legs syndrome (an off-label use) and leaves tomorrow for a 2-week overseas work trip. Which guidance should the nurse give? Select all that apply.",
+  "st": "Think about what can go wrong when routines change: running out, skipped meals, missed doses.",
+  "src": "Ch 53 S17-18; Std",
   "o": [
    [
-    "Do not drive until you know how this drug affects you",
+    "Pack enough capsules for the whole trip plus a few extra days",
     1,
-    "Dizziness, somnolence and ataxia impair driving."
+    "Running out would stop gabapentin abruptly, which the slides warn against."
    ],
    [
-    "Avoid alcohol while taking this drug",
+    "Take each dose with a meal or a snack",
     1,
-    "Alcohol adds CNS depression."
+    "Food lessens gabapentin GI upset (Ch 53 S18)."
    ],
    [
-    "Report swelling in your ankles or rapid weight gain",
+    "Use sugar-free gum or sips of water for dry mouth",
     1,
-    "Peripheral edema and weight gain occur with gabapentin."
+    "Dry mouth is a listed adverse effect; simple measures relieve it."
    ],
    [
-    "Hold on to railings because it can affect your balance",
+    "Call your provider if you have thoughts of harming yourself",
     1,
-    "Ataxia increases fall risk."
+    "Suicidal ideation is a listed adverse effect and needs prompt follow-up."
    ],
    [
-    "Take an extra dose whenever pain flares",
+    "Skip your doses on travel days so you stay alert",
     0,
-    "Extra doses increase sedation and ataxia; follow the prescribed schedule."
+    "Skipping doses risks an abrupt-stop reaction; avoid driving if drowsy instead."
    ],
    [
-    "Expect the drug to cure the shingles virus",
+    "Take it together with an antacid when your stomach is upset",
     0,
-    "Gabapentin treats nerve pain; it does not treat the virus."
+    "Antacids lower gabapentin absorption; separate them by 2 hours."
+   ],
+   [
+    "Double the next dose if you miss one while changing time zones",
+    0,
+    "Doubling increases dizziness, somnolence and ataxia."
    ]
   ]
  },

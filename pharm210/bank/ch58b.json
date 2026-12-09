@@ -133,7 +133,7 @@
   "tp": "b20",
   "fmt": "mc",
   "fx": "Question chlordiazepoxide in severe hepatic disease",
-  "stem": "A nurse is reviewing prescriptions for clients on a medical unit. For which client should the nurse question a prescription for chlordiazepoxide?",
+  "stem": "A float nurse on a general medicine floor sees chlordiazepoxide ordered for four clients with different diagnoses. For which client should the nurse question the chlordiazepoxide order?",
   "st": "This drug is cleared by the liver; find the client who cannot clear it.",
   "src": "Ch 58 S11",
   "o": [
@@ -527,7 +527,7 @@
   "tp": "b24",
   "fmt": "mc",
   "fx": "Opioid withdrawal is rarely fatal; alcohol withdrawal can be life-threatening",
-  "stem": "A nurse on a detoxification unit receives report on four clients. Which client should the nurse assess first?",
+  "stem": "At 0700 a nurse on a substance use detoxification unit receives handoff on four clients withdrawing from alcohol or opioids. Which client should the nurse assess first?",
   "st": "Compare which withdrawal syndrome can kill.",
   "src": "Std",
   "o": [

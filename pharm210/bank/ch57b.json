@@ -52,7 +52,7 @@
   "tp": "b26",
   "fmt": "mc",
   "fx": "Amphetamines are not given within 14 days of an MAOI",
-  "stem": "A nurse is reviewing the medication history of Rhonda Ellison, 42, before her first dose of dextroamphetamine for narcolepsy. Which finding should the nurse report to the provider?",
+  "stem": "Rhonda Ellison, 42, a night-shift worker with narcolepsy, is about to begin dextroamphetamine. During medication reconciliation, which item on her list should the nurse bring to the provider?",
   "st": "Stimulant plus MAOI means hypertensive crisis.",
   "src": "Std",
   "o": [
@@ -275,30 +275,30 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "mc",
-  "fx": "Do not crush or chew extended-release methylphenidate",
-  "stem": "The parent of Silas Henley, 10, says Silas cannot swallow his extended-release methylphenidate tablet, so she crushes it into applesauce. Which response is best?",
-  "st": "Extended-release means intact.",
-  "src": "Std",
+  "fx": "Methylphenidate monitoring: exfoliative dermatitis and alopecia are reportable skin effects",
+  "stem": "At a monthly ADHD medication check, a school-based clinic nurse reviews findings for Silas Henley, 10, who has taken methylphenidate for 3 months. Which finding should the nurse report to the provider today?",
+  "st": "Skin and hair are on the methylphenidate adverse-effect list; mild expected changes are not.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Crushing releases the whole dose at once; ask the provider about another form.",
+    "Red, peeling skin patches on his trunk with thinning hair",
     1,
-    "Crushing defeats the extended-release design and gives a large dose at once."
+    "Exfoliative dermatitis and alopecia are listed adverse effects that need provider evaluation."
    ],
    [
-    "That is fine as long as he eats all of the applesauce right away.",
+    "Eats less at lunch but his weight is unchanged since last month",
     0,
-    "Eating all of it still delivers the dose too fast."
+    "Mild appetite suppression with stable weight is expected; keep tracking weight and growth."
    ],
    [
-    "Mix it in hot cocoa instead so it dissolves better.",
+    "Falls asleep about 30 minutes later than before treatment",
     0,
-    "Dissolving also defeats extended release, and caffeine adds stimulation."
+    "Mild insomnia is common; adjusting dose timing is addressed at routine follow-up."
    ],
    [
-    "Give half the tablet crushed and the other half whole in pudding.",
+    "Heart rate 96/min, up from 88/min before the drug was started",
     0,
-    "Splitting and crushing still alter the release."
+    "A small rise within the normal range for his age is expected; tachycardia or irregular rhythm would need reporting."
    ]
   ]
  },

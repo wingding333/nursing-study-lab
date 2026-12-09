@@ -116,7 +116,7 @@
   "tp": "b20",
   "fmt": "mc",
   "fx": "Opioids with chlordiazepoxide cause respiratory depression (boxed warning)",
-  "stem": "A nurse is reviewing new prescriptions for Marguerite Hale, 52, who is taking chlordiazepoxide. Which prescription should the nurse question?",
+  "stem": "Marguerite Hale, 52, takes chlordiazepoxide during alcohol detoxification and now has back pain after a fall. Her admission orders are updated. Which new prescription should the nurse question?",
   "st": "Look for the second CNS depressant with a boxed warning.",
   "src": "Ch 58 S11; Ch 54 S14",
   "o": [
@@ -491,7 +491,7 @@
   "tp": "b23",
   "fmt": "mc",
   "fx": "Disulfiram does not reduce alcohol cravings",
-  "stem": "A nurse has taught Imani Carter, 33, about disulfiram. Which client statement indicates a need for further teaching?",
+  "stem": "Imani Carter, 33, is beginning disulfiram as part of outpatient alcohol use disorder treatment. After the education session, which of her statements shows a misunderstanding?",
   "st": "Further teaching means find the wrong statement. Separate aversion from anticraving.",
   "src": "Ch 58 S12",
   "o": [
@@ -555,7 +555,7 @@
   "tp": "b24",
   "fmt": "mx",
   "fx": "Differentiate methadone, naltrexone, and buprenorphine",
-  "stem": "A nurse is comparing medications used for opioid use disorder. For each description, select the medication it describes.",
+  "stem": "Three medications for opioid use disorder are on a nursing quiz. For each description, choose the medication it describes.",
   "st": "Sort by receptor action: full agonist, antagonist, or partial agonist.",
   "src": "Ch 58 S13-14",
   "rowHead": "Description",
@@ -598,7 +598,7 @@
   "tp": "b24",
   "fmt": "mc",
   "fx": "Sublingual buprenorphine must dissolve, not be swallowed or chewed",
-  "stem": "A nurse is teaching Kayla Winters, 27, about sublingual buprenorphine. Which statement by the client indicates a need for further teaching?",
+  "stem": "Kayla Winters, 27, is starting buprenorphine sublingual tablets at an office-based opioid treatment program. Which statement she makes during the first visit shows the nurse she needs more instruction?",
   "st": "Route matters: where is this drug absorbed?",
   "src": "Ch 58 S14",
   "o": [
@@ -662,7 +662,7 @@
   "tp": "b24",
   "fmt": "mc",
   "fx": "Naltrexone can injure the liver; report jaundice and dark urine",
-  "stem": "A nurse is following up with Joanna Krol, 45, who has taken naltrexone for 6 weeks. Which finding requires immediate follow-up?",
+  "stem": "Joanna Krol, 45, has taken naltrexone for alcohol use disorder for 6 weeks. At her outpatient check-in, which finding requires immediate follow-up?",
   "st": "Match the serious organ toxicity of naltrexone to the finding.",
   "src": "Ch 58 S14",
   "o": [

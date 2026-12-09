@@ -133,12 +133,12 @@ MD.mc('ssri-b4','b32','Fluoxetine: 2–4 weeks onset','Mr. Jones, day 5 on fluox
  ['"Stop it."',0,'No.'],
  ['"Add an MAOI."',0,'Dangerous.']],
  'Onset time.','Ch 55 S8'),
-MD.mc('ssri-b5','b32','Fluoxetine extra care: diabetes (hypoglycemia)','Ms. King, 50, has type 1 diabetes and starts fluoxetine. Teaching?',[
- ['Check glucose more often',1,'S12.'],
- ['Stop taking insulin',0,'No.'],
- ['Avoid direct sunlight',0,'No.'],
- ['Avoid aged cheese',0,'MAOI.']],
- 'Special population.','Ch 55 S12')],
+MD.mc('ssri-b5','b32','Fluoxetine extra care: daily NSAID user (GI bleeding)','Mr. Ruiz, 72, takes naproxen daily for arthritis and starts fluoxetine. Which finding should he report?',[
+ ['Black, tarry stools',1,'SSRI + NSAID raises GI bleeding risk (S12).'],
+ ['Mild nausea in week 1',0,'Expected GI upset.'],
+ ['Trouble falling asleep',0,'Known effect; take in AM.'],
+ ['Mild dry mouth',0,'Minor; sip water.']],
+ 'Bleeding risk.','Ch 55 S12')],
 hard:[
 MD.sata('ssri-h1','b32','Fluoxetine: who needs extra care','Which clients need extra care with fluoxetine?',[
  ['Adolescent with depression',1,'Black box (S12).'],

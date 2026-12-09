@@ -5,7 +5,7 @@
   "tp": "b38",
   "fmt": "mc",
   "fx": "phenytoin causes gingival hyperplasia; needs oral care and dental visits",
-  "stem": "A nurse is providing teaching to the parent of Noah, 9, who is starting phenytoin. Which statement by the parent indicates a need for further teaching?",
+  "stem": "Noah, 9, has a new seizure disorder and goes home on phenytoin. His father reviews the family plan for the coming months with the nurse. Which plan shows the father needs more teaching?",
   "st": "Think about the gum effect that is common in children.",
   "src": "Ch 53 S20",
   "o": [
@@ -37,7 +37,7 @@
   "tp": "b38",
   "fmt": "sata",
   "fx": "phenytoin teaching: medical ID, no abrupt stop, levels, rash",
-  "stem": "A nurse is preparing discharge teaching for Aaliyah, 22, who has a new prescription for phenytoin. Which of the following instructions should the nurse include? Select all that apply.",
+  "stem": "Aaliyah, 22, had a tonic-clonic seizure at work and is being discharged from the emergency department with a new phenytoin prescription. Which discharge instructions should the nurse include? Select all that apply.",
   "st": "Safety teaching for antiseizure drugs: identify, adhere, monitor, report.",
   "src": "Ch 53 S20; Std",
   "o": [
@@ -115,30 +115,30 @@
   "mk": "53",
   "tp": "b38",
   "fmt": "mc",
-  "fx": "nystagmus and level above 20 mcg/mL indicate phenytoin toxicity",
-  "stem": "A nurse is caring for Raymond, 58, who takes phenytoin. His serum phenytoin level is 28 mcg/mL (10 to 20 mcg/mL). Which finding should the nurse expect?",
-  "st": "A high level produces CNS signs, starting with the eyes and balance.",
+  "fx": "Teach family to report phenytoin toxicity signs at home: nystagmus with unsteady gait",
+  "stem": "Raymond, 58, takes phenytoin, and his wife fills his weekly pill organizer. Which change in Raymond would suggest that his level is too high and should be called in?",
+  "st": "A high level shows up first in the eyes and balance.",
   "src": "Ch 53 S20; Std",
   "o": [
    [
-    "Nystagmus with marked lethargy",
+    "Jerky side-to-side eye movements with an unsteady walk",
     1,
-    "These are signs of toxicity consistent with his level of 28 mcg/mL."
+    "Nystagmus and ataxia are signs of a toxic phenytoin level (above 20 mcg/mL); a level and dose review are needed."
    ],
    [
-    "Overgrowth of the gum tissue",
+    "Gums that look slightly fuller and bleed when he brushes",
     0,
-    "Gingival hyperplasia is a long-term adverse effect, not the marker of an acute high level."
+    "Gingival hyperplasia is a common long-term effect managed with oral care and dental visits."
    ],
    [
-    "A breakthrough tonic-clonic seizure",
+    "A few more hairs on his arms and back than before",
     0,
-    "Seizures are the main concern when the level is too low."
+    "Hirsutism is a cosmetic effect, not a sign of toxicity."
    ],
    [
-    "Hyperactivity with an inability to sleep",
+    "Urine that looks pinkish-brown but has no odor",
     0,
-    "High levels depress the CNS and cause lethargy, which can progress to coma."
+    "Phenytoin can harmlessly tint urine pink to red-brown (Std)."
    ]
   ]
  },
@@ -195,7 +195,7 @@
   "tp": "b39",
   "fmt": "mc",
   "fx": "abdominal pain with vomiting on valproate suggests pancreatitis",
-  "stem": "A nurse is assessing Tyrone, 19, who has taken valproate for 3 months. Which finding requires immediate follow-up?",
+  "stem": "Tyrone, 19, has juvenile myoclonic epilepsy and has taken valproate for 3 months. At his clinic visit he lists recent symptoms. Which one needs urgent follow-up?",
   "st": "Find the sign of a boxed-warning emergency among common GI effects.",
   "src": "Ch 53 S22",
   "o": [
@@ -392,7 +392,7 @@
   "tp": "b39",
   "fmt": "mc",
   "fx": "significant hepatic impairment contraindicates valproate",
-  "stem": "A nurse is reviewing new prescriptions for valproate. For which client should the nurse question the prescription?",
+  "stem": "An epilepsy clinic nurse is screening four clients whose neurologist plans to start divalproex (valproate) this month. Whose plan should the nurse question?",
   "st": "Which organ failure is a listed contraindication?",
   "src": "Ch 53 S22",
   "o": [
@@ -636,7 +636,7 @@
   "tp": "b41",
   "fmt": "mc",
   "fx": "gabapentin dose must be reduced with kidney impairment",
-  "stem": "A nurse is reviewing a prescription for a standard adult dose of gabapentin for Beatrice, 81. Which finding should the nurse report to the prescriber before giving the drug?",
+  "stem": "Beatrice, 81, is prescribed the standard adult dose of gabapentin for shingles pain. The nurse reviews her morning laboratory results. Which result should the nurse report to the prescriber before the first dose?",
   "st": "Gabapentin leaves the body unchanged through one organ.",
   "src": "Std",
   "o": [
@@ -785,7 +785,7 @@
   "tp": "b40",
   "fmt": "sata",
   "fx": "diazepam contraindications: narrow-angle glaucoma, shock, alcohol intoxication, pregnancy",
-  "stem": "A nurse is screening clients before giving diazepam for muscle spasm. For which of the following findings should the nurse question the prescription? Select all that apply.",
+  "stem": "Diazepam is ordered for acute muscle spasm on an orthopedic unit. Which client conditions would make the nurse question the order? Select all that apply.",
   "st": "Check benzodiazepine contraindications and the opioid boxed warning.",
   "src": "Ch 53 S15",
   "o": [
@@ -832,7 +832,7 @@
   "tp": "b38",
   "fmt": "sata",
   "fx": "phenobarbital: dependence, respiratory depression, SJS, suicide risk",
-  "stem": "A nurse is planning care for Ingrid, 50, who takes phenobarbital for seizures. Which of the following actions should the nurse include? Select all that apply.",
+  "stem": "Ingrid, 50, has had tonic-clonic seizures for years and is admitted while her phenobarbital is adjusted. Which nursing actions belong in her plan of care? Select all that apply.",
   "st": "Use the boxed warning plus the serious skin reaction.",
   "src": "Ch 53 S13, S16",
   "o": [
@@ -926,7 +926,7 @@
   "tp": "b40",
   "fmt": "mc",
   "fx": "baclofen is contraindicated for spasms from rheumatic disorders",
-  "stem": "A nurse is reviewing four new prescriptions for baclofen. For which client should the nurse question the prescription?",
+  "stem": "In a rehabilitation hospital, a nurse is checking the indications on four admission orders for oral baclofen. Whose order should the nurse question?",
   "st": "Separate neurologic spasticity from joint disease.",
   "src": "Ch 53 S27",
   "o": [
