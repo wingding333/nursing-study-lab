@@ -31,7 +31,7 @@ function medListView(){const d=MSTORE();const cls=MEDS.filter(c=>filter==='all'|
   const n=cls.reduce((a,c)=>a+c.basics.length+c.hard.length+c.hg.length,0);
   const done=cls.reduce((a,c)=>a+MSETS.filter(s=>d[c.id]&&d[c.id][s[0]]).length,0);
   const hgN=cls.reduce((a,c)=>a+c.hg.length,0);const mix=d.mix&&d.mix.g;
-  return `<div class=sec-h><h2>Medication drills</h2><p>Drug classes from the Ch 50, 51 and 21 slides. Each class: a one-screen card, then Basics, NCLEX-hard and Hold-or-give sets. Items appear nowhere else in the lab.</p></div>
+  return `<div class=sec-h><h2>Medication drills</h2><p>Drug classes from the Ch 52–61 slides (neuro, eye/ear/skin, psych &amp; substance use). Each class: a one-screen card, then Basics, NCLEX-hard and Hold-or-give sets. Items appear nowhere else in the lab.</p></div>
   <div class=summary><div class=stat><b>${cls.length}</b><small>drug classes</small></div><div class=stat><b>${n}</b><small>questions</small></div><div class=stat><b>${done}/${cls.length*3}</b><small>sets completed</small></div><div class=stat><b>${mix?mix.best+'%':'—'}</b><small>best mixed Hold-or-give</small></div></div>
   <button class="card med-mixcard" onclick="location.hash='meds-mix'"><span class=med-mixicon aria-hidden=true><i></i><i></i></span><span class=med-mixtxt><b>Hold or give: mixed</b><small>15 bedside scenarios drawn from all ${cls.length} classes in your chapter filter (${hgN} in the pool). Tap Hold / Give / Give and monitor / Clarify.</small></span><span class="btn primary">Start</span></button>
   ${CH_ORDER.filter(ch=>cls.some(c=>c.ch===ch)).map(ch=>`<h3 class="med-chh ${CH[ch].cls}"><span class="pill ${CH[ch].cls}">${CH[ch].name}</span></h3>

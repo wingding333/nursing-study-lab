@@ -1,400 +1,671 @@
-/* Medication drills — Ch 51 Biliary & Pancreas. Slide refs = Ch 51 deck. Std = standard nursing knowledge (not on slides). */
+/* Medication drills — slot '51' = Psych & Substance: Ch 54 sleep/anxiety, Ch 55 mood, Ch 56 psychosis, Ch 57 ADHD, Ch 58 substance use.
+   Ch 56/58 slide numbers via src/master_guide.txt. Std = standard nursing knowledge. Pool angle: bedside administration, hold/give, order checks. */
 MEDS.push(
-/* ===================== PERT ===================== */
-{id:'pert',ch:'51',name:'Pancreatic enzymes (PERT)',drugs:'Pancrelipase (amylase + lipase + protease), delayed-release capsules',src:'Ch 51 S45–47, S55',
-card:{act:'Replaces pancreatic amylase, lipase and protease so fat, starch and protein are digested; the standard of care to prevent malnutrition, malabsorption and weight loss <span class=s>S45</span>.',
- nurse:['Give with <b>all meals and snacks</b> <span class=s>S45</span>','Do not chew or crush delayed-release capsules or enteric tablets <span class=s>S45, S55</span>','Record number and consistency of stools; effective = fewer, less fatty stools <span class=s>S46</span>','Dose depends on severity of malabsorption <span class=s>S46</span>','<b class=std>Std</b> Weight, glucose, fat-soluble vitamin status'],
- hold:['<b class=std>Std</b> No food (NPO, missed meal) → no dose','<b class=std>Std</b> New severe abdominal pain, distention, no stool → hold and report (very high doses: fibrosing colonopathy)','<b class=std>Std</b> Unusually high dose per meal → clarify'],
- ae:['<b class=std>Std</b> Abdominal cramps, nausea','<b class=std>Std</b> Mouth irritation if held in the mouth','<b class=std>Std</b> Hyperuricemia with high doses','<b class=std>Std</b> Porcine source'],
- teach:['Take with every meal and snack; swallow whole <span class=s>S45</span>','Track stools <span class=s>S46</span>','<b class=std>Std</b> Take with the first bite; store away from heat','Avoid alcohol, nicotine and caffeine; bland, low-fat, high-protein meals <span class=s>S47</span>']},
+/* ===================== BENZODIAZEPINES & HYPNOTICS ===================== */
+{id:'benz',ch:'51',name:'Benzodiazepines & sleep drugs',drugs:'Diazepam (benzo prototype) · flumazenil (reversal) · zolpidem · eszopiclone · zaleplon · ramelteon · suvorexant (Belsomra)',src:'Ch 54 S12–21',
+card:{act:'<b>Benzodiazepines:</b> enhance inhibitory GABA → relieve anxiety, promote sleep <span class=s>S16</span>; Schedule IV <span class=s>S14</span>. Uses: anxiety, sleep, seizures, pre-op, alcohol withdrawal <span class=s>S15</span>. <b>Zolpidem:</b> nonbenzo hypnotic, short-term only <span class=s>S20</span>. <b>Ramelteon:</b> melatonin agonist, not controlled <span class=s>S19</span>. <b>Suvorexant:</b> blocks orexin <span class=s>S21</span>.',
+ nurse:['<b>Acute EtOH + benzos (blueprint #36):</b> contraindicated in acute alcohol intoxication: additive CNS/respiratory depression <span class=s>S16</span>','Black box: benzo + opioid → respiratory arrest <span class=s>S14</span>','Baseline liver enzymes <span class=s>S17</span>; older adults metabolize slowly <span class=s>S16</span>','<b>Zolpidem with extended use (#37):</b> approved short-term only; dependence, withdrawal if stopped abruptly after a week or more, rebound insomnia 1–2 nights; intentional overdose risk → screen depression <span class=s>S20</span>','Overdose reversal: flumazenil <span class=s>S16</span>'],
+ hold:['RR below 12, stupor, labored breathing → hold; flumazenil per order <span class=s>S16</span>','Client intoxicated with alcohol → hold benzo/hypnotic <span class=s>S16</span>','Concurrent opioid with sedation → hold, clarify <span class=s>S14</span>','Zolpidem: complex sleep behaviors, hallucinations, SI → report <span class=s>S20</span>'],
+ ae:['Benzo: drowsiness, memory problems, confusion, disinhibition, depression <span class=s>S16</span>','Zolpidem: daytime drowsiness, dizziness, nausea, anterograde amnesia, hallucinations <span class=s>S20</span>','Eszopiclone: aggression, amnesia <span class=s>S18</span>; ramelteon: low testosterone <span class=s>S19</span>; suvorexant: sleep paralysis, SI <span class=s>S21</span>'],
+ teach:['No alcohol or other depressants <span class=s>S16, S19</span>','Do not stop abruptly; taper <span class=s>S14</span>','Zolpidem: take only right before bed with 7–8 h available <b class=std>Std</b>; short-term use <span class=s>S20</span>','Avoid high-fat meals with eszopiclone/ramelteon <span class=s>S18–19</span>']},
 basics:[
-MD.mc('pert-b1','b23','PERT timing: with the first bite of the meal (Std)','Ms. Fairhaven, 59, has chronic pancreatitis. When during a meal should she take her pancrelipase? <b class=std>Std</b>',[
- ['With the first bites of the meal',1,'Enzymes must mix with food in the stomach and duodenum (Std); taking them as eating begins matches the food\'s arrival.'],
- ['Two hours after she finishes eating',0,'By 2 hours most of the meal has passed without enzymes, so fat goes undigested.'],
- ['At bedtime, once for the whole day',0,'A single daily dose cannot digest food eaten throughout the day.'],
- ['Only on mornings when stool is greasy',0,'Enzymes are taken with every meal and snack (S45).']],
- 'Enzymes work on food that is present; time them with eating.','Std; Ch 51 S45'),
-MD.mc('pert-b2','b23','High-dose PERT can raise uric acid → report joint pain (Std)','Mr. Gideon-Shaw, 64, takes high-dose pancrelipase. Which new symptom may reflect an adverse effect the nurse should report? <b class=std>Std</b>',[
- ['A hot, swollen, painful big toe',1,'High enzyme doses can raise uric acid (Std), which can trigger gout.'],
- ['Two formed stools a day',0,'Fewer, formed stools show the enzymes are working (S46).'],
- ['A 1-kg weight gain over a month',0,'Weight gain shows better absorption, the goal of PERT (S45).'],
- ['Less abdominal bloating after meals',0,'Less bloating suggests better digestion.']],
- 'Know the less obvious adverse effect alongside the expected benefits.','Std; Ch 51 S45–46'),
-MD.mc('pert-b3','b23','Store pancrelipase away from heat (enzymes degrade) (Std)','Ms. Hathaway, 61, keeps her pancrelipase in her car for lunches at work. Which teaching is most accurate? <b class=std>Std</b>',[
- ['"Heat ruins the enzymes; keep them at room temperature."',1,'Enzymes are proteins that lose activity in heat (Std); a hot car can make doses ineffective.'],
- ['"The car is fine as long as the bottle is closed."',0,'A closed bottle does not protect from heat.'],
- ['"Store them in the freezer to keep them strong."',0,'Freezing is not recommended and can damage the capsules.'],
- ['"Open the capsules into a small container so they are easier to carry."',0,'Opening delayed-release capsules removes their protective coating.']],
- 'Enzymes are proteins: heat inactivates them.','Std'),
-MD.mc('pert-b4','b23','Snack dose is usually about half the meal dose (Std)','Mr. Ingleby, 57, takes 2 pancrelipase capsules with each meal. How does dosing usually work for snacks? <b class=std>Std</b>',[
- ['A smaller dose, often half the meal dose',1,'Snacks contain less fat, so snack doses are often about half the meal dose (Std); every snack still needs enzymes (S45).'],
- ['No dose, since snacks are small',0,'Slide 45 says enzymes are taken with all meals and snacks.'],
- ['Double the meal dose, since snacks are eaten quickly between meals',0,'Snacks need less enzyme than full meals.'],
- ['One capsule at bedtime to cover all snacks',0,'A bedtime dose does not reach snack food eaten earlier.']],
- 'Every snack gets enzymes; the provider sets the amount.','Std; Ch 51 S45'),
-MD.mc('pert-b5','b21','Malabsorption → fat-soluble vitamin (A, D, E, K) supplementation (Std)','Ms. Jaworski, 66, has pancreatic insufficiency with steatorrhea. Which supplements does the nurse anticipate besides pancrelipase? <b class=std>Std</b>',[
- ['Vitamins A, D, E and K',1,'Fat malabsorption carries fat-soluble vitamins out with stool (Std), so these are often replaced.'],
- ['Vitamin C and the B complex only',0,'Water-soluble vitamins are absorbed without fat; the fat-soluble group is most affected.'],
- ['Potassium chloride only',0,'Potassium is not the main deficiency from steatorrhea.'],
- ['High-dose iron and niacin',0,'Neither is the typical need, and both can be liver-toxic in excess (Ch 50 S37).']],
- 'Fat in the stool means fat-soluble vitamins go with it.','Std; Ch 51 S45')],
+MD.mc('benz-b1','b36','Benzo contraindicated in acute EtOH intoxication','Mr. Abbott, 44, arrives intoxicated (BAL 0.24%) and anxious. A PRN lorazepam order exists. Action?',[
+ ['Hold it; notify the provider',1,'Acute EtOH use is a contraindication; additive CNS depression (S16).'],
+ ['Give it now to calm him',0,'Could cause respiratory arrest.'],
+ ['Give half of the ordered dose',0,'Still unsafe.'],
+ ['Give with coffee',0,'Does not reverse.']],
+ 'Intoxication ≠ withdrawal.','Ch 54 S16'),
+MD.mc('benz-b2','b37','Zolpidem: short-term only; dependence with extended use','Ms. Bloom, 52, has taken zolpidem nightly for 8 months. Main risk?',[
+ ['Dependence and withdrawal',1,'S20.'],
+ ['Tardive dyskinesia',0,'Antipsychotic.'],
+ ['Hypertensive crisis with cheese',0,'MAOI.'],
+ ['Gingival hyperplasia',0,'Phenytoin.']],
+ 'Short-term drug used long-term.','Ch 54 S20'),
+MD.mc('benz-b3','b36','Benzo overdose reversal: flumazenil','Which drug reverses benzodiazepine overdose?',[
+ ['Flumazenil',1,'S16.'],
+ ['Naloxone',0,'Opioid.'],
+ ['Atropine',0,'Anticholinergic.'],
+ ['Disulfiram',0,'Alcohol deterrent.']],
+ 'Match antidote.','Ch 54 S16'),
+MD.mc('benz-b4','b37','Zolpidem: rebound insomnia 1–2 nights after stopping','Mr. Cruz stopped zolpidem and slept poorly for 2 nights. Interpretation?',[
+ ['Expected rebound insomnia',1,'S20.'],
+ ['Overdose',0,'No.'],
+ ['Serotonin syndrome',0,'No.'],
+ ['Need to double dose',0,'No.']],
+ 'Know discontinuation effects.','Ch 54 S20'),
+MD.mc('benz-b5','b36','Benzo baseline: liver enzymes','Which baseline lab before a benzodiazepine?',[
+ ['Liver enzymes',1,'S17.'],
+ ['Lipid profile',0,'No.'],
+ ['Thyroid panel',0,'No.'],
+ ['Glucose',0,'No.']],
+ 'Hepatic metabolism.','Ch 54 S16–17')],
 hard:[
-MD.sata('pert-h1','b21','Assessments to evaluate nutrition on PERT beyond stools: weight trend, prealbumin, fat-soluble vitamin deficiency signs, glucose','The nurse is evaluating the nutrition plan for Mr. Kettleby, 60, who takes pancrelipase for chronic pancreatitis. Which assessments are useful besides stool count?',[
- ['Weekly weight on the same scale',1,'Weight gain or stability shows better absorption; preventing weight loss is a PERT goal (S45).'],
- ['Prealbumin trend',1,'Prealbumin reflects recent protein status (Std).'],
- ['Easy bruising or night-vision trouble',1,'These suggest vitamin K or vitamin A deficiency from fat malabsorption (Std).'],
- ['Fasting glucose',1,'Chronic pancreatitis can destroy islet cells; checking glucose finds new diabetes (Std).'],
- ['Serum ammonia',0,'Ammonia tracks liver encephalopathy, not pancreatic nutrition.'],
- ['Daily serum amylase level to judge whether the enzyme dose is right',0,'Amylase monitors pancreatic inflammation, not PERT effectiveness.']],
- 'Evaluate nutrition with weight, protein markers, vitamins and glucose.','Ch 51 S45–46; Std'),
-MD.mx('pert-h2','b23','Client PERT behaviors: correct vs needs correction (first bite, bedtime, car heat, swallow promptly, provider-adjusted dose)','Ms. Langtry, 58, describes how she takes pancrelipase. For each statement, specify whether it is correct or needs correction.',
- ['Correct','Needs correction'],[
- ['"I take my capsules as I start eating."',0,'Taking enzymes with the first bites matches when food arrives (Std).'],
- ['"I take all of today\'s capsules at bedtime so I don\'t forget."',1,'Enzymes must be with food (S45); a bedtime dose misses every meal.'],
- ['"I keep a bottle in my hot car for work lunches."',1,'Heat inactivates the enzymes (Std).'],
- ['"I swallow them with water and don\'t let them sit in my mouth."',0,'Swallowing promptly prevents mouth irritation (Std).'],
- ['"My provider raised my dose when my stools stayed greasy."',0,'Dose depends on severity of malabsorption (S46), so adjustment is expected.']],
- 'Evaluate each statement against when, how and where.','Ch 51 S45–46; Std','Statement'),
-MD.cz('pert-h3','b23','PPI/H2 blocker may be added because gastric acid inactivates enzymes (Std)','Mr. Merrion, 63, still has fatty stools on pancrelipase. The provider adds a proton pump inhibitor. Complete the explanation. <b class=std>Std</b>',
- 'The PPI is added because {0} can inactivate pancreatic enzymes, so lowering it helps {1}.',[
- [['stomach acid',1,'Enzymes are proteins that acid can denature (Std).'],['bile',0,'Bile helps emulsify fat; it does not destroy enzymes.'],['dietary fiber',0,'Fiber does not inactivate enzymes.']],
- [['more of each dose stay active to digest fat',1,'Less acid lets more enzyme survive to the duodenum (Std), reducing steatorrhea.'],['the enzymes dissolve in the mouth',0,'Enzymes should not dissolve in the mouth.'],['his pancreas regrow its tissue',0,'Acid suppression does not restore pancreatic tissue.']]],
- 'When a drug is added to another, ask what it protects.','Std'),
-MD.mc('pert-h4','b23','Severe abdominal pain, distention, no stool on high-dose PERT → report (fibrosing colonopathy/obstruction) (Std)','Ms. Nettleton, 62, takes very high doses of pancrelipase. She now has severe cramping abdominal pain, distention and no stool for 3 days. Which action is most appropriate?',[
- ['Report now; high doses are linked to bowel narrowing',1,'Very high enzyme doses are associated with fibrosing colonopathy and obstruction (Std); new pain with distention and no stool needs prompt evaluation.'],
- ['Increase her enzyme dose to improve digestion',0,'Raising the dose could worsen the suspected cause.'],
- ['Give a stool softener and recheck her abdomen again tomorrow morning',0,'Delay risks missing an obstruction.'],
- ['Reassure her that cramping is common with enzymes',0,'Mild cramping can occur, but severe pain with distention and no stool is not expected.']],
- 'Severe, new GI pain on a high-dose drug = report, not reassure.','Std'),
-MD.mc('pert-h5','b23','Question pancrelipase ordered once daily (not with meals)','Mr. Osterhaus, 59, has steatorrhea from pancreatic insufficiency, and his admission orders are written. Which order cannot work as written?',[
- ['Pancrelipase 2 capsules PO once daily at 0900',1,'Enzymes must be taken with all meals and snacks (S45); a fixed once-daily time cannot match his meals.'],
- ['Bland, low-fat, high-protein, moderate-carbohydrate diet',0,'This diet is on the exacerbation-prevention slide (S47).'],
- ['Record number and consistency of stools each shift',0,'Stool tracking evaluates enzyme effect (S46).'],
- ['Fingerstick glucose before meals',0,'Glucose checks detect pancreatic diabetes (Std).']],
- 'Ask whether the order can achieve its purpose as written.','Ch 51 S45–47')],
+MD.sata('benz-h1','b37','Zolpidem extended use risks','Which risks rise with long-term zolpidem use?',[
+ ['Dependence',1,'Controlled (S20).'],
+ ['Withdrawal if stopped abruptly',1,'S20.'],
+ ['Rebound insomnia',1,'S20.'],
+ ['Intentional overdose in depression',1,'S20.'],
+ ['Anterograde amnesia',1,'S20.'],
+ ['Agranulocytosis',0,'Clozapine.'],
+ ['Gingival hyperplasia',0,'Phenytoin.']],
+ 'S20 list.','Ch 54 S20'),
+MD.mx('benz-h2','b36','CNS depressant combinations','Specify the risk.',
+ ['Respiratory depression risk','No added CNS risk'],[
+ ['Diazepam + alcohol',0,'S16.'],
+ ['Diazepam + oxycodone',0,'S14.'],
+ ['Zolpidem + wine',0,'S20.'],
+ ['Diazepam + acetaminophen',1,'Not a depressant.'],
+ ['Lorazepam + gabapentin',0,'Std.']],
+ 'Stack = danger.','Ch 54 S14, S16','Combination'),
+MD.mc('benz-h3','b36','Chlordiazepoxide for withdrawal vs benzo in intoxication','Which client should receive a benzodiazepine?',[
+ ['Client in alcohol withdrawal, tremors',1,'Withdrawal (S15).'],
+ ['Client who is actively intoxicated',0,'Contraindicated (S16).'],
+ ['Client with sleep apnea',0,'Contraindicated (S16).'],
+ ['Client on opioid with RR 10',0,'Black box (S14).']],
+ 'Withdrawal vs intoxication.','Ch 54 S15–16'),
+MD.cz('benz-h4','b37','Zolpidem: short-term; withdrawal after a week+','Complete:',
+ 'Zolpidem is approved for {0}; stopping abruptly after {1} can cause withdrawal.',[
+ [['short-term use',1,'S20.'],['lifelong use',0,'No.'],['daytime anxiety',0,'No.']],
+ [['a week or more',1,'S20.'],['one dose',0,'No.'],['one year only',0,'No.']]],
+ 'S20 wording.','Ch 54 S20'),
+MD.mc('benz-h5','b37','Zolpidem: screen depression','Before renewing zolpidem, priority assessment?',[
+ ['Screen for depression',1,'S20.'],
+ ['Check ANC and WBC',0,'Clozapine.'],
+ ['Check tyramine intake',0,'MAOI.'],
+ ['Check lithium level',0,'Lithium.']],
+ 'Intentional overdose risk.','Ch 54 S20')],
 hg:[
-MD.hg('pert-g1','b23','Hold pancrelipase when NPO (no meal)',{who:'Ms. Pemberly, 64 · chronic pancreatitis',med:'Pancrelipase 2 capsules PO with lunch',data:[['Diet','NPO for CT with contrast at 1300'],['Lunch tray','Held'],['Glucose','98 mg/dL (74 to 106)']],note:''},0,[
- 'With no food, there is nothing for the enzymes to digest (Std); hold this dose and give with her next meal.',
- 'Giving enzymes without food has no benefit and can irritate the GI tract.',
- 'Monitoring is not the issue; there is no meal for this dose.',
- 'The order is "with lunch," which is already conditional on eating; no clarification is needed.'],'Meal-linked drugs follow the meal.','Ch 51 S45; Std'),
-MD.hg('pert-g2','b23','Give pancrelipase with meal tray',{who:'Mr. Quillan, 58 · pancreatic insufficiency',med:'Pancrelipase 2 capsules PO with breakfast',data:[['Breakfast','On the table, eating now'],['Stools','2 formed yesterday (was 6 greasy)'],['Weight','Up 0.8 kg this week']],note:''},1,[
- 'Nothing suggests he should skip the dose.',
- 'He is eating now and his stools and weight show the therapy is working (S46); give it with his first bites.',
- 'No value needs extra follow-up.',
- 'The order matches standard use.'],'Effective therapy + meal present = give.','Ch 51 S45–46'),
-MD.hg('pert-g3','b21','Give and monitor PERT with new hyperglycemia 214 (Std)',{who:'Ms. Radford, 60 · chronic pancreatitis',med:'Pancrelipase 2 capsules PO with lunch',data:[['Glucose','214 mg/dL (74 to 106)','H'],['Thirst','"All the time"'],['Stools','3 soft/day']],note:'No history of diabetes.'},2,[
- 'High glucose is not a reason to withhold digestive enzymes.',
- 'New hyperglycemia with thirst needs follow-up.',
- 'Give it with lunch, report the glucose and thirst (possible pancreatic diabetes, Std), and recheck glucose per protocol.',
- 'The order is appropriate.'],'Give the indicated drug and act on the separate finding.','Std; Ch 51 S45'),
-MD.hg('pert-g4','b23','Clarify meal-linked PERT order when client is on continuous tube feeding',{who:'Mr. Sterling-Moss, 66 · chronic pancreatitis',med:'Pancrelipase 2 capsules PO with meals',data:[['Nutrition','Continuous enteral feeding via jejunal tube'],['Oral intake','None'],['Stools','5 greasy in 24 h','H']],note:''},3,[
- 'He clearly needs enzymes, so holding indefinitely leaves him malabsorbing.',
- 'There are no meals and he takes nothing by mouth, so the order cannot be followed as written.',
- 'Monitoring will not get enzymes into his feeding.',
- 'Clarify how enzymes should be delivered with continuous feeding.'],'When the order\'s condition ("with meals") never happens, clarify.','Ch 51 S45; Std'),
-MD.hg('pert-g5','b23','Clarify unusually high per-meal dose (20 capsules) (Std)',{who:'Ms. Thornbury, 57 · pancreatic insufficiency, 54 kg',med:'Pancrelipase 20 capsules PO with each meal',data:[['Previous dose','2 capsules per meal'],['Stools','4 greasy/day'],['Weight','54 kg']],note:'The order was changed today.'},3,[
- 'She needs enzymes; holding every meal is not the fix.',
- 'A tenfold jump is far above usual dosing for her weight (Std) and raises the colonopathy risk.',
- 'Monitoring cannot make a likely transcription error safe.',
- 'Clarify; the dose may have been meant as 2 capsules, or a smaller increase.'],'A sudden tenfold change is a likely error: clarify.','Std; Ch 51 S46')]},
+MD.hg('benz-g1','b36','Hold lorazepam: intoxicated',{who:'Mr. Doyle, 39 · ED, anxious',med:'Lorazepam 1 mg IV PRN',data:[['BAL','0.21%','H'],['RR','12/min'],['LOC','Slurred speech']],note:''},0,[
+ 'Acute EtOH (S16).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Intoxicated = hold.','Ch 54 S16'),
+MD.hg('benz-g2','b37','Give zolpidem short-term night 2',{who:'Ms. Ewing, 48 · post-op insomnia',med:'Zolpidem 5 mg PO at bedtime',data:[['Night','2 of 7'],['RR','16/min'],['Alcohol','None']],note:''},1,[
+ 'No reason.',
+ 'Short-term use (S20).',
+ 'Nothing.',
+ 'Fine.'],'Short-term = give.','Ch 54 S20'),
+MD.hg('benz-g3','b36','Hold diazepam: RR 8 + opioid',{who:'Mr. Fox, 66 · anxiety',med:'Diazepam 5 mg PO',data:[['RR','8/min','L'],['SpO₂','87%','L'],['Also','Hydromorphone 1 h ago']],note:''},0,[
+ 'Black box (S14).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Respiratory depression = hold.','Ch 54 S14'),
+MD.hg('benz-g4','b37','Clarify zolpidem with SI',{who:'Ms. Grant, 55 · insomnia',med:'Zolpidem 10 mg PO nightly (renewal)',data:[['Mood','"Wish I wouldn\'t wake up"','H'],['Use','9 months'],['RR','16/min']],note:''},3,[
+ 'Needs plan.',
+ 'Overdose risk (S20).',
+ 'Not enough.',
+ 'Clarify; safety.'],'SI + hypnotic = clarify.','Ch 54 S20'),
+MD.hg('benz-g5','b36','Give + monitor older adult benzo',{who:'Mr. Hill, 80 · anxiety',med:'Lorazepam 0.5 mg PO',data:[['RR','16/min'],['LFTs','Normal'],['Fall risk','High','H']],note:''},2,[
+ 'No contraindication.',
+ 'Older adults metabolize slowly (S16).',
+ 'Give; fall precautions.',
+ 'Fine.'],'Older adult = give and monitor.','Ch 54 S16')]},
 
-/* ===================== PANCREATITIS & BILIARY ANALGESIA + ACID SUPPRESSION ===================== */
-{id:'pain',ch:'51',name:'Pancreatitis & post-op pain, acid suppression',drugs:'Morphine, hydromorphone (PCA) · fentanyl IV/transdermal · IV acetaminophen, IV anti-inflammatory · famotidine (H2 blocker) · pantoprazole (PPI)',src:'Ch 51 S23, S37–38',
-card:{act:'Opioids by <b>PCA</b> (morphine or hydromorphone) control acute pancreatitis pain; IV or transdermal fentanyl and epidural analgesia are options <span class=s>S37</span>. After cholecystectomy: opioids, IV acetaminophen and/or IV anti-inflammatory drugs <span class=s>S23</span>. <b>Famotidine</b> (H2 receptor antagonist) and <b>pantoprazole</b> (PPI) decrease gastric acid secretion <span class=s>S38</span>.',
- nurse:['Reassess pain, RR, SpO₂ and sedation after every dose <b class=std>Std</b>','Assess bowel sounds <span class=s>S37</span>; NPO and IV fluids','Cough and deep breathe with incision splinted once pain is controlled <span class=s>S23</span>','Antibiotics mainly for necrotizing pancreatitis or abscess <span class=s>S38</span>','<b class=std>Std</b> Total acetaminophen from all sources'],
- hold:['<b class=std>Std</b> Sedation: frequently drowsy, drifts off mid-sentence, or RR under 10–12 → stop opioid, stimulate, report, naloxone ready','<b class=std>Std</b> Acetaminophen over 4 g/day (lower with liver disease or alcohol use) → clarify','<b class=std>Std</b> NSAID with kidney injury → clarify'],
- ae:['<b class=std>Std</b> Opioids: respiratory depression, sedation, hypotension, constipation and ileus, nausea, itching','Meperidine is rarely used: risks, especially in older adults (Ch 51 S82–83 practice item) <b class=std>Std</b> metabolite causes seizures','<b class=std>Std</b> PPIs/H2 blockers: headache, diarrhea'],
- teach:['PCA: only the client presses the button <b class=std>Std</b>','Splint the incision to cough <span class=s>S23</span>','<b class=std>Std</b> Report constipation, itching, extreme sleepiness']},
+/* ===================== SSRIs, SNRIs & TCAs ===================== */
+{id:'ssri',ch:'51',name:'SSRIs, SNRIs & TCAs',drugs:'Fluoxetine (SSRI) · venlafaxine (SNRI) · imipramine, amitriptyline (TCA)',src:'Ch 55 S8, S11–13, S19',
+card:{act:'<b>Fluoxetine:</b> blocks serotonin reuptake <span class=s>S12</span>; first choice for depression, anxiety, OCD, bulimia, PMDD. <b>Venlafaxine (#33 MOA):</b> blocks reuptake of <b>serotonin and norepinephrine</b> <span class=s>S13</span>. <b>Imipramine:</b> blocks NE and serotonin reuptake; second-line; enuresis <span class=s>S11</span>.',
+ nurse:['<b>Fluoxetine how to take (#32):</b> <b class=std>Std</b> once daily in the morning (insomnia worse with fluoxetine <span class=s>S12</span>); 2–4 weeks to work <span class=s>S8</span>; taper over 6–8 weeks <span class=s>S19</span>','<b>Extra care:</b> children and young adults (black box SI) <span class=s>S12</span>; diabetes (hypoglycemia) <span class=s>S12</span>; GI bleed risk <span class=s>S12</span>; on MAOI (never combine) <span class=s>S12</span>','Venlafaxine: 14 days off MAOI <span class=s>S13</span>; monitor BP <span class=s>S13</span>','TCA: most toxic in overdose; dysrhythmias <span class=s>S11</span>'],
+ hold:['Fever, agitation, HTN, tremor → serotonin syndrome; hold <span class=s>S12</span>','MAOI within 14 days → clarify <span class=s>S13</span>','New SI → safety, report <span class=s>S12</span>','Venlafaxine BP rising → report <span class=s>S13</span>'],
+ ae:['Fluoxetine: GI upset, sexual dysfunction, insomnia, anxiety, GI bleed, hypoglycemia in DM <span class=s>S12</span>','Venlafaxine: dizziness, HTN, tachycardia, sweating, insomnia, weight loss <span class=s>S13</span>','TCA: sedation, orthostasis, dysrhythmias, anticholinergic <span class=s>S11</span>','Discontinuation syndrome: flu-like <span class=s>S8, S19</span>'],
+ teach:['Take in the morning <b class=std>Std</b>','Effect takes 2–4 weeks <span class=s>S8</span>','Do not stop abruptly <span class=s>S19</span>','DM: check glucose more <span class=s>S12</span>','Report worsening mood <span class=s>S12</span>']},
 basics:[
-MD.mc('pain-b1','b20','Famotidine = H2 receptor antagonist; pantoprazole = PPI; both decrease gastric acid (S38)','Mr. Underhay, 52, with acute pancreatitis is prescribed famotidine. Which description is accurate?',[
- ['An H2 blocker that decreases gastric acid',1,'Slide 38 names famotidine as a histamine receptor antagonist that decreases gastric acid secretion.'],
- ['A proton pump inhibitor that heals inflamed pancreatic tissue',0,'Pantoprazole is the PPI example; neither drug heals pancreatic tissue.'],
- ['An antibiotic for necrotizing pancreatitis',0,'Antibiotics are a separate prescription for necrosis or abscess (S38).'],
- ['An opioid given by PCA for pain',0,'PCA opioids are morphine or hydromorphone (S37).']],
- 'Learn one example per class on the slide: famotidine = H2, pantoprazole = PPI.','Ch 51 S37–38'),
-MD.mc('pain-b2','b20','Typical PCA opioids for pancreatitis: morphine or hydromorphone (S37)','Which drugs does the slide name as typical for PCA in acute pancreatitis?',[
- ['Morphine or hydromorphone',1,'Slide 37: opioids by PCA, typically morphine or hydromorphone.'],
- ['Meperidine or codeine',0,'Meperidine is rarely used because of its risks (practice item), and codeine is not listed.'],
- ['Ibuprofen or naproxen',0,'Oral NSAIDs are not PCA drugs, and the client is NPO.'],
- ['Famotidine or pantoprazole',0,'These reduce gastric acid; they are not analgesics (S38).']],
- 'PCA = an opioid the client controls; know the two names on the slide.','Ch 51 S37'),
-MD.mc('pain-b3','b20','Meperidine rarely used: risks, especially in older adults (normeperidine seizures Std)','A provider asks the nurse which opioid to avoid for Ms. Varley, 78, with acute pancreatitis. Which response reflects the course material?',[
- ['Meperidine, due to its risks in older adults',1,'The chapter practice item states meperidine is rarely used because of its risks, especially in older adults; its metabolite can cause seizures (Std).'],
- ['Morphine, because it should never be used in acute pancreatitis',0,'Morphine by PCA is the best option per the practice item.'],
- ['Hydromorphone, because it is weaker than codeine',0,'Hydromorphone is a potent opioid named on S37.'],
- ['Fentanyl, because the transdermal route is unsafe',0,'IV or transdermal fentanyl is listed as an option (S37).']],
- 'Older adult + meperidine = avoid.','Ch 51 S37, S82–83; Std'),
-MD.mc('pain-b4','b17','Post-chole multimodal analgesia: opioids + IV acetaminophen and/or IV anti-inflammatory (S23)','Mr. Wainwright, 47, is 4 hours after laparoscopic cholecystectomy. Which analgesic plan matches the slide?',[
- ['Opioids plus IV acetaminophen and/or IV NSAID',1,'Slide 23 lists opioids, IV acetaminophen and/or IV anti-inflammatory drugs after cholecystectomy.'],
- ['Opioids only, with nonopioid analgesics saved for discharge',0,'The slide pairs nonopioids with opioids early.'],
- ['No analgesia, to keep from masking a bile leak',0,'Withholding analgesia prevents coughing and deep breathing.'],
- ['Antacids only, since the pain is from gas',0,'Shoulder pain from CO₂ is common, but antacids do not treat incisional pain.']],
- 'Multimodal plans combine an opioid with a nonopioid.','Ch 51 S23'),
-MD.mc('pain-b5','b20','Opioids slow GI motility → assess bowel sounds (S37)','Which assessment is most important to repeat in Ms. Yelverton, 56, who receives PCA hydromorphone for pancreatitis while NPO?',[
- ['Bowel sounds and distention',1,'Slide 37 says to assess bowel sounds; opioids and pancreatitis both slow motility (Std) and can cause ileus.'],
- ['Pupil size and reaction to light every hour',0,'Pupils may constrict with opioids, but they are not the key GI assessment.'],
- ['Capillary refill in the toes',0,'Capillary refill does not track opioid GI effects.'],
- ['Deep tendon reflexes',0,'Reflexes matter for magnesium or calcium problems, not for opioid GI effects.']],
- 'Opioids slow the gut; listen to it.','Ch 51 S37; Std')],
+MD.mc('ssri-b1','b32','Fluoxetine: take in morning (insomnia)','When should Ms. Ito, 30, take fluoxetine?',[
+ ['In the morning',1,'Insomnia is worse with fluoxetine (S12; Std).'],
+ ['At bedtime',0,'Worsens insomnia.'],
+ ['Only when sad',0,'Daily.'],
+ ['With alcohol',0,'No.']],
+ 'Activating drug = morning.','Ch 55 S12; Std'),
+MD.mc('ssri-b2','b33','Venlafaxine MOA: blocks 5-HT + NE reuptake','Venlafaxine works by:',[
+ ['Blocking serotonin and NE reuptake',1,'S13.'],
+ ['Blocking serotonin reuptake only',0,'Fluoxetine.'],
+ ['Inhibiting MAO',0,'Phenelzine.'],
+ ['Blocking dopamine receptors',0,'Haloperidol.']],
+ 'SNRI = S + N.','Ch 55 S13'),
+MD.mc('ssri-b3','b32','Fluoxetine extra care: young adults (SI)','Which client needs closest SI monitoring on fluoxetine?',[
+ ['A 19-year-old starting therapy',1,'Black box (S12).'],
+ ['A 60-year-old stable for years',0,'Lower.'],
+ ['A 45-year-old with PMDD',0,'Lower.'],
+ ['A 70-year-old with OCD',0,'Lower.']],
+ 'Young = black box.','Ch 55 S12'),
+MD.mc('ssri-b4','b32','Fluoxetine: 2–4 weeks onset','Mr. Jones, day 5 on fluoxetine, says it is not working. Reply?',[
+ ['"It takes 2 to 4 weeks to improve mood."',1,'S8.'],
+ ['"Double the dose."',0,'No.'],
+ ['"Stop it."',0,'No.'],
+ ['"Add an MAOI."',0,'Dangerous.']],
+ 'Onset time.','Ch 55 S8'),
+MD.mc('ssri-b5','b32','Fluoxetine extra care: diabetes (hypoglycemia)','Ms. King, 50, has type 1 diabetes and starts fluoxetine. Teaching?',[
+ ['Check glucose more often',1,'S12.'],
+ ['Stop taking insulin',0,'No.'],
+ ['Avoid direct sunlight',0,'No.'],
+ ['Avoid aged cheese',0,'MAOI.']],
+ 'Special population.','Ch 55 S12')],
 hard:[
-MD.sata('pain-h1','b20','PCA teaching (client-controlled, lockout, sedation checks, report sleepiness/itching)','Mr. Ashby-Lane, 50, has acute pancreatitis and a new morphine PCA pump. He asks how the button works. Which explanations are accurate?',[
- ['"Press the button when pain starts to rise, not after it is severe."',1,'Early dosing keeps pain controlled and needs fewer doses (Std).'],
- ['"The pump has a lockout, so it won\'t give doses too close together."',1,'The lockout interval is a built-in safety limit (Std).'],
- ['"I will check your breathing and how sleepy you are regularly."',1,'Sedation and respiratory checks catch opioid toxicity early (Std).'],
- ['"Tell me if you feel very sleepy, itchy or nauseated."',1,'These are opioid adverse effects that need follow-up (Std).'],
- ['"You can press extra times during the lockout to build up a dose."',0,'Presses during lockout deliver nothing and do not "build up."'],
- ['"The pump removes any risk of breathing problems."',0,'PCA lowers the risk but does not eliminate it.']],
- 'PCA teaching: early use, safety lockout, and the client reports side effects.','Ch 51 S37; Std'),
-MD.mx('pain-h2','b20','Appropriate vs question: pancreatitis analgesic prescriptions (oral while NPO, IM fentanyl)','Ms. Bancroft, 61, with acute pancreatitis is NPO. For each prescription, specify whether it is appropriate or should be questioned.',
- ['Appropriate','Question'],[
- ['Morphine by PCA',0,'PCA morphine is the best option in the practice item and S37.'],
- ['Oral hydromorphone 4 mg every 4 hours',1,'She is NPO, and the practice item says IV is the best route for hydromorphone.'],
- ['Fentanyl IM every 2 hours',1,'Fentanyl should be IV or transdermal (S37 and practice item); IM is not a listed route.'],
- ['Transdermal fentanyl patch',0,'Transdermal fentanyl is listed as an option (S37).'],
- ['Pantoprazole 40 mg IV daily',0,'IV PPI decreases gastric acid (S38) and does not require eating.']],
- 'Check route against NPO status and the routes on the slide.','Ch 51 S37–38, S82–83'),
-MD.cz('pain-h3','b20','Acid suppression in pancreatitis: less acid → less secretin → less pancreatic stimulation (Std)','A student asks why pantoprazole is ordered for Mr. Cottingham, 54, who has acute pancreatitis but no ulcer. Complete the nurse\'s explanation. <b class=std>Std</b>',
- 'Pantoprazole {0}. Less acid entering the duodenum means less {1} of the pancreas.',[
- [['decreases gastric acid secretion',1,'Slide 38: H2 blockers and PPIs decrease gastric acid secretion.'],['coats the pancreas to stop autodigestion',0,'PPIs do not coat the pancreas.'],['replaces missing pancreatic lipase',0,'That is pancrelipase.']],
- [['stimulation',1,'Acid in the duodenum releases secretin, which stimulates pancreatic secretion (Std); less acid lets the pancreas rest.'],['blood supply',0,'Acid suppression does not change pancreatic blood flow.'],['insulin production',0,'Insulin release is driven by glucose, not gastric acid.']]],
- 'Link the drug to the "rest the pancreas" goal.','Ch 51 S37–38; Std'),
-MD.mc('pain-h4','b17','Post-chole: once pain controlled (3/10), cough & deep breathe with splinting (S23)','Ms. Delacourt-Bean, 45, is 6 hours after cholecystectomy. Her pain is 3/10 after IV acetaminophen and an opioid. Which action should the nurse take next?',[
- ['Cough and deep breathe with the incision splinted',1,'Slide 23: encourage coughing and deep breathing once pain is controlled and the incision is splinted.'],
- ['Give a PRN opioid first so her pain reaches 0/10 before any exercises',0,'3/10 is controlled; chasing zero adds sedation without benefit.'],
- ['Keep her flat and still to protect the incision',0,'Immobility raises atelectasis and VTE risk.'],
- ['Wait until tomorrow to begin breathing exercises',0,'Waiting raises pulmonary complication risk.']],
- 'Pain control is a means to mobility and lung expansion.','Ch 51 S23'),
-MD.mc('pain-h5','b17','Question IV ketorolac with creatinine 2.1 (NSAID nephrotoxicity) (Std)','Mr. Ellingham, 70, is 1 day after cholecystectomy. His creatinine is 2.1 mg/dL (0.6 to 1.2 mg/dL), up from 1.0. Which prescription should the nurse question? <b class=std>Std</b>',[
- ['Ketorolac 30 mg IV every 6 hours',1,'An IV anti-inflammatory is on S23, but NSAIDs reduce kidney blood flow (Std); with rising creatinine, the nurse clarifies.'],
- ['Acetaminophen 1 g IV every 8 hours',0,'IV acetaminophen at this dose is on S23 and does not harm the kidneys.'],
- ['Hydromorphone 0.5 mg IV every 3 hours PRN',0,'A low-dose PRN opioid is reasonable with monitoring.'],
- ['Incentive spirometer 10 times per hour while awake',0,'Lung expansion is appropriate after surgery.']],
- 'A drug that fits the slide can still be wrong for this client\'s labs.','Ch 51 S23; Std')],
+MD.sata('ssri-h1','b32','Fluoxetine: who needs extra care','Which clients need extra care with fluoxetine?',[
+ ['Adolescent with depression',1,'Black box (S12).'],
+ ['Client with diabetes on insulin',1,'Hypoglycemia (S12).'],
+ ['Client with GI bleeding history',1,'GI bleed (S12).'],
+ ['Client who took phenelzine last week',1,'MAOI (S12).'],
+ ['Client on sumatriptan',1,'Serotonin (Ch 52 S11).'],
+ ['Healthy 40-year-old with PMDD',0,'Indication.'],
+ ['Client with bulimia nervosa',0,'Indication.']],
+ 'Populations + interactions.','Ch 55 S12'),
+MD.mx('ssri-h2','b33','Antidepressant MOA matrix','Match MOA.',
+ ['Serotonin reuptake only','Serotonin + NE reuptake','Irreversible MAO inhibition'],[
+ ['Fluoxetine',0,'S12.'],
+ ['Venlafaxine',1,'S13.'],
+ ['Imipramine',1,'NE + serotonin (S11).'],
+ ['Phenelzine',2,'S14.']],
+ 'MOA by class.','Ch 55 S11–14','Drug'),
+MD.mc('ssri-h3','b32','Serotonin syndrome signs','Which findings suggest serotonin syndrome?',[
+ ['Fever, agitation, hypertension, tremor',1,'S12.'],
+ ['Bradycardia, hypothermia',0,'No.'],
+ ['Rigidity with low BP only',0,'NMS-like.'],
+ ['Dry mouth only',0,'Anticholinergic.']],
+ 'Know the cluster.','Ch 55 S12'),
+MD.cz('ssri-h4','b33','Venlafaxine: increases 5-HT and NE; BP rise','Complete:',
+ 'Venlafaxine increases {0}, so the nurse monitors {1}.',[
+ [['serotonin and norepinephrine',1,'S13.'],['dopamine only',0,'No.'],['GABA',0,'No.']],
+ [['blood pressure',1,'HTN (S13).'],['platelets',0,'No.'],['ANC',0,'No.']]],
+ 'NE → BP.','Ch 55 S13'),
+MD.mc('ssri-h5','b32','Fluoxetine: taper 6–8 weeks','Ms. Lowe wants to stop fluoxetine. Teaching?',[
+ ['Taper gradually with the provider',1,'S19.'],
+ ['Stop today',0,'Discontinuation syndrome.'],
+ ['Switch to an MAOI tomorrow',0,'Dangerous.'],
+ ['Skip every other day',0,'Not a taper plan.']],
+ 'Taper.','Ch 55 S19')],
 hg:[
-MD.hg('pain-g1','b20','Stop PCA: POSS 3 (drifts off mid-sentence), RR 9',{who:'Mr. Fenwick-Hale, 63 · acute pancreatitis',med:'Hydromorphone PCA (continue)',data:[['RR','9/min','L'],['SpO₂','90% on 2 L','L'],['Sedation','Falls asleep mid-sentence','H'],['Pain','"Better"']],note:''},0,[
- 'Falling asleep mid-sentence with RR 9 means opioid toxicity is developing (Std); stop the PCA, stimulate him, report and have naloxone ready.',
- 'Continuing the pump adds opioid to a client who is already oversedated.',
- 'His breathing is already depressed; watching is not enough.',
- 'The PCA order is standard; his response is what changed.'],'Sedation rises before breathing stops; act at the drowsy stage.','Ch 51 S37; Std'),
-MD.hg('pain-g2','b20','Give PRN IV morphine pain 8/10, RR 16, alert',{who:'Ms. Garroway, 49 · acute pancreatitis',med:'Morphine 2 mg IV PRN',data:[['Pain','8/10, epigastric to back','H'],['RR','16/min'],['Sedation','Awake and alert'],['BP','128/80 mm Hg']],note:'Last dose 3 hours ago (order: every 2 hours PRN).'},1,[
- 'Nothing contraindicates the dose.',
- 'Severe pain, a normal respiratory rate, full alertness and stable BP support giving the PRN dose; reassess in 15 to 30 minutes (Std).',
- 'Her data are all safe; routine reassessment is enough.',
- 'The order and interval are valid.'],'Pain high + breathing and alertness safe = give.','Ch 51 S37; Std'),
-MD.hg('pain-g3','b20','Give IV pantoprazole to NPO client (NPO doesn\'t stop IV PPI)',{who:'Mr. Halberd, 58 · acute pancreatitis, NPO',med:'Pantoprazole 40 mg IV',data:[['Diet','NPO day 2'],['Bowel sounds','Hypoactive'],['BP','122/78 mm Hg'],['Mg²⁺','1.8 mEq/L (1.3 to 2.1)']],note:''},1,[
- 'NPO status applies to oral intake; an IV PPI is meant for NPO clients.',
- 'IV pantoprazole decreases gastric acid secretion (S38) and is appropriate while NPO.',
- 'Nothing here needs a special recheck.',
- 'The IV route already fits NPO status.'],'"NPO" does not mean "hold IV meds."','Ch 51 S38'),
-MD.hg('pain-g4','b17','Clarify scheduled IV acetaminophen when combination opioid/APAP PRNs push total >4 g',{who:'Ms. Ivers, 52 · post-cholecystectomy day 1',med:'Acetaminophen 1 g IV (scheduled every 6 hours)',data:[['Acetaminophen so far today','3 g IV + 2 tablets oxycodone/acetaminophen 325 mg ×3'],['ALT','30 U/L (4 to 36)'],['Pain','5/10']],note:''},3,[
- 'Her liver tests are normal, and holding analgesia without a plan leaves her in pain.',
- 'Another 1 g would bring her to about 5.95 g today, above the 4 g/day maximum (Std).',
- 'Monitoring the liver afterward does not make an overdose acceptable.',
- 'Two orders both contain acetaminophen; clarify so total daily intake stays at or under the limit.'],'Add up acetaminophen from every source.','Std; Ch 51 S23'),
-MD.hg('pain-g5','b20','Give and monitor morphine with borderline BP 96/58',{who:'Mr. Jephson, 60 · acute pancreatitis',med:'Morphine 2 mg IV PRN',data:[['Pain','7/10','H'],['BP','96/58 mm Hg (baseline 118/74)','L'],['HR','104/min','H'],['RR','16/min'],['Sedation','Alert']],note:'IV fluids at 150 mL/hr.'},2,[
- 'Severe pain also drives his heart rate up; holding entirely leaves it untreated.',
- 'His BP is soft, and opioids can lower it further (Std).',
- 'Give the small dose, recheck BP, HR and sedation within 15 to 30 minutes, and report the low BP trend for fluid review.',
- 'The dose and route are appropriate.'],'A borderline vital sign = give with a specific recheck.','Ch 51 S37; Std')]},
+MD.hg('ssri-g1','b32','Give fluoxetine AM',{who:'Mr. Moss, 35 · depression',med:'Fluoxetine 20 mg PO 0800',data:[['Mood','Low, no SI'],['Glucose','92 mg/dL'],['Meds','None other']],note:''},1,[
+ 'No reason.',
+ 'Fine (S12).',
+ 'Nothing.',
+ 'Fine.'],'Morning dose = give.','Ch 55 S12'),
+MD.hg('ssri-g2','b32','Hold fluoxetine: serotonin syndrome',{who:'Ms. Nunez, 41 · depression + migraine',med:'Fluoxetine 20 mg PO',data:[['Temp','39.2 °C (102.6 °F)','H'],['BP','170/100 mm Hg','H'],['Tremor','Yes','H']],note:'Sumatriptan taken twice today.'},0,[
+ 'Serotonin syndrome (S12).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Serotonin syndrome = hold.','Ch 55 S12'),
+MD.hg('ssri-g3','b33','Clarify venlafaxine 7 days after MAOI',{who:'Mr. Ortiz, 50 · depression',med:'Venlafaxine 75 mg PO',data:[['Last phenelzine','7 days ago','H'],['BP','128/80 mm Hg'],['Mood','Low']],note:''},3,[
+ 'Needs treatment.',
+ 'Needs 14 days (S13).',
+ 'Unsafe.',
+ 'Clarify.'],'Washout = clarify.','Ch 55 S13'),
+MD.hg('ssri-g4','b33','Hold venlafaxine: BP 182/104',{who:'Ms. Park, 46 · anxiety',med:'Venlafaxine 150 mg PO',data:[['BP','182/104 mm Hg','H'],['HR','112/min','H'],['Headache','Yes']],note:''},0,[
+ 'HTN (S13).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'High BP = hold.','Ch 55 S13'),
+MD.hg('ssri-g5','b32','Give + monitor fluoxetine age 20',{who:'Jordan, 20 · depression, week 1',med:'Fluoxetine 10 mg PO',data:[['SI','Denies'],['Sleep','Poor'],['Age','20']],note:''},2,[
+ 'No reason to hold.',
+ 'Black box (S12).',
+ 'Give; SI checks.',
+ 'Fine.'],'Young adult = give and monitor.','Ch 55 S12')]},
 
-/* ===================== URSODIOL ===================== */
-{id:'urso',ch:'51',name:'Gallstone dissolution agents',drugs:'Ursodiol · chenodiol (oral bile acids)',src:'Ch 51 S19 (+ <b class=std>Std</b>)',
-card:{act:'Oral bile salt dissolution or gallstone-stabilizing agents; long-term therapy to dissolve or stabilize gallstones <span class=s>S19</span>. <b class=std>Std</b> Work only on small, noncalcified cholesterol stones; months to years; stones can recur after stopping.',
- nurse:['Medical management also includes rest the gut, low-fat diet, IV fluids, IV antibiotics <span class=s>S19</span>','<b class=std>Std</b> Liver tests at baseline and periodically (chenodiol hepatotoxic)','<b class=std>Std</b> Follow-up ultrasound to track stones','<b class=std>Std</b> Separate from bile-acid binders and aluminum antacids'],
- hold:['<b class=std>Std</b> ALT rising or jaundice → hold and report','<b class=std>Std</b> Pregnancy → chenodiol contraindicated','<b class=std>Std</b> Fever, jaundice, severe RUQ pain → report (acute obstruction; drug does not treat it)'],
- ae:['<b class=std>Std</b> Chenodiol: diarrhea (dose-related), hepatotoxicity, raised LDL cholesterol','<b class=std>Std</b> Ursodiol: usually well tolerated; GI upset'],
- teach:['Take long term as prescribed; low-fat diet <span class=s>S19</span>','<b class=std>Std</b> Take with meals; keep lab and ultrasound visits','<b class=std>Std</b> Report jaundice, fever or severe pain right away']},
+/* ===================== MAOIs, ATYPICALS & LITHIUM ===================== */
+{id:'maoi',ch:'51',name:'MAOIs, atypical antidepressants & lithium',drugs:'Phenelzine (MAOI) · bupropion · mirtazapine · trazodone · lithium carbonate',src:'Ch 55 S14–16',
+card:{act:'<b>Phenelzine:</b> irreversibly binds MAO → more epinephrine, NE, serotonin, dopamine; third-line <span class=s>S14</span>. <b>Bupropion:</b> inhibits dopamine, NE, serotonin (reuptake); depression, SAD, smoking cessation <span class=s>S15</span>. <b>Mirtazapine</b> <span class=s>S15</span>. <b>Trazodone:</b> sleep <span class=s>S15</span>. <b>Lithium:</b> bipolar mania <span class=s>S16</span>.',
+ nurse:['<b>Phenelzine diet (#34):</b> avoid tyramine: aged cheese, cured/smoked/fermented meats, soy, sauerkraut, draft beer, red wine <b class=std>Std</b> → hypertensive crisis <span class=s>S14</span>','No elective surgery; many drug interactions <span class=s>S14</span>','<b>Bupropion AE (#35):</b> seizures, agitation, anxiety, restlessness <span class=s>S15</span>; <b class=std>Std</b> avoid in seizure or eating disorders','Lithium below 1.5 mEq/L (therapeutic 0.6–1.2 <b class=std>Std</b>); thyroid checks <span class=s>S16</span>'],
+ hold:['MAOI: severe occipital headache, BP spike → hold, report <span class=s>S14</span>','Bupropion: seizure → hold <span class=s>S15</span>','Lithium level above 1.5 → hold <span class=s>S16</span>','Mirtazapine: fever, sore throat → check ANC <span class=s>S15</span>'],
+ ae:['Phenelzine: hypertensive crisis, drowsiness, orthostasis, sexual dysfunction <span class=s>S14</span>','Bupropion: seizures, agitation, anxiety <span class=s>S15</span>','Mirtazapine: weight gain, drowsiness, agranulocytosis <span class=s>S15</span>','Lithium: tremor, polyuria, metallic taste <span class=s>S16</span>'],
+ teach:['Phenelzine: tyramine-free diet; no OTC cold drugs <b class=std>Std</b>','Bupropion: report seizures; no extra doses <b class=std>Std</b>','Lithium: keep fluids and salt steady <b class=std>Std</b>']},
 basics:[
-MD.mc('urso-b1','b15','Bile acid therapy works on small, noncalcified cholesterol stones (Std)','Which client\'s gallstones are most likely to respond to ursodiol? <b class=std>Std</b>',[
- ['Mr. Kessington: small, noncalcified cholesterol stones',1,'Bile acids dissolve cholesterol stones (Std); small, noncalcified stones respond best.'],
- ['Ms. Larkspur: large, heavily calcified stones',0,'Calcified stones do not dissolve with bile acids.'],
- ['Mr. Morland: pigment stones from hemolysis',0,'Pigment (bilirubin) stones do not respond.'],
- ['Ms. Nightingale-Roe: a stone lodged in the common bile duct with jaundice',0,'An obstructing duct stone needs removal (for example, ERCP), not months of dissolution.']],
- 'Dissolution therapy has narrow criteria: small, cholesterol, noncalcified.','Ch 51 S19; Std'),
-MD.mc('urso-b2','b15','Stones can recur after stopping dissolution therapy (Std)','Ms. Ormsby, 68, whose stones dissolved after 14 months of ursodiol, asks if she is "cured for good." Which response is accurate? <b class=std>Std</b>',[
- ['"Stones can come back, so follow-up continues."',1,'Gallstones often recur after dissolution therapy ends (Std); follow-up imaging and diet continue.'],
- ['"Yes, once stones dissolve they cannot form again."',0,'Recurrence is common.'],
- ['"Only if you have surgery within the next month."',0,'Surgery is not required after successful dissolution.'],
- ['"No, the drug only hides the stones so they don\'t show on ultrasound."',0,'The stones truly dissolve; they do not just become invisible.']],
- 'Dissolution manages stones; it does not remove the tendency to form them.','Std'),
-MD.mc('urso-b3','b15','Take ursodiol with meals (Std)','How should Mr. Pettigrew, 71, take his ursodiol? <b class=std>Std</b>',[
- ['With meals, as prescribed',1,'Ursodiol is taken with food (Std), which improves dissolution and matches bile release.'],
- ['On an empty stomach at bedtime only',0,'Taking it apart from food is not the standard instruction.'],
- ['Only when he has right-upper-quadrant pain',0,'It is long-term scheduled therapy (S19), not a PRN pain drug.'],
- ['With an aluminum antacid to prevent heartburn',0,'Aluminum antacids bind bile acids and reduce absorption (Std).']],
- 'Long-term scheduled therapy, with meals.','Ch 51 S19; Std'),
-MD.mc('urso-b4','b15','Chenodiol may raise LDL cholesterol (Std)','Which lab change can occur with chenodiol and should be monitored? <b class=std>Std</b>',[
- ['A rise in LDL cholesterol',1,'Chenodiol can increase LDL cholesterol (Std); lipids are monitored.'],
- ['A fall in serum potassium',0,'Chenodiol does not typically cause hypokalemia.'],
- ['A rise in serum lipase',0,'Lipase reflects pancreatitis.'],
- ['A fall in platelet count',0,'Thrombocytopenia is not a recognized chenodiol effect.']],
- 'Know the lab each drug changes.','Std'),
-MD.mc('urso-b5','b14','Low-fat diet with medical management (S19)','Ms. Quenby, 62, on ursodiol, asks what diet to follow. Which matches the slide?',[
- ['A low-fat diet',1,'Slide 19 lists a low-fat diet within medical management of gallbladder disease.'],
- ['A high-fat diet to keep bile flowing',0,'Fat triggers gallbladder contraction and pain.'],
- ['A strict no-protein diet',0,'Protein restriction is not part of gallbladder management.'],
- ['A high-sodium diet to prevent dehydration',0,'Sodium is not a gallbladder diet target.']],
- 'Drug plus diet: low fat.','Ch 51 S19')],
+MD.mc('maoi-b1','b34','Phenelzine diet: avoid aged cheese','Which food does the nurse teach Ms. Quill on phenelzine to avoid?',[
+ ['Aged cheddar cheese',1,'Tyramine → hypertensive crisis (S14; Std).'],
+ ['Fresh chicken',0,'Safe.'],
+ ['Cottage cheese',0,'Fresh, low tyramine (Std).'],
+ ['Fresh apples',0,'Safe.']],
+ 'Aged/fermented = tyramine.','Ch 55 S14; Std'),
+MD.mc('maoi-b2','b35','Bupropion AE: seizures','Main adverse effect of bupropion?',[
+ ['Seizures',1,'S15.'],
+ ['Weight gain',0,'Mirtazapine.'],
+ ['Hypoglycemia',0,'Fluoxetine.'],
+ ['Gingival hyperplasia',0,'Phenytoin.']],
+ 'Bupropion = seizures.','Ch 55 S15'),
+MD.mc('maoi-b3','b34','Phenelzine diet: avoid cured meats (salami)','Which lunch is safe on phenelzine?',[
+ ['Fresh turkey sandwich',1,'Low tyramine (Std).'],
+ ['Salami and aged provolone',0,'Tyramine.'],
+ ['Soy sauce stir fry',0,'Tyramine.'],
+ ['Sauerkraut hot dog',0,'Tyramine.']],
+ 'Pick the fresh food.','Ch 55 S14; Std'),
+MD.mc('maoi-b4','b35','Bupropion: agitation/restlessness early','Mr. Ross, day 3 on bupropion, is restless. Interpretation?',[
+ ['Known effect; a sedative may be added',1,'S15.'],
+ ['Serotonin syndrome',0,'No.'],
+ ['Hypertensive crisis',0,'MAOI.'],
+ ['Toxicity requiring dialysis',0,'No.']],
+ 'Expected early effect.','Ch 55 S15'),
+MD.mc('maoi-b5','b34','MAOI + tyramine = hypertensive crisis','What happens if tyramine is eaten on phenelzine?',[
+ ['Hypertensive crisis',1,'S14.'],
+ ['Hypotension',0,'Opposite.'],
+ ['Hypoglycemia',0,'No.'],
+ ['Bradycardia only',0,'No.']],
+ 'Why the diet matters.','Ch 55 S14')],
 hard:[
-MD.sata('urso-h1','b15','Ursodiol teaching set (labs & ultrasound, report jaundice/fever/RUQ pain, separate from binders)','Mr. Rathbone, 74, is a poor surgical candidate with small cholesterol gallstones and goes home today on long-term ursodiol. Which points belong on his written discharge sheet?',[
- ['Keep appointments for liver blood tests and follow-up ultrasound',1,'Labs and imaging track safety and stone response (Std).'],
- ['Report yellow skin, fever or severe right-upper-quadrant pain right away',1,'These suggest obstruction or infection, which the drug does not treat (Std).'],
- ['Take cholestyramine at least several hours apart from ursodiol',1,'Bile-acid binders trap ursodiol in the gut (Std).'],
- ['Follow a low-fat diet',1,'Low-fat diet is part of medical management (S19).'],
- ['Expect the stones to be fully dissolved within the first 1 to 2 weeks of therapy',0,'Dissolution takes months to years (Std).'],
- ['Stop the drug on your own once the right-upper-quadrant pain goes away',0,'Therapy is long term (S19); stopping early leaves stones in place.']],
- 'Long therapy, lab monitoring, red-flag symptoms, binder spacing.','Ch 51 S19; Std'),
-MD.mx('urso-h2','b15','Ursodiol vs chenodiol vs both','For each statement, specify whether it describes ursodiol, chenodiol, or both. <b class=std>Std</b>',
- ['Ursodiol','Chenodiol','Both'],[
- ['Oral bile acid used long term to dissolve stones',2,'Slide 19 names both as long-term dissolution or stabilizing agents.'],
- ['Dose-related diarrhea is common',1,'Diarrhea is a frequent chenodiol effect (Std).'],
- ['Generally well tolerated; most common choice',0,'Ursodiol has fewer adverse effects (Std).'],
- ['Can be hepatotoxic; liver tests required',1,'Chenodiol carries a liver toxicity risk (Std).'],
- ['Works only on cholesterol stones',2,'Both dissolve cholesterol stones only (Std).']],
- 'Know which one is the "gentler" agent.','Ch 51 S19; Std','Statement'),
-MD.cz('urso-h3','b15','Ursodiol prevents stones during rapid weight loss after bariatric surgery (Std)','Ms. Sallinger, 39, is 2 weeks after gastric bypass and is prescribed ursodiol. Complete the nurse\'s explanation. <b class=std>Std</b>',
- 'Rapid weight loss {0}, so ursodiol is given to {1}.',[
- [['makes bile more saturated with cholesterol',1,'Rapid weight loss and gastric bypass are risk factors for gallstones (S5); fast loss raises cholesterol saturation of bile (Std).'],['stops the liver from making bile',0,'Bile production continues.'],['dissolves her existing stones automatically',0,'Weight loss promotes stones; it does not dissolve them.']],
- [['prevent gallstones while weight is coming off',1,'Ursodiol lowers cholesterol saturation (Std), preventing new stones during this high-risk period.'],['treat acute pancreatitis',0,'Ursodiol does not treat pancreatitis.'],['replace pancreatic enzymes',0,'That is pancrelipase.']]],
- 'Bile acid therapy can prevent stones as well as dissolve them.','Ch 51 S5; Std'),
-MD.mc('urso-h4','b15','On ursodiol with fever, jaundice, RUQ pain → report (acute obstruction/cholangitis; drug doesn\'t treat)','Mr. Tolland, 72, has taken ursodiol for 5 months. He calls with a temperature of 38.9 °C (102 °F), shaking chills, yellow eyes and severe right-upper-quadrant pain. Which instruction is best?',[
- ['"Go to the emergency department now."',1,'Fever, jaundice and RUQ pain suggest an obstructing stone with infection; dissolution therapy cannot treat this (Std).'],
- ['"Take an extra dose of ursodiol tonight."',0,'Extra drug cannot relieve an acute obstruction.'],
- ['"This is expected while stones dissolve."',0,'These are red flags, not expected effects.'],
- ['"Stop ursodiol and call your provider next week."',0,'A week\'s delay risks sepsis.']],
- 'A chronic therapy does not cover an acute complication.','Std; Ch 51 S16'),
-MD.mc('urso-h5','b15','Estrogen increases bile cholesterol saturation, counteracting ursodiol (Std)','Ms. Upcott, 58, takes ursodiol. Which home medication may reduce its effectiveness? <b class=std>Std</b>',[
- ['Oral estrogen therapy',1,'Estrogens raise cholesterol saturation of bile (Std), working against stone dissolution.'],
- ['Acetaminophen 500 mg PRN',0,'Acetaminophen does not affect bile cholesterol.'],
- ['Lisinopril 10 mg daily',0,'Lisinopril does not interfere.'],
- ['Vitamin D 1,000 units daily',0,'Vitamin D does not affect dissolution.']],
- 'Know what promotes stones: estrogen, rapid weight loss.','Std')],
+MD.sata('maoi-h1','b34','Phenelzine foods to avoid','Which foods should Mr. Stein avoid on phenelzine?',[
+ ['Aged cheese',1,'Std.'],['Draft beer',1,'Std.'],['Soy sauce',1,'Std.'],['Smoked fish',1,'Std.'],['Sauerkraut',1,'Std.'],['Fresh milk',0,'Low tyramine.'],['Fresh beef',0,'Low.']],
+ 'Aged, fermented, cured.','Ch 55 S14; Std'),
+MD.mx('maoi-h2','b35','Atypical antidepressant effects','Specify drug.',
+ ['Bupropion','Mirtazapine','Trazodone'],[
+ ['Seizures',0,'S15.'],
+ ['Weight gain',1,'S15.'],
+ ['Used mainly for sleep',2,'S15.'],
+ ['Smoking cessation',0,'S15.'],
+ ['Agranulocytosis',1,'S15.']],
+ 'Know each.','Ch 55 S15','Effect'),
+MD.mc('maoi-h3','b35','Bupropion: question in seizure disorder','Which order should be questioned?',[
+ ['Bupropion for a client with epilepsy',1,'Seizures (S15; Std).'],
+ ['Bupropion for smoking cessation',0,'Indication.'],
+ ['Bupropion added to an SSRI',0,'Allowed (S15).'],
+ ['Bupropion for SAD',0,'Indication.']],
+ 'Seizure-lowering drug + epilepsy.','Ch 55 S15; Std'),
+MD.cz('maoi-h4','b34','Phenelzine: irreversible MAO; tyramine diet','Complete:',
+ 'Phenelzine binds MAO {0}, so foods with {1} must be avoided.',[
+ [['irreversibly',1,'S14.'],['briefly',0,'No.'],['not at all',0,'No.']],
+ [['tyramine',1,'S14.'],['vitamin K',0,'Warfarin.'],['potassium',0,'No.']]],
+ 'MOA → diet.','Ch 55 S14'),
+MD.mc('maoi-h5','b34','Phenelzine diet teaching needing correction','Which statement needs more teaching?',[
+ ['"Pepperoni pizza is fine for me."',1,'Tyramine (Std).'],
+ ['"I will eat fresh meats."',0,'Correct.'],
+ ['"I will avoid draft beer."',0,'Correct.'],
+ ['"I will check labels for soy."',0,'Correct.']],
+ 'Find the unsafe choice.','Ch 55 S14; Std')],
 hg:[
-MD.hg('urso-g1','b15','Give ursodiol with breakfast, normal labs',{who:'Mr. Vanstone, 70 · cholesterol stones, poor surgical candidate',med:'Ursodiol 300 mg PO with breakfast',data:[['ALT','24 U/L (4 to 36)'],['Bilirubin','0.7 mg/dL (0.3 to 1.0)'],['Pain','None'],['Breakfast','Eating now']],note:''},1,[
- 'Normal liver tests and no symptoms give no reason to hold.',
- 'Normal labs, no pain and a meal present fit giving ursodiol with food (Std).',
- 'No value needs extra follow-up.',
- 'The order is standard.'],'Normal labs + no red flags + meal = give.','Ch 51 S19; Std'),
-MD.hg('urso-g2','b15','Hold chenodiol with ALT 150',{who:'Ms. Warrender, 63 · cholesterol stones',med:'Chenodiol 250 mg PO',data:[['ALT','150 U/L (4 to 36)','H'],['ALT 1 month ago','30 U/L'],['Sclerae','Clear'],['Stools','2 loose/day']],note:''},0,[
- 'A fivefold ALT rise suggests chenodiol liver toxicity (Std); hold and report.',
- 'Giving more of a possible liver toxin is unsafe.',
- 'This trend needs a provider decision now, not just watching.',
- 'The order was appropriate; her liver test changed.'],'Rising ALT on a hepatotoxic drug = hold.','Std'),
-MD.hg('urso-g3','b15','Clarify ursodiol scheduled at same time as cholestyramine',{who:'Mr. Yardwick, 66 · gallstones, hyperlipidemia',med:'Ursodiol 300 mg PO at 0800',data:[['Also due 0800','Cholestyramine 4 g PO'],['ALT','29 U/L (4 to 36)']],note:''},3,[
- 'His labs are fine; the problem is the schedule.',
- 'Given together, cholestyramine binds ursodiol in the gut (Std) and blocks its effect.',
- 'Monitoring cannot undo binding in the gut.',
- 'Clarify the times so the drugs are separated by several hours.'],'Look at what else is due at the same time.','Std'),
-MD.hg('urso-g4','b15','Give and monitor chenodiol with mild diarrhea 3/day (dose-related)',{who:'Ms. Zabriskie, 60 · cholesterol stones',med:'Chenodiol 250 mg PO',data:[['Stools','3 loose/day','H'],['BP','120/76 mm Hg, no orthostatic drop'],['K⁺','3.9 mEq/L (3.5 to 5.0)'],['ALT','28 U/L (4 to 36)']],note:''},2,[
- 'Mild diarrhea with stable BP and potassium is not a reason to hold.',
- 'The diarrhea needs follow-up.',
- 'Give it, track stool frequency, fluids and potassium, and report if it worsens so the dose can be adjusted (Std).',
- 'The order is appropriate.'],'Tolerable, dose-related adverse effect = give and track.','Std'),
-MD.hg('urso-g5','b15','Hold chenodiol: new positive pregnancy test (Std)',{who:'Ms. Allendale, 33 · cholesterol stones',med:'Chenodiol 250 mg PO',data:[['hCG','Positive today','H'],['ALT','22 U/L (4 to 36)'],['Pain','None']],note:''},0,[
- 'Chenodiol can harm a fetus (Std); hold and report the positive pregnancy test.',
- 'Normal liver tests do not change the pregnancy contraindication.',
- 'Monitoring does not remove the fetal risk.',
- 'The order was appropriate before pregnancy; her new status changes the decision.'],'Pregnancy status can turn a routine dose into a hold.','Std')]},
+MD.hg('maoi-g1','b34','Hold phenelzine: hypertensive crisis',{who:'Ms. Tull, 52 · depression',med:'Phenelzine 15 mg PO',data:[['BP','210/118 mm Hg','H'],['Headache','Occipital, severe','H'],['Ate','Aged cheese','H']],note:''},0,[
+ 'Hypertensive crisis (S14).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Crisis = hold.','Ch 55 S14'),
+MD.hg('maoi-g2','b35','Hold bupropion: seizure',{who:'Mr. Ure, 29 · smoking cessation',med:'Bupropion SR 150 mg PO',data:[['Event','Seizure 1 h ago','H'],['BP','130/84 mm Hg'],['Mood','Stable']],note:''},0,[
+ 'Seizures (S15).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Seizure = hold.','Ch 55 S15'),
+MD.hg('maoi-g3','b34','Clarify phenelzine pre-elective surgery',{who:'Ms. Vos, 60 · elective knee surgery tomorrow',med:'Phenelzine 15 mg PO',data:[['Surgery','Elective, tomorrow','H'],['BP','128/78 mm Hg'],['Mood','Stable']],note:''},3,[
+ 'Needs plan.',
+ 'No elective surgery (S14).',
+ 'Not enough.',
+ 'Clarify.'],'MAOI + surgery = clarify.','Ch 55 S14'),
+MD.hg('maoi-g4','b35','Give + monitor bupropion restless',{who:'Mr. Wolf, 33 · depression',med:'Bupropion XL 150 mg PO',data:[['Restless','Mild','H'],['Seizure hx','None'],['BP','124/80 mm Hg']],note:''},2,[
+ 'Expected.',
+ 'Needs follow-up.',
+ 'Give; monitor (S15).',
+ 'Fine.'],'Expected = give and monitor.','Ch 55 S15'),
+MD.hg('maoi-g5','b34','Hold lithium: level 1.8',{who:'Ms. Xu, 38 · bipolar',med:'Lithium 300 mg PO',data:[['Lithium','1.8 mEq/L (0.6 to 1.2)','H'],['Tremor','Coarse','H'],['Diarrhea','Yes']],note:''},0,[
+ 'Above 1.5 (S16).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Toxic level = hold.','Ch 55 S16; Std')]},
 
-/* ===================== PANCREATIC CANCER CHEMO ===================== */
-{id:'chemo',ch:'51',name:'Pancreatic cancer chemotherapy',drugs:'FOLFIRINOX (folinic acid, 5-FU, irinotecan, oxaliplatin) · gemcitabine + capecitabine or nab-paclitaxel',src:'Ch 51 S58, S67 (+ <b class=std>Std</b>)',
-card:{act:'Standard: <b>6 months of FOLFIRINOX</b> (folinic acid, 5-fluorouracil, irinotecan, oxaliplatin). If not tolerated: 6 months of gemcitabine + capecitabine, or gemcitabine + nab-paclitaxel for metastatic disease <span class=s>S67</span>.',
- nurse:['<b class=std>Std</b> CBC with ANC and platelets before each cycle','<b class=std>Std</b> Premedicate with antiemetics; track diarrhea, mucositis, neuropathy','VTE is common (tumor products are thromboplastic) <span class=s>S58</span>','<b class=std>Std</b> Dose based on current weight/BSA'],
- hold:['<b class=std>Std</b> ANC and platelets below protocol limits (often ANC under 1,500/mm³, platelets under 100,000/mm³) → hold and report','<b class=std>Std</b> Severe diarrhea with dehydration (irinotecan) → hold and report','<b class=std>Std</b> Large weight change → clarify dose'],
- ae:['<b class=std>Std</b> Neutropenia, thrombocytopenia, anemia (nadir about 7–14 days)','<b class=std>Std</b> Oxaliplatin: cold-triggered tingling','<b class=std>Std</b> Irinotecan: early and late diarrhea','<b class=std>Std</b> 5-FU/capecitabine: mucositis, hand-foot syndrome','<b class=std>Std</b> Gemcitabine: flu-like symptoms, marrow suppression'],
- teach:['<b class=std>Std</b> Temperature of 38 °C (100.4 °F) or higher = call immediately','<b class=std>Std</b> Avoid cold drinks and cold air for several days after oxaliplatin','Report calf swelling or sudden dyspnea (VTE) <span class=s>S58</span>']},
+/* ===================== ANTIPSYCHOTICS ===================== */
+{id:'apsy',ch:'51',name:'Antipsychotics',drugs:'Haloperidol, chlorpromazine (first generation) · clozapine (second generation)',src:'Ch 56 S8–15 (master guide)',
+card:{act:'<b>Haloperidol:</b> typical; blocks postsynaptic dopamine receptors <span class=s>S8</span>. <b>Use (#29):</b> acute psychosis, chronic schizophrenia, Tourette syndrome; better for positive symptoms; not for dementia psychosis <span class=s>S8</span>. <b>Clozapine:</b> atypical; lower EPS/TD; schizophrenia; negative symptoms <span class=s>S5, S11</span>.',
+ nurse:['Acute: IM + hospital; controlled 48–72 h then PO; maintenance once daily at bedtime <span class=s>S14</span>','<b>Haloperidol AE (#30):</b> EPS (TD, dystonia, akathisia, parkinsonism), NMS, QT prolongation <span class=s>S10</span> <b class=std>Std</b>','<b>Clozapine AE (#31):</b> agranulocytosis, seizures, myocarditis, MI, ECG changes, severe constipation, hyperglycemia, weight gain <span class=s>S11</span>','Clozapine: ANC monitoring <b class=std>Std</b>'],
+ hold:['NMS: fever, rigidity, confusion → hold, report <span class=s>S10</span>','Clozapine: ANC low or fever/sore throat → hold <span class=s>S11</span> <b class=std>Std</b>','Clozapine: chest pain, tachycardia → myocarditis <span class=s>S11</span>','Acute dystonia → report; anticholinergic per order <b class=std>Std</b>'],
+ ae:['Haloperidol: TD, dystonia, akathisia, parkinsonism, NMS <span class=s>S10</span>; death in elderly dementia <span class=s>S8</span>; newborn EPS <span class=s>S9</span>','Clozapine: agranulocytosis, seizures, myocarditis, constipation, weight gain, hyperglycemia <span class=s>S11</span>'],
+ teach:['Take daily; relapse high if stopped <span class=s>S15</span>','Report fever, sore throat (clozapine) <b class=std>Std</b>','Fiber and fluids (clozapine) <span class=s>S11</span>','Report movements of lips/tongue <span class=s>S10</span>']},
 basics:[
-MD.mc('chemo-b1','b24','FOLFIRINOX components (S67)','According to the Ch 51 slides, which drugs make up the FOLFIRINOX chemotherapy regimen?',[
- ['Folinic acid, 5-fluorouracil, irinotecan and oxaliplatin',1,'Slide 67 lists these four drugs.'],
- ['Gemcitabine, capecitabine, oxaliplatin and folic acid',0,'Gemcitabine and capecitabine are second-line drugs; folic acid is not folinic acid.'],
- ['Fluorouracil, cisplatin, irinotecan and methotrexate',0,'Cisplatin and methotrexate are not part of this regimen.'],
- ['Folinic acid, fluorouracil, nab-paclitaxel and gemcitabine',0,'Nab-paclitaxel with gemcitabine is the alternative regimen.']],
- 'Decode the acronym: FOL-F-IRIN-OX.','Ch 51 S67'),
-MD.mc('chemo-b2','b24','Standard FOLFIRINOX course = 6 months (S67)','How long does the standard course of FOLFIRINOX last on the slide?',[
- ['6 months',1,'Slide 67: the standard is 6 months of FOLFIRINOX.'],
- ['6 weeks',0,'Six weeks is too short; the slide states months.'],
- ['12 months',0,'The slide states 6 months.'],
- ['Until the CA 19-9 is normal, however long',0,'CA 19-9 tracks disease (S65); course length is fixed on the slide.']],
- 'Durations on a slide are testable.','Ch 51 S65, S67'),
-MD.mc('chemo-b3','b24','Gemcitabine: flu-like symptoms (Std)','Ms. Barnstaple, 69, received her first gemcitabine infusion yesterday. Which effect is common and expected? <b class=std>Std</b>',[
- ['Low-grade fever, aches and fatigue',1,'Gemcitabine often causes a flu-like syndrome within a day or two (Std); a temperature of 38 °C (100.4 °F) or higher still needs a call because of neutropenia risk.'],
- ['Hair falling out within 12 hours',0,'Hair loss takes weeks and is not immediate.'],
- ['Cold-triggered tingling in the throat',0,'That is oxaliplatin.'],
- ['Red, peeling palms and soles',0,'Hand-foot syndrome is linked to capecitabine and 5-FU.']],
- 'Pair each drug with its signature effect.','Std'),
-MD.mc('chemo-b4','b24','Antiemetic premedication before FOLFIRINOX (Std)','Before Mr. Cresswell\'s FOLFIRINOX infusion, which medication does the nurse expect to give first? <b class=std>Std</b>',[
- ['A prescribed antiemetic premedication',1,'FOLFIRINOX is highly emetogenic (Std); antiemetics are given before the infusion.'],
- ['Vitamin K to prevent bleeding',0,'Vitamin K is not a chemotherapy premedication.'],
- ['Furosemide to prevent fluid overload',0,'Diuretics are not routine premedications.'],
- ['An opioid bolus to prevent infusion pain',0,'Opioids are not routine premedications.']],
- 'Highly emetogenic regimens = antiemetics before, not after.','Std'),
-MD.mc('chemo-b5','b24','Capecitabine: hand-foot syndrome teaching (Std)','Ms. Danforth, 66, takes oral capecitabine with gemcitabine. Which finding should she report as a common capecitabine effect? <b class=std>Std</b>',[
- ['Red, peeling palms and soles',1,'Hand-foot syndrome is a hallmark of capecitabine (Std); early reporting allows a dose change.'],
- ['A fine tremor of both hands when writing',0,'Tremor is a tacrolimus effect.'],
- ['Gum overgrowth',0,'Gum overgrowth is linked to cyclosporine or phenytoin.'],
- ['Silver-white scales on the scalp',0,'This describes psoriasis.']],
- 'Capecitabine = hands and feet.','Std; Ch 51 S67')],
+MD.mc('apsy-b1','b29','Haloperidol use: acute psychosis, Tourette','Which condition is haloperidol used for?',[
+ ['Tourette syndrome',1,'S8.'],
+ ['Dementia-related psychosis',0,'Not approved (S8).'],
+ ['Depression',0,'No.'],
+ ['ADHD',0,'No.']],
+ 'Know approved uses.','Ch 56 S8'),
+MD.mc('apsy-b2','b30','Haloperidol AE: tardive dyskinesia','Lip smacking and tongue protrusion on haloperidol are:',[
+ ['Tardive dyskinesia',1,'S10.'],
+ ['Akathisia',0,'Restlessness.'],
+ ['Dystonia',0,'Twisting.'],
+ ['NMS',0,'Fever, rigidity.']],
+ 'Name the EPS.','Ch 56 S10'),
+MD.mc('apsy-b3','b31','Clozapine AE: agranulocytosis','Which clozapine adverse effect is fatal?',[
+ ['Agranulocytosis',1,'S11.'],
+ ['Gingival hyperplasia',0,'No.'],
+ ['Hypotension only',0,'No.'],
+ ['Photophobia',0,'No.']],
+ 'Clozapine = blood.','Ch 56 S11'),
+MD.mc('apsy-b4','b31','Clozapine AE: severe constipation','Which teaching addresses clozapine?',[
+ ['Report no bowel movement in several days',1,'S11.'],
+ ['Avoid cheese',0,'MAOI.'],
+ ['Use sunscreen',0,'Doxy.'],
+ ['Take with milk',0,'No.']],
+ 'GI risk.','Ch 56 S11'),
+MD.mc('apsy-b5','b29','Haloperidol: positive symptoms','Haloperidol is more effective for:',[
+ ['Hallucinations and delusions',1,'Positive symptoms (S8).'],
+ ['Anhedonia',0,'Negative.'],
+ ['Avolition',0,'Negative.'],
+ ['Blunted affect',0,'Negative.']],
+ 'Typical = positive.','Ch 56 S6, S8')],
 hard:[
-MD.sata('chemo-h1','b24','Neutropenic teaching during chemo (temp, hand hygiene, avoid sick contacts, no rectal temps, food safety) (Std)','Mr. Ellsworth-Kane, 64, is between FOLFIRINOX cycles and asks how to avoid getting sick at home during his low-count days. Which instructions reduce his infection risk? <b class=std>Std</b>',[
- ['Check your temperature daily and call for 38 °C (100.4 °F) or higher',1,'Fever may be the only infection sign when neutrophils are low.'],
- ['Wash hands often and ask visitors to wash',1,'Hand hygiene is the most effective prevention.'],
- ['Avoid people who are sick and large crowds at the low-count point',1,'Limiting exposure lowers infection risk.'],
- ['Avoid rectal thermometers and suppositories',1,'Rectal devices can injure mucosa and introduce bacteria.'],
- ['Eat rare steak and soft-cooked eggs to boost protein while counts are low',0,'Undercooked meat carries bacteria; food should be well cooked.'],
- ['Take acetaminophen every 4 hours around the clock so fevers never develop',0,'Routine antipyretics hide the fever that signals infection.']],
- 'Neutropenia teaching: detect fever early, block exposure, don\'t mask fever.','Std'),
-MD.mx('chemo-h2','b24','Home chemo findings: expected/manage vs report now','Ms. Fairweather-Lyle, 61, is on day 9 after FOLFIRINOX. For each finding she reports by phone, specify the action.',
- ['Expected; manage at home','Report now'],[
- ['Fatigue, needing an afternoon nap',0,'Fatigue is common during chemotherapy (Std).'],
- ['Temperature 38.4 °C (101.1 °F)',1,'Fever near the neutrophil low point can mean neutropenic sepsis (Std).'],
- ['Mild nausea controlled with her antiemetic',0,'Controlled nausea is managed with her plan.'],
- ['Six watery stools today and dizziness',1,'Severe diarrhea (irinotecan) with dizziness signals dehydration (Std).'],
- ['Brief tingling in fingers when holding a cold drink',0,'Expected with oxaliplatin; teach cold avoidance (Std).'],
- ['Swollen, tender left calf',1,'VTE is common in pancreatic cancer (S58).']],
- 'Fever, severe diarrhea and VTE signs are same-day calls.','Ch 51 S58; Std','Finding'),
-MD.cz('chemo-h3','b24','Nadir timing 7–14 days; ANC meaning (Std)','Complete the nurse\'s teaching for Mr. Gainsborough, 70, who starts gemcitabine. <b class=std>Std</b>',
- 'Your white cell count is usually lowest about {0} after a dose; at that time your {1} tells us how well you can fight infection.',[
- [['7 to 14 days',1,'The nadir for most regimens falls about 7 to 14 days after treatment (Std).'],['1 to 2 hours',0,'Marrow suppression is not immediate.'],['6 months',0,'Six months is the course length, not the nadir.']],
- [['absolute neutrophil count',1,'The ANC measures infection-fighting neutrophils (Std).'],['platelet count',0,'Platelets reflect bleeding risk.'],['CA 19-9 level',0,'CA 19-9 tracks tumor activity (S65).']]],
- 'Nadir timing tells clients when to be most careful.','Std; Ch 51 S65'),
-MD.mc('chemo-h4','b24','See first: fever on day 10 of chemo (neutropenic sepsis)','Four clients receiving chemotherapy for pancreatic cancer left phone messages for the oncology triage nurse this morning. Which caller does the nurse return first?',[
- ['Mr. Hollingsworth, day 10, 38.4 °C (101.1 °F), chills',1,'Fever near the nadir can be neutropenic sepsis (Std), a medical emergency.'],
- ['Ms. Inchcombe, day 3, nausea now controlled with scheduled ondansetron',0,'Controlled nausea is expected.'],
- ['Mr. Jolliffe, day 2, tingling with cold drinks',0,'This is expected with oxaliplatin and is handled with teaching.'],
- ['Ms. Kettering-Ash, day 14, mild fatigue',0,'Fatigue is common and not urgent.']],
- 'Fever plus chemotherapy = assume neutropenic sepsis until proven otherwise.','Std'),
-MD.mc('chemo-h5','b24','Leucovorin (folinic acid) enhances 5-FU (Std)','A student asks why folinic acid (leucovorin) is part of FOLFIRINOX. Which explanation is accurate? <b class=std>Std</b>',[
- ['It strengthens 5-FU\'s effect',1,'Leucovorin stabilizes 5-FU\'s binding to its target enzyme (Std), increasing its anticancer effect.'],
- ['It replaces the folic acid lost from vomiting after each cycle',0,'Folinic acid here is not a vitamin replacement.'],
- ['It prevents oxaliplatin nerve damage',0,'It does not protect nerves.'],
- ['It stops irinotecan diarrhea',0,'Irinotecan diarrhea is managed with antidiarrheals and fluids.']],
- 'Know why each regimen component is there.','Std; Ch 51 S67')],
+MD.sata('apsy-h1','b31','Clozapine side effects','Which are clozapine adverse effects?',[
+ ['Seizures',1,'S11.'],['Myocarditis',1,'S11.'],['Hyperglycemia',1,'S11.'],['Weight gain',1,'S11.'],['Severe constipation',1,'S11.'],['Gingival hyperplasia',0,'Phenytoin.'],['Hypertensive crisis',0,'MAOI.']],
+ 'S11 list.','Ch 56 S11'),
+MD.mx('apsy-h2','b30','Haloperidol EPS identification','Name the effect.',
+ ['Akathisia','Dystonia','Parkinsonism','NMS'],[
+ ['Cannot sit still, paces',0,'S10.'],
+ ['Neck twisted, eyes rolled up',1,'S10.'],
+ ['Shuffling gait, drooling',2,'S10.'],
+ ['Temp 40 °C (104 °F), rigid, confused',3,'S10.']],
+ 'Match picture to name.','Ch 56 S10','Finding'),
+MD.mc('apsy-h3','b29','Haloperidol: not for dementia psychosis (black box)','Which order should be questioned?',[
+ ['Haloperidol for dementia psychosis, age 84',1,'Black box (S8).'],
+ ['Haloperidol IM for acute psychosis',0,'S14.'],
+ ['Haloperidol for Tourette',0,'S8.'],
+ ['Haloperidol at bedtime maintenance',0,'S14.']],
+ 'Black box population.','Ch 56 S8'),
+MD.cz('apsy-h4','b29','Haloperidol acute: IM, 48–72 h then PO','Complete:',
+ 'Acute psychosis may need {0}; symptoms are controlled in {1}.',[
+ [['IM haloperidol and hospitalization',1,'S14.'],['outpatient only',0,'No.'],['oral only',0,'No.']],
+ [['48 to 72 hours',1,'S14.'],['2 weeks',0,'No.'],['1 hour',0,'No.']]],
+ 'Timeline.','Ch 56 S14'),
+MD.mc('apsy-h5','b30','NMS priority','Mr. Yates on haloperidol: temp 40.1 °C (104.2 °F), rigid, confused. Priority?',[
+ ['Hold it; notify the provider',1,'NMS (S10).'],
+ ['Give PRN haloperidol',0,'Worsens.'],
+ ['Apply a cooling blanket only',0,'Incomplete.'],
+ ['Recheck in 4 hours',0,'Delay.']],
+ 'NMS = emergency.','Ch 56 S10')],
 hg:[
-MD.hg('chemo-g1','b24','Hold FOLFIRINOX: ANC 900, plt 82k',{who:'Ms. Langford, 63 · pancreatic cancer, cycle 4',med:'FOLFIRINOX cycle 4 (day 1)',data:[['ANC','900/mm³ (2,500 to 8,000)','L'],['Platelets','82,000/mm³ (150,000 to 400,000)','L'],['T','37.0 °C (98.6 °F)'],['Hgb','10.8 g/dL (12 to 16)','L']],note:'Protocol: treat if ANC 1,500 or more and platelets 100,000 or more.'},0,[
- 'Her ANC and platelets are below the protocol limits (Std); hold the cycle and report so the oncologist can delay or reduce the dose.',
- 'Giving chemotherapy now would deepen neutropenia and thrombocytopenia.',
- 'Low counts are a pre-treatment stop point, not something to watch afterward.',
- 'The protocol order is valid; her counts don\'t meet it today.'],'Check counts against the protocol before every cycle.','Std'),
-MD.hg('chemo-g2','b24','Give gemcitabine with counts within protocol',{who:'Mr. Mallory, 68 · metastatic pancreatic cancer',med:'Gemcitabine IV (day 8)',data:[['ANC','3,200/mm³ (2,500 to 8,000)'],['Platelets','188,000/mm³ (150,000 to 400,000)'],['T','36.8 °C (98.2 °F)'],['Weight','Unchanged']],note:'He reports mild fatigue.'},1,[
- 'Counts and temperature meet treatment criteria.',
- 'Normal ANC and platelets, no fever and a stable weight support giving the dose; mild fatigue is expected (Std).',
- 'No value needs extra follow-up.',
- 'The order matches his regimen.'],'Criteria met = treat.','Std; Ch 51 S67'),
-MD.hg('chemo-g3','b24','Give and monitor oxaliplatin with cold-triggered tingling that resolves (Std)',{who:'Ms. Northcott, 59 · pancreatic cancer, cycle 3',med:'FOLFIRINOX cycle 3 (includes oxaliplatin)',data:[['ANC','2,800/mm³ (2,500 to 8,000)'],['Platelets','160,000/mm³ (150,000 to 400,000)'],['Neuro','Fingertip tingling with cold drinks for 2 days after each cycle']],note:'She can button her shirt and write normally.'},2,[
- 'Brief, cold-triggered tingling without functional loss is not a hold criterion (Std).',
- 'Neuropathy can build with each cycle.',
- 'Give it, reinforce cold avoidance after the infusion, and recheck fine motor function each cycle; report persistent or function-limiting numbness.',
- 'The order is valid.'],'Expected neuropathy without functional loss = give and track function.','Std'),
-MD.hg('chemo-g4','b24','Hold irinotecan-containing cycle: 7 watery stools + orthostatic (Std)',{who:'Mr. Ormerod, 66 · pancreatic cancer, cycle 2',med:'FOLFIRINOX cycle 2 (includes irinotecan)',data:[['Stools','7 watery in 24 h','H'],['BP','90/58 mm Hg, dizzy standing','L'],['HR','112/min','H'],['K⁺','3.2 mEq/L (3.5 to 5.0)','L']],note:''},0,[
- 'Severe diarrhea with orthostatic hypotension and low potassium shows irinotecan toxicity and dehydration (Std); hold and report for fluids and replacement.',
- 'Another irinotecan dose would worsen the diarrhea.',
- 'He is already hypovolemic.',
- 'The order was appropriate; his condition changed.'],'Severe diarrhea + volume loss = hold.','Std'),
-MD.hg('chemo-g5','b24','Clarify chemo dose based on old weight (82 → 68 kg) (Std)',{who:'Ms. Pargeter, 62 · pancreatic cancer',med:'Gemcitabine IV, dose calculated on 82 kg',data:[['Weight today','68 kg (82 kg at cycle 1)','L'],['ANC','2,900/mm³ (2,500 to 8,000)'],['Platelets','170,000/mm³ (150,000 to 400,000)']],note:'Weight loss is common in pancreatic cancer.'},3,[
- 'Her counts allow treatment; the dose is the issue.',
- 'A dose calculated on 82 kg is too high for her current 68 kg (Std).',
- 'Monitoring does not correct an overdose.',
- 'Clarify so the dose is recalculated on her current weight and body surface area.'],'Chemo doses follow current weight and BSA.','Std; Ch 51 S67')]}
+MD.hg('apsy-g1','b31','Hold clozapine: low ANC',{who:'Ms. Zorn, 30 · schizophrenia',med:'Clozapine 200 mg PO',data:[['ANC','900/mm³ (1,500 to 8,000)','L'],['Temp','38.5 °C (101.3 °F)','H'],['Throat','Sore','H']],note:''},0,[
+ 'Agranulocytosis (S11; Std).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Low ANC = hold.','Ch 56 S11; Std'),
+MD.hg('apsy-g2','b30','Hold haloperidol: NMS',{who:'Mr. Ames, 27 · psychosis',med:'Haloperidol 5 mg PO',data:[['Temp','40 °C (104 °F)','H'],['Muscles','Rigid','H'],['CK','High','H']],note:''},0,[
+ 'NMS (S10).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'NMS = hold.','Ch 56 S10'),
+MD.hg('apsy-g3','b29','Give haloperidol bedtime maintenance',{who:'Ms. Bell, 40 · schizophrenia',med:'Haloperidol 5 mg PO at bedtime',data:[['Movements','None abnormal'],['QTc','430 ms'],['Temp','36.8 °C (98.2 °F)']],note:''},1,[
+ 'No reason.',
+ 'Maintenance (S14).',
+ 'Nothing.',
+ 'Fine.'],'Normal = give.','Ch 56 S14'),
+MD.hg('apsy-g4','b31','Give + monitor clozapine: constipation 2 days',{who:'Mr. Cole, 35 · schizophrenia',med:'Clozapine 300 mg PO',data:[['BM','2 days ago'],['ANC','2,400/mm³'],['Abdomen','Soft']],note:''},2,[
+ 'No hold criteria.',
+ 'Constipation risk (S11).',
+ 'Give; bowel regimen.',
+ 'Fine.'],'Watch bowels.','Ch 56 S11'),
+MD.hg('apsy-g5','b29','Clarify haloperidol for dementia agitation',{who:'Ms. Dunn, 88 · dementia',med:'Haloperidol 2 mg PO BID',data:[['Dx','Dementia-related psychosis','H'],['QTc','450 ms'],['Falls','2 this week']],note:''},3,[
+ 'Needs plan.',
+ 'Black box (S8).',
+ 'Not enough.',
+ 'Clarify.'],'Black box population = clarify.','Ch 56 S8')]},
+
+/* ===================== ADHD STIMULANTS ===================== */
+{id:'stim',ch:'51',name:'ADHD & narcolepsy drugs',drugs:'Dextroamphetamine · methylphenidate · atomoxetine · guanfacine · sodium oxybate',src:'Ch 57 S7–11; Ch 58 S4',
+card:{act:'<b>Dextroamphetamine:</b> releases NE; increases NE, dopamine, serotonin <span class=s>S8</span>. <b>Methylphenidate:</b> blocks NE and dopamine reuptake <span class=s>S10</span>. Both Schedule II; ADHD, narcolepsy. <b>Atomoxetine:</b> not controlled, second-line <span class=s>S11</span>. <b>Guanfacine:</b> lowers BP/HR <span class=s>S11</span>.',
+ nurse:['<b>Dextroamphetamine (#26):</b> ECG and BP before starting; tachycardia, dysrhythmias, HTN, anorexia <span class=s>S8</span>','<b>Methylphenidate monitor (#27):</b> BP/HR, weight, growth, CBC (leukopenia, anemia), sleep, skin <span class=s>S10</span> <b class=std>Std</b>','<b>Diversion (#28):</b> Schedule II; lock up, count, never share/sell <b class=std>Std</b>','Contraindicated: CV disease, drug misuse history, hyperthyroidism (MPH) <span class=s>S8, S10</span>'],
+ hold:['HR above 120, chest pain, dysrhythmia → hold <span class=s>S8</span>','BP elevated → report <span class=s>S8</span>','Priapism → emergency <span class=s>S10</span>'],
+ ae:['Tachycardia, HTN, dysrhythmias, anxiety, insomnia, anorexia, weight loss <span class=s>S8, S10</span>','MPH: alopecia, exfoliative dermatitis, leukopenia, anemia, priapism <span class=s>S10</span>','Black box: misuse → sudden CV death <span class=s>S8</span>'],
+ teach:['Take in the morning <b class=std>Std</b>','Lock up; do not share <b class=std>Std</b>','Track weight/height <b class=std>Std</b>']},
+basics:[
+MD.mc('stim-b1','b26','Dextroamphetamine: ECG + BP baseline','Before starting dextroamphetamine, what does the nurse obtain?',[
+ ['ECG and blood pressure',1,'S8.'],
+ ['Liver biopsy',0,'No.'],
+ ['Lithium level',0,'No.'],
+ ['Audiogram',0,'No.']],
+ 'CV baseline.','Ch 57 S8'),
+MD.mc('stim-b2','b26','Dextroamphetamine AE: dysrhythmias','Which finding is an adverse effect of dextroamphetamine?',[
+ ['Cardiac dysrhythmias',1,'S9.'],
+ ['Increased appetite',0,'Anorexia.'],
+ ['Respiratory depression',0,'No.'],
+ ['Sedation',0,'No.']],
+ 'Stimulant = heart.','Ch 57 S9'),
+MD.mc('stim-b3','b27','Methylphenidate monitor: growth/weight','For Eli, 9, on methylphenidate, what is tracked each visit?',[
+ ['Height and weight',1,'Weight loss (S10); growth (Std).'],
+ ['Hearing',0,'No.'],
+ ['Vision only',0,'No.'],
+ ['Lithium level',0,'No.']],
+ 'Appetite suppression.','Ch 57 S10; Std'),
+MD.mc('stim-b4','b28','Methylphenidate diversion: lock up meds','Which statement shows understanding of diversion prevention?',[
+ ['"I keep it locked and count the pills."',1,'Std.'],
+ ['"I share it with his brother."',0,'Diversion.'],
+ ['"I keep it in his backpack."',0,'Risk.'],
+ ['"I sell extras."',0,'Illegal.']],
+ 'Schedule II safety.','Std; Ch 57 S10'),
+MD.mc('stim-b5','b27','Methylphenidate monitor: CBC','Which lab is monitored on methylphenidate?',[
+ ['CBC',1,'Leukopenia, anemia (S10).'],
+ ['Lipase',0,'Valproate.'],
+ ['TSH only',0,'No.'],
+ ['ANC for clozapine',0,'No.']],
+ 'Blood effects.','Ch 57 S10')],
+hard:[
+MD.sata('stim-h1','b27','Methylphenidate monitoring','What does the nurse monitor?',[
+ ['BP and HR',1,'S10.'],['Weight',1,'S10.'],['CBC',1,'S10.'],['Sleep',1,'Insomnia (S10).'],['Skin',1,'Dermatitis (S10).'],['Lithium level',0,'No.'],['Tyramine intake',0,'No.']],
+ 'S10 list.','Ch 57 S10'),
+MD.mx('stim-h2','b26','Stimulant vs non-stimulant','Specify drug.',
+ ['Dextroamphetamine','Methylphenidate','Atomoxetine'],[
+ ['Releases NE',0,'S8.'],
+ ['Blocks NE/DA reuptake; priapism',1,'S10.'],
+ ['Not controlled, 2nd line',2,'S11.'],
+ ['Black box: SI in youth',2,'S11.'],
+ ['Black box: misuse → CV death',0,'S8.']],
+ 'Know the differences.','Ch 57 S8–11','Feature'),
+MD.mc('stim-h3','b28','Diversion signs: early refills, lost Rx','Which finding suggests diversion?',[
+ ['Repeated early refills',1,'Std.'],
+ ['Better grades this term',0,'Expected.'],
+ ['Weight loss of 1 kg',0,'AE.'],
+ ['Insomnia most nights',0,'AE.']],
+ 'Behavioral red flag.','Std; Ch 58 S4'),
+MD.cz('stim-h4','b26','Dextroamphetamine teaching: AM, CV symptoms','Complete:',
+ 'Take dextroamphetamine {0} and report {1}.',[
+ [['in the morning',1,'Std.'],['at bedtime',0,'Insomnia.'],['with alcohol',0,'No.']],
+ [['palpitations or chest pain',1,'S8.'],['increased appetite',0,'No.'],['drowsiness',0,'No.']]],
+ 'Timing + red flag.','Ch 57 S8; Std'),
+MD.mc('stim-h5','b26','Dextroamphetamine contraindicated: CV disease, drug misuse','Which client should not receive dextroamphetamine?',[
+ ['Client with uncontrolled hypertension',1,'S8.'],
+ ['Child with ADHD',0,'Indication.'],
+ ['Adult with narcolepsy',0,'Indication.'],
+ ['Client with asthma',0,'Not listed.']],
+ 'CV contraindication.','Ch 57 S8')],
+hg:[
+MD.hg('stim-g1','b26','Hold dextroamphetamine: HR 130',{who:'Sam, 12 · ADHD',med:'Dextroamphetamine 10 mg PO',data:[['HR','130/min','H'],['BP','140/90 mm Hg','H'],['Chest','Palpitations','H']],note:''},0,[
+ 'CV effects (S8).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'CV = hold.','Ch 57 S8'),
+MD.hg('stim-g2','b27','Give methylphenidate AM',{who:'Ava, 10 · ADHD',med:'Methylphenidate 10 mg PO 0700',data:[['HR','88/min'],['BP','104/66 mm Hg'],['Weight','Stable']],note:''},1,[
+ 'No reason.',
+ 'Normal (S10).',
+ 'Nothing.',
+ 'Fine.'],'Normal = give.','Ch 57 S10'),
+MD.hg('stim-g3','b27','Give + monitor methylphenidate weight loss',{who:'Leo, 8 · ADHD',med:'Methylphenidate 10 mg PO',data:[['Weight','−1.5 kg in 2 months','H'],['HR','92/min'],['BP','106/68 mm Hg']],note:''},2,[
+ 'Not a hold.',
+ 'Weight loss (S10).',
+ 'Give; nutrition plan.',
+ 'Fine.'],'Expected AE = monitor.','Ch 57 S10'),
+MD.hg('stim-g4','b28','Clarify methylphenidate early refill',{who:'Mr. Mays, 24 · ADHD',med:'Methylphenidate 20 mg PO (refill requested day 18 of 30)',data:[['Refill','Early, 3rd time','H'],['HR','90/min'],['BP','122/78 mm Hg']],note:''},3,[
+ 'Needs plan.',
+ 'Possible diversion (Std).',
+ 'Not enough.',
+ 'Clarify with provider.'],'Diversion signs = clarify.','Std'),
+MD.hg('stim-g5','b27','Hold methylphenidate: WBC low',{who:'Nia, 11 · ADHD',med:'Methylphenidate 18 mg PO',data:[['WBC','2,800/mm³ (5,000 to 10,000)','L'],['Temp','38.3 °C (100.9 °F)','H'],['Throat','Sore']],note:''},0,[
+ 'Leukopenia (S10).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Low WBC = hold.','Ch 57 S10')]},
+
+/* ===================== ALCOHOL USE DISORDER ===================== */
+{id:'etoh',ch:'51',name:'Alcohol use disorder drugs',drugs:'Chlordiazepoxide (benzo) · disulfiram · naltrexone',src:'Ch 58 S11–12 (master guide); Ch 54 S16',
+card:{act:'<b>Chlordiazepoxide (#21):</b> benzo prototype for acute EtOH withdrawal: tremors, agitation, delirium tremens; sedation + anticonvulsant <span class=s>S11</span>. <b>Disulfiram MOA (#23):</b> inhibits aldehyde dehydrogenase → acetaldehyde builds 5–10× <span class=s>S12</span>. Does not reduce craving.',
+ nurse:['<b>Not with chlordiazepoxide (#20):</b> opioids (black box), alcohol, other CNS depressants <span class=s>S11</span>; Ch 54 S16','<b>Disulfiram side effects (#22):</b> with alcohol: sweating, N/V, blurred vision, confusion, chest pain, dysrhythmias, CV collapse <span class=s>S12</span>','Black box: not within 12 h of alcohol; never without consent; avoid in cardiac disease <span class=s>S12</span>','Disulfiram lasts 1–2 weeks <span class=s>S12</span>'],
+ hold:['Disulfiram: alcohol in last 12 h → hold <span class=s>S12</span>','Chlordiazepoxide: RR low, oversedation → hold <span class=s>Ch 54 S16</span>'],
+ ae:['Chlordiazepoxide: sedation, lethargy, disorientation <span class=s>S11</span>','Disulfiram–alcohol reaction as above <span class=s>S12</span>'],
+ teach:['Disulfiram: avoid hidden alcohol: mouthwash, cold medicine, sanitizer, perfume <span class=s>S12</span>','No alcohol/opioids with chlordiazepoxide <span class=s>S11</span>']},
+basics:[
+MD.mc('etoh-b1','b23','Disulfiram MOA: inhibits aldehyde dehydrogenase','How does disulfiram work?',[
+ ['Blocks aldehyde dehydrogenase',1,'S12.'],
+ ['Reduces cravings',0,'Does not (S12).'],
+ ['Blocks opioid receptors',0,'Naltrexone.'],
+ ['Enhances GABA',0,'Benzo.']],
+ 'Know the enzyme.','Ch 58 S12'),
+MD.mc('etoh-b2','b20','Chlordiazepoxide: no opioids','Which drug must not be combined with chlordiazepoxide?',[
+ ['Oxycodone',1,'Black box (S11).'],
+ ['Thiamine',0,'Safe.'],
+ ['Folic acid',0,'Safe.'],
+ ['Multivitamin',0,'Safe.']],
+ 'Benzo + opioid.','Ch 58 S11'),
+MD.mc('etoh-b3','b21','Chlordiazepoxide for withdrawal: tremors, DTs','Why is chlordiazepoxide given 24 h after last drink?',[
+ ['Prevent DTs and seizures',1,'S11.'],
+ ['Cause aversion to alcohol',0,'Disulfiram.'],
+ ['Block opioid euphoria',0,'Naltrexone.'],
+ ['Reverse intoxication',0,'No.']],
+ 'Withdrawal tx.','Ch 58 S11'),
+MD.mc('etoh-b4','b22','Disulfiram reaction: why — acetaldehyde','Why does alcohol on disulfiram cause flushing and vomiting?',[
+ ['Acetaldehyde accumulates',1,'S12.'],
+ ['Allergy',0,'No.'],
+ ['Hypoglycemia',0,'No.'],
+ ['Serotonin syndrome',0,'No.']],
+ 'Why = acetaldehyde.','Ch 58 S12'),
+MD.mc('etoh-b5','b22','Disulfiram: avoid hidden alcohol (mouthwash)','Which product should be avoided on disulfiram?',[
+ ['Alcohol-based mouthwash',1,'S12.'],
+ ['Fluoride toothpaste',0,'Safe.'],
+ ['Plain water',0,'Safe.'],
+ ['Fresh fruit',0,'Safe.']],
+ 'Hidden alcohol.','Ch 58 S12')],
+hard:[
+MD.sata('etoh-h1','b22','Disulfiram–alcohol reaction signs','Which findings indicate a disulfiram–alcohol reaction?',[
+ ['Sweating',1,'S12.'],['Nausea and vomiting',1,'S12.'],['Blurred vision',1,'S12.'],['Chest pain',1,'S12.'],['Dysrhythmias',1,'S12.'],['Bradypnea from opioid',0,'No.'],['Gingival hyperplasia',0,'No.']],
+ 'S12 list.','Ch 58 S12'),
+MD.mx('etoh-h2','b20','Chlordiazepoxide combos','Specify safety.',
+ ['Avoid','Safe'],[
+ ['Alcohol',0,'S11.'],
+ ['Morphine',0,'S11.'],
+ ['Thiamine',1,'Std.'],
+ ['Zolpidem',0,'Depressant.'],
+ ['Folic acid',1,'Std.']],
+ 'CNS depressants.','Ch 58 S11','Item'),
+MD.mc('etoh-h3','b23','Disulfiram: 12 h rule, consent','Which order should be questioned?',[
+ ['Disulfiram to client who drank 4 hours ago',1,'Not within 12 h (S12).'],
+ ['Disulfiram after informed consent, sober 3 days',0,'OK.'],
+ ['Thiamine before glucose',0,'Std.'],
+ ['Chlordiazepoxide for withdrawal',0,'S11.']],
+ 'Black box timing.','Ch 58 S12'),
+MD.cz('etoh-h4','b21','Chlordiazepoxide: sedation + anticonvulsant','Complete:',
+ 'Chlordiazepoxide prevents DTs through {0} and {1} effects.',[
+ [['sedative',1,'S11.'],['stimulant',0,'No.'],['aversive',0,'No.']],
+ [['anticonvulsant',1,'S11.'],['antiemetic',0,'No.'],['antibiotic',0,'No.']]],
+ 'Two effects.','Ch 58 S11'),
+MD.mc('etoh-h5','b23','Disulfiram does not reduce cravings','Which statement needs more teaching?',[
+ ['"Disulfiram will take away my urge to drink."',1,'Does not reduce cravings (S12).'],
+ ['"I will avoid mouthwash with alcohol."',0,'Correct.'],
+ ['"It lasts up to 2 weeks."',0,'Correct.'],
+ ['"I agreed to take it."',0,'Consent.']],
+ 'Misconception.','Ch 58 S12')],
+hg:[
+MD.hg('etoh-g1','b21','Give chlordiazepoxide: withdrawal',{who:'Mr. Ochoa, 50 · EtOH withdrawal',med:'Chlordiazepoxide 50 mg PO',data:[['CIWA','18','H'],['Tremor','Yes','H'],['RR','18/min']],note:''},2,[
+ 'Indicated.',
+ 'Needs reassessment.',
+ 'Give; reassess CIWA (S11).',
+ 'Fine.'],'Withdrawal = give and monitor.','Ch 58 S11'),
+MD.hg('etoh-g2','b23','Hold disulfiram: drank 6 h ago',{who:'Ms. Pike, 44 · AUD',med:'Disulfiram 250 mg PO',data:[['Last drink','6 h ago','H'],['BAL','0.04%','H'],['HR','88/min']],note:''},0,[
+ '12 h rule (S12).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Recent alcohol = hold.','Ch 58 S12'),
+MD.hg('etoh-g3','b20','Hold chlordiazepoxide: RR 9 + opioid',{who:'Mr. Quan, 58 · withdrawal',med:'Chlordiazepoxide 25 mg PO',data:[['RR','9/min','L'],['Also','Oxycodone 2 h ago','H'],['LOC','Drowsy']],note:''},0,[
+ 'Black box (S11).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Opioid combo = hold.','Ch 58 S11'),
+MD.hg('etoh-g4','b23','Clarify disulfiram: cardiac disease',{who:'Mr. Ray, 62 · AUD, HF',med:'Disulfiram 250 mg PO',data:[['EF','30%','L'],['Last drink','5 days'],['Consent','Yes']],note:''},3,[
+ 'Needs plan.',
+ 'Avoid in cardiac disease (S12).',
+ 'Not enough.',
+ 'Clarify.'],'Cardiac = clarify.','Ch 58 S12'),
+MD.hg('etoh-g5','b22','Give disulfiram sober, consented',{who:'Ms. Shaw, 39 · AUD',med:'Disulfiram 250 mg PO',data:[['Last drink','4 days'],['Consent','Signed'],['ECG','Normal']],note:''},1,[
+ 'No reason.',
+ 'Criteria met (S12).',
+ 'Nothing.',
+ 'Fine.'],'Criteria met = give.','Ch 58 S12')]},
+
+/* ===================== OPIOID OVERDOSE & DEPENDENCE ===================== */
+{id:'opi',ch:'51',name:'Opioid overdose & dependence drugs',drugs:'Naloxone · methadone · buprenorphine · buprenorphine/naloxone · naltrexone · clonidine',src:'Ch 58 S3, S13–15 (master guide)',
+card:{act:'<b>Naloxone (#19):</b> opioid antagonist; reverses sedation and respiratory depression <span class=s>S3, S15</span>. <b>Methadone:</b> full agonist; reduces cravings <span class=s>S13</span>. <b>Buprenorphine:</b> agonist/antagonist, SL <span class=s>S14</span>. <b>Naltrexone:</b> pure antagonist <span class=s>S14</span>. <b>Clonidine:</b> autonomic withdrawal symptoms <b class=std>Std</b>.',
+ nurse:['<b>Naloxone intended effect:</b> RR and LOC return <span class=s>S15</span>; short-acting → repeat doses <b class=std>Std</b>; may cause withdrawal','<b>Meds for withdrawal/dependence (#24):</b> methadone, buprenorphine, bup/naloxone, naltrexone, clonidine <span class=s>S13–14</span>','<b>Methadone cardiac (#25):</b> QT prolongation, torsades <span class=s>S13</span>; ECG; K/Mg <b class=std>Std</b>','Naltrexone: LFTs <span class=s>S14</span>'],
+ hold:['Methadone: QTc above 500 or syncope → hold <span class=s>S13</span> <b class=std>Std</b>','Buprenorphine with CNS depressants → hold <span class=s>S14</span>','Naltrexone: high LFTs → hold <span class=s>S14</span>'],
+ ae:['Methadone: QT prolongation, respiratory depression <span class=s>S13</span>','Buprenorphine: respiratory depression <span class=s>S14</span>','Naltrexone: hepatocellular injury <span class=s>S14</span>','Naloxone: withdrawal <b class=std>Std</b>'],
+ teach:['Bup: dissolve under tongue <span class=s>S14</span>','Methadone: report palpitations, fainting <span class=s>S13</span>','Carry naloxone <b class=std>Std</b>']},
+basics:[
+MD.mc('opi-b1','b19','Naloxone intended effect: RR improves','After naloxone, which finding shows the intended effect?',[
+ ['RR rises from 6 to 14/min',1,'S15.'],
+ ['Pupils constrict',0,'Opioid effect.'],
+ ['Pain relief',0,'Reverses analgesia.'],
+ ['Sleep',0,'No.']],
+ 'Reversal = breathing.','Ch 58 S3, S15'),
+MD.mc('opi-b2','b25','Methadone cardiac: QT prolongation','Methadone cardiac risk?',[
+ ['QT prolongation',1,'S13.'],
+ ['Bradycardia only',0,'No.'],
+ ['HTN crisis',0,'MAOI.'],
+ ['Myocarditis',0,'Clozapine.']],
+ 'Methadone = QT.','Ch 58 S13'),
+MD.mc('opi-b3','b24','Buprenorphine: sublingual','How is buprenorphine taken?',[
+ ['Dissolved under the tongue',1,'S14.'],
+ ['Swallowed whole',0,'No.'],
+ ['IM only',0,'No.'],
+ ['Chewed',0,'No.']],
+ 'Route.','Ch 58 S14'),
+MD.mc('opi-b4','b24','Clonidine: autonomic withdrawal symptoms','Which drug treats sweating and tachycardia in opioid withdrawal?',[
+ ['Clonidine',1,'Std.'],
+ ['Naloxone',0,'Causes withdrawal.'],
+ ['Disulfiram',0,'Alcohol.'],
+ ['Haloperidol',0,'No.']],
+ 'Symptom relief.','Std; Ch 58 S13–14'),
+MD.mc('opi-b5','b19','Naloxone short-acting → repeat','Why monitor after naloxone?',[
+ ['Naloxone wears off before many opioids',1,'Std.'],
+ ['It causes respiratory depression',0,'No.'],
+ ['It causes HTN crisis',0,'No.'],
+ ['It is long-acting',0,'No.']],
+ 'Duration mismatch.','Std; Ch 58 S15')],
+hard:[
+MD.sata('opi-h1','b24','Meds for opioid dependence/withdrawal','Which drugs treat opioid dependence or withdrawal?',[
+ ['Methadone',1,'S13.'],['Buprenorphine',1,'S14.'],['Bup/naloxone',1,'S14.'],['Naltrexone',1,'S14.'],['Clonidine',1,'Std.'],['Disulfiram',0,'Alcohol.'],['Flumazenil',0,'Benzo.']],
+ 'Know the list.','Ch 58 S13–14'),
+MD.mx('opi-h2','b24','Opioid dependence drug types','Specify type.',
+ ['Full agonist','Agonist/antagonist','Pure antagonist'],[
+ ['Methadone',0,'S13.'],
+ ['Buprenorphine',1,'S14.'],
+ ['Naltrexone',2,'S14.'],
+ ['Naloxone',2,'S15.']],
+ 'Receptor action.','Ch 58 S13–15','Drug'),
+MD.mc('opi-h3','b25','Methadone + low K → QT risk','Which finding increases methadone cardiac risk?',[
+ ['Potassium 3.0 mEq/L (3.5 to 5.0)',1,'Std; QT.'],
+ ['Sodium 140',0,'Normal.'],
+ ['Glucose 90',0,'Normal.'],
+ ['Hgb 14',0,'Normal.']],
+ 'Electrolytes + QT.','Ch 58 S13; Std'),
+MD.cz('opi-h4','b19','Naloxone: reverses respiratory depression; may cause withdrawal','Complete:',
+ 'Naloxone reverses {0} but may cause {1}.',[
+ [['respiratory depression',1,'S15.'],['alcohol intoxication',0,'No.'],['benzo overdose',0,'Flumazenil.']],
+ [['withdrawal',1,'Std.'],['QT prolongation',0,'Methadone.'],['hypertensive crisis',0,'MAOI.']]],
+ 'Effect + consequence.','Ch 58 S15; Std'),
+MD.mc('opi-h5','b24','Bup/naloxone may precipitate withdrawal if actively using','Why wait to start buprenorphine/naloxone?',[
+ ['It can precipitate withdrawal',1,'S14.'],
+ ['It is slow to absorb',0,'No.'],
+ ['It causes hypertension',0,'No.'],
+ ['It needs LFTs first',0,'Naltrexone.']],
+ 'Timing.','Ch 58 S14')],
+hg:[
+MD.hg('opi-g1','b19','Give naloxone: RR 6',{who:'Mr. Tran, 30 · found unresponsive',med:'Naloxone 0.4 mg IV',data:[['RR','6/min','L'],['Pupils','Pinpoint','H'],['SpO₂','82%','L']],note:''},2,[
+ 'Needs reversal.',
+ 'Needs monitoring.',
+ 'Give; monitor for re-sedation (S15; Std).',
+ 'Fine.'],'OD = give and monitor.','Ch 58 S15'),
+MD.hg('opi-g2','b25','Hold methadone: QTc 520',{who:'Ms. Uhl, 42 · OUD',med:'Methadone 80 mg PO',data:[['QTc','520 ms','H'],['K⁺','3.1 mEq/L (3.5 to 5.0)','L'],['Syncope','Yesterday','H']],note:''},0,[
+ 'QT risk (S13).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Long QT = hold.','Ch 58 S13'),
+MD.hg('opi-g3','b24','Hold naltrexone: LFTs high',{who:'Mr. Vick, 37 · OUD',med:'Naltrexone 50 mg PO',data:[['ALT','260 units/L (7 to 56)','H'],['Jaundice','Mild','H'],['Last opioid','14 days']],note:''},0,[
+ 'Hepatocellular injury (S14).',
+ 'Unsafe.',
+ 'Hold.',
+ 'Hold.'],'Liver = hold.','Ch 58 S14'),
+MD.hg('opi-g4','b24','Clarify bup/naloxone: used heroin 2 h ago',{who:'Ms. West, 28 · OUD',med:'Buprenorphine/naloxone 8/2 mg SL',data:[['Last use','2 h ago','H'],['COWS','2'],['RR','14/min']],note:''},3,[
+ 'Needs plan.',
+ 'Precipitated withdrawal (S14).',
+ 'Not enough.',
+ 'Clarify timing.'],'Active use = clarify.','Ch 58 S14'),
+MD.hg('opi-g5','b25','Give methadone: QTc normal',{who:'Mr. Yu, 45 · OUD',med:'Methadone 60 mg PO',data:[['QTc','420 ms'],['K⁺','4.2 mEq/L'],['RR','16/min']],note:''},1,[
+ 'No reason.',
+ 'Normal (S13).',
+ 'Nothing.',
+ 'Fine.'],'Normal = give.','Ch 58 S13')]}
 );
 MEDS.filter(c=>c.ch==='51').forEach(c=>XQ.push(...c.basics,...c.hard,...c.hg));
