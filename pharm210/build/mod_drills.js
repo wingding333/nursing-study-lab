@@ -1,167 +1,172 @@
-/* Targeted drills: learn (grouped + hooks + blur self-test) → recall (which-group / fill-the-group) → timed challenge. Plus Burn Math generators.
-   Routes: #drills (list), #drill-<id>. Mastery in store('drills'). Content from build/guide_*.js; slide cites "Ch 50 S18". Std = standard nursing knowledge. */
+/* Targeted drills: learn (grouped + memory hooks + blur self-test) → recall (which-group / fill-the-group) → timed challenge.
+   Routes: #drills (list), #drill-<id>. Mastery in store('drills'). Content from build/guide_*.js + src slides; group cite g.s = "Ch 59 S6".
+   POOL ANGLE: sorting list-heavy facts into groups (class, drug, reaction type). Std = standard nursing knowledge. */
 const DRILLS=[
-{id:'he',ch:'50',tp:'b4',ic:'🧠',title:'Hepatic encephalopathy: stages + what worsens it',src:'Ch 50 S17–24, 36, 101–102',
- intro:'↑Ammonia reaches the brain. Learn the 4 stages by their signature finding, then the precipitants.',
+{id:'glau',ch:'21',tp:'b15',ic:'👁️',title:'Eye drugs: glaucoma classes + atropine',src:'Ch 59 S5–9',
+ intro:'Glaucoma = high intraocular pressure (normal below 21 mm Hg). Every glaucoma class lowers IOP by making less aqueous humor, draining more, or both. Atropine is the opposite drop: it dilates.',
  groups:[
-  {n:'Stage I · subtle',h:'Stage I = the personality "isn\'t quite right": mood, sleep, speech.',s:'S18',i:['Agitation or belligerence (personality change)','Euphoria or depression (emotional lability)','Can\'t concentrate','Slurred or slowed speech','Sleep pattern disturbance']},
-  {n:'Stage II · confusion',h:'Stage II = "two hands flapping": asterixis shows up here.',s:'S19–20',i:['Disoriented to person, place, time','Asterixis appears','Ongoing mental confusion']},
-  {n:'Stage III · stupor',h:'Stage III = sleepy but still arousable, and twitchy.',s:'S21',i:['Stuporous, drowsy but arousable','Abnormal EEG','Muscle twitching','Hyperreflexia']},
-  {n:'Stage IV · coma',h:'Stage IV = unarousable. The flap is GONE (worse, not better).',s:'S21',i:['No response to pain','Asterixis absent','Positive Babinski','Muscle rigidity','Fetor hepaticus (musty, sweet breath)']},
-  {n:'Worsens HE',h:'Anything that adds ammonia (protein, blood in the gut, stool sitting), drops K⁺ or volume, or sedates the brain.',s:'S22',i:['High-protein diet','Infection','Hypovolemia','Hypokalemia','Constipation','GI bleeding','Opioids, sedatives, hypnotics','Diuretics']}],
+  {n:'Prostaglandin analog · bimatoprost',h:'"Prosta-GLOW lashes": opens the drain (outflow) and grows lashes. Most prescribed.',s:'Ch 59 S6',i:['Increases outflow of aqueous humor','Lengthens the eyelash growth phase','Darkens the iris and eyelid','Most widely prescribed glaucoma drug','Pregnancy: miscarriage and anomaly risk']},
+  {n:'Beta blocker · timolol',h:'"TimoLOL can stop the heart and lungs": think beta blocker pill in drop form.',s:'Ch 59 S7',i:['Reduces aqueous humor production','Avoid in asthma or COPD','Avoid in bradycardia or heart block','Systemic effects in cardiac or lung disease','Burning and stinging on instillation']},
+  {n:'Alpha2 agonist · brimonidine',h:'"Brim-MAOI-dine": no MAOI in the last 14 days; BP swings both ways.',s:'Ch 59 S8',i:['Contraindicated within 14 days of an MAOI','BP changes up and down','Pruritus in 10–20% of clients','Avoid in severe cardiovascular disease']},
+  {n:'Cholinergic · pilocarpine',h:'"PILO-pinpoint": constricts the pupil (miosis); cholinergic = wet (salivation, lacrimation).',s:'Ch 59 S9',i:['Causes miosis (pupil constriction)','Used for acute angle-closure glaucoma','Can cause retinal detachment','Salivation and lacrimation']},
+  {n:'Anticholinergic · atropine',h:'"ATROPINE opens the window": blocks acetylcholine → wide pupil (mydriasis); hot, dry, fast if absorbed.',s:'Ch 59 S5',i:['Causes mydriasis (pupil dilation)','Photophobia: wear sunglasses','No driving until blurred vision clears','Avoid in narrow-angle glaucoma','Systemic: flushing, fever, tachycardia']}],
  facts:[
-  {q:"Hepatic encephalopathy can be (S17)",a:"Reversible with early intervention",o:["Permanent once confusion starts", "Reversible only after transplant", "Prevented by protein restriction alone"],fx:"HE reversibility"},
-  {q:"Asterixis looks like (S20)",a:"Rapid, nonrhythmic wrist and finger flexion-extension",o:["Rhythmic pill-rolling tremor at rest", "Sustained ankle clonus", "Fine tremor only with intention"],fx:"asterixis definition"},
-  {q:"Normal source of ammonia (S23)",a:"Breakdown of proteins and amino acids",o:["Breakdown of fats", "Bilirubin conjugation", "Glycogen storage"],fx:"ammonia source"},
-  {q:"Earliest HE changes (S17)",a:"Sleep, mood and speech changes",o:["Seizures and coma", "Positive Babinski", "Muscle rigidity"],fx:"early HE signs"}]},
+  {q:'Normal intraocular pressure (Ch 59 S4)',a:'Below 21 mm Hg',o:['Below 30 mm Hg','Between 25 and 35 mm Hg','Below 12 mm Hg'],fx:'drill: normal IOP cut-off'},
+  {q:'Press here after any eye drop (Ch 59 S12)',a:'Lacrimal sac at the inner corner, 1–2 min',o:['Outer corner of the eye, 10 seconds','Center of the closed eyelid, 5 min','Bridge of the nose, 30 seconds'],fx:'drill: nasolacrimal occlusion site and time'},
+  {q:'Wait between two different eye drops (Ch 59 S12)',a:'5 to 10 minutes',o:['30 seconds','1 hour','No wait needed'],fx:'drill: interval between different drops'},
+  {q:'Bimatoprost lowers IOP by (Ch 59 S6)',a:'Increasing aqueous humor outflow',o:['Reducing aqueous production only','Constricting the pupil','Blocking beta receptors'],fx:'drill: bimatoprost MOA one-liner'}]},
 
-{id:'cirr',ch:'50',tp:'b3',ic:'🫀',title:'Cirrhosis / ESLD: signs by system',src:'Ch 50 S9, 12–20, 25, 27–28',
- intro:'Early cirrhosis is vague. Late findings sort cleanly by body system.',
+{id:'aed',ch:'50',tp:'b38',ic:'⚡',title:'Antiseizure drugs: adverse effects by drug',src:'Ch 53 S14–22',
+ intro:'Five drugs, five signatures. Learn the one finding that belongs only to each drug, then the levels.',
  groups:[
-  {n:'Early (vague)',h:'Early signs are the ones the client ignores.',s:'S27',i:['Fatigue','Significant weight change','Anorexia, vomiting','Abdominal pain, liver tenderness']},
-  {n:'Skin',h:'Skin = yellow, itchy, red palms, spiders.',s:'S28',i:['Jaundice and icterus','Pruritus (most common complaint)','Spider angiomas','Palmar erythema','Petechiae, ecchymoses']},
-  {n:'Abdomen / portal HTN',h:'Portal pressure backs blood up into the belly veins and spleen.',s:'S9, 12–13',i:['Ascites, protruding umbilicus','Caput medusae','Splenomegaly','Esophageal varices','Hemorrhoids']},
-  {n:'Blood & clotting',h:'No vitamin K, a big spleen, slow GI oozing.',s:'S14–16',i:['Platelets low (often FIRST sign)','Prolonged PT / ↑INR','↓Factors II, VII, IX, X','Anemia, occult-positive stools']},
-  {n:'Kidney & fluid',h:'Hepatorenal: structurally normal kidneys that are underperfused.',s:'S25, 28',i:['Urine under 500 mL/24 hr','↑BUN and ↑creatinine','Low urine sodium','Dependent edema (legs, sacrum)']},
-  {n:'Brain',h:'Ammonia → brain (see HE drill).',s:'S17–20',i:['New confusion','Asterixis','Sleep-wake reversal']}],
+  {n:'Phenytoin',h:'"PHENY-TOOTH": gums grow, bones thin, eyes jiggle when the level is high.',s:'Ch 53 S19–20',i:['Gingival hyperplasia','Osteoporosis with long-term use','Nystagmus when the level is high','Birth defects: use contraception','Delays sodium influx into neurons']},
+  {n:'Valproate',h:'"VAL-PANC-LIVER": the pancreas and liver can fail; it thins the platelets and the neural tube.',s:'Ch 53 S21–22',i:['Pancreatitis (boxed warning)','Hepatic failure','Thrombocytopenia and altered bleeding time','Neural tube defects: 2 forms of birth control','Contraindicated in significant hepatic impairment']},
+  {n:'Gabapentin',h:'"GABA-DIZZY": dizzy, sleepy, wobbly; taper it and take it with food.',s:'Ch 53 S17–18',i:['Dizziness, somnolence, ataxia','Approved for postherpetic neuralgia','Take with food to lessen GI upset','Suicidal ideation (report mood change)']},
+  {n:'Phenobarbital',h:'"PHENO-BARB-RASH": a spreading rash or slowed breathing means call now.',s:'Ch 53 S12–13, S16',i:['Rash spreading from trunk to limbs: report now','Respiratory depression','Dependence with long-term use']},
+  {n:'Diazepam (benzodiazepine)',h:'"DIAZ-STAT": the benzo for status epilepticus; never with alcohol or opioids.',s:'Ch 53 S14–15',i:['Given for status epilepticus','Boxed: with opioids, respiratory arrest','Paradoxical excitement in the first 2 weeks','Contraindicated in acute alcohol intoxication']}],
  facts:[
-  {q:"Spider angioma appearance (S28)",a:"Red center with radiating branches",o:["Flat purple patch, no center", "Raised scaly ring", "Blood-filled blister"],fx:"spider angioma look"},
-  {q:"Often the cause of death in liver failure (S25)",a:"Hepatorenal syndrome",o:["Spider angiomas", "Palmar erythema", "Pruritus"],fx:"HRS prognosis"},
-  {q:"Why vitamin K is lost (S16)",a:"Less bile, so fat-soluble vitamins aren't absorbed",o:["Kidneys excrete it", "Spleen destroys it", "Lactulose binds it"],fx:"vit K mechanism"},
-  {q:"Why circulating plasma proteins fall with ascites (S13)",a:"Proteins collect in the peritoneal fluid",o:["Proteins are lost in urine", "Lactulose removes them", "Spleen consumes them"],fx:"ascites protein shift"}]},
+  {q:'Phenytoin therapeutic level',a:'10–20 mcg/mL',o:['50–100 mcg/mL','0.6–1.2 mEq/L','1–2 mcg/mL'],fx:'drill: phenytoin range'},
+  {q:'Valproate therapeutic level',a:'50–100 mcg/mL',o:['10–20 mcg/mL','0.6–1.2 mEq/L','150–200 mcg/mL'],fx:'drill: valproate range'},
+  {q:'Low AED level means (Ch 53 S20, S22)',a:'Seizure risk',o:['Hepatic failure','Nystagmus','Pancreatitis'],fx:'drill: low level consequence'},
+  {q:'Status epilepticus is (Ch 53 S8)',a:'A life-threatening emergency',o:['An expected postictal phase','A partial seizure with aura','A side effect of gabapentin'],fx:'drill: status epilepticus definition'}]},
 
-{id:'hep',ch:'50',tp:'b2',ic:'🦠',title:'Hepatitis A–E: how it spreads + prevention',src:'Ch 50 S57–65',
- intro:'Hook (Std): the vowels (A, E) come from the bowels; B, C, D are blood.',
+{id:'eps',ch:'51',tp:'b30',ic:'🌀',title:'Antipsychotic movement effects (EPS) + NMS',src:'Ch 56 S8–10 (master guide)',
+ intro:'Haloperidol blocks dopamine, and movement suffers. Name each reaction by what you SEE, then spot the emergency (NMS).',
  groups:[
-  {n:'Hepatitis A',h:'A = Appetite: shellfish, food handlers, travel. Vaccine + immunoglobulin.',s:'S59, 62–64',i:['Fecal-oral spread','Shellfish from contaminated water','Infected food handlers','Immunoglobulin within 14 days of exposure','Vaccinate before travel to Mexico/Caribbean']},
-  {n:'Hepatitis B',h:'B = Body fluids: sex, birth, razors, needlesticks. 3-shot vaccine.',s:'S59, 62–64',i:['Unprotected sex','Shared razors or toothbrushes','Birth (mother to infant)','Vaccine series of 3 injections','Major needlestick risk for health care workers']},
-  {n:'Hepatitis C',h:'C = Chronic, Cirrhosis, no Coverage (no vaccine).',s:'S60–61',i:['IV drug needle sharing (highest incidence)','Born 1945–1965 (baby boomers)','No vaccine','Leading cause of cirrhosis in the U.S.','Incarcerated persons']},
-  {n:'Hepatitis D',h:'D = Dependent: can\'t replicate without hep B.',s:'S59, 64',i:['Defective virus: needs HBV present','Prevented by the HBV vaccine']},
-  {n:'Hepatitis E',h:'E = Environment: water.',s:'S59 · safe water Std',i:['Waterborne','Epidemics in some countries']}],
+  {n:'Acute dystonia',h:'"DYS-TWIST": muscles twist and lock (neck, eyes, tongue). Early and scary.',s:'Ch 56 S9',i:['Neck twisting (torticollis)','Eyes roll upward (oculogyric crisis)','Tongue protrusion spasm, hard to swallow']},
+  {n:'Akathisia',h:'"A-KATH-can\'t-SIT": inner restlessness, constant pacing.',s:'Ch 56 S9',i:['Cannot sit still','Paces the hallway','Rocks from foot to foot']},
+  {n:'Parkinsonism',h:'"Looks like Parkinson\'s": stiff, shaky, shuffling, mask face.',s:'Ch 56 S9',i:['Shuffling gait','Mask-like face','Resting tremor and drooling','Cogwheel rigidity']},
+  {n:'Tardive dyskinesia',h:'"TARDY = LATE": shows up after months to years, can be permanent; mouth moves.',s:'Ch 56 S9',i:['Lip smacking','Tongue thrusting','Facial grimacing','Appears after long-term use']},
+  {n:'Neuroleptic malignant syndrome',h:'"FEVER + RIGID = STOP the drug": hot, stiff, confused, kidneys failing.',s:'Ch 56 S10',i:['High fever','Lead-pipe rigidity','Respiratory failure','Acute kidney injury','Altered mental status']}],
  facts:[
-  {q:"HAV and HBV are declining because of (S61)",a:"Vaccination",o:["Needleless systems alone", "Antiviral drugs", "Safe water"],fx:"HAV/HBV decline"},
-  {q:"Toxic hepatitis exposure routes (S58)",a:"Inhalation, ingestion or IV",o:["Fecal-oral only", "Sexual contact only", "Insect bites"],fx:"toxic hepatitis routes"},
-  {q:"Places where hep A vaccine is advised (S63)",a:"Dorms, prisons, day care, long-term care",o:["Office jobs", "Single-family homes", "Outpatient clinics only"],fx:"HAV vaccine settings"},
-  {q:"Hepatitis types listed as a hemodialysis risk (S59–60)",a:"Hepatitis B and C",o:["Hepatitis A and E", "Hepatitis E only", "Hepatitis A and B"],fx:"hemodialysis = HBV/HCV route"}]},
+  {q:'Haloperidol boxed warning (Ch 56 S10)',a:'Increased death in older adults with dementia',o:['Agranulocytosis','Neural tube defects','Pancreatitis'],fx:'drill: haloperidol boxed warning'},
+  {q:'Haloperidol cardiac risk (Ch 56 S10)',a:'QT prolongation and torsades',o:['Myocarditis in the first month','Heart block from bradycardia','Hypertensive crisis with cheese'],fx:'drill: haloperidol cardiac'},
+  {q:'Haloperidol mechanism (Ch 56 S8)',a:'Blocks postsynaptic dopamine receptors',o:['Blocks serotonin reuptake','Inhibits monoamine oxidase','Enhances GABA'],fx:'drill: haloperidol MOA'},
+  {q:'Newborn risk from third-trimester haloperidol (Ch 56 S10)',a:'EPS and withdrawal signs',o:['Neural tube defect','Gray baby syndrome','Tooth discoloration'],fx:'drill: haloperidol pregnancy'}]},
 
-{id:'panc',ch:'51',tp:'b20',ic:'🔥',title:'Acute pancreatitis: causes + complications',src:'Ch 51 S28–39, 79–83, 91–92',
- intro:'Autodigestion. Sort what starts it, then what it causes.',
+{id:'halcloz',ch:'51',tp:'b31',ic:'🧩',title:'Haloperidol vs clozapine: typical vs atypical',src:'Ch 56 S8–11',
+ intro:'Typical (haloperidol) = strong on positive symptoms, heavy EPS. Atypical (clozapine) = also helps negative symptoms, low EPS, but it attacks blood, heart, gut and sugar.',
  groups:[
-  {n:'Cause: the big two',h:'Gallstones and alcohol. "Never assume alcohol" (S29).',s:'S28–29',i:['Gallstones (biliary tract disease)','Alcohol (top cause of chronic)']},
-  {n:'Cause: trauma, blockage, other',h:'Something hits, blocks or scopes the pancreas.',s:'S29–31',i:['ERCP','Blunt or penetrating abdominal trauma','Tumor, cyst or abscess obstruction','Penetrating ulcer','Coxsackie B or HIV','Cystic fibrosis']},
-  {n:'Cause: metabolic',h:'Fat and calcium: lipids, parathyroid, Ca²⁺.',s:'S31',i:['Hyperlipidemia','Hyperparathyroidism','Hypercalcemia']},
-  {n:'Cause: drugs',h:'Two diabetes classes, two diuretic/antibiotic classes, plus opiates, seizure drugs, steroids.',s:'S31',i:['GLP-1 agonists','DPP-4 inhibitors','Thiazides','Sulfonamides','Anticonvulsants','Corticosteroids']},
-  {n:'Complication: lungs',h:'Watch RR first: on her ARS item RR 28 beat HR 105 (S91–92).',s:'S35, 91–92',i:['Pleural effusion','ARDS','Atelectasis','Pneumonia']},
-  {n:'Complication: systemic',h:'Leak, bleed, infect, fail.',s:'S35, 80–81',i:['Hypovolemic shock','Septic shock from pancreatic infection','Hemorrhage (necrotizing hemorrhagic)','AKI','DIC','Paralytic ileus','Diabetes mellitus']}],
+  {n:'Haloperidol only',h:'"HALO-POSITIVE": positive symptoms, Tourette, IM for acute psychosis.',s:'Ch 56 S8, S12–15',i:['First generation (typical)','Used for Tourette syndrome','Best on positive symptoms','IM first in acute psychosis, oral in 48–72 hr','High EPS risk']},
+  {n:'Clozapine only',h:'"CLOZ-ANC": check the ANC; fever or sore throat = hold and call.',s:'Ch 56 S11',i:['Fatal agranulocytosis (boxed)','Myocarditis','Severe constipation','Seizures (boxed)','Hyperglycemia and weight gain','Low EPS and TD risk']},
+  {n:'Schizophrenia symptoms: positive',h:'Positive = ADDED: things that should not be there.',s:'Ch 56 S2–7',i:['Hallucinations','Delusions','Disorganized speech']},
+  {n:'Schizophrenia symptoms: negative',h:'Negative = LOST: things that should be there are gone.',s:'Ch 56 S2–7',i:['Anhedonia','Blunted affect','Avolition','Poor hygiene, social withdrawal']}],
  facts:[
-  {q:"Share of chronic pancreatitis from chronic alcohol (S30)",a:"About 40–70%",o:["About 5–10%", "About 90–95%", "About 20%"],fx:"alcohol share chronic"},
-  {q:"Elastase in autodigestion (S27)",a:"Vessel necrosis → hemorrhage",o:["Fat necrosis", "Edema and vasodilation", "Insulin release"],fx:"elastase effect"},
-  {q:"Kallikrein in autodigestion (S27)",a:"Edema, vascular permeability, vasodilation → shock",o:["Fat necrosis", "Vessel necrosis", "Hypercalcemia"],fx:"kallikrein effect"},
-  {q:"When pancreatitis attacks are common (S29)",a:"Holidays and vacation",o:["Early morning", "After fasting", "Winter only"],fx:"attack timing"}]},
+  {q:'Therapy length after a first episode (Ch 56 S12–15)',a:'At least 1 year',o:['2 to 4 weeks','Until hallucinations stop','At least 10 years'],fx:'drill: first-episode duration'},
+  {q:'Week-1 goal of antipsychotic therapy (Ch 56 S12–15)',a:'Fewer symptoms; normal sleep and eating',o:['Return to work','Full insight into illness','Stop all PRNs'],fx:'drill: week 1 goal'},
+  {q:'Maintenance antipsychotic timing (Ch 56 S12–15)',a:'Once daily at bedtime',o:['Three times daily with meals','Every morning on an empty stomach','Only when symptoms flare'],fx:'drill: maintenance timing'},
+  {q:'Clozapine lab to follow (Std)',a:'ANC (absolute neutrophil count)',o:['Serum lithium','INR','Serum amylase'],fx:'drill: clozapine lab'}]},
 
-{id:'whip',ch:'51',tp:'b27',ic:'✂️',title:'Whipple: complications by system',src:'Ch 51 S69–75',
- intro:'Pancreaticoduodenectomy for cancer of the pancreatic head. Sort complications by system, then leak clues.',
+{id:'wd',ch:'51',tp:'b24',ic:'🧪',title:'Substance use agents: antidotes, withdrawal, dependence',src:'Ch 58 S2–15 (master guide)',
+ intro:'Sort by job: REVERSE an overdose, CALM withdrawal, KEEP someone off the substance. Each drug has one fact the exam loves.',
  groups:[
-  {n:'Cardiovascular',h:'Bleed at the anastomoses → low volume → heart strain + clots.',s:'S72',i:['Hemorrhage at anastomoses','Hypovolemia','MI','Heart failure','Thrombophlebitis']},
-  {n:'Pulmonary',h:'Big upper-abdominal incision = shallow breaths.',s:'S72',i:['Atelectasis','Pneumonia','Pulmonary embolism','ARDS','Pulmonary edema']},
-  {n:'Endocrine / renal',h:'Less pancreas = less insulin.',s:'S72',i:['Unstable diabetes','CKD']},
-  {n:'GI',h:'Gut stops, stomach holds, bowel blocks.',s:'S73',i:['Paralytic ileus','Gastric retention','Gastric ulceration','Bowel obstruction from peritonitis','Acute pancreatitis','Hepatic failure','Mesenteric thrombosis']},
-  {n:'Integumentary',h:'Wound: infect, open, tunnel.',s:'S73',i:['Wound infection','Dehiscence','Pancreatic, gastric or biliary fistula']},
-  {n:'Anastomosis leak clues',h:'Drain should be serosanguineous. Anything else + more of it = leak.',s:'S70',i:['Clear, colorless drainage','Bile-tinged drainage','Frank blood with ↑output','Most leaks at days 7–10']}],
+  {n:'Naloxone',h:'"NAL-NO opioid": reverses opioid respiratory depression; wears off first.',s:'Ch 58 S3, S15',i:['Reverses opioid respiratory depression','Short acting: sedation can return','Can bring on acute opioid withdrawal']},
+  {n:'Flumazenil',h:'"FLU-MAZE-out of benzos": benzo antidote only.',s:'Ch 58 S2–10 · Ch 54 S14',i:['Reverses benzodiazepine overdose','Does not reverse alcohol or opioids','Can cause seizures in long-term benzo users']},
+  {n:'Chlordiazepoxide',h:'"CHLOR-DTs": benzo for alcohol WITHDRAWAL, never with alcohol or opioids.',s:'Ch 58 S11',i:['Treats alcohol withdrawal tremor and agitation','Prevents delirium tremens','Boxed: with opioids, respiratory depression']},
+  {n:'Disulfiram',h:'"DIS-SULF-ALDEHYDE": blocks aldehyde dehydrogenase, so acetaldehyde builds up.',s:'Ch 58 S12',i:['Inhibits aldehyde dehydrogenase','Not within 12 hours of alcohol','Reaction possible up to 2 weeks after stopping','Hidden alcohol: mouthwash, cough syrup','Does NOT reduce cravings']},
+  {n:'Methadone',h:'"METH-A-DONE daily at the clinic": full agonist, QT risk.',s:'Ch 58 S13',i:['Full opioid agonist','Single daily dose at a clinic','QT prolongation, torsades','Blocks euphoria and reduces cravings']},
+  {n:'Buprenorphine (± naloxone)',h:'"BUPE under the tongue": partial agonist; the combo can trigger withdrawal.',s:'Ch 58 S14',i:['Opioid agonist-antagonist','Sublingual: dissolve, do not swallow','Fatal with other CNS depressants','Combo with naloxone can precipitate withdrawal']},
+  {n:'Naltrexone',h:'"NAL-TREX = no high, sore liver": pure antagonist, checks LFTs.',s:'Ch 58 S14',i:['Pure opioid antagonist','Boxed: hepatocellular injury','Reduces alcohol cravings too']}],
  facts:[
-  {q:"Only effective treatment for pancreatic cancer (S68)",a:"Resection (small tumors only)",o:["Chemotherapy alone", "Radiation alone", "Stent placement"],fx:"resection role"},
-  {q:"Removed in a Whipple (S69)",a:"Pancreatic head, duodenum, part of jejunum and stomach, gallbladder",o:["Entire pancreas and liver lobe", "Tail of the pancreas and spleen only", "Gallbladder and appendix"],fx:"Whipple anatomy"},
-  {q:"Monitoring for post-Whipple hemorrhage (S74)",a:"Pulse, BP, skin color, LOC",o:["Bowel sounds and stools", "Blood glucose", "Temperature only"],fx:"hemorrhage monitoring"},
-  {q:"Most preferred surgical approach (S68)",a:"Minimally invasive surgery",o:["Open radical pancreatectomy", "Total gastrectomy", "Liver transplant"],fx:"MIS preferred"}]},
+  {q:'Tolerance means (Ch 58 S2–10)',a:'Needing more drug for the same effect',o:['Withdrawal when the drug stops','Craving the drug','Using it despite harm'],fx:'drill: tolerance definition'},
+  {q:'Physical dependence means (Ch 58 S2–10)',a:'Withdrawal signs when the drug stops',o:['Needing more drug for the same effect','Selling the drug to others','A craving for satisfaction'],fx:'drill: physical dependence definition'},
+  {q:'Acetaldehyde rises with disulfiram + alcohol to about (Ch 58 S12)',a:'5–10 times normal',o:['Twice normal','50 times normal','It does not rise'],fx:'drill: acetaldehyde multiple'},
+  {q:'Standard add-on for opioid withdrawal autonomic signs (Std)',a:'Clonidine',o:['Flumazenil','Disulfiram','Haloperidol'],fx:'drill: clonidine for withdrawal'}]},
 
-{id:'chole',ch:'51',tp:'b14',ic:'🟢',title:'Cholecystitis: risk factors + features',src:'Ch 51 S3–19',
- intro:'Calculous vs acalculous risk, the classic presentation, and the lab panel.',
+{id:'maoi',ch:'51',tp:'b34',ic:'🧀',title:'Phenelzine (MAOI): tyramine foods',src:'Ch 55 S14 (foods Std)',
+ intro:'MAO normally breaks down tyramine. Phenelzine blocks MAO, so tyramine releases norepinephrine and BP spikes. Rule: aged, fermented, cured, tap = avoid. Fresh = fine.',
  groups:[
-  {n:'Risk: calculous',h:'The 4 Fs plus "fast" (rapid weight loss), family, bypass, Crohn\'s, sickle cell, type 2 DM.',s:'S5, 8, 10, 12',i:['Female','Forty','Obesity','Fertile / pregnancy','Rapid weight loss','Gastric bypass','Crohn\'s disease','Sickle cell disease','Type 2 diabetes']},
-  {n:'Risk: acalculous',h:'No stones = the ICU client: stasis + ischemia.',s:'S6',i:['Sepsis','Severe trauma or burns','Long-term TPN','MODS','Major abdominal surgery']},
-  {n:'Classic features',h:'RUQ → right shoulder after a fatty or big meal.',s:'S13–14',i:['RUQ pain to right shoulder/scapula','Pain after a high-fat or large meal','Murphy sign (inspiratory arrest)','Eructation, flatulence, dyspepsia','Rebound tenderness (Blumberg)']},
-  {n:'Bile flow blocked',h:'Bile can\'t reach the gut: yellow skin, pale stool, dark urine.',s:'S14',i:['Jaundice','Clay-colored stools','Dark urine']},
-  {n:'Lab panel',h:'WBC up + liver/biliary enzymes up.',s:'S16',i:['↑WBC','↑Alkaline phosphatase','↑AST','↑LDH','↑Serum bilirubin']}],
+  {n:'Avoid: aged and fermented',h:'"AGED or FERMENTED = AVOID": time and bacteria build tyramine.',s:'Ch 55 S14 Std',i:['Aged cheddar, blue cheese, parmesan','Sauerkraut and kimchi','Soy sauce and miso','Yeast extract spreads (Marmite)']},
+  {n:'Avoid: cured, smoked, tap',h:'"CURED, SMOKED, ON TAP = AVOID".',s:'Ch 55 S14 Std',i:['Salami and pepperoni','Smoked or pickled fish','Tap (draft) beer','Red wine (Chianti)','Fava (broad) bean pods']},
+  {n:'Generally OK: fresh',h:'"FRESH is fine": tyramine has not had time to form.',s:'Std',i:['Fresh cottage cheese or cream cheese','Freshly cooked chicken','Fresh fruit like apples','Plain bread and rice']},
+  {n:'Hypertensive crisis signs',h:'"Back-of-head HEADACHE + sky-high BP = crisis."',s:'Ch 55 S14 Std',i:['Severe occipital headache','Stiff neck','Palpitations, chest pain','Very high blood pressure']}],
  facts:[
-  {q:"Share of cholecystitis that is acute (S3)",a:"95%, usually gallstones",o:["50%, usually alcohol", "75%, usually infection", "25%, usually tumor"],fx:"acute share"},
-  {q:"Sphincter of Oddi dysfunction causes (S6)",a:"Reflux and inflammation",o:["Pancreatic necrosis", "Variceal bleeding", "Gallbladder cancer"],fx:"SOD effect"},
-  {q:"Why jaundice, clay stools and dark urine appear (S14)",a:"Bile flow is blocked",o:["Gallbladder wall is inflamed only", "Pancreatic enzymes are activated", "Platelets are destroyed"],fx:"obstructive signs mechanism"},
-  {q:"Pain pattern that fits cholecystitis (S13)",a:"RUQ, radiating to the right scapula",o:["LUQ, radiating to the left flank", "Periumbilical, moving to the RLQ", "Mid-epigastric, boring to the back"],fx:"pain radiation pattern"}]},
+  {q:'Keep the tyramine diet after stopping phenelzine for about',a:'2 weeks',o:['24 hours','3 days','6 months'],fx:'drill: post-MAOI diet duration'},
+  {q:'Phenelzine is which line of therapy (Ch 55 S14)',a:'Third line (irreversible MAOI)',o:['First line','Second line, reversible','Only for children'],fx:'drill: MAOI line of therapy'},
+  {q:'Common phenelzine effect that is NOT a crisis (Ch 55 S14)',a:'Orthostatic hypotension',o:['BP 210/120 with headache','Stiff neck with palpitations','Chest pain after cheese'],fx:'drill: MAOI orthostasis'},
+  {q:'Phenelzine plus elective surgery (master guide)',a:'Avoid elective surgery while taking it',o:['No restriction','Double the dose before surgery','Stop it the morning of surgery'],fx:'drill: MAOI and surgery'}]},
 
-{id:'pi',ch:'21',tp:'b28',ic:'🛏️',title:'Pressure injury stages',src:'Ch 21 S20–25, 175–183',
- intro:'Stage by the deepest tissue you can see. Hook: 1 Red · 2 Dermis · 3 Fat · 4 Frame (bone, muscle) · U Under cover · DTI Deep bruise.',
+{id:'antidep',ch:'51',tp:'b33',ic:'💊',title:'Mood drugs: mechanism + signature risk',src:'Ch 55 S8–16',
+ intro:'Name the class from the mechanism, then attach the one risk each class is known for.',
  groups:[
-  {n:'Stage 1',h:'Red, intact, doesn\'t blanch.',s:'S20',i:['Intact skin','Nonblanchable erythema','Dark skin: color differs from surrounding area']},
-  {n:'Stage 2',h:'Dermis exposed, pink and moist, no slough.',s:'S21, 181',i:['Partial-thickness loss, exposed dermis','Pink or red moist bed, no slough','Looks like an abrasion or shallow crater','Transparent film dressing fits (S183)']},
-  {n:'Stage 3',h:'You can see FAT, but no bone or muscle.',s:'S22',i:['Adipose tissue visible','Granulation with rolled edges','Full thickness, no bone or tendon']},
-  {n:'Stage 4',h:'The frame shows: bone, muscle, tendon.',s:'S23',i:['Exposed or palpable bone','Visible muscle or tendon','Exposed cartilage or fascia']},
-  {n:'Unstageable',h:'Under cover: base hidden by slough or eschar.',s:'S24 · definition Std',i:['Base obscured by slough or eschar','Depth cannot be seen']},
-  {n:'Deep tissue injury',h:'Deep bruise: purple, maroon, blood blister.',s:'S24 · definition Std',i:['Persistent maroon or purple area','Blood-filled blister','Deep red discoloration that doesn\'t blanch']}],
+  {n:'SSRI · fluoxetine',h:'"FLU-MORNING": serotonin only; take in the morning; 2–4 weeks to work.',s:'Ch 55 S12',i:['Blocks serotonin reuptake only','Take in the morning (insomnia)','Boxed: suicidality in youth','Hypoglycemia in diabetes']},
+  {n:'SNRI · venlafaxine',h:'"VENLA-TWO": serotonin AND norepinephrine, so watch BP.',s:'Ch 55 S13',i:['Blocks serotonin and norepinephrine reuptake','Raises blood pressure','Sweating and anorexia']},
+  {n:'MAOI · phenelzine',h:'"Stops the cleanup enzyme": all monoamines rise.',s:'Ch 55 S14',i:['Inhibits monoamine oxidase (irreversible)','Tyramine causes hypertensive crisis','14 days apart from SSRIs and SNRIs']},
+  {n:'Atypical · bupropion',h:'"BUPRO-SEIZE": dopamine + NE; seizures; smoking cessation.',s:'Ch 55 S15',i:['Lowers the seizure threshold','Used for smoking cessation','Agitation and restlessness at first']},
+  {n:'Mood stabilizer · lithium',h:'"LITHIUM acts like salt": fluid or sodium loss pushes the level up; keep it below 1.5.',s:'Ch 55 S16',i:['Keep level below 1.5 mEq/L','Metallic taste and fine tremor','Check thyroid function','Polyuria and polydipsia']},
+  {n:'TCA · imipramine',h:'"TCA = Toxic Cardiac Arrest" in overdose.',s:'Ch 55 S11, S18',i:['Most toxic antidepressant in overdose','Anticholinergic effects']}],
  facts:[
-  {q:"Undermining means (S27)",a:"Skin at the margin separated from granulation beneath",o:["Black leathery dead tissue", "Redness extending past the wound", "A tract into deeper tissue only"],fx:"undermining definition"},
-  {q:"Cellulitis in wound terms (S27)",a:"Inflammation extending beyond the injury",o:["Healthy granulation", "Dry eschar", "Epithelial edges"],fx:"cellulitis definition"},
-  {q:"Other names for pressure injury (S3)",a:"Decubitus ulcer, bedsore, pressure sore",o:["Venous ulcer", "Arterial ulcer", "Diabetic foot ulcer"],fx:"synonyms"},
-  {q:"Device sites to inspect (S17)",a:"Under braces, masks, collars, catheter tubing",o:["Only the sacrum and heels", "Only where the client reports pain", "Only areas the AP flags"],fx:"device sites"}]},
+  {q:'Antidepressant onset (Ch 55 S8)',a:'2–4 weeks',o:['24–48 hours','1 week exactly','3 months'],fx:'drill: antidepressant onset'},
+  {q:'Antidepressant taper period (Ch 55 S19)',a:'6–8 weeks',o:['2–3 days','1 week','Not needed'],fx:'drill: antidepressant taper'},
+  {q:'Lithium level once stable is checked (Ch 55 S16)',a:'Every 3 months',o:['Daily','Weekly for life','Only if toxic signs'],fx:'drill: lithium check interval'},
+  {q:'Lithium therapeutic range',a:'0.6–1.2 mEq/L',o:['10–20 mcg/mL','50–100 mcg/mL','1.5–2.5 mEq/L'],fx:'drill: lithium range'}]},
 
-{id:'burn',ch:'21',tp:'b42',ic:'🧯',title:'Burn depth: what each one looks like',src:'Ch 21 S105–116',
- intro:'Blisters = superficial partial. Leathery and painless = full thickness. Bone = fourth degree.',
+{id:'head',ch:'50',tp:'b3',ic:'🤕',title:'Headache drugs: who cannot take them',src:'Ch 52 S2–11',
+ intro:'Sumatriptan squeezes vessels. Naproxen thins blood and hurts kidneys and the stomach. Ask: whose vessels, blood, kidneys or stomach cannot handle that?',
  groups:[
-  {n:'Superficial (1st)',h:'Sunburn: dry, pink, sore, peels.',s:'S111',i:['Dry, pink to red','No blisters, no eschar','Heals in about 1 week, epidermis peels']},
-  {n:'Superficial partial (2nd)',h:'Blisters + wet + VERY painful.',s:'S111',i:['Moist, red, blanches','Blisters','Very painful','Heals in about 2 weeks, no scar tissue']},
-  {n:'Deep partial (2nd)',h:'Partial but "drying out": less of everything, soft eschar.',s:'S114',i:['Less moist, less blanching','Blisters rare','Soft, dry eschar','Heals 2–6 weeks; may need graft']},
-  {n:'Full thickness (3rd)',h:'Leather: hard, any color, painless.',s:'S114',i:['Any color: white, black, red, brown','No pain (nerves destroyed)','Hard, inelastic eschar','Requires grafting']},
-  {n:'Fourth degree',h:'Down to the frame.',s:'S116',i:['Muscle, tendon or bone involved','Black','Grafting does not work']}],
+  {n:'Sumatriptan: do NOT give',h:'"TRIP-STOP": bad vessels, bad liver, recent ergot or MAOI.',s:'Ch 52 S10–11',i:['Coronary artery disease','Severe hepatic impairment','Ergotamine within 24 hours','MAOI within 14 days','Uncontrolled hypertension (Std)']},
+  {n:'Naproxen: risk factors',h:'"NAP-BLEED": anticoagulants, old age, ulcers, kidneys.',s:'Ch 52 S6',i:['Taking warfarin or another anticoagulant','Renal disease','History of GI ulcer','Aspirin or NSAID allergy','Boxed: MI and stroke']},
+  {n:'Cluster headache',h:'"CLUSTER = CLOCK": same time daily for weeks, one eye, paces.',s:'Ch 52 S2, S5',i:['Severe one-sided pain behind the eye','Same time each day for weeks','Restless pacing during attacks','Aborted by 100% oxygen']},
+  {n:'Tension-type headache',h:'"TENSION = most common, mild, band."',s:'Ch 52 S2',i:['Most common headache type','Mild and intermittent','Triggered by stress, poor posture']}],
  facts:[
-  {q:"Two burn classification systems (S109)",a:"Degree and thickness",o:["Color and size", "Cause and location", "Pain and edema"],fx:"classification systems"},
-  {q:"Burn tissue loss depends on (S109)",a:"Agent, temperature, exposure time",o:["Age only", "Location only", "Client weight"],fx:"tissue loss factors"},
-  {q:"Why palms/soles can heal deep burns (S105)",a:"Deep sweat glands regrow epidermis",o:["Thicker eschar forms", "No nerve endings there", "They have no dermis"],fx:"palms/soles regrowth"},
-  {q:"Functions lost with burned skin (S106)",a:"Barrier, sensation, temperature, fluid balance",o:["Insulin production", "Vitamin K absorption", "Platelet production"],fx:"functional loss"}]},
+  {q:'Why 100% oxygen works (Ch 52 S3)',a:'Cerebral vasoconstriction',o:['Raises serotonin','Blocks prostaglandins','Sedates the brainstem'],fx:'drill: oxygen mechanism'},
+  {q:'Oxygen flow for cluster (Ch 52 S5)',a:'12–15 L/min by non-rebreather',o:['2 L/min by cannula','6 L/min by simple mask','40% Venturi mask'],fx:'drill: oxygen flow'},
+  {q:'Sumatriptan receptor (Ch 52 S10)',a:'5-HT1 serotonin',o:['Dopamine D2','Beta-1 adrenergic','GABA-A'],fx:'drill: triptan receptor'},
+  {q:'Backup if oxygen fails in cluster (Ch 52 S5)',a:'Sumatriptan 6 mg subcutaneously',o:['Naproxen 500 mg PO','Propranolol 40 mg PO','Haloperidol IM'],fx:'drill: cluster backup'}]},
 
-{id:'rash',ch:'21',tp:'b35',ic:'🔍',title:'Rash ID: which skin condition?',src:'Ch 21 S56–61, 76–88',
- intro:'Match the look and location to the condition.',
+{id:'ear',ch:'21',tp:'b13',ic:'👂',title:'Ear infections + their drugs',src:'Ch 60 S2–11',
+ intro:'Externa (canal, outside the eardrum) = drops. Media (behind the eardrum) = oral amoxicillin. Then learn each drug\'s red flag.',
  groups:[
-  {n:'Contact dermatitis',h:'Shape of the culprit: geometric, linear, where it touched.',s:'S59–60',i:['Sharp geometric borders','Linear streaks of vesicles (poison ivy)','Earlobes (nickel)','Dorsum of feet (shoes, rubber)']},
-  {n:'Atopic dermatitis',h:'Thick, itchy, in the bends.',s:'S60',i:['Lichenification (adult hallmark)','Dennie-Morgan lines','Antecubital and popliteal fossae','Perioral pallor']},
-  {n:'Drug eruption',h:'Starts on the trunk, ends when the drug ends.',s:'S61',i:['Bright red macules starting on the trunk','Spreads distally, legs last','Clears only after the drug is stopped']},
-  {n:'Herpes simplex',h:'Same spot, every time.',s:'S81',i:['Grouped vesicles on a red base','Recurs in the same area','Reactivated by UV light, fever, menses']},
-  {n:'Herpes zoster',h:'One side, one band, pain first.',s:'S83',i:['Unilateral band along a dermatome','Pain and paresthesia before the rash','Antivirals best within 72 hr']},
-  {n:'Tinea',h:'Ring with a clear middle.',s:'S85',i:['Annular patch, central clearing','Elevated scaly border','Athlete\'s foot']},
-  {n:'Candidiasis',h:'Satellites around a red patch; white plaques in the mouth.',s:'S87',i:['Satellite lesions','Creamy white oral plaques','Fissures at mouth corners']},
-  {n:'Urticaria',h:'Histamine wheals; heat makes them worse.',s:'S56, 185–186',i:['White or red edematous papules/plaques','Histamine release after allergen exposure']}],
+  {n:'Otitis externa',h:'"EXTERNA = EXTERNAL drops": swimmer\'s ear, pinna tug hurts.',s:'Ch 60 S4–5, S10',i:['Topical otic drops first','Swimmer\'s ear','Pain when the pinna is pulled','Necrotizing: IV then oral ciprofloxacin']},
+  {n:'Otitis media',h:'"MEDIA = MOUTH (oral)": middle ear behind the drum.',s:'Ch 60 S3, S11',i:['Oral amoxicillin is drug of choice','Cephalosporin if penicillin-allergic','Bulging tympanic membrane']},
+  {n:'Neomycin–polymyxin B–hydrocortisone',h:'"2 kill + 1 calm": two antibiotics plus a steroid.',s:'Ch 60 S5–6',i:['Two antibiotics plus a steroid','Treats Pseudomonas and Staph aureus','Contraindicated in fungal ear infection','Burning on instillation is expected']},
+  {n:'Ciprofloxacin',h:'"CIPRO-SNAP": tendons, nerves, myasthenia, sun.',s:'Ch 60 S8',i:['Boxed: tendon rupture','Worsens myasthenia gravis','Photosensitivity','Peripheral neuropathy']},
+  {n:'Amoxicillin',h:'"AMOX-ALLERGY": the classic hypersensitivity drug.',s:'Ch 60 S9',i:['Check for penicillin allergy','Rash, glossitis, stomatitis','Superinfection (thrush)','Inhibits cell wall synthesis']}],
  facts:[
-  {q:"Furuncle look (S74)",a:"Deep, firm, red, painful 1–5 cm nodule",o:["Grouped vesicles on a red base", "Ring with central clearing", "Linear streaks of vesicles"],fx:"furuncle appearance"},
-  {q:"Folliculitis look (S72)",a:"Pustules and papules at hair follicles with erythema",o:["Satellite lesions around a red patch", "Unilateral dermatomal band", "Bright red macules starting on the trunk"],fx:"folliculitis appearance"},
-  {q:"Herpes simplex type 2 classic site (S81)",a:"Genitalia",o:["Face", "Trunk dermatome", "Scalp"],fx:"HSV-2 site"},
-  {q:"Risk with an extensive drug eruption (S61)",a:"Dehydration and hypothermia",o:["Hyperthermia and fluid overload", "Hypoglycemia and seizures", "Bradycardia and hypertension"],fx:"drug eruption extensive complications"}]},
+  {q:'Systemic therapy for otitis externa is used when (Ch 60 S10)',a:'Infection is deep, involves the pinna, or immunocompromised',o:['Always, for every case','Never','Only if pain lasts 1 day'],fx:'drill: externa systemic indications'},
+  {q:'First action for tendon pain on ciprofloxacin (Ch 60 S8)',a:'Stop, rest the limb, call the provider',o:['Exercise it gently','Take the next dose with milk','Apply heat and keep taking it'],fx:'drill: cipro tendon action'},
+  {q:'Amoxicillin anaphylaxis first drug (Std)',a:'Epinephrine',o:['Diphenhydramine PO','Acetaminophen','Hydrocortisone cream'],fx:'drill: anaphylaxis drug'},
+  {q:'Ear-drop combination steroid is there to (Ch 60 S5)',a:'Reduce inflammation',o:['Kill fungi','Numb the canal','Dry the canal'],fx:'drill: otic steroid role'}]},
 
-{id:'sjs',ch:'21',tp:'b40',ic:'⚠️',title:'SJS / TEN: triggers + care',src:'Ch 21 S171–174 · cut-offs NCLEX standard',
- intro:'Drug-triggered blistering and sloughing. First action: STOP the drug. SJS under 10% BSA · overlap 10–30% · TEN over 30% (NCLEX standard; slide 172 differs).',
+{id:'skin',ch:'21',tp:'b9',ic:'🧴',title:'Skin drugs: how to take + what to watch',src:'Ch 61 S6, S13–17',
+ intro:'Four skin drugs, four rules. Sort each teaching point to its drug.',
  groups:[
-  {n:'Anticonvulsant triggers',h:'"La-Car-Phe-Pheno": lamotrigine, carbamazepine, phenytoin, phenobarbital.',s:'S173',i:['Lamotrigine','Carbamazepine','Phenytoin','Phenobarbital']},
-  {n:'Antibiotic & sulfa triggers',h:'Sulfa first, then common antibiotics.',s:'S173',i:['TMP-SMX','Sulfasalazine','Doxycycline','Amoxicillin / ampicillin','Ciprofloxacin, levofloxacin','Rifampin']},
-  {n:'Other triggers',h:'Gout, HIV, one NSAID type, two professor add-ons.',s:'S173',i:['Allopurinol','Nevirapine','Oxicam-type NSAIDs','Vancomycin, linezolid (professor)']},
-  {n:'Care: every client',h:'Treat like a burn: airway, fluids, eyes, temp, pain, infection.',s:'S174',i:['Stop the suspected drug','Respiratory management','Fluid and electrolyte replacement','Ocular inflammation care','Temperature control','Assess back and legs (hard-to-see areas)']},
-  {n:'Care: TEN level',h:'TEN = burn-unit care.',s:'S174',i:['ICU or burn unit','Sterile handling','Reverse isolation']}],
+  {n:'Isotretinoin',h:'"ISO = I Shouldn\'t get pregnant, Or sad": 2 birth controls, watch mood.',s:'Ch 61 S17',i:['Two forms of birth control','Watch for depression and suicidal ideation','No vitamin A supplements','No blood donation','Dry lips, eyes and skin']},
+  {n:'Doxycycline',h:'"DOXY = DRINK + UPRIGHT + SHADE".',s:'Ch 61 S14',i:['Full glass of water; stay upright 30 min','Separate from dairy, antacids, iron','Photosensitivity','Avoid in pregnancy and under age 8']},
+  {n:'Acyclovir',h:'"ACYCLO-VIRUS, not a CURE": start at the tingle.',s:'Ch 61 S6, S15',i:['Shortens HSV outbreaks; does not cure','Start at the first tingling','Wear gloves to apply ointment']},
+  {n:'Topical hydrocortisone',h:'"Lowest, shortest, thinnest": lowest potency, short course, thin layer.',s:'Ch 61 S13',i:['Thin layer on affected skin only','Usually 4 weeks or less','No occlusive dressing unless prescribed','Long use: Cushing syndrome']}],
  facts:[
-  {q:"Client statement that fits SJS/TEN (S174)",a:"\"I feel like I'm burning inside.\"",o:["\"It only itches at night.\"", "\"The rash is in a ring.\"", "\"It hurt before the band appeared.\""],fx:"SJS client quote"},
-  {q:"Drugs the professor adds to the SJS list (S173)",a:"Vancomycin and linezolid",o:["Metformin and insulin", "Acetaminophen and aspirin", "Lactulose and rifaximin"],fx:"professor add-on drugs"},
-  {q:"SJS/TEN overlap range (NCLEX)",a:"10–30% BSA",o:["Under 10% BSA", "Over 30% BSA", "30–50% BSA"],fx:"overlap range"},
-  {q:"Gout drug that triggers SJS (S173)",a:"Allopurinol",o:["Colchicine", "Probenecid", "Prednisone"],fx:"allopurinol trigger"}]},
+  {q:'Stay upright after doxycycline (Ch 61 S14)',a:'At least 30 minutes',o:['5 minutes','Not needed','4 hours'],fx:'drill: doxy upright time'},
+  {q:'Separate doxycycline from dairy or antacids by about',a:'2 hours',o:['10 minutes','12 hours','No separation'],fx:'drill: doxy separation interval'},
+  {q:'Can doxycycline be taken with food? (Ch 61 S14)',a:'Yes, non-dairy food eases GI upset',o:['No, only on an empty stomach','Only with milk','Only at bedtime lying down'],fx:'drill: doxy with food'},
+  {q:'Isotretinoin is which kind of drug (Ch 61 S17)',a:'A vitamin A derivative (retinoid)',o:['A tetracycline','A corticosteroid','An antiviral'],fx:'drill: isotretinoin class'}]},
 
-{id:'wound',ch:'21',tp:'b36',ic:'🩹',title:'Chronic / non-healing wound care',src:'Ch 21 S27–51, 101–103',
- intro:'Is it improving, does it need reporting, and what is slowing healing?',
+{id:'stim',ch:'51',tp:'b27',ic:'🚀',title:'ADHD drugs: monitoring + diversion',src:'Ch 57 S7–11 · Ch 58 S4',
+ intro:'Stimulants speed the heart and shrink the appetite. They are Schedule II, so they get diverted. Non-stimulants have their own boxed risks.',
  groups:[
-  {n:'Improving',h:'Beefy, moist, shrinking, closing from the edges.',s:'S27, 51',i:['Beefy red granulation','Moist, slightly spongy base','Epithelialization from the edges','Wound contraction, smaller measurements']},
-  {n:'Report it',h:'Sudden change = report.',s:'S44',i:['Sudden ↑size or depth','Change in granulation color or texture','Change in exudate amount, color or odor']},
-  {n:'Best-practice care',h:'Clean around it, leave stable heel eschar, feed it, turn the client, teach-back.',s:'S32–33, 51',i:['Clean surrounding skin gently with NS','Nonpharmacologic pain relief first-line','Leave stable dry heel eschar alone','Refer to RDN for nutrition','Caregiver demonstrates the dressing change']},
-  {n:'Slow healing: blood supply',h:'Vessels: hard, leaky, irradiated, squeezed.',s:'S101–103',i:['Arteriosclerosis','Venous insufficiency','Irradiated tissue','Primary closure under tension','Lymphedema']},
-  {n:'Slow healing: local',h:'Something in or on the wound.',s:'S101–103',i:['Foreign body','Necrotic tissue','Desiccation or maceration','Wound movement across a joint','Repeated injury or irritation']},
-  {n:'Slow healing: systemic',h:'Whole-body problems.',s:'S101–103',i:['High-dose corticosteroids','Uremia','Cirrhosis','Cytotoxic drugs','Prolonged hypothermia']}],
+  {n:'Dextroamphetamine',h:'"DEXTRO-ECG": ECG and BP before starting; dysrhythmias.',s:'Ch 57 S8–9',i:['ECG and BP before starting','Cardiac dysrhythmias','Boxed: misuse → sudden cardiac death','Contraindicated with history of illicit drug use']},
+  {n:'Methylphenidate: monitor',h:'"METHYL-MEASURE": heart, height, blood counts, sleep.',s:'Ch 57 S10',i:['Height and weight in children','CBC: leukopenia, anemia','Priapism is an emergency','Exfoliative dermatitis, alopecia']},
+  {n:'Diversion: signs + prevention',h:'"LOCK, COUNT, NEVER SHARE."',s:'Ch 57 S10 · Ch 58 S4',i:['Refills run out early','Reported lost pills','Keep in a locked place','Count tablets','No refills on Schedule II prescriptions']},
+  {n:'Non-stimulants',h:'"ATOMOX = mood watch; GUANFA = low BP."',s:'Ch 57 S11',i:['Atomoxetine: boxed suicidal ideation in youth','Atomoxetine: not a controlled substance','Guanfacine: bradycardia and hypotension']}],
  facts:[
-  {q:"Wet-to-damp vs wet-to-dry (S39)",a:"Wet-to-damp: less trauma to healing tissue",o:["Wet-to-damp removes more tissue", "They are identical", "Wet-to-dry is gentler"],fx:"wet-to-damp"},
-  {q:"HBOT session (S40)",a:"100% O₂ in a pressurized chamber, about 2 hr",o:["Nasal cannula 6 L for 24 hr", "Room air in a tent", "Topical O₂ for 10 min"],fx:"HBOT"},
-  {q:"Healing by third intention (S95)",a:"Delayed closure, high infection risk, scar",o:["Edges approximated right away", "Fills with tissue, no scar", "Heals in 2–3 days"],fx:"third intention"},
-  {q:"Wound cultures (S29)",a:"Not routine; open wounds are colonized",o:["Every dressing change", "Daily on all wounds", "Before any cleansing"],fx:"cultures not routine"}]}
+  {q:'Stimulant dose timing (Std)',a:'Early in the day',o:['At bedtime','Midnight','Only on weekends'],fx:'drill: stimulant timing'},
+  {q:'Methylphenidate mechanism (Ch 57 S10)',a:'Blocks reuptake of NE and dopamine',o:['Blocks dopamine receptors','Inhibits MAO','Enhances GABA'],fx:'drill: methylphenidate MOA'},
+  {q:'ADHD symptoms must occur in (Ch 57 S3)',a:'2 or more settings',o:['School only','Home only','Sleep only'],fx:'drill: ADHD settings'},
+  {q:'Controlled schedule of both stimulants (Ch 57 S8, S10)',a:'Schedule II',o:['Schedule IV','Not controlled','Schedule V'],fx:'drill: stimulant schedule'}]},
+
+{id:'sleep',ch:'51',tp:'b37',ic:'🌙',title:'Sleep + anxiety drugs: which one is which',src:'Ch 54 S13–21',
+ intro:'Short-term vs long-term, controlled vs not. One hook per drug.',
+ groups:[
+  {n:'Zolpidem',h:'"ZOL-SHORT": short-term only; rebound insomnia 1–2 nights.',s:'Ch 54 S20',i:['Approved for short-term use only','Rebound insomnia for 1–2 nights','Withdrawal if stopped after a week or more','Complex sleep behaviors: stop and report']},
+  {n:'Eszopiclone',h:'"ES-LONG": the long-term option; skip the high-fat meal.',s:'Ch 54 S18',i:['Approved for long-term use','Not with a high-fat meal']},
+  {n:'Ramelteon',h:'"RAM-MELATONIN": not controlled.',s:'Ch 54 S19',i:['Melatonin receptor agonist','Not a controlled substance','May lower testosterone']},
+  {n:'Suvorexant',h:'"SUV-OREXIN blocker": no narcolepsy.',s:'Ch 54 S21',i:['Orexin receptor blocker','Contraindicated in narcolepsy']},
+  {n:'Diazepam (benzodiazepine)',h:'"BENZO + BOOZE = BREATHING STOPS"; taper.',s:'Ch 54 S14–16',i:['Contraindicated in acute alcohol intoxication','Antidote: flumazenil','Taper; never stop abruptly','Baseline liver enzymes']}],
+ facts:[
+  {q:'First-line drugs for chronic anxiety (Ch 54 S13)',a:'SSRIs and other antidepressants',o:['Benzodiazepines','Zolpidem','Barbiturates'],fx:'drill: chronic anxiety first line'},
+  {q:'Zaleplon use limit (Ch 54 S19)',a:'7–10 days',o:['6 months','Unlimited','1 dose only'],fx:'drill: zaleplon limit'},
+  {q:'Needing more zolpidem for the same sleep means',a:'Tolerance',o:['Rebound insomnia','Addiction cure','Expected first-night effect'],fx:'drill: zolpidem tolerance'},
+  {q:'Screen zolpidem users for (master guide)',a:'Depression (overdose risk)',o:['Hearing loss','Hyperglycemia','Tooth decay'],fx:'drill: zolpidem depression screen'}]}
 ];
 
 const DRX=(()=>{
@@ -170,7 +175,7 @@ const DRX=(()=>{
   const get=()=>store.get('drills',{});
   const rec=id=>Object.assign({learn:false,rb:0,rn:0,cb:0,cn:0},get()[id]||{});
   const save=(id,o)=>{const a=get();a[id]=Object.assign(rec(id),o,{last:Date.now()});store.set('drills',a)};
-  const mastery=id=>{if(id==='burnmath'){const b=bmRec();return Math.min(100,Math.round((BM_SCORED?b.ok:(b.seen||0))*5))}const r=rec(id);return Math.round((r.learn?20:0)+.3*r.rb+.5*r.cb)};
+  const mastery=id=>{const r=rec(id);return Math.round((r.learn?20:0)+.3*r.rb+.5*r.cb)};
   const D=id=>DRILLS.find(d=>d.id===id);
   const col=(d,gi)=>PAL[gi%PAL.length];
   const allItems=d=>d.groups.flatMap((g,gi)=>g.i.map(t=>({t,gi})));
@@ -178,29 +183,26 @@ const DRX=(()=>{
   const aw=ok=>{if(typeof Gx!=='undefined')Gx.award(ok?1:0,1,null)};
 
   /* ---------- LIST ---------- */
-  function list(){const ds=DRILLS.filter(d=>filter==='all'||filter===d.ch);const showBM=filter==='all'||filter==='21';
-    const ids=ds.map(d=>d.id).concat(showBM?['burnmath']:[]);const avg=ids.length?Math.round(ids.reduce((s,i)=>s+mastery(i),0)/ids.length):0;
-    const bm=bmRec();
+  function list(){const ds=DRILLS.filter(d=>filter==='all'||filter===d.ch);
+    const ids=ds.map(d=>d.id);const avg=ids.length?Math.round(ids.reduce((s,i)=>s+mastery(i),0)/ids.length):0;
     return `<div class=sec-h><h2>Targeted drills</h2><p>Learn → Recall → Challenge. Short rounds, instant feedback.</p></div>
     <div class="card dr-sum"><div><b>${avg}%</b><small>overall mastery · ${ids.filter(i=>mastery(i)>=80).length} of ${ids.length} mastered</small></div>${bar(avg)}</div>
-    ${showBM?`<button class="dr-bm" onclick="location.hash='drill-burnmath'"><span class=dr-bm-ic>🔥</span><span class=dr-bm-t><b>Burn Math</b><small>Rule of nines + Parkland · new example every time · worked steps${BM_SCORED?' · streaks':' · reference, not scored'}</small></span>
-      ${BM_SCORED?`<span class=dr-bm-st><em>${bm.ok}</em><small>correct</small></span><span class=dr-bm-st><em>${bm.best}</em><small>best streak</small></span>`:`<span class=dr-bm-st><em>${bm.seen||0}</em><small>worked</small></span>`}</button>`:''}
     <div class=dr-grid>${ds.map(d=>{const r=rec(d.id),m=mastery(d.id);return `<button class="dr-card ch${d.ch}" onclick="location.hash='drill-${d.id}'">
-      <span class=dr-top><span class="pill ${CH[d.ch].cls}">Ch ${d.ch}</span><span class=dr-ic>${d.ic}</span></span>
+      <span class=dr-top><span class="pill ${CH[d.ch].cls}">${esc(CH[d.ch].tag)}</span><span class=dr-ic>${d.ic}</span></span>
       <b>${esc(d.title)}</b><small>${d.groups.length} groups · ${allItems(d).length} items · ${d.facts.length} key numbers</small>
       <span class=dr-steps><i class="${r.learn?'on':''}">Learn${r.learn?' ✓':''}</i><i class="${r.rn?'on':''}">Recall ${r.rn?r.rb+'%':'–'}</i><i class="${r.cn?'on':''}">Challenge ${r.cn?r.cb+'%':'–'}</i></span>
       <span class=dr-mrow>${bar(m,`var(--c${d.ch})`)}<em>${m}%</em></span></button>`}).join('')}</div>
     ${ds.length?'':'<p style="color:var(--muted)">No drills for this chapter.</p>'}`}
 
   /* ---------- DRILL SHELL ---------- */
-  function view(id){if(id==='burnmath')return BM.view();const d=D(id);if(!d)return list();if(cur!==id){cur=id;mode='learn';st=null}
+  function view(id){const d=D(id);if(!d)return list();if(cur!==id){cur=id;mode='learn';st=null}
     const m=mastery(id);
     return `<div class=dr-head style="--dc:var(--c${d.ch})"><button class="btn" onclick="location.hash='drills'">← Drills</button>
       <div class=dr-ht><span class="pill ${CH[d.ch].cls}">${CH[d.ch].name} · ${esc(d.src)}</span><h1>${d.ic} ${esc(d.title)}</h1></div>
       <div class=dr-hm><small>Mastery</small>${bar(m,`var(--c${d.ch})`)}<b id=drm>${m}%</b></div></div>
       <div class=dr-tabs role=tablist>${[['learn','1','Learn'],['recall','2','Recall'],['chal','3','Challenge']].map(([k,n,l])=>`<button role=tab aria-selected=${mode===k} data-m="${k}" onclick="DRX.go('${k}')"><i>${n}</i>${l}</button>`).join('')}</div>
       <div id=drbody></div>`}
-  function after(id){if(id==='burnmath')return BM.after();if(!D(id))return;paint()}
+  function after(id){if(!D(id))return;paint()}
   function go(m){mode=m;st=null;document.querySelectorAll('.dr-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));paint();const mb=$('#main');if(mb&&innerWidth<760)mb.scrollTop=0}
   function paint(){const b=$('#drbody');if(!b)return;const d=D(cur);b.innerHTML=mode==='learn'?learn(d):mode==='recall'?recallHTML(d):chalHTML(d);
     const m=mastery(cur);const e=$('#drm');if(e){e.textContent=m+'%';e.previousElementSibling.firstElementChild.style.width=m+'%'}
@@ -213,7 +215,7 @@ const DRX=(()=>{
     <div class=dr-lbar><label class=dr-sw><input type=checkbox ${blur?'checked':''} onchange="DRX.blur(this.checked)"><span></span>Self-test blur</label>
       <span class=dr-rv id=drrv>${blur?`Tap a blurred line to reveal · <b>0</b>/${n}`:'Turn on blur to quiz yourself, then tap to reveal.'}</span>
       ${blur?`<button class=btn onclick="DRX.revealAll()">Reveal all</button>`:''}</div>
-    <div class=dr-groups>${d.groups.map((g,gi)=>`<section class=dr-g style="--gc:${col(d,gi)}"><header><b>${esc(g.n)}</b><small>${esc(d.ch==='21'?'Ch 21':d.ch==='50'?'Ch 50':'Ch 51')} ${esc(g.s)}</small></header>
+    <div class=dr-groups>${d.groups.map((g,gi)=>`<section class=dr-g style="--gc:${col(d,gi)}"><header><b>${esc(g.n)}</b><small>${esc(g.s)}</small></header>
       <p class=dr-hook><i>💡</i>${esc(g.h)}</p><ul>${g.i.map(t=>`<li class="${blur?'bl':''}" onclick="DRX.rv(this)">${esc(t)}</li>`).join('')}</ul></section>`).join('')}</div>
     <section class="dr-g dr-facts" style="--gc:#475569"><header><b>Key numbers & one-liners</b></header><ul>${d.facts.map(f=>`<li class="${blur?'bl':''}" onclick="DRX.rv(this)"><span>${esc(f.q)}</span><b>${esc(f.a)}</b></li>`).join('')}</ul></section>
     <div class=dr-next><button class="btn primary big" onclick="DRX.learned()">I've got it → Recall rounds</button></div>`}
@@ -284,85 +286,6 @@ const DRX=(()=>{
   return {list,view,after,go,blur:setBlur,rv,revealAll,learned,pick,chip,next,start,cpick,mastery,rec,D,get _st(){return st}}
 })();
 
-/* ---------- BURN MATH ----------
-   BM_SCORED=false (default): unscored worked-example generator (learn-mode reference). true: scored practice with inputs + streak.
-   PROGRESS.md lists burn math as a user decision; lead flips this flag once scored calc practice is confirmed. */
-var BM_SCORED=true;
-function bmRec(){return Object.assign({reps:0,ok:0,streak:0,best:0},store.get('drills',{}).burnmath||{})}
-const BM=(()=>{
-  let tab='nines',P=null,checked=false,showChart=false;
-  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pickOne=a=>a[Math.floor(Math.random()*a.length)];
-  const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
-  // body slots, each 4.5% (except perineum 1)
-  const SL={hA:4.5,hP:4.5,ch:9,ab:9,ub:9,lb:9,raA:4.5,raP:4.5,laA:4.5,laP:4.5,rlA:9,rlP:9,llA:9,llP:9,pe:1};
-  const AREAS=[
-    ['entire head and neck',['hA','hP']],['face and front of the head',['hA']],['back of the head',['hP']],
-    ['chest',['ch']],['abdomen',['ab']],['entire anterior trunk (chest + abdomen)',['ch','ab']],['upper back',['ub']],['lower back',['lb']],['entire back',['ub','lb']],
-    ['entire right arm',['raA','raP']],['entire left arm',['laA','laP']],['front of the right arm',['raA']],['back of the left arm',['laP']],['front of the left arm',['laA']],['back of the right arm',['raP']],
-    ['front of the right leg',['rlA']],['back of the right leg',['rlP']],['front of the left leg',['llA']],['back of the left leg',['llP']],['entire right leg',['rlA','rlP']],['entire left leg',['llA','llP']],
-    ['genitalia and perineum',['pe']]];
-  const DEP=[['superficial (1st-degree): red, dry, no blisters',0],['superficial partial-thickness: moist, blistered',1],['deep partial-thickness: soft, dry eschar',1],['full-thickness: white, leathery, painless',1]];
-  const pctOf=s=>s.reduce((t,k)=>t+SL[k],0);
-  function genNines(){for(;;){const used=new Set();const n=R(3,5);const parts=[];for(const a of shuffle(AREAS)){if(parts.length>=n)break;if(a[1].some(k=>used.has(k)))continue;a[1].forEach(k=>used.add(k));parts.push({name:a[0],pct:pctOf(a[1])})}
-      // first 1–2 superficial, rest deeper
-      const nsup=R(1,Math.min(2,parts.length-2));parts.forEach((p,i)=>{p.dep=i<nsup?DEP[0]:pickOne(DEP.slice(1))});const ps=shuffle(parts);const tb=ps.filter(p=>p.dep[1]).reduce((t,p)=>t+p.pct,0);if(tb>=9&&tb<=72)return {parts:ps,tbsa:tb}}}
-  const hm=t=>String(Math.floor(t/60)).padStart(2,'0')+String(t%60).padStart(2,'0');
-  function genPark(tbsa){const kg=R(9,22)*5;const lb=Math.random()<.55;const w=lb?Math.round(kg*2.2):kg;const T=tbsa!=null?tbsa:pickOne([18,20,22.5,25,27,30,31.5,35,36,40,40.5,45,50,54]);
-    const burn=R(14,40)*30;const el=R(1,6)*30;const arr=burn+el;const total=4*kg*T;const half=total/2;
-    const gmax=Math.floor(half*.5/250);const given=Math.random()<.5&&gmax>=1?R(1,Math.min(8,gmax))*250:0;const left=8-el/60;const first=(half-given)/left;const nxt=half/16;
-    return {kg,lb,w,T,burn,arr,el,given,total,half,left,first,nxt}}
-  function newP(){checked=false;if(tab==='nines')P={k:'n',n:genNines()};else if(tab==='park')P={k:'p',p:genPark()};else{const n=genNines();P={k:'b',n,p:genPark(n.tbsa)}}}
-  function view(){if(!P)newP();const b=bmRec();
-    return `<div class=dr-head style="--dc:var(--c21)"><button class=btn onclick="location.hash='drills'">← Drills</button>
-      <div class=dr-ht><span class="pill c21">Ch 21 · S106–108, 118–119, 147</span><h1>🔥 Burn Math</h1></div>
-      ${BM_SCORED?`<div class=bm-stats><span><em id=bmstreak>${b.streak}</em><small>streak</small></span><span><em>${b.best}</em><small>best</small></span><span><em>${b.ok}/${b.reps}</em><small>correct</small></span></div>`:`<div class=bm-stats><span><em id=bmseen>${b.seen||0}</em><small>examples worked</small></span></div>`}</div>
-      ${BM_SCORED?'':`<div class=dr-intro>Worked examples (reference, not scored). Each example is new. Work it on paper, then tap <b>Show worked steps</b> to compare.</div>`}
-      <div class=dr-tabs role=tablist>${[['nines','%','Rule of nines'],['park','mL','Parkland'],['both','∑','Both']].map(([k,n,l])=>`<button role=tab aria-selected=${tab===k} onclick="BM.tab('${k}')"><i>${n}</i>${l}</button>`).join('')}</div>
-      <div class=bm-rules><span>Adult chart (S107): head 9 · each arm 9 · chest 9 · abdomen 9 · upper back 9 · lower back 9 · each leg front 9 / back 9 · perineum 1 · half a head or arm (front or back) = 4.5 <b class=std>Std</b></span>
-      <span>Parkland (S147): 4 mL × kg × %TBSA = 24-hr total · ½ in the first 8 hr <u>from the burn</u> · ½ over the next 16 hr · lb ÷ 2.2 = kg · superficial areas not counted</span></div>
-      <div id=bmbody>${body()}</div>`}
-  const inp=(id,unit,lab)=>`<label class=bm-in><span>${lab}</span><span class=bm-f><input id=${id} type=text inputmode=decimal autocomplete=off onkeydown="if(event.key==='Enter')BM.check()"><em>${unit}</em></span></label>`;
-  function scen(){if(P.k==='n')return `<p class=bm-stem>An adult client has burns on these areas. Calculate the %TBSA used for fluid resuscitation.</p>${areaList(P.n)}`;
-    const p=P.p;const wt=p.lb?`${p.w} lb`:`${p.w} kg`;
-    const tb=P.k==='b'?`the burns below (calculate %TBSA first)`:`a ${fmt(p.T)}% TBSA partial- and full-thickness burn`;
-    return `<p class=bm-stem>A client who weighs <b>${wt}</b> has ${tb}. The burn happened at <b>${hm(p.burn)}</b>; the client arrives in the ED at <b>${hm(p.arr)}</b>.${p.given?` EMS already infused <b>${fmt(p.given)} mL</b> of lactated Ringer's before arrival.`:' No fluid was given before arrival.'} The prescription is the Parkland formula.</p>${P.k==='b'?areaList(P.n):''}`}
-  const areaList=n=>`<ul class=bm-areas>${n.parts.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.dep[0])}</span></li>`).join('')}</ul>`;
-  function body(){if(!BM_SCORED)return `<div class="card bm-card">${scen()}
-      <div class=dr-btns><button class="btn primary" id=bmshow onclick="BM.show()">Show worked steps</button><button class=btn id=bmnext onclick="BM.next()">New example →</button></div><div id=bmres></div></div>`;
-    const fields=P.k==='n'?inp('bm_tb','%','Total %TBSA'):(P.k==='b'?inp('bm_tb','%','Total %TBSA'):'')+inp('bm_tot','mL','24-hr total')+inp('bm_r1','mL/hr','Rate now, to finish the first half on time')+inp('bm_r2','mL/hr','Rate for the next 16 hr');
-    return `<div class="card bm-card">${scen()}<div class=bm-fields>${fields}</div>
-      <div class=dr-btns><button class="btn primary" id=bmcheck onclick="BM.check()">Check</button><button class=btn onclick="BM.next()">${checked?'Next problem →':'Skip'}</button></div><div id=bmres></div></div>`}
-  const num=id=>{const e=$('#'+id);if(!e)return NaN;const v=parseFloat(e.value.replace(/[, ]/g,''));return v};
-  function nSteps(n){const c=n.parts.filter(p=>p.dep[1]);const x=n.parts.filter(p=>!p.dep[1]);
-    return `<li>List each area with its chart value.</li>${n.parts.map(p=>`<li class="${p.dep[1]?'':'bm-x'}">${esc(p.name)} = ${fmt(p.pct)}%${p.dep[1]?'':' → superficial, <b>do not count</b>'}</li>`).join('')}
-      <li>Add the counted areas: ${c.map(p=>fmt(p.pct)).join(' + ')} = <b>${fmt(n.tbsa)}% TBSA</b>${x.length?` (${x.length} superficial area${x.length>1?'s':''} excluded)`:''}</li>`}
-  function pSteps(p){const kgS=p.lb?`<li>${p.w} lb ÷ 2.2 = <b>${p.kg} kg</b></li>`:`<li>Weight already in kg: <b>${p.kg} kg</b></li>`;
-    return `${kgS}<li>4 mL × ${p.kg} kg × ${fmt(p.T)}% = <b>${fmt(p.total)} mL</b> over 24 hr</li><li>Half = ${fmt(p.half)} mL in the first 8 hr after the BURN; half = ${fmt(p.half)} mL over the next 16 hr</li>
-      <li>Burn ${hm(p.burn)} → arrival ${hm(p.arr)} = ${fmt(p.el/60)} hr already gone → <b>${fmt(p.left)} hr</b> left in the first 8-hr window</li>
-      ${p.given?`<li>Already infused: ${fmt(p.half)} − ${fmt(p.given)} = ${fmt(p.half-p.given)} mL still due in the first window</li>`:''}
-      <li>${fmt(p.half-p.given)} mL ÷ ${fmt(p.left)} hr = <b>${fmt(Math.round(p.first))} mL/hr</b> now${p.first%1?` (${fmt(Math.round(p.first*100)/100)} rounded)`:''}</li>
-      <li>Next 16 hr: ${fmt(p.half)} ÷ 16 = <b>${fmt(Math.round(p.nxt))} mL/hr</b>${p.nxt%1?` (${fmt(p.nxt)} rounded)`:''}</li>
-      <li class=bm-trap>Trap: dividing by 8 instead of ${fmt(p.left)} gives ${fmt(Math.round((p.half-p.given)/8))} mL/hr, which finishes the first half late.</li>`}
-  function check(){if(!P)return;const res=[];const ok=(v,a,tol)=>Math.abs(v-a)<=tol;
-    if(P.k!=='p'){const v=num('bm_tb');res.push(['%TBSA',v,P.n.tbsa,ok(v,P.n.tbsa,0.01),'%'])}
-    if(P.k!=='n'){const p=P.p;res.push(['24-hr total',num('bm_tot'),p.total,ok(num('bm_tot'),p.total,1),'mL']);res.push(['First-window rate',num('bm_r1'),Math.round(p.first),ok(num('bm_r1'),p.first,1),'mL/hr']);res.push(['Next-16-hr rate',num('bm_r2'),Math.round(p.nxt),ok(num('bm_r2'),p.nxt,1),'mL/hr'])}
-    const all=res.every(r=>r[3]);const first=!checked;checked=true;
-    if(first){const b=bmRec();b.reps++;if(all){b.ok++;b.streak++;b.best=Math.max(b.best,b.streak)}else b.streak=0;const a=store.get('drills',{});a.burnmath=b;store.set('drills',a);if(typeof Gx!=='undefined')Gx.award(all?1:0,1,null)}
-    const b=bmRec();
-    $('#bmres').innerHTML=`<div class="dr-fb ${all?'ok':'no'}"><b>${all?'✓':'✗'}</b><span>${all?`Correct. Streak ${b.streak}${b.streak>=3?' 🔥':''}`:'Not quite. Streak reset. Work through the steps below.'}</span></div>
-      <div class=bm-check>${res.map(r=>`<span class="${r[3]?'ok':'no'}">${r[0]}: ${isNaN(r[1])?'—':fmt(r[1])} ${r[3]?'✓':`✗ → ${fmt(r[2])} ${r[4]}`}</span>`).join('')}</div>
-      <div class=bm-steps><b>Worked steps</b><ol>${P.k!=='p'?nSteps(P.n):''}${P.k!=='n'?pSteps(P.p):''}</ol><small>Ch 21 S107 (chart), S147 (Parkland worked example). Rates rounded to the nearest whole mL/hr; ±1 accepted. Titrate to urine output ≥0.5 mL/kg/hr <b class=std>Std</b>.</small></div>`;
-    const s=$('#bmstreak');if(s)s.textContent=b.streak;const nb=document.querySelector('#bmbody .dr-btns .btn:not(.primary)');if(nb){nb.textContent='Next problem →';nb.focus({preventScroll:true})}}
-  const SRC=`<small>Ch 21 S107 (chart), S147 (Parkland worked example). Rates rounded to the nearest whole mL/hr. Titrate to urine output ≥0.5 mL/kg/hr <b class=std>Std</b>.</small>`;
-  function ans(){const a=[];if(P.k!=='p')a.push(`%TBSA <b>${fmt(P.n.tbsa)}%</b>`);if(P.k!=='n'){const p=P.p;a.push(`24-hr total <b>${fmt(p.total)} mL</b>`,`Rate now <b>${fmt(Math.round(p.first))} mL/hr</b>`,`Next 16 hr <b>${fmt(Math.round(p.nxt))} mL/hr</b>`)}return a}
-  function show(){if(!P||checked)return;checked=true;const a=store.get('drills',{});const b=bmRec();b.seen=(b.seen||0)+1;a.burnmath=b;store.set('drills',a);
-    $('#bmres').innerHTML=`<div class=bm-check>${ans().map(x=>`<span class=ok>${x}</span>`).join('')}</div><div class=bm-steps><b>Worked steps</b><ol>${P.k!=='p'?nSteps(P.n):''}${P.k!=='n'?pSteps(P.p):''}</ol>${SRC}</div>`;
-    const e=$('#bmseen');if(e)e.textContent=b.seen;const n=$('#bmnext');if(n)n.focus({preventScroll:true})}
-  function next(){newP();const e=$('#bmbody');if(e){e.innerHTML=body();const f=document.querySelector('#bmbody input');if(f&&innerWidth>760)f.focus({preventScroll:true})}}
-  function setTab(t){tab=t;P=null;route()}
-  function after(){}
-  return {view,after,check,show,next,tab:setTab,get P(){return P},solve(){return P}}
-})();
 
 VIEWS.drills=()=>DRX.list();
 VIEWS.drill=id=>DRX.view(id);
