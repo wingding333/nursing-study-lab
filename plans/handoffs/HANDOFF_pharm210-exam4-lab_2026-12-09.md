@@ -17,3 +17,11 @@
 ## Risks
 - Page references desktop/downloads capabilities that are not declared (cram-sheet save may not work); unchanged from earlier versions.
 - tools/check.js writes /tmp/hubjs.js: don't run in parallel.
+
+## Update 12/9 (scheduled resume, same seq)
+- Found branch split: pharm210-takeover had 71662bd (copy-protection password lock, Lia 12/9) built on e65543a, never published; the full build (94262c3) lived on lbc/great-hawking-u89lvy. Cherry-picked 71662bd onto the full build on lbc/cool-volta-d6dkzc (f0b4741), rebuilt dist.
+- PUBLISHED V7 1796817287-af0a (index.html only; nurse.b64.txt unchanged). Live before = 1796808782-225d matched committed 94262c3 dist byte-for-byte (plus host wrapper). Diff = guard lock only.
+- Verified: smoke all 32 VIEWS at 1512 light + 390 dark: 0 pageerror, 0 overflow. Lock: password field shown, switch hidden, LabGuard.set ignored while locked, wrong password message.
+- play_sim2.py fixed and passing (28 modules both sizes, KEYBOARD FAILS []): added pharm210/tools/_serve.py (scripts were importing ../tools/_serve.py, which serves the NURS 316 page), bowtie answers in ANSQ, same-hash route() in kbd test.
+- play_mock_crash.py and play_nav.py still 316-era (BM_SCORED etc.); fail identically on live 94262c3. Not regressions; rewrite if needed.
+- Next: Lia checks V7 (Settings > Copy protection now asks for password). After the 12/10 exam: merge into main (needs permission). Commit trailer on f0b4741 names the earlier session id by mistake.
