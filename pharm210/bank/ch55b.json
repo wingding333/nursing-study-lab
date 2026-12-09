@@ -146,41 +146,31 @@
   "id": "m55b-05",
   "mk": "55",
   "tp": "b32",
-  "fmt": "sata",
-  "fx": "Conditions that raise lithium levels toward toxicity",
-  "stem": "A nurse is teaching Yusuf Karaman, 44, who takes lithium carbonate for bipolar I disorder. Which situations should the nurse teach him can raise his lithium level? Select all that apply.",
-  "st": "Lithium follows sodium and water: losing either raises the level.",
-  "src": "Std",
+  "fmt": "mc",
+  "fx": "fluoxetine cannot be taken with an MAOI: question start while on phenelzine",
+  "stem": "A nurse is reviewing a prescription to start fluoxetine for Margot, 56, whose medication list still shows phenelzine taken this morning. Which action should the nurse take?",
+  "st": "S12: fluoxetine is contraindicated with MAOIs because combining serotonergic drugs causes serotonin syndrome.",
+  "src": "Ch 55 S12, S14",
   "o": [
    [
-    "Two days of vomiting and diarrhea",
-    1,
-    "Fluid and sodium loss raises lithium levels."
-   ],
-   [
-    "Starting a very low-sodium diet",
-    1,
-    "Low sodium makes the kidneys keep more lithium."
-   ],
-   [
-    "Heavy sweating during a summer roofing job without extra fluids",
-    1,
-    "Dehydration concentrates lithium."
-   ],
-   [
-    "Taking ibuprofen daily for back pain",
-    1,
-    "NSAIDs reduce lithium excretion."
-   ],
-   [
-    "Drinking 2 to 3 liters of fluid per day",
+    "Give fluoxetine at bedtime to space it from phenelzine",
     0,
-    "Steady fluid intake helps keep levels stable."
+    "Spacing doses by hours does not prevent the interaction; MAO inhibition is irreversible."
    ],
    [
-    "Eating a normal amount of salt",
+    "Hold fluoxetine and clarify the prescription with the provider",
+    1,
+    "Fluoxetine cannot be taken with MAOIs; together they can cause serotonin syndrome."
+   ],
+   [
+    "Give fluoxetine and monitor her blood glucose",
     0,
-    "Consistent sodium intake is recommended."
+    "Glucose monitoring addresses hypoglycemia in diabetes, not this interaction."
+   ],
+   [
+    "Give fluoxetine with food to reduce GI upset",
+    0,
+    "Food does not reduce the risk of serotonin syndrome."
    ]
   ]
  },
@@ -480,30 +470,30 @@
   "mk": "55",
   "tp": "b34",
   "fmt": "mc",
-  "fx": "Phenelzine diet: eat protein foods fresh, not leftover",
-  "stem": "Hugo Lindgren, 62, who takes phenelzine, says he cooks a large pot of beef stew on Sunday and eats it through Friday. Which response by the nurse is best?",
-  "st": "Tyramine builds as protein foods age.",
-  "src": "Std",
+  "fx": "purpose of phenelzine diet: tyramine foods can cause hypertensive crisis",
+  "stem": "After teaching about the phenelzine diet, Bartholomew, 49, makes four statements. Which statement indicates correct understanding?",
+  "st": "S14: tyramine-containing foods precipitate hypertensive crisis because MAO is irreversibly blocked.",
+  "src": "Ch 55 S14",
   "o": [
    [
-    "Eat it within a day or two, or freeze portions right away.",
+    "\"The diet keeps my blood pressure from dropping when I stand up.\"",
+    0,
+    "Orthostatic hypotension is a separate phenelzine effect; the diet prevents a dangerous rise in pressure."
+   ],
+   [
+    "\"Foods high in tyramine could make my blood pressure spike dangerously.\"",
     1,
-    "Tyramine increases as protein foods age, so leftovers kept for days become a risk."
+    "Tyramine-containing foods can precipitate hypertensive crisis in a client taking phenelzine."
    ],
    [
-    "That is fine as long as you reheat the stew until it boils.",
+    "\"The diet prevents the drowsiness this medicine causes.\"",
     0,
-    "Heat does not destroy tyramine."
+    "Drowsiness is an adverse effect not related to diet."
    ],
    [
-    "Add soy sauce to the stew instead of salt.",
+    "\"I only need the diet until my mood starts improving.\"",
     0,
-    "Soy sauce is a fermented, high-tyramine food."
-   ],
-   [
-    "Only cheese matters with this medicine, not meat.",
-    0,
-    "Aged, cured, and spoiled meats also contain tyramine."
+    "The restriction applies for as long as MAO is inhibited, not until symptoms improve."
    ]
   ]
  },
@@ -544,30 +534,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion is contraindicated in eating disorders",
-  "stem": "A nurse is reviewing a prescription for bupropion for Selene Varga, 19. Which finding in her history should the nurse report to the provider before the first dose?",
-  "st": "Bupropion: anything that lowers the seizure threshold.",
-  "src": "Std",
+  "fx": "seizure is the most serious bupropion adverse effect: report any seizure activity",
+  "stem": "A nurse is calling four clients who take bupropion. Which report requires immediate follow-up?",
+  "st": "Seizures head the slide's bupropion adverse effect list; stimulation effects are expected early.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Current treatment for bulimia nervosa",
+    "Jasper, 29: \"I feel a bit jittery in the afternoon.\"",
+    0,
+    "Restlessness and excitement are expected early effects; monitor and reassure."
+   ],
+   [
+    "Lucia, 51: \"My husband saw my whole body jerk and I lost time.\"",
     1,
-    "Bulimia and anorexia increase bupropion's seizure risk; it is contraindicated."
+    "This describes a seizure, the most serious bupropion adverse effect; it needs immediate evaluation."
    ],
    [
-    "Seasonal pattern of depression each winter",
+    "Rohan, 40: \"I have had less urge to smoke this week.\"",
     0,
-    "Seasonal affective disorder is a bupropion use."
+    "Reduced cravings reflect bupropion's use for smoking cessation."
    ],
    [
-    "Smokes 10 cigarettes a day",
+    "Wanda, 63: \"My winter low mood is lifting.\"",
     0,
-    "Smoking cessation is a bupropion use."
-   ],
-   [
-    "Takes an oral contraceptive",
-    0,
-    "No key interaction with bupropion."
+    "Improvement in seasonal affective disorder is the intended effect."
    ]
   ]
  },
@@ -576,30 +566,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion causes less sexual dysfunction than SSRIs",
-  "stem": "Rafael Quintero, 40, stopped fluoxetine because of sexual dysfunction. His provider prescribes bupropion. He asks why this drug was chosen. Which response is accurate?",
-  "st": "Different mechanism, different adverse-effect profile.",
-  "src": "Std",
+  "fx": "bupropion is activating (anxiety, excitement); mirtazapine causes drowsiness and weight gain",
+  "stem": "Elias, 45, is switching from mirtazapine to bupropion. Which change in adverse effects should the nurse teach him to expect?",
+  "st": "Compare S15: bupropion = stimulation and seizure risk; mirtazapine = drowsiness, appetite, weight gain.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "It is much less likely to cause sexual adverse effects.",
+    "More daytime drowsiness and increased appetite",
+    0,
+    "Drowsiness, increased appetite, and weight gain are mirtazapine effects."
+   ],
+   [
+    "Possible anxiety, excitement, and restlessness",
     1,
-    "Bupropion acts mainly on dopamine and norepinephrine and seldom causes sexual dysfunction."
+    "Bupropion's adverse effects are stimulating: agitation, anxiety, excitement, restlessness."
    ],
    [
-    "It has no adverse effects at all.",
+    "A need for blood counts to detect neutropenia",
     0,
-    "Seizures, agitation, and insomnia can occur."
+    "Agranulocytosis and neutropenia monitoring apply to mirtazapine."
    ],
    [
-    "It works faster, within 2 days.",
+    "Cholinergic rebound if a dose is missed",
     0,
-    "Antidepressants take 2 to 4 weeks."
-   ],
-   [
-    "It is the same drug under another brand name.",
-    0,
-    "Bupropion is an atypical antidepressant, not an SSRI."
+    "Cholinergic rebound follows abrupt imipramine (TCA) withdrawal."
    ]
   ]
  },

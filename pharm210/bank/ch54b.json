@@ -142,30 +142,30 @@
   "mk": "54",
   "tp": "b36",
   "fmt": "mc",
-  "fx": "some liquid OTC cold medicines contain alcohol; avoid with a benzodiazepine",
-  "stem": "A nurse is teaching Odalys, 47, who takes diazepam and does not drink alcohol. She plans to buy a nighttime liquid cold medicine. Which instruction should the nurse give?",
-  "st": "Alcohol can be an ingredient, not only a beverage.",
-  "src": "Std",
+  "fx": "alcohol use plus sleep apnea: highest risk client for a benzodiazepine",
+  "stem": "A nurse is reviewing four clients who each have a new prescription for lorazepam for anxiety. Which client is at greatest risk for harm?",
+  "st": "S16 contraindications: severe breathing problems, sleep apnea, alcohol use, severe hepatic disease, other depressants.",
+  "src": "Ch 54 S16",
   "o": [
    [
-    "Any OTC cold product is safe if you take it in the morning",
-    0,
-    "Timing does not remove the additive CNS depression."
-   ],
-   [
-    "Check the label, because some liquid cold medicines contain alcohol",
+    "Tobias, 30, who drinks 6 beers nightly and has obstructive sleep apnea",
     1,
-    "Some liquid nighttime cold products contain alcohol and sedating antihistamines, which add to diazepam's CNS depression."
+    "Alcohol use and sleep apnea are both benzodiazepine contraindications; together they raise respiratory depression risk."
    ],
    [
-    "Take double the cold medicine dose because diazepam blocks it",
+    "Mirela, 44, who takes sertraline for depression",
     0,
-    "Diazepam does not block cold medicines; doubling increases sedation."
+    "Benzodiazepines are often given with antidepressants (S15)."
    ],
    [
-    "Stop diazepam for 3 days while you have a cold",
+    "Owen, 25, who has a job interview and situational anxiety",
     0,
-    "Abrupt stopping can cause withdrawal."
+    "Short-term use for acute situational anxiety is the intended use (S13)."
+   ],
+   [
+    "Grace, 38, who has seasonal allergies and no other history",
+    0,
+    "Seasonal allergies are not a benzodiazepine contraindication."
    ]
   ]
  },

@@ -349,30 +349,30 @@
   "mk": "56",
   "tp": "b30",
   "fmt": "mc",
-  "fx": "Acute dystonia occurs early, especially in young males",
-  "stem": "A nurse is caring for four clients receiving haloperidol. Which client should the nurse monitor most closely for acute dystonia?",
-  "st": "Dystonia: early in therapy, young male.",
-  "src": "Std",
+  "fx": "haloperidol palpitations with fainting: torsades or sudden death risk needs immediate follow-up",
+  "stem": "A nurse is checking on four clients who take haloperidol. Which client requires immediate follow-up?",
+  "st": "Haloperidol cardiovascular effects include QT prolongation, torsades de pointes, tachycardia, and sudden death.",
+  "src": "Ch 56 S9, S12",
   "o": [
    [
-    "Jace Holloway, 19, who received his first IM dose today",
+    "Basil, 30, who slept 8 hours for the first time in a week",
+    0,
+    "Normalized sleep is a first-week therapy goal (S12)."
+   ],
+   [
+    "Rosalind, 48, who fainted after a racing, fluttering heartbeat",
     1,
-    "Acute dystonia usually occurs within days of starting, most often in young males."
+    "Palpitations with syncope suggest a dysrhythmia such as torsades de pointes, which can cause sudden death."
    ],
    [
-    "Ernest Mabry, 72, on the same dose for 15 years",
+    "Ike, 22, who reports the voices are quieter",
     0,
-    "Long-term use raises TD risk, not acute dystonia."
+    "Fewer hallucinations is the intended effect on positive symptoms."
    ],
    [
-    "Gloria Vance, 55, stable on haloperidol for 6 years",
+    "Martina, 37, who is eating full meals again",
     0,
-    "Stable long-term therapy carries lower acute dystonia risk."
-   ],
-   [
-    "Nadine Price, 63, with Tourette syndrome on a low dose for 4 years",
-    0,
-    "Low, long-term dosing has lower acute risk."
+    "Normalized eating is an expected first-week goal of therapy."
    ]
   ]
  },
@@ -422,31 +422,41 @@
   "id": "m56b-13",
   "mk": "56",
   "tp": "b31",
-  "fmt": "mc",
-  "fx": "Clozapine commonly causes excessive salivation",
-  "stem": "Pierce Landry, 36, who began clozapine 2 weeks ago, reports a wet pillow each morning from drooling. Vital signs are normal and his ANC is 2,400/mm³ (1,500 to 8,000/mm³). Which response is best?",
-  "st": "Separate a nuisance effect from the black box risks.",
-  "src": "Std",
-  "o": [
+  "fmt": "mx",
+  "fx": "clozapine boxed warnings versus other listed adverse effects",
+  "stem": "A nurse is preparing a teaching sheet for clients starting clozapine. For each item, indicate whether it is a boxed warning or another listed adverse effect.",
+  "st": "S11 boxed warnings: death in dementia, seizures, fatal agranulocytosis, hyperglycemia and weight gain.",
+  "src": "Ch 56 S11",
+  "rowHead": "Clozapine risk",
+  "cols": [
+   "Boxed warning",
+   "Other adverse effect"
+  ],
+  "rows": [
    [
-    "This is a common clozapine effect; place a towel and tell the provider.",
+    "Fatal agranulocytosis",
+    0,
+    "S11 lists fatal agranulocytosis as a boxed warning."
+   ],
+   [
+    "Increased risk of seizures",
+    0,
+    "S11 lists increased seizure risk as a boxed warning."
+   ],
+   [
+    "Hyperglycemia and weight gain",
+    0,
+    "S11 lists hyperglycemia and weight gain as a boxed warning."
+   ],
+   [
+    "Severe constipation",
     1,
-    "Hypersalivation is common with clozapine and is managed, not an emergency."
+    "Severe constipation is a listed risk on S11 but not a boxed warning."
    ],
    [
-    "Stop clozapine now because of agranulocytosis.",
-    0,
-    "His ANC is normal and he has no fever or sore throat."
-   ],
-   [
-    "This shows he is holding the tablets in his cheek instead of swallowing.",
-    0,
-    "Drooling is a drug effect, not a sign of cheeking."
-   ],
-   [
-    "This is tardive dyskinesia, and the drooling will be permanent.",
-    0,
-    "TD is lip smacking and tongue movement, and clozapine carries low TD risk."
+    "ECG changes",
+    1,
+    "ECG changes are listed adverse effects, not a boxed warning."
    ]
   ]
  },
@@ -487,30 +497,30 @@
   "mk": "56",
   "tp": "b31",
   "fmt": "mc",
-  "fx": "Clozapine causes orthostatic hypotension at the start of therapy",
-  "stem": "Tobias Wren, 42, received his first clozapine doses this week. When he stands, his BP falls from 124/78 to 96/60 mm Hg and he feels dizzy. Which instruction should the nurse give?",
-  "st": "First-week dizziness on standing: protect from falls.",
-  "src": "Std",
+  "fx": "clozapine adverse effects include MI: crushing chest pain needs an immediate ECG",
+  "stem": "Desmond, 54, who takes clozapine, reports crushing chest pressure and is diaphoretic. Which action should the nurse take first?",
+  "st": "S11: clozapine adverse effects include ECG changes, myocarditis, and MI.",
+  "src": "Ch 56 S11",
   "o": [
    [
-    "Sit at the bedside before standing and call for help to walk.",
+    "Offer a stool softener for his constipation",
+    0,
+    "Constipation is a clozapine risk but does not explain chest pressure with diaphoresis."
+   ],
+   [
+    "Obtain a 12-lead ECG and notify the provider",
     1,
-    "Orthostatic hypotension is common early in clozapine therapy; fall prevention is the priority."
+    "Clozapine can cause ECG changes and MI; chest pressure with diaphoresis requires immediate cardiac evaluation."
    ],
    [
-    "Drink a cup of coffee before getting up.",
+    "Check his fasting glucose before breakfast",
     0,
-    "Caffeine does not reliably treat orthostatic hypotension."
+    "Hyperglycemia monitoring matters, but a possible MI comes first."
    ],
    [
-    "Stand up quickly so the dizziness passes faster.",
+    "Reassure him this is anxiety from his illness",
     0,
-    "Rapid standing worsens the drop."
-   ],
-   [
-    "Take a double dose at bedtime to avoid daytime dizziness.",
-    0,
-    "Doubling increases seizures and hypotension."
+    "Attributing chest pain to anxiety delays care for a possible MI."
    ]
   ]
  },
@@ -519,30 +529,30 @@
   "mk": "56",
   "tp": "b31",
   "fmt": "mc",
-  "fx": "Stopping smoking raises clozapine levels",
-  "stem": "Celeste Moreau, 38, who takes clozapine, quit smoking 1 week ago and is now very drowsy with slurred speech. Which explanation should the nurse consider?",
-  "st": "Smoking speeds clozapine breakdown.",
-  "src": "Std",
+  "fx": "clozapine weight gain is a boxed warning: track weight and report rapid gain",
+  "stem": "Ophelia, 29, started clozapine 2 months ago and has gained 7 kg (15.4 lb). She says, \"It is only my appearance, so it does not matter.\" Which response by the nurse is best?",
+  "st": "Weight gain is part of a clozapine boxed warning along with hyperglycemia.",
+  "src": "Ch 56 S11",
   "o": [
    [
-    "Quitting smoking can raise clozapine blood levels.",
+    "\"Weight gain is rare with clozapine, so we will look for another cause.\"",
+    0,
+    "Weight gain is a listed clozapine boxed warning, not rare."
+   ],
+   [
+    "\"Weight gain is a serious clozapine risk, so we will track it and report it.\"",
     1,
-    "Tobacco smoke speeds clozapine metabolism; quitting raises levels and toxicity risk."
+    "Clozapine has a boxed warning for weight gain and hyperglycemia that requires monitoring."
    ],
    [
-    "Nicotine withdrawal always causes slurred speech.",
+    "\"Skip doses on days you feel bloated.\"",
     0,
-    "Withdrawal causes irritability and cravings, not marked sedation and slurred speech."
+    "Skipping doses risks relapse; the high relapse rate comes from stopping therapy."
    ],
    [
-    "Smoking cessation lowers clozapine levels.",
+    "\"Gaining weight shows the medicine is working.\"",
     0,
-    "The effect is the opposite."
-   ],
-   [
-    "Her ANC must be low.",
-    0,
-    "Low ANC causes infection signs, not sedation."
+    "Weight gain is an adverse effect, not a sign of therapeutic response."
    ]
   ]
  },
@@ -582,31 +592,41 @@
   "id": "m56b-18",
   "mk": "56",
   "tp": "b31",
-  "fmt": "mc",
-  "fx": "Clozapine is reserved for treatment-resistant schizophrenia",
-  "stem": "The family of Quincy Hale, 25, asks why clozapine was not his first drug. Which response is accurate?",
-  "st": "Effective, but the black box risks place it after other drugs.",
-  "src": "Std",
+  "fmt": "sata",
+  "fx": "reportable clozapine adverse effects versus therapeutic response",
+  "stem": "Benedikt, 34, has taken clozapine for 3 weeks. Which findings should the nurse report to the provider? Select all that apply.",
+  "st": "Sort each finding: S11 adverse effects are reported; S12 first-week goals show the drug is working.",
+  "src": "Ch 56 S11, S12",
   "o": [
    [
-    "Its serious risks mean it is used after other drugs have not worked.",
+    "Temperature 38.6 C (101.5 F) with a sore throat",
     1,
-    "Because of agranulocytosis, seizures, and myocarditis, clozapine is usually reserved for treatment-resistant illness."
+    "Fever with sore throat can signal fatal agranulocytosis, a boxed warning."
    ],
    [
-    "It is weaker than haloperidol, so it is used last.",
-    0,
-    "It is often effective when others fail."
+    "No bowel movement for 4 days with a firm, distended abdomen",
+    1,
+    "Clozapine carries a risk of severe constipation."
    ],
    [
-    "It causes the most tardive dyskinesia, so it is used last.",
-    0,
-    "Atypicals have lower TD risk."
+    "A brief episode of full-body jerking last night",
+    1,
+    "Clozapine has a boxed warning for increased seizure risk."
    ],
    [
-    "It can only be given by injection.",
+    "Chest pain with shortness of breath and fever",
+    1,
+    "Myocarditis and MI are listed clozapine adverse effects."
+   ],
+   [
+    "Sleeping through the night and eating regular meals",
     0,
-    "Clozapine is oral."
+    "Normalized sleeping and eating patterns are first-week therapy goals (S12)."
+   ],
+   [
+    "Fewer hallucinations than at admission",
+    0,
+    "Reduced positive symptoms show therapeutic response."
    ]
   ]
  },
