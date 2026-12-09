@@ -4,30 +4,30 @@
   "mk": "all",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "Cluster headache risk profile versus tension and migraine profiles",
-  "stem": "A nurse in a neurology clinic is reviewing intake notes for four new clients who report recurring headaches. Which client's history is most consistent with risk for cluster headache?",
-  "st": "Match sex, age, habits and timing to one headache type before looking at symptoms.",
-  "src": "Std",
+  "fx": "Stress is a modifiable tension-type headache trigger",
+  "stem": "Abby, 35, a call-center manager, has frequent mild, band-like headaches during busy weeks. Which risk factor should the nurse target in teaching?",
+  "st": "Identify the slide trigger for tension-type headache.",
+  "src": "Ch 52 S2, S3",
   "o": [
    [
-    "Priya, 27, whose throbbing headaches with light sensitivity start before each menses",
-    0,
-    "A menstrual trigger with photophobia fits migraine, not cluster headache."
-   ],
-   [
-    "Marisol, 41, a bookkeeper with neck strain who feels a tight band after long shifts",
-    0,
-    "Neck strain, posture and long screen work with band-like pressure fit tension-type headache."
-   ],
-   [
-    "Devon, 34, a man who smokes and has attacks at the same hour nightly for weeks",
+    "Work stress, using relaxation methods",
     1,
-    "Male sex, age 20 to 50, tobacco use and a clock-like daily cluster period all point to cluster headache."
+    "Stress triggers tension-type headaches; relaxation is a first-line nonpharmacologic measure."
    ],
    [
-    "Walter, 66, who has dull daily pain after taking analgesics 18 days a month",
+    "Menstruation, using hormonal cycle timing",
     0,
-    "Frequent acute medication use for months describes medication overuse headache."
+    "Menstruation is a migraine trigger."
+   ],
+   [
+    "Low oxygen, using 100% oxygen",
+    0,
+    "Oxygen is used for cluster headache."
+   ],
+   [
+    "Bright light, using darkened rooms",
+    0,
+    "Photophobia is associated with migraine."
    ]
   ]
  },
@@ -93,30 +93,30 @@
   "mk": "all",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "Do not give a triptan within 24 hours of an ergot",
-  "stem": "Ingrid, 38, comes to urgent care with a migraine that began 7 hours ago. She says she took ergotamine at home 6 hours ago without relief. Her blood pressure is 128/78 mm Hg. Which new prescription should the nurse question?",
-  "st": "When a rescue drug failed, check whether the next one overlaps with it.",
-  "src": "Std",
+  "fx": "Severe hepatic impairment contraindicates sumatriptan",
+  "stem": "Which prescription should the nurse question? Iris, 56, has migraines and severe hepatic impairment from cirrhosis.",
+  "st": "Screen for the slide contraindications.",
+  "src": "Ch 52 S10",
   "o": [
    [
-    "Dim the room and apply a cool compress",
-    0,
-    "Reducing light helps photophobia and carries no interaction risk."
-   ],
-   [
-    "0.9% sodium chloride 500 mL IV bolus",
-    0,
-    "Fluid is reasonable supportive care and does not interact with ergotamine."
-   ],
-   [
-    "Sumatriptan 6 mg subcutaneously now",
+    "Sumatriptan at migraine onset",
     1,
-    "A triptan within 24 hours of an ergot causes additive vasoconstriction and risk of ischemia."
+    "Severe hepatic impairment is a listed contraindication."
    ],
    [
-    "Metoclopramide 10 mg IV for nausea",
+    "Rest in a dark, quiet room during attacks",
     0,
-    "An antiemetic is a listed adjuvant for migraine nausea and does not add vasoconstriction."
+    "Nonpharmacologic measures are appropriate."
+   ],
+   [
+    "Daily headache diary",
+    0,
+    "A diary is a safe tracking tool."
+   ],
+   [
+    "Antiemetic for migraine nausea as needed",
+    0,
+    "This is not contraindicated by the slide."
    ]
   ]
  },
@@ -125,30 +125,30 @@
   "mk": "all",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "Ergotamine with CYP3A4 inhibitor causes limb or cerebral ischemia",
-  "stem": "Tobias, 29, uses ergotamine for migraine. Which newly prescribed medication should the nurse question before he leaves the clinic?",
-  "st": "For ergots, scan the list for azole antifungals and macrolides.",
-  "src": "Ch 52 S9",
+  "fx": "Coronary artery disease contraindicates sumatriptan",
+  "stem": "Gil, 61, had a myocardial infarction with a coronary stent 2 years ago and now has migraines. Which response should the nurse give when he asks for sumatriptan?",
+  "st": "Recall the cardiac contraindication.",
+  "src": "Ch 52 S10, S11",
   "o": [
    [
-    "Cephalexin for a skin infection",
-    0,
-    "A cephalosporin does not meaningfully inhibit CYP3A4."
-   ],
-   [
-    "Nystatin suspension for oral thrush",
-    0,
-    "Nystatin is an antifungal that is barely absorbed; the concern is with azole antifungals."
-   ],
-   [
-    "Loratadine for seasonal allergies",
-    0,
-    "Loratadine is not a strong CYP3A4 inhibitor and adds no vasospasm risk."
-   ],
-   [
-    "Clarithromycin for a sinus infection",
+    "Sumatriptan is not safe with coronary artery disease.",
     1,
-    "This macrolide strongly inhibits CYP3A4, raising ergotamine levels and risking vasospasm with limb or brain ischemia (boxed warning)."
+    "CAD is a contraindication; the drug constricts vessels."
+   ],
+   [
+    "It is safe if you take it with food.",
+    0,
+    "Food does not remove cardiac risk."
+   ],
+   [
+    "It is safe once you are pain free for a year.",
+    0,
+    "CAD remains a contraindication."
+   ],
+   [
+    "It is safe in a half dose.",
+    0,
+    "Dose reduction does not remove the contraindication."
    ]
   ]
  },
@@ -1120,30 +1120,30 @@
   "mk": "all",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Dextroamphetamine with an MAOI risks hypertensive crisis",
-  "stem": "Annika, 24, is newly prescribed dextroamphetamine for narcolepsy. Which medication on her home list is most important to report before the first dose?",
-  "st": "Find the drug that keeps released norepinephrine from being broken down.",
-  "src": "Std",
+  "fx": "History of illicit drug use contraindicates dextroamphetamine",
+  "stem": "Before Theo, 24, starts dextroamphetamine for narcolepsy, which history finding should the nurse report?",
+  "st": "Screen the history against the contraindication list.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "Phenelzine for depression",
+    "Methamphetamine use until last year",
     1,
-    "An amphetamine releases norepinephrine and the MAOI blocks its breakdown, risking hypertensive crisis."
+    "A history of illicit drug use is a contraindication."
    ],
    [
-    "Acetaminophen for cramps",
+    "Falls asleep during lectures",
     0,
-    "Acetaminophen does not raise catecholamines."
+    "This is the narcolepsy symptom being treated."
    ],
    [
-    "Loratadine for allergies",
+    "Seasonal allergic rhinitis",
     0,
-    "Loratadine has no dangerous interaction with amphetamines."
+    "Not a contraindication."
    ],
    [
-    "Nystatin for oral thrush",
+    "Previous appendectomy",
     0,
-    "Nystatin is barely absorbed and does not interact."
+    "Not a contraindication."
    ]
   ]
  },
@@ -1401,30 +1401,30 @@
   "mk": "all",
   "tp": "b32",
   "fmt": "mc",
-  "fx": "Fluoxetine requires about five weeks before starting an MAOI",
-  "stem": "Valentina, 46, is switching from fluoxetine to phenelzine. Her last fluoxetine dose was 8 days ago and the new prescription says to start phenelzine today. What should the nurse do?",
-  "st": "Fluoxetine stays in the body far longer than most antidepressants.",
-  "src": "Std",
+  "fx": "Fluoxetine cannot be taken with an MAOI",
+  "stem": "Which prescription should the nurse question for Rhonda, 48, who takes phenelzine?",
+  "st": "Recall the fluoxetine contraindication.",
+  "src": "Ch 55 S12",
   "o": [
    [
-    "Give half the phenelzine dose for the first week",
-    0,
-    "A lower dose does not remove the interaction."
-   ],
-   [
-    "Give phenelzine because 7 days have already passed",
-    0,
-    "Seven days is far too short after fluoxetine."
-   ],
-   [
-    "Give phenelzine and take her temperature every 4 hours",
-    0,
-    "Monitoring does not make a contraindicated start safe."
-   ],
-   [
-    "Hold phenelzine and ask for a washout of about 5 weeks",
+    "Fluoxetine 20 mg each morning",
     1,
-    "Fluoxetine and its active metabolite persist, so starting an MAOI this soon risks serotonin syndrome."
+    "Fluoxetine cannot be taken with MAOIs; combining risks serotonin syndrome."
+   ],
+   [
+    "Acetaminophen for headache",
+    0,
+    "Not contraindicated on the slide."
+   ],
+   [
+    "Low-tyramine diet",
+    0,
+    "This is required with phenelzine."
+   ],
+   [
+    "Weekly blood pressure checks",
+    0,
+    "Monitoring is appropriate."
    ]
   ]
  },
@@ -1537,30 +1537,30 @@
   "mk": "all",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion is contraindicated with bulimia while fluoxetine treats it",
-  "stem": "Margot, 23, has depression and active bulimia nervosa. Which prescription should the nurse question?",
-  "st": "Think about which antidepressant lowers the seizure threshold.",
-  "src": "Std",
+  "fx": "Bupropion early restlessness may need a short-term sedative",
+  "stem": "Doreen, 42, started bupropion for depression 5 days ago and reports agitation, restlessness, and excitement. Which response is accurate?",
+  "st": "Recall the CNS adverse effects and slide management.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Fluoxetine capsule each morning",
-    0,
-    "Fluoxetine is used to treat bulimia nervosa."
-   ],
-   [
-    "Serum electrolytes at each visit",
-    0,
-    "Monitoring electrolytes is appropriate with purging."
-   ],
-   [
-    "Weekly cognitive behavioral therapy",
-    0,
-    "Therapy is appropriate for both conditions."
-   ],
-   [
-    "Bupropion extended release each morning",
+    "Report it; a sedative may be added at the start.",
     1,
-    "Bupropion causes seizures, and the risk is higher with bulimia or anorexia, so it is contraindicated."
+    "Agitation and restlessness are listed; a sedative may be needed early."
+   ],
+   [
+    "These effects mean the dose is too low to work.",
+    0,
+    "They are adverse effects, not underdosing."
+   ],
+   [
+    "This is bupropion withdrawal.",
+    0,
+    "She is starting, not stopping."
+   ],
+   [
+    "Drink coffee to stay calm.",
+    0,
+    "Caffeine worsens restlessness."
    ]
   ]
  },
@@ -1885,30 +1885,30 @@
   "mk": "all",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "Abrupt baclofen withdrawal causes fever and rebound spasticity",
-  "stem": "Solveig, 36, takes baclofen for spasticity and ran out 2 days ago. She is confused, has a temperature of 39.4 C (102.9 F) and severe muscle stiffness. What should the nurse suspect?",
-  "st": "Timing after the last dose is the clue.",
-  "src": "Std",
+  "fx": "Baclofen confusion and weakness: fall precautions",
+  "stem": "Agnes, 74, with multiple sclerosis, started baclofen and is confused and weak. Which action is the priority?",
+  "st": "Recall the CNS adverse effects and safety.",
+  "src": "Ch 53 S27",
   "o": [
    [
-    "Usual transient drowsiness",
-    0,
-    "Drowsiness does not explain fever and rigidity."
-   ],
-   [
-    "Baclofen withdrawal",
+    "Implement fall precautions and report the changes.",
     1,
-    "Abrupt stopping can cause high fever, altered mental status, rebound spasticity and seizures."
+    "Confusion and weakness are listed adverse effects that raise fall risk."
    ],
    [
-    "Baclofen overdose",
+    "Increase the dose to reduce weakness.",
     0,
-    "Overdose causes flaccidity and CNS depression, and she has had no drug for 2 days."
+    "More drug worsens CNS effects."
    ],
    [
-    "Neuroleptic malignant syndrome",
+    "Encourage walking alone to build strength.",
     0,
-    "NMS follows antipsychotic use, which she does not take."
+    "Unsafe with confusion."
+   ],
+   [
+    "Ignore it; these never occur with baclofen.",
+    0,
+    "These are listed adverse effects."
    ]
   ]
  },
@@ -1917,30 +1917,30 @@
   "mk": "all",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "Question full-dose gabapentin with reduced kidney function",
-  "stem": "Ambrose, 78, has postherpetic neuralgia. His eGFR is 22 mL/min (above 60). Which prescription should the nurse question?",
-  "st": "Check how the drug leaves the body.",
-  "src": "Std",
+  "fx": "Gabapentin ataxia and dizziness: fall safety guidance",
+  "stem": "Herb, 68, starting gabapentin for postherpetic neuralgia, asks what to watch for. Which guidance is priority?",
+  "st": "Recall the slide adverse effects that affect safety.",
+  "src": "Ch 53 S18",
   "o": [
    [
-    "Mood screening at follow-up visits",
-    0,
-    "Screening for suicidal ideation is appropriate."
-   ],
-   [
-    "Gabapentin 1,200 mg three times daily",
+    "Rise slowly; it can cause dizziness and unsteadiness.",
     1,
-    "Gabapentin is cleared by the kidneys; this high dose can accumulate and cause severe sedation."
+    "Dizziness and ataxia are listed adverse effects."
    ],
    [
-    "Fall precautions while the dose is adjusted",
+    "Expect hair loss in the first week.",
     0,
-    "Dizziness and ataxia make this appropriate."
+    "Not listed for gabapentin."
    ],
    [
-    "Pain rating before and after each dose",
+    "Stop the drug right away if you feel sleepy.",
     0,
-    "This is appropriate evaluation."
+    "Do not stop abruptly."
+   ],
+   [
+    "Take it on an empty stomach.",
+    0,
+    "Take with food."
    ]
   ]
  },
@@ -1996,30 +1996,30 @@
   "mk": "all",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "Medication overuse headache from frequent acute medication use",
-  "stem": "Renata, 45, reports tension headaches that are now nearly daily. For 4 months she has taken an aspirin-acetaminophen-caffeine product about 20 days a month. Which response by the nurse is best?",
-  "st": "Count the days of acute medication per month.",
-  "src": "Ch 52 S2, S7",
+  "fx": "Cluster headache pattern with stress as a trigger",
+  "stem": "Ray, 30, a law student in exam season, has severe pain behind one eye every night at 2 AM for 3 weeks. Which risk factor in his history should the nurse identify?",
+  "st": "Match the daily clustered pattern and its slide trigger.",
+  "src": "Ch 52 S2",
   "o": [
    [
-    "\"Using it this often can itself cause headaches; let's plan with your provider.\"",
+    "High stress from exams",
     1,
-    "Acute medication on 10 to 15 or more days a month for 3 months can cause medication overuse headache."
+    "Cluster headaches recur at the same time daily for weeks and can be triggered by stress."
    ],
    [
-    "\"Add naproxen on the days the combination product does not work.\"",
+    "Regular aerobic exercise",
     0,
-    "Adding another analgesic worsens overuse and doubles NSAID bleeding risk."
+    "Exercise is not a listed trigger."
    ],
    [
-    "\"Take it earlier each day so the headache never gets started.\"",
+    "Recent menstrual cycle",
     0,
-    "Daily pre-emptive use increases overuse headache."
+    "Menstruation triggers migraine; Ray is male."
    ],
    [
-    "\"Switch to a cup of strong coffee with each tablet.\"",
+    "Taking acetaminophen 2 days a month",
     0,
-    "The product already contains caffeine; more adds restlessness and tachycardia."
+    "Overuse requires 10 to 15 or more days a month."
    ]
   ]
  },
@@ -2028,30 +2028,30 @@
   "mk": "all",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Lithium level above 1.5 with GI symptoms is the priority",
-  "stem": "A psychiatric nurse has four clients on mood medications. Which client should the nurse see first?",
-  "st": "Check any drug level against its ceiling first.",
-  "src": "Ch 55 S15, S16",
+  "fx": "Seizure is a bupropion adverse effect",
+  "stem": "Harvey, 55, taking bupropion for smoking cessation, has his first seizure. He has no seizure history. Which conclusion should the nurse draw?",
+  "st": "Recall the serious bupropion adverse effect.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Osric: lithium 0.8 mEq/L (below 1.5), fine hand tremor",
-    0,
-    "A fine tremor with a safe level is a common effect."
-   ],
-   [
-    "Leif: mirtazapine, reports a bigger appetite",
-    0,
-    "Increased appetite is an expected effect."
-   ],
-   [
-    "Tamsin: bupropion started last week, restless in the evening",
-    0,
-    "Restlessness is expected early and can be addressed after the toxic client."
-   ],
-   [
-    "Bianca: lithium 1.9 mEq/L (below 1.5), new vomiting and confusion",
+    "The seizure may be an adverse effect of bupropion.",
     1,
-    "The level is toxic with symptoms; hold lithium and notify the prescriber immediately."
+    "Seizures are a listed adverse effect."
+   ],
+   [
+    "The seizure is from nicotine withdrawal.",
+    0,
+    "Nicotine withdrawal does not cause seizures here."
+   ],
+   [
+    "The seizure means he needs more bupropion.",
+    0,
+    "More drug raises risk."
+   ],
+   [
+    "Seizures are unrelated to antidepressants.",
+    0,
+    "Bupropion lists seizures."
    ]
   ]
  }
