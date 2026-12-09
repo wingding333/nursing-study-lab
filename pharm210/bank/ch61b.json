@@ -1,0 +1,652 @@
+[
+ {
+  "id": "m61b-01",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Avoid stronger topical steroids on thin skin such as the face and groin",
+  "stem": "A nurse is reviewing topical corticosteroid teaching with Patrice Duval, 38, who has eczema on her elbows and a mild rash on her eyelids. Which statement indicates correct use?",
+  "st": "Thin skin absorbs more steroid and thins faster.",
+  "src": "Ch 61 S13; Std",
+  "o": [
+   [
+    "\"I'll use only the mild one on my face, as directed.\"",
+    1,
+    "Facial and eyelid skin is thin and absorbs more steroid, so only low-potency products are used there, as prescribed."
+   ],
+   [
+    "\"I'll use my elbow cream on my eyelids too.\"",
+    0,
+    "A stronger elbow product on eyelid skin raises the risk of skin thinning and systemic effects."
+   ],
+   [
+    "\"I'll use it on healthy skin to prevent spread.\"",
+    0,
+    "Steroids are applied only to affected areas; healthy skin should be avoided."
+   ],
+   [
+    "\"I'll double up on the face where it itches most.\"",
+    0,
+    "Extra amounts on thin skin increase adverse effects."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-02",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Do not apply topical hydrocortisone to fungal skin infections",
+  "stem": "A nurse is caring for Raymond Okeke, 44, who has a red, itchy rash between his toes that a culture shows is tinea pedis. He asks whether he can use hydrocortisone cream on it. Which response is correct?",
+  "st": "Steroids suppress the local immune response.",
+  "src": "Ch 61 S13, S15; Std",
+  "o": [
+   [
+    "\"Hydrocortisone can make a fungal infection worse.\"",
+    1,
+    "A steroid lowers local immune defense, so the fungus can spread; tinea pedis needs an antifungal."
+   ],
+   [
+    "\"Yes, it will cure the infection within a week.\"",
+    0,
+    "Hydrocortisone does not kill fungus."
+   ],
+   [
+    "\"Yes, if you cover it with plastic overnight.\"",
+    0,
+    "Occlusion increases steroid absorption and traps moisture that feeds fungus."
+   ],
+   [
+    "\"Only if you apply it to healthy skin around it.\"",
+    0,
+    "Steroids are kept off healthy skin and still would not treat the fungus."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-03",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Infants and young children absorb more topical steroid through skin",
+  "stem": "A nurse is teaching the parent of Amara Diallo, 9 months, who has atopic dermatitis on her cheeks and legs and is prescribed hydrocortisone 1% cream. Which instruction is most important?",
+  "st": "Small bodies, large skin surface relative to weight.",
+  "src": "Std",
+  "o": [
+   [
+    "Use a thin layer on rashes only, as prescribed",
+    1,
+    "Infants have a large skin surface relative to weight and absorb more steroid, so thin, limited use prevents systemic effects."
+   ],
+   [
+    "Apply it to her whole body after every bath",
+    0,
+    "Whole-body use greatly increases systemic absorption."
+   ],
+   [
+    "Use it under a snug plastic diaper cover",
+    0,
+    "A plastic diaper cover acts as an occlusive dressing and increases absorption."
+   ],
+   [
+    "Use it every hour until the redness is gone",
+    0,
+    "Frequent application increases risk without added benefit."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-04",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Topical steroid vacation when therapy must extend past 4 weeks",
+  "stem": "Thaddeus Brandt, 56, has used a topical corticosteroid for psoriasis for 4 weeks and still has plaques. Which plan is consistent with correct topical steroid use?",
+  "st": "Remember the usual time limit and what to do after it.",
+  "src": "Ch 61 S13",
+  "o": [
+   [
+    "Take a planned break from the steroid as prescribed",
+    1,
+    "Topical steroids are usually limited to 4 weeks or less; if more time is needed, a medication vacation may be suggested."
+   ],
+   [
+    "Switch to a higher potency and use it indefinitely",
+    0,
+    "Long-term high-potency use raises the risk of Cushing syndrome."
+   ],
+   [
+    "Apply it three times as often as before",
+    0,
+    "More frequent use increases adverse effects."
+   ],
+   [
+    "Wrap the plaques in plastic every night",
+    0,
+    "Occlusion increases absorption and systemic risk."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-05",
+  "mk": "61",
+  "tp": "b5",
+  "fmt": "mc",
+  "fx": "Evaluate topical hydrocortisone by reduced itching and redness",
+  "stem": "A nurse is evaluating Imelda Santos, 33, who has used hydrocortisone cream for 1 week for contact dermatitis on her forearm. Which finding shows that the drug is effective?",
+  "st": "Name what a topical steroid is used for.",
+  "src": "Ch 61 S13",
+  "o": [
+   [
+    "Less itching and fading redness on the forearm",
+    1,
+    "Hydrocortisone reduces skin redness and itching, so improvement in both shows it is working."
+   ],
+   [
+    "Thin, shiny skin with visible small vessels",
+    0,
+    "Skin atrophy is an adverse effect of steroid use."
+   ],
+   [
+    "Rounding of her face since starting the cream",
+    0,
+    "A moon face suggests systemic steroid excess, an adverse effect."
+   ],
+   [
+    "New burning and rash where the cream is used",
+    0,
+    "Site burning and rash suggest hypersensitivity."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-06",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "mc",
+  "fx": "Retrosternal pain or painful swallowing on doxycycline suggests esophagitis",
+  "stem": "A nurse is following up with Kirsten Holm, 19, who takes doxycycline for acne. She reports burning chest pain behind the breastbone and pain when swallowing since taking her dose at bedtime. Which action should the nurse take?",
+  "st": "Pill-induced esophageal injury happens when the capsule sits in the esophagus.",
+  "src": "Ch 61 S14; Std",
+  "o": [
+   [
+    "Notify the provider about possible esophagitis",
+    1,
+    "Doxycycline that lodges in the esophagus can cause ulceration; retrosternal pain and painful swallowing need provider evaluation."
+   ],
+   [
+    "Tell her to take the next dose with milk",
+    0,
+    "Milk binds doxycycline and reduces absorption."
+   ],
+   [
+    "Reassure her that epigastric upset is expected",
+    0,
+    "Mild epigastric upset is common, but chest pain on swallowing is a sign of injury."
+   ],
+   [
+    "Advise her to take the dose lying flat",
+    0,
+    "Lying down right after a dose is what causes the capsule to lodge."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-07",
+  "mk": "61",
+  "tp": "b6",
+  "fmt": "mc",
+  "fx": "Topical clindamycin is an acne option alongside oral doxycycline",
+  "stem": "A nurse is reviewing acne treatment for Marisol Vega, 17. Which product listed on her plan is a topical antibacterial for acne?",
+  "st": "Separate oral systemic agents from topical agents.",
+  "src": "Ch 61 S12, S14",
+  "o": [
+   [
+    "Clindamycin gel",
+    1,
+    "Clindamycin is used topically for acne."
+   ],
+   [
+    "Doxycycline capsules",
+    0,
+    "Doxycycline is an oral tetracycline for acne and rosacea."
+   ],
+   [
+    "Isotretinoin capsules",
+    0,
+    "Isotretinoin is an oral retinoid for severe acne."
+   ],
+   [
+    "Loratadine tablets",
+    0,
+    "Loratadine is an antihistamine for urticaria, not acne."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-08",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Doxycycline stains developing teeth; avoid in children under 8",
+  "stem": "A nurse is reviewing prescriptions in a pediatric clinic. Which prescription should the nurse question?",
+  "st": "Tetracyclines bind calcium in developing teeth.",
+  "src": "Std",
+  "o": [
+   [
+    "Doxycycline for acne in a 6-year-old",
+    1,
+    "Tetracyclines can permanently discolor developing teeth and are generally avoided in children younger than 8."
+   ],
+   [
+    "Amoxicillin for otitis media in a 4-year-old",
+    0,
+    "Amoxicillin is the drug of choice for otitis media in children."
+   ],
+   [
+    "Cephalexin for impetigo in a 7-year-old",
+    0,
+    "Cephalexin covers strep and staph skin infections and is safe in children."
+   ],
+   [
+    "Bacitracin ointment for a scrape in a 5-year-old",
+    0,
+    "Topical bacitracin is used for minor bacterial skin infections."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-09",
+  "mk": "61",
+  "tp": "b7",
+  "fmt": "mc",
+  "fx": "Doxycycline can cause intracranial hypertension: report headache with vision change",
+  "stem": "Owen Prescott, 22, has taken doxycycline for rosacea for 2 months and reports daily headaches with blurred and double vision. He takes no other medications. Which action should the nurse take?",
+  "st": "Headache with visual change on a tetracycline is a red flag.",
+  "src": "Std",
+  "o": [
+   [
+    "Notify the provider about possible intracranial hypertension",
+    1,
+    "Tetracyclines can cause pseudotumor cerebri; headache with visual changes requires prompt evaluation to protect vision."
+   ],
+   [
+    "Advise him to take the dose with dairy to reduce headaches",
+    0,
+    "Dairy reduces absorption and does not treat raised intracranial pressure."
+   ],
+   [
+    "Explain that photosensitivity is causing his symptoms",
+    0,
+    "Photosensitivity causes exaggerated sunburn, not headache with diplopia."
+   ],
+   [
+    "Recommend wearing sunglasses for his blurred vision",
+    0,
+    "Sunglasses do not address raised intracranial pressure."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-10",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "IV acyclovir: hydrate and monitor kidney function to prevent nephrotoxicity",
+  "stem": "A nurse is caring for Leopold Mertens, 63, who receives IV acyclovir for disseminated herpes zoster. Which laboratory value requires the closest monitoring?",
+  "st": "Acyclovir crystals can injure the kidneys.",
+  "src": "Std",
+  "o": [
+   [
+    "Serum creatinine",
+    1,
+    "IV acyclovir can crystallize in the renal tubules; adequate hydration, slow infusion and creatinine monitoring prevent kidney injury."
+   ],
+   [
+    "Serum amylase",
+    0,
+    "Pancreatic enzymes are not the main concern with acyclovir."
+   ],
+   [
+    "Thyroid-stimulating hormone",
+    0,
+    "Acyclovir does not affect thyroid function."
+   ],
+   [
+    "Platelet count",
+    0,
+    "Platelets are not the primary acyclovir toxicity."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-11",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Daily suppressive acyclovir reduces genital herpes recurrences",
+  "stem": "Nadine Forsythe, 27, has had 7 genital herpes outbreaks this year. She asks why she was prescribed acyclovir every day even when she has no sores. Which explanation is correct?",
+  "st": "Daily antiviral therapy changes frequency, not cure.",
+  "src": "Ch 61 S15; Std",
+  "o": [
+   [
+    "\"Daily use lowers how often outbreaks occur.\"",
+    1,
+    "Suppressive therapy reduces the frequency of recurrences in clients with frequent outbreaks; it does not cure HSV."
+   ],
+   [
+    "\"Daily use will remove the virus from your body.\"",
+    0,
+    "HSV is chronic; acyclovir does not eradicate the latent virus."
+   ],
+   [
+    "\"Daily use is needed because sores spread through blood.\"",
+    0,
+    "This is not how acyclovir works or why it is given daily."
+   ],
+   [
+    "\"Daily use prevents all transmission to partners.\"",
+    0,
+    "Transmission risk is reduced but not eliminated, so condoms are still needed."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-12",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Start acyclovir for shingles within 72 hours of rash onset",
+  "stem": "A nurse in a clinic is triaging Gloria Henshaw, 68, who has a painful band of blisters on one side of her chest. Which question is most important for deciding whether acyclovir will help?",
+  "st": "Antivirals work best during active viral replication.",
+  "src": "Ch 61 S15; Std",
+  "o": [
+   [
+    "\"When did the rash first appear?\"",
+    1,
+    "Acyclovir for herpes zoster works best started within 72 hours of rash onset, so timing guides treatment."
+   ],
+   [
+    "\"Have you had a chickenpox vaccine?\"",
+    0,
+    "Vaccine history does not decide whether to start acyclovir for active shingles."
+   ],
+   [
+    "\"Are the blisters itchy or painful?\"",
+    0,
+    "Symptoms do not determine whether the treatment window is open."
+   ],
+   [
+    "\"Have you used hydrocortisone on it?\"",
+    0,
+    "Steroid use is useful history but does not decide antiviral timing."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-13",
+  "mk": "61",
+  "tp": "b8",
+  "fmt": "mc",
+  "fx": "Ketoconazole treats seborrheic dermatitis and cutaneous candida",
+  "stem": "A nurse is reviewing skin prescriptions for Victor Lamont, 48, who has flaky, greasy scaling on his scalp and eyebrows diagnosed as seborrheic dermatitis. Which anti-infective does the nurse expect?",
+  "st": "Match the skin condition to the anti-infective class named on the slides.",
+  "src": "Ch 61 S15",
+  "o": [
+   [
+    "Ketoconazole",
+    1,
+    "Ketoconazole is an antifungal that treats cutaneous candida and seborrheic dermatitis."
+   ],
+   [
+    "Acyclovir",
+    0,
+    "Acyclovir treats herpes virus infections."
+   ],
+   [
+    "Bacitracin",
+    0,
+    "Bacitracin is a topical antibacterial for bacterial skin infections."
+   ],
+   [
+    "Nystatin",
+    0,
+    "Nystatin treats Candida thrush and skin candidiasis but is not the slide's seborrheic dermatitis drug."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-14",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin is dispensed only through the iPLEDGE risk program",
+  "stem": "Aaliyah Graves, 20, asks why she must register in a program and can only receive a 30-day supply of isotretinoin at a time. Which response by the nurse is correct?",
+  "st": "The restrictions exist because of one severe risk.",
+  "src": "Ch 61 S17; Std",
+  "o": [
+   [
+    "\"The program prevents pregnancy because of birth defects.\"",
+    1,
+    "iPLEDGE requires registration, pregnancy tests and limited supplies because isotretinoin causes severe birth defects."
+   ],
+   [
+    "\"The program checks that the drug is not addictive.\"",
+    0,
+    "Isotretinoin is not a controlled substance with abuse potential."
+   ],
+   [
+    "\"The supply is limited because the drug expires quickly.\"",
+    0,
+    "Short supplies are tied to pregnancy testing, not drug stability."
+   ],
+   [
+    "\"The program is only for clients with liver disease.\"",
+    0,
+    "All patients receiving isotretinoin are enrolled."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-15",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin raises triglycerides; monitor lipid levels",
+  "stem": "A nurse is reviewing the 1-month laboratory results of Derek Lyle, 18, who takes isotretinoin. Which result requires follow-up?",
+  "st": "Isotretinoin affects lipids as well as the liver.",
+  "src": "Ch 61 S17; Std",
+  "o": [
+   [
+    "Triglycerides 610 mg/dL (less than 150 mg/dL)",
+    1,
+    "Isotretinoin can raise triglycerides; very high levels increase pancreatitis risk and require provider follow-up."
+   ],
+   [
+    "Potassium 4.1 mEq/L (3.5 to 5.0 mEq/L)",
+    0,
+    "This potassium value is normal."
+   ],
+   [
+    "Glucose 92 mg/dL (70 to 110 mg/dL)",
+    0,
+    "This glucose value is normal."
+   ],
+   [
+    "Hemoglobin 15 g/dL (14 to 18 g/dL)",
+    0,
+    "This hemoglobin value is normal for a male."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-16",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin can decrease night vision; caution driving at night",
+  "stem": "Elena Rossi, 24, who takes isotretinoin, says she has trouble seeing when driving home from work after dark. Which response by the nurse is appropriate?",
+  "st": "Retinoids act on the retina too.",
+  "src": "Std",
+  "o": [
+   [
+    "\"Avoid night driving and report this to your provider.\"",
+    1,
+    "Isotretinoin can reduce night vision, sometimes suddenly; Elena should use caution at night and report it."
+   ],
+   [
+    "\"Use lubricating eye drops and keep driving.\"",
+    0,
+    "Eye drops help dryness but do not treat decreased night vision."
+   ],
+   [
+    "\"This is from sun sensitivity; wear sunglasses.\"",
+    0,
+    "Photosensitivity affects the skin, not night vision."
+   ],
+   [
+    "\"Take an extra vitamin A tablet to fix your vision.\"",
+    0,
+    "Added vitamin A increases isotretinoin toxicity."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-17",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Acne may flare during the first weeks of isotretinoin",
+  "stem": "Bennett Shaw, 16, has taken isotretinoin for 2 weeks and tells the nurse his acne is worse and he wants to quit. Which response is appropriate?",
+  "st": "Separate an early expected change from a red flag.",
+  "src": "Std",
+  "o": [
+   [
+    "\"A flare early in treatment can happen; keep taking it.\"",
+    1,
+    "Acne can flare in the first weeks before improving; stopping early prevents the benefit."
+   ],
+   [
+    "\"A flare means the drug has failed; stop it.\"",
+    0,
+    "An early flare does not indicate failure."
+   ],
+   [
+    "\"Add a tetracycline to calm the flare.\"",
+    0,
+    "Tetracyclines with isotretinoin raise the risk of intracranial hypertension."
+   ],
+   [
+    "\"Double your dose to clear it faster.\"",
+    0,
+    "Increasing the dose raises toxicity."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-18",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin shrinks sebaceous glands, causing dryness of skin and lips",
+  "stem": "Riya Chakraborty, 21, asks why isotretinoin is making her lips and skin so dry. Which explanation is correct?",
+  "st": "Link the mechanism to the most common side effect.",
+  "src": "Ch 61 S17",
+  "o": [
+   [
+    "\"It shrinks the oil glands and lowers oil production.\"",
+    1,
+    "Isotretinoin shrinks sebaceous glands; less oil clears acne but dries the lips, skin and eyes."
+   ],
+   [
+    "\"It kills skin cells that make moisture.\"",
+    0,
+    "Isotretinoin does not destroy moisture-producing cells."
+   ],
+   [
+    "\"It is an antibiotic that dries out bacteria.\"",
+    0,
+    "Isotretinoin is a retinoid, not an antibiotic."
+   ],
+   [
+    "\"It blocks sweat glands across the body.\"",
+    0,
+    "Blocking sweat glands is an anticholinergic effect, not a retinoid effect."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-19",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "mc",
+  "fx": "Isotretinoin can cause bone and joint pain; report with heavy activity",
+  "stem": "Tyler Becker, 17, a varsity wrestler taking isotretinoin, reports new back and joint aches. Which action should the nurse take?",
+  "st": "Musculoskeletal effects can occur; report and limit strain.",
+  "src": "Std",
+  "o": [
+   [
+    "Report it and discuss limiting intense training",
+    1,
+    "Isotretinoin can cause back, joint and muscle pain; reporting allows the provider to assess, and strenuous activity may need limits."
+   ],
+   [
+    "Tell him to add vitamin A to strengthen bones",
+    0,
+    "Extra vitamin A adds to isotretinoin toxicity."
+   ],
+   [
+    "Reassure him that this is only dry skin",
+    0,
+    "Joint and back pain are not caused by dry skin."
+   ],
+   [
+    "Recommend stopping the drug on training days",
+    0,
+    "Intermittent dosing is not prescribed and does not address the effect."
+   ]
+  ]
+ },
+ {
+  "id": "m61b-20",
+  "mk": "61",
+  "tp": "b9",
+  "fmt": "sata",
+  "fx": "Isotretinoin depression screening and when to stop the drug",
+  "stem": "A nurse is teaching the parent of Lily Moreno, 15, who is starting isotretinoin. Which changes should the parent report right away? Select all that apply.",
+  "st": "Watch for mood changes as well as physical warning signs.",
+  "src": "Ch 61 S17; Std",
+  "o": [
+   [
+    "Withdrawal from friends and activities",
+    1,
+    "Social withdrawal can signal depression, a reported isotretinoin risk."
+   ],
+   [
+    "Talk of self-harm or hopelessness",
+    1,
+    "Suicidal thoughts require immediate reporting and stopping the drug."
+   ],
+   [
+    "Yellowing of the skin or eyes",
+    1,
+    "Jaundice suggests liver injury; liver function is monitored with isotretinoin."
+   ],
+   [
+    "Severe abdominal pain with vomiting",
+    1,
+    "Severe abdominal pain may signal pancreatitis linked to high triglycerides."
+   ],
+   [
+    "Dry lips that improve with lip balm",
+    0,
+    "Lip dryness is an expected effect."
+   ],
+   [
+    "Mild dryness of the nasal passages",
+    0,
+    "Mucous membrane dryness is expected."
+   ]
+  ]
+ }
+]
