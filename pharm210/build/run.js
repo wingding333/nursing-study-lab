@@ -266,7 +266,7 @@ function runImpGo(){const r=runImpAdd($('#runimpname').value,$('#runimptext').va
   const text=r.added?`Imported ${r.added} question${r.added>1?'s':''} (${r.fmt}).${r.errors.length?' Skipped: '+skip:''}`:'Nothing imported. '+skip;
   if(r.added){RUN_IMP_MSG=text;route()}else $('#runimpmsg').textContent=text}
 let RUN_IMP_MSG='';
-const runChLab=c=>c==='my'?'Imported':'Ch '+c;
+const runChLab=c=>c==='my'?'Imported':(typeof CH!=='undefined'&&CH[c]?CH[c].tag:'Ch '+c);
 const runSrc=()=>store.get('runsrc','both');
 function runImpPanel(){const d=runImpLoad(),n=d.sets.reduce((a,x)=>a+x.items.length,0),src=runSrc(),msg=RUN_IMP_MSG;RUN_IMP_MSG='';
   return `<details class="run-more run-imp"${store.get('runimpopen',false)||msg?' open':''} ontoggle="store.set('runimpopen',this.open)"><summary>My questions${n?` (${n})`:''}</summary>
@@ -404,7 +404,7 @@ function runResolve(){const R=RUN,g=R.gate;R.phase='result';R.gN++;g.pick=R.lane
     fb.className='run-fb ok';fb.innerHTML=`<b class=fb-ic>✓</b><div><b>Correct · +${pts}${mult>1?' (×'+mult+')':''}</b><small>${esc(g.it[1])}</small></div>`;Gx.award(1,1,null);
     if(runBossNext(R))runToast('👑 Boss question coming up',RUN_BREAK*1000)}
   else{R.streak=0;if(!R.missRF.some(m=>m.it===g.it))R.missRF.push({it:g.it,pick:g.opts[g.pick]});if(!R.review)R.again.push({it:g.it,at:R.gN+3});if(!R.review){g.shielded=runLoseHeart(R);R.shake=runRM()?0:.28;R.hitstop=runRM()?0:.18}R.wait=true;runFx('bad');runFlash('bad');runAudio.sfx('wrong');
-    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':'Ch '+g.it[3]+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Next Step ▶'}</button>`;
+    fb.className='run-fb bad';fb.innerHTML=`<b class=fb-ic>✗</b><div><b>${g.it[0].length>70?'Not quite':'Not quite: '+esc(g.it[0])}${g.shielded?' · shield saved your heart':''}</b><small>You chose <s>${esc(g.opts[g.pick])}</s></small><small>Answer: <b>${esc(g.it[1])}</b> · ${g.it[4].startsWith('Ch ')||g.it[6].imp?'':runChLab(g.it[3])+' '}${esc(g.it[4])}</small>${g.it[5]?`<small>${esc(g.it[5])}</small>`:''}</div><button class="btn primary" onclick="runContinue()">${R.hearts<=0?'See summary':'Next Step ▶'}</button>`;
     Gx.award(0,1,null);fb.querySelector('button').focus({preventScroll:true})}
   runFbFit();
   runHud()}
@@ -510,8 +510,8 @@ function runEnd(){const R=RUN;if(!R||R.over)return;R.over=true;{const sg=$('#run
   ['#runlanes','#runq','#runread','#runflash','#runseg','#runtoast','#runpause','#runpz','#runmutebtn'].forEach(s=>$(s).hidden=true);
   const nm=R.missRF.length+R.missQ.length;
   const head=R.review?(nm?'Review done':'Review done · all correct'):R.hearts<=0?'Out of hearts':'Run ended';
-  const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">${runChLab(m.it[3])}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')||m.it[6].imp?'':'Ch '+m.it[3]+' '}${esc(m.it[4])}</small></li>`).join('')
-    +R.missQ.map(q=>{const a=runAnsOf(q),t=TOPIC(q.tp),s=runTxt(q.stem);return `<li><span class="pill ${t?CH[t.ch].cls:''}">Question${t?' · Ch '+t.ch:''}</span><b>${esc(s.length>220?s.slice(0,217)+'…':s)}</b>${a.a?`<span>Answer: <b>${esc(a.a.length>260?a.a.slice(0,257)+'…':a.a)}</b></span>`:''}${a.w?`<small>Why: ${esc(a.w)}</small>`:''}${q.src?`<small>Source: ${esc(q.src)}</small>`:''}</li>`}).join('');
+  const miss=R.missRF.map(m=>`<li><span class="pill c${m.it[3]}">${runChLab(m.it[3])}</span><b>${esc(m.it[0])}</b><span>You chose <s>${esc(m.pick)}</s> → Answer: <b>${esc(m.it[1])}</b></span>${m.it[5]?`<small>Why: ${esc(m.it[5])}</small>`:''}${m.it[6].rat[m.pick]?`<small>Your choice: ${esc(m.it[6].rat[m.pick])}</small>`:''}<small>Source: ${m.it[4].startsWith('Ch ')||m.it[6].imp?'':runChLab(m.it[3])+' '}${esc(m.it[4])}</small></li>`).join('')
+    +R.missQ.map(q=>{const a=runAnsOf(q),t=TOPIC(q.tp),s=runTxt(q.stem);return `<li><span class="pill ${t?CH[t.ch].cls:''}">Question${t?' · '+chTag(t):''}</span><b>${esc(s.length>220?s.slice(0,217)+'…':s)}</b>${a.a?`<span>Answer: <b>${esc(a.a.length>260?a.a.slice(0,257)+'…':a.a)}</b></span>`:''}${a.w?`<small>Why: ${esc(a.w)}</small>`:''}${q.src?`<small>Source: ${esc(q.src)}</small>`:''}</li>`}).join('');
   const o=$('#runover');o.hidden=false;o.classList.add('sum');o.classList.remove('menu');runSize();if(run3dOn())RUN3D.frame(R);else runDraw(R);
   const firstN=R.gN+R.qN+R.tN,firstOK=R.gOK+R.qOK+R.tOK,first=firstN?Math.round(firstOK/firstN*100):0;
   const chRows=Object.keys(R.ch).sort().map(c=>{const [k,n]=R.ch[c],p=Math.round(k/n*100);return `<div class=run-chr><span class="pill c${c}">${runChLab(c)}</span><span class=run-chb><i style="width:${p}%"></i></span><b>${k}/${n}</b></div>`}).join('');

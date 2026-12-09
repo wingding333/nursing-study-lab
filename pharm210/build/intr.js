@@ -6,8 +6,9 @@ const Intr=(()=>{
     coworker:['Coworker','#10B981','M12 8a3.5 3.5 0 1 0 0-.1M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5'],charge:['Charge nurse','#6366F1','M12 8a3.5 3.5 0 1 0 0-.1M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M17 4l1.5 1.5L21 3'],
     pacu:['PACU','#14B8A6','M4 18h16M6 18V9h12v9M9 12h6'],pharmacy:['Pharmacy','#EC4899','M7 14l7-7a3.5 3.5 0 0 1 5 5l-7 7a3.5 3.5 0 0 1-5-5zM10.5 10.5l3 3'],
     ed:['Emergency dept','#DC2626','M12 5v14M5 12h14']};
-  const CH={go:'Go now',finish:'Finish my task first',delegate:'Delegate',decline:'Decline'};
+  const CHO={go:'Go now',finish:'Finish my task first',delegate:'Delegate',decline:'Decline'};
   /* Pacing (backlog #5): 'low' (default) = roughly half as often as the original cadence; 'normal' = original (every 3-5 answers, 3 min reading). */
+  const chSlotTag=ch=>(typeof CH!=='undefined'&&CH[ch]&&CH[ch].tag)?CH[ch].tag:'Ch '+ch;
   const pace=()=>store.get('intrPace','low')==='normal'?'normal':'low';
   const gap=()=>pace()==='normal'?3+Math.floor(Math.random()*3):7+Math.floor(Math.random()*4);
   const readMs=()=>pace()==='normal'?180000:360000;
@@ -15,7 +16,7 @@ const Intr=(()=>{
   let seen=new Set(store.get('intrSeen',[])),miss=new Set(store.get('intrMiss',[]));
   const active=()=>on&&INTR.length>0;
   /* Section-specific content (backlog #3): chapter of an item comes from its src ("Ch 50 S14"); active chapter from the 1-chapter filter, then the route (guide-ch21, topic-<id>, any arg starting with a chapter number). */
-  const itemCh=it=>{const m=String(it.src||'').match(/Ch\s*(\d+)/);return m?m[1]:null};
+  const itemCh=it=>{if(it.ch)return it.ch;const m=String(it.src||'').match(/Ch\s*(\d+)/);if(!m)return null;return (typeof LEC!=='undefined'&&LEC[m[1]])?LEC[m[1]].slot:m[1]};
   function activeCh(){const h=location.hash.slice(1)||'home',i=h.indexOf('-'),v=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);
     if(v==='topic'&&typeof G!=='undefined'){const t=G.find(x=>x.id===a);if(t)return t.ch}
     let m=a.match(/^(?:ch)?(50|51|21)(?!\d)/);if(m)return m[1];
@@ -36,13 +37,13 @@ const Intr=(()=>{
       if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
     document.body.appendChild(ov);const b=ov.querySelector('#callans');b.focus();
     b.onclick=()=>{const body=ov.querySelector('#callbody');ov.querySelector('.callcard').classList.add('live');
-      body.innerHTML=`<div class=call-msg>“${esc(it.msg)}”</div><div class=call-q>What do you do?</div><div class=call-opts>${Object.keys(CH).map(c=>`<button class="copt" data-c=${c}>${CH[c]}</button>`).join('')}</div>`;
+      body.innerHTML=`<div class=call-msg>“${esc(it.msg)}”</div><div class=call-q>What do you do?</div><div class=call-opts>${Object.keys(CHO).map(c=>`<button class="copt" data-c=${c}>${CHO[c]}</button>`).join('')}</div>`;
       body.querySelectorAll('.copt').forEach(x=>x.onclick=()=>answer(it,x.dataset.c,ov));body.querySelector('.copt').focus()}}
   function answer(it,c,ov){const ok=c===it.best;seen.add(it.id);store.set('intrSeen',[...seen]);ok?miss.delete(it.id):miss.add(it.id);store.set('intrMiss',[...miss]);
     const body=ov.querySelector('#callbody');
     body.innerHTML=`<div class="call-verdict ${ok?'ok':'no'}">${ok?'✓ Good call':'✗ Not the best call'}</div>
       <div class="call-wait ${it.urgent?'nw':'w'}">${it.urgent?'This one could not wait':'This one could wait'}</div>
-      <div class=call-why><p><b>You chose “${CH[c]}”:</b> ${it.why[c]}</p>${ok?'':`<p><b>Best: “${CH[it.best]}”:</b> ${it.why[it.best]}</p>`}<p class=call-src>Source: ${esc(it.src)}</p></div>
+      <div class=call-why><p><b>You chose “${CHO[c]}”:</b> ${it.why[c]}</p>${ok?'':`<p><b>Best: “${CHO[it.best]}”:</b> ${it.why[it.best]}</p>`}<p class=call-src>Source: ${esc(it.src)}</p></div>
       <button class="btn primary call-close" id=callclose>Back to work</button>`;
     const cl=ov.querySelector('#callclose');cl.focus();cl.onclick=()=>ov.close()}
   function fire(){if(!active()||open)return;ring(pick())}
@@ -50,7 +51,7 @@ const Intr=(()=>{
   function readTimer(){clearInterval(timer);timer=setInterval(()=>{const v=(location.hash.slice(1)||'home').split('-')[0];if(['guide','topic','full','compare'].includes(v)&&document.visibilityState==='visible')fire()},readMs())}
   function paint(){const b=document.getElementById('intrbtn');if(!b)return;const ch=activeCh();
     b.disabled=false;b.setAttribute('aria-pressed',String(on));
-    b.innerHTML=`<span class=idot></span><span class=lg>Interruptions: </span>${on?(ch&&poolFor(ch)!==INTR?'on · Ch '+ch:'on'):'off'}`}
+    b.innerHTML=`<span class=idot></span><span class=lg>Interruptions: </span>${on?(ch&&poolFor(ch)!==INTR?'on · '+chSlotTag(ch):'on'):'off'}`}
   function setOn(v){on=!!v;store.set('intrOn',on);count=0;next=gap();paint();clearInterval(timer);if(on)readTimer()}
   function toggle(){setOn(!on)}
   function setPace(p){store.set('intrPace',p==='normal'?'normal':'low');count=0;next=gap();if(on)readTimer()}
