@@ -17,9 +17,9 @@ const IXM=(()=>{
   const MODES={
     order:{l:'Put in order',d:'Drag the steps into the right sequence, then see why each step goes where it does.',unit:'sequences',
       ic:SV('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>')},
-    hot:{l:'Tap the diagram',d:'Link a clinical picture to the exact place on an anatomy diagram.',unit:'diagrams',
+    hot:{l:'Tap the diagram',d:'Link a drug effect or a technique to the exact place on a diagram.',unit:'diagrams',
       ic:SV('<circle cx=12 cy=12 r=9 /><circle cx=12 cy=12 r=3 /><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>')},
-    match:{l:'Match pairs',d:'Pair findings with causes against the clock and build a streak.',unit:'rounds',
+    match:{l:'Match pairs',d:'Pair each drug with its key fact against the clock and build a streak.',unit:'rounds',
       ic:SV('<rect x=3 y=4 width=7 height=6 rx=1.5 /><rect x=14 y=14 width=7 height=6 rx=1.5 /><path d="M10 7h2a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2"/>')},
     flow:{l:'Run the case',d:'Make timed decisions as a patient changes. Every choice moves the vital signs.',unit:'cases',
       ic:SV('<path d="M3 12h4l2-6 4 12 2-6h6"/>')}
@@ -30,7 +30,8 @@ const IXM=(()=>{
   const root=()=>document.getElementById('ixroot');
   const prog=()=>{try{return store.get('ix',{})||{}}catch(e){return {}}};
   const saveProg=(id,pct,extra)=>{try{const p=prog();const o=p[id]||{};o.n=(o.n||0)+1;o.last=pct;o.best=Math.max(o.best||0,pct);Object.assign(o,extra||{});p[id]=o;store.set('ix',p)}catch(e){}};
-  const chipC=ch=>`<span class="chip c${ch} ix-ch">Ch ${ch}</span>`;
+  const CHL={'50':'Neuro','21':'Eye · Ear · Skin','51':'Psych · Substance'};
+  const chipC=ch=>`<span class="chip c${ch} ix-ch">${CHL[ch]||'Ch '+ch}</span>`;
   const shuffle=(a,avoid)=>{const r=a.slice();for(let k=0;k<20;k++){for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
     if(!avoid||r.some((v,i)=>v!==a[i]))break}return r};
   const award=(s,m)=>{try{if(typeof Gx!=='undefined'&&Gx.award)Gx.award(s,m,root())}catch(e){}};
@@ -126,44 +127,99 @@ const IXM=(()=>{
   const pill=(x,y,t,a,fs)=>{fs=fs||15;const w=Math.ceil(t.length*fs*.56+22),x0=a==='end'?x-w:x;
     return `<g class=ix-pill><rect x=${x0} y=${y-14} width=${w} height=28 rx=14 /><text x=${x0+w/2} y=${y+5} text-anchor=middle font-size=${fs}>${esc2(t)}</text></g>`};
   const zg=(z,name,shape,lab,lead)=>`<g class="ix-z" data-act=zone data-z=${z} tabindex=0 role=button aria-label="${esc2(name)}">${shape}${lead?`<path class=ix-lead d="${lead}" />`:''}${lab}</g>`;
-  function biliSVG(Z){const nm=Object.fromEntries(Z.map(a=>[a[0],a[1]]));
-    const hit=d=>`<path class=ix-hit d="${d}" />`;
-    const duct=(d)=>`<path class="ix-duct" d="${d}" /><path class="ix-hit open" d="${d}" />`;
-    const org=(d,c)=>`<path class="ix-org ${c||''}" d="${d}" />`;
-    const L='M40 118 C40 70 110 40 190 44 C250 46 300 70 310 110 C318 145 290 170 250 172 C200 176 160 160 120 168 C80 176 40 160 40 118Z';
-    const G='M262 217 C285 217 300 242 296 272 C292 300 270 310 254 298 C240 286 240 260 246 240 C249 226 254 217 262 217Z';
-    const P='M205 345 C205 318 250 312 285 326 C340 332 420 330 480 342 C500 348 498 372 478 378 C420 388 340 386 290 384 C255 392 205 382 205 345Z';
-    const DU='M250 296 C185 290 160 330 168 360 C176 395 225 410 285 404';
-    const CYS='M252 226 C244 222 234 218 224 213',CHD='M196 170 C204 186 214 200 222 212',CBD='M222 212 C220 255 208 300 204 338',PD='M470 360 C400 356 330 356 270 352 C240 350 220 348 208 346';
-    return `<svg class=ix-svg viewBox="0 0 560 440" role=group aria-label="Biliary tree and pancreas diagram">
-      ${zg('liver',nm.liver,org(L,'liv')+hit(L),pill(110,100,nm.liver))}
-      ${zg('gb',nm.gb,org(G,'gb')+hit(G),pill(338,262,nm.gb),'M336 262 L292 262')}
-      ${zg('pancreas',nm.pancreas,org(P,'pan')+hit(P),pill(330,302,nm.pancreas),'M330 316 L330 340')}
-      ${zg('duo',nm.duo,`<path class="ix-duo" d="${DU}" />${hit(DU)}`,pill(48,396,nm.duo),'M150 396 L176 380')}
-      ${zg('chd',nm.chd,duct(CHD),pill(20,176,nm.chd,'start',14),'M196 176 L170 176')}
-      ${zg('cystic',nm.cystic,duct(CYS),pill(334,208,nm.cystic),'M332 208 L244 220')}
-      ${zg('cbd',nm.cbd,duct(CBD),pill(20,262,nm.cbd,'start',14),'M142 262 L216 262')}
-      ${zg('pduct',nm.pduct,duct(PD),pill(400,410,nm.pduct,'start',14),'M420 396 L410 360')}
-      ${zg('ampulla',nm.ampulla,`<circle class="ix-dot" cx=204 cy=342 r=9 /><circle class=ix-hit cx=204 cy=342 r=20 />`,pill(20,330,nm.ampulla,'start',14),'M160 330 L196 340')}
+  /* Diagrams (pharm 12/9): eye, ear, skin, synapse, body map. Zone names come from the set's zones list, so labels and chips match. */
+  const NM=Z=>Object.fromEntries(Z.map(a=>[a[0],a[1]]));
+  const hitP=d=>`<path class=ix-hit d="${d}" />`;
+  const hitC=(x,y,r)=>`<circle class=ix-hit cx=${x} cy=${y} r=${r} />`;
+  const hitR=(x,y,w,h)=>`<rect class=ix-hit x=${x} y=${y} width=${w} height=${h} />`;
+  const orgP=(d,c)=>`<path class="ix-org ${c||''}" d="${d}" />`;
+  const ductP=d=>`<path class="ix-duct" d="${d}" /><path class="ix-hit open" d="${d}" />`;
+  const deco=(d,st)=>`<path d="${d}" style="${st}" />`;
+  function eyeSVG(Z){const nm=NM(Z);
+    const globe='M330 70 A130 130 0 1 1 330 330 A130 130 0 1 1 330 70Z';
+    const COR='M214 134 Q172 200 214 266';
+    const RET='M318 80 A121 121 0 0 1 318 320';
+    const LAC='M188 304 C178 322 172 346 174 382';
+    return `<svg class=ix-svg viewBox="0 0 600 400" role=group aria-label="Eye cross-section diagram, side view">
+      ${deco(globe,'fill:var(--surface2);stroke:var(--line-strong);stroke-width:2')}
+      ${deco('M150 118 Q200 96 238 120','fill:none;stroke:var(--faint);stroke-width:10;stroke-linecap:round;opacity:.5')}
+      ${deco('M160 296 Q200 318 234 284','fill:none;stroke:var(--faint);stroke-width:10;stroke-linecap:round;opacity:.5')}
+      ${zg('retina',nm.retina,ductP(RET),pill(470,52,nm.retina,'start',14),'M470 52 L420 96')}
+      ${zg('optic',nm.optic,orgP('M462 186 L560 180 L560 220 L462 214Z','liv')+hitR(462,180,98,40),pill(470,262,nm.optic,'start',14),'M500 248 L510 220')}
+      ${zg('lens',nm.lens,`<ellipse class="ix-org pan" cx=264 cy=200 rx=16 ry=38 />`+`<ellipse class=ix-hit cx=264 cy=200 rx=18 ry=40 />`,pill(330,200,nm.lens,'start',14),'M330 200 L282 200')}
+      ${zg('iris',nm.iris,orgP('M228 150 h9 v34 h-9Z M228 216 h9 v34 h-9Z','gb')+hitR(224,148,18,38)+hitR(224,214,18,38),pill(300,140,nm.iris,'start',14),'M300 140 L240 160')}
+      ${zg('ciliary',nm.ciliary,`<ellipse class="ix-org gb" cx=254 cy=126 rx=12 ry=7 /><ellipse class="ix-org gb" cx=254 cy=274 rx=12 ry=7 />`+hitC(254,126,12)+hitC(254,274,12),pill(250,30,nm.ciliary,'start',14),'M290 44 L258 118')}
+      ${zg('angle',nm.angle,`<circle class=ix-dot cx=218 cy=140 r=6 /><circle class=ix-dot cx=218 cy=260 r=6 />`+hitC(218,140,11)+hitC(218,260,11),pill(10,40,nm.angle,'start',14),'M120 54 L212 134')}
+      ${zg('cornea',nm.cornea,ductP(COR),pill(10,200,nm.cornea,'start',14),'M84 200 L182 200')}
+      ${zg('sac',nm.sac,`<path class="ix-duct" d="M200 290 Q212 306 228 292" /><path class="ix-hit open" d="M200 290 Q212 306 228 292" />`,pill(240,352,nm.sac,'start',14),'M240 352 L216 304')}
+      ${zg('lac',nm.lac,`<circle class=ix-dot cx=188 cy=304 r=6 />`+ductP(LAC),pill(10,300,nm.lac,'start',14),'M150 314 L172 330')}
+      </svg>`}
+  function earSVG(Z){const nm=NM(Z);
+    const PIN='M44 112 C20 150 18 262 58 304 C80 326 104 304 98 272 C94 246 108 226 112 204 C116 170 104 118 74 106 C60 101 50 104 44 112Z';
+    const CAN='M110 206 C150 200 200 196 246 200';
+    const EUS='M318 254 C350 290 380 320 430 352';
+    return `<svg class=ix-svg viewBox="0 0 600 400" role=group aria-label="Ear cross-section diagram">
+      ${deco('M120 150 C200 140 240 120 300 120 L470 120 L470 300 L300 300 C240 300 200 260 120 260','fill:var(--surface2);stroke:var(--line-strong);stroke-width:1.5;opacity:.55')}
+      ${zg('pinna',nm.pinna,orgP(PIN,'liv')+hitP(PIN),pill(20,64,nm.pinna,'start',14),'M60 78 L64 104')}
+      ${zg('canal',nm.canal,`<path class=ix-duo d="${CAN}" /><path class="ix-hit open" d="${CAN}" />`,pill(120,330,nm.canal,'start',14),'M170 316 L176 212')}
+      ${zg('tm',nm.tm,`<ellipse class="ix-org gb" cx=254 cy=200 rx=5 ry=34 />`+hitR(246,164,15,72),pill(200,92,nm.tm,'start',14),'M254 106 L254 164')}
+      ${zg('middle',nm.middle,orgP('M268 156 h56 a10 10 0 0 1 10 10 v70 a10 10 0 0 1 -10 10 h-56Z','pan')+deco('M272 196 l16 -14 l14 12 l12 -8','fill:none;stroke:var(--line-strong);stroke-width:3;stroke-linecap:round')+hitR(268,156,66,90),pill(342,72,nm.middle,'start',14),'M360 86 L316 156')}
+      ${zg('eus',nm.eus,ductP(EUS),pill(436,368,nm.eus,'end',14),'M380 354 L390 326')}
+      ${zg('inner',nm.inner,`<circle class="ix-org liv" cx=404 cy=196 r=32 /><path d="M404 196 m-4 0 a4 4 0 1 1 8 0 a10 10 0 1 1 -18 0 a16 16 0 1 1 30 0" style="fill:none;stroke:var(--c50);stroke-width:3" />`+hitC(404,196,34),pill(448,240,nm.inner,'start',14),'M448 240 L428 216')}
+      <text x=446 y=380 font-size=12 style="fill:var(--faint)">to throat</text>
       </svg>`}
   function wave(y,amp,n,x0,x1){let d=`M${x0} ${y}`;const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=i%2?amp:-amp;d+=` Q${x0+w*i+w/2} ${y+a} ${x0+w*(i+1)} ${y}`}return d}
-  function skinSVG(Z){const nm=Object.fromEntries(Z.map(a=>[a[0],a[1]])),X0=20,X1=340;
-    const band=(id,y0,y1,cls,extra,lab,ly)=>zg(id,nm[id],`<rect class="ix-band ${cls}" x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />${extra||''}<rect class=ix-hit x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />`,pill(356,ly,lab,'start',15),`M${X1} ${ly} L${X1+14} ${ly}`);
-    let cells='';for(let i=0;i<8;i++)cells+=`<ellipse class=ix-cell cx=${46+i*38} cy=${76+(i%2)*6} rx=15 ry=8 />`;
-    let basal='';for(let i=0;i<9;i++)basal+=`<rect class="ix-cell b" x=${28+i*35} y=100 width=26 height=13 rx=5 />`;
+  function skinSVG(Z){const nm=NM(Z),X0=20,X1=340;
+    const band=(id,y0,y1,cls,extra,ly)=>zg(id,nm[id],`<rect class="ix-band ${cls}" x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />${extra||''}<rect class=ix-hit x=${X0} y=${y0} width=${X1-X0} height=${y1-y0} />`,pill(356,ly,nm[id],'start',14),`M${X1} ${ly} L${X1+14} ${ly}`);
+    let cells='';for(let i=0;i<8;i++)cells+=`<ellipse class=ix-cell cx=${46+i*38} cy=${74+(i%2)*6} rx=15 ry=8 />`;
+    for(let i=0;i<9;i++)cells+=`<rect class="ix-cell b" x=${28+i*35} y=100 width=26 height=13 rx=5 />`;
     let fat='';for(let r=0;r<2;r++)for(let i=0;i<8;i++)fat+=`<circle class=ix-fat cx=${44+i*38+(r%2)*18} cy=${316+r*34} r=16 />`;
-    const nerve=`<path class=ix-nerve d="M120 114 L120 160 M121 140 q-8 4 -14 2 M121 150 q9 3 15 0"/><path class=ix-cap d="M214 116 q-10 22 0 44 q12 -22 0 -44Z"/>`;
-    const gland=`<path class=ix-hair d="M290 114 L290 214"/><ellipse class=ix-gl cx=290 cy=232 rx=12 ry=16 /><path class=ix-sweat d="M96 118 C96 170 120 190 100 220 C86 244 118 250 106 270 M96 118"/><circle class=ix-gl cx=104 cy=272 r=12 />`;
-    return `<svg class=ix-svg viewBox="0 0 600 400" role=group aria-label="Skin cross-section diagram">
-      ${band('corneum',30,52,'cor',`<path class=ix-flake d="${wave(30,5,10,X0,X1)}"/>`,'Stratum corneum',41)}
-      ${band('squamous',52,96,'squ',cells,'Squamous cell layer',74)}
-      ${band('basal',96,116,'bas',basal,'Basal cell layer',106)}
-      ${band('papillary',116,180,'pap',nerve,'Upper (papillary) dermis',148)}
-      ${band('reticular',180,296,'ret',gland,'Deep (reticular) dermis',238)}
-      ${band('hypo',296,384,'hyp',fat,'Hypodermis (fat)',340)}
+    const sweat=`<path class=ix-sweat d="M70 118 C70 170 94 190 74 220 C60 244 92 250 80 270"/><circle class=ix-gl cx=78 cy=272 r=12 />`;
+    return `<svg class=ix-svg viewBox="0 0 640 400" role=group aria-label="Skin cross-section diagram">
+      ${band('corneum',30,52,'cor',`<path class=ix-flake d="${wave(30,5,10,X0,X1)}"/>`,30)}
+      ${band('epi',52,116,'squ',cells,80)}
+      ${band('dermis',116,296,'ret',sweat,214)}
+      ${band('hypo',296,384,'hyp',fat,344)}
+      ${zg('nerve',nm.nerve,`<path class=ix-nerve d="M180 128 L180 196 M181 150 q-10 4 -16 2 M181 164 q10 3 16 0"/>`+hitR(160,124,40,76),pill(356,172,nm.nerve,'start',14),'M200 160 L354 172')}
+      ${zg('follicle',nm.follicle,`<path class=ix-hair d="M270 14 L270 212"/><ellipse class=ix-gl cx=270 cy=230 rx=13 ry=17 />`+hitR(258,10,24,240),pill(356,128,nm.follicle,'start',14),'M280 128 L354 128')}
+      ${zg('seb',nm.seb,`<ellipse class=ix-gl cx=298 cy=150 rx=14 ry=10 style="fill:rgba(250,204,21,.55)" />`+hitC(298,150,15),pill(356,258,nm.seb,'start',14),'M308 158 L354 258')}
       </svg>`}
+  function synSVG(Z){const nm=NM(Z);
+    const PRE='M110 20 L490 20 L490 120 C490 160 460 172 420 172 L180 172 C140 172 110 160 110 120Z';
+    const POST='M60 250 C200 238 400 238 540 250 L540 310 L60 310Z';
+    let ves='';[[200,80],[232,64],[236,100],[204,118],[266,86]].forEach(([x,y])=>{ves+=`<circle cx=${x} cy=${y} r=14 class="ix-org liv" /><circle cx=${x-4} cy=${y-3} r=2.5 style="fill:var(--c50)" /><circle cx=${x+4} cy=${y+3} r=2.5 style="fill:var(--c50)" />`});
+    let nt='';[[180,196],[220,214],[260,200],[330,210],[370,194],[450,204],[300,224]].forEach(([x,y])=>{nt+=`<circle cx=${x} cy=${y} r=3.5 style="fill:var(--c50);opacity:.8" />`});
+    const rec=(id,x,c,lab,lx,ly,anc)=>zg(id,nm[id],`<path class="ix-org ${c}" d="M${x-16} 246 v-22 h10 v12 h12 v-12 h10 v22Z" />`+hitR(x-22,214,44,46),pill(lx,ly,lab,anc,14),`M${x} 262 L${x} ${ly-14}`);
+    return `<svg class=ix-svg viewBox="0 0 600 400" role=group aria-label="Synapse diagram: nerve ending, cleft and receiving neuron">
+      ${deco(PRE,'fill:var(--surface2);stroke:var(--line-strong);stroke-width:2')}
+      ${deco(POST,'fill:var(--surface2);stroke:var(--line-strong);stroke-width:2')}
+      <text x=480 y=40 text-anchor=end font-size=12 style="fill:var(--faint)">sending nerve ending</text>
+      <text x=520 y=300 text-anchor=end font-size=12 style="fill:var(--faint)">receiving neuron</text>
+      ${nt}
+      ${zg('ves',nm.ves,ves+hitC(232,92,46),pill(10,150,nm.ves,'start',14),'M150 150 L196 120')}
+      ${zg('mao',nm.mao,`<path class="ix-org gb" d="M370 70 l18 -10 l18 10 v20 l-18 10 l-18 -10Z" />`+hitC(388,80,24),pill(330,140,nm.mao,'start',14),'M380 128 L386 102')}
+      ${zg('pump',nm.pump,`<path class="ix-org pan" d="M440 172 v-20 h8 v12 h12 v-12 h8 v20Z" /><path d="M454 196 C470 186 470 172 456 160" style="fill:none;stroke:var(--c21);stroke-width:2.5;stroke-dasharray:4 3" />`+hitR(432,146,44,56),pill(500,196,nm.pump,'end',14) ,'M486 182 L472 170')}
+      ${rec('d2',150,'liv',nm.d2,40,344,'start')}
+      ${rec('mu',300,'gb',nm.mu,210,380,'start')}
+      ${rec('gaba',450,'pan',nm.gaba,590,344,'end')}
+      </svg>`}
+  function bodySVG(Z){const nm=NM(Z);
+    const sil='M300 26 a40 40 0 1 1 -0.1 0Z M284 104 h32 v14 h-32Z M214 118 h172 a18 18 0 0 1 18 18 v190 a18 18 0 0 1 -18 18 h-172 a18 18 0 0 1 -18 -18 v-190 a18 18 0 0 1 18 -18Z';
+    const org=(id,shape,hit,lab)=>zg(id,nm[id],shape+hit,lab[0],lab[1]);
+    return `<svg class=ix-svg viewBox="0 0 600 420" role=group aria-label="Body map of drug adverse-effect sites">
+      ${deco(sil,'fill:var(--surface2);stroke:var(--line-strong);stroke-width:2')}
+      ${deco('M196 140 L150 300 M404 140 L450 300 M240 344 L236 410 M360 344 L364 410','fill:none;stroke:var(--line-strong);stroke-width:14;stroke-linecap:round;opacity:.35')}
+      ${org('brain',`<path class="ix-org pan" d="M272 50 C272 30 328 30 328 50 C340 56 336 74 324 76 L276 76 C264 74 260 56 272 50Z" />`,hitR(262,30,76,48),[pill(440,40,nm.brain,'start',14),'M440 40 L336 52'])}
+      ${org('gums',`<path class="ix-duct" d="M286 94 Q300 102 314 94" />`,hitR(280,84,40,18),[pill(440,96,nm.gums,'start',14),'M440 96 L318 94'])}
+      ${org('heart',`<path class="ix-org liv" d="M278 150 c-10 -12 -30 0 -18 16 l18 18 l18 -18 c12 -16 -8 -28 -18 -16Z" />`,hitR(254,140,48,48),[pill(20,160,nm.heart,'start',14),'M124 160 L254 162'])}
+      ${org('liver',`<path class="ix-org gb" d="M216 206 C220 188 290 186 296 204 C298 220 260 232 224 228 C214 226 212 216 216 206Z" />`,hitR(212,188,86,42),[pill(20,214,nm.liver,'start',14),'M110 214 L212 210'])}
+      ${org('stomach',`<path class="ix-org liv" d="M318 196 C340 186 368 196 366 220 C364 240 336 244 322 232 C330 222 312 210 318 196Z" />`,hitR(310,186,58,58),[pill(440,200,nm.stomach,'start',14),'M440 200 L366 210'])}
+      ${org('pancreas',`<path class="ix-org pan" d="M262 252 C280 244 320 244 346 250 C350 258 330 264 300 264 C276 264 258 262 262 252Z" />`,hitR(258,244,92,22),[pill(440,256,nm.pancreas,'start',14),'M440 256 L348 254'])}
+      ${org('kidney',`<ellipse class="ix-org gb" cx=236 cy=298 rx=12 ry=20 /><ellipse class="ix-org gb" cx=364 cy=298 rx=12 ry=20 />`,hitR(222,276,28,44)+hitR(350,276,28,44),[pill(20,300,nm.kidney,'start',14),'M118 300 L222 300'])}
+      </svg>`}
+  const SVGS={eye:eyeSVG,ear:earSVG,skin:skinSVG,syn:synSVG,body:bodySVG};
   function hotInit(s){ST.g={qi:0,first:0,res:[],tried:{},done:false,ok:false};hotPaint()}
-  function hotPaint(){const s=ST.set,g=ST.g,q=s.qs[g.qi],svg=s.svg==='bili'?biliSVG(s.zones):skinSVG(s.zones);
+  function hotPaint(){const s=ST.set,g=ST.g,q=s.qs[g.qi],svg=(SVGS[s.svg]||skinSVG)(s.zones);
     const chips=s.zones.map(z=>`<button class="ix-zc" data-act=zonec data-z=${z[0]}>${esc2(z[1])}</button>`).join('');
     paint(`${head(s.title,s.intro)}${pctBar(g.qi/s.qs.length)}
      <div class=ix-hot><div class=ix-prompt><span class=ix-qn>Prompt ${g.qi+1} of ${s.qs.length}</span><p>${esc2(q.q)}</p><div id=ixfb class=ix-fb aria-live=polite></div></div>
