@@ -708,46 +708,31 @@
   "id": "m53-20",
   "mk": "53",
   "tp": "b38",
-  "fmt": "sata",
-  "fx": "status epilepticus: prolonged or repeated seizures without regaining consciousness",
-  "stem": "A nurse on a medical unit is reviewing criteria and complications of status epilepticus. Which of the following should the nurse recognize as consistent with this emergency? Select all that apply.",
-  "st": "Look for duration, no recovery between events, and systemic instability.",
-  "src": "Ch 53 S8, S9",
+  "fmt": "mc",
+  "fx": "phenytoin teaching: stopping suddenly can cause status epilepticus",
+  "stem": "Ezra, 30, who takes phenytoin, says, \"I ran low, so I will skip it until payday next week.\" Which response by the nurse is most important?",
+  "st": "S10 lists abrupt AED withdrawal as a cause of status epilepticus; S20 says do not stop phenytoin suddenly.",
+  "src": "Ch 53 S8, S10, S20",
   "o": [
    [
-    "A tonic-clonic convulsion continuing for 7 minutes",
-    1,
-    "Convulsions lasting longer than 5 minutes meet the definition."
-   ],
-   [
-    "Repeated convulsions without regaining consciousness between them",
-    1,
-    "This is the second defining pattern."
-   ],
-   [
-    "Hypoxia during the episode",
-    1,
-    "Hypoxia occurs with prolonged convulsions."
-   ],
-   [
-    "Cardiac dysrhythmias",
-    1,
-    "Dysrhythmias are a complication."
-   ],
-   [
-    "Hypotension",
-    1,
-    "Hypotension is a listed characteristic."
-   ],
-   [
-    "A few seconds of staring followed by normal activity",
+    "\"Your gums may start to heal while you are off it for a week.\"",
     0,
-    "This describes an absence seizure."
+    "Gingival hyperplasia is a phenytoin effect, but this ignores the seizure danger."
    ],
    [
-    "A brief single muscle jerk with full awareness",
+    "\"Stopping suddenly can trigger nonstop seizures; let us refill it today.\"",
+    1,
+    "Abruptly stopping AEDs is a cause of status epilepticus, a life-threatening emergency."
+   ],
+   [
+    "\"Take half doses so the supply lasts until payday.\"",
     0,
-    "This describes a myoclonic event, not status epilepticus."
+    "Low phenytoin levels increase seizure risk; self-adjusting is unsafe."
+   ],
+   [
+    "\"Skipping a week is fine because the level stays high.\"",
+    0,
+    "Levels fall when doses are missed, and low levels mean seizure risk."
    ]
   ]
  },
@@ -840,46 +825,31 @@
   "id": "m53-23",
   "mk": "53",
   "tp": "b38",
-  "fmt": "sata",
-  "fx": "phenobarbital: dependence, respiratory depression, SJS, suicide risk",
-  "stem": "A nurse is planning care for Ingrid, 50, who takes phenobarbital for seizures. Which of the following actions should the nurse include? Select all that apply.",
-  "st": "Use the boxed warning plus the serious skin reaction.",
-  "src": "Ch 53 S13, S16",
+  "fmt": "mc",
+  "fx": "phenytoin causes birth defects: use contraception if sexually active",
+  "stem": "Sienna, 24, starting phenytoin, says she is sexually active and not planning a pregnancy. Which teaching should the nurse provide?",
+  "st": "S20: phenytoin is known to cause birth defects; teach contraception.",
+  "src": "Ch 53 S20",
   "o": [
    [
-    "Monitor respiratory rate and level of sedation",
-    1,
-    "CNS and respiratory depression are major risks."
-   ],
-   [
-    "Screen regularly for thoughts of self-harm",
-    1,
-    "The boxed warning includes increased suicidal risk."
-   ],
-   [
-    "Report a rash spreading from the trunk to the limbs",
-    1,
-    "A spreading rash can signal Stevens-Johnson syndrome."
-   ],
-   [
-    "Teach that dependence can occur even at usual doses",
-    1,
-    "This is part of the boxed warning."
-   ],
-   [
-    "Advise stopping at once if she feels too sleepy",
+    "\"Phenytoin is one of the safest seizure drugs in pregnancy.\"",
     0,
-    "Abrupt withdrawal can be life-threatening."
+    "Phenytoin is known to cause birth defects."
    ],
    [
-    "Suggest wine in the evening to ease agitation",
-    0,
-    "Alcohol adds to CNS and respiratory depression."
+    "\"Use contraception, because phenytoin can cause birth defects.\"",
+    1,
+    "S20 teaching: take contraceptives if able to become pregnant and sexually active because phenytoin is teratogenic."
    ],
    [
-    "Reassure her that a blistering rash is expected",
+    "\"Stop phenytoin before having sex to prevent birth defects.\"",
     0,
-    "A blistering rash is an emergency."
+    "Stopping phenytoin suddenly risks seizures and status epilepticus."
+   ],
+   [
+    "\"Only your partner needs to use protection while you take it.\"",
+    0,
+    "The teratogenic risk applies to her pregnancy; she needs reliable contraception."
    ]
   ]
  },
@@ -888,44 +858,44 @@
   "mk": "53",
   "tp": "b39",
   "fmt": "cloze",
-  "fx": "diazepam treats status epilepticus; monitor breathing",
-  "stem": "A nurse is caring for Marcus, 24, who has had a tonic-clonic seizure for more than 5 minutes after missing several days of valproate.",
-  "st": "Stop the seizure fast, then watch what the rescue drug depresses.",
-  "src": "Ch 53 S8, S14, S15",
-  "s": "The nurse should anticipate giving {0} and should closely monitor Marcus's {1}.",
+  "fx": "valproate can cause suicidal ideation: report mood changes",
+  "stem": "Complete the nurse's teaching for Callum, 19, who is starting valproate.",
+  "st": "Valproate CNS adverse effects include suicidal ideation; mood changes must be reported, not managed alone.",
+  "src": "Ch 53 S22",
+  "s": "Valproate can cause {0}, so you and your family should {1}.",
   "b": [
    [
     [
-     "intravenous diazepam",
+     "suicidal ideation",
      1,
-     "A benzodiazepine is used to treat status epilepticus."
+     "S22 lists suicidal ideation among valproate CNS adverse effects."
     ],
     [
-     "oral gabapentin",
+     "gingival overgrowth",
      0,
-     "Oral drugs cannot be given safely during a seizure and gabapentin is adjunct therapy."
+     "Gingival hyperplasia is a phenytoin effect."
     ],
     [
-     "oral baclofen",
+     "high blood glucose",
      0,
-     "Baclofen treats spasticity, not status epilepticus."
+     "Elevated glucose is a baclofen effect."
     ]
    ],
    [
     [
-     "respirations and blood pressure",
+     "report new depression or thoughts of self-harm right away",
      1,
-     "Benzodiazepines can cause respiratory depression, hypotension, and cardiovascular collapse."
+     "Early reporting allows urgent evaluation of a serious adverse effect."
     ],
     [
-     "gum tissue",
+     "stop the drug if he feels sad",
      0,
-     "Gum changes are a long-term phenytoin concern."
+     "Stopping an AED abruptly risks status epilepticus."
     ],
     [
-     "bone density",
+     "wait until the next level is drawn",
      0,
-     "This is not an acute concern."
+     "Drug levels do not detect suicidal ideation; delay is unsafe."
     ]
    ]
   ]

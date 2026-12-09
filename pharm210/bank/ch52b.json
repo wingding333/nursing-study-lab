@@ -370,30 +370,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "sumatriptan raises stroke risk: question it after a recent TIA",
-  "stem": "A nurse is reviewing the history of Gordon, 62, who has a new prescription for sumatriptan for migraine. Which finding should the nurse report to the provider before the first dose?",
-  "st": "Sumatriptan boxed warning: cardiovascular risk including MI and stroke.",
-  "src": "Ch 52 S11",
+  "fx": "sumatriptan with phenelzine (MAOI) risks serotonin syndrome",
+  "stem": "Yolanda, 50, takes phenelzine for depression and has just been prescribed sumatriptan for migraine. Which action should the nurse take?",
+  "st": "S11: no other drugs that raise serotonin; phenelzine raises serotonin by blocking MAO.",
+  "src": "Ch 52 S11; Ch 55 S14",
   "o": [
    [
-    "A transient ischemic attack 4 months ago",
+    "Teach her to take the two drugs at least 2 hours apart",
+    0,
+    "Spacing doses does not prevent the interaction; MAO inhibition is irreversible."
+   ],
+   [
+    "Hold sumatriptan and contact the provider about the combination",
     1,
-    "Sumatriptan increases the risk of MI and stroke; a recent TIA signals cerebrovascular disease."
+    "Phenelzine increases serotonin; adding sumatriptan risks serotonin syndrome."
    ],
    [
-    "Nausea and light sensitivity during each migraine",
+    "Teach her to take sumatriptan only with a tyramine-free meal",
     0,
-    "Sumatriptan also relieves migraine nausea and photophobia, so this supports its use."
+    "Tyramine restriction prevents hypertensive crisis with phenelzine; it does not prevent serotonin syndrome."
    ],
    [
-    "Mild fatigue and muscle aches after past doses",
+    "Give sumatriptan and check her blood pressure in 4 hours",
     0,
-    "Fatigue and myalgias are expected sumatriptan adverse effects, not contraindications."
-   ],
-   [
-    "Migraines that start about 2 hours after waking",
-    0,
-    "Timing of onset does not contraindicate sumatriptan; it is taken at the first symptoms."
+    "Blood pressure monitoring does not make a contraindicated serotonergic combination safe."
    ]
   ]
  },

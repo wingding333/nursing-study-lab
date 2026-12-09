@@ -422,7 +422,7 @@
   "tp": "b3",
   "fmt": "mc",
   "fx": "severe hepatic impairment contraindicates sumatriptan",
-  "stem": "A nurse is reviewing prescriptions for four clients with migraine. Which prescription for sumatriptan should the nurse question?",
+  "stem": "A nurse in a migraine clinic receives four new sumatriptan orders. Which order requires clarification before the first dose?",
   "st": "S10 names two sumatriptan contraindications: coronary artery disease and severe hepatic impairment.",
   "src": "Ch 52 S10",
   "o": [
@@ -746,30 +746,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "ergotamine with CYP3A4 inhibitors causes vasospasm and ischemia",
-  "stem": "A nurse is reviewing prescriptions for Mei, 39, who takes ergotamine for migraine and now has a sinus infection. Which new prescription should the nurse question?",
-  "st": "Boxed warning: watch for strong CYP3A4 inhibitors such as some macrolides and azoles.",
-  "src": "Ch 52 S9",
+  "fx": "sumatriptan-naproxen boxed GI warning: question in a client with recent GI bleeding",
+  "stem": "Hugo, 61, was hospitalized 2 months ago for a bleeding gastric ulcer. He now has a prescription for a sumatriptan-naproxen tablet for migraine. Which action should the nurse take?",
+  "st": "The combination carries two boxed warnings: cardiovascular events from sumatriptan and GI bleeding from naproxen.",
+  "src": "Ch 52 S6, S11",
   "o": [
    [
-    "Amoxicillin",
+    "Teach him to take the tablet with milk to coat the stomach",
     0,
-    "Amoxicillin does not meaningfully inhibit CYP3A4."
+    "Food or milk lessens GI upset but does not remove the boxed risk of GI bleeding and perforation."
    ],
    [
-    "Saline nasal spray",
-    0,
-    "Saline has no systemic interaction."
-   ],
-   [
-    "Clarithromycin",
+    "Contact the provider about the prescription before giving it",
     1,
-    "This macrolide strongly inhibits CYP3A4, raising ergotamine levels and risking cerebral or limb ischemia."
+    "The combination product has a boxed warning for GI ulceration, bleeding, and perforation; his recent bleed makes it unsafe."
    ],
    [
-    "Acetaminophen",
+    "Give the tablet and check his blood pressure afterward",
     0,
-    "Acetaminophen does not inhibit ergotamine metabolism."
+    "BP monitoring addresses the sumatriptan cardiovascular risk but ignores his GI bleeding history."
+   ],
+   [
+    "Give it at the first sign of migraine as prescribed",
+    0,
+    "Correct timing does not address a boxed-warning risk in this client."
    ]
   ]
  },
@@ -824,46 +824,31 @@
   "id": "m52-23",
   "mk": "52",
   "tp": "b4",
-  "fmt": "sata",
-  "fx": "teaching for acetaminophen, aspirin, caffeine combination product",
-  "stem": "A nurse is providing teaching to Curtis, 28, about a combination of acetaminophen, aspirin, and caffeine for headaches. Which of the following statements by Curtis indicate understanding? Select all that apply.",
-  "st": "Each of the three ingredients brings its own warning.",
-  "src": "Ch 52 S7",
+  "fmt": "mc",
+  "fx": "daily aspirin plus naproxen adds GI bleeding risk",
+  "stem": "Gustavo, 68, takes aspirin 81 mg daily after a stent placement and asks whether he can take naproxen for tension headaches. Which response by the nurse is appropriate?",
+  "st": "Two prostaglandin-blocking drugs stack GI bleeding risk; CV dysfunction is also a naproxen caution.",
+  "src": "Ch 52 S6, S7",
   "o": [
    [
-    "\"I will check other over-the-counter labels before combining them.\"",
-    1,
-    "Many products repeat acetaminophen or aspirin, risking overdose."
-   ],
-   [
-    "\"I will take it with food when I can.\"",
-    1,
-    "Food reduces the dyspepsia caused by aspirin."
-   ],
-   [
-    "\"I will limit coffee and energy drinks while using it.\"",
-    1,
-    "Extra caffeine adds to insomnia, tremor, and tachycardia."
-   ],
-   [
-    "\"I will report ringing in my ears.\"",
-    1,
-    "Tinnitus is a sign of aspirin toxicity."
-   ],
-   [
-    "\"I can add an acetaminophen cold remedy for extra relief.\"",
+    "\"Naproxen is safe with aspirin if you take it with food.\"",
     0,
-    "This duplicates acetaminophen and risks liver injury."
+    "Food reduces dyspepsia, not the added risk of GI bleeding from two NSAIDs."
    ],
    [
-    "\"It will help me fall asleep when a headache starts at night.\"",
-    0,
-    "Caffeine causes insomnia and restlessness."
+    "\"With aspirin, naproxen raises bleeding risk; ask your provider first.\"",
+    1,
+    "Aspirin causes occult blood loss and naproxen causes GI bleeding; with his heart history, naproxen also carries a cardiovascular boxed warning."
    ],
    [
-    "\"Black stools are an expected effect of this product.\"",
+    "\"Stop the aspirin on days you take naproxen.\"",
     0,
-    "Black stools suggest GI blood loss from aspirin and must be reported."
+    "Stopping prescribed aspirin after a stent without the provider is unsafe."
+   ],
+   [
+    "\"Take an acetaminophen-aspirin-caffeine product instead.\"",
+    0,
+    "This adds more aspirin, and caffeine has cardiovascular effects."
    ]
   ]
  },
