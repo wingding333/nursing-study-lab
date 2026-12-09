@@ -1,11 +1,11 @@
 /* Comparison Matrix (Lia's format) + Clinical Judgment active-recall block. */
 const CMP=[];
-const CMPCOLS=[['patho','Patho & Triggers'],['cues','Hallmark Cues & Labs'],['act','Priority Nursing Actions'],['meds','Key Meds & Titration'],['comp','Complications & Red Flags'],['teach','Patient Teaching']];
+const CMPCOLS=[['patho','Class & MOA'],['cues','Used for'],['act','Key nursing actions'],['comp','Adverse & red flags'],['meds','Hold / contraindicated'],['teach','Teaching']];
 const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 VIEWS.compare=(id)=>{if(id){const g=CMP.find(x=>x.id===id);if(g)return cmpPage(g)}
   const chs=CH_ORDER.filter(ch=>filter==='all'||filter===ch);
-  return `<div class=sec-h><h2>Comparison Matrix</h2><p>Look-alike conditions side by side. Each page ends with a Clinical Judgment self-test.</p></div>`+
-  chs.map(ch=>`<div class="chhead ch${ch}"><span class=dot></span><h2 style="font-size:18px">${CH[ch].name}</h2></div><div class=tl>${CMP.filter(g=>g.ch===ch).map(g=>`<button class="tcard ch${ch}" onclick="location.hash='compare-${g.id}'"><span class=top><span class="pill ${CH[ch].cls}">${g.bps.map(n=>'#'+n).join(' ')}</span><span class=pill>${g.conds.length} conditions</span></span><b>${esc(g.title)}</b><p>${g.conds.map(esc).join(' · ')}</p></button>`).join('')}</div>`).join('')};
+  return `<div class=sec-h><h2>Comparison Matrix</h2><p>Look-alike drugs side by side. Each page ends with a Clinical Judgment self-test.</p></div>`+
+  chs.map(ch=>`<div class="chhead ch${ch}"><span class=dot></span><h2 style="font-size:18px">${CH[ch].name}</h2></div><div class=tl>${CMP.filter(g=>g.ch===ch).map(g=>`<button class="tcard ch${ch}" onclick="location.hash='compare-${g.id}'"><span class=top><span class="pill ${CH[ch].cls}">${g.bps.map(n=>'#'+n).join(' ')}</span><span class=pill>${g.conds.length} drugs</span></span><b>${esc(g.title)}</b><p>${g.conds.map(esc).join(' · ')}</p></button>`).join('')}</div>`).join('')};
 const KC=['#4F46E5','#0D9488','#D97706','#DB2777','#2563EB'];
 let CMPTAB=store.get('cmptab','glance');
 function setCmpTab(t){CMPTAB=t;store.set('cmptab',t);route()}
