@@ -61,7 +61,7 @@ body:`
 kc:'Methadone (full agonist, daily at clinic), buprenorphine (agonist/antagonist, sublingual), buprenorphine/naloxone, naltrexone (pure antagonist; liver injury). Clonidine for autonomic symptoms.',
 body:`
 <table class=t><tr><th>Drug</th><th>Type</th><th>Key points</th></tr>
-<tr><td><b>Methadone</b> <span class=s>S13</span></td><td>Full opioid agonist</td><td>↓ cravings, blocks euphoria; one daily dose at a clinic; critics: trades one drug for another</td></tr>
+<tr><td><b>Methadone</b> <span class=s>S13</span></td><td>Full opioid agonist</td><td>↓ cravings, blocks euphoria; one daily dose at a clinic; <b>QT prolongation</b> (#25); critics: trades one drug for another</td></tr>
 <tr><td><b>Naltrexone</b> <span class=s>S13</span></td><td>Pure antagonist</td><td>Also ↓ alcohol cravings; boxed: liver cell injury → LFTs</td></tr>
 <tr><td><b>Buprenorphine</b> <span class=s>S14</span></td><td>Agonist/antagonist</td><td><b>Sublingual</b>, do not swallow; respiratory depression; fatal with CNS depressants</td></tr>
 <tr><td><b>Buprenorphine/naloxone</b> <span class=s>S14</span></td><td>Combination</td><td>Can <b>precipitate withdrawal</b> in someone still using</td></tr>
@@ -85,7 +85,9 @@ body:`
 kc:'Get ECG and BP before starting. Watch for tachycardia, dysrhythmias, HTN, anorexia. Schedule II: misuse can cause sudden cardiac death.',
 body:`
 <h4>Drug <span class=s>S8</span></h4>
-<p>Amphetamine, <b>Schedule II</b>. Releases norepinephrine; ↑ NE, dopamine, serotonin → alertness, mood up, appetite down. ADHD and narcolepsy.</p>
+<p>Amphetamine prototype (ProCentra), <b>Schedule II</b>: high misuse and dependence potential; sold and misused as a street drug. Acts in the CNS to release norepinephrine; ↑ NE, dopamine, serotonin → ↑ alertness, mood up, appetite down, better physical performance. In ADHD the calming effect is <b>paradoxical</b> (not well understood). Uses: ADHD and narcolepsy.</p>
+<h4>Stimulant class <span class=s>S7</span></h4>
+<ul><li>Facilitate initiation and transmission of nerve impulses that excite other cells. Amphetamines, amphetamine-related drugs, xanthines.</li><li>ADHD: better academic performance, behavior, relationships. Narcolepsy: better daily activities.</li><li>Misuse, abuse and overdose can occur.</li></ul>
 <h4>Side effects <span class=s>S8–9</span></h4>
 <ul><li><b>Tachycardia, dysrhythmias, hypertension</b>.</li><li>Anxiety, nausea, vomiting, diarrhea, anorexia.</li></ul>
 <h4>Monitoring</h4>
@@ -95,6 +97,7 @@ body:`
 <h4>Teaching <b class=std>Std</b></h4>
 <ul><li>Take in the morning; last dose at least 6 hr before bed.</li><li>Eat breakfast first; offer nutritious snacks.</li><li>Limit caffeine. Lock up and never share. Report chest pain or fainting.</li></ul>
 <div class=flag><b>Boxed:</b> high misuse potential; misuse can cause sudden death from CV events <span class=s>S8</span>.</div>
+<h4>Slide quiz <span class=s>S9</span></h4><p>Adverse effect of dextroamphetamine = <b>cardiac dysrhythmias</b> (not increased appetite, respiratory depression or sedation).</p>
 `},
 
 {id:'b27',ch:'51',bp:27,title:'#27 Methylphenidate: what to monitor',region:'brain',slides:'Ch 57: 10',
@@ -109,7 +112,7 @@ body:`
 <tr><td>Skin and hair</td><td>Exfoliative dermatitis, alopecia</td></tr>
 <tr><td>Erection over 4 hr</td><td><b>Priapism</b>: emergency <b class=std>Std</b></td></tr></table>
 <h4>Drug <span class=s>S10</span></h4>
-<ul><li><b>Blocks reuptake of norepinephrine and dopamine</b>. ADHD, narcolepsy; immediate and extended release.</li><li>Contraindicated: CV conditions, history of drug misuse, hyperthyroidism.</li><li>Boxed: dependence.</li><li>Do not crush extended release <b class=std>Std</b>.</li></ul>
+<ul><li>Prototype amphetamine-related drug: resembles amphetamines, same effects. Schedule II; abuse and dependence risk.</li><li><b>Blocks reuptake of norepinephrine and dopamine</b> → suppresses appetite, ↑ alertness, elevates mood. Efficacy in ADHD is paradoxical, not well understood.</li><li>ADHD, narcolepsy; immediate and extended release.</li><li>Contraindicated: CV conditions, history of drug misuse, hyperthyroidism.</li><li>Boxed: dependence.</li><li>Do not crush extended release <b class=std>Std</b>.</li></ul>
 `},
 
 {id:'b28',ch:'51',bp:28,title:'#28 Methylphenidate: diversion',region:'brain',slides:'Ch 57: 10 · Ch 58: 4',
@@ -129,10 +132,10 @@ body:`
 <h4>Uses <span class=s>S8</span></h4>
 <ul><li><b>Acute psychosis</b></li><li><b>Chronic schizophrenia</b></li><li><b>Tourette syndrome</b></li></ul>
 <h4>What it targets <span class=s>S5–8</span></h4>
-<ul><li>Blocks postsynaptic dopamine receptors.</li><li>More effective for <b>positive</b> symptoms (hallucinations, delusions, disorganized speech) than negative ones.</li></ul>
+<ul><li>First-generation (typical) prototypes: <b>chlorpromazine and haloperidol</b> <span class=s>S8</span>.</li><li>Action not fully understood; blocks postsynaptic dopamine receptors in the brain.</li><li>More effective for <b>positive</b> symptoms (hallucinations, delusions, disorganized speech) than negative ones.</li></ul>
 <h4>Not for <span class=s>S8–9</span></h4><p><b>Dementia-related psychosis</b> (boxed: higher death risk).</p>
 <h4>Giving it <span class=s>S14</span></h4>
-<ul><li>Acute episode may need <b>IM</b> and hospitalization.</li><li>Control usually in <b>48–72 hr</b>, then oral.</li><li>Maintenance: once daily at bedtime preferred.</li></ul>
+<ul><li>Acute episode may need <b>IM</b> and hospitalization.</li><li>Control usually in <b>48–72 hr</b>, then oral.</li><li>Dose individualized to condition and response.</li><li>Maintenance: once daily at bedtime preferred; needs close supervision and contact.</li></ul>
 `},
 
 {id:'b30',ch:'51',bp:30,title:'#30 Haloperidol: side effects',region:'brain',slides:'Ch 56: 8–10',
@@ -150,7 +153,7 @@ body:`
 <ul><li>Boxed: ↑ death in older adults with dementia-related psychosis (cardiovascular, infection).</li><li>Third-trimester exposure: newborn EPS and withdrawal.</li></ul>
 `},
 
-{id:'b31',ch:'51',bp:31,title:'#31 Clozapine: side effects',region:'brain',slides:'Ch 56: 11',
+{id:'b31',ch:'51',bp:31,title:'#31 Clozapine: side effects',region:'brain',slides:'Ch 56: 5, 11',
 kc:'Fatal agranulocytosis (watch ANC, report fever/sore throat), seizures, hyperglycemia and weight gain, myocarditis, severe constipation. Lower EPS risk.',
 body:`
 <h4>Boxed <span class=s>S11</span></h4>
@@ -160,14 +163,15 @@ body:`
 <h4>Monitor <b class=std>Std</b></h4>
 <ul><li><b>ANC</b>: baseline (at least 1500/mm³), weekly for 6 months, then less often. Fever, sore throat → call now.</li><li>Glucose, A1C, lipids, weight.</li><li>Chest pain, tachycardia, dyspnea → myocarditis.</li><li>Bowel pattern; fluids and fiber. Also drooling, sedation, orthostasis.</li></ul>
 <h4>Class <span class=s>S5, 11</span></h4>
-<p>Second-generation: <b>less EPS and tardive dyskinesia</b>; better for negative symptoms.</p>
+<p>Second-generation (atypical) prototype; newer nonphenothiazine. <b>Lower risk of EPS and tardive dyskinesia</b>; atypicals work better on negative symptoms. Action not clearly understood, thought to block dopamine receptors. Use: schizophrenia.</p>
+<div class=flag>Slide 11 gives dopamine blockade only. <b class=std>Std</b> Clozapine also strongly blocks serotonin (5-HT2A) receptors, which is part of why EPS risk is low.</div>
 `},
 
 {id:'b32',ch:'51',bp:32,title:'#32 Fluoxetine: how to take & who needs extra care',region:'brain',slides:'Ch 55: 8, 12, 19',
 kc:'Daily, in the morning; 2–4 weeks to work; do not stop suddenly. Extra care: children and young adults (suicidal ideation), diabetes (hypoglycemia), bleeding risk. Never with an MAOI.',
 body:`
 <h4>How to take</h4>
-<ul><li>Every day; improvement takes <b>2–4 weeks</b> <span class=s>S8</span>.</li><li>In the <b>morning</b> (insomnia) <b class=std>Std</b>; with food if GI upset <b class=std>Std</b>.</li><li>Do not stop suddenly; <b>taper over 6–8 weeks</b> <span class=s>S19</span>.</li></ul>
+<ul><li>Every day; improvement takes <b>2–4 weeks</b> <span class=s>S8</span>.</li><li>Insomnia is <b>worse with fluoxetine</b> <span class=s>S12</span> → take in the <b>morning</b> <b class=std>Std</b>; with food if GI upset <b class=std>Std</b>.</li><li>Oral; absorbed from the small bowel; extensively liver-metabolized → interacts with other liver-metabolized drugs <span class=s>S8</span>.</li><li>Do not stop suddenly; <b>taper over 6–8 weeks</b> <span class=s>S19</span>.</li></ul>
 <h4>Extra care <span class=s>S12</span></h4>
 <table class=t><tr><th>Who</th><th>Watch</th></tr>
 <tr><td><b>Children and young adults</b></td><td>Boxed: suicidal ideation</td></tr>
@@ -176,13 +180,14 @@ body:`
 <tr><td>On an <b>MAOI</b></td><td>Contraindicated: serotonin syndrome. Wait 5 weeks after fluoxetine before an MAOI <b class=std>Std</b></td></tr></table>
 <h4>Side effects <span class=s>S12</span></h4><p>GI upset, sexual dysfunction, anxiety, nervousness, insomnia.</p>
 <h4>Serotonin syndrome <span class=s>S12</span></h4><p>High fever, hypertension, agitation, delirium, seizures. Stop and get emergency care.</p>
-<h4>Uses <span class=s>S12</span></h4><p>First choice for depression; anxiety, OCD, bulimia, PMDD.</p>
+<h4>Drug <span class=s>S12</span></h4><p>SSRI prototype: blocks reabsorption (reuptake) of serotonin in the brain. <b>First choice</b> for depression (fewer serious adverse reactions than TCAs); also anxiety, OCD, bulimia nervosa, PMDD. Serotonin syndrome usually comes from combining serotonin drugs (for example SSRI + MAOI).</p>
 `},
 
-{id:'b33',ch:'51',bp:33,title:'#33 Venlafaxine: MOA',region:'brain',slides:'Ch 55: 13',
+{id:'b33',ch:'51',bp:33,title:'#33 Venlafaxine: MOA',region:'brain',slides:'Ch 55: 9, 13',
 kc:'SNRI: blocks reuptake of serotonin AND norepinephrine, raising both in the brain.',
 body:`
-<h4>Mechanism <span class=s>S13</span></h4><p><b>Prevents reuptake of serotonin and norepinephrine</b> → more of both available.</p>
+<h4>Mechanism <span class=s>S13</span></h4><p>SNRI prototype. <b>Prevents reuptake of serotonin and norepinephrine</b> → higher levels of both in the brain; both play an important part in mood.</p>
+<ul><li>Similar therapeutic effects to SSRIs; adverse effects may be greater <span class=s>S13</span>.</li><li>Use: standard first-line for depression and anxiety disorders <span class=s>S13</span>.</li><li>All antidepressants: normalize abnormal neurotransmission; the antidepressant effect is attributed to <b>changes in receptors</b> rather than in neurotransmitter amounts <span class=s>S9</span>.</li></ul>
 <h4>Contrast <span class=s>S11–15</span></h4>
 <table class=t><tr><th>Drug</th><th>Mechanism</th></tr>
 <tr><td>Fluoxetine (SSRI)</td><td>Blocks serotonin reuptake only</td></tr>
@@ -207,7 +212,8 @@ body:`
 <h4>Warning signs <b class=std>Std</b></h4>
 <p>Sudden severe headache, stiff neck, palpitations, sweating, vomiting → emergency. Keep the diet for 2 weeks after stopping.</p>
 <h4>Drug <span class=s>S14</span></h4>
-<ul><li>Third-line; binds MAO irreversibly.</li><li>Dysrhythmias, drowsiness, dizziness, sexual dysfunction, orthostatic hypotension.</li><li>No elective surgery; many drug interactions.</li></ul>
+<ul><li>MAOI prototype; third-line, rarely used.</li><li>Binds MAO irreversibly → ↑ epinephrine, norepinephrine, serotonin and dopamine in the CNS.</li><li>Dysrhythmias, drowsiness, dizziness, sexual dysfunction, orthostatic hypotension.</li><li>No elective surgery (hemodynamic instability); many drug-drug interactions.</li></ul>
+<div class=flag>Slide 14 lists "Dysthymias"; read as <b>dysrhythmias</b> (dysthymia is a mood disorder). The slide asks "foods that contain tyramine, including?": the food list above is <b class=std>Std</b>.</div>
 `},
 
 {id:'b35',ch:'51',bp:35,title:'#35 Bupropion: adverse effects',region:'brain',slides:'Ch 55: 15',
@@ -229,6 +235,8 @@ body:`
 <table class=t><tr><th>State</th><th>Benzodiazepine?</th></tr>
 <tr><td>Drunk now</td><td><b>No</b></td></tr>
 <tr><td>Withdrawing (tremor, agitation, high HR/BP)</td><td><b>Yes</b> <span class=s>Ch 54 S15</span></td></tr></table>
+<h4>Why it is dangerous</h4>
+<ul><li>Diazepam alone has a wide safety margin; <b>rarely fatal unless combined with opioids or alcohol</b> <span class=s>Ch 54 S14</span>.</li><li>Contraindications: <b>ETOH use</b>, other depressants, severe COPD, sleep apnea, severe hepatic disease <span class=s>Ch 54 S16</span>.</li><li>CNS-depression effects: drowsiness, memory problems, confusion, disinhibition, depression, restlessness, irritability <span class=s>Ch 54 S16</span>.</li><li>Boxed: misuse, abuse, addiction, life-threatening withdrawal; with opioids → respiratory arrest <span class=s>Ch 53 S15 · Ch 54 S14</span>.</li></ul>
 <h4>Overdose <span class=s>Ch 54 S16</span></h4><p>Labored breathing, weakness, stupor, coma → airway first, then <b>flumazenil</b>. Flumazenil can cause seizures in dependent clients <b class=std>Std</b>.</p>
 `},
 
@@ -236,7 +244,7 @@ body:`
 kc:'Short-term only. Longer use brings dependence: rebound insomnia 1–2 nights after stopping, and withdrawal if stopped abruptly after a week or more.',
 body:`
 <h4>Extended use <span class=s>S20</span></h4>
-<ul><li><b>Approved for short-term use only</b>; controlled substance.</li><li><b>Rebound insomnia</b> 1–2 nights after stopping.</li><li><b>Withdrawal symptoms</b> if stopped abruptly after a week or more.</li></ul>
+<ul><li>Nonbenzodiazepine: effects similar to benzodiazepines but structurally different; helps clients <b>fall asleep</b>.</li><li><b>Approved for short-term use only</b>; controlled substance.</li><li><b>Rebound insomnia</b> 1–2 nights after stopping.</li><li><b>Withdrawal symptoms</b> if stopped abruptly after a week or more.</li></ul>
 <h4>Other risks <span class=s>S20</span></h4>
 <ul><li>Daytime drowsiness, dizziness, nausea, <b>anterograde amnesia</b>, hallucinations.</li><li>Intentional overdose: <b>screen for depression</b>.</li></ul>
 <h4>Teaching <b class=std>Std</b></h4>
@@ -246,61 +254,68 @@ body:`
 {id:'x51a',ch:'51',bp:0,title:'Also on Ch 54: anxiety, insomnia, other sleep drugs',region:'brain',slides:'Ch 54: 2–21',
 kc:'SSRIs and other antidepressants are first-line for chronic anxiety; benzodiazepines are short-term. Baseline lab before a benzodiazepine: liver enzymes. Suvorexant: not with narcolepsy.',
 body:`
-<h4>Terms <span class=s>S2</span></h4><p>Anxiolytic (anxiety), sedative (calm), hypnotic (sleep): all CNS depressants; effect depends on dose.</p>
+<h4>Terms <span class=s>S2</span></h4><p>Anxiolytic (anti-anxiety), sedative (relaxes, eases agitation), hypnotic (produces sleep): all CNS depressants with similar effects; effect depends largely on dose. Anxiety and insomnia often coexist and overlap.</p>
 <h4>Anxiety <span class=s>S3–7</span></h4>
-<ul><li>Situational anxiety is normal and can motivate; a disorder impairs daily function. PTSD overlaps.</li><li>↑ norepinephrine, ↓ GABA; HPA axis, serotonin.</li><li>Muscle tension, restlessness, tremor; dyspnea, palpitations, sweating, GI upset; vigilance, insomnia.</li></ul>
-<h4>Insomnia <span class=s>S8–11</span></h4>
-<ul><li>Most common sleep disorder; chronic over 1 month; 57% of older adults.</li><li>Stages III–IV are deep, restorative sleep.</li><li>Fatigue, irritability, poor concentration; trying harder worsens it.</li></ul>
-<h4>Drug groups <span class=s>S12–13</span></h4><p>Benzodiazepines, nonbenzodiazepine hypnotics, orexin antagonists, OTC antihistamines, herbals. Chronic anxiety: <b>SSRIs, TCAs, newer antidepressants first</b>. Benzodiazepines not for children.</p>
-<h4>Diazepam <span class=s>S14–17</span></h4>
-<ul><li>Enhances GABA. Wide safety margin alone. Schedule IV; taper.</li><li>Anxiety, sleep, seizures, pre-op, alcohol withdrawal. Does not treat comorbid depression.</li><li>Older adults clear it slowly. Baseline: <b>liver enzymes</b>.</li></ul>
+<ul><li>Common; felt as nervousness, tension, worry when a situation threatens physical, emotional, social or economic well-being.</li><li>Everyday triggers: home, work, school, social activities, chronic illness. Episodic: acute illness, death, divorce, losing or starting a job, taking a test.</li><li><b>Situational anxiety</b>: normal; can motivate problem-solving and coping. <b>Anxiety disorder</b>: severe, prolonged, impairs ADLs. PTSD shares manifestations, drug therapy and nursing care.</li><li>Pathophysiology unknown: excess excitatory <b>norepinephrine</b>, deficient inhibitory <b>GABA</b>, HPA axis and corticotropin-releasing factor, serotonin system.</li><li>Motor tension: muscle tension, restlessness, trembling, fatigue. Autonomic overactivity: dyspnea, palpitations, tachycardia, sweating, dry mouth, dizziness, nausea, diarrhea. Vigilance (fearful, keyed up), poor concentration, irritability, insomnia.</li></ul>
+<h4>Sleep and insomnia <span class=s>S8–11</span></h4>
+<ul><li>Sleep: recurrent periods of less mental and physical activity, relatively unresponsive to stimuli; allows rest, energy, alertness on waking. Occasional sleeplessness is normal and not harmful.</li><li><b>Insomnia</b>: prolonged difficulty falling or staying asleep long enough to feel rested; most common sleep disorder; <b>chronic over 1 month</b>.</li><li>Chronic insomnia: <b>57% of older adults</b> (US); poor sleepers have almost 2× mortality from stroke, cancer, heart disease.</li><li>Causes: medical (chronic pain, fibromyalgia), neurologic (movement disorders, headaches), psychiatric and substance use, environment, stress, medications.</li><li>Stage I drowsiness → stages III–IV deep sleep: non-REM, nondreaming, physically restorative (↑ tissue repair, muscle protein synthesis, growth hormone; ↓ temperature, metabolic rate, glucose use, catabolic hormones).</li><li>Fatigue, low energy, irritability, poor work performance and concentration. Clients overfocus on not sleeping: the harder they try, the more agitated and awake they get.</li></ul>
+<div class=flag>Slide 10 uses the older stage I–IV scheme. <b class=std>Std</b> Current staging merges stages III and IV into one deep stage (N3).</div>
+<h4>Drug groups <span class=s>S12–13</span></h4>
+<ul><li>Sleep: benzodiazepines, nonbenzodiazepine hypnotics, dual orexin receptor antagonists, OTC aids (antihistamines alone or with pain relievers), herbal supplements.</li><li>Anxiety: benzodiazepines for <b>short-term</b> acute anxiety in stressful situations; <b>not recommended in children</b>. Chronic anxiety: <b>SSRIs, TCAs, newer antidepressants are first-line</b>.</li></ul>
+<h4>Diazepam (benzodiazepine prototype) <span class=s>S14–17</span></h4>
+<ul><li>Enhances the inhibitory effect of <b>GABA</b> → relieves anxiety, tension, nervousness; promotes sleep.</li><li>Wide margin of safety; rarely fatal unless combined with opioids or alcohol. <b>Schedule IV</b>; physiologic dependence; withdrawal if stopped abruptly → taper. Boxed: with opioids → respiratory arrest.</li><li>Uses: anxiety (long-term use raises tolerance, dependence, withdrawal; does not treat comorbid depression), hypnotic, anticonvulsant (acute), pre-op sedation, prevention of agitation and DTs in alcohol withdrawal, anxiety with depression, acute psychosis or mania. Often given with antidepressants, antipsychotics, mood stabilizers.</li><li>With opioid analgesics: start the analgesic dose low and raise gradually.</li><li>Older adults metabolize it more slowly.</li><li>Adverse: drowsiness, memory problems, confusion, disinhibition, depression, restlessness, irritability. Overdose (labored breathing, weakness, stupor, coma) → <b>flumazenil</b>.</li><li>Contraindicated: severe COPD, sleep apnea, ETOH use, severe hepatic disease, other depressants.</li><li>Slide quiz: baseline lab before a benzodiazepine = <b>liver enzymes</b> <span class=s>S17</span>.</li></ul>
+<h4>Nonbenzodiazepine hypnotics <span class=s>S18</span></h4><p>Only when insomnia causes significant distress and resists nondrug measures. Goal: relieve sleeplessness without dropping awareness, responsiveness or alertness below safe levels. No single prototype.</p>
 <table class=t><tr><th>Drug</th><th>Points <span class=s>S18–21</span></th></tr>
-<tr><td>Eszopiclone</td><td>Long-term OK; right before bed; no high-fat meal; amnesia, behavior change; controlled</td></tr>
-<tr><td>Ramelteon</td><td>Melatonin agonist; falling asleep; <b>not controlled</b>; ↓ testosterone; no alcohol or high-fat meal; long-term OK</td></tr>
-<tr><td>Zaleplon</td><td>7–10 days only; falling asleep; controlled</td></tr>
-<tr><td>Suvorexant (Belsomra)</td><td>Blocks orexin A and B; staying asleep; abnormal dreams, sleep paralysis, SI; <b>no narcolepsy</b></td></tr></table>
+<tr><td>Eszopiclone</td><td>Approved <b>long-term</b>; falls asleep faster and ↑ total sleep time, does not reduce night awakenings; rapid onset → take right before bed; acts on GABA receptors; high-fat meal delays onset; aggression, depression, anterograde amnesia; controlled</td></tr>
+<tr><td>Ramelteon</td><td>Melatonin agonist; for trouble falling asleep; rapid; <b>not controlled</b>; avoid high-fat meals; headache, fatigue, dizziness, nausea, ↓ testosterone; caution with depression or impaired breathing; no alcohol; long-term OK</td></tr>
+<tr><td>Zaleplon</td><td><b>7–10 days only</b>; helps get to sleep, may not ↑ total sleep or ↓ awakenings; enhances GABA; controlled (abuse); depression, dizziness, poor coordination, memory impairment; caution with breathing problems; no other depressants</td></tr>
+<tr><td>Zolpidem</td><td>Short-term only; see #37</td></tr>
+<tr><td>Suvorexant (Belsomra)</td><td>Dual orexin receptor antagonist: blocks wake-promoting orexin A and B (suppresses wake drive); to <b>maintain</b> sleep; abnormal dreams, drowsiness, headache, sleep paralysis, depression, SI; <b>contraindicated in narcolepsy</b></td></tr></table>
 `},
 
 {id:'x51b',ch:'51',bp:0,title:'Also on Ch 55: mood disorders, TCAs, lithium, others',region:'brain',slides:'Ch 55: 2–19',
 kc:'Antidepressants take 2–4 weeks and are tapered over 6–8 weeks. TCAs are the most toxic in overdose. Lithium level stays below 1.5 mEq/L.',
 body:`
 <h4>Disorders <span class=s>S2–6</span></h4>
-<ul><li>Depression: women 2× men; not normal aging. Persistent depressive disorder = chronic low-grade.</li><li>New agitation, insomnia, impulsivity, hostility or hypomania may signal worsening or suicidality.</li><li>Bipolar I: depression + mania. II: depression + hypomania. Cyclothymia: milder swings.</li></ul>
+<ul><li>Depression: most common mental illness; adults, also children and adolescents. Women 2× men. Not normal aging, though common in older adults. Persistent depressive disorder = chronic low-grade depression.</li><li>Causes: immune system, monoamine neurotransmitter dysfunction, neuroendocrine, genetic and environmental factors.</li><li>Worsening or suicidality signs: anxiety, agitation, panic attacks, insomnia, irritability, hostility, impulsivity, akathisia, hypomania, mania.</li><li>Bipolar: alternating depression and mania. I: major depression + mania. II: major depression + hypomania (more common in females). Cyclothymia: hypomania and depression below full criteria.</li><li>Bipolar cause: abnormal neurotransmitter or receptor function; altered neuron growth and survival in mood and memory areas. Mood swings, manic and depressive episodes.</li></ul>
 <h4>All antidepressants <span class=s>S7–10, 17–19</span></h4>
-<ul><li>2–4 weeks to work; liver metabolism, many interactions.</li><li>Used after 2+ weeks of impairing symptoms; also anxiety, enuresis, neuropathic pain.</li><li>Discontinuation syndrome: dizziness, GI upset, anxiety, sleep problems, headache; severe: aggression, hypomania, SI. Taper.</li><li>Choose by age, conditions, past response, adverse effects, cost, family history.</li></ul>
+<ul><li>Older: TCAs, MAOIs. Newer: SSRIs, SNRIs.</li><li>Equally effective, differ in adverse effects. <b>2–4 weeks</b> to work. Oral; small-bowel absorption; extensive liver metabolism → many interactions.</li><li>Use when depressive symptoms last <b>2+ weeks</b>, impair relationships or work, and occur independently of life events; also anxiety disorders, enuresis, neuropathic pain.</li><li>Choose by age, medical conditions, past response, adverse effects, cost, family history of use.</li><li>Toxicity: some are highly toxic and lethal in overdose. Treat: detect early, stop the drug, start treatment specific to the overdose.</li><li><b>Discontinuation syndrome</b> with sudden stop: flu-like (insomnia, nausea, imbalance, sensory disturbances, hyperarousal); dizziness, GI upset, lethargy or anxiety, dysphoria, sleep problems, headache for days to weeks; severe: aggression, hypomania, mood disturbance, suicidal tendencies. <b>Taper over 6–8 weeks</b>.</li></ul>
 <h4>Imipramine (TCA) <span class=s>S11</span></h4>
-<ul><li>Second-line; depression, enuresis.</li><li>Sedation, orthostasis, dysrhythmias, anticholinergic effects. Boxed SI (24 and under).</li><li>Overdose in 1–4 hr: death by cardiac or respiratory failure.</li><li>Abrupt stop: cholinergic rebound.</li></ul>
+<ul><li>Oldest; now <b>second-line</b>. Blocks reuptake of norepinephrine and serotonin.</li><li>Depression; enuresis (may help by blocking acetylcholine receptors).</li><li>Sedation, orthostatic hypotension, dysrhythmias, anticholinergic effects. Boxed: SI in clients 24 and younger.</li><li>Overdose 1–4 hr after: CNS depression, hypotension and other CV effects; death from cardiac or respiratory failure. <b>Most toxic in overdose</b>.</li><li>Abrupt stop: <b>cholinergic rebound</b> (hypersalivation, diarrhea, urinary urgency, cramping, sweating).</li></ul>
 <h4>Mirtazapine, trazodone <span class=s>S15</span></h4>
-<ul><li>Mirtazapine: drowsiness, ↑ appetite and weight, dry mouth; <b>agranulocytosis</b>; no CNS depressants or MAOIs.</li><li>Trazodone: mostly for sleep.</li></ul>
-<h4>Lithium <span class=s>S16</span></h4>
-<ul><li>Treats and prevents mania.</li><li>Metallic taste, hand tremor, nausea, diarrhea, polyuria, thirst, weakness, edema, weight gain; thyroid checks.</li><li>Levels several times weekly at first, then every 3 months; <b>below 1.5 mEq/L</b>; narrow window.</li><li>Therapeutic 0.6–1.2 mEq/L; keep salt and fluid intake steady; no NSAIDs <b class=std>Std</b>.</li></ul>
+<ul><li>Mirtazapine: ↑ norepinephrine and serotonin activity; ↓ agitation, anxiety, insomnia, headaches, depression. Drowsiness, ↑ appetite and weight, dizziness, dry mouth. No other CNS depressants or MAOIs. <b>Agranulocytosis and severe neutropenia</b>: monitor.</li><li>Trazodone: used more for sedation and sleep than depression.</li></ul>
+<div class=flag>Slide 15 says mirtazapine "increases norepinephrine and serotonin receptors". <b class=std>Std</b> It blocks presynaptic alpha2 receptors, which increases release of norepinephrine and serotonin.</div>
+<h4>Lithium carbonate <span class=s>S16</span></h4>
+<ul><li>Naturally occurring metallic salt. Affects synthesis, release and reuptake of several neurotransmitters; exact MOA unknown.</li><li>Mainly treats and prevents <b>manic episodes</b> of bipolar disorder.</li><li>Metallic taste, hand tremor, nausea, polyuria, polydipsia, diarrhea, muscle weakness, fatigue, edema, weight gain. Check thyroid more often.</li><li>Levels several times weekly at first, then every 3 months once stable; keep <b>below 1.5 mEq/L</b> (slide reads "meg/L").</li><li>Therapeutic dose for one client may be toxic for another; therapeutic only slightly below toxic; absorption and excretion vary widely.</li><li>Therapeutic 0.6–1.2 mEq/L; keep salt and fluid intake steady; no NSAIDs <b class=std>Std</b>.</li></ul>
 `},
 
 {id:'x51c',ch:'51',bp:0,title:'Also on Ch 56: psychosis, schizophrenia, goals',region:'brain',slides:'Ch 56: 2–8, 12–15',
 kc:'Positive symptoms = added (hallucinations, delusions). Negative = lost (pleasure, affect, motivation). Treat at least 1 year after a first episode.',
 body:`
 <h4>Psychosis <span class=s>S2–4</span></h4>
-<ul><li>Disorganized thought, hallucinations, delusions, blunted affect, bizarre or hostile behavior, decline in function.</li><li><b>Hallucination</b>: perceives what is not there. <b>Delusion</b>: fixed false belief.</li><li>Also seen in delirium and dementia.</li></ul>
-<table class=t><tr><th>Positive (↑ dopamine) <span class=s>S6</span></th><th>Negative (↓ dopamine) <span class=s>S7</span></th></tr>
-<tr><td>Hallucinations, delusions, disorganized speech, poor concentration, movement problems</td><td>Anhedonia, blunted affect, avolition, withdrawal, little speech, poor hygiene</td></tr></table>
-<ul><li>Sexes equally affected; starts adolescence/early adulthood, earlier in males <span class=s>S5</span>.</li><li>Chlorpromazine: first-generation prototype, mainly schizophrenia <span class=s>S8</span>.</li></ul>
+<ul><li>Acute or chronic severe disorder: disorganized thought, hallucinations, delusions, blunted or inappropriate emotion; bizarre behavior, agitation, aggression, hostility, combativeness, social withdrawal; decline from prior work and social function.</li><li><b>Hallucination</b>: perceives people or objects not present. Seen in delirium (sudden confusion over hours to days), dementias, schizophrenia, other psychoses.</li><li><b>Delusion</b>: false belief that persists without reason or evidence; indicates severe mental illness; common in schizophrenia, also delirium and dementia.</li></ul>
+<h4>Schizophrenia <span class=s>S5–7</span></h4>
+<ul><li>Group of related disorders; sexes equally affected; starts adolescence or early adulthood, earlier in males. Cause unknown; genetics strongly suspected. Dopamine, serotonin and glutamate systems involved. Onset gradual or sudden.</li><li>Antipsychotics work better on positive symptoms; <b>atypicals work better on negative</b>.</li></ul>
+<table class=t><tr><th>Positive (dopamine overactivity) <span class=s>S6</span></th><th>Negative (dopamine underactivity) <span class=s>S7</span></th></tr>
+<tr><td>Hallucinations, delusions, confused thoughts and disorganized speech, trouble concentrating, movement disorders</td><td>Anhedonia, trouble with speech, blunted affect, withdrawal, avolition, poor grooming and hygiene</td></tr></table>
+<ul><li>Chlorpromazine: first-generation co-prototype with haloperidol; primary use schizophrenia <span class=s>S8</span>.</li></ul>
 <h4>Goals <span class=s>S12–13</span></h4>
-<ul><li>Week 1: fewer symptoms, normal sleep and eating. Then self-care, socializing.</li><li>Long term: coping, function, prevent relapse.</li></ul>
+<ul><li>Relieve symptoms with minimal or tolerable adverse effects.</li><li>Acute, week 1: fewer symptoms, normal sleep and eating. Next: self-care and socialization.</li><li>Long term: coping with the environment, optimal self-care and ADLs, preventing acute episodes and hospitalizations.</li></ul>
 <h4>Duration <span class=s>S14–15</span></h4>
-<ul><li>At least 1 year after the first episode; 5 years or life after repeats.</li><li>Relapse is high when stopped. Low-dose maintenance prevents it.</li></ul>
+<ul><li>Given for years: relapse is high when stopped, most often by the client.</li><li>At least <b>1 year</b> after the first episode; at least <b>5 years or life</b> after multiple episodes.</li><li>Low-dose continuous maintenance prevents recurrence.</li></ul>
 `},
 
 {id:'x51d',ch:'51',bp:0,title:'Also on Ch 57: ADHD, narcolepsy, other drugs',region:'brain',slides:'Ch 57: 2–7, 11',
 kc:'ADHD symptoms must appear in 2 or more settings. Atomoxetine is not controlled (boxed suicidal ideation). Guanfacine lowers BP and HR.',
 body:`
 <h4>ADHD <span class=s>S2–4</span></h4>
-<ul><li>Diagnosed ages 3–8; 20–30% continue.</li><li>Inattention, impulsivity, overactivity in <b>2+ settings</b>.</li><li>Best outcome: behavior management + drugs. Goals: symptom control, learning, peer relations.</li></ul>
+<ul><li>One of the most common childhood mental disorders; diagnosed ages <b>3–8</b>; continues in <b>20–30%</b>; adult diagnosis has greatly increased.</li><li>Inattention, impulsiveness, overactivity in <b>2+ settings</b> (school, home, worship, recreation).</li><li>Hyperactivity: fidgeting, squirming, running or climbing when inappropriate, disruptive play. Inattention: messy work, careless mistakes, daydreaming. Worse when sustained attention is needed.</li><li>Can lead to low self-esteem and strained peer relations. Early diagnosis and treatment essential.</li><li>Best outcome: behavior management + drugs. Goals: control symptoms, facilitate learning, social development and peer relationships; treatment individualized.</li></ul>
 <h4>Narcolepsy <span class=s>S5–6</span></h4>
-<ul><li>Daytime sleep attacks, <b>cataplexy</b>, hypnagogic hallucinations, sleep paralysis. Not insomnia.</li><li>Regular sleep schedule, avoid shift work, short naps.</li></ul>
+<ul><li>Chronic daytime sleepiness and sleep attacks at inappropriate times (for example at work).</li><li><b>Cataplexy</b>: sudden loss of muscle tone, can be triggered by emotion. <b>Hypnagogic hallucinations</b>: vivid, often frightening dreamlike experiences while dozing, falling asleep or waking. <b>Sleep paralysis</b>: temporary inability to move or talk on waking.</li><li>Males and females equally; not insomnia.</li><li>Treatment individualized: prevent sleep deprivation, regular sleep and wake times, avoid shift work, short naps.</li></ul>
 <table class=t><tr><th>Drug</th><th>Points <span class=s>S11</span></th></tr>
-<tr><td>Atomoxetine (Strattera)</td><td>Selective NE reuptake inhibitor; second-line; <b>not controlled</b>; boxed SI in children/young adults</td></tr>
-<tr><td>Guanfacine</td><td>Antihypertensive; acts on prefrontal cortex; bradycardia, hypotension</td></tr>
-<tr><td>Sodium oxybate</td><td>Cataplexy and daytime sleepiness; boxed CNS depression and misuse</td></tr></table>
+<tr><td>Atomoxetine (Strattera)</td><td>Selective NE reuptake inhibitor; second-line for ADHD; low misuse and dependence risk, <b>not controlled</b>; boxed SI in children/young adults</td></tr>
+<tr><td>Guanfacine</td><td>Antihypertensive used for ADHD; thought to affect delay-related firing in the prefrontal cortex (behavioral inhibition); lowers BP and HR → bradycardia, hypotension</td></tr>
+<tr><td>Sodium oxybate</td><td>Sodium salt of GABA; cataplexy and excessive daytime sleepiness in narcolepsy; only when other means fail; boxed CNS depression, abuse and misuse</td></tr></table>
 `},
 
 {id:'x51e',ch:'51',bp:0,title:'Also on Ch 58: substance use basics',region:'brain',slides:'Ch 58: 2–10',
