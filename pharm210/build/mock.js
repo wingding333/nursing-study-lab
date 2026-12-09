@@ -16,7 +16,7 @@ function mkQuick(){const want={'52':2,'53':2,'54':1,'55':2,'56':2,'57':1,'58':3,
   const out=[];MKCH.forEach(c=>out.push(...src.filter(q=>mkChOf(q)===c).slice(0,want[c])));
   for(const q of src){if(out.length>=20)break;if(!out.includes(q))out.push(q)}return shuffle(out.slice(0,20))}
 function mkBuild(quick,ch){return quick?mkQuick():shuffle(mkPool(ch||'all'))}
-const mkName=(quick,ch)=>quick?'Quick 20':ch?'Ch '+ch+' mock':'Combined mock';
+const mkName=(quick,ch)=>quick?'Quick 20':ch?(ch.endsWith('b')?'Ch '+ch.slice(0,-1)+' Mock B':'Ch '+ch+' mock'):'Combined mock';
 VIEWS.mock=()=>{const hist=store.get('mockhist',[]);const last=hist.slice(-5).reverse();const pr=store.get('mkprog',null);const resume=pr&&Array.isArray(pr.list)&&pr.i<pr.list.length&&pr.i>0?pr:null;
   const all=mkPool('all').length,q20=Math.min(20,MKX.length);
   return `<div class=sec-h><h2>Mock exam</h2><p>Each answer is scored and its rationale shows right after you submit it. At the end you get your score by chapter and a review of every question.</p></div>
@@ -24,7 +24,7 @@ VIEWS.mock=()=>{const hist=store.get('mockhist',[]);const last=hist.slice(-5).re
   <div class=mk-pick><button class="mk-card" onclick="mkStart(false)" ${all?'':'disabled'}><b>${all}</b><span>Combined mock exam</span><small>Chapters 52–61 · shuffled each time</small></button>
   <button class="mk-card q20" onclick="mkStart(true)" ${q20?'':'disabled'}><b>${q20}</b><span>Quick 20</span><small>Mixed chapters · drawn fresh each time</small></button></div>
   <div class=sec-h><h2>By chapter</h2></div>
-  <div class=mk-pick>${MKCH.map(c=>{const n=mkPool(c).length;return `<button class="mk-card" data-mk="${c}" onclick="mkStart(false,'${c}')" ${n?'':'disabled style="opacity:.45"'}><b>${n}</b><span>Ch ${c} · ${esc(LEC[c].short)}</span><small>${n?'Questions · shuffled each time':'Not loaded yet'}</small></button>`}).join('')}</div>
+  <div class=mk-pick>${MKCH.map(c=>{const n=mkPool(c).length,nb=mkPool(c+'b').length;return `<button class="mk-card" data-mk="${c}" onclick="mkStart(false,'${c}')" ${n?'':'disabled style="opacity:.45"'}><b>${n}</b><span>Ch ${c} · ${esc(LEC[c].short)}</span><small>${n?'Mock A · shuffled each time':'Not loaded yet'}</small></button>`+(nb?`<button class="mk-card" data-mk="${c}b" onclick="mkStart(false,'${c}b')"><b>${nb}</b><span>Ch ${c} · ${esc(LEC[c].short)}</span><small>Mock B · all new questions</small></button>`:'')}).join('')}</div>
   ${last.length?`<div class=card><h3>Recent attempts</h3><div class=tablewrap><table class=t><tr><th>Date</th><th>Type</th><th>Total</th></tr>${last.map(a=>`<tr><td>${esc(a.d)}</td><td>${mkName(a.quick,a.chm)}</td><td><b>${a.p}%</b></td></tr>`).join('')}</table></div></div>`:''}
   <div id=mkhost></div>`};
 function mkResume(){if(mkRestore()){if(location.hash==='#mockrun')route();else location.hash='mockrun'}else{mkClear();route()}}

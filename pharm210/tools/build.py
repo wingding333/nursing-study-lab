@@ -11,7 +11,7 @@ def h(s): return re.sub(r'&(?=[#a-zA-Z0-9])','&amp;',s).replace('<','&lt;').repl
 def walk(v): return h(v) if isinstance(v,str) else [walk(x) for x in v] if isinstance(v,list) else v
 def bank():
     items,seen=[],set()
-    for name in [f'ch{n}' for n in range(52,62)]+['all']:
+    for name in [f'ch{n}' for n in range(52,62)]+['all']+[f'ch{n}b' for n in range(52,62)]:
         f=R/'bank'/f'{name}.json'
         if not f.exists(): print('WARNING bank file missing:',f.name); continue
         try: qs=json.loads(f.read_text())
@@ -36,7 +36,7 @@ def scale(m): return m.group(1)+re.sub(r'(?<![\w.])(\d*\.?\d+)px',r'calc(\1px*va
 css=re.sub(r'((?<![\w-])font(?:-size)?\s*:)([^;{}]+)',scale,css)
 out=t.replace('/*CSS*/',css).replace('/*DATA*/',data+order_js).replace('/*APP*/','\n'.join(js(f) for f in ['app.js','ui.js','qengine.js','qbank.js','cmp.js','glance.js','home2.js','intr_data.js','intr.js','mock.js','ngn.js','rf_data.js','focus.js','run.js']+sorted(x.name for x in b.glob('sw_*.js'))+sorted(x.name for x in b.glob('pm_*.js'))+sorted(x.name for x in b.glob('qb_*.js'))+sorted(x.name for x in b.glob('tr_*.js'))+sorted(x.name for x in b.glob('mk_*.js'))+['@bank']+sorted(x.name for x in b.glob('ng_*.js'))+sorted(x.name for x in b.glob('cmp_*.js'))+sorted(x.name for x in b.glob('mod_*.js') if x.name!='mod_burnsim.js')))
 out=out.replace('n316e4','n210e4')
-if PV: out=out.replace('</body>','<script>'+';'.join("VIEWS[%r]=()=>'<div class=card style=padding:28px><h2>Being added</h2><p>This section is being rewritten for Pharm Exam 4 and will appear in the next update. The guide and mock exams are ready now.</p></div>'"%v for v in PV)+'</script></body>',1)
+if PV: i=out.rfind('</body>'); out=out[:i]+('<script>'+';'.join("VIEWS[%r]=()=>'<div class=card style=padding:28px><h2>Being added</h2><p>This section is being rewritten for Pharm Exam 4 and will appear in the next update. The guide and mock exams are ready now.</p></div>'"%v for v in PV)+'</script>')+out[i:]
 (R/'dist').mkdir(exist_ok=True)
 p=R/'dist'/'index.html';p.write_text(out);print(len(out))
 # real rigged nurse model (loaded at runtime from ./nurse.b64.txt, base64 because artifact hosting does not serve .glb; the page falls back to the procedural runner without it)
