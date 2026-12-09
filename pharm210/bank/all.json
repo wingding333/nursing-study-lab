@@ -684,12 +684,12 @@
   "fx": "Question a steroid-only eye drop for bacterial conjunctivitis",
   "stem": "Sunita, 44, has a red eye with thick yellow discharge and lids stuck shut on waking. Bacterial conjunctivitis is diagnosed. Which prescription should the nurse question?",
   "st": "Separate drugs that kill organisms from drugs that only quiet inflammation.",
-  "src": "Std",
+  "src": "Ch 59 S10, S11",
   "o": [
    [
-    "Discarding the eye makeup used this week",
+    "Acetaminophen by mouth for eye discomfort",
     0,
-    "Contaminated products can reinfect the eye."
+    "An analgesic for discomfort is reasonable."
    ],
    [
     "Ciprofloxacin ophthalmic drops",
@@ -699,12 +699,12 @@
    [
     "Dexamethasone eye drops as the only medication",
     1,
-    "A steroid alone suppresses immune response without treating the bacteria; it is used for allergic conjunctivitis and iritis."
+    "A steroid treats allergic conjunctivitis and iritis; it does not treat bacteria."
    ],
    [
-    "A separate clean cloth for wiping each eye",
+    "Wait 5 minutes between any two eye drops",
     0,
-    "This limits spread of infection."
+    "Multiple drops need 5- to 10-minute intervals."
    ]
   ]
  },
@@ -713,30 +713,30 @@
   "mk": "all",
   "tp": "b18",
   "fmt": "mc",
-  "fx": "Recognize systemic anticholinergic toxicity from atropine eye drops",
-  "stem": "A clinic nurse is monitoring four clients after eye medications. Which client requires immediate follow-up?",
-  "st": "Local discomfort is expected; whole-body signs are not.",
-  "src": "Std",
+  "fx": "Atropine causes mydriasis, which causes photophobia",
+  "stem": "Tess, 31, had atropine drops instilled before a refraction exam and asks why light hurts. Which explanation is accurate?",
+  "st": "Link the drug action to the side effect.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Pia, 3, after atropine drops: flushed, 39.1 C (102.4 F), HR 178, confused",
+    "The drug dilates the pupil, so more light enters the eye.",
     1,
-    "Fever, flushing, marked tachycardia and confusion show systemic atropine toxicity, to which young children are especially prone."
+    "Atropine blocks acetylcholine and causes mydriasis, which causes photophobia."
    ],
    [
-    "Hollis, 50, after atropine drops: reports glare and wants the blinds closed",
+    "The drug constricts the pupil and strains the eye.",
     0,
-    "Photophobia is expected with mydriasis and improves with sunglasses."
+    "Constriction (miosis) is caused by pilocarpine."
    ],
    [
-    "Stuart, 72, after bimatoprost drops: eyes are tearing",
+    "The drug raises eye pressure, which causes light pain.",
     0,
-    "Tearing is a listed local effect and is not urgent."
+    "This does not explain photophobia from atropine."
    ],
    [
-    "Mina, 36, after atropine drops: print looks blurry",
+    "The drug is an allergen that inflames the eye.",
     0,
-    "Blurred vision from cycloplegia is expected."
+    "Photophobia is expected, not allergic."
    ]
   ]
  },
