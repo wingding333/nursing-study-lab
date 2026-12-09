@@ -5,6 +5,23 @@ G.push(
 {id:'b1',ch:'50',bp:1,title:'#1 Cluster & tension headache: risk factors',region:'brain',slides:'Ch 52: 2, 3, 5',
 kc:'Cluster = severe one-sided pain behind the eye, same time every day for several weeks; stress can trigger it. Tension = most common headache, mild, intermittent, indistinct; stress triggers it.',
 body:`
+<h4>Learn it <span class=s>Ch 52 S2, S3</span></h4>
+<p><b>The problem.</b> Both are "primary" headaches: no tumor or bleed causes them. <b>Tension</b> headache is the everyday one: stress and tight head, neck and jaw muscles produce a mild, dull, band-like ache on both sides <b class=std>Std</b>. <b>Cluster</b> headache is rare and brutal: a nerve-and-blood-vessel storm around one eye that switches on at the same clock time every day for weeks.</p>
+<p><b>How to tell them apart.</b> Think <b>"cluster = clock, one eye, can't sit still."</b> The attack lands at the same hour, sits behind one eye, and the same-side eye tears and reddens, the nose runs, the lid droops. The client paces or rocks. Tension = "a tight hat": mild, both sides, the client keeps working through it.</p>
+<p><b>Why the risk factors make sense.</b></p>
+<ul>
+<li><b>Stress</b> triggers both (slide). It tightens muscles (tension) and disrupts the body clock that times cluster attacks <b class=std>Std</b>.</li>
+<li>Cluster attacks seem to involve <b>dilated cranial vessels</b>. So anything that dilates vessels can set one off during a cluster period: <b>alcohol</b> and <b>nitroglycerin</b> <b class=std>Std</b>. The same logic explains why oxygen, a vessel constrictor, helps (#2).</li>
+<li>Cluster leans <b>male, 20–50, smoker</b> <b class=std>Std</b>. Tension leans toward <b>anxiety, poor sleep, skipped meals, eyestrain, poor posture, jaw clenching</b>: all "muscle stays tight" causes <b class=std>Std</b>.</li>
+</ul>
+<p><b>What the nurse does with it.</b> Tension: rest, relaxation, stress reduction first, then acetaminophen, aspirin or an NSAID (slide). Cluster: teach the client to avoid alcohol during a cluster period and to start oxygen at onset <b class=std>Std</b>.</p>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: a short history, then "which factor places this client at risk for (cluster or tension) headache?" or "which finding supports cluster headache?"</p>
+<p>Worked example: a 41-year-old male bartender drinks two beers after his shift; within an hour he has stabbing pain behind his left eye, a watery left eye, and he cannot stop walking around the room. This happened at the same hour every night for 3 weeks. Reasoning: one-sided + behind the eye + same time daily + restless = cluster. The factor to flag is <b>alcohol during a cluster period</b> (a vasodilator). Bilateral pressure, missed meals and eyestrain would point to tension instead.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Migraine vs cluster:</b> migraine clients lie still in a dark, quiet room; cluster clients pace.</li>
+<li><b>"Severe = tension":</b> tension is the <b>most common</b> and <b>mild</b> one; severe and one-sided is cluster.</li>
+<li><b>Stress as a distractor:</b> it is a trigger for <b>both</b>, so it cannot be the answer that tells them apart.</li></ul></div>
 <h4>On the slides <span class=s>Ch 52 S2</span></h4>
 <table class=t><tr><th></th><th>Cluster</th><th>Tension-type</th></tr>
 <tr><td>Pain</td><td><b>Severe, unilateral</b>, orbitotemporal area; client reports <b>pain behind the eye</b></td><td><b>Mild</b>, intermittent, often indistinct</td></tr>
@@ -24,6 +41,23 @@ body:`
 {id:'b2',ch:'50',bp:2,title:'#2 Why 100% O2 helps cluster headache',region:'brain',slides:'Ch 52: 3, 5',
 kc:'The high oxygen concentration causes cerebral vasoconstriction, which aborts the cluster attack. Give 100% O2 at 12–15 L/min by non-rebreather; subcutaneous sumatriptan 6 mg if oxygen is not enough.',
 body:`
+<h4>Learn it <span class=s>Ch 52 S3, S5</span></h4>
+<p><b>The problem.</b> During a cluster attack the blood vessels around one eye and temple are <b>widened (dilated)</b> and the nerves around them are firing pain signals. Wide, throbbing vessels = pain.</p>
+<p><b>How oxygen fixes it.</b> Blood vessels in the brain respond to oxygen levels. Low oxygen tells them to open up to bring more blood; <b>very high oxygen tells them to tighten</b>. Breathing <b>100% oxygen</b> floods the blood with O2, so the cranial vessels <b>constrict</b>, the throbbing stops and the attack breaks, often within about 15 minutes. The slide says it in one line: <b>the high oxygen concentration causes cerebral vasoconstriction</b>.</p>
+<p><b>Why each rule follows.</b></p>
+<ul>
+<li><b>Non-rebreather at 12–15 L/min</b> (slide): you need close to 100%. A nasal cannula mixes in room air, so it cannot get there <b class=std>Std</b>.</li>
+<li><b>Start at onset</b>: attacks last 45–60 minutes in the slide case, so the rescue has to work fast. That is also why <b>SC</b> sumatriptan is the backup, not an oral pill <b class=std>Std</b>.</li>
+<li><b>Very safe</b>: no drug, so no cardiac or interaction risk. Fire safety still applies (no smoking or flame near O2) <b class=std>Std</b>.</li>
+<li><b>Caution in COPD with CO2 retention</b>: high O2 can blunt the drive to breathe in those clients <b class=std>Std</b>.</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "the client asks why oxygen helps his headache" or "which statement shows understanding of oxygen therapy?"</p>
+<p>Worked example: a client in a cluster attack says, "Why are you giving me oxygen? My lungs are fine." Best reply: <b>"High-concentration oxygen narrows the swollen blood vessels in your head, which stops the attack."</b> Reasoning: the answer must name <b>vasoconstriction</b>. Distractors like "it raises your oxygen saturation" or "it relaxes your muscles" are true-sounding but not the mechanism; his saturation is already normal.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>"Oxygen dilates vessels to bring more blood":</b> backwards. High O2 <b>constricts</b>.</li>
+<li><b>Nasal cannula at 2–4 L/min:</b> wrong device and dose; it is 100% by non-rebreather.</li>
+<li><b>Verapamil as the rescue:</b> verapamil is daily <b>prevention</b>, not the attack treatment <b class=std>Std</b>.</li></ul></div>
 <h4>Mechanism <span class=s>Ch 52 S3</span></h4>
 <p>Cluster headache treatment = <b>subcutaneous sumatriptan and 100% FiO2</b>. <b>The high oxygen concentration causes cerebral vasoconstriction</b> → dilated cranial vessels narrow → relief.</p>
 <h4>Slide question: best first-line acute treatment <span class=s>Ch 52 S5</span></h4>
@@ -46,6 +80,25 @@ body:`
 {id:'b3',ch:'50',bp:3,title:'#3 Sumatriptan: contraindications',region:'brain',slides:'Ch 52: 10, 11',
 kc:'No sumatriptan with coronary artery disease or severe hepatic impairment (it constricts vessels). Monitor BP and chest pain. Do not combine with other serotonin-raising drugs (serotonin syndrome).',
 body:`
+<h4>Learn it <span class=s>Ch 52 S10, S11</span></h4>
+<p><b>The problem.</b> In a migraine, the nerves around the brain's blood vessels fire and the vessels <b>swell and throb</b>; that causes the pounding pain, nausea and light/sound sensitivity <b class=std>Std</b>.</p>
+<p><b>How sumatriptan fixes it.</b> It acts like serotonin at 5-HT1D receptors (slide) and <b>squeezes the swollen cranial vessels back down</b>. Picture a garden hose that ballooned out; sumatriptan clamps it back to normal size. Pain, nausea, photophobia and phonophobia ease.</p>
+<p><b>The catch: it does not only squeeze head vessels.</b> It can also narrow <b>coronary arteries</b> and raise <b>blood pressure</b> <b class=std>Std</b>. Every contraindication follows from that:</p>
+<ul>
+<li><b>Coronary artery disease</b> (slide), angina, prior MI, stroke/TIA, peripheral vascular disease, uncontrolled hypertension <b class=std>Std</b>: these arteries are already narrow. Squeeze them further → ischemia, MI, stroke.</li>
+<li><b>Monitor BP and ask about chest pain</b> (slide) after every dose, for the same reason.</li>
+<li><b>Severe hepatic impairment</b> (slide): the liver clears it; a failing liver lets the level build up → stronger vessel effects <b class=std>Std</b>.</li>
+<li><b>Serotonin syndrome</b> (slide): it is a serotonin agonist. Add an SSRI, SNRI or MAOI and serotonin piles up (agitation, fever, clonus) <b class=std>Std</b>.</li>
+<li><b>Not within 24 h of ergotamine or another triptan</b> <b class=std>Std</b>: two vasoconstrictors stack.</li>
+<li><b>Take at onset</b> (slide): it aborts an attack in progress; it does not prevent one.</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: a list of clients or history findings, then "which client should not receive sumatriptan?" or "which finding should the nurse report before giving it?"</p>
+<p>Worked example: four clients with migraine. One takes levothyroxine, one has seasonal allergies, one had a <b>cardiac stent placed last year</b>, one is 22 and on oral contraceptives. Reasoning: a stent means coronary artery disease. Sumatriptan constricts vessels, including coronaries → the stent client is the one to question. The others have no vessel-narrowing problem.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>"Take daily to prevent migraines":</b> sumatriptan is abortive. Preventives are propranolol, TCAs, valproate (Ch 52 S14).</li>
+<li><b>Hypotension as the worry:</b> the BP concern is <b>hypertension</b>.</li>
+<li><b>Kidney disease as the slide contraindication:</b> the slide pair is <b>CAD and severe hepatic impairment</b>.</li></ul></div>
 <h4>Why the contraindications exist <span class=s>Ch 52 S10</span></h4>
 <p>Triptan prototype. Binds <b>5-HT1D serotonin receptors → vascular constriction of cranial blood vessels</b> → relieves migraine pain. Also relieves the <b>nausea, vomiting, photophobia and phonophobia</b> of migraine. Constriction is the hazard in vascular disease.</p>
 <div class=flag>Slide vs standard: the slide names only 5-HT1D. Standard: sumatriptan is a <b>5-HT1B/1D agonist</b> (1B = vessel constriction) <b class=std>Std</b>. Answer with the slide's version on the exam.</div>
@@ -69,6 +122,23 @@ body:`
 {id:'b4',ch:'50',bp:4,title:'#4 Naproxen: risk factors',region:'brain',slides:'Ch 52: 6, 11',
 kc:'Boxed warning: cardiovascular events and GI bleeding. Do not give with aspirin/NSAID allergy, pregnancy, lactation; avoid with renal disease. Caution: asthma, CV dysfunction, HTN, GI bleeding, peptic ulcer.',
 body:`
+<h4>Learn it <span class=s>Ch 52 S6</span></h4>
+<p><b>The problem.</b> Headache pain is partly driven by <b>prostaglandins</b>, chemical messengers that inflame and sensitize pain nerves <b class=std>Std</b>.</p>
+<p><b>How naproxen fixes it.</b> It blocks the <b>COX enzymes</b> that make prostaglandins → less inflammation → less pain <b class=std>Std</b>. The problem: prostaglandins are not only pain messengers. They also do protective jobs. Block them everywhere and you lose the protection. <b>That one idea explains every risk factor on the slide</b>:</p>
+<ul>
+<li><b>Stomach</b>: prostaglandins keep the protective mucus layer and blood flow in the stomach lining. Lose them → <b>GI bleeding, ulcer</b> (boxed). So caution with <b>peptic ulcer or prior GI bleed</b>, and risk rises with alcohol, steroids, anticoagulants, older age <b class=std>Std</b>.</li>
+<li><b>Kidneys</b>: prostaglandins keep the arteries into the kidney open. Lose them → less kidney blood flow → kidney injury. So <b>avoid with renal disease</b> (slide).</li>
+<li><b>Heart and vessels</b>: the balance between clot-promoting and clot-preventing prostaglandins shifts, and the body holds sodium and water → <b>MI, stroke, hypertension</b> (boxed). So caution with <b>CV dysfunction and HTN</b> <b class=std>Std</b>.</li>
+<li><b>Lungs</b>: blocking COX pushes the raw material toward <b>leukotrienes</b>, which tighten airways → <b>bronchospasm</b> in sensitive clients. So caution with <b>asthma</b>, and <b>aspirin/NSAID allergy is a contraindication</b> (slide) <b class=std>Std</b>.</li>
+<li><b>Pregnancy</b>: prostaglandins keep the fetal ductus arteriosus open; NSAIDs late in pregnancy can close it early <b class=std>Std</b>. Slide: contraindicated in pregnancy and lactation.</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which history finding puts this client at highest risk from naproxen?" or "which client should the nurse question the prescription for?"</p>
+<p>Worked example: a 63-year-old wants naproxen for headaches. His history: well-controlled hypothyroidism, cataract surgery, <b>a bleeding duodenal ulcer two years ago</b>, and daily low-dose aspirin. Reasoning: naproxen strips the stomach's prostaglandin protection, and aspirin adds bleeding risk. The ulcer history plus aspirin is the highest-risk finding; thyroid and cataract history are unrelated to prostaglandins.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>"Take on an empty stomach for faster relief":</b> take it with food to protect the stomach <b class=std>Std</b>.</li>
+<li><b>Mixing up levels:</b> aspirin/NSAID allergy, pregnancy, lactation = <b>contraindicated</b>; renal disease = <b>avoid</b>; asthma, HTN, CV disease, ulcer = <b>caution</b>.</li>
+<li><b>Expected vs red flag:</b> mild dyspepsia is expected (slide); <b>black tarry stools or coffee-ground vomit</b> = GI bleed, report now <b class=std>Std</b>.</li></ul></div>
 <h4>Use <span class=s>Ch 52 S6</span></h4><p>NSAID prototype (naproxen / naproxen sodium). Reduces pain of an <b>acute migraine/headache</b>.</p>
 <div class=flag>Boxed warning <span class=s>Ch 52 S6</span>: naproxen sodium increases risk of <b>cardiovascular events</b> and <b>GI bleeding</b>.</div>
 <h4>Risk sorting <span class=s>Ch 52 S6</span></h4>
@@ -87,6 +157,25 @@ body:`
 {id:'b38',ch:'50',bp:38,title:'#38 Phenytoin: teaching',region:'brain',slides:'Ch 53: 19, 20, 23',
 kc:'Never stop suddenly. Regular dental checkups (gingival hyperplasia). Medical alert bracelet. Contraception (birth defects). Drug levels: low = seizure risk; high = nystagmus, lethargy, coma, death.',
 body:`
+<h4>Learn it <span class=s>Ch 53 S19, S20</span></h4>
+<p><b>The problem.</b> A seizure is a burst of <b>too many neurons firing at once</b>, like a crowd all shouting together. Each neuron fires when <b>sodium rushes in</b> through its sodium channels <b class=std>Std</b>.</p>
+<p><b>How phenytoin fixes it.</b> It <b>delays sodium influx</b> (slide). Think of it as a slow-closing door on each neuron: after it fires, the door stays shut a little longer, so the neuron cannot fire rapid-fire bursts. The storm cannot spread.</p>
+<p><b>Why each teaching point follows.</b></p>
+<ul>
+<li><b>Never stop suddenly</b>: the brain has adjusted to the brake. Pull it away → rebound firing → seizures, even <b>status epilepticus</b> (Ch 53 S10).</li>
+<li><b>Drug levels</b>: the safe window is narrow (<b>10–20 mcg/mL</b> <b class=std>Std</b>). Too little brake → <b>seizures</b>. Too much brake → the <b>cerebellum</b> (balance and eye control) slows first → <b>nystagmus</b>, then ataxia, lethargy, coma (slide). A small dose change can jump the level a lot because the liver's ability to clear it saturates <b class=std>Std</b>.</li>
+<li><b>Dental checkups</b>: phenytoin makes gum tissue overgrow (<b>gingival hyperplasia</b>), especially in children (slide). Brushing and flossing limit it <b class=std>Std</b>.</li>
+<li><b>Contraception</b>: it causes <b>birth defects</b> (slide). It also revs up liver enzymes that break down hormonal birth control, so the pill fails more easily → add a barrier method <b class=std>Std</b>.</li>
+<li><b>Bone health</b>: the same enzyme boost speeds vitamin D breakdown → less calcium absorbed → <b>osteoporosis</b> with long-term use (slide).</li>
+<li><b>Medical alert bracelet</b>: if a seizure happens in public, responders know why (slide).</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which statement by the client indicates understanding of discharge teaching?" or "which statement requires further teaching?"</p>
+<p>Worked example: a 19-year-old college student on phenytoin says four things. (A) "I'll see my dentist every 6 months." (B) "I'll wear my bracelet to class." (C) "<b>When I've been seizure-free for a while, I can just stop taking it.</b>" (D) "I'll use condoms along with my pill." Reasoning: A, B and D match the mechanism-based teaching. C removes the brake abruptly → rebound seizures → C needs further teaching.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Nystagmus as "expected, keep going":</b> new nystagmus means the level is <b>too high</b>; check the level.</li>
+<li><b>Gingival hyperplasia → "stop the drug":</b> the answer is <b>oral hygiene and dental visits</b>, not stopping.</li>
+<li><b>Valproate's level (50–100) vs phenytoin's (10–20):</b> do not swap them.</li></ul></div>
 <h4>Drug <span class=s>Ch 53 S19</span></h4>
 <ul><li>Hydantoin prototype; <b>oldest and most widely used</b> antiepileptic; often the <b>drug of choice, especially in adults</b>.</li>
 <li>Action: <b>stabilizes the neuronal membrane by delaying sodium influx</b> into neurons, preventing excitability from excessive stimulation.</li>
@@ -116,6 +205,24 @@ body:`
 {id:'b39',ch:'50',bp:39,title:'#39 Valproate: severe risk',region:'brain',slides:'Ch 53: 21, 22',
 kc:'Most life-threatening: pancreatitis and hepatic failure. Boxed warnings: stop at any sign of pancreatitis; teratogen (neural tube defects, use 2 forms of birth control); bleeding/bruising (check platelets and clotting times).',
 body:`
+<h4>Learn it <span class=s>Ch 53 S21, S22</span></h4>
+<p><b>The problem.</b> Seizures = neurons firing too much. <b>GABA</b> is the brain's main "calm down" signal. Some seizure types, like <b>absence seizures</b>, need a broad brake across the whole brain <b class=std>Std</b>.</p>
+<p><b>How valproate fixes it.</b> It is thought to <b>boost GABA's effect</b> (slide), turning up the brain's own volume on "calm down," so electrical activity drops. It is a broad-spectrum drug: absence, Lennox–Gastaut, migraine prevention.</p>
+<p><b>Why the severe risks happen.</b> Valproate is processed by the <b>liver</b>, and its byproducts can injure organs <b class=std>Std</b>. Organize the four big risks as "<b>Liver, Pancreas, Baby, Blood</b>":</p>
+<ul>
+<li><b>Liver failure</b>: the drug can poison liver cells → jaundice, dark urine, rising LFTs. Hence the contraindication in <b>significant hepatic impairment</b> (slide) and LFT monitoring <b class=std>Std</b>. Ammonia can also rise (confusion, lethargy) <b class=std>Std</b>.</li>
+<li><b>Pancreatitis</b>: can come on fast and kill. Any <b>severe abdominal pain, nausea, vomiting, anorexia</b> → hold and report; slide says <b>discontinue at any sign</b>.</li>
+<li><b>Baby</b>: it interferes with early neural tube closure (week 3–4 of pregnancy, often before the client knows) → <b>neural tube defects</b> like spina bifida. Hence <b>2 forms of birth control</b> (slide).</li>
+<li><b>Blood</b>: it lowers <b>platelets</b> and alters bleeding time → bruising, hemorrhage. Hence <b>platelet counts and clotting times</b> (slide).</li>
+</ul>
+<p><b>Most life-threatening</b> (slide): <b>pancreatitis and hepatic failure</b>.</p>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which finding requires immediate follow-up?" or "which assessment is the priority?" in a client on valproate.</p>
+<p>Worked example: a 35-year-old on valproate for 6 weeks reports mild hand tremor, weight gain of 1.5 kg (3.3 lb), drowsiness after the evening dose, and <b>steady upper abdominal pain spreading to her back with repeated vomiting</b>. Reasoning: tremor, weight gain and sedation are known, non-urgent effects. Abdominal pain to the back with vomiting = possible <b>pancreatitis</b>, which the boxed warning says to act on now (hold drug, notify provider, expect serum amylase/lipase <b class=std>Std</b>).</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Gingival hyperplasia:</b> that is <b>phenytoin</b>, not valproate.</li>
+<li><b>Nausea alone = pancreatitis:</b> GI upset is common early. Pancreatitis = <b>severe abdominal pain</b> with vomiting/anorexia.</li>
+<li><b>"One reliable birth control method is enough":</b> the slide says <b>two</b>.</li></ul></div>
 <h4>Drug <span class=s>Ch 53 S21</span></h4>
 <ul><li>Valproate (Depakote, Depakote ER). Exact action not understood; thought to <b>increase GABA effects</b>, decreasing electrical activity.</li>
 <li>Use: alone or with other antiseizure drugs for <b>simple and complex absence seizures</b>, and seizures of <b>Lennox–Gastaut syndrome</b> (rare, severe childhood-onset epilepsy: many hard-to-treat seizure types, distinct brain wave patterns, developmental delay).</li>
@@ -137,6 +244,26 @@ body:`
 {id:'b40',ch:'50',bp:40,title:'#40 Baclofen: side effects',region:'muscle',slides:'Ch 53: 25, 26, 27',
 kc:'Transient drowsiness, dizziness, weakness, fatigue, confusion, headache, insomnia, hypotension, urinary frequency; blood sugar can rise (may need an oral hypoglycemic).',
 body:`
+<h4>Learn it <span class=s>Ch 53 S25–S27</span></h4>
+<p><b>The problem.</b> In <b>multiple sclerosis</b> and spinal cord injury, the brain's "relax" messages down the spinal cord are damaged. Without that brake, spinal reflexes fire unchecked and muscles stay stiff and jerky: <b>spasticity</b> <b class=std>Std</b>.</p>
+<p><b>How baclofen fixes it.</b> It is a <b>GABA derivative</b>: it mimics the nervous system's calming signal inside the spinal cord and <b>reduces impulse transmission from the spinal cord to skeletal muscle</b> (slide). The overactive reflex loop quiets down and the muscles loosen.</p>
+<p><b>Why the side effects follow.</b> Baclofen does not stay only in the spinal cord. GABA-like calming also reaches the brain and other systems <b class=std>Std</b>:</p>
+<ul>
+<li><b>Brain slows down</b> → <b>drowsiness</b> (usually transient, slide), dizziness, fatigue, confusion, headache. Teach: no driving until effects are known; no alcohol or other CNS depressants <b class=std>Std</b>.</li>
+<li><b>Muscles relax "too well"</b> → <b>weakness</b>. That is why the class goal is relief <b>without impairing self-care</b> (Ch 53 S26).</li>
+<li><b>Vessel tone drops</b> → <b>hypotension</b>. Teach: rise slowly <b class=std>Std</b>.</li>
+<li><b>Bladder</b> → <b>urinary frequency</b> (slide).</li>
+<li><b>Blood sugar can rise</b> (slide) → a diabetic client may need closer glucose checks or an oral hypoglycemic.</li>
+<li><b>Never stop abruptly</b>: the spinal cord has adapted to the brake. Remove it → <b>rebound spasticity, hallucinations, high fever, seizures</b> <b class=std>Std</b>.</li>
+</ul>
+<p><b>Contraindication logic.</b> Baclofen works on <b>spasticity from the nervous system</b>, not on muscle spasm caused by joint disease, so it is not used for <b>rheumatic disorders</b> (slide). Clients who must stay <b>fully alert</b> or have <b>respiratory depression</b> are poor candidates because it is a CNS depressant (S26).</p>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which adverse effect should the nurse teach the client to expect?" or "which finding should be reported?"</p>
+<p>Worked example: a 46-year-old with MS starts baclofen. Day 3 she reports sleepiness that is already easing, needing to urinate more often, lightheadedness when she stands fast, and her fingerstick glucose has crept from 110 to 168 mg/dL (fasting normal 70–99 mg/dL) on her type 2 diabetes meter. Reasoning: drowsiness is <b>transient</b> and expected; urinary frequency and orthostatic dizziness are known effects with simple teaching. The <b>rising glucose in a diabetic client</b> is the effect that needs provider follow-up, because her diabetes regimen may need adjusting (slide).</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>Hypertension:</b> baclofen causes <b>hypotension</b>.</li>
+<li><b>Low blood sugar:</b> the slide effect is <b>elevated</b> blood sugar.</li>
+<li><b>Urinary retention:</b> the slide lists <b>urinary frequency</b>.</li></ul></div>
 <h4>Drug <span class=s>Ch 53 S27</span></h4>
 <ul><li>GABA derivative skeletal muscle relaxant. <b>Exact mechanism unknown</b>; appears to <b>reduce impulse transmission from the spinal cord to skeletal muscle</b> → fewer spasms.</li>
 <li>Use: primarily <b>spasticity of multiple sclerosis</b>.</li></ul>
@@ -157,6 +284,26 @@ body:`
 {id:'b41',ch:'50',bp:41,title:'#41 Gabapentin: guidance',region:'brain',slides:'Ch 53: 17, 18',
 kc:'Do not stop abruptly. Take with food to lessen GI upset. Watch for dizziness, somnolence, ataxia and suicidal ideation.',
 body:`
+<h4>Learn it <span class=s>Ch 53 S17, S18</span></h4>
+<p><b>The problem.</b> In partial seizures and in nerve pain (like <b>postherpetic neuralgia</b> after shingles), nerves are <b>overexcitable</b>: they keep sending signals they should not <b class=std>Std</b>.</p>
+<p><b>How gabapentin fixes it.</b> The slide says it <b>inhibits postsynaptic responses and blocks post-tetanic potentiation</b>. Plain version: it turns down the volume at the connection between nerves, so a burst of firing cannot "amplify" itself. Fewer runaway signals → fewer seizures and less burning nerve pain. (Standard detail: it binds a calcium-channel subunit and reduces release of excitatory transmitters <b class=std>Std</b>.)</p>
+<p><b>Why the guidance follows.</b></p>
+<ul>
+<li><b>Do not stop abruptly</b> (slide): the nerves have adjusted to the dampening. Pull it suddenly → rebound <b>seizures</b>, anxiety, insomnia. Taper over at least a week <b class=std>Std</b>.</li>
+<li><b>Take with food</b> (slide): lessens nausea, vomiting, dyspepsia.</li>
+<li><b>Dizziness, somnolence, ataxia</b> (slide): the dampening reaches the brain's balance and alertness centers → fall risk. No driving until effects are known; no alcohol <b class=std>Std</b>.</li>
+<li><b>With opioids</b>: two CNS depressants → <b>respiratory depression</b> <b class=std>Std</b>.</li>
+<li><b>Suicidal ideation</b> (slide): a class warning for antiseizure drugs. Teach the client and family to report new depression or self-harm thoughts.</li>
+<li><b>Kidneys</b>: it leaves the body unchanged in the urine, so kidney impairment → dose reduced <b class=std>Std</b>.</li>
+<li><b>Antacids</b> reduce absorption → take gabapentin at least 2 hours after an antacid <b class=std>Std</b>.</li>
+</ul>
+<div class=card><b>How the exam asks it</b>
+<p>Pattern: "which instruction should the nurse include?" or "which client statement needs correction?"</p>
+<p>Worked example: a 70-year-old with postherpetic neuralgia started gabapentin. He says the pills upset his stomach and asks, "Can I just skip it every other day so it bothers me less?" Best response: <b>take it with food, and do not skip or stop it on your own</b>; ask the provider before changing doses. Reasoning: food fixes the GI upset (slide); erratic dosing and abrupt stopping risk withdrawal and seizures. Also check for dizziness and fall risk in an older adult.</p></div>
+<div class=trap><b>Don't fall for</b>
+<ul><li><b>"Take on an empty stomach":</b> slide says <b>with food</b>.</li>
+<li><b>Drug-level monitoring like phenytoin:</b> gabapentin does not need routine serum levels <b class=std>Std</b>.</li>
+<li><b>"Stop it once the pain is gone":</b> taper with the provider.</li></ul></div>
 <h4>Uses <span class=s>Ch 53 S17</span></h4>
 <ul><li>GABA structural analog prototype. FDA-approved: <b>adjunct for partial seizures</b>; <b>postherpetic neuralgia</b>.</li>
 <li>Off-label: alcohol withdrawal, chronic refractory cough, generalized anxiety disorder, fibromyalgia, hiccups, neuropathic pain, restless leg syndrome.</li>
