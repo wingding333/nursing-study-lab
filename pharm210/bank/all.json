@@ -407,30 +407,30 @@
   "mk": "all",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Ciprofloxacin is contraindicated with tizanidine",
-  "stem": "Octavia, 48, takes tizanidine for muscle spasticity. She is now diagnosed with necrotizing otitis externa. What should the nurse do about a prescription for ciprofloxacin?",
-  "st": "Check the home medication list before the antibiotic's own side effects.",
-  "src": "Std",
+  "fx": "Ciprofloxacin suicidal ideation: report immediately",
+  "stem": "Wanda, 48, is taking ciprofloxacin and says, \"I don't see a reason to keep living.\" Which action is the priority?",
+  "st": "Recall the CNS boxed-warning effects.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Hold it and notify the prescriber of the tizanidine",
+    "Stay with her and report it now.",
     1,
-    "Ciprofloxacin blocks tizanidine metabolism, causing severe hypotension and sedation; the combination is contraindicated."
+    "Suicidal ideation is a CNS boxed-warning effect needing immediate action."
    ],
    [
-    "Give it with milk to limit nausea and cramping",
+    "Advise her to rest; it will pass.",
     0,
-    "Dairy reduces ciprofloxacin absorption and ignores the interaction."
+    "Dismissing suicidal thoughts is unsafe."
    ],
    [
-    "Give it and tell her to double her water intake",
+    "Schedule a follow-up in a week.",
     0,
-    "Hydration is reasonable but does not prevent the interaction."
+    "Delay is unsafe."
    ],
    [
-    "Give it and schedule tizanidine two hours later",
+    "Give the next dose with food.",
     0,
-    "Spacing does not help because the interaction is enzyme inhibition, not binding in the gut."
+    "Food does not affect this."
    ]
   ]
  },
@@ -439,30 +439,30 @@
   "mk": "all",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Question neomycin otic drops with a perforated eardrum",
-  "stem": "Emmett, 31, has otitis externa. Otoscopy also shows a perforated tympanic membrane. Which prescription should the nurse question?",
-  "st": "Ask what happens if an otic drug gets past the eardrum.",
-  "src": "Std",
+  "fx": "Neomycin-polymyxin B-hydrocortisone: two antibiotics plus a steroid",
+  "stem": "Emmett, 31, has otitis externa and asks why his drops have three drugs. Which statement shows he understands?",
+  "st": "The combination has anti-infective and anti-inflammatory parts.",
+  "src": "Ch 60 S6",
   "o": [
    [
-    "Keep the ear dry while bathing",
-    0,
-    "Keeping the ear dry is correct for both the infection and the perforation."
-   ],
-   [
-    "Acetaminophen by mouth for ear pain",
-    0,
-    "Acetaminophen is an appropriate adjuvant for pain."
-   ],
-   [
-    "Neomycin-polymyxin B-hydrocortisone ear drops",
+    "Two drugs fight infection and one calms swelling.",
     1,
-    "Neomycin is an aminoglycoside that can be ototoxic if it reaches the middle and inner ear through a perforation."
+    "Neomycin and polymyxin B are anti-infectives; hydrocortisone is the steroid."
    ],
    [
-    "Return visit to recheck the eardrum",
+    "All three drugs kill fungus in my ear.",
     0,
-    "Follow-up is appropriate and carries no risk."
+    "Fungal infection is a contraindication."
+   ],
+   [
+    "One drug numbs, one dries, one cleans the ear.",
+    0,
+    "This does not describe the drugs."
+   ],
+   [
+    "Three drugs treat my middle-ear infection.",
+    0,
+    "It treats otitis externa."
    ]
   ]
  },
@@ -1795,7 +1795,7 @@
   "src": "Ch 53 S22",
   "o": [
    [
-    "Farah, on valproate, with severe upper abdominal pain and vomiting",
+    "Farah, on valproate, with severe abdominal pain and vomiting",
     1,
     "These suggest pancreatitis, a life-threatening boxed warning that requires stopping valproate and urgent evaluation."
    ],
@@ -1810,7 +1810,7 @@
     "Somnolence is an expected effect."
    ],
    [
-    "Louis, on phenytoin, with puffy, overgrown gums",
+    "Louis, on phenytoin, with puffy, overgrown gums at the dentist",
     0,
     "Gingival hyperplasia needs dental care and is not urgent."
    ]

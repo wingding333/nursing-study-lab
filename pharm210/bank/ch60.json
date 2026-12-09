@@ -379,30 +379,30 @@
   "mk": "60",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Perforated tympanic membrane: question neomycin otic drops",
-  "stem": "A nurse is assisting with an ear examination of Hannah Pruitt, 37, who has ear drainage and a prescription for neomycin-polymyxin B-hydrocortisone drops. The provider notes a hole in the tympanic membrane. Which action should the nurse take?",
-  "st": "Aminoglycosides can injure the inner ear if they get past the eardrum.",
-  "src": "Std",
+  "fx": "Topical otic combination delivers high drug concentration",
+  "stem": "Rosa, 26, a swimmer with otitis externa, asks why she was given ear drops instead of pills. Which response is accurate?",
+  "st": "Recall why topical therapy is preferred for otitis externa.",
+  "src": "Ch 60 S5, S6",
   "o": [
    [
-    "Irrigate the canal first so the drops reach the middle ear",
-    0,
-    "Irrigation is avoided with a perforation, and the drug should not reach the middle ear."
-   ],
-   [
-    "Warm the bottle in hot water and then instill the full dose",
-    0,
-    "Overheating is unsafe, and temperature does not remove the ototoxic risk."
-   ],
-   [
-    "Hold the drops and clarify the prescription with the provider",
+    "Drops deliver high drug levels to the infected canal.",
     1,
-    "Neomycin can pass through the perforation and cause ototoxicity."
+    "Topical agents are the most common, effective way to deliver high concentrations to infected tissue."
    ],
    [
-    "Instill the drops and pack the canal tightly with dry cotton",
+    "Pills cannot treat any kind of ear infection at all.",
     0,
-    "Packing keeps the ototoxic drug against the perforation."
+    "Oral amoxicillin treats otitis media."
+   ],
+   [
+    "Drops work only on fungal ear infections.",
+    0,
+    "Fungal infection is a contraindication to this drop."
+   ],
+   [
+    "Drops are used only when pills cause nausea.",
+    0,
+    "Topical therapy is first-line, not a backup."
    ]
   ]
  },
@@ -522,30 +522,30 @@
   "mk": "60",
   "tp": "b12",
   "fmt": "mc",
-  "fx": "Severe watery diarrhea on amoxicillin suggests C. difficile",
-  "stem": "A nurse is caring for Walter Finch, 78, who has taken amoxicillin for 6 days. He now has seven watery, foul-smelling stools in 24 hours, cramping, and a temperature of 38.4 C (101.1 F). Which action should the nurse take?",
-  "st": "Mild diarrhea is expected; frequent watery stool with fever is not.",
-  "src": "Std",
+  "fx": "Glossitis and stomatitis are amoxicillin adverse effects",
+  "stem": "Theo, 4, is on day 5 of amoxicillin for otitis media. His mother says his tongue looks swollen and red and he has mouth sores. Which response is accurate?",
+  "st": "Check the amoxicillin adverse-effect list.",
+  "src": "Ch 60 S9",
   "o": [
    [
-    "Give loperamide and continue the amoxicillin as scheduled",
-    0,
-    "Slowing the bowel can trap the toxin and worsen the infection."
-   ],
-   [
-    "Reassure him that loose stools are expected with penicillins",
-    0,
-    "Seven watery stools with fever go beyond the expected GI effect."
-   ],
-   [
-    "Offer yogurt and fluids and reassess him again in two days",
-    0,
-    "A two-day delay risks dehydration and severe colitis at age 78."
-   ],
-   [
-    "Notify the provider and obtain an order for stool testing",
+    "These can be drug adverse effects; I will notify the provider.",
     1,
-    "The pattern suggests Clostridioides difficile infection, which requires testing and treatment."
+    "Glossitis and stomatitis are listed adverse effects."
+   ],
+   [
+    "These sores are from his ear infection spreading to his mouth.",
+    0,
+    "Otitis media does not cause tongue swelling and mouth sores."
+   ],
+   [
+    "Mouth sores show the drug is killing bacteria.",
+    0,
+    "These are adverse effects, not a sign of benefit."
+   ],
+   [
+    "Stop the drug and restart when the sores heal.",
+    0,
+    "Stopping is a provider decision."
    ]
   ]
  },

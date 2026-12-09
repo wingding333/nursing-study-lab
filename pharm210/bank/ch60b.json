@@ -4,30 +4,30 @@
   "mk": "60",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Ciprofloxacin can cause hypoglycemia in clients with diabetes; check glucose",
-  "stem": "A nurse is caring for Winston Abara, 70, who takes glipizide for type 2 diabetes and started oral ciprofloxacin for necrotizing otitis externa. He is sweaty, shaky and confused. Which action should the nurse take first?",
-  "st": "Fluoroquinolones disturb glucose; check before you treat.",
-  "src": "Std",
+  "fx": "Ciprofloxacin peripheral neuropathy: report numbness and tingling",
+  "stem": "Harlan, 70, is taking ciprofloxacin for necrotizing otitis externa. He reports burning and tingling in both feet. Which action should the nurse take?",
+  "st": "Match the symptom to a boxed warning.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Check his capillary blood glucose",
+    "Report it now as possible peripheral neuropathy.",
     1,
-    "Fluoroquinolones can cause serious hypoglycemia, especially with a sulfonylurea; Winston's signs call for an immediate glucose check."
+    "Peripheral neuropathy is part of the boxed warning."
    ],
    [
-    "Give his next ciprofloxacin dose early",
+    "Tell him to soak his feet in warm water.",
     0,
-    "More antibiotic does not address an acute change in mental status."
+    "This does not address a serious adverse effect."
    ],
    [
-    "Document an expected CNS side effect",
+    "Explain that this is expected while the infection clears.",
     0,
-    "Confusion with sweating needs evaluation, not just documentation."
+    "Neuropathy is not expected."
    ],
    [
-    "Hold his glipizide for the rest of the week",
+    "Give the next dose with milk to reduce symptoms.",
     0,
-    "A medication change requires a provider prescription after the glucose is known."
+    "Milk does not affect neuropathy."
    ]
   ]
  },
@@ -78,30 +78,30 @@
   "mk": "60",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Separate ciprofloxacin from antacids and calcium by several hours",
-  "stem": "Imani Clarke, 45, is prescribed oral ciprofloxacin for necrotizing otitis externa. She chews calcium carbonate tablets several times a day for reflux. Which plan should the nurse teach her?",
-  "st": "Polyvalent cations bind fluoroquinolones in the gut.",
-  "src": "Std",
+  "fx": "Ciprofloxacin CNS effects: new seizure",
+  "stem": "Vera, 66, receiving IV ciprofloxacin, has a new generalized seizure. After ensuring safety, which action is the priority?",
+  "st": "Recall the CNS boxed-warning effects.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Take ciprofloxacin 2 h before or 6 h after the tablets",
+    "Hold the infusion and notify the provider.",
     1,
-    "Aluminum, magnesium and calcium bind ciprofloxacin and block absorption; separating the doses keeps the antibiotic effective."
+    "Seizures are a rare but serious CNS effect in the boxed warning."
    ],
    [
-    "Take both together so the calcium prevents nausea",
+    "Speed the infusion to treat the infection faster.",
     0,
-    "Taking them together reduces ciprofloxacin absorption and can cause treatment failure."
+    "This increases exposure."
    ],
    [
-    "Stop the antacid and take ciprofloxacin with milk",
+    "Give acetaminophen for her ear pain.",
     0,
-    "Milk calcium also binds ciprofloxacin when taken alone with it."
+    "Pain relief is not the priority."
    ],
    [
-    "Take the antacid only on days she misses a dose",
+    "Document it as expected and continue.",
     0,
-    "This plan is unsafe and does not address the interaction."
+    "A seizure is not expected."
    ]
   ]
  },
@@ -142,30 +142,30 @@
   "mk": "60",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Drink plenty of fluids with ciprofloxacin to prevent crystalluria",
-  "stem": "A nurse is teaching Rafael Ortega, 54, who will take oral ciprofloxacin at home. Which instruction should the nurse include?",
-  "st": "This drug can crystallize in concentrated urine.",
-  "src": "Std",
+  "fx": "Ciprofloxacin psychosis: new hallucinations",
+  "stem": "Leo, 59, on day 4 of ciprofloxacin, tells the nurse he hears voices no one else hears. He has no psychiatric history. Which action is appropriate?",
+  "st": "Recall the CNS boxed-warning effects.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Drink at least 1.5 to 2 liters of fluid each day",
+    "Report it as a possible drug-induced psychosis.",
     1,
-    "Adequate hydration prevents ciprofloxacin crystals forming in the urine."
+    "Psychosis is a listed CNS effect in the boxed warning."
    ],
    [
-    "Limit fluids to reduce nighttime urination",
+    "Explain that fever often causes this.",
     0,
-    "Fluid restriction concentrates urine and raises crystalluria risk."
+    "This dismisses a serious drug effect."
    ],
    [
-    "Take each dose with a glass of milk",
+    "Give the dose and reassess tomorrow.",
     0,
-    "Milk calcium decreases ciprofloxacin absorption."
+    "Delay risks harm."
    ],
    [
-    "Take the tablet on an empty stomach lying down",
+    "Request a psychiatry referral after discharge.",
     0,
-    "Lying down is not required and does not prevent crystalluria."
+    "The drug effect needs action now."
    ]
   ]
  },
@@ -174,30 +174,30 @@
   "mk": "60",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Ciprofloxacin increases warfarin effect; monitor INR",
-  "stem": "A nurse is reviewing the medications of Evelyn Marsh, 76, who takes warfarin and has a new prescription for ciprofloxacin. Which laboratory value should the nurse monitor closely?",
-  "st": "Some antibiotics raise anticoagulant levels.",
-  "src": "Std",
+  "fx": "Ciprofloxacin QT prolongation: palpitations and fainting",
+  "stem": "Bea, 74, taking ciprofloxacin, reports palpitations and nearly fainting. Which assessment should the nurse obtain first?",
+  "st": "Link the symptoms to a cardiac boxed-warning effect.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "INR",
+    "A 12-lead ECG to check the QT interval",
     1,
-    "Ciprofloxacin can increase warfarin's effect, raising the INR and bleeding risk."
+    "QT prolongation is listed in the boxed warning."
    ],
    [
-    "Serum amylase",
+    "A hearing test",
     0,
-    "Amylase is not affected by this interaction."
+    "Hearing is not the urgent concern."
    ],
    [
-    "Hemoglobin A1c",
+    "A skin check for photosensitivity",
     0,
-    "A1c reflects 3 months of glucose control and is not used to monitor this interaction."
+    "Photosensitivity does not cause fainting."
    ],
    [
-    "Serum lithium level",
+    "A stool sample",
     0,
-    "Evelyn does not take lithium."
+    "This does not address palpitations."
    ]
   ]
  },
@@ -238,30 +238,30 @@
   "mk": "60",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Warm otic drops to body temperature to prevent vertigo",
-  "stem": "A nurse is preparing to give neomycin-polymyxin B-hydrocortisone drops to Theresa Kwan, 48, straight from the refrigerator. Which action is appropriate?",
-  "st": "Cold fluid in the ear affects balance.",
-  "src": "Std",
+  "fx": "Polymyxin B is a miscellaneous anti-infective in the combination",
+  "stem": "Eli, 19, asks what each part of his neomycin-polymyxin B-hydrocortisone ear drops does. Which description of polymyxin B is accurate?",
+  "st": "Recall the drug class of each ingredient.",
+  "src": "Ch 60 S6",
   "o": [
    [
-    "Warm the bottle in her hands for a few minutes",
+    "A second anti-infective drug",
     1,
-    "Cold drops can stimulate the inner ear and cause vertigo and nausea; hand-warming brings them close to body temperature."
+    "Polymyxin B is a miscellaneous anti-infective."
    ],
    [
-    "Heat the bottle in a microwave for 10 seconds",
+    "A steroid that relieves swelling",
     0,
-    "Microwaving creates hot spots that can burn the canal and damage the drug."
+    "Hydrocortisone is the steroid."
    ],
    [
-    "Give the drops cold to reduce swelling",
+    "An antifungal for yeast in the ear",
     0,
-    "Cold drops cause dizziness and discomfort."
+    "Fungal infection is a contraindication."
    ],
    [
-    "Mix the drops with warm tap water",
+    "A numbing agent for ear pain",
     0,
-    "Diluting changes the dose and contaminates the product."
+    "It is not an anesthetic."
    ]
   ]
  },
@@ -270,30 +270,30 @@
   "mk": "60",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Adult otic drops: pull pinna up and back, then lie on side",
-  "stem": "A nurse is teaching Calvin Morrow, 35, to instill neomycin-polymyxin B-hydrocortisone drops at home. Which technique is correct?",
-  "st": "Straighten the adult canal so drops reach the infection.",
-  "src": "Std",
+  "fx": "Indication: swimmer with otitis externa",
+  "stem": "Which client is the best candidate for neomycin-polymyxin B-hydrocortisone ear drops?",
+  "st": "Match the drop to acute otitis externa.",
+  "src": "Ch 60 S2, S6",
   "o": [
    [
-    "Pull the ear up and back, then stay on your side 5 minutes",
+    "Grant, 17, a swimmer with an itchy, red, tender ear canal",
     1,
-    "In adults the pinna is pulled up and back to straighten the canal; lying on the side lets the drug reach the inflamed canal."
+    "Acute otitis externa is the indication."
    ],
    [
-    "Pull the ear down and back, then sit up right away",
+    "Ivy, 3, with otitis media after a cold",
     0,
-    "Down and back is used for children under 3, and sitting up lets drops run out."
+    "Oral amoxicillin treats otitis media."
    ],
    [
-    "Insert the dropper tip deep into the canal",
+    "Nell, 40, with a fungal ear infection",
     0,
-    "Deep insertion contaminates the tip and can injure the canal."
+    "Fungal infection is a contraindication."
    ],
    [
-    "Plug the ear tightly with cotton for the whole day",
+    "Pete, 30, with infection spreading to the pinna",
     0,
-    "A tight plug traps moisture; a loose cotton ball may be used briefly if prescribed."
+    "Spread to the pinna needs oral anti-infectives."
    ]
   ]
  },
@@ -302,30 +302,30 @@
   "mk": "60",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Prolonged use of steroid-antibiotic ear drops can cause fungal superinfection",
-  "stem": "A nurse is reviewing the history of Bianca Lowe, 29, who has used neomycin-polymyxin B-hydrocortisone drops for 4 weeks without a follow-up visit. Which finding suggests a complication of prolonged use?",
-  "st": "Long antibiotic use invites organisms the drug does not kill.",
-  "src": "Std",
+  "fx": "Evaluate otic combination: less redness, itching, drainage",
+  "stem": "Mia, 34, has used neomycin-polymyxin B-hydrocortisone for 4 days. Which finding indicates the drug is working?",
+  "st": "Look for less infection and less inflammation.",
+  "src": "Ch 60 S3, S6",
   "o": [
    [
-    "White fluffy debris and itching in the canal",
+    "Less canal redness, itching, and drainage",
     1,
-    "Extended use of antibacterial-steroid drops promotes fungal overgrowth (otomycosis), shown by white or dark debris and itching."
+    "The antibiotics treat infection and the steroid reduces inflammation."
    ],
    [
-    "Less swelling of the ear canal than last week",
+    "More drainage and new hearing loss",
     0,
-    "Less swelling is an expected therapeutic effect."
+    "This shows worsening."
    ],
    [
-    "Mild stinging when the drops are instilled",
+    "White fuzzy growth in the canal",
     0,
-    "Burning and stinging are expected local effects."
+    "This suggests fungus."
    ],
    [
-    "Improved hearing in the treated ear",
+    "Pain spreading to the outer ear",
     0,
-    "Better hearing reflects reduced canal swelling."
+    "Spread to the pinna needs oral therapy."
    ]
   ]
  },
@@ -334,30 +334,30 @@
   "mk": "60",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Neomycin contact sensitivity: worsening redness and itching means stop and report",
-  "stem": "Carmen Ibarra, 50, is on day 4 of neomycin-polymyxin B-hydrocortisone otic drops. The canal and outer ear are now redder, more swollen and intensely itchy, spreading onto the cheek. Which action should the nurse take?",
-  "st": "A drug that should reduce inflammation is now increasing it.",
-  "src": "Std",
+  "fx": "Why the combination includes hydrocortisone",
+  "stem": "A nurse explains why hydrocortisone is part of Dev's ear drops for swimmer's ear. Which explanation is accurate?",
+  "st": "Separate the anti-infective roles from the steroid role.",
+  "src": "Ch 60 S3, S6",
   "o": [
    [
-    "Hold the drops and notify the provider",
+    "It reduces canal inflammation.",
     1,
-    "Spreading redness and itching suggest contact sensitivity to neomycin; the drug should be held and the provider notified."
+    "The steroid treats the inflammation of the canal."
    ],
    [
-    "Increase the number of drops per dose",
+    "It kills Pseudomonas bacteria.",
     0,
-    "More drug would worsen a hypersensitivity reaction."
+    "Neomycin and polymyxin B kill bacteria."
    ],
    [
-    "Reassure her that stinging is expected",
+    "It prevents fungal infection in the canal.",
     0,
-    "Mild stinging is expected, but spreading redness and swelling are not."
+    "Steroids do not prevent fungus."
    ],
    [
-    "Cover the ear with an occlusive dressing",
+    "It dries water from the canal.",
     0,
-    "Occlusion traps moisture and does not treat the reaction."
+    "The steroid does not dry the canal."
    ]
   ]
  },
@@ -366,30 +366,30 @@
   "mk": "60",
   "tp": "b12",
   "fmt": "mc",
-  "fx": "Amoxicillin rash is common in clients with infectious mononucleosis",
-  "stem": "A nurse is caring for Dylan Fitch, 17, who received amoxicillin for a sore throat and ear pain. Later testing confirms infectious mononucleosis and he now has a widespread itchy rash. Which statement explains this finding?",
-  "st": "Recall the classic amoxicillin rash and its trigger.",
-  "src": "Std",
+  "fx": "Amoxicillin gastritis: epigastric pain and nausea",
+  "stem": "Juno, 29, taking amoxicillin for otitis media, reports burning upper abdominal pain and nausea. Which explanation should the nurse give?",
+  "st": "Check the GI adverse effects of amoxicillin.",
+  "src": "Ch 60 S9",
   "o": [
    [
-    "Amoxicillin often causes a rash in clients with mono",
+    "Stomach upset can be a side effect; report if it lasts.",
     1,
-    "A widespread rash develops in many clients with mononucleosis who receive amoxicillin; the provider is notified and the drug is usually stopped."
+    "Gastritis and nausea are listed adverse effects."
    ],
    [
-    "The rash shows the antibiotic is killing the virus",
+    "These symptoms mean the ear infection has spread.",
     0,
-    "Amoxicillin does not treat viral infections."
+    "Otitis media does not cause gastritis."
    ],
    [
-    "The rash is a mild expected effect seen in everyone",
+    "This is an allergic emergency; call 911.",
     0,
-    "Rash is not an expected effect in all clients."
+    "Mild GI upset is not anaphylaxis."
    ],
    [
-    "The rash means he has developed thrush",
+    "This happens only with ciprofloxacin, not amoxicillin.",
     0,
-    "Thrush appears as white oral patches, not a widespread skin rash."
+    "Amoxicillin also lists GI effects."
    ]
   ]
  },
@@ -622,30 +622,30 @@
   "mk": "60",
   "tp": "b13",
   "fmt": "mc",
-  "fx": "Older adults with diabetes are at risk for necrotizing otitis externa",
-  "stem": "A nurse is reviewing clients who have otitis externa. Which client is at greatest risk for progression to necrotizing otitis externa?",
-  "st": "Necrotizing disease follows impaired immunity and blood flow.",
-  "src": "Ch 60 S3, S8; Std",
+  "fx": "Immunocompromised client with otitis externa needs systemic therapy",
+  "stem": "Sol, 52, receiving chemotherapy, has otitis externa. Which treatment plan should the nurse expect?",
+  "st": "Identify when systemic therapy is added to topical drops.",
+  "src": "Ch 60 S5",
   "o": [
    [
-    "A 72-year-old with poorly controlled diabetes",
+    "Systemic anti-infective therapy plus close follow-up",
     1,
-    "Older adults with diabetes have the highest risk; necrotizing otitis externa can spread to bone and be fatal."
+    "Systemic medications are used for immunocompromised clients."
    ],
    [
-    "A 20-year-old swimmer using earplugs",
+    "Topical drops only, as for any otitis externa",
     0,
-    "Earplugs protect the canal and this client has no immune risk."
+    "Immunocompromised clients need systemic therapy."
    ],
    [
-    "A 35-year-old who uses earbuds daily",
+    "Analgesics only until the infection clears",
     0,
-    "Earbuds increase otitis externa risk but not necrotizing disease specifically."
+    "This leaves the infection untreated."
    ],
    [
-    "A 9-year-old with seasonal allergies",
+    "Earplugs only",
     0,
-    "Seasonal allergies do not increase the risk of necrotizing infection."
+    "Earplugs prevent, not treat."
    ]
   ]
  }
