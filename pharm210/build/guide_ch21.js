@@ -1,247 +1,276 @@
-/* Slot '21' — Eye, Ear & Skin: Ch 59, Ch 60, Ch 61. Blueprint #5–18, then the rest of the three decks.
-   S = slide number. Std = standard nursing knowledge (not on slides). */
+/* Slot '21' — Eye, Ear & Skin: Ch 59, Ch 60, Ch 61. Blueprint #5–18 in blueprint order, then the rest of the three decks.
+   Citations: "Ch 61 S13" = chapter 61 slide 13. Std = standard nursing knowledge (not on slides). Slide files have no speaker notes.
+   Every line of Ch 59 S2–12, Ch 60 S2–11, Ch 61 S2–17 is covered below. */
 G.push(
-{id:'b5',ch:'21',bp:5,title:'#5 Topical hydrocortisone: correct use',region:'skin',slides:'Ch 61: 13',
-kc:'Lowest potency, shortest time. Affected skin only, never healthy skin. Usually 4 weeks or less. Occlusive dressings and long use raise the risk of Cushing syndrome.',
+{id:'b5',ch:'21',bp:5,title:'#5 Topical hydrocortisone: correct use',region:'skin',slides:'Ch 61 S13',
+kc:'Lowest potency, shortest time. Affected skin only, never healthy skin. Usually 4 weeks or less, then a "vacation" if longer is needed. Occlusive dressings and long use of high-potency steroids raise the risk of Cushing syndrome.',
 body:`
-<h4>Correct use <span class=s>S13</span></h4>
+<h4>Drug <span class=s>Ch 61 S13</span></h4>
+<ul><li>Corticosteroids can be <b>topical, oral, or IV</b>; most often <b>topical</b> for skin problems.</li>
+<li><b>No one prototype</b>; <b>hydrocortisone</b> is a commonly used topical preparation.</li></ul>
+<h4>Correct use: the rules <span class=s>Ch 61 S13</span></h4>
 <ol><li>Start with the <b>lowest potency</b> and <b>shortest duration</b>.</li>
-<li>Apply <b>only to affected areas</b>; avoid healthy skin.</li>
-<li>Usual limit <b>4 weeks or less</b>; if longer is needed, a "vacation" off the drug may be advised.</li></ol>
+<li>Apply <b>only to affected areas</b>; <b>AVOID healthy skin</b>.</li>
+<li>Usual limit <b>4 weeks or less</b>; if longer is needed, a <b>"vacation" off the medication</b> is sometimes suggested.</li></ol>
 <h4>Technique <b class=std>Std</b></h4>
-<ul><li>Wash and dry the area; apply a <b>thin film</b>; wash hands.</li><li>No bandage or tight diaper over it unless prescribed.</li><li>Avoid face, groin, underarms unless prescribed. Do not put on infected or broken skin.</li></ul>
-<h4>Use and risks <span class=s>S13</span></h4>
-<ul><li>For redness, itching, psoriasis, seborrheic dermatitis.</li><li>Hypersensitivity at the site.</li><li><b>High-potency</b> steroids → <b>Cushing syndrome</b>, more likely with <b>occlusive dressing</b> and long-term use.</li></ul>
+<ul><li>Wash and dry the area; apply a <b>thin film</b>; wash hands after.</li><li>No bandage, plastic wrap, or tight diaper over it unless prescribed (acts as an occlusive dressing).</li><li>Avoid face, groin, underarms unless prescribed. Do not put on infected or broken skin.</li></ul>
+<h4>Used for <span class=s>Ch 61 S13</span></h4>
+<p><b>Redness</b> of skin, <b>psoriasis</b>, <b>seborrheic dermatitis</b>; <b>reduces itching</b>.</p>
+<h4>Adverse reactions <span class=s>Ch 61 S13</span></h4>
+<ul><li><b>Hypersensitivity at the site</b>.</li><li><b>High-potency</b> steroids → steroid excess (<b>Cushing syndrome</b>), more common with an <b>occlusive dressing</b> and <b>long-term use</b>.</li></ul>
 `},
 
-{id:'b6',ch:'21',bp:6,title:'#6 Doxycycline: how to take to reduce GI upset',region:'skin',slides:'Ch 61: 14',
-kc:'Take with a full glass of water, stay upright at least 30 minutes, may take with food. Keep dairy, antacids, calcium, iron and magnesium about 2 hours apart.',
+{id:'b6',ch:'21',bp:6,title:'#6 Doxycycline: how to take to reduce GI upset',region:'skin',slides:'Ch 61 S14',
+kc:'Full glass of water, stay upright at least 30 minutes, may take with food if the stomach is upset. Keep dairy, antacids, calcium, iron and magnesium about 2 hours apart.',
 body:`
-<h4>Context <span class=s>S14</span></h4>
-<p>Tetracycline for <b>acne and rosacea</b>. Slide lists epigastric pain and GI distress and asks how to avoid GI upset.</p>
+<h4>Context <span class=s>Ch 61 S14</span></h4>
+<p><b>Tetracycline</b> for <b>acne and rosacea</b>. Side effects on the slide: <b>epigastric pain</b>, <b>GI distress</b>, photosensitivity. The slide asks: <i>How to avoid GI upset? Who should not take this? What teaching can we give?</i></p>
 <h4>How to take it <b class=std>Std</b></h4>
 <table class=t><tr><th>Do</th><th>Reason</th></tr>
 <tr><td><b>Full glass of water</b></td><td>Prevents the capsule lodging in the esophagus</td></tr>
-<tr><td><b>Stay upright 30 min</b>; not right before bed</td><td>Prevents esophagitis</td></tr>
-<tr><td><b>Food</b> if the stomach is upset</td><td>Doxycycline absorption is only slightly reduced by food</td></tr>
+<tr><td><b>Stay upright 30 min</b>; not right before bed</td><td>Prevents esophagitis (epigastric pain)</td></tr>
+<tr><td><b>With food</b> if the stomach is upset</td><td>Doxycycline absorption is only slightly reduced by food</td></tr>
 <tr><td>Separate dairy, antacids, calcium, iron, magnesium by about 2 hr</td><td>They bind the drug and block absorption</td></tr></table>
+<p>Who should not take it and other teaching: see #7.</p>
 `},
 
-{id:'b7',ch:'21',bp:7,title:'#7 Doxycycline: side effects',region:'skin',slides:'Ch 61: 14',
-kc:'Epigastric pain, GI distress, photosensitivity. Also superinfection (yeast). Avoid in pregnancy and children under 8 (tooth discoloration).',
+{id:'b7',ch:'21',bp:7,title:'#7 Doxycycline: side effects',region:'skin',slides:'Ch 61 S14',
+kc:'Epigastric pain, GI distress, photosensitivity (slide). Also superinfection (yeast, C. diff) and esophagitis. Avoid in pregnancy and children under 8 (tooth discoloration).',
 body:`
-<h4>Side effects <span class=s>S14</span></h4>
-<ul><li><b>Epigastric pain</b>, <b>GI distress</b>.</li><li><b>Photosensitivity</b>: sunscreen, hat, covering clothes; no tanning beds <b class=std>Std</b>.</li></ul>
+<h4>Side effects <span class=s>Ch 61 S14</span></h4>
+<ul><li><b>Epigastric pain</b></li><li><b>GI distress</b></li><li><b>Photosensitivity</b> → sunscreen, hat, covering clothes; no tanning beds <b class=std>Std</b></li></ul>
 <h4>Also <b class=std>Std</b></h4>
-<ul><li><b>Superinfection</b>: vaginal yeast, thrush; watery diarrhea with fever (<i>C. difficile</i>) → report.</li>
-<li>Esophagitis.</li><li>May lower hormonal contraceptive effect: use backup.</li></ul>
+<ul><li><b>Superinfection</b>: vaginal yeast, thrush (Candida after broad-spectrum antibiotics is on <span class=s>Ch 61 S15</span>); watery diarrhea with fever (<i>C. difficile</i>) → report.</li>
+<li>Esophagitis if taken lying down.</li><li>May lower hormonal contraceptive effect: use backup.</li></ul>
 <h4>Who should not take it <b class=std>Std</b></h4>
-<p><b>Pregnancy</b> and <b>children under 8</b> (permanent tooth discoloration, bone effects). Never use with isotretinoin (intracranial pressure).</p>
+<p><b>Pregnancy</b> and <b>children under 8</b> (permanent tooth discoloration, bone growth effects). Never with isotretinoin (raised intracranial pressure).</p>
 `},
 
-{id:'b8',ch:'21',bp:8,title:'#8 Acyclovir use with HSV',region:'skin',slides:'Ch 61: 6, 15',
-kc:'Acyclovir shortens and eases outbreaks; it does NOT cure. HSV-1 and HSV-2 are chronic. Topical or oral.',
+{id:'b8',ch:'21',bp:8,title:'#8 Acyclovir use with HSV',region:'skin',slides:'Ch 61 S6, S15',
+kc:'Acyclovir reduces the length and severity of symptoms; it does NOT cure. HSV-1 and HSV-2 are both chronic. Topical or oral.',
 body:`
-<h4>Teaching <span class=s>S15</span></h4>
-<ul><li>Reduces <b>length and severity</b> of symptoms.</li><li><b>Not curative</b>; HSV-1 and HSV-2 are chronic and recur.</li><li>Given <b>topically or orally</b>.</li></ul>
-<h4>Which infections <span class=s>S6, 15</span></h4>
-<table class=t><tr><th>Virus</th><th>Site</th></tr><tr><td>HSV type 1</td><td>Face and neck</td></tr><tr><td>HSV type 2</td><td>Genitalia</td></tr><tr><td>Varicella-zoster</td><td>Chickenpox, shingles</td></tr></table>
+<h4>Teaching <span class=s>Ch 61 S15</span></h4>
+<ul><li>Advise the client it <b>reduces length and severity</b> of symptoms.</li><li><b>Not curative</b>: <b>HSV-1 and HSV-2 are both chronic</b>.</li><li>Applied <b>topically</b> or given <b>orally</b>.</li></ul>
+<h4>Viral skin infections <span class=s>Ch 61 S6, S15</span></h4>
+<table class=t><tr><th>Virus</th><th>Site / disease</th></tr><tr><td>Warts</td><td>Skin</td></tr><tr><td>HSV type 1</td><td>Face and neck</td></tr><tr><td>HSV type 2</td><td>Genitalia</td></tr><tr><td>Varicella</td><td>Chickenpox</td></tr><tr><td>Herpes zoster</td><td>Shingles</td></tr></table>
 <h4>Also <b class=std>Std</b></h4>
 <ul><li>Start at the first tingle or burning.</li><li>Virus can still spread: no sex with lesions or prodrome; condoms between outbreaks.</li><li>Apply cream with a glove or finger cot; wash hands.</li><li>Oral/IV: drink fluids (kidney injury).</li></ul>
 `},
 
-{id:'b9',ch:'21',bp:9,title:'#9 Isotretinoin: side effects & teaching',region:'skin',slides:'Ch 61: 17',
-kc:'Birth defects: 2 forms of birth control. No vitamin A supplements. Dry lips, skin, eyes; sun sensitivity. Monitor liver function; watch for depression and suicidal ideation.',
+{id:'b9',ch:'21',bp:9,title:'#9 Isotretinoin: side effects & teaching',region:'skin',slides:'Ch 61 S12, S17',
+kc:'Birth defects: 2 forms of birth control (most important teaching). No other vitamin A supplements. Very dry lips, skin, eyes; sun sensitivity. Monitor liver function; watch for depression and suicidal ideation.',
 body:`
-<h4>Drug <span class=s>S17</span></h4>
-<p>Strong retinoid from vitamin A for <b>severe acne</b> that failed topical and other oral agents. Shrinks oil glands, lowers oil, bacteria and inflammation, keeps pores open.</p>
-<h4>Teaching <span class=s>S17</span></h4>
-<ul><li><b>Birth defects</b>: <b>2 forms of birth control</b>. This is the most important teaching.</li>
-<li><b>No other vitamin A</b> supplement.</li>
-<li><b>Liver function</b> monitoring.</li>
-<li>Report <b>depression or suicidal thoughts</b>.</li></ul>
-<h4>Common side effects <span class=s>S17</span></h4>
+<h4>Drug <span class=s>Ch 61 S12, S17</span></h4>
+<ul><li><b>Retinoid</b> (listed under retinoids <span class=s>Ch 61 S12</span>); a <b>strong retinoid derived from vitamin A</b>.</li>
+<li>For <b>severe acne unresponsive to topical and other oral agents</b>.</li>
+<li>How it works: <b>shrinks oil (sebaceous) glands</b>, <b>lowers oil production</b>, reduces acne-causing <b>bacteria</b>, lowers <b>inflammation</b>, helps keep <b>pores from clogging</b>.</li></ul>
+<h4>Teaching (slide: "patient teaching is most important") <span class=s>Ch 61 S17</span></h4>
+<ul><li><b>Risk of birth defects</b>: need <b>2 forms of birth control</b>.</li>
+<li><b>Do not take with any other vitamin A</b> supplement.</li>
+<li>Need to <b>monitor liver function</b>.</li>
+<li>Advise on possible <b>depression / suicidal ideation</b>.</li></ul>
+<h4>Common side effects <span class=s>Ch 61 S17</span></h4>
 <p><b>Very dry lips, skin, eyes</b>; <b>sun sensitivity</b>.</p>
 <h4>Also <b class=std>Std</b></h4>
 <ul><li>iPLEDGE program: negative pregnancy tests before and monthly; contraception 1 month before through 1 month after.</li>
-<li>No blood donation during therapy and 1 month after.</li><li>No tetracyclines (raised intracranial pressure). Check triglycerides.</li></ul>
+<li>No blood donation during therapy and 1 month after.</li><li>No tetracyclines (raised intracranial pressure). Check triglycerides. Lip balm, artificial tears, sunscreen.</li></ul>
 `},
 
-{id:'b10',ch:'21',bp:10,title:'#10 Ciprofloxacin: side effects & what to do',region:'ear',slides:'Ch 60: 8 · Ch 59: 10',
-kc:'Tendon pain or swelling: stop and call. Boxed: tendon rupture, neuropathy, CNS effects, worse myasthenia gravis. Also QT prolongation, photosensitivity, GI upset, superinfection.',
+{id:'b10',ch:'21',bp:10,title:'#10 Ciprofloxacin: side effects & what to do',region:'ear',slides:'Ch 60 S8 · Ch 59 S10',
+kc:'Tendon pain or swelling: stop and call. Boxed: tendinitis/tendon rupture, peripheral neuropathy, CNS effects (seizures, psychosis, SI), worse myasthenia gravis, QT prolongation. Also N/V, cramping, photosensitivity, superinfection.',
 body:`
-<h4>Side effects <span class=s>Ch 60 S8</span></h4>
-<p>Nausea, vomiting, cramping, <b>photosensitivity</b>; superinfection and hypersensitivity <span class=s>Ch 59 S10</span>.</p>
-<h4>Boxed and serious <span class=s>Ch 60 S8</span> → action <b class=std>Std</b></h4>
-<table class=t><tr><th>Problem</th><th>What to do</th></tr>
-<tr><td><b>Tendinitis, tendon rupture</b></td><td>Stop at first pain/swelling, rest the limb, call</td></tr>
+<h4>Drug <span class=s>Ch 60 S8</span></h4>
+<p><b>Fluoroquinolone</b>, prototype ciprofloxacin. <b>Drug of choice for necrotizing otitis externa</b>: <b>IV until stable, then PO</b>.</p>
+<h4>Side effects</h4>
+<ul><li>GI: <b>nausea, vomiting, cramping</b>; <b>photosensitivity</b> <span class=s>Ch 60 S8</span>.</li>
+<li>Ophthalmic use: <b>superinfections</b>; with any other fluoroquinolone, more <b>hypersensitivity</b> and <b>tendon inflammation/rupture</b> <span class=s>Ch 59 S10</span>.</li></ul>
+<h4>Black box warning <span class=s>Ch 60 S8</span> → action <b class=std>Std</b></h4>
+<table class=t><tr><th>Problem (slide)</th><th>What to do</th></tr>
+<tr><td><b>Tendinitis, tendon rupture</b></td><td>Stop at first pain/swelling, rest the limb, avoid exercise, call the provider</td></tr>
 <tr><td><b>Peripheral neuropathy</b></td><td>Report numbness, tingling, burning; stop</td></tr>
-<tr><td>Seizures, psychosis, suicidal ideation</td><td>Stop; urgent evaluation; safety</td></tr>
-<tr><td><b>Myasthenia gravis</b> worsens</td><td>Do not give; watch breathing</td></tr>
+<tr><td>CNS (rare): <b>seizures, psychosis, SI</b></td><td>Stop; urgent evaluation; safety</td></tr>
+<tr><td><b>Exacerbation of myasthenia gravis</b></td><td>Do not give; watch breathing</td></tr>
 <tr><td><b>QT prolongation</b></td><td>ECG; avoid other QT drugs; report palpitations, fainting</td></tr>
 <tr><td>Photosensitivity</td><td>Sunscreen, protective clothing</td></tr></table>
 <h4>Also <b class=std>Std</b></h4>
-<ul><li>Higher tendon risk: over 60, corticosteroids, transplant.</li><li>Separate from dairy, antacids, iron; drink fluids.</li></ul>
-<h4>Ear use <span class=s>Ch 60 S8</span></h4><p>Drug of choice for <b>necrotizing otitis externa</b>: IV until stable, then oral.</p>
-<div class=flag>Slide 8 also says "pseudomembranous necrotizing otitis <b>media</b>". The same slide names it the drug of choice for necrotizing otitis <b>externa</b>.</div>
+<ul><li>Higher tendon risk: over 60, corticosteroids, transplant.</li><li>Separate from dairy, antacids, iron by about 2 hr; drink fluids.</li></ul>
+<div class=flag>Ch 60 S8 "Use" line says "pseudomembranous necrotizing otitis <b>media</b>"; the same slide names cipro the drug of choice for necrotizing otitis <b>externa</b>. Know cipro for necrotizing otitis externa. <b class=std>Std</b> The boxed warning applies to systemic (IV/PO) cipro; eye and ear drops have little systemic absorption.</div>
 `},
 
-{id:'b11',ch:'21',bp:11,title:'#11 Neomycin–polymyxin B–hydrocortisone: why used',region:'ear',slides:'Ch 60: 5–6',
-kc:'Otic combination for external ear infection (Pseudomonas, Proteus, Staph aureus): two antibiotics kill bacteria, the steroid reduces inflammation. Contraindicated with fungal infection.',
+{id:'b11',ch:'21',bp:11,title:'#11 Neomycin–polymyxin B–hydrocortisone: why used',region:'ear',slides:'Ch 60 S5–6',
+kc:'Otic combination for external ear infection (Pseudomonas aeruginosa, Proteus, Staph aureus): two antibiotics kill bacteria, the steroid reduces inflammation. Burning, stinging. Contraindicated with fungal infection.',
 body:`
-<h4>What each part does</h4>
+<h4>What each part does <span class=s>Ch 60 S6</span></h4>
 <table class=t><tr><th>Part</th><th>Class / role</th></tr>
-<tr><td>Neomycin</td><td>Aminoglycoside antibiotic <span class=s>S6</span></td></tr>
-<tr><td>Polymyxin B</td><td>Miscellaneous anti-infective <span class=s>S6</span></td></tr>
-<tr><td>Hydrocortisone</td><td>Steroid <span class=s>S6</span>: calms swelling, itching, pain <b class=std>Std</b></td></tr></table>
-<h4>Why used <span class=s>S5–6</span></h4>
-<ul><li>Infection by <b>Pseudomonas aeruginosa, Proteus, Staph aureus</b>.</li><li>Topical delivers a <b>high concentration at the infected tissue</b>.</li></ul>
-<h4>Safety <span class=s>S6</span></h4>
-<ul><li>Adverse: burning, stinging.</li><li><b>Contraindicated: fungal infection.</b></li><li>Perforated eardrum: do not use (neomycin ototoxicity) <b class=std>Std</b>.</li></ul>
-<div class=flag>Slide 6 says "acute external otitis <b>media</b>". The organisms and route match otitis <b>externa</b>.</div>
+<tr><td>Neomycin</td><td>Antibiotic: <b>aminoglycoside</b></td></tr>
+<tr><td>Polymyxin B</td><td>Antibiotic: <b>miscellaneous anti-infective</b></td></tr>
+<tr><td>Hydrocortisone</td><td><b>Steroid</b>: calms swelling, itching, pain <b class=std>Std</b></td></tr></table>
+<h4>Why used <span class=s>Ch 60 S5–6</span></h4>
+<ul><li>Prototype <b>otic</b> drug for acute external otitis caused by <b>Pseudomonas aeruginosa, Proteus, Staph aureus</b>.</li><li>Topical is the most common, effective way to deliver a <b>high concentration at the infected tissue</b> <span class=s>Ch 60 S5</span>.</li></ul>
+<h4>Safety <span class=s>Ch 60 S6</span></h4>
+<ul><li>Adverse reactions: <b>burning, stinging</b>.</li><li><b>Contraindicated: fungal infection</b> (steroid feeds fungus <b class=std>Std</b>).</li><li>Perforated eardrum: do not use (neomycin ototoxicity) <b class=std>Std</b>.</li></ul>
+<div class=flag>Ch 60 S6 says "acute external otitis <b>media</b>". The organisms and the topical route match otitis <b>externa</b> (swimmer's ear).</div>
 `},
 
-{id:'b12',ch:'21',bp:12,title:'#12 Amoxicillin: side effects',region:'ear',slides:'Ch 60: 9',
-kc:'Rash, glossitis, stomatitis, gastritis, sore throat, N/V/D, superinfection. Common cause of hypersensitivity: check penicillin allergy.',
+{id:'b12',ch:'21',bp:12,title:'#12 Amoxicillin: side effects',region:'ear',slides:'Ch 60 S5, S9',
+kc:'Rash, glossitis, stomatitis, gastritis, sore throat, N/V/D, superinfection. A common medication for hypersensitivity: check penicillin allergy.',
 body:`
-<h4>Side effects <span class=s>S9</span></h4>
-<ul><li><b>Rash</b>.</li><li>Mouth and GI: <b>glossitis, stomatitis</b>, gastritis, sore throat, nausea, vomiting, diarrhea.</li><li><b>Superinfections</b>.</li><li><b>Hypersensitivity</b> is common with this drug.</li></ul>
+<h4>Adverse effects <span class=s>Ch 60 S9</span></h4>
+<ul><li><b>Rash</b></li><li>Mouth and GI: <b>glossitis, stomatitis</b>, <b>gastritis</b>, <b>sore throat</b>, <b>nausea, vomiting, diarrhea</b></li><li>Development of <b>superinfections</b></li><li>"<b>Common med for hypersensitivity</b>"</li></ul>
 <h4>Act on <b class=std>Std</b></h4>
-<ul><li>Hives, wheeze, swelling of lips or throat → anaphylaxis: stop, call 911, epinephrine.</li><li>Severe watery diarrhea, fever → <i>C. difficile</i>; report.</li><li>Finish the course.</li></ul>
-<h4>Drug <span class=s>S9</span></h4><p>Oral penicillin; <b>bactericidal</b>, blocks cell wall synthesis. For acute otitis media.</p>
-<div class=flag>Slide 9 lists activity against <i>Pseudomonas</i>, <i>H. influenzae</i>, <i>S. pyogenes</i>. <b class=std>Std</b> Amoxicillin alone does not cover <i>Pseudomonas</i>.</div>
+<ul><li>Hives, wheeze, swelling of lips or throat → anaphylaxis: stop, call for help, epinephrine.</li><li>Severe watery diarrhea, fever → <i>C. difficile</i>; report.</li><li>Finish the course.</li></ul>
+<h4>Drug <span class=s>Ch 60 S5, S9</span></h4>
+<ul><li>Antibacterial; prototype <b>amoxicillin (a penicillin), oral</b>.</li><li>Action: <b>bactericidal</b>, inhibits <b>cell wall synthesis</b> → cell death.</li><li>Use: <b>acute otitis media</b> (drug of choice <span class=s>Ch 60 S5</span>). Penicillin-allergic → cephalosporin <span class=s>Ch 60 S5</span>.</li></ul>
+<div class=flag>Ch 60 S9 lists activity against <i>Pseudomonas</i>, <i>H. influenzae</i>, <i>S. pyogenes</i>. Keep the slide version for the exam. <b class=std>Std</b> Amoxicillin alone does not cover <i>Pseudomonas</i>.</div>
 `},
 
-{id:'b13',ch:'21',bp:13,title:'#13 Otitis media vs otitis externa: treatment',region:'ear',slides:'Ch 60: 2–5, 10–11',
-kc:'Externa: topical drops (systemic only if deep, pinna, or immunocompromised; necrotizing = ciprofloxacin IV then oral). Media: oral amoxicillin; cephalosporin if penicillin-allergic.',
+{id:'b13',ch:'21',bp:13,title:'#13 Otitis media vs otitis externa: treatment',region:'ear',slides:'Ch 60 S2–5, S7, S10–11',
+kc:'Externa: topical drops first (oral if it reaches the pinna; systemic if deep tissue or immunocompromised; necrotizing = ciprofloxacin IV then PO). Media: oral amoxicillin; cephalosporin if penicillin-allergic.',
 body:`
 <h4>Compare</h4>
-<table class=t><tr><th></th><th>Otitis externa</th><th>Otitis media</th></tr>
-<tr><td>Where</td><td>Canal and pinna <span class=s>S3</span></td><td>Middle ear <span class=s>S4</span></td></tr>
-<tr><td>Who / why</td><td>Swimming, hearing aids, earbuds, psoriasis, scratching <span class=s>S2</span></td><td>Children; eustachian tube change, URI, allergy <span class=s>S4</span></td></tr>
-<tr><td>Cues</td><td>Itchy, red, tender canal; drainage <span class=s>S3</span></td><td>Ear pain, reduced hearing <span class=s>S4</span></td></tr>
-<tr><td><b>Treatment</b></td><td><b>Topical agents</b> <span class=s>S5</span></td><td><b>Oral amoxicillin</b> <span class=s>S5</span></td></tr>
-<tr><td>Escalation</td><td>Oral if pinna involved; systemic if deep or immunocompromised <span class=s>S5</span></td><td>Cephalosporin if penicillin-allergic <span class=s>S5</span></td></tr></table>
-<h4>Necrotizing otitis externa <span class=s>S3, 8</span></h4>
-<p><i>Pseudomonas</i> invading soft tissue and skull; heavy purulent drainage; may be fatal; suspect when antibiotics fail. <b>Ciprofloxacin IV → oral</b>.</p>
-<h4>Both <span class=s>S10–11</span></h4>
-<ul><li>Pain/fever: acetaminophen, ibuprofen, aspirin (no aspirin in children <b class=std>Std</b>).</li><li>Finish the course; nothing in the ear; earplugs to swim; dry ears.</li></ul>
+<table class=t><tr><th></th><th>Otitis externa ("swimmer's ear")</th><th>Otitis media</th></tr>
+<tr><td>Where</td><td>External ear: inflamed <b>pinna and canal</b> <span class=s>Ch 60 S2–3</span></td><td><b>Middle ear</b> <span class=s>Ch 60 S4</span></td></tr>
+<tr><td>Who / why</td><td><b>Moisture</b> in the canal: swimming without earplugs, <b>hearing aids</b>, earbuds; allergic reactions such as psoriasis; trauma from itching or scratching <span class=s>Ch 60 S2</span></td><td><b>More common in children</b>; pathogens enter from an <b>eustachian tube alteration</b>; URI congestion, inflammation, allergy; bacteria from nasopharynx secretions or a <b>perforated tympanic membrane</b> <span class=s>Ch 60 S4</span></td></tr>
+<tr><td>Cues</td><td><b>Otalgia, otorrhea</b>; canal <b>itchy, red, tender</b>; watery or purulent drainage; intermittent hearing loss <span class=s>Ch 60 S2–3</span></td><td><b>Otalgia</b>, <b>diminished hearing</b> <span class=s>Ch 60 S4</span></td></tr>
+<tr><td><b>First-line</b></td><td><b>Topical agents</b>: most common, effective; high concentration at infected tissue (e.g., neomycin–polymyxin B–hydrocortisone) <span class=s>Ch 60 S5–6</span></td><td><b>Oral amoxicillin</b> = drug of choice <span class=s>Ch 60 S5</span></td></tr>
+<tr><td>Escalation</td><td><b>Oral</b> anti-infectives if it extends to the <b>pinna</b>; <b>systemic</b> if deep tissue infection outside the canal or <b>immunocompromised</b> <span class=s>Ch 60 S5</span></td><td><b>Cephalosporin</b> if penicillin-allergic <span class=s>Ch 60 S5</span></td></tr></table>
+<h4>Necrotizing otitis externa <span class=s>Ch 60 S3, S8</span></h4>
+<p>Progressive, <b>may be fatal</b>. Invasive soft-tissue infection of the canal and <b>skull</b> by <i>Pseudomonas aeruginosa</i>; <b>large amounts of purulent drainage</b>; considered when <b>not responding to antibiotics</b>. Treat: <b>ciprofloxacin IV until stable, then PO</b>.</p>
+<h4>Adjuvant meds for pain and fever <span class=s>Ch 60 S10</span></h4>
+<ul><li><b>Salicylates</b>: prototype <b>aspirin</b> (nonnarcotic analgesic antipyretic). No aspirin in children or teens (Reye syndrome) <b class=std>Std</b>.</li><li><b>Acetaminophen</b>.</li><li><b>NSAIDs</b>: <b>ibuprofen</b>.</li></ul>
+<h4>Patient guidelines <span class=s>Ch 60 S11</span></h4>
+<ul><li>Take the <b>entire course</b> of anti-infectives.</li><li>Take adjuvant meds to reduce pain and fever.</li><li><b>Do not insert items</b> in the ear.</li><li><b>Earplugs</b> when swimming.</li><li><b>Dry ear carefully</b> after bathing or swimming.</li></ul>
+<h4>Slide question <span class=s>Ch 60 S7</span></h4>
+<p>Who is at risk for otitis externa? <b>Answer: C, the client who wears a hearing aid</b> (traps moisture). Earplugs while swimming protect; hearing loss and labyrinthitis are not causes.</p>
 `},
 
-{id:'b14',ch:'21',bp:14,title:'#14 Atropine eye drops: proper administration',region:'eye',slides:'Ch 59: 5, 12',
-kc:'After the drop, press over the lacrimal sac (inner corner) 1–2 minutes to limit systemic absorption. Different drops: wait 5–10 minutes between.',
+{id:'b14',ch:'21',bp:14,title:'#14 Atropine eye drops: proper administration',region:'eye',slides:'Ch 59 S5, S12',
+kc:'After the drop, press over the lacrimal sac (inner corner) 1–2 minutes (nasolacrimal/punctal occlusion) to limit systemic absorption. Different drops: wait 5–10 minutes between.',
 body:`
 <h4>Steps</h4>
 <ol><li>Wash hands; glove if drainage <b class=std>Std</b>.</li>
 <li>Head back, look up, pull down the lower lid <b class=std>Std</b>.</li>
 <li>Drop into the <b>conjunctival sac</b>; tip touches nothing <b class=std>Std</b>.</li>
-<li>Close eyes gently; <b>press over the lacrimal sac 1–2 min</b> <span class=s>S5</span>.</li>
-<li>Next different drop after <b>5–10 min</b> <span class=s>S12</span>.</li></ol>
-<h4>Absorption <span class=s>S12</span></h4>
-<ul><li>Punctal (nasolacrimal) occlusion lowers systemic absorption.</li><li>Hyperemia and inflammation <b>increase</b> absorption.</li></ul>
+<li>Close eyes gently; <b>press over the lacrimal sac 1–2 min</b> (nasolacrimal occlusion) to <b>prevent systemic absorption</b> <span class=s>Ch 59 S5</span>.</li>
+<li>Next different drop after <b>5–10 min</b> <span class=s>Ch 59 S12</span>.</li></ol>
+<h4>General guidelines <span class=s>Ch 59 S12</span></h4>
+<ul><li><b>Correct administration is essential</b> for optimal therapeutic effect.</li>
+<li>Occluding the lacrimal duct (<b>punctal occlusion</b>) decreases systemic absorption.</li>
+<li>Multiple drop types: <b>5–10 minute intervals</b>.</li>
+<li>Absorption <b>increases</b> with <b>hyperemia and inflammation</b>.</li></ul>
 `},
 
-{id:'b15',ch:'21',bp:15,title:'#15 Bimatoprost: MOA',region:'eye',slides:'Ch 59: 6',
-kc:'Prostaglandin analog: lowers intraocular pressure by INCREASING OUTFLOW of aqueous humor.',
+{id:'b15',ch:'21',bp:15,title:'#15 Bimatoprost: MOA',region:'eye',slides:'Ch 59 S6',
+kc:'Prostaglandin analog: ocular hypotensive effect; lowers intraocular pressure by INCREASING OUTFLOW of aqueous humor.',
 body:`
-<h4>Mechanism <span class=s>S6</span></h4>
-<p><b>↑ Outflow of aqueous humor → ↓ intraocular pressure.</b></p>
-<h4>Contrast the MOAs <span class=s>S7–9</span></h4>
-<table class=t><tr><th>Drug</th><th>How IOP falls</th></tr>
-<tr><td><b>Bimatoprost</b> (prostaglandin analog)</td><td>More outflow</td></tr>
-<tr><td>Timolol (beta-blocker)</td><td>Less production + more outflow</td></tr>
-<tr><td>Brimonidine (alpha2 agonist)</td><td>Less production + more outflow</td></tr>
-<tr><td>Pilocarpine (cholinergic)</td><td>Miosis</td></tr></table>
-<h4>Also <span class=s>S6</span></h4>
-<ul><li>Most widely prescribed glaucoma class; for open-angle glaucoma and ocular hypertension.</li><li>Darkens iris and lid; lengthens eyelash growth phase.</li><li>Photophobia, pain, tearing. Pregnancy: miscarriage, congenital anomalies.</li></ul>
+<h4>Mechanism <span class=s>Ch 59 S6</span></h4>
+<p>Produces <b>ocular hypotensive effects</b>: <b>↑ outflow of aqueous humor → ↓ intraocular pressure</b>. Used topically, it also increases <b>pigmentation</b> and the <b>duration of eyelash hairs in the growth phase</b>.</p>
+<h4>Contrast the glaucoma MOAs <span class=s>Ch 59 S6–9</span></h4>
+<table class=t><tr><th>Drug (class)</th><th>How IOP falls</th></tr>
+<tr><td><b>Bimatoprost</b> (prostaglandin analog)</td><td><b>↑ Outflow</b></td></tr>
+<tr><td>Timolol (beta-blocker)</td><td>↓ Production + ↑ outflow</td></tr>
+<tr><td>Brimonidine (alpha2 agonist)</td><td>↓ Production + ↑ outflow</td></tr>
+<tr><td>Pilocarpine (cholinergic)</td><td>Miosis (pupil constriction)</td></tr></table>
+<h4>Also <span class=s>Ch 59 S6</span></h4>
+<ul><li><b>Most widely prescribed</b> glaucoma drugs.</li><li>Use: <b>open-angle glaucoma</b>, <b>ocular hypertension</b> (lower IOP); <b>eyelash growth</b>.</li><li>Adverse: <b>hyperpigmentation of iris/lid</b>; photophobia, pain, tearing.</li><li>Pregnancy risk: <b>miscarriage</b> and <b>major congenital anomalies</b>.</li></ul>
 `},
 
-{id:'b16',ch:'21',bp:16,title:'#16 Timolol eye drops: contraindicated in whom',region:'eye',slides:'Ch 59: 7',
-kc:'Clients with respiratory or cardiac disease (asthma, COPD, bradycardia, heart block, heart failure): the beta-blocker can be absorbed systemically.',
+{id:'b16',ch:'21',bp:16,title:'#16 Timolol eye drops: contraindicated in whom',region:'eye',slides:'Ch 59 S7',
+kc:'Clients with respiratory or cardiac disease (asthma, COPD, bradycardia, heart block, heart failure): the beta-blocker is absorbed systemically, and they may not be able to take this class.',
 body:`
-<h4>Who <span class=s>S7</span></h4>
-<p>Clients with <b>respiratory or cardiac disease</b> have the most systemic effects and may not be able to take this class.</p>
+<h4>Who <span class=s>Ch 59 S7</span></h4>
+<p>Systemic effects are most common in clients with <b>respiratory or cardiac disease</b>, who <b>may not be able to take this class</b>.</p>
 <h4>Specific histories <b class=std>Std</b></h4>
-<ul><li><b>Asthma</b>, severe COPD (bronchospasm).</li><li>Sinus <b>bradycardia</b>, 2nd or 3rd degree <b>heart block</b>, overt <b>heart failure</b>, cardiogenic shock.</li></ul>
+<ul><li><b>Asthma</b>, severe COPD (bronchospasm: nonselective beta-blocker).</li><li>Sinus <b>bradycardia</b>, 2nd or 3rd degree <b>heart block</b>, overt <b>heart failure</b>, cardiogenic shock.</li></ul>
 <h4>Safety <b class=std>Std</b></h4>
-<ul><li>Check apical pulse; hold and call if low.</li><li>Punctal occlusion 1–2 min.</li><li>Diabetes: can mask hypoglycemia.</li></ul>
-<h4>Drug <span class=s>S7</span></h4>
-<p>Reduces aqueous humor production and increases outflow; open-angle, aphakic, secondary glaucoma, ocular hypertension. Local: burning, stinging.</p>
+<ul><li>Check apical pulse; hold and call if low.</li><li>Punctal occlusion 1–2 min <span class=s>Ch 59 S12</span>.</li><li>Diabetes: can mask hypoglycemia.</li></ul>
+<h4>Drug <span class=s>Ch 59 S7</span></h4>
+<ul><li><b>Beta-adrenergic blocker</b>, prototype <b>timolol maleate</b>.</li><li>Action: blocks receptors → <b>↓ aqueous humor production</b> and <b>↑ outflow</b> → ↓ IOP.</li><li>Use: <b>chronic open-angle</b>, <b>aphakic</b>, <b>secondary</b> glaucoma; <b>ocular hypertension</b>.</li><li>Adverse: <b>burning, stinging</b>.</li></ul>
 `},
 
-{id:'b17',ch:'21',bp:17,title:'#17 Bacterial conjunctivitis: treatment',region:'eye',slides:'Ch 59: 4, 10',
-kc:'Ophthalmic fluoroquinolone (ciprofloxacin), the most commonly prescribed. Finish the course; do not share towels or touch the dropper to the eye.',
+{id:'b17',ch:'21',bp:17,title:'#17 Bacterial conjunctivitis: treatment',region:'eye',slides:'Ch 59 S4, S10',
+kc:'Ophthalmic fluoroquinolone (ciprofloxacin), the most commonly prescribed drug; also for corneal ulcers. Watch superinfection and hypersensitivity. Finish the course; do not share towels or touch the dropper to the eye.',
 body:`
-<h4>Treatment <span class=s>S10</span></h4>
-<ul><li><b>Fluoroquinolone: ciprofloxacin</b>, most commonly prescribed.</li><li>Also treats <b>corneal ulcers</b>.</li>
-<li>Adverse: superinfection; with other fluoroquinolones, more hypersensitivity and tendon inflammation/rupture.</li></ul>
+<h4>Treatment <span class=s>Ch 59 S10</span></h4>
+<ul><li>Antibacterial: <b>fluoroquinolone</b>, prototype <b>ciprofloxacin</b>; <b>most commonly prescribed</b>.</li><li>For <b>bacterial conjunctivitis</b> and <b>corneal ulcers</b>.</li>
+<li>Adverse: <b>superinfections</b>; when given with any other fluoroquinolone, ↑ risk of <b>hypersensitivity</b> and <b>tendon inflammation/rupture</b>.</li></ul>
 <h4>Teaching <b class=std>Std</b></h4>
 <ul><li>Finish the full course.</li><li>Hand hygiene; no shared towels, pillowcases, makeup.</li><li>No contact lenses until cleared; discard eye makeup.</li><li>Wipe crusts inner → outer with a clean cloth each time.</li><li>Report pain or vision change.</li></ul>
-<h4>Not the same <span class=s>S11</span></h4>
-<p>Allergic conjunctivitis and iritis → <b>dexamethasone</b> (steroid), not an antibiotic.</p>
+<h4>Not the same <span class=s>Ch 59 S4, S11</span></h4>
+<ul><li>Eye infections/inflammation on the slides: conjunctivitis, blepharitis, keratitis, corneal ulcers, fungal infections <span class=s>Ch 59 S4</span>.</li><li>Allergic conjunctivitis and iritis → <b>dexamethasone</b> (steroid), not an antibiotic <span class=s>Ch 59 S11</span>.</li></ul>
 `},
 
-{id:'b18',ch:'21',bp:18,title:'#18 Atropine eye drops: side effects & teaching',region:'eye',slides:'Ch 59: 5',
-kc:'Stinging, photophobia, blurred vision, all of which lessen over time. Wear sunglasses. Press the lacrimal sac to avoid systemic effects.',
+{id:'b18',ch:'21',bp:18,title:'#18 Atropine eye drops: side effects & teaching',region:'eye',slides:'Ch 59 S2, S5',
+kc:'Stinging, photophobia (wear sunglasses), blurred vision: all diminish over time. Press the lacrimal sac 1–2 minutes to avoid systemic effects.',
 body:`
-<h4>Drug <span class=s>S5</span></h4>
-<p>Anticholinergic; blocks acetylcholine → <b>mydriasis</b> (dilation) and <b>cycloplegia</b>. For iris/uveal inflammation, uveitis, refraction exams.</p>
-<h4>Side effects <span class=s>S5</span></h4>
-<ul><li>Stinging</li><li><b>Photophobia</b> → sunglasses</li><li><b>Blurred vision</b></li><li>All diminish over time</li></ul>
+<h4>Drug <span class=s>Ch 59 S5</span></h4>
+<ul><li><b>Anticholinergic</b>; prototype <b>atropine sulfate</b>.</li><li>Action: <b>blocks acetylcholine</b>; <b>mydriatic</b> effect (dilates/relaxes the pupil).</li><li>Use: <b>mydriasis and cycloplegia</b> in acute and inflammatory conditions of the <b>iris and uveal tract</b>; <b>measuring refractive errors</b>; <b>uveitis</b>.</li><li>Mydriasis = dilation; miosis = constriction <span class=s>Ch 59 S2</span>.</li></ul>
+<h4>Side effects and teaching <span class=s>Ch 59 S5</span></h4>
+<ul><li><b>Stinging</b></li><li><b>Photophobia</b> → <b>wear sunglasses</b></li><li><b>Blurred vision</b></li><li><b>All diminish over time</b></li><li><b>Nasolacrimal occlusion</b>: press over the lacrimal sac <b>1–2 min</b> to reduce systemic effects</li></ul>
 <h4>Systemic absorption <b class=std>Std</b></h4>
 <ul><li>Fever, flushing, dry mouth, tachycardia, urinary retention, confusion. Children and older adults at most risk → report.</li>
 <li>No driving until vision clears.</li><li>Contraindicated in angle-closure glaucoma (dilation raises IOP).</li></ul>
 `},
 
-{id:'x21a',ch:'21',bp:0,title:'Also on Ch 61: skin disorders & therapy goals',region:'skin',slides:'Ch 61: 2–11',
+{id:'x21a',ch:'21',bp:0,title:'Also on Ch 61: skin disorders & therapy goals',region:'skin',slides:'Ch 61 S2–11',
 kc:'Primary disorders start in skin; secondary come from a systemic cause. Topical drugs act locally when systemic absorption is unwanted.',
 body:`
-<ul><li><b>Primary</b> (acne, sunburn) vs <b>secondary</b> (measles, drug reactions) <span class=s>S2</span>.</li></ul>
-<table class=t><tr><th>Disorder</th><th>Key feature</th><th>S</th></tr>
-<tr><td>Dermatitis/eczema (atopic, contact, seborrheic)</td><td>Immune overreaction: redness, itch, lesions</td><td>3</td></tr>
-<tr><td>Urticaria</td><td>Hives</td><td>4</td></tr>
-<tr><td>Psoriasis</td><td>Chronic; rapid epidermal turnover</td><td>4</td></tr>
-<tr><td>Rosacea</td><td>Facial redness, telangiectases, acne-like lesions</td><td>4</td></tr>
-<tr><td>Stevens-Johnson</td><td>Blistering, sloughing from drugs or infection</td><td>4</td></tr>
-<tr><td>Bacterial</td><td>Strep/staph: cellulitis, folliculitis, furuncle, carbuncle, impetigo</td><td>5</td></tr>
-<tr><td>Fungal</td><td><i>Candida</i>: thrush, vaginal, intertrigo; tinea</td><td>5</td></tr>
-<tr><td>Viral</td><td>Warts, HSV, varicella, zoster</td><td>6</td></tr>
-<tr><td>Trauma / circulation</td><td>Cuts, abrasions, punctures, incisions, burns, pressure injury, venous ulcer</td><td>7</td></tr>
-<tr><td>Anorectal</td><td>Hemorrhoids, fissures</td><td>8</td></tr>
-<tr><td>Acne</td><td>Excess sebum + blocked follicles → comedones; puberty, drugs, products, genes, stress</td><td>8</td></tr></table>
-<h4>Goals <span class=s>S9</span></h4><p>Relieve symptoms, clear lesions, promote healing, restore integrity, prevent recurrence.</p>
-<h4>Therapy principles <span class=s>S10–11</span></h4>
-<ul><li>Topical: improve barrier, alter inflammation, antimicrobial, affect proliferating cells.</li><li>Choice depends on acuity, severity, location, extent; dose on strength, area, method.</li></ul>
+<ul><li><b>Primary</b>: originate in skin or mucous membranes (acne, sunburn). <b>Secondary</b>: result from a systemic condition (measles, adverse drug reactions). Can be a mix of the two <span class=s>Ch 61 S2</span>.</li></ul>
+<table class=t><tr><th>Disorder</th><th>Key feature</th><th>Slide</th></tr>
+<tr><td>Dermatitis / eczema: atopic, contact, seborrheic</td><td>Immune-mediated inflammatory response to irritants, allergens, or trauma with an overreactive immune response; <b>erythema, pruritus, lesions</b>; acute or chronic</td><td>Ch 61 S3</td></tr>
+<tr><td>Urticaria</td><td>Hives</td><td>Ch 61 S4</td></tr>
+<tr><td>Psoriasis</td><td>Chronic; excessively rapid turnover of epidermal cells</td><td>Ch 61 S4</td></tr>
+<tr><td>Rosacea</td><td>Chronic; facial erythema, telangiectases (fine, red, superficial vessels), acne-like lesions</td><td>Ch 61 S4</td></tr>
+<tr><td>Stevens-Johnson syndrome</td><td>Blistering and sloughing of skin from medications or some infections</td><td>Ch 61 S4</td></tr>
+<tr><td>Bacterial</td><td>Common; strep/staph: cellulitis, folliculitis, furuncles, carbuncles, impetigo</td><td>Ch 61 S5</td></tr>
+<tr><td>Fungal</td><td>Often <i>Candida albicans</i>: thrush, vaginal/vulvar candidiasis, intertrigo, tinea</td><td>Ch 61 S5</td></tr>
+<tr><td>Viral</td><td>Warts; HSV-1 (face, neck), HSV-2 (genitalia); varicella (chickenpox); herpes zoster (shingles)</td><td>Ch 61 S6</td></tr>
+<tr><td>Trauma</td><td>Lacerations, abrasions (shearing/scraping), punctures, surgical incisions, burns, ulcerations</td><td>Ch 61 S7</td></tr>
+<tr><td>Trauma + impaired circulation</td><td>Pressure injury, venous stasis ulcers</td><td>Ch 61 S7</td></tr>
+<tr><td>Anorectal</td><td>Hemorrhoids, anal fissures</td><td>Ch 61 S8</td></tr>
+<tr><td>Acne</td><td>Excess sebum + obstructed hair follicles → comedones; <b>acne vulgaris</b> most severe form; face, upper back, chest; causes: puberty, medications, topical/hair products, genetics, stress</td><td>Ch 61 S8</td></tr></table>
+<h4>Goals <span class=s>Ch 61 S9</span></h4><p>Relieve symptoms, eradicate or improve lesions, promote healing and repair, restore skin integrity, prevent recurrence. Specific goals depend on the condition.</p>
+<h4>Therapy principles <span class=s>Ch 61 S10–11</span></h4>
+<ul><li>Applied topically to skin and mucous membranes for <b>local effect</b>, when <b>systemic absorption is undesirable</b>.</li>
+<li>Purposes: improve barrier function; soften and remove scaly lesions; alter inflammation and blood flow; antimicrobial effect; affect proliferating cells.</li>
+<li>Drug selection: acuity, severity, location, extent. Dose: drug strength, area, method of application. Agent choice: reason for use, client response.</li></ul>
 `},
 
-{id:'x21b',ch:'21',bp:0,title:'Also on Ch 61: other skin drugs',region:'skin',slides:'Ch 61: 12, 14–16',
-kc:'Cellulitis: cephalexin (ceftriaxone if IV). Candida: nystatin or ketoconazole. Tacrolimus/pimecrolimus and biologics carry boxed warnings.',
+{id:'x21b',ch:'21',bp:0,title:'Also on Ch 61: other skin drugs',region:'skin',slides:'Ch 61 S12, S14–16',
+kc:'Cellulitis: cephalexin (ceftriaxone if IV). Candida: nystatin or ketoconazole. Tacrolimus/pimecrolimus boxed: skin cancer/lymphoma, infection. Biologics boxed: infection. Urticaria: diphenhydramine (sedating) or loratadine (less sedating).',
 body:`
-<h4>Classes <span class=s>S12</span></h4><p>Antimicrobials, antiseptics, corticosteroids, emollients, immunosuppressants, keratolytics, retinoids, sunscreens.</p>
+<h4>Classes <span class=s>Ch 61 S12</span></h4><p>Antimicrobials (<b>clindamycin, erythromycin</b>), antiseptics, corticosteroids, emollients and moisturizers, immunosuppressants, keratolytics, retinoids (<b>isotretinoin</b>), sunscreens.</p>
+<h4>Antibiotics <span class=s>Ch 61 S14</span></h4>
+<p>For bacterial skin infections, usually strep/staph (cellulitis, folliculitis, impetigo); oral, topical, or IV.</p>
 <table class=t><tr><th>Drug</th><th>For</th><th>Watch</th></tr>
-<tr><td>Cephalexin; IV ceftriaxone; amoxicillin <span class=s>S14</span></td><td>Cellulitis (strep/staph)</td><td>Penicillin/cephalosporin allergy <b class=std>Std</b></td></tr>
-<tr><td>Bacitracin <span class=s>S14</span></td><td>Topical bacterial infection</td><td></td></tr>
-<tr><td>Clindamycin (topical) <span class=s>S14</span></td><td>Acne</td><td>Report severe diarrhea <b class=std>Std</b></td></tr>
-<tr><td>Nystatin <span class=s>S15</span></td><td><i>Candida</i>: thrush, skin</td><td>Swish before swallowing <b class=std>Std</b></td></tr>
-<tr><td>Ketoconazole <span class=s>S15</span></td><td>Cutaneous candida, seborrheic dermatitis</td><td></td></tr>
-<tr><td>Tacrolimus, pimecrolimus <span class=s>S16</span></td><td>Psoriasis, eczema</td><td><b>Boxed:</b> skin cancer, lymphoma; infection</td></tr>
-<tr><td>Etanercept, infliximab, dupilumab <span class=s>S16</span></td><td>Psoriasis, eczema</td><td><b>Boxed:</b> infection</td></tr>
-<tr><td>Diphenhydramine (1st gen) <span class=s>S16</span></td><td>Urticaria</td><td>Sedating</td></tr>
-<tr><td>Loratadine (2nd gen) <span class=s>S16</span></td><td>Urticaria</td><td>Less sedating</td></tr></table>
-<ul><li><i>Candida</i> can follow broad-spectrum antibiotics <span class=s>S15</span>.</li><li>Wheal: raised, pale center, red border, intense itch <span class=s>S16</span>.</li></ul>
-<div class=flag><b class=std>Std</b> The infection boxed warning applies to etanercept and infliximab; dupilumab has no boxed warning. Slide 16 lists the three together.</div>
+<tr><td>Cephalosporins/penicillins: <b>cephalexin (Keflex)</b>; IV <b>ceftriaxone</b>; <b>amoxicillin</b> <span class=s>Ch 61 S14</span></td><td>Cellulitis (cover strep/staph)</td><td>Penicillin/cephalosporin allergy <b class=std>Std</b></td></tr>
+<tr><td>Tetracyclines: <b>doxycycline</b> <span class=s>Ch 61 S14</span></td><td>Acne, rosacea</td><td>See #6, #7</td></tr>
+<tr><td><b>Bacitracin</b> <span class=s>Ch 61 S14</span></td><td>Topical for bacterial skin infection</td><td></td></tr>
+<tr><td><b>Clindamycin</b> (topical) <span class=s>Ch 61 S14</span></td><td>Acne</td><td>Report severe diarrhea <b class=std>Std</b></td></tr></table>
+<h4>Antifungals <span class=s>Ch 61 S15</span></h4>
+<ul><li>Most often <i>Candida albicans</i> (yeast); can be a <b>superinfection after broad-spectrum antibiotics</b>.</li><li>Sites: mouth, vaginal area, skin folds, ringworm, tinea pedis. Topical or systemic antifungals.</li>
+<li><b>Nystatin</b>: <i>Candida</i>, thrush or skin (swish before swallowing <b class=std>Std</b>).</li><li><b>Ketoconazole</b>: cutaneous candida, seborrheic dermatitis.</li></ul>
+<h4>Antivirals <span class=s>Ch 61 S15</span></h4><p>Acyclovir: see #8.</p>
+<h4>Immunosuppressants and biologics <span class=s>Ch 61 S16</span></h4>
+<table class=t><tr><th>Drug</th><th>For</th><th>Boxed warning</th></tr>
+<tr><td><b>Tacrolimus ointment</b>, <b>pimecrolimus cream</b></td><td>Psoriasis, eczema</td><td>↑ <b>Skin cancer / lymphoma</b>; infection risk</td></tr>
+<tr><td>Biologics/immunomodulators: <b>etanercept, infliximab, dupilumab</b></td><td>Psoriasis, eczema</td><td>May ↑ <b>infections</b></td></tr></table>
+<h4>Antihistamines (oral) for urticaria <span class=s>Ch 61 S16</span></h4>
+<ul><li>Lesion = <b>wheal</b> (hive): raised red area, pale center, red border, intense itch.</li><li><b>Diphenhydramine</b>: 1st generation (sedating). <b>Loratadine</b>: 2nd generation, <b>less sedating</b>.</li></ul>
+<div class=flag><b class=std>Std</b> The infection boxed warning applies to etanercept and infliximab; dupilumab has no boxed warning. Ch 61 S16 lists the three together: keep the slide version for the exam.</div>
 `},
 
-{id:'x21c',ch:'21',bp:0,title:'Also on Ch 59: eye anatomy, disorders, other drugs',region:'eye',slides:'Ch 59: 2–4, 8–9, 11',
-kc:'Miosis = constriction, mydriasis = dilation. Normal IOP is below 21 mm Hg. Dexamethasone can raise IOP.',
+{id:'x21c',ch:'21',bp:0,title:'Also on Ch 59: eye anatomy, disorders, other drugs',region:'eye',slides:'Ch 59 S2–4, S8–9, S11',
+kc:'Miosis = constriction, mydriasis = dilation. Glaucoma: increased IOP (normal below 21 mm Hg). Brimonidine: no MAOI within 14 days. Pilocarpine: miosis. Dexamethasone can raise IOP.',
 body:`
-<h4>Anatomy <span class=s>S2–3</span></h4>
-<ul><li>Sclera, cornea, choroid, retina; lids and tears protect.</li><li>Light: cornea → pupil → lens → vitreous → retina.</li><li>Aqueous humor nourishes and holds pressure; vitreous keeps shape.</li><li><b>Miosis</b> constrict; <b>mydriasis</b> dilate.</li></ul>
-<h4>Disorders <span class=s>S4</span></h4>
-<ul><li>Myopia (sees near), hyperopia (sees far), presbyopia (near blur from about 40).</li><li>Glaucoma: leading cause of blindness in the US; optic nerve damage, visual field loss; IOP normal <b>&lt; 21 mm Hg</b>.</li><li>Conjunctivitis, blepharitis, keratitis, corneal ulcers, fungal infection.</li></ul>
-<table class=t><tr><th>Drug</th><th>Action / use</th><th>Watch</th></tr>
-<tr><td>Brimonidine (alpha2) <span class=s>S8</span></td><td>↓ production, ↑ outflow; open-angle, ocular HTN</td><td>BP up or down, bradycardia, headache, dizziness, insomnia, cough, itching (10–20%). No MAOI in 14 days; no severe CV disease</td></tr>
-<tr><td>Pilocarpine (cholinergic) <span class=s>S9</span></td><td>Miosis; chronic simple and angle-closure glaucoma</td><td>Burning, tearing, lens opacity, retinal detachment, HTN, tachycardia, pulmonary edema, N/V/D, salivation</td></tr>
-<tr><td>Dexamethasone <span class=s>S11</span></td><td>↓ inflammation; allergic conjunctivitis, iritis</td><td>Blurred vision, <b>↑ IOP</b></td></tr></table>
+<h4>Anatomy <span class=s>Ch 59 S2–3</span></h4>
+<ul><li>Major sensory organ for information about the environment. <b>Eyelids and lacrimal system protect</b> the eye.</li><li>Eyeball: sclera, cornea, choroid, retina, special refractive tissues.</li><li>Light: cornea → pupil → lens → vitreous body → focuses on retina.</li><li><b>Aqueous humor</b>: clear watery fluid in the front of the eye; nourishes and <b>maintains pressure</b>. <b>Vitreous body</b>: gel between lens and retina; keeps the round shape.</li><li><b>Miosis</b> = constriction; <b>mydriasis</b> = dilation.</li></ul>
+<h4>Disorders <span class=s>Ch 59 S4</span></h4>
+<ul><li>Refractive errors: <b>myopia</b> (nearsighted, sees near), <b>hyperopia</b> (farsighted, sees far), <b>presbyopia</b> (near blur, around age 40).</li><li><b>Glaucoma</b>: leading cause of blindness in the US; optic nerve damage and visual field changes; caused by <b>increased IOP</b>; normal IOP <b>&lt; 21 mm Hg</b>.</li><li>Infection/inflammation: conjunctivitis, blepharitis, keratitis, corneal ulcers, fungal infections.</li></ul>
+<h4>Other eye drugs</h4>
+<table class=t><tr><th>Drug</th><th>Action / use</th><th>Adverse / contraindications</th></tr>
+<tr><td><b>Brimonidine</b> (alpha2-adrenergic agonist) <span class=s>Ch 59 S7–8</span></td><td>↓ Aqueous production, ↑ outflow; open-angle glaucoma, ocular hypertension</td><td>BP changes (up and down), bradycardia, headache, dizziness, insomnia, cough, eye stinging, conjunctival edema/hemorrhage; <b>pruritus in 10–20%</b>. <b>Contraindicated: MAOI in the last 14 days; severe cardiovascular disease</b></td></tr>
+<tr><td><b>Pilocarpine</b> (cholinergic) <span class=s>Ch 59 S9</span></td><td>Stimulates cholinergic receptors → <b>miosis</b>; chronic simple glaucoma; chronic and <b>acute angle-closure</b> glaucoma</td><td>Burning, lacrimation, lens opacity, retinal detachment; hypertension, tachycardia, pulmonary edema; N/V/D, salivation</td></tr>
+<tr><td><b>Dexamethasone</b> (corticosteroid) <span class=s>Ch 59 S11</span></td><td>↓ Inflammation, ↓ neutrophils, ↓ inflammatory mediators; allergic conjunctivitis, iritis</td><td>Blurred vision, <b>↑ IOP</b></td></tr></table>
 `}
 );
