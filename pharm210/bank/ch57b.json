@@ -1,0 +1,689 @@
+[
+ {
+  "id": "m57b-01",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "cloze",
+  "fx": "Dextroamphetamine releases norepinephrine and dopamine; calming in ADHD is paradoxical",
+  "stem": "The parent of Lukas Brenner, 8, asks how a stimulant can calm a hyperactive child. Complete the nurse's explanation.",
+  "st": "Release, not reuptake, for amphetamines.",
+  "src": "Ch 57 S8",
+  "s": "Dextroamphetamine acts by {0}, and its calming effect in ADHD is {1}.",
+  "b": [
+   [
+    [
+     "releasing norepinephrine and dopamine in the brain",
+     1,
+     "Dextroamphetamine releases norepinephrine and increases dopamine and serotonin."
+    ],
+    [
+     "blocking dopamine receptors in the brain",
+     0,
+     "Dopamine blockade describes antipsychotics such as haloperidol."
+    ],
+    [
+     "enhancing the action of GABA",
+     0,
+     "GABA enhancement describes benzodiazepines; sodium oxybate is a GABA salt."
+    ]
+   ],
+   [
+    [
+     "paradoxical and not well understood",
+     1,
+     "The slide calls the ADHD effect paradoxical."
+    ],
+    [
+     "caused by sedation from the drug",
+     0,
+     "Stimulants are not sedatives; sedation is not an expected effect."
+    ],
+    [
+     "due to lowering blood pressure",
+     0,
+     "Lowering BP describes guanfacine; amphetamines raise BP."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "m57b-02",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Amphetamines are not given within 14 days of an MAOI",
+  "stem": "A nurse is reviewing the medication history of Rhonda Ellison, 42, before her first dose of dextroamphetamine for narcolepsy. Which finding should the nurse report to the provider?",
+  "st": "Stimulant plus MAOI means hypertensive crisis.",
+  "src": "Std",
+  "o": [
+   [
+    "She stopped phenelzine 5 days ago.",
+    1,
+    "Amphetamines within 14 days of an MAOI can cause hypertensive crisis."
+   ],
+   [
+    "She takes a daily multivitamin with iron.",
+    0,
+    "No key interaction with dextroamphetamine."
+   ],
+   [
+    "She uses a fluticasone nasal spray for allergies.",
+    0,
+    "No key interaction with dextroamphetamine."
+   ],
+   [
+    "She takes acetaminophen for occasional headaches.",
+    0,
+    "No key interaction with dextroamphetamine."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-03",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Abrupt stimulant withdrawal causes fatigue and depression",
+  "stem": "Kendrick Vale, 27, who has taken high-dose dextroamphetamine for years, plans to stop it today because he lost his insurance. Which effect should the nurse warn him about?",
+  "st": "What goes up comes down: the crash.",
+  "src": "Std",
+  "o": [
+   [
+    "Extreme tiredness and a depressed mood",
+    1,
+    "Abrupt withdrawal after long-term high doses causes fatigue and depression; the provider plans a taper."
+   ],
+   [
+    "A dangerous rise in blood pressure",
+    0,
+    "Rebound hypertension on abrupt stop describes guanfacine and clonidine."
+   ],
+   [
+    "Seizures within 24 hours",
+    0,
+    "Seizures on abrupt stop are a sedative-hypnotic withdrawal risk."
+   ],
+   [
+    "A large drop in appetite",
+    0,
+    "Appetite usually increases after stopping a stimulant."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-04",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Stimulant outcome in narcolepsy: better performance of daily activities",
+  "stem": "Ottilie Grange, 35, started dextroamphetamine for narcolepsy 1 month ago. Which finding best shows the drug is effective?",
+  "st": "Narcolepsy goal is function during the day.",
+  "src": "Ch 57 S5, S7",
+  "o": [
+   [
+    "She worked full shifts this week without falling asleep at her desk.",
+    1,
+    "In narcolepsy, stimulants improve performance of daily activities."
+   ],
+   [
+    "She now sleeps only 4 hours a night and says she feels fine.",
+    0,
+    "Sleep deprivation worsens narcolepsy; regular sleep is a treatment goal."
+   ],
+   [
+    "Her resting heart rate rose from 72 to 104 beats per minute.",
+    0,
+    "Tachycardia is an adverse effect."
+   ],
+   [
+    "She lost 5 kg (11 lb) this month without trying to diet.",
+    0,
+    "Weight loss from appetite suppression is an adverse effect."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-05",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Dextroamphetamine misuse for weight loss",
+  "stem": "Natalie Crowe, 24, asks the nurse for a dextroamphetamine prescription because her friend lost weight on it. Which response is best?",
+  "st": "Appetite suppression is an effect, not an indication.",
+  "src": "Ch 57 S8",
+  "o": [
+   [
+    "It treats ADHD and narcolepsy, and misuse can cause sudden cardiac death.",
+    1,
+    "Uses are ADHD and narcolepsy; the boxed warning describes misuse leading to sudden CV death."
+   ],
+   [
+    "It is a good weight-loss choice because it is not habit forming.",
+    0,
+    "It is Schedule II with high misuse and dependence potential."
+   ],
+   [
+    "It is safe for weight loss as long as you take it only at bedtime.",
+    0,
+    "Bedtime doses cause insomnia; misuse is unsafe at any time."
+   ],
+   [
+    "It works by blocking fat absorption in the gut, so diet does not matter.",
+    0,
+    "It suppresses appetite through CNS action."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-06",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "ADHD outcomes are best with behavior management plus medication",
+  "stem": "The parents of Ezekiel Moss, 7, ask whether starting dextroamphetamine means they can stop the behavior plan from his therapist. Which response is accurate?",
+  "st": "Combined therapy wins.",
+  "src": "Ch 57 S3",
+  "o": [
+   [
+    "The best results come from combining the behavior plan with medication.",
+    1,
+    "Evidence shows behavior management plus drug therapy gives the best outcomes."
+   ],
+   [
+    "The medication replaces the behavior plan once it works.",
+    0,
+    "Drug therapy alone is less effective than combined therapy."
+   ],
+   [
+    "The behavior plan should stop so you can see the drug effect.",
+    0,
+    "Stopping behavior management lowers outcomes."
+   ],
+   [
+    "Behavior plans are used only when medication fails.",
+    0,
+    "Behavior management is first-line alongside medication."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-07",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "ADHD is usually diagnosed at ages 3 to 8 and persists into adulthood in 20% to 30%",
+  "stem": "Marguerite Doyle, 34, was just diagnosed with ADHD and says, 'I thought only children had this.' Which response by the nurse is accurate?",
+  "st": "Childhood onset; persistence is common.",
+  "src": "Ch 57 S2",
+  "o": [
+   [
+    "It starts in childhood and persists into adulthood in about 20% to 30% of cases.",
+    1,
+    "ADHD is usually diagnosed at 3 to 8 years and persists into adulthood in 20% to 30%."
+   ],
+   [
+    "It always ends by the teen years, so this must be a new illness.",
+    0,
+    "It continues into adolescence and adulthood in many cases."
+   ],
+   [
+    "Adults cannot be diagnosed with it, so this must be an anxiety disorder.",
+    0,
+    "Adult ADHD diagnoses have greatly increased."
+   ],
+   [
+    "It begins after age 30 in most adults who have it, usually after job stress.",
+    0,
+    "Onset is in childhood."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-08",
+  "mk": "57",
+  "tp": "b26",
+  "fmt": "mc",
+  "fx": "Stimulants in ADHD improve academic performance and relationships",
+  "stem": "The teacher of Priya Castellanos, 9, reports changes 6 weeks after Priya started dextroamphetamine. Which report shows the expected therapeutic effect?",
+  "st": "Therapeutic effect = school work, behavior, friendships.",
+  "src": "Ch 57 S4, S7",
+  "o": [
+   [
+    "She finishes her assignments and is invited to play by classmates.",
+    1,
+    "In ADHD, stimulants improve academic performance, behavior, and interpersonal relationships."
+   ],
+   [
+    "She falls asleep during the afternoon reading time.",
+    0,
+    "Sedation is not an expected effect of a stimulant."
+   ],
+   [
+    "She eats less of her lunch than before.",
+    0,
+    "Anorexia is an adverse effect, not the therapeutic goal."
+   ],
+   [
+    "She seems more talkative and cannot sit through circle time.",
+    0,
+    "Continued overactivity suggests the drug is not controlling symptoms."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-09",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Do not crush or chew extended-release methylphenidate",
+  "stem": "The parent of Silas Henley, 10, says Silas cannot swallow his extended-release methylphenidate tablet, so she crushes it into applesauce. Which response is best?",
+  "st": "Extended-release means intact.",
+  "src": "Std",
+  "o": [
+   [
+    "Crushing releases the whole dose at once; ask the provider about another form.",
+    1,
+    "Crushing defeats the extended-release design and gives a large dose at once."
+   ],
+   [
+    "That is fine as long as he eats all of the applesauce right away.",
+    0,
+    "Eating all of it still delivers the dose too fast."
+   ],
+   [
+    "Mix it in hot cocoa instead so it dissolves better.",
+    0,
+    "Dissolving also defeats extended release, and caffeine adds stimulation."
+   ],
+   [
+    "Give half the tablet crushed and the other half whole in pudding.",
+    0,
+    "Splitting and crushing still alter the release."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-10",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Stopping guanfacine abruptly causes rebound hypertension",
+  "stem": "Amelia Strand, 11, takes guanfacine for ADHD. Her parent plans to stop it during summer break starting tomorrow. Which instruction should the nurse give?",
+  "st": "Antihypertensives that lower sympathetic tone rebound when stopped.",
+  "src": "Ch 57 S11; Std",
+  "o": [
+   [
+    "Do not stop it suddenly; the provider will plan a gradual taper.",
+    1,
+    "Abrupt guanfacine withdrawal can cause rebound high blood pressure."
+   ],
+   [
+    "Stopping is fine because guanfacine is not a stimulant.",
+    0,
+    "Non-stimulant does not mean safe to stop abruptly."
+   ],
+   [
+    "Give a double dose the last day to prevent symptoms.",
+    0,
+    "Doubling causes bradycardia and hypotension."
+   ],
+   [
+    "Replace it with methylphenidate for the summer.",
+    0,
+    "Only the provider changes drugs; this does not address withdrawal."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-11",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Low WBC and hemoglobin on methylphenidate need follow-up",
+  "stem": "A nurse reviews labs for Benedict Ashworth, 38, who takes methylphenidate. WBC 3,100/mm³ (5,000 to 10,000/mm³); hemoglobin 11.2 g/dL (14 to 18 g/dL). Which action should the nurse take?",
+  "st": "Methylphenidate can lower blood counts.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Report the results to the provider as possible leukopenia and anemia.",
+    1,
+    "Leukopenia and anemia are listed methylphenidate adverse effects."
+   ],
+   [
+    "Recheck the labs in 1 year at his annual visit.",
+    0,
+    "Abnormal counts need prompt follow-up."
+   ],
+   [
+    "Tell him these values are expected and need no follow-up.",
+    0,
+    "Low counts are adverse effects, not expected findings."
+   ],
+   [
+    "Give his next dose with an iron supplement.",
+    0,
+    "Iron does not address drug-related leukopenia."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-12",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Worsening hyperactivity or anxiety on methylphenidate needs follow-up",
+  "stem": "Two weeks after starting methylphenidate, Finn Calloway, 12, is more restless, anxious, and unable to sit still than before. Which action is best?",
+  "st": "More hyperactivity can be an adverse effect, not underdosing.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Report the change, since anxiety and hyperactivity are adverse effects.",
+    1,
+    "Anxiety and hyperactivity are listed methylphenidate adverse effects."
+   ],
+   [
+    "Teach the parent to double the dose until he is calm in class.",
+    0,
+    "Self-increasing a Schedule II drug is unsafe."
+   ],
+   [
+    "Give him a cup of coffee, since caffeine calms children with ADHD.",
+    0,
+    "Caffeine adds stimulation."
+   ],
+   [
+    "Stop the drug and start a different stimulant at home.",
+    0,
+    "Changes require the provider."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-13",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mc",
+  "fx": "Methylphenidate has dependence risk: never increase the dose on your own",
+  "stem": "Orla Fennimore, 29, says her methylphenidate 'is not as strong as it used to be' and she has been taking an extra tablet most days. Which response is best?",
+  "st": "Boxed warning: dependence.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Taking extra raises the risk of dependence; let's tell your provider today.",
+    1,
+    "Methylphenidate has a boxed warning for dependence; dose changes need the provider."
+   ],
+   [
+    "That is expected; an extra tablet is fine when you need it.",
+    0,
+    "Self-escalation signals misuse risk."
+   ],
+   [
+    "Switch to the immediate-release form on your own for a stronger effect.",
+    0,
+    "Changes are made by the provider."
+   ],
+   [
+    "Take the extra tablet at bedtime instead so it lasts all night.",
+    0,
+    "Bedtime doses cause insomnia."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-14",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "sata",
+  "fx": "Recognize adverse effects of methylphenidate",
+  "stem": "A nurse is reviewing adverse effects of methylphenidate with a nursing student. Which adverse effects should the nurse include? Select all that apply.",
+  "st": "Heart, mind, hair, skin, blood, weight.",
+  "src": "Ch 57 S10",
+  "o": [
+   [
+    "Tachycardia",
+    1,
+    "Listed adverse effect."
+   ],
+   [
+    "Hair loss (alopecia)",
+    1,
+    "Listed adverse effect."
+   ],
+   [
+    "Exfoliative dermatitis",
+    1,
+    "Listed adverse effect."
+   ],
+   [
+    "Weight loss",
+    1,
+    "Listed adverse effect from appetite suppression."
+   ],
+   [
+    "Respiratory depression",
+    0,
+    "Respiratory depression is an opioid or sedative effect."
+   ],
+   [
+    "Weight gain and increased appetite",
+    0,
+    "Stimulants suppress appetite."
+   ],
+   [
+    "Bradycardia and hypotension",
+    0,
+    "These describe guanfacine."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-15",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Check the prescription monitoring program for multiple prescribers",
+  "stem": "A nurse in an urgent care clinic is caring for Damon Price, 23, who requests methylphenidate, saying his regular provider is on vacation. Which action should the nurse take first?",
+  "st": "Verify before you supply.",
+  "src": "Std",
+  "o": [
+   [
+    "Check the state prescription monitoring program for recent fills.",
+    1,
+    "The monitoring database shows other prescribers and pharmacies, a key diversion check."
+   ],
+   [
+    "Provide a 2-week supply until his provider returns.",
+    0,
+    "Prescribing without verification risks diversion."
+   ],
+   [
+    "Ask him to bring his pill bottle next week.",
+    0,
+    "This does not verify current fills today."
+   ],
+   [
+    "Refer him to a pharmacy that does not check records.",
+    0,
+    "This promotes diversion."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-16",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Snorting crushed stimulants: chest pain and hyperthermia are an emergency",
+  "stem": "A school nurse is called to see Tessa Gaines, 17, who crushed and snorted a friend's methylphenidate. She reports chest pain, temperature is 38.9 °C (102 °F), and HR is 148. Which action is the priority?",
+  "st": "Overdose with chest pain: emergency first.",
+  "src": "Ch 57 S7, S10; Std",
+  "o": [
+   [
+    "Call emergency services and stay with her.",
+    1,
+    "Stimulant overdose can cause dysrhythmias and sudden death."
+   ],
+   [
+    "Have her lie down until the effects wear off.",
+    0,
+    "Waiting delays emergency care."
+   ],
+   [
+    "Give her a sports drink and recheck in 1 hour.",
+    0,
+    "Fluids do not treat stimulant toxicity."
+   ],
+   [
+    "Call her parents to take her home.",
+    0,
+    "She needs emergency evaluation, not home observation."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-17",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "sata",
+  "fx": "Client behaviors that suggest stimulant misuse or diversion",
+  "stem": "A nurse is reviewing the records of clients who take stimulants for ADHD. Which findings suggest possible misuse or diversion? Select all that apply.",
+  "st": "Look for patterns, not single side effects.",
+  "src": "Std",
+  "o": [
+   [
+    "Prescriptions from three providers filled at different pharmacies",
+    1,
+    "Multiple prescribers and pharmacies is a diversion pattern."
+   ],
+   [
+    "Insists only the immediate-release form works",
+    1,
+    "Immediate-release forms are more easily misused."
+   ],
+   [
+    "Reports the bottle was stolen for the third time this year",
+    1,
+    "Repeated loss reports are a red flag."
+   ],
+   [
+    "Nasal irritation and nosebleeds",
+    1,
+    "Can indicate snorting crushed tablets."
+   ],
+   [
+    "Asks how to manage a reduced appetite",
+    0,
+    "An expected-effect question, not a misuse sign."
+   ],
+   [
+    "Takes the dose each morning with breakfast",
+    0,
+    "Correct use."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-18",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Keep stimulants in the original labeled pharmacy container when traveling",
+  "stem": "Bridget Holm, 20, who takes methylphenidate, is flying to visit family. Which instruction should the nurse give?",
+  "st": "Controlled substances travel in labeled bottles.",
+  "src": "Std",
+  "o": [
+   [
+    "Keep the tablets in the labeled pharmacy bottle in your carry-on.",
+    1,
+    "The original label identifies a legal prescription and helps prevent loss or diversion."
+   ],
+   [
+    "Put a week of tablets in an unlabeled bag to save space.",
+    0,
+    "Unlabeled controlled drugs can't be identified as prescribed."
+   ],
+   [
+    "Ask a friend to carry the bottle in their luggage.",
+    0,
+    "Giving custody to others risks diversion."
+   ],
+   [
+    "Mail the tablets to your family ahead of time.",
+    0,
+    "Mailing risks loss and diversion."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-19",
+  "mk": "57",
+  "tp": "b28",
+  "fmt": "mc",
+  "fx": "Missing doses with worsening symptoms in a child suggest caregiver diversion",
+  "stem": "A nurse notes that Corbin Lake, 9, has fewer tablets left than expected at each visit, yet his teacher reports his symptoms are worse. Which action is the priority?",
+  "st": "Fewer pills plus worse symptoms: where are the pills going?",
+  "src": "Std",
+  "o": [
+   [
+    "Explore who has access to the medication and report concerns to the provider.",
+    1,
+    "Missing tablets with worse control suggests someone else is taking them."
+   ],
+   [
+    "Request a higher dose because the current one is not working.",
+    0,
+    "Raising the dose may increase diverted supply."
+   ],
+   [
+    "Praise the family for good adherence and continue the current plan.",
+    0,
+    "The counts do not match prescribed use."
+   ],
+   [
+    "Switch the tablets to a weekly pill organizer kept on the kitchen counter.",
+    0,
+    "Does not address who is taking the tablets."
+   ]
+  ]
+ },
+ {
+  "id": "m57b-20",
+  "mk": "57",
+  "tp": "b27",
+  "fmt": "mx",
+  "fx": "Match ADHD and narcolepsy drugs to their action",
+  "stem": "A nurse is preparing a study guide. For each drug, select its main action.",
+  "st": "Release, reuptake block, alpha2 or NE-only.",
+  "src": "Ch 57 S8, S10, S11",
+  "rowHead": "Drug",
+  "cols": [
+   "Releases norepinephrine and dopamine",
+   "Blocks norepinephrine and dopamine reuptake",
+   "Blocks norepinephrine reuptake only",
+   "Antihypertensive acting in prefrontal cortex"
+  ],
+  "rows": [
+   [
+    "Dextroamphetamine",
+    0,
+    "Amphetamine: releases norepinephrine and raises dopamine."
+   ],
+   [
+    "Methylphenidate",
+    1,
+    "Blocks reuptake of norepinephrine and dopamine."
+   ],
+   [
+    "Atomoxetine",
+    2,
+    "Selective norepinephrine reuptake inhibitor."
+   ],
+   [
+    "Guanfacine",
+    3,
+    "Antihypertensive thought to affect prefrontal behavioral inhibition."
+   ]
+  ]
+ }
+]
