@@ -55,7 +55,7 @@
   let pop=null;
   function mkPop(){pop=document.createElement('div');pop.className='gl-pop';pop.id='glpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.hidden=true;return pop}
   let cur=null,hideT=0,showT=0,shownAt=0;
-  const pills=g=>g.ch.map(c=>`<span class="pill ${CH[c].cls}">Ch ${c}</span>`).join('');
+  const pills=g=>g.ch.map(c=>`<span class="pill ${CH[c].cls}">${CH[c].short}</span>`).join('');
   function show(el){clearTimeout(hideT);if(!pop)mkPop();const g=GLOSS[+el.dataset.g];if(!g)return;if(cur&&cur!==el)cur.setAttribute('aria-expanded','false');cur=el;
     pop.setAttribute('aria-label',g.t);
     pop.innerHTML=`<div class=gl-pop-h><b>${esc(g.t)}</b><span class=gl-pills>${pills(g)}</span><button class=gl-x aria-label="Close definition">✕</button></div><p>${esc(g.d)}</p>${g.w&&!el.dataset.q?`<p class=gl-why><b>Why it matters</b>${esc(g.w)}</p>`:''}<button class=gl-more>Open in glossary →</button>`;
@@ -106,7 +106,7 @@
    <div class="card gl-bar">
     <div class=gl-find><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 aria-hidden=true><circle cx=11 cy=11 r=7 /><path d="M20 20l-3.5-3.5"/></svg>
      <input id=glq type=search placeholder="Filter terms: varices, eschar, lipase…" autocomplete=off value="${esc(glQ)}" oninput="glFilter(this.value)" aria-label="Filter glossary terms"><span id=glcount class=gl-count></span></div>
-    <div class=gl-row><div class=gl-chips role=group aria-label="Chapter">${[['all','All'],['50','Ch 50 Liver'],['51','Ch 51 Biliary & Pancreas'],['21','Ch 21 Skin & Burns']].map(([c,l])=>`<button data-c=${c} class="${c==='all'?'':'c'+c}" aria-pressed=${glCh===c} onclick="glChip('${c}')">${l}</button>`).join('')}</div>
+    <div class=gl-row><div class=gl-chips role=group aria-label="Chapter">${[['all','All'],...CH_ORDER.map(c=>[c,CH[c].short+' · '+CH[c].tag])].map(([c,l])=>`<button data-c=${c} class="${c==='all'?'':'c'+c}" aria-pressed=${glCh===c} onclick="glChip('${c}')">${l}</button>`).join('')}</div>
      <div class=gl-tools><label class=gl-toggle title="Underline glossary terms in guides and question stems"><input type=checkbox ${ON()?'checked':''} onchange="glToggle(this.checked)"><span>Underline terms</span></label>
      <button class="btn gl-sbtn" onclick="openSearch()"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 aria-hidden=true><circle cx=11 cy=11 r=7 /><path d="M20 20l-3.5-3.5"/></svg>Search everything <kbd>Ctrl K</kbd></button></div></div>
    </div>
@@ -145,7 +145,7 @@
       const mark=s=>{let h=esc(s);terms.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+reEsc(esc(w))+')','ig'),'<mark>$1</mark>')});return h};
       const key=esc(terms[0]).replace(/'/g,'');let html='',n=0;
       ORDER.forEach(([k,lab,cap])=>{const g=hits.filter(h=>h.e.kind===k).sort((a,b)=>b.sc-a.sc);if(!g.length)return;
-        html+=`<div class=sr-g role=presentation>${lab}<span>${g.length>cap?cap+' of '+g.length:g.length}</span></div>`+g.slice(0,cap).map(h=>`<button class="sr-it${n++===0?' act':''}" role=option onclick="goSearch('${h.e.go}','${h.e.kind==='Question'||h.e.kind==='Case'?'':key}')"><span class=sr-top>${h.e.ch&&CH[h.e.ch]?`<span class="pill ${CH[h.e.ch].cls}">Ch ${h.e.ch}</span>`:''}${k==='Term'?'<span class="pill sr-term">Term</span>':h.e.sub&&k!=='Guide'?`<span class=pill>${esc(h.e.sub.split(' · ')[0])}</span>`:''}<b>${mark(h.e.title)}</b></span><small>${mark(h.snip)}</small></button>`).join('')});
+        html+=`<div class=sr-g role=presentation>${lab}<span>${g.length>cap?cap+' of '+g.length:g.length}</span></div>`+g.slice(0,cap).map(h=>`<button class="sr-it${n++===0?' act':''}" role=option onclick="goSearch('${h.e.go}','${h.e.kind==='Question'||h.e.kind==='Case'?'':key}')"><span class=sr-top>${h.e.ch&&CH[h.e.ch]?`<span class="pill ${CH[h.e.ch].cls}">${CH[h.e.ch].tag}</span>`:''}${k==='Term'?'<span class="pill sr-term">Term</span>':h.e.sub&&k!=='Guide'?`<span class=pill>${esc(h.e.sub.split(' · ')[0])}</span>`:''}<b>${mark(h.e.title)}</b></span><small>${mark(h.snip)}</small></button>`).join('')});
       box.setAttribute('role','listbox');box.innerHTML=html||`<div class=sr-none>No matches for "${esc(q)}"</div>`;box.classList.remove('hidden')}
     doSearch=function(q){clearTimeout(dt);dt=setTimeout(()=>run(q),70)};
     const gs=goSearch;goSearch=function(go,term){if(!term){$('#sres').classList.add('hidden');document.body.classList.remove('sopen');location.hash=go;return}gs(go,term)};
