@@ -1,0 +1,687 @@
+[
+ {
+  "id": "m56b-01",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Chlorpromazine is a first-generation antipsychotic like haloperidol",
+  "stem": "Raymond Szabo, 45, with schizophrenia is switched from haloperidol to chlorpromazine. His wife asks whether the new drug avoids movement side effects. Which response is accurate?",
+  "st": "Same generation, same class of risks.",
+  "src": "Ch 56 S8, S10",
+  "o": [
+   [
+    "It is in the same older group as haloperidol, so movement effects can still occur.",
+    1,
+    "Chlorpromazine and haloperidol are both first-generation prototypes; both can cause extrapyramidal effects."
+   ],
+   [
+    "It is an atypical drug, so movement effects cannot occur.",
+    0,
+    "Clozapine is the atypical prototype; chlorpromazine is first-generation."
+   ],
+   [
+    "It works mainly on negative symptoms, so it has no dopamine effect.",
+    0,
+    "First-generation drugs block dopamine and work best on positive symptoms."
+   ],
+   [
+    "It requires weekly blood counts like clozapine.",
+    0,
+    "ANC monitoring is a clozapine requirement."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-02",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Multiple psychotic episodes: at least 5 years or lifelong therapy",
+  "stem": "Wendell Ames, 38, is being discharged after his third hospitalization for schizophrenia. He asks how long he must keep taking haloperidol. Which response is accurate?",
+  "st": "Count the episodes before you answer.",
+  "src": "Ch 56 S15",
+  "o": [
+   [
+    "At least 5 years, and possibly for life, after several episodes.",
+    1,
+    "After multiple episodes therapy continues at least 5 years or for life."
+   ],
+   [
+    "For 1 year from today, and then you may stop taking it.",
+    0,
+    "One year applies after a first episode."
+   ],
+   [
+    "Until the voices stop, and then again only when they return.",
+    0,
+    "As-needed use leads to relapse."
+   ],
+   [
+    "For 72 hours, until symptoms are controlled.",
+    0,
+    "48 to 72 hours describes control of an acute episode, not duration."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-03",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "sata",
+  "fx": "Long-term goals of antipsychotic therapy",
+  "stem": "A nurse is writing long-term goals for Felicity Odum, 30, who has chronic schizophrenia and takes haloperidol. Which goals are appropriate? Select all that apply.",
+  "st": "Long-term = coping, function, and preventing relapse.",
+  "src": "Ch 56 S12, S13",
+  "o": [
+   [
+    "Coping with her environment improves.",
+    1,
+    "Listed long-term goal."
+   ],
+   [
+    "She performs her own self-care and ADLs.",
+    1,
+    "Promoting optimal self-care and ADLs is a long-term goal."
+   ],
+   [
+    "She avoids acute episodes and rehospitalization.",
+    1,
+    "Preventing acute episodes and hospitalizations is a long-term goal."
+   ],
+   [
+    "She takes part in more social activities.",
+    1,
+    "Increased socialization follows symptom control."
+   ],
+   [
+    "She no longer needs medication after 3 months.",
+    0,
+    "Therapy lasts at least 1 year; relapse is high when stopped."
+   ],
+   [
+    "She is sedated enough to sleep most of the day.",
+    0,
+    "The goal is minimal or tolerable adverse effects, not sedation."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-04",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Sudden hallucinations over hours suggest delirium, not schizophrenia",
+  "stem": "Agnes Whitlow, 84, is 2 days postoperative and has been seeing insects on the wall since last night. She has no psychiatric history. Which action should the nurse take first?",
+  "st": "New, sudden confusion in an older adult: look for a medical cause.",
+  "src": "Ch 56 S3",
+  "o": [
+   [
+    "Assess for causes such as infection, hypoxia, and new medications.",
+    1,
+    "Hallucinations developing over hours to days suggest delirium, which has a treatable cause."
+   ],
+   [
+    "Request a prescription for haloperidol to treat her schizophrenia.",
+    0,
+    "Schizophrenia starts in adolescence or early adulthood, not suddenly at 84."
+   ],
+   [
+    "Document the finding as a fixed delusion in the nursing notes.",
+    0,
+    "Seeing things that are not there is a hallucination, not a false belief."
+   ],
+   [
+    "Reassure her and recheck in the morning.",
+    0,
+    "Delirium needs prompt assessment."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-05",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Maintenance antipsychotic therapy requires close supervision and contact",
+  "stem": "A nurse is planning discharge for Bastian Kroll, 26, who will continue oral haloperidol at home after his first episode. Which plan best supports effective maintenance therapy?",
+  "st": "Effective maintenance depends on follow-up.",
+  "src": "Ch 56 S14, S15",
+  "o": [
+   [
+    "Schedule regular follow-up visits and phone contact.",
+    1,
+    "Effective maintenance therapy requires close supervision and contact."
+   ],
+   [
+    "Give a 6-month supply and a follow-up visit at the end.",
+    0,
+    "Infrequent contact misses nonadherence, the main cause of relapse."
+   ],
+   [
+    "Teach him to adjust the dose to how he feels.",
+    0,
+    "Doses are individualized by the provider."
+   ],
+   [
+    "Switch him to IM injections given at each hospitalization.",
+    0,
+    "IM dosing is for acute episodes, followed by oral therapy."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-06",
+  "mk": "56",
+  "tp": "b29",
+  "fmt": "mc",
+  "fx": "Schizophrenia onset: adolescence or early adulthood, earlier in males",
+  "stem": "A nurse is teaching a community group about schizophrenia. Which statement by a participant indicates understanding?",
+  "st": "Recall who, and when.",
+  "src": "Ch 56 S5",
+  "o": [
+   [
+    "It often begins in the late teens or early adult years, earlier in males.",
+    1,
+    "Onset is adolescence or early adulthood and earlier in males."
+   ],
+   [
+    "It affects women about twice as often as men.",
+    0,
+    "Males and females are equally affected; the 2:1 ratio describes depression."
+   ],
+   [
+    "It usually begins after age 60, once memory starts to decline.",
+    0,
+    "New psychosis late in life suggests delirium or dementia."
+   ],
+   [
+    "It is caused only by stressful events in a person's life.",
+    0,
+    "Etiology is unknown; genetics are strongly suspected."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-07",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "NMS: stop the antipsychotic first",
+  "stem": "Lamar Okonjo, 29, who receives haloperidol, has a temperature of 40.1 °C (104.2 °F), rigid arms, confusion, and BP 168/102 mm Hg. Which action should the nurse take first?",
+  "st": "Remove the cause before anything else.",
+  "src": "Ch 56 S10; Std",
+  "o": [
+   [
+    "Hold the next haloperidol dose and notify the provider.",
+    1,
+    "Suspected neuroleptic malignant syndrome: the antipsychotic is stopped at once."
+   ],
+   [
+    "Give the scheduled haloperidol to reduce his confusion.",
+    0,
+    "More haloperidol worsens NMS."
+   ],
+   [
+    "Give acetaminophen and recheck temperature in 4 hours.",
+    0,
+    "Waiting delays treatment of a life-threatening reaction."
+   ],
+   [
+    "Encourage him to walk to loosen his muscles.",
+    0,
+    "Activity does not treat NMS and he is confused."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-08",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "sata",
+  "fx": "NMS complications to monitor",
+  "stem": "A nurse is caring for Sunita Rao, 34, who has neuroleptic malignant syndrome after starting haloperidol. Which assessments should the nurse include? Select all that apply.",
+  "st": "NMS reaches the lungs and kidneys, not just the muscles.",
+  "src": "Ch 56 S10; Std",
+  "o": [
+   [
+    "Respiratory rate and oxygen saturation",
+    1,
+    "Respiratory failure is a listed NMS feature."
+   ],
+   [
+    "Urine output and serum creatinine",
+    1,
+    "Acute kidney disease is a listed NMS feature."
+   ],
+   [
+    "Core temperature",
+    1,
+    "Fever is a hallmark."
+   ],
+   [
+    "Level of consciousness",
+    1,
+    "Confusion is listed."
+   ],
+   [
+    "Creatine kinase (CK) level",
+    1,
+    "Muscle breakdown raises CK and harms the kidneys."
+   ],
+   [
+    "Serum tyramine level",
+    0,
+    "Tyramine relates to MAOI reactions."
+   ],
+   [
+    "Absolute neutrophil count as the main NMS marker",
+    0,
+    "ANC is the clozapine agranulocytosis test."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-09",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Tardive dyskinesia may be irreversible; report early signs",
+  "stem": "A nurse notices that Clement Hargrove, 58, who has taken haloperidol for 12 years, has new lip smacking. Which statement about this finding is accurate?",
+  "st": "Late-onset movements need early reporting.",
+  "src": "Ch 56 S10; Std",
+  "o": [
+   [
+    "It may become permanent, so report it to the provider now.",
+    1,
+    "Tardive dyskinesia appears after long-term use and can be irreversible; early detection matters."
+   ],
+   [
+    "It is an acute reaction that resolves within an hour.",
+    0,
+    "That describes acute dystonia response to treatment."
+   ],
+   [
+    "It is expected and requires no follow-up.",
+    0,
+    "It is a serious EPS to report."
+   ],
+   [
+    "It means the dose is too low.",
+    0,
+    "It is an adverse effect, not underdosing."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-10",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Akathisia can be mistaken for worsening psychosis",
+  "stem": "Ilse Bergstrom, 27, began haloperidol 1 week ago. She paces, cannot sit through meals, and says, 'I just feel like I have to move.' A staff member suggests an extra haloperidol dose for agitation. Which response is best?",
+  "st": "Restlessness on an antipsychotic may be the drug.",
+  "src": "Ch 56 S10; Std",
+  "o": [
+   [
+    "Her restlessness may be akathisia, so report it before giving more.",
+    1,
+    "Akathisia is drug-induced restlessness; more haloperidol can worsen it."
+   ],
+   [
+    "Give the extra dose, since pacing shows psychosis is worse.",
+    0,
+    "Treating akathisia as agitation adds more of the cause."
+   ],
+   [
+    "Restrain her to protect her from falls.",
+    0,
+    "Restraint is not indicated for akathisia."
+   ],
+   [
+    "Document it as tardive dyskinesia.",
+    0,
+    "TD causes facial movements, not an inner urge to move."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-11",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "mc",
+  "fx": "Acute dystonia occurs early, especially in young males",
+  "stem": "A nurse is caring for four clients receiving haloperidol. Which client should the nurse monitor most closely for acute dystonia?",
+  "st": "Dystonia: early in therapy, young male.",
+  "src": "Std",
+  "o": [
+   [
+    "Jace Holloway, 19, who received his first IM dose today",
+    1,
+    "Acute dystonia usually occurs within days of starting, most often in young males."
+   ],
+   [
+    "Ernest Mabry, 72, on the same dose for 15 years",
+    0,
+    "Long-term use raises TD risk, not acute dystonia."
+   ],
+   [
+    "Gloria Vance, 55, stable on haloperidol for 6 years",
+    0,
+    "Stable long-term therapy carries lower acute dystonia risk."
+   ],
+   [
+    "Nadine Price, 63, with Tourette syndrome on a low dose for 4 years",
+    0,
+    "Low, long-term dosing has lower acute risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-12",
+  "mk": "56",
+  "tp": "b30",
+  "fmt": "sata",
+  "fx": "Haloperidol effects the client should report",
+  "stem": "A nurse is teaching Darius Fenwick, 33, who is starting oral haloperidol at home. Which effects should he report to his provider? Select all that apply.",
+  "st": "Report movement problems, fever with stiffness, and heart symptoms.",
+  "src": "Ch 56 S9, S10",
+  "o": [
+   [
+    "Stiff muscles with a fever",
+    1,
+    "Possible neuroleptic malignant syndrome."
+   ],
+   [
+    "Tongue thrusting or grimacing he cannot control",
+    1,
+    "Tardive dyskinesia."
+   ],
+   [
+    "Fainting or a pounding, irregular heartbeat",
+    1,
+    "QT prolongation and torsades can cause syncope and sudden death."
+   ],
+   [
+    "A shuffling walk and hand tremor",
+    1,
+    "Drug-induced parkinsonism."
+   ],
+   [
+    "Fewer voices than last week",
+    0,
+    "This is the intended effect on positive symptoms."
+   ],
+   [
+    "Sleeping better at night",
+    0,
+    "Normalized sleep is an early therapy goal."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-13",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine commonly causes excessive salivation",
+  "stem": "Pierce Landry, 36, who began clozapine 2 weeks ago, reports a wet pillow each morning from drooling. Vital signs are normal and his ANC is 2,400/mm³ (1,500 to 8,000/mm³). Which response is best?",
+  "st": "Separate a nuisance effect from the black box risks.",
+  "src": "Std",
+  "o": [
+   [
+    "This is a common clozapine effect; place a towel and tell the provider.",
+    1,
+    "Hypersalivation is common with clozapine and is managed, not an emergency."
+   ],
+   [
+    "Stop clozapine now because of agranulocytosis.",
+    0,
+    "His ANC is normal and he has no fever or sore throat."
+   ],
+   [
+    "This shows he is holding the tablets in his cheek instead of swallowing.",
+    0,
+    "Drooling is a drug effect, not a sign of cheeking."
+   ],
+   [
+    "This is tardive dyskinesia, and the drooling will be permanent.",
+    0,
+    "TD is lip smacking and tongue movement, and clozapine carries low TD risk."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-14",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine carries the dementia mortality boxed warning",
+  "stem": "Which clozapine prescription should the nurse question?",
+  "st": "Atypical or typical, the dementia warning applies.",
+  "src": "Ch 56 S11",
+  "o": [
+   [
+    "Hilda Sorensen, 86, for agitation from Alzheimer dementia",
+    1,
+    "Clozapine has a boxed warning for increased death in older adults with dementia."
+   ],
+   [
+    "Rory Kim, 31, with schizophrenia unresponsive to two other drugs",
+    0,
+    "Treatment-resistant schizophrenia is the clozapine use."
+   ],
+   [
+    "Abel Torres, 24, with schizophrenia and marked negative symptoms",
+    0,
+    "Atypicals work better for negative symptoms."
+   ],
+   [
+    "Mina Haddad, 40, with schizophrenia and tardive dyskinesia on haloperidol",
+    0,
+    "Clozapine has lower TD risk, so the switch is reasonable."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-15",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine causes orthostatic hypotension at the start of therapy",
+  "stem": "Tobias Wren, 42, received his first clozapine doses this week. When he stands, his BP falls from 124/78 to 96/60 mm Hg and he feels dizzy. Which instruction should the nurse give?",
+  "st": "First-week dizziness on standing: protect from falls.",
+  "src": "Std",
+  "o": [
+   [
+    "Sit at the bedside before standing and call for help to walk.",
+    1,
+    "Orthostatic hypotension is common early in clozapine therapy; fall prevention is the priority."
+   ],
+   [
+    "Drink a cup of coffee before getting up.",
+    0,
+    "Caffeine does not reliably treat orthostatic hypotension."
+   ],
+   [
+    "Stand up quickly so the dizziness passes faster.",
+    0,
+    "Rapid standing worsens the drop."
+   ],
+   [
+    "Take a double dose at bedtime to avoid daytime dizziness.",
+    0,
+    "Doubling increases seizures and hypotension."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-16",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Stopping smoking raises clozapine levels",
+  "stem": "Celeste Moreau, 38, who takes clozapine, quit smoking 1 week ago and is now very drowsy with slurred speech. Which explanation should the nurse consider?",
+  "st": "Smoking speeds clozapine breakdown.",
+  "src": "Std",
+  "o": [
+   [
+    "Quitting smoking can raise clozapine blood levels.",
+    1,
+    "Tobacco smoke speeds clozapine metabolism; quitting raises levels and toxicity risk."
+   ],
+   [
+    "Nicotine withdrawal always causes slurred speech.",
+    0,
+    "Withdrawal causes irritability and cravings, not marked sedation and slurred speech."
+   ],
+   [
+    "Smoking cessation lowers clozapine levels.",
+    0,
+    "The effect is the opposite."
+   ],
+   [
+    "Her ANC must be low.",
+    0,
+    "Low ANC causes infection signs, not sedation."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-17",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Baseline ANC is required before starting clozapine",
+  "stem": "A nurse is preparing to give the first clozapine dose to Lionel Asher, 27. Which result must the nurse confirm before giving the dose?",
+  "st": "Fatal agranulocytosis: know the starting value.",
+  "src": "Ch 56 S11; Std",
+  "o": [
+   [
+    "A baseline absolute neutrophil count (ANC)",
+    1,
+    "ANC is checked before starting and then regularly because of fatal agranulocytosis."
+   ],
+   [
+    "A serum lithium level drawn 12 hours after the last dose",
+    0,
+    "Lithium levels apply to lithium."
+   ],
+   [
+    "A serum tyramine level after a low-tyramine meal",
+    0,
+    "Not a clinical test for clozapine."
+   ],
+   [
+    "A thyroid panel with TSH and free T4",
+    0,
+    "Thyroid checks apply to lithium."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-18",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine is reserved for treatment-resistant schizophrenia",
+  "stem": "The family of Quincy Hale, 25, asks why clozapine was not his first drug. Which response is accurate?",
+  "st": "Effective, but the black box risks place it after other drugs.",
+  "src": "Std",
+  "o": [
+   [
+    "Its serious risks mean it is used after other drugs have not worked.",
+    1,
+    "Because of agranulocytosis, seizures, and myocarditis, clozapine is usually reserved for treatment-resistant illness."
+   ],
+   [
+    "It is weaker than haloperidol, so it is used last.",
+    0,
+    "It is often effective when others fail."
+   ],
+   [
+    "It causes the most tardive dyskinesia, so it is used last.",
+    0,
+    "Atypicals have lower TD risk."
+   ],
+   [
+    "It can only be given by injection.",
+    0,
+    "Clozapine is oral."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-19",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mx",
+  "fx": "Classify antipsychotics by generation",
+  "stem": "A nurse is reviewing the medication records of five clients. For each drug, specify its antipsychotic generation.",
+  "st": "Typical = older, more EPS; atypical = newer, less EPS.",
+  "src": "Ch 56 S8, S11; Std",
+  "rowHead": "Drug",
+  "cols": [
+   "First-generation (typical)",
+   "Second-generation (atypical)"
+  ],
+  "rows": [
+   [
+    "Haloperidol",
+    0,
+    "First-generation prototype."
+   ],
+   [
+    "Chlorpromazine",
+    0,
+    "First-generation prototype."
+   ],
+   [
+    "Clozapine",
+    1,
+    "Second-generation prototype."
+   ],
+   [
+    "Risperidone",
+    1,
+    "Second-generation agent."
+   ],
+   [
+    "Olanzapine",
+    1,
+    "Second-generation agent."
+   ]
+  ]
+ },
+ {
+  "id": "m56b-20",
+  "mk": "56",
+  "tp": "b31",
+  "fmt": "mc",
+  "fx": "Clozapine seizure risk: avoid hazardous activities",
+  "stem": "Wade Pryor, 34, who takes clozapine, works as a roofer and swims alone on weekends. Which teaching is the priority?",
+  "st": "Seizure risk changes what activities are safe.",
+  "src": "Ch 56 S11; Std",
+  "o": [
+   [
+    "Avoid heights, driving, and swimming alone until the provider clears you.",
+    1,
+    "Clozapine has a boxed warning for seizures; a seizure at height or in water can be fatal."
+   ],
+   [
+    "Drink extra fluids on hot days to prevent constipation.",
+    0,
+    "True for bowel health but not the priority for these activities."
+   ],
+   [
+    "Wear sunscreen every day to prevent a sun-related rash.",
+    0,
+    "Not a key clozapine risk."
+   ],
+   [
+    "Check your blood sugar before you go swimming each weekend.",
+    0,
+    "Hyperglycemia is monitored, but seizure safety is the immediate concern."
+   ]
+  ]
+ }
+]
