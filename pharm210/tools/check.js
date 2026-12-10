@@ -1,8 +1,8 @@
 const fs=require('fs');const h=fs.readFileSync('dist/index.html','utf8');
 const js=h.split('<script>')[1].split('</script>')[0].replace('boot();','');
 fs.writeFileSync('/tmp/hubjs.js',js+'\nmodule.exports={G,QB:typeof QB!=="undefined"?QB:[],CMP:typeof CMP!=="undefined"?CMP:[],SW:typeof SW!=="undefined"?SW:[],PM:typeof PM!=="undefined"?PM:[],TR:typeof TR!=="undefined"?TR:[],MK:typeof MK!=="undefined"?MK:[],MKX:typeof MKX!=="undefined"?MKX:[],NGN:typeof NGN!=="undefined"?NGN:[],XQ:typeof XQ!=="undefined"?XQ:[]};');
-global.document={addEventListener(){},querySelector:()=>({}),querySelectorAll:()=>[],documentElement:{setAttribute(){},removeAttribute(){}}};
-global.window={addEventListener(){}};global.location={hash:''};global.localStorage={getItem:()=>null,setItem(){}};
+global.document={addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[],documentElement:{setAttribute(){},removeAttribute(){}}};
+global.window={addEventListener(){}};global.MutationObserver=class{observe(){}};{const el=()=>({style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},setAttribute(){},appendChild(){},append(){},prepend(){},addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[]});Object.assign(global.document,{createElement:el,head:el(),body:el()})}global.setInterval=()=>0;global.location={hash:''};global.localStorage={getItem:()=>null,setItem(){}};
 let G;try{G=require('/tmp/hubjs.js').G}catch(e){console.log('ERR',e.message,e.stack.split('\n').slice(0,3).join('\n'));process.exit(1)}
 console.log(G.length,'topics');console.log(G.map(t=>t.ch+':'+(t.bp||'x')).join(' '));
 for(const t of G)for(const k of ['id','ch','title','kc','body','slides','region'])if(!t[k])console.log('MISSING',t.id,k);

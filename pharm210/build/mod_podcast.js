@@ -98,10 +98,12 @@ const Pod={a:null,cur:null,bad:{},dur:{},lastSave:0,
   m.innerHTML=`<button class=pod-mpp onclick="Pod.toggle()" aria-label="${playing?'Pause':'Play'}">${playing?'❚❚':'▶'}</button><button class=pod-mt onclick="location.hash='podcast'" aria-label="Open the podcast player">🎧 <span>${e.id} · ${esc(e.title)}</span></button>`}};
 /* Episode for a guide topic id (b1..b41). */
 function podFor(tid){const n=+String(tid||'').replace(/^b/,'');if(!n)return null;
- if((n>=1&&n<=4)||(n>=38&&n<=41))return'01';if(n>=5&&n<=18)return'02';if(n>=19&&n<=28)return'03';if(n>=29&&n<=37)return'04';return null}
+ /* topic -> 'Part' episode (Lia 12/10 list: Part 1-8). Fixed 12/10: map still pointed at the old 4 topic episodes. */
+ if(n>=1&&n<=4)return'01';if(n>=38&&n<=41)return'02';if(n>=5&&n<=9)return'03';if(n>=10&&n<=13)return'04';if(n>=14&&n<=18)return'05';
+ if(n>=19&&n<=25)return'06';if((n>=26&&n<=28)||n===36||n===37)return'07';if(n>=29&&n<=35)return'08';return null}
 VIEWS.podcast=(arg)=>{const d=Pod.done();const n=PODS.filter(p=>d[p.id]).length;
  return `<div class=sec-h><h2>🎧 Listen: Pharm Exam 4 podcast</h2><p>${n} of ${PODS.length} done · works with your phone's lock screen</p></div>
- <div class="card pod-howto"><b>How to use it</b><ol><li><b>Start here:</b> 00 Lightning cram (5 min).</li><li>Then the topic episodes, 01 to 04.</li><li>Then the question drills and the traps episode.</li><li><b>On exam day:</b> 09 Exam-morning must-knows.</li></ol></div>
+ <div class="card pod-howto"><b>How to use it</b><ol><li>Play Parts 1 to 8 in order: every blueprint topic, about 38 min total.</li><li>Each topic page has a <b>Listen to this topic</b> button that opens its part.</li><li>Then test yourself in Quiz or Mock.</li></ol></div>
  ${Pod.playerHTML()}<div id=podlist class=pod-list>${Pod.listHTML()}</div>`};
 VIEWS.podcast.after=(arg)=>{Pod.el();Pod.paint();Pod.probe();if(arg&&Pod.ep(arg)){history.replaceState(null,'','#podcast');Pod.play(arg)}};
 /* "Listen to this topic" button on #topic-bN. */
