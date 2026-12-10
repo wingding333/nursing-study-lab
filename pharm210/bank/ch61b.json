@@ -68,30 +68,30 @@
   "mk": "61",
   "tp": "b5",
   "fmt": "mc",
-  "fx": "Infants and young children absorb more topical steroid through skin",
-  "stem": "A nurse is teaching the parent of Amara Diallo, 9 months, who has atopic dermatitis on her cheeks and legs and is prescribed hydrocortisone 1% cream. Which instruction is most important?",
-  "st": "Small bodies, large skin surface relative to weight.",
-  "src": "Std",
+  "fx": "Hypersensitivity at the hydrocortisone application site",
+  "stem": "Della, 60, has used hydrocortisone cream for 1 week. The skin where she applies it is now burning, red, and swollen. Which action is appropriate?",
+  "st": "Identify the listed adverse reaction.",
+  "src": "Ch 61 S13",
   "o": [
    [
-    "Use a thin layer on rashes only, as prescribed",
+    "Stop it and report a possible site reaction.",
     1,
-    "Infants have a large skin surface relative to weight and absorb more steroid, so thin, limited use prevents systemic effects."
+    "Hypersensitivity at the site is a listed adverse reaction."
    ],
    [
-    "Apply it to her whole body after every bath",
+    "Apply more cream to calm the redness and swelling.",
     0,
-    "Whole-body use greatly increases systemic absorption."
+    "More drug worsens a hypersensitivity reaction."
    ],
    [
-    "Use it under a snug plastic diaper cover",
+    "Cover the area with plastic wrap.",
     0,
-    "A plastic diaper cover acts as an occlusive dressing and increases absorption."
+    "Occlusion increases absorption."
    ],
    [
-    "Use it every hour until the redness is gone",
+    "Switch to a stronger steroid.",
     0,
-    "Frequent application increases risk without added benefit."
+    "Higher potency does not treat hypersensitivity."
    ]
   ]
  },
@@ -196,30 +196,30 @@
   "mk": "61",
   "tp": "b6",
   "fmt": "mc",
-  "fx": "Topical clindamycin is an acne option alongside oral doxycycline",
-  "stem": "A nurse is reviewing acne treatment for Marisol Vega, 17. Which product listed on her plan is a topical antibacterial for acne?",
-  "st": "Separate oral systemic agents from topical agents.",
-  "src": "Ch 61 S12, S14",
+  "fx": "Doxycycline is the GI-upset culprit among acne drugs",
+  "stem": "Nico, 19, uses topical clindamycin, oral doxycycline, and bacitracin ointment. He reports epigastric pain. Which drug most likely causes it?",
+  "st": "Only the oral tetracycline lists epigastric pain.",
+  "src": "Ch 61 S14",
   "o": [
    [
-    "Clindamycin gel",
+    "Oral doxycycline",
     1,
-    "Clindamycin is used topically for acne."
+    "Epigastric pain and GI distress are listed doxycycline effects."
    ],
    [
-    "Doxycycline capsules",
+    "Topical clindamycin",
     0,
-    "Doxycycline is an oral tetracycline for acne and rosacea."
+    "Topical acne treatment does not list GI effects."
    ],
    [
-    "Isotretinoin capsules",
+    "Bacitracin ointment",
     0,
-    "Isotretinoin is an oral retinoid for severe acne."
+    "Topical bacitracin is not a GI cause."
    ],
    [
-    "Loratadine tablets",
+    "Sunscreen",
     0,
-    "Loratadine is an antihistamine for urticaria, not acne."
+    "Sunscreen does not cause GI upset."
    ]
   ]
  },
@@ -228,30 +228,30 @@
   "mk": "61",
   "tp": "b7",
   "fmt": "mc",
-  "fx": "Doxycycline stains developing teeth; avoid in children under 8",
-  "stem": "In a busy pediatric primary care office, a nurse is double-checking four antibiotic prescriptions written for young children this afternoon. Which prescription should the nurse question?",
-  "st": "Tetracyclines bind calcium in developing teeth.",
-  "src": "Std",
+  "fx": "Expected doxycycline side effect: GI distress",
+  "stem": "Which finding should the nurse expect as a side effect in Ezra, 22, taking doxycycline for acne?",
+  "st": "Pick the doxycycline effect, not one from another drug.",
+  "src": "Ch 61 S14",
   "o": [
    [
-    "Doxycycline for acne in a 6-year-old",
+    "GI distress after doses",
     1,
-    "Tetracyclines can permanently discolor developing teeth and are generally avoided in children younger than 8."
+    "GI distress is listed for doxycycline."
    ],
    [
-    "Amoxicillin for otitis media in a 4-year-old",
+    "Tendon pain",
     0,
-    "Amoxicillin is the drug of choice for otitis media in children."
+    "This is a fluoroquinolone effect."
    ],
    [
-    "Cephalexin for impetigo in a 7-year-old",
+    "Very dry lips",
     0,
-    "Cephalexin covers strep and staph skin infections and is safe in children."
+    "This is an isotretinoin effect."
    ],
    [
-    "Bacitracin ointment for a scrape in a 5-year-old",
+    "Increased iris pigment",
     0,
-    "Topical bacitracin is used for minor bacterial skin infections."
+    "This is a bimatoprost effect."
    ]
   ]
  },
@@ -260,30 +260,30 @@
   "mk": "61",
   "tp": "b7",
   "fmt": "mc",
-  "fx": "Doxycycline can cause intracranial hypertension: report headache with vision change",
-  "stem": "Owen Prescott, 22, has taken doxycycline for rosacea for 2 months and reports daily headaches with blurred and double vision. He takes no other medications. Which action should the nurse take?",
-  "st": "Headache with visual change on a tetracycline is a red flag.",
-  "src": "Std",
+  "fx": "Doxycycline GI distress with poor intake needs follow-up",
+  "stem": "Grace, 31, on doxycycline for rosacea, has vomited after every dose for 2 days and cannot keep fluids down. Which action is appropriate?",
+  "st": "Separate mild GI upset from GI effects that need follow-up.",
+  "src": "Ch 61 S14",
   "o": [
    [
-    "Notify the provider about possible intracranial hypertension",
+    "Report it to the provider today.",
     1,
-    "Tetracyclines can cause pseudotumor cerebri; headache with visual changes requires prompt evaluation to protect vision."
+    "Severe GI distress with poor intake needs follow-up."
    ],
    [
-    "Advise him to take the dose with dairy to reduce headaches",
+    "Double the next dose to make up for vomiting.",
     0,
-    "Dairy reduces absorption and does not treat raised intracranial pressure."
+    "Doubling worsens GI distress."
    ],
    [
-    "Explain that photosensitivity is causing his symptoms",
+    "Stop eating to rest her stomach.",
     0,
-    "Photosensitivity causes exaggerated sunburn, not headache with diplopia."
+    "This worsens hydration."
    ],
    [
-    "Recommend wearing sunglasses for his blurred vision",
+    "Ignore it; nausea is always expected.",
     0,
-    "Sunglasses do not address raised intracranial pressure."
+    "Persistent vomiting needs reporting."
    ]
   ]
  },
@@ -292,30 +292,30 @@
   "mk": "61",
   "tp": "b8",
   "fmt": "mc",
-  "fx": "IV acyclovir: hydrate and monitor kidney function to prevent nephrotoxicity",
-  "stem": "A nurse is caring for Leopold Mertens, 63, who receives IV acyclovir for disseminated herpes zoster. Which laboratory value requires the closest monitoring?",
-  "st": "Acyclovir crystals can injure the kidneys.",
-  "src": "Std",
+  "fx": "Acyclovir treats both HSV-1 and HSV-2",
+  "stem": "Lena, 26, has genital HSV-2 and asks if acyclovir also works on her partner's HSV-1 cold sores. Which response is accurate?",
+  "st": "Acyclovir is used for both HSV types.",
+  "src": "Ch 61 S6, S15",
   "o": [
    [
-    "Serum creatinine",
+    "Yes, it is used for HSV-1 and HSV-2.",
     1,
-    "IV acyclovir can crystallize in the renal tubules; adequate hydration, slow infusion and creatinine monitoring prevent kidney injury."
+    "Acyclovir is used for herpes infections, including HSV-1 and HSV-2."
    ],
    [
-    "Serum amylase",
+    "No, it only treats genital herpes.",
     0,
-    "Pancreatic enzymes are not the main concern with acyclovir."
+    "It treats both."
    ],
    [
-    "Thyroid-stimulating hormone",
+    "No, cold sores need an antibiotic.",
     0,
-    "Acyclovir does not affect thyroid function."
+    "HSV is viral."
    ],
    [
-    "Platelet count",
+    "Yes, and it will cure both types.",
     0,
-    "Platelets are not the primary acyclovir toxicity."
+    "Acyclovir does not cure HSV."
    ]
   ]
  },
@@ -388,30 +388,30 @@
   "mk": "61",
   "tp": "b8",
   "fmt": "mc",
-  "fx": "Ketoconazole treats seborrheic dermatitis and cutaneous candida",
-  "stem": "A nurse is reviewing skin prescriptions for Victor Lamont, 48, who has flaky, greasy scaling on his scalp and eyebrows diagnosed as seborrheic dermatitis. Which anti-infective does the nurse expect?",
-  "st": "Match the skin condition to the anti-infective class named on the slides.",
+  "fx": "HSV is chronic: outbreaks recur after acyclovir",
+  "stem": "Pia, 29, finished acyclovir for genital herpes 3 months ago and now has a new outbreak. She asks why. Which explanation is accurate?",
+  "st": "Recall that HSV is chronic.",
   "src": "Ch 61 S15",
   "o": [
    [
-    "Ketoconazole",
+    "HSV is chronic; acyclovir eases but does not cure it.",
     1,
-    "Ketoconazole is an antifungal that treats cutaneous candida and seborrheic dermatitis."
+    "HSV1/2 are chronic, so recurrences can occur."
    ],
    [
-    "Acyclovir",
+    "The first course of acyclovir was too short.",
     0,
-    "Acyclovir treats herpes virus infections."
+    "Recurrence reflects chronic infection."
    ],
    [
-    "Bacitracin",
+    "She must have a different virus.",
     0,
-    "Bacitracin is a topical antibacterial for bacterial skin infections."
+    "Recurrence is expected with HSV."
    ],
    [
-    "Nystatin",
+    "Acyclovir caused the outbreak.",
     0,
-    "Nystatin treats Candida thrush and skin candidiasis but is not the slide's seborrheic dermatitis drug."
+    "Acyclovir does not cause outbreaks."
    ]
   ]
  },
@@ -484,30 +484,30 @@
   "mk": "61",
   "tp": "b9",
   "fmt": "mc",
-  "fx": "Isotretinoin can decrease night vision; caution driving at night",
-  "stem": "Elena Rossi, 24, who takes isotretinoin, says she has trouble seeing when driving home from work after dark. Which response by the nurse is appropriate?",
-  "st": "Retinoids act on the retina too.",
-  "src": "Std",
+  "fx": "Isotretinoin: avoid vitamin A supplements",
+  "stem": "Kiara, 19, starting isotretinoin, takes a daily high-dose vitamin A supplement for her skin. Which instruction should the nurse give?",
+  "st": "Isotretinoin is derived from vitamin A.",
+  "src": "Ch 61 S17",
   "o": [
    [
-    "\"Avoid night driving and report this to your provider.\"",
+    "Stop the vitamin A supplement while on isotretinoin.",
     1,
-    "Isotretinoin can reduce night vision, sometimes suddenly; Elena should use caution at night and report it."
+    "Do not take isotretinoin with other vitamin A supplements."
    ],
    [
-    "\"Use lubricating eye drops and keep driving.\"",
+    "Take the supplement with the isotretinoin dose.",
     0,
-    "Eye drops help dryness but do not treat decreased night vision."
+    "Combining adds vitamin A toxicity risk."
    ],
    [
-    "\"This is from sun sensitivity; wear sunglasses.\"",
+    "Double the supplement for faster results.",
     0,
-    "Photosensitivity affects the skin, not night vision."
+    "This increases toxicity risk."
    ],
    [
-    "\"Take an extra vitamin A tablet to fix your vision.\"",
+    "Take the supplement only at night.",
     0,
-    "Added vitamin A increases isotretinoin toxicity."
+    "Timing does not remove risk."
    ]
   ]
  },
@@ -516,30 +516,30 @@
   "mk": "61",
   "tp": "b9",
   "fmt": "mc",
-  "fx": "Acne may flare during the first weeks of isotretinoin",
-  "stem": "Bennett Shaw, 16, has taken isotretinoin for 2 weeks and tells the nurse his acne is worse and he wants to quit. Which response is appropriate?",
-  "st": "Separate an early expected change from a red flag.",
-  "src": "Std",
+  "fx": "Isotretinoin is for severe acne unresponsive to other agents",
+  "stem": "Which prescription for isotretinoin should the nurse question?",
+  "st": "Recall the slide indication.",
+  "src": "Ch 61 S17",
   "o": [
    [
-    "\"A flare early in treatment can happen; keep taking it.\"",
+    "Mila, 16, with mild acne never treated before",
     1,
-    "Acne can flare in the first weeks before improving; stopping early prevents the benefit."
+    "Isotretinoin is for severe acne unresponsive to other agents."
    ],
    [
-    "\"A flare means the drug has failed; stop it.\"",
+    "Ben, 18, with severe acne after failed topical and oral agents",
     0,
-    "An early flare does not indicate failure."
+    "This fits the indication."
    ],
    [
-    "\"Add a tetracycline to calm the flare.\"",
+    "Cleo, 22, with severe nodular acne unresponsive to doxycycline",
     0,
-    "Tetracyclines with isotretinoin raise the risk of intracranial hypertension."
+    "This fits the indication."
    ],
    [
-    "\"Double your dose to clear it faster.\"",
+    "Raj, 20, with severe scarring acne resistant to clindamycin",
     0,
-    "Increasing the dose raises toxicity."
+    "This fits the indication."
    ]
   ]
  },
@@ -580,30 +580,30 @@
   "mk": "61",
   "tp": "b9",
   "fmt": "mc",
-  "fx": "Isotretinoin can cause bone and joint pain; report with heavy activity",
-  "stem": "Tyler Becker, 17, a varsity wrestler taking isotretinoin, reports new back and joint aches. Which action should the nurse take?",
-  "st": "Musculoskeletal effects can occur; report and limit strain.",
-  "src": "Std",
+  "fx": "Isotretinoin dry eyes and sun sensitivity teaching",
+  "stem": "A nurse teaches Quinn, 17, about isotretinoin. Which statement shows understanding of common side effects?",
+  "st": "Recall the common effects listed on the slide.",
+  "src": "Ch 61 S17",
   "o": [
    [
-    "Report it and discuss limiting intense training",
+    "My eyes may get dry, and I should protect my skin from sun.",
     1,
-    "Isotretinoin can cause back, joint and muscle pain; reporting allows the provider to assess, and strenuous activity may need limits."
+    "Dry eyes and sun sensitivity are common side effects."
    ],
    [
-    "Tell him to add vitamin A to strengthen bones",
+    "My skin will become oily, so I will wash it more.",
     0,
-    "Extra vitamin A adds to isotretinoin toxicity."
+    "Isotretinoin reduces oil."
    ],
    [
-    "Reassure him that this is only dry skin",
+    "I can tan safely because my acne is healing.",
     0,
-    "Joint and back pain are not caused by dry skin."
+    "Sun sensitivity requires protection."
    ],
    [
-    "Recommend stopping the drug on training days",
+    "I will gain weight, so I will diet.",
     0,
-    "Intermittent dosing is not prescribed and does not address the effect."
+    "Weight gain is not listed."
    ]
   ]
  },

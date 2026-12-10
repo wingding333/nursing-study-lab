@@ -36,45 +36,45 @@
   "mk": "55",
   "tp": "b32",
   "fmt": "sata",
-  "fx": "Approved uses of fluoxetine",
-  "stem": "A nurse is reviewing a clinic list of clients prescribed fluoxetine. For which conditions is fluoxetine an approved use? Select all that apply.",
-  "st": "SSRI uses: depression plus several anxiety-related and eating conditions.",
-  "src": "Ch 55 S12",
+  "fx": "how to take fluoxetine: morning dose, continue through delayed onset, no abrupt stop",
+  "stem": "Simone, 34, a teacher with major depression, is starting fluoxetine 20 mg. While preparing her medication handout, which points does the nurse include? Select all that apply.",
+  "st": "Fluoxetine is activating and slow to work.",
+  "src": "Ch 55 S8, S12, S19; Std",
   "o": [
    [
-    "Bulimia nervosa in Maren Holt, 22",
+    "Take your dose in the morning",
     1,
-    "Bulimia nervosa is a listed fluoxetine use."
+    "Insomnia is worse with fluoxetine, so morning dosing limits it."
    ],
    [
-    "Obsessive-compulsive disorder in Dev Mallick, 34",
+    "Keep taking it even if you feel no better in week 1",
     1,
-    "OCD is a listed SSRI use."
+    "Antidepressant improvement takes 2 to 4 weeks."
    ],
    [
-    "Premenstrual dysphoric disorder in Rosa Ibarra, 29",
+    "Take it with food if your stomach is upset",
     1,
-    "PMDD is a listed fluoxetine use."
+    "GI upset is a listed adverse effect; food lessens it (standard knowledge)."
    ],
    [
-    "Major depression in Kwame Asante, 47",
+    "Do not stop it suddenly without your provider",
     1,
-    "SSRIs are first choice for depression."
+    "Fluoxetine is tapered when stopped."
    ],
    [
-    "Nighttime enuresis in Toby Ferris, 9",
+    "Take it at bedtime to sleep through nervousness",
     0,
-    "Enuresis is a tricyclic (imipramine) use."
+    "Bedtime dosing worsens fluoxetine insomnia."
    ],
    [
-    "Acute mania in Lorna Pike, 38",
+    "Stop it once your mood improves",
     0,
-    "Mania is treated with lithium; an antidepressant alone can worsen mania."
+    "Stopping early risks relapse and discontinuation symptoms."
    ],
    [
-    "Smoking cessation in Glen Sato, 55",
+    "Add St. John's wort for a faster effect",
     0,
-    "Smoking cessation is a bupropion use."
+    "Adding another serotonergic product risks serotonin syndrome (standard knowledge)."
    ]
   ]
  },
@@ -146,41 +146,31 @@
   "id": "m55b-05",
   "mk": "55",
   "tp": "b32",
-  "fmt": "sata",
-  "fx": "Conditions that raise lithium levels toward toxicity",
-  "stem": "A nurse is teaching Yusuf Karaman, 44, who takes lithium carbonate for bipolar I disorder. Which situations should the nurse teach him can raise his lithium level? Select all that apply.",
-  "st": "Lithium follows sodium and water: losing either raises the level.",
-  "src": "Std",
+  "fmt": "mc",
+  "fx": "fluoxetine cannot be taken with an MAOI: question start while on phenelzine",
+  "stem": "A nurse is reviewing a prescription to start fluoxetine for Margot, 56, whose medication list still shows phenelzine taken this morning. Which action should the nurse take?",
+  "st": "S12: fluoxetine is contraindicated with MAOIs because combining serotonergic drugs causes serotonin syndrome.",
+  "src": "Ch 55 S12, S14",
   "o": [
    [
-    "Two days of vomiting and diarrhea",
-    1,
-    "Fluid and sodium loss raises lithium levels."
-   ],
-   [
-    "Starting a very low-sodium diet",
-    1,
-    "Low sodium makes the kidneys keep more lithium."
-   ],
-   [
-    "Heavy sweating during a summer roofing job without extra fluids",
-    1,
-    "Dehydration concentrates lithium."
-   ],
-   [
-    "Taking ibuprofen daily for back pain",
-    1,
-    "NSAIDs reduce lithium excretion."
-   ],
-   [
-    "Drinking 2 to 3 liters of fluid per day",
+    "Give fluoxetine at bedtime to space it from phenelzine",
     0,
-    "Steady fluid intake helps keep levels stable."
+    "Spacing doses by hours does not prevent the interaction; MAO inhibition is irreversible."
    ],
    [
-    "Eating a normal amount of salt",
+    "Hold fluoxetine and clarify the prescription with the provider",
+    1,
+    "Fluoxetine cannot be taken with MAOIs; together they can cause serotonin syndrome."
+   ],
+   [
+    "Give fluoxetine and monitor her blood glucose",
     0,
-    "Consistent sodium intake is recommended."
+    "Glucose monitoring addresses hypoglycemia in diabetes, not this interaction."
+   ],
+   [
+    "Give fluoxetine with food to reduce GI upset",
+    0,
+    "Food does not reduce the risk of serotonin syndrome."
    ]
   ]
  },
@@ -189,30 +179,30 @@
   "mk": "55",
   "tp": "b32",
   "fmt": "mc",
-  "fx": "Stable lithium levels are checked about every 3 months",
-  "stem": "Corinne Abbate, 52, has had stable lithium levels for 6 months and asks how often blood will be drawn. Which response is accurate?",
-  "st": "Frequent at the start, less often once stable.",
-  "src": "Ch 55 S16",
+  "fx": "fluoxetine extra care: daily aspirin and ulcer history raise GI bleeding risk",
+  "stem": "A nurse is reviewing the history of clients who have new fluoxetine prescriptions. Which client requires the most careful monitoring for an adverse effect of fluoxetine?",
+  "st": "SSRIs can cause GI bleeding; find the added bleeding risk.",
+  "src": "Ch 55 S12",
   "o": [
    [
-    "About every 3 months, plus any time you have signs of toxicity.",
+    "Arthur, 68, takes aspirin daily and had a bleeding ulcer",
     1,
-    "Once stable, levels are checked every 3 months."
+    "Fluoxetine can cause GI bleeding; aspirin and a prior ulcer add to that risk."
    ],
    [
-    "Several times a week for as long as you take lithium.",
+    "Jenna, 45, takes levothyroxine for hypothyroidism",
     0,
-    "Several times weekly applies at the start of therapy."
+    "Levothyroxine is not a listed fluoxetine concern."
    ],
    [
-    "Only once a year with your physical exam.",
+    "Martin, 50, uses a steroid nasal spray for allergies",
     0,
-    "Yearly is too infrequent for a narrow-margin drug."
+    "Nasal steroids do not create a listed fluoxetine risk."
    ],
    [
-    "No more checks are needed once you are stable.",
+    "Leah, 39, takes a daily multivitamin",
     0,
-    "Absorption and excretion vary; ongoing checks are required."
+    "A multivitamin does not add fluoxetine risk."
    ]
   ]
  },
@@ -221,30 +211,30 @@
   "mk": "55",
   "tp": "b33",
   "fmt": "mc",
-  "fx": "Venlafaxine is first-line for anxiety disorders",
-  "stem": "Lucian Ferreira, 36, has generalized anxiety disorder and no depression. He asks why he was prescribed venlafaxine, an antidepressant. Which response is accurate?",
-  "st": "SNRIs treat two conditions as first-line.",
-  "src": "Ch 55 S13",
+  "fx": "venlafaxine blocks reuptake of serotonin and norepinephrine; fluoxetine only serotonin",
+  "stem": "Kofi, 43, is switching from fluoxetine to venlafaxine. He asks the nurse, \"How is this new pill different?\" Which response by the nurse is appropriate?",
+  "st": "SNRI = two transmitters, reuptake blocked.",
+  "src": "Ch 55 S12, S13",
   "o": [
    [
-    "It is a standard first-line treatment for anxiety disorders as well.",
+    "It blocks reuptake of norepinephrine as well as serotonin.",
     1,
-    "Venlafaxine is standard first-line for depression and anxiety disorders."
+    "Venlafaxine prevents reuptake of serotonin and norepinephrine; fluoxetine blocks serotonin reuptake only."
    ],
    [
-    "It is used only because benzodiazepines are not allowed for anxiety.",
+    "It binds monoamine oxidase so the enzyme cannot work.",
     0,
-    "This is not the reason; venlafaxine is first-line in its own right."
+    "Irreversible MAO binding is phenelzine's action."
    ],
    [
-    "It works mainly as a sedative to help you sleep.",
+    "It mainly inhibits dopamine and norepinephrine.",
     0,
-    "That describes trazodone."
+    "This describes bupropion."
    ],
    [
-    "It blocks the enzyme that breaks down tyramine.",
+    "It blocks postsynaptic dopamine receptors in the brain.",
     0,
-    "That is the MAOI action of phenelzine."
+    "Dopamine receptor blockade is the action of antipsychotics."
    ]
   ]
  },
@@ -253,30 +243,30 @@
   "mk": "55",
   "tp": "b33",
   "fmt": "mc",
-  "fx": "SNRIs carry the same suicidality boxed warning as SSRIs",
-  "stem": "A nurse is caring for Brielle Nakamura, 21, who started venlafaxine 10 days ago. Which finding requires immediate follow-up?",
-  "st": "Young adult on any antidepressant: watch for new suicidal thinking.",
+  "fx": "tachycardia and sweating on venlafaxine reflect norepinephrine reuptake blockade",
+  "stem": "A nurse is assessing Ingrid, 49, who began venlafaxine 10 days ago. Which finding is best explained by the norepinephrine component of its mechanism?",
+  "st": "Norepinephrine drives sympathetic signs.",
   "src": "Ch 55 S13",
   "o": [
    [
-    "She gave away her guitar and says she will not need it.",
+    "Heart rate 108/min with sweating",
     1,
-    "Giving away possessions can signal suicidal intent; the boxed warning applies to venlafaxine in young adults."
+    "Raised norepinephrine from blocked reuptake causes tachycardia and sweating, both listed effects."
    ],
    [
-    "She reports mild nausea after taking the morning dose.",
+    "Weight gain and increased appetite",
     0,
-    "Nausea is an expected early adverse effect."
+    "Venlafaxine causes anorexia and weight loss; weight gain fits mirtazapine."
    ],
    [
-    "She is sweating more than usual during the day.",
+    "Lip smacking and tongue protrusion",
     0,
-    "Sweating is a listed adverse effect, not an emergency."
+    "These are tardive dyskinesia findings from antipsychotics."
    ],
    [
-    "She says her mood has not improved yet.",
+    "Hypersalivation and diarrhea",
     0,
-    "Improvement takes 2 to 4 weeks."
+    "These describe cholinergic rebound after abrupt TCA withdrawal."
    ]
   ]
  },
@@ -285,44 +275,44 @@
   "mk": "55",
   "tp": "b33",
   "fmt": "cloze",
-  "fx": "Abrupt imipramine stop causes cholinergic rebound",
-  "stem": "A nurse is documenting findings for Oswald Brandt, 71, who stopped his imipramine abruptly 2 days ago. Complete the sentence.",
-  "st": "Remove an anticholinergic drug suddenly and the opposite effects appear.",
-  "src": "Ch 55 S11",
-  "s": "His hypersalivation, diarrhea, and sweating are consistent with {0}, which is prevented by {1}.",
+  "fx": "venlafaxine increases serotonin and norepinephrine by preventing reuptake",
+  "stem": "A nurse is documenting a medication education note for Luis, 30, who is starting venlafaxine for generalized anxiety disorder.",
+  "st": "Name both transmitters and the reuptake step.",
+  "src": "Ch 55 S13",
+  "s": "Venlafaxine raises brain levels of {0} by {1}.",
   "b": [
    [
     [
-     "cholinergic rebound",
+     "serotonin and norepinephrine",
      1,
-     "Abruptly stopping a TCA, which blocks acetylcholine, causes cholinergic rebound."
+     "Venlafaxine is an SNRI acting on both transmitters."
     ],
     [
-     "serotonin syndrome",
+     "serotonin only",
      0,
-     "Serotonin syndrome causes fever, hypertension, agitation, and seizures from excess serotonin."
+     "Serotonin alone describes fluoxetine."
     ],
     [
-     "anticholinergic toxicity",
+     "dopamine only",
      0,
-     "Anticholinergic toxicity causes dry mouth and constipation, the opposite of his findings."
+     "Venlafaxine is not a dopamine agent."
     ]
    ],
    [
     [
-     "tapering the dose",
+     "preventing their reuptake",
      1,
-     "A gradual taper avoids rebound."
+     "The slide action is preventing reuptake."
     ],
     [
-     "adding a second TCA",
+     "irreversibly binding MAO",
      0,
-     "Adding another TCA raises toxicity risk."
+     "This is phenelzine's action."
     ],
     [
-     "taking each dose with food",
+     "blocking dopamine receptors",
      0,
-     "Food does not prevent rebound."
+     "Receptor blockade describes antipsychotics."
     ]
    ]
   ]
@@ -330,74 +320,74 @@
  {
   "id": "m55b-10",
   "mk": "55",
-  "tp": "b33",
+  "tp": "b34",
   "fmt": "mc",
-  "fx": "Question imipramine in a client with dysrhythmias",
-  "stem": "During morning chart review on an inpatient geriatric psychiatry unit, a nurse finds four antidepressant orders written overnight by the covering provider. Which order should the nurse clarify before the 0900 medication pass?",
-  "st": "TCAs: think heart rhythm and overdose toxicity.",
-  "src": "Ch 55 S11",
+  "fx": "aged red wine and aged parmesan precipitate MAOI hypertensive crisis",
+  "stem": "Gloria, 62, takes phenelzine and reports a throbbing headache and palpitations; BP is 206/114 mm Hg. Which item from her food diary most likely caused this?",
+  "st": "Find the aged or fermented item.",
+  "src": "Ch 55 S14; Std",
   "o": [
    [
-    "Imipramine for Gerald Novak, 63, with frequent ventricular dysrhythmias",
+    "Chianti red wine with aged parmesan",
     1,
-    "Imipramine can cause cardiac dysrhythmias; it is second-line and risky in heart disease."
+    "Aged cheese and red wine are high in tyramine, which triggers hypertensive crisis with an MAOI."
    ],
    [
-    "Fluoxetine for Amira Saleh, 30, with depression and PMDD",
+    "Cottage cheese with fresh peaches",
     0,
-    "Fluoxetine treats both conditions."
+    "Fresh unaged cheese and fresh fruit are low in tyramine."
    ],
    [
-    "Venlafaxine for Iris Paulsen, 44, with depression and anxiety",
+    "A glass of fresh whole milk",
     0,
-    "Venlafaxine is first-line for both."
+    "Fresh milk is low in tyramine."
    ],
    [
-    "Bupropion for Nils Berg, 50, with seasonal affective disorder",
+    "Grilled fresh chicken breast",
     0,
-    "Seasonal affective disorder is a bupropion use."
+    "Fresh, uncured meat is low in tyramine."
    ]
   ]
  },
  {
   "id": "m55b-11",
   "mk": "55",
-  "tp": "b33",
+  "tp": "b35",
   "fmt": "sata",
-  "fx": "Managing imipramine anticholinergic and orthostatic effects",
-  "stem": "Dorothea Klein, 74, lives alone and takes imipramine, a tricyclic antidepressant, for depression. During a home health visit she reports dizziness when getting up and a dry mouth. Which instructions should the home health nurse include? Select all that apply.",
-  "st": "TCAs: anticholinergic plus orthostatic hypotension plus sedation.",
-  "src": "Ch 55 S11; Std",
+  "fx": "bupropion: seizure and neuropsychiatric changes during smoking cessation need prompt report",
+  "stem": "A nurse is following up with Derek, 45, who started bupropion 6 days ago for smoking cessation. Which findings should the nurse report to the provider promptly? Select all that apply.",
+  "st": "Seizure and behavior change outrank first-week jitters.",
+  "src": "Ch 55 S15; Std",
   "o": [
    [
-    "Sit on the edge of the bed before standing.",
+    "A brief seizure while at work",
     1,
-    "Orthostatic hypotension is a listed effect; older adults are at risk for falls."
+    "Seizure is the most serious bupropion adverse effect."
    ],
    [
-    "Use sugar-free gum or lozenges for dry mouth.",
+    "New hostility and thoughts of harming himself",
     1,
-    "Dry mouth is an anticholinergic effect."
+    "The boxed warning covers neuropsychiatric reactions when used for smoking cessation."
    ],
    [
-    "Increase fluids and fiber to prevent constipation.",
+    "Severe agitation that keeps him from working",
     1,
-    "Anticholinergic effects slow the bowel."
+    "Agitation is listed; when severe, the provider may add a sedative or change therapy."
    ],
    [
-    "Report trouble passing urine.",
-    1,
-    "Urinary retention is an anticholinergic effect to report."
-   ],
-   [
-    "Take it in the morning to prevent drowsiness at night.",
+    "Mild restlessness the first few days",
     0,
-    "Imipramine is sedating; dosing is usually not timed for alertness this way."
+    "Early restlessness is expected and may need only short-term management."
    ],
    [
-    "Expect increased drooling and tearing.",
+    "Craving cigarettes less",
     0,
-    "These are cholinergic effects, the opposite of imipramine."
+    "This is the therapeutic effect."
+   ],
+   [
+    "Mild dry mouth",
+    0,
+    "Dry mouth is minor and not a reason for urgent report."
    ]
   ]
  },
@@ -448,30 +438,30 @@
   "mk": "55",
   "tp": "b34",
   "fmt": "mc",
-  "fx": "Avoid elective surgery while taking phenelzine",
-  "stem": "Phenelzine is listed on the medication record of Lydia Moreau, 57, who is scheduled for an elective hip replacement in 10 days. Which action should the nurse take?",
-  "st": "MAOI plus anesthesia means hemodynamic instability.",
-  "src": "Ch 55 S14",
+  "fx": "phenelzine snack choice: question cured salami and aged cheddar",
+  "stem": "A nurse on a behavioral health unit is reviewing snack requests from clients. Which request from Ivan, 54, who takes phenelzine, should the nurse question?",
+  "st": "Aged plus cured equals tyramine.",
+  "src": "Ch 55 S14; Std",
   "o": [
    [
-    "Notify the surgeon and prescriber about the phenelzine.",
+    "Salami slices with aged cheddar on crackers",
     1,
-    "Elective surgery is contraindicated with phenelzine because of hemodynamic instability."
+    "Cured meats and aged cheeses are high in tyramine and can cause hypertensive crisis."
    ],
    [
-    "Have her stop phenelzine the night before surgery.",
+    "Scrambled eggs with white toast",
     0,
-    "One night is not enough; MAO inhibition is irreversible, and changes are the provider's decision."
+    "Fresh eggs and bread are low in tyramine."
    ],
    [
-    "Give the morning dose with a sip of water as usual.",
+    "Fresh apple slices with cottage cheese",
     0,
-    "Proceeding without notifying the team ignores the contraindication."
+    "Fresh fruit and unaged cheese are allowed."
    ],
    [
-    "Teach her to avoid aged cheese on the day of surgery.",
+    "Graham crackers with a cup of milk",
     0,
-    "Diet teaching matters but does not address the surgery risk."
+    "These are low-tyramine foods."
    ]
   ]
  },
@@ -480,30 +470,30 @@
   "mk": "55",
   "tp": "b34",
   "fmt": "mc",
-  "fx": "Phenelzine diet: eat protein foods fresh, not leftover",
-  "stem": "Hugo Lindgren, 62, who takes phenelzine, says he cooks a large pot of beef stew on Sunday and eats it through Friday. Which response by the nurse is best?",
-  "st": "Tyramine builds as protein foods age.",
-  "src": "Std",
+  "fx": "purpose of phenelzine diet: tyramine foods can cause hypertensive crisis",
+  "stem": "After teaching about the phenelzine diet, Bartholomew, 49, makes four statements. Which statement indicates correct understanding?",
+  "st": "S14: tyramine-containing foods precipitate hypertensive crisis because MAO is irreversibly blocked.",
+  "src": "Ch 55 S14",
   "o": [
    [
-    "Eat it within a day or two, or freeze portions right away.",
+    "\"The diet keeps my blood pressure from dropping when I stand up.\"",
+    0,
+    "Orthostatic hypotension is a separate phenelzine effect; the diet prevents a dangerous rise in pressure."
+   ],
+   [
+    "\"Foods high in tyramine could make my blood pressure spike dangerously.\"",
     1,
-    "Tyramine increases as protein foods age, so leftovers kept for days become a risk."
+    "Tyramine-containing foods can precipitate hypertensive crisis in a client taking phenelzine."
    ],
    [
-    "That is fine as long as you reheat the stew until it boils.",
+    "\"The diet prevents the drowsiness this medicine causes.\"",
     0,
-    "Heat does not destroy tyramine."
+    "Drowsiness is an adverse effect not related to diet."
    ],
    [
-    "Add soy sauce to the stew instead of salt.",
+    "\"I only need the diet until my mood starts improving.\"",
     0,
-    "Soy sauce is a fermented, high-tyramine food."
-   ],
-   [
-    "Only cheese matters with this medicine, not meat.",
-    0,
-    "Aged, cured, and spoiled meats also contain tyramine."
+    "The restriction applies for as long as MAO is inhibited, not until symptoms improve."
    ]
   ]
  },
@@ -544,30 +534,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion is contraindicated in eating disorders",
-  "stem": "Selene Varga, 19, a college freshman, asks her campus health center for bupropion to treat depression and help her quit smoking. Which item in her history should the nurse bring to the provider before the first dose?",
-  "st": "Bupropion: anything that lowers the seizure threshold.",
-  "src": "Std",
+  "fx": "seizure is the most serious bupropion adverse effect: report any seizure activity",
+  "stem": "A nurse is calling four clients who take bupropion. Which report requires immediate follow-up?",
+  "st": "Seizures head the slide's bupropion adverse effect list; stimulation effects are expected early.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Current treatment for bulimia nervosa",
+    "Jasper, 29: \"I feel a bit jittery in the afternoon.\"",
+    0,
+    "Restlessness and excitement are expected early effects; monitor and reassure."
+   ],
+   [
+    "Lucia, 51: \"My husband saw my whole body jerk and I lost time.\"",
     1,
-    "Bulimia and anorexia increase bupropion's seizure risk; it is contraindicated."
+    "This describes a seizure, the most serious bupropion adverse effect; it needs immediate evaluation."
    ],
    [
-    "Seasonal pattern of depression each winter",
+    "Rohan, 40: \"I have had less urge to smoke this week.\"",
     0,
-    "Seasonal affective disorder is a bupropion use."
+    "Reduced cravings reflect bupropion's use for smoking cessation."
    ],
    [
-    "Smokes 10 cigarettes a day",
+    "Wanda, 63: \"My winter low mood is lifting.\"",
     0,
-    "Smoking cessation is a bupropion use."
-   ],
-   [
-    "Takes an oral contraceptive",
-    0,
-    "No key interaction with bupropion."
+    "Improvement in seasonal affective disorder is the intended effect."
    ]
   ]
  },
@@ -576,30 +566,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion causes less sexual dysfunction than SSRIs",
-  "stem": "Rafael Quintero, 40, stopped fluoxetine because of sexual dysfunction. His provider prescribes bupropion. He asks why this drug was chosen. Which response is accurate?",
-  "st": "Different mechanism, different adverse-effect profile.",
-  "src": "Std",
+  "fx": "bupropion is activating (anxiety, excitement); mirtazapine causes drowsiness and weight gain",
+  "stem": "Elias, 45, is switching from mirtazapine to bupropion. Which change in adverse effects should the nurse teach him to expect?",
+  "st": "Compare S15: bupropion = stimulation and seizure risk; mirtazapine = drowsiness, appetite, weight gain.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "It is much less likely to cause sexual adverse effects.",
+    "More daytime drowsiness and increased appetite",
+    0,
+    "Drowsiness, increased appetite, and weight gain are mirtazapine effects."
+   ],
+   [
+    "Possible anxiety, excitement, and restlessness",
     1,
-    "Bupropion acts mainly on dopamine and norepinephrine and seldom causes sexual dysfunction."
+    "Bupropion's adverse effects are stimulating: agitation, anxiety, excitement, restlessness."
    ],
    [
-    "It has no adverse effects at all.",
+    "A need for blood counts to detect neutropenia",
     0,
-    "Seizures, agitation, and insomnia can occur."
+    "Agranulocytosis and neutropenia monitoring apply to mirtazapine."
    ],
    [
-    "It works faster, within 2 days.",
+    "Cholinergic rebound if a dose is missed",
     0,
-    "Antidepressants take 2 to 4 weeks."
-   ],
-   [
-    "It is the same drug under another brand name.",
-    0,
-    "Bupropion is an atypical antidepressant, not an SSRI."
+    "Cholinergic rebound follows abrupt imipramine (TCA) withdrawal."
    ]
   ]
  },
@@ -608,30 +598,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion uses: seasonal affective disorder and add-on to SSRI",
-  "stem": "A nurse is reviewing bupropion prescriptions. Which use is consistent with the drug's approved uses?",
-  "st": "Recall the three bupropion uses plus SSRI add-on.",
-  "src": "Ch 55 S15",
+  "fx": "bupropion lowers the seizure threshold: question it in a client with an eating disorder",
+  "stem": "Sasha, 20, a college sophomore with depression, has a new bupropion order. Reviewing her intake interview, the nurse finds which detail that warrants a call to the prescriber?",
+  "st": "Bupropion's serious risk is seizures; find the condition that raises it.",
+  "src": "Ch 55 S15; Std",
   "o": [
    [
-    "Added to sertraline for Hollis Grant, 58, with partial response",
+    "Current bulimia nervosa with frequent purging",
     1,
+    "Eating disorders raise seizure risk with bupropion, its most serious adverse effect (standard knowledge)."
+   ],
+   [
+    "Seasonal pattern to her depressive episodes",
+    0,
+    "Seasonal affective disorder is an approved use."
+   ],
+   [
+    "Currently smokes half a pack daily",
+    0,
+    "Smoking cessation is an approved use."
+   ],
+   [
+    "Taking sertraline with partial response",
+    0,
     "Bupropion can be added to SSRIs."
-   ],
-   [
-    "Prescribed for sleep for Ines Duarte, 66, with insomnia",
-    0,
-    "Bupropion causes insomnia; trazodone is used for sleep."
-   ],
-   [
-    "Prescribed for acute mania for Joel Rask, 27",
-    0,
-    "Mania is treated with lithium."
-   ],
-   [
-    "Prescribed for alcohol withdrawal tremors for Peri Lang, 41",
-    0,
-    "Chlordiazepoxide treats alcohol withdrawal."
    ]
   ]
  },
@@ -677,32 +667,32 @@
  {
   "id": "m55b-20",
   "mk": "55",
-  "tp": "b32",
+  "tp": "b34",
   "fmt": "mc",
-  "fx": "Lithium dose is individualized because of a narrow margin",
-  "stem": "Marisol Uribe, 33, who takes lithium, says her brother takes twice her dose and asks to raise hers to match. Which response is accurate?",
-  "st": "Narrow therapeutic range and wide variation between people.",
-  "src": "Ch 55 S16",
+  "fx": "phenelzine restaurant choice: fresh fish and vegetables, not soy, tap beer, or cured meats",
+  "stem": "Rhonda, 57, takes phenelzine and is going out to dinner. Which menu choice indicates she understands her dietary restrictions?",
+  "st": "Fresh is safe; aged, fermented, cured, and tap are not.",
+  "src": "Ch 55 S14; Std",
   "o": [
    [
-    "A dose that is safe for him could be toxic for you.",
+    "Baked fresh salmon, rice, and green beans",
     1,
-    "Lithium absorption and excretion vary widely, and toxic doses are only slightly above therapeutic doses."
+    "Fresh fish, rice, and fresh vegetables are low in tyramine."
    ],
    [
-    "Lithium doses are the same for all adults.",
+    "Beef teriyaki with extra soy sauce",
     0,
-    "Doses are individualized by blood level."
+    "Soy sauce is fermented and high in tyramine."
    ],
    [
-    "You can raise it if you drink more water.",
+    "Draft beer with a soft pretzel",
     0,
-    "Fluids do not make an unprescribed dose safe."
+    "Tap beer is high in tyramine."
    ],
    [
-    "You can match his dose if your thyroid test is normal.",
+    "Charcuterie with salami and aged gouda",
     0,
-    "Thyroid monitoring does not decide the dose."
+    "Cured meats and aged cheeses are high in tyramine."
    ]
   ]
  }

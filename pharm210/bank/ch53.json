@@ -5,7 +5,7 @@
   "tp": "b38",
   "fmt": "mc",
   "fx": "phenytoin causes gingival hyperplasia; needs oral care and dental visits",
-  "stem": "Noah, 9, has a new seizure disorder and goes home on phenytoin. His father reviews the family plan for the coming months with the nurse. Which plan shows the father needs more teaching?",
+  "stem": "A nurse is providing teaching to the parent of Noah, 9, who is starting phenytoin. Which statement by the parent indicates a need for further teaching?",
   "st": "Think about the gum effect that is common in children.",
   "src": "Ch 53 S20",
   "o": [
@@ -37,7 +37,7 @@
   "tp": "b38",
   "fmt": "sata",
   "fx": "phenytoin teaching: medical ID, no abrupt stop, levels, rash",
-  "stem": "Aaliyah, 22, had a tonic-clonic seizure at work and is being discharged from the emergency department with a new phenytoin prescription. Which discharge instructions should the nurse include? Select all that apply.",
+  "stem": "A nurse is preparing discharge teaching for Aaliyah, 22, who has a new prescription for phenytoin. Which of the following instructions should the nurse include? Select all that apply.",
   "st": "Safety teaching for antiseizure drugs: identify, adhere, monitor, report.",
   "src": "Ch 53 S20; Std",
   "o": [
@@ -115,30 +115,30 @@
   "mk": "53",
   "tp": "b38",
   "fmt": "mc",
-  "fx": "Teach family to report phenytoin toxicity signs at home: nystagmus with unsteady gait",
-  "stem": "Raymond, 58, takes phenytoin, and his wife fills his weekly pill organizer. Which change in Raymond would suggest that his level is too high and should be called in?",
-  "st": "A high level shows up first in the eyes and balance.",
+  "fx": "nystagmus and level above 20 mcg/mL indicate phenytoin toxicity",
+  "stem": "A nurse is caring for Raymond, 58, who takes phenytoin. His serum phenytoin level is 28 mcg/mL (10 to 20 mcg/mL). Which finding should the nurse expect?",
+  "st": "A high level produces CNS signs, starting with the eyes and balance.",
   "src": "Ch 53 S20; Std",
   "o": [
    [
-    "Jerky side-to-side eye movements with an unsteady walk",
+    "Nystagmus with marked lethargy",
     1,
-    "Nystagmus and ataxia are signs of a toxic phenytoin level (above 20 mcg/mL); a level and dose review are needed."
+    "These are signs of toxicity consistent with his level of 28 mcg/mL."
    ],
    [
-    "Gums that look slightly fuller and bleed when he brushes",
+    "Overgrowth of the gum tissue",
     0,
-    "Gingival hyperplasia is a common long-term effect managed with oral care and dental visits."
+    "Gingival hyperplasia is a long-term adverse effect, not the marker of an acute high level."
    ],
    [
-    "A few more hairs on his arms and back than before",
+    "A breakthrough tonic-clonic seizure",
     0,
-    "Hirsutism is a cosmetic effect, not a sign of toxicity."
+    "Seizures are the main concern when the level is too low."
    ],
    [
-    "Urine that looks pinkish-brown but has no odor",
+    "Hyperactivity with an inability to sleep",
     0,
-    "Phenytoin can harmlessly tint urine pink to red-brown (Std)."
+    "High levels depress the CNS and cause lethargy, which can progress to coma."
    ]
   ]
  },
@@ -195,7 +195,7 @@
   "tp": "b39",
   "fmt": "mc",
   "fx": "abdominal pain with vomiting on valproate suggests pancreatitis",
-  "stem": "Tyrone, 19, has juvenile myoclonic epilepsy and has taken valproate for 3 months. At his clinic visit he lists recent symptoms. Which one needs urgent follow-up?",
+  "stem": "A nurse is assessing Tyrone, 19, who has taken valproate for 3 months. Which finding requires immediate follow-up?",
   "st": "Find the sign of a boxed-warning emergency among common GI effects.",
   "src": "Ch 53 S22",
   "o": [
@@ -392,7 +392,7 @@
   "tp": "b39",
   "fmt": "mc",
   "fx": "significant hepatic impairment contraindicates valproate",
-  "stem": "An epilepsy clinic nurse is screening four clients whose neurologist plans to start divalproex (valproate) this month. Whose plan should the nurse question?",
+  "stem": "A nurse is reviewing new prescriptions for valproate. For which client should the nurse question the prescription?",
   "st": "Which organ failure is a listed contraindication?",
   "src": "Ch 53 S22",
   "o": [
@@ -507,30 +507,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "abrupt baclofen withdrawal causes fever, confusion, seizures",
-  "stem": "A nurse is assessing Teresa, 52, who has multiple sclerosis and ran out of oral baclofen 2 days ago. She is confused, has severe muscle stiffness, and has a temperature of 39.4 C (102.9 F). Which condition should the nurse suspect?",
-  "st": "Link the timing of the missed drug to the new findings.",
-  "src": "Std",
+  "fx": "new confusion on baclofen is a listed adverse effect: protect safety and report",
+  "stem": "A nurse is caring for Harold, 74, who has multiple sclerosis and started baclofen 4 days ago. His daughter reports he is newly confused about the day and his medications. Which action should the nurse take first?",
+  "st": "Baclofen adverse effects include confusion, dizziness, and weakness; safety first, then report.",
+  "src": "Ch 53 S26, S27",
   "o": [
    [
-    "Baclofen overdose",
+    "Tell the daughter confusion is part of MS progression",
     0,
-    "Overdose causes CNS and respiratory depression with low muscle tone, and she has had no drug for 2 days."
+    "Attributing new confusion to the disease misses a listed baclofen adverse effect."
    ],
    [
-    "Baclofen withdrawal",
+    "Implement fall precautions and notify the provider of the confusion",
     1,
-    "Abrupt stopping can cause high fever, altered mental status, rebound spasticity, and seizures."
+    "Confusion is a baclofen adverse effect that, with dizziness and weakness, raises fall risk and impairs self-care."
    ],
    [
-    "Neuroleptic malignant syndrome",
+    "Give the next dose early so spasticity stays controlled",
     0,
-    "This is linked to antipsychotic drugs, which she is not reported to take."
+    "More drug would deepen CNS depression and worsen confusion."
    ],
    [
-    "Expected progression of multiple sclerosis",
+    "Encourage fluids because urinary frequency causes confusion",
     0,
-    "The sudden high fever and confusion after stopping the drug point to withdrawal."
+    "Urinary frequency is a baclofen effect, but it does not explain new confusion."
    ]
   ]
  },
@@ -539,30 +539,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "alcohol with baclofen adds CNS depression",
-  "stem": "A nurse is providing teaching to Andre, 35, who has a spinal cord injury and a new prescription for baclofen. Which statement by Andre indicates a need for further teaching?",
-  "st": "Look for a statement that adds a second CNS depressant.",
-  "src": "Std",
+  "fx": "baclofen drowsiness is often transient: avoid driving until it eases",
+  "stem": "Keisha, 36, who has MS and started baclofen 3 days ago, says, \"I feel so sleepy that I am thinking of skipping it.\" Which response by the nurse is appropriate?",
+  "st": "The slide calls baclofen drowsiness transient; pair that with a safety instruction.",
+  "src": "Ch 53 S26, S27",
   "o": [
    [
-    "\"I will change positions slowly in case I feel lightheaded.\"",
+    "\"Sleepiness means the dose is too high, so take half until it passes.\"",
     0,
-    "This protects against falls from dizziness and hypotension."
+    "Self-adjusting the dose is unsafe; drowsiness is an expected, usually transient effect."
    ],
    [
-    "\"I will not drive until I know how this drug affects me.\"",
-    0,
-    "Drowsiness can impair driving."
-   ],
-   [
-    "\"I will talk with my provider before I ever stop taking it.\"",
-    0,
-    "Baclofen must be tapered."
-   ],
-   [
-    "\"A glass of wine at bedtime will help my muscles relax more.\"",
+    "\"The drowsiness often lessens as you adjust; avoid driving until it does.\"",
     1,
-    "Alcohol adds to CNS depression and can cause excessive sedation."
+    "Baclofen drowsiness is described as transient; avoiding hazardous activity protects her until it eases."
+   ],
+   [
+    "\"Drowsiness is rare with baclofen, so you should be tested for a sleep problem.\"",
+    0,
+    "Drowsiness is the first adverse effect listed for baclofen."
+   ],
+   [
+    "\"Drink a cup of coffee with each dose to cancel the sleepiness.\"",
+    0,
+    "Caffeine does not reverse baclofen CNS depression and adds its own adverse effects."
    ]
   ]
  },
@@ -603,30 +603,30 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "separate gabapentin from antacids by 2 hours",
-  "stem": "A nurse is teaching Stanley, 66, who takes gabapentin and uses an aluminum-magnesium antacid for heartburn. Which instruction should the nurse include?",
-  "st": "Some antacids lower absorption.",
-  "src": "Std",
+  "fx": "gabapentin ataxia and dizziness: teach fall prevention and report unsteady gait",
+  "stem": "A nurse is giving discharge guidance to Florence, 78, who is starting gabapentin for neuropathic pain. Which instruction is the priority?",
+  "st": "Gabapentin adverse effects include dizziness, somnolence, and ataxia; in an older adult, prioritize falls.",
+  "src": "Ch 53 S17, S18",
   "o": [
    [
-    "\"Take both at the same time to protect your stomach.\"",
+    "\"Rinse your mouth often with water if it feels dry.\"",
     0,
-    "Taking them together lowers gabapentin absorption."
+    "Dry mouth is a listed minor effect; comfort teaching is not the priority."
    ],
    [
-    "\"Take gabapentin at least 2 hours after the antacid.\"",
+    "\"Rise slowly, use your walker, report unsteadiness.\"",
     1,
-    "Aluminum-magnesium antacids reduce gabapentin absorption, so doses should be separated."
+    "Dizziness, somnolence, and ataxia make falls the greatest risk for an older adult on gabapentin."
    ],
    [
-    "\"Stop gabapentin on days you need the antacid.\"",
+    "\"Expect itching for the first few days.\"",
     0,
-    "Skipping doses risks seizures or return of symptoms."
+    "Pruritus is a reported effect but is not the main safety risk."
    ],
    [
-    "\"Double the gabapentin dose when you use the antacid.\"",
+    "\"Take each dose on an empty stomach.\"",
     0,
-    "Self-adjusting the dose can cause toxicity."
+    "Gabapentin should be taken with food to lessen GI upset."
    ]
   ]
  },
@@ -634,31 +634,41 @@
   "id": "m53-17",
   "mk": "53",
   "tp": "b41",
-  "fmt": "mc",
-  "fx": "gabapentin dose must be reduced with kidney impairment",
-  "stem": "Beatrice, 81, is prescribed the standard adult dose of gabapentin for shingles pain. The nurse reviews her morning laboratory results. Which result should the nurse report to the prescriber before the first dose?",
-  "st": "Gabapentin leaves the body unchanged through one organ.",
-  "src": "Std",
-  "o": [
+  "fmt": "mx",
+  "fx": "gabapentin guidance: expected minor effects versus findings to report",
+  "stem": "A nurse is teaching Rashid, 50, about gabapentin. For each finding, indicate whether it is an expected minor effect he can manage or a finding to report promptly.",
+  "st": "Minor GI and mouth effects are managed; mood changes and loss of balance are reported.",
+  "src": "Ch 53 S18",
+  "rowHead": "Finding",
+  "cols": [
+   "Expected, manage at home",
+   "Report promptly"
+  ],
+  "rows": [
    [
-    "Creatinine clearance 28 mL/min (90 to 120 mL/min)",
+    "Dry mouth",
+    0,
+    "Dry mouth is a listed minor effect managed with fluids and oral care."
+   ],
+   [
+    "Mild indigestion after doses",
+    0,
+    "Dyspepsia is a listed effect; taking gabapentin with food lessens it."
+   ],
+   [
+    "Thoughts that life is not worth living",
     1,
-    "Gabapentin is eliminated by the kidneys, so her reduced clearance requires a lower dose."
+    "Gabapentin can cause suicidal ideation, which must be reported right away."
    ],
    [
-    "ALT 30 units/L (4 to 36 units/L)",
-    0,
-    "This liver value is normal, and gabapentin is not significantly metabolized by the liver."
+    "Staggering gait with a near-fall",
+    1,
+    "Ataxia creates fall risk and needs evaluation."
    ],
    [
-    "Platelets 210,000/mm3 (150,000 to 400,000/mm3)",
+    "Mild itching without rash",
     0,
-    "This is normal."
-   ],
-   [
-    "Sodium 139 mEq/L (136 to 145 mEq/L)",
-    0,
-    "This is normal."
+    "Pruritus is a reported minor effect; report only if a rash or swelling develops."
    ]
   ]
  },
@@ -667,30 +677,30 @@
   "mk": "53",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "gabapentin is approved for postherpetic neuralgia",
-  "stem": "Luis, 72, who has never had a seizure, asks why he was prescribed gabapentin after a shingles outbreak. Which response should the nurse make?",
-  "st": "Recall the two FDA-approved uses.",
-  "src": "Ch 53 S17",
+  "fx": "gabapentin for postherpetic neuralgia must not be stopped abruptly once pain eases",
+  "stem": "Nadia, 70, has taken gabapentin for 6 weeks for postherpetic neuralgia. She tells the nurse, \"My pain is gone, so I am going to stop the pills tomorrow.\" Which response by the nurse is appropriate?",
+  "st": "Gabapentin guidance: never stop abruptly.",
+  "src": "Ch 53 S17, S18",
   "o": [
    [
-    "\"It kills the shingles virus that is still in the nerve.\"",
-    0,
-    "Antivirals such as acyclovir act on the virus; gabapentin does not."
-   ],
-   [
-    "\"It prevents the seizures that shingles usually causes.\"",
-    0,
-    "Shingles does not usually cause seizures."
-   ],
-   [
-    "\"It reduces the skin swelling like a steroid cream does.\"",
-    0,
-    "Gabapentin is not an anti-inflammatory."
-   ],
-   [
-    "\"It treats the nerve pain that can linger after shingles.\"",
+    "Do not stop on your own; your provider will plan a gradual taper.",
     1,
-    "Postherpetic neuralgia is an FDA-approved use of gabapentin."
+    "Slides teach not to stop gabapentin abruptly; it is tapered."
+   ],
+   [
+    "Stopping is fine because it was not prescribed for seizures.",
+    0,
+    "The abrupt-stop warning applies regardless of indication."
+   ],
+   [
+    "Cut the dose in half tomorrow, then stop the next day.",
+    0,
+    "A self-directed 2-day reduction is still abrupt and not prescribed."
+   ],
+   [
+    "Take it only on days when the pain comes back.",
+    0,
+    "PRN use is not how gabapentin is prescribed and causes on-off withdrawal."
    ]
   ]
  },
@@ -698,46 +708,31 @@
   "id": "m53-20",
   "mk": "53",
   "tp": "b38",
-  "fmt": "sata",
-  "fx": "status epilepticus: prolonged or repeated seizures without regaining consciousness",
-  "stem": "A nurse on a medical unit is reviewing criteria and complications of status epilepticus. Which of the following should the nurse recognize as consistent with this emergency? Select all that apply.",
-  "st": "Look for duration, no recovery between events, and systemic instability.",
-  "src": "Ch 53 S8, S9",
+  "fmt": "mc",
+  "fx": "phenytoin teaching: stopping suddenly can cause status epilepticus",
+  "stem": "Ezra, 30, who takes phenytoin, says, \"I ran low, so I will skip it until payday next week.\" Which response by the nurse is most important?",
+  "st": "S10 lists abrupt AED withdrawal as a cause of status epilepticus; S20 says do not stop phenytoin suddenly.",
+  "src": "Ch 53 S8, S10, S20",
   "o": [
    [
-    "A tonic-clonic convulsion continuing for 7 minutes",
-    1,
-    "Convulsions lasting longer than 5 minutes meet the definition."
-   ],
-   [
-    "Repeated convulsions without regaining consciousness between them",
-    1,
-    "This is the second defining pattern."
-   ],
-   [
-    "Hypoxia during the episode",
-    1,
-    "Hypoxia occurs with prolonged convulsions."
-   ],
-   [
-    "Cardiac dysrhythmias",
-    1,
-    "Dysrhythmias are a complication."
-   ],
-   [
-    "Hypotension",
-    1,
-    "Hypotension is a listed characteristic."
-   ],
-   [
-    "A few seconds of staring followed by normal activity",
+    "\"Your gums may start to heal while you are off it for a week.\"",
     0,
-    "This describes an absence seizure."
+    "Gingival hyperplasia is a phenytoin effect, but this ignores the seizure danger."
    ],
    [
-    "A brief single muscle jerk with full awareness",
+    "\"Stopping suddenly can trigger nonstop seizures; let us refill it today.\"",
+    1,
+    "Abruptly stopping AEDs is a cause of status epilepticus, a life-threatening emergency."
+   ],
+   [
+    "\"Take half doses so the supply lasts until payday.\"",
     0,
-    "This describes a myoclonic event, not status epilepticus."
+    "Low phenytoin levels increase seizure risk; self-adjusting is unsafe."
+   ],
+   [
+    "\"Skipping a week is fine because the level stays high.\"",
+    0,
+    "Levels fall when doses are missed, and low levels mean seizure risk."
    ]
   ]
  },
@@ -785,7 +780,7 @@
   "tp": "b40",
   "fmt": "sata",
   "fx": "diazepam contraindications: narrow-angle glaucoma, shock, alcohol intoxication, pregnancy",
-  "stem": "Diazepam is ordered for acute muscle spasm on an orthopedic unit. Which client conditions would make the nurse question the order? Select all that apply.",
+  "stem": "A nurse is screening clients before giving diazepam for muscle spasm. For which of the following findings should the nurse question the prescription? Select all that apply.",
   "st": "Check benzodiazepine contraindications and the opioid boxed warning.",
   "src": "Ch 53 S15",
   "o": [
@@ -830,46 +825,31 @@
   "id": "m53-23",
   "mk": "53",
   "tp": "b38",
-  "fmt": "sata",
-  "fx": "phenobarbital: dependence, respiratory depression, SJS, suicide risk",
-  "stem": "Ingrid, 50, has had tonic-clonic seizures for years and is admitted while her phenobarbital is adjusted. Which nursing actions belong in her plan of care? Select all that apply.",
-  "st": "Use the boxed warning plus the serious skin reaction.",
-  "src": "Ch 53 S13, S16",
+  "fmt": "mc",
+  "fx": "phenytoin causes birth defects: use contraception if sexually active",
+  "stem": "Sienna, 24, starting phenytoin, says she is sexually active and not planning a pregnancy. Which teaching should the nurse provide?",
+  "st": "S20: phenytoin is known to cause birth defects; teach contraception.",
+  "src": "Ch 53 S20",
   "o": [
    [
-    "Monitor respiratory rate and level of sedation",
-    1,
-    "CNS and respiratory depression are major risks."
-   ],
-   [
-    "Screen regularly for thoughts of self-harm",
-    1,
-    "The boxed warning includes increased suicidal risk."
-   ],
-   [
-    "Report a rash spreading from the trunk to the limbs",
-    1,
-    "A spreading rash can signal Stevens-Johnson syndrome."
-   ],
-   [
-    "Teach that dependence can occur even at usual doses",
-    1,
-    "This is part of the boxed warning."
-   ],
-   [
-    "Advise stopping at once if she feels too sleepy",
+    "\"Phenytoin is one of the safest seizure drugs in pregnancy.\"",
     0,
-    "Abrupt withdrawal can be life-threatening."
+    "Phenytoin is known to cause birth defects."
    ],
    [
-    "Suggest wine in the evening to ease agitation",
-    0,
-    "Alcohol adds to CNS and respiratory depression."
+    "\"Use contraception, because phenytoin can cause birth defects.\"",
+    1,
+    "S20 teaching: take contraceptives if able to become pregnant and sexually active because phenytoin is teratogenic."
    ],
    [
-    "Reassure her that a blistering rash is expected",
+    "\"Stop phenytoin before having sex to prevent birth defects.\"",
     0,
-    "A blistering rash is an emergency."
+    "Stopping phenytoin suddenly risks seizures and status epilepticus."
+   ],
+   [
+    "\"Only your partner needs to use protection while you take it.\"",
+    0,
+    "The teratogenic risk applies to her pregnancy; she needs reliable contraception."
    ]
   ]
  },
@@ -878,44 +858,44 @@
   "mk": "53",
   "tp": "b39",
   "fmt": "cloze",
-  "fx": "diazepam treats status epilepticus; monitor breathing",
-  "stem": "A nurse is caring for Marcus, 24, who has had a tonic-clonic seizure for more than 5 minutes after missing several days of valproate.",
-  "st": "Stop the seizure fast, then watch what the rescue drug depresses.",
-  "src": "Ch 53 S8, S14, S15",
-  "s": "The nurse should anticipate giving {0} and should closely monitor Marcus's {1}.",
+  "fx": "valproate can cause suicidal ideation: report mood changes",
+  "stem": "Complete the nurse's teaching for Callum, 19, who is starting valproate.",
+  "st": "Valproate CNS adverse effects include suicidal ideation; mood changes must be reported, not managed alone.",
+  "src": "Ch 53 S22",
+  "s": "Valproate can cause {0}, so you and your family should {1}.",
   "b": [
    [
     [
-     "intravenous diazepam",
+     "suicidal ideation",
      1,
-     "A benzodiazepine is used to treat status epilepticus."
+     "S22 lists suicidal ideation among valproate CNS adverse effects."
     ],
     [
-     "oral gabapentin",
+     "gingival overgrowth",
      0,
-     "Oral drugs cannot be given safely during a seizure and gabapentin is adjunct therapy."
+     "Gingival hyperplasia is a phenytoin effect."
     ],
     [
-     "oral baclofen",
+     "high blood glucose",
      0,
-     "Baclofen treats spasticity, not status epilepticus."
+     "Elevated glucose is a baclofen effect."
     ]
    ],
    [
     [
-     "respirations and blood pressure",
+     "report new depression or thoughts of self-harm right away",
      1,
-     "Benzodiazepines can cause respiratory depression, hypotension, and cardiovascular collapse."
+     "Early reporting allows urgent evaluation of a serious adverse effect."
     ],
     [
-     "gum tissue",
+     "stop the drug if he feels sad",
      0,
-     "Gum changes are a long-term phenytoin concern."
+     "Stopping an AED abruptly risks status epilepticus."
     ],
     [
-     "bone density",
+     "wait until the next level is drawn",
      0,
-     "This is not an acute concern."
+     "Drug levels do not detect suicidal ideation; delay is unsafe."
     ]
    ]
   ]
@@ -925,30 +905,30 @@
   "mk": "53",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "baclofen is contraindicated for spasms from rheumatic disorders",
-  "stem": "In a rehabilitation hospital, a nurse is checking the indications on four admission orders for oral baclofen. Whose order should the nurse question?",
-  "st": "Separate neurologic spasticity from joint disease.",
+  "fx": "baclofen drowsiness and weakness are transient expected effects",
+  "stem": "A nurse is evaluating teaching for Curtis, 39, who has multiple sclerosis and started baclofen 4 days ago. Which statement by the client indicates understanding of the adverse effects of this medication?",
+  "st": "Baclofen: transient drowsiness, weakness; it raises, not lowers, glucose.",
   "src": "Ch 53 S27",
   "o": [
    [
-    "Owen, 31, who has spasticity after a spinal cord injury",
-    0,
-    "Spinal cord injury spasticity is a reason to use a skeletal muscle relaxant."
-   ],
-   [
-    "Salma, 44, who has spasticity from multiple sclerosis",
-    0,
-    "This is the primary use of baclofen."
-   ],
-   [
-    "Harold, 69, who has muscle spasms from a rheumatic disorder",
+    "I may feel drowsy and weak at first, and that often eases.",
     1,
-    "Spasms resulting from rheumatic disorders are a listed contraindication."
+    "Slides describe baclofen drowsiness as transient; weakness and fatigue are listed effects."
    ],
    [
-    "June, 57, who has stiffness from amyotrophic lateral sclerosis",
+    "Baclofen may lower my blood sugar, so I will carry candy.",
     0,
-    "ALS is a neurologic disorder for which muscle relaxants are used."
+    "Baclofen can elevate blood glucose, not lower it."
+   ],
+   [
+    "If I cannot sleep, I can take an extra dose at bedtime.",
+    0,
+    "Insomnia is a listed adverse effect; extra doses increase CNS depression."
+   ],
+   [
+    "Needing to urinate more means I should stop it right away.",
+    0,
+    "Urinary frequency is a listed effect to report, not a reason to stop abruptly."
    ]
   ]
  }

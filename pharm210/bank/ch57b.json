@@ -51,30 +51,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Amphetamines are not given within 14 days of an MAOI",
-  "stem": "Rhonda Ellison, 42, a night-shift worker with narcolepsy, is about to begin dextroamphetamine. During medication reconciliation, which item on her list should the nurse bring to the provider?",
-  "st": "Stimulant plus MAOI means hypertensive crisis.",
-  "src": "Std",
+  "fx": "Baseline hypertension contraindicates dextroamphetamine",
+  "stem": "Before Ji-woo, 45, starts dextroamphetamine for narcolepsy, the nurse obtains these baseline findings. Which finding should the nurse report to the provider before the first dose?",
+  "st": "Baseline data are collected to find cardiovascular contraindications.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "She stopped phenelzine 5 days ago.",
+    "Blood pressure 164/98 mm Hg on two readings",
     1,
-    "Amphetamines within 14 days of an MAOI can cause hypertensive crisis."
+    "Hypertension is a contraindication and the drug raises blood pressure further."
    ],
    [
-    "She takes a daily multivitamin with iron.",
+    "Heart rate 72/min and regular",
     0,
-    "No key interaction with dextroamphetamine."
+    "A normal regular rhythm supports starting the drug."
    ],
    [
-    "She uses a fluticasone nasal spray for allergies.",
+    "Reports falling asleep during afternoon meetings",
     0,
-    "No key interaction with dextroamphetamine."
+    "Daytime sleep attacks are the narcolepsy symptom being treated."
    ],
    [
-    "She takes acetaminophen for occasional headaches.",
+    "Body mass index of 24",
     0,
-    "No key interaction with dextroamphetamine."
+    "A normal BMI is not a contraindication."
    ]
   ]
  },
@@ -83,30 +83,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Abrupt stimulant withdrawal causes fatigue and depression",
-  "stem": "Kendrick Vale, 27, who has taken high-dose dextroamphetamine for years, plans to stop it today because he lost his insurance. Which effect should the nurse warn him about?",
-  "st": "What goes up comes down: the crash.",
-  "src": "Std",
+  "fx": "Dextroamphetamine misuse can cause sudden cardiovascular death",
+  "stem": "Nadia, 17, says she takes an extra dextroamphetamine tablet on nights she studies late. Which teaching should the nurse give first?",
+  "st": "Name the life-threatening outcome in the boxed warning.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "Extreme tiredness and a depressed mood",
+    "Taking more than prescribed can cause sudden death from heart events.",
     1,
-    "Abrupt withdrawal after long-term high doses causes fatigue and depression; the provider plans a taper."
+    "The boxed warning states misuse can cause sudden death from cardiovascular events."
    ],
    [
-    "A dangerous rise in blood pressure",
+    "Taking extra tablets will make the medicine stop working for ADHD.",
     0,
-    "Rebound hypertension on abrupt stop describes guanfacine and clonidine."
+    "This is not the boxed warning and understates the danger."
    ],
    [
-    "Seizures within 24 hours",
+    "Extra tablets are safe if she drinks more water that night.",
     0,
-    "Seizures on abrupt stop are a sedative-hypnotic withdrawal risk."
+    "Water does not reduce cardiovascular risk from misuse."
    ],
    [
-    "A large drop in appetite",
+    "She should take the extra tablet with food to avoid nausea.",
     0,
-    "Appetite usually increases after stopping a stimulant."
+    "This accepts the misuse instead of addressing the danger."
    ]
   ]
  },
@@ -115,30 +115,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Stimulant outcome in narcolepsy: better performance of daily activities",
-  "stem": "Ottilie Grange, 35, started dextroamphetamine for narcolepsy 1 month ago. Which finding best shows the drug is effective?",
-  "st": "Narcolepsy goal is function during the day.",
-  "src": "Ch 57 S5, S7",
+  "fx": "Angina contraindicates dextroamphetamine",
+  "stem": "Which prescription should the nurse question? Harold, 58, has stable angina treated with sublingual nitroglycerin and new narcolepsy.",
+  "st": "Screen the cardiac history against the slide contraindications.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "She worked full shifts this week without falling asleep at her desk.",
+    "Dextroamphetamine 10 mg by mouth each morning",
     1,
-    "In narcolepsy, stimulants improve performance of daily activities."
+    "Angina is a listed contraindication because the drug increases heart rate and blood pressure."
    ],
    [
-    "She now sleeps only 4 hours a night and says she feels fine.",
+    "Scheduled 20-minute nap after lunch",
     0,
-    "Sleep deprivation worsens narcolepsy; regular sleep is a treatment goal."
+    "Short naps are part of narcolepsy management."
    ],
    [
-    "Her resting heart rate rose from 72 to 104 beats per minute.",
+    "Regular bedtime and wake time every day",
     0,
-    "Tachycardia is an adverse effect."
+    "Regular sleep and waking times are recommended."
    ],
    [
-    "She lost 5 kg (11 lb) this month without trying to diet.",
+    "Nitroglycerin 0.4 mg sublingual as needed for chest pain",
     0,
-    "Weight loss from appetite suppression is an adverse effect."
+    "This is his existing, appropriate angina therapy."
    ]
   ]
  },
@@ -179,30 +179,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "ADHD outcomes are best with behavior management plus medication",
-  "stem": "The parents of Ezekiel Moss, 7, ask whether starting dextroamphetamine means they can stop the behavior plan from his therapist. Which response is accurate?",
-  "st": "Combined therapy wins.",
-  "src": "Ch 57 S3",
+  "fx": "Dextroamphetamine increases alertness: further teaching needed",
+  "stem": "A nurse teaches Paolo, 41, who has narcolepsy, about dextroamphetamine. Which statement indicates a need for further teaching?",
+  "st": "Find the statement that reverses the drug action.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "The best results come from combining the behavior plan with medication.",
+    "I will take it at bedtime to help me sleep.",
     1,
-    "Evidence shows behavior management plus drug therapy gives the best outcomes."
+    "The drug increases alertness; it is not a sleep aid, so this needs correction."
    ],
    [
-    "The medication replaces the behavior plan once it works.",
+    "It should help me stay awake through the workday.",
     0,
-    "Drug therapy alone is less effective than combined therapy."
+    "Increased alertness is the intended effect in narcolepsy."
    ],
    [
-    "The behavior plan should stop so you can see the drug effect.",
+    "I will report a racing or irregular heartbeat.",
     0,
-    "Stopping behavior management lowers outcomes."
+    "Tachycardia and dysrhythmias are adverse effects to report."
    ],
    [
-    "Behavior plans are used only when medication fails.",
+    "I might not feel as hungry at meals.",
     0,
-    "Behavior management is first-line alongside medication."
+    "Appetite suppression is a known effect."
    ]
   ]
  },
@@ -211,30 +211,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "ADHD is usually diagnosed at ages 3 to 8 and persists into adulthood in 20% to 30%",
-  "stem": "Marguerite Doyle, 34, was just diagnosed with ADHD and says, 'I thought only children had this.' Which response by the nurse is accurate?",
-  "st": "Childhood onset; persistence is common.",
-  "src": "Ch 57 S2",
+  "fx": "Home blood pressure checks for dextroamphetamine hypertension",
+  "stem": "Elif, 36, will continue dextroamphetamine at home. Which home monitoring instruction is most important?",
+  "st": "Pick the monitoring that matches a listed cardiovascular adverse effect.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "It starts in childhood and persists into adulthood in about 20% to 30% of cases.",
+    "Check and record blood pressure several times a week.",
     1,
-    "ADHD is usually diagnosed at 3 to 8 years and persists into adulthood in 20% to 30%."
+    "Hypertension is a listed adverse effect; home readings detect it early."
    ],
    [
-    "It always ends by the teen years, so this must be a new illness.",
+    "Check blood glucose before each meal.",
     0,
-    "It continues into adolescence and adulthood in many cases."
+    "Glucose monitoring is not a dextroamphetamine requirement."
    ],
    [
-    "Adults cannot be diagnosed with it, so this must be an anxiety disorder.",
+    "Check temperature each evening for fever.",
     0,
-    "Adult ADHD diagnoses have greatly increased."
+    "Fever is not a listed adverse effect."
    ],
    [
-    "It begins after age 30 in most adults who have it, usually after job stress.",
+    "Count respirations to detect slow breathing.",
     0,
-    "Onset is in childhood."
+    "Respiratory depression is a depressant effect, not a stimulant effect."
    ]
   ]
  },
@@ -243,30 +243,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Stimulants in ADHD improve academic performance and relationships",
-  "stem": "The teacher of Priya Castellanos, 9, reports changes 6 weeks after Priya started dextroamphetamine. Which report shows the expected therapeutic effect?",
-  "st": "Therapeutic effect = school work, behavior, friendships.",
-  "src": "Ch 57 S4, S7",
+  "fx": "Dextroamphetamine GI adverse effects: nausea, vomiting, diarrhea",
+  "stem": "Imani, 11, has had nausea and loose stools since starting dextroamphetamine 4 days ago. Her mother asks if this is related. Which response is accurate?",
+  "st": "Recall the GI adverse effects listed for amphetamines.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "She finishes her assignments and is invited to play by classmates.",
+    "These are known adverse effects; call if they persist.",
     1,
-    "In ADHD, stimulants improve academic performance, behavior, and interpersonal relationships."
+    "NVD is listed; persistent symptoms or poor intake need provider follow-up."
    ],
    [
-    "She falls asleep during the afternoon reading time.",
+    "These symptoms mean she is allergic and must go to the emergency department.",
     0,
-    "Sedation is not an expected effect of a stimulant."
+    "GI upset alone is not an allergic emergency."
    ],
    [
-    "She eats less of her lunch than before.",
+    "Diarrhea means the dose is too low.",
     0,
-    "Anorexia is an adverse effect, not the therapeutic goal."
+    "GI effects do not indicate underdosing."
    ],
    [
-    "She seems more talkative and cannot sit through circle time.",
+    "Stimulants cause constipation, so this must be a virus.",
     0,
-    "Continued overactivity suggests the drug is not controlling symptoms."
+    "The slide lists diarrhea, not constipation."
    ]
   ]
  },
@@ -275,30 +275,30 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "mc",
-  "fx": "Methylphenidate monitoring: exfoliative dermatitis and alopecia are reportable skin effects",
-  "stem": "At a monthly ADHD medication check, a school-based clinic nurse reviews findings for Silas Henley, 10, who has taken methylphenidate for 3 months. Which finding should the nurse report to the provider today?",
-  "st": "Skin and hair are on the methylphenidate adverse-effect list; mild expected changes are not.",
+  "fx": "Methylphenidate insomnia: monitor sleep pattern",
+  "stem": "Lucas, 9, began methylphenidate 2 weeks ago. His parents report he now lies awake until after midnight. Which action should the nurse take?",
+  "st": "Insomnia is on the methylphenidate adverse-effect list; monitor and report it.",
   "src": "Ch 57 S10",
   "o": [
    [
-    "Red, peeling skin patches on his trunk with thinning hair",
+    "Ask them to keep a sleep log and share it with the provider.",
     1,
-    "Exfoliative dermatitis and alopecia are listed adverse effects that need provider evaluation."
+    "Insomnia is a listed adverse effect; a log documents the pattern for dose or timing changes."
    ],
    [
-    "Eats less at lunch but his weight is unchanged since last month",
+    "Advise giving melatonin with the evening dose of methylphenidate.",
     0,
-    "Mild appetite suppression with stable weight is expected; keep tracking weight and growth."
+    "Adding products or evening doses is not the nurse's decision and may worsen the problem."
    ],
    [
-    "Falls asleep about 30 minutes later than before treatment",
+    "Explain that insomnia means the drug is not absorbed.",
     0,
-    "Mild insomnia is common; adjusting dose timing is addressed at routine follow-up."
+    "Insomnia shows a drug effect, not poor absorption."
    ],
    [
-    "Heart rate 96/min, up from 88/min before the drug was started",
+    "Tell them to skip doses on school nights.",
     0,
-    "A small rise within the normal range for his age is expected; tachycardia or irregular rhythm would need reporting."
+    "Skipping doses on school days defeats ADHD treatment."
    ]
   ]
  },
@@ -307,30 +307,30 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "mc",
-  "fx": "Stopping guanfacine abruptly causes rebound hypertension",
-  "stem": "Amelia Strand, 11, takes guanfacine for ADHD. Her parent plans to stop it during summer break starting tomorrow. Which instruction should the nurse give?",
-  "st": "Antihypertensives that lower sympathetic tone rebound when stopped.",
-  "src": "Ch 57 S11; Std",
+  "fx": "Alopecia is a methylphenidate adverse effect to report",
+  "stem": "The mother of Zara, 13, says Zara's hair has been thinning since she began methylphenidate. Which response should the nurse give?",
+  "st": "Check whether the finding is on the adverse-effect list.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Do not stop it suddenly; the provider will plan a gradual taper.",
+    "This can be a drug adverse effect; I will report it.",
     1,
-    "Abrupt guanfacine withdrawal can cause rebound high blood pressure."
+    "Alopecia is listed and should be reported."
    ],
    [
-    "Stopping is fine because guanfacine is not a stimulant.",
+    "Hair loss is from stress about school, not the medicine.",
     0,
-    "Non-stimulant does not mean safe to stop abruptly."
+    "This dismisses a listed adverse effect."
    ],
    [
-    "Give a double dose the last day to prevent symptoms.",
+    "Hair loss shows the drug is working on her brain chemistry.",
     0,
-    "Doubling causes bradycardia and hypotension."
+    "Alopecia is not a therapeutic sign."
    ],
    [
-    "Replace it with methylphenidate for the summer.",
+    "Hair loss happens only with dextroamphetamine.",
     0,
-    "Only the provider changes drugs; this does not address withdrawal."
+    "Alopecia is listed for methylphenidate."
    ]
   ]
  },
@@ -482,30 +482,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Check the prescription monitoring program for multiple prescribers",
-  "stem": "A nurse in an urgent care clinic is caring for Damon Price, 23, who requests methylphenidate, saying his regular provider is on vacation. Which action should the nurse take first?",
-  "st": "Verify before you supply.",
-  "src": "Std",
+  "fx": "Parent statement showing understanding of diversion risk",
+  "stem": "A nurse teaches the father of Owen, 14, about methylphenidate. Which statement shows the father understands diversion risk?",
+  "st": "Choose the statement linked to street sale and misuse.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Check the state prescription monitoring program for recent fills.",
+    "Pills like these get sold at school, so I will hand him each dose.",
     1,
-    "The monitoring database shows other prescribers and pharmacies, a key diversion check."
+    "Methylphenidate has high misuse potential; controlling access prevents diversion."
    ],
    [
-    "Provide a 2-week supply until his provider returns.",
+    "Owen can keep the bottle in his backpack so he never misses a dose.",
     0,
-    "Prescribing without verification risks diversion."
+    "Unsupervised access raises the chance of sale or sharing."
    ],
    [
-    "Ask him to bring his pill bottle next week.",
+    "Because it is a prescription, nobody would want to take it.",
     0,
-    "This does not verify current fills today."
+    "Schedule II stimulants are misused and sold."
    ],
    [
-    "Refer him to a pharmacy that does not check records.",
+    "He can give one to his friend if the friend has trouble focusing.",
     0,
-    "This promotes diversion."
+    "Giving the drug to others is diversion."
    ]
   ]
  },
@@ -546,40 +546,40 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "sata",
-  "fx": "Client behaviors that suggest stimulant misuse or diversion",
-  "stem": "A nurse is reviewing the records of clients who take stimulants for ADHD. Which findings suggest possible misuse or diversion? Select all that apply.",
-  "st": "Look for patterns, not single side effects.",
-  "src": "Std",
+  "fx": "Teaching about methylphenidate misuse potential and dependence",
+  "stem": "A nurse is teaching Ava, 19, who is starting methylphenidate at college. Which points should the nurse include? Select all that apply.",
+  "st": "Include schedule, dependence, and street value; exclude false reassurance.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Prescriptions from three providers filled at different pharmacies",
+    "It is a Schedule II controlled drug.",
     1,
-    "Multiple prescribers and pharmacies is a diversion pattern."
+    "This classification reflects high misuse potential."
    ],
    [
-    "Insists only the immediate-release form works",
+    "It carries a boxed warning for dependence.",
     1,
-    "Immediate-release forms are more easily misused."
+    "Dependence is the boxed warning."
    ],
    [
-    "Reports the bottle was stolen for the third time this year",
+    "Other students may ask to buy or borrow it.",
     1,
-    "Repeated loss reports are a red flag."
+    "Stimulants are diverted for studying and sold."
    ],
    [
-    "Nasal irritation and nosebleeds",
+    "Keep the supply where roommates cannot reach it.",
     1,
-    "Can indicate snorting crushed tablets."
+    "Limiting access prevents theft and diversion."
    ],
    [
-    "Asks how to manage a reduced appetite",
+    "The extended-release form cannot be misused.",
     0,
-    "An expected-effect question, not a misuse sign."
+    "Both forms are Schedule II with misuse risk."
    ],
    [
-    "Takes the dose each morning with breakfast",
+    "It is safe to share a dose with a friend who has a prescription.",
     0,
-    "Correct use."
+    "Sharing is diversion even if the other person has a prescription."
    ]
   ]
  },
@@ -588,30 +588,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Keep stimulants in the original labeled pharmacy container when traveling",
-  "stem": "Bridget Holm, 20, who takes methylphenidate, is flying to visit family. Which instruction should the nurse give?",
-  "st": "Controlled substances travel in labeled bottles.",
-  "src": "Std",
+  "fx": "Atomoxetine for a household with diversion risk",
+  "stem": "Ruby, 10, needs ADHD therapy. Her older brother was recently arrested for selling stolen pills. Which drug should the nurse expect the provider to consider first?",
+  "st": "Choose the ADHD drug with low misuse risk that is not controlled.",
+  "src": "Ch 57 S11",
   "o": [
    [
-    "Keep the tablets in the labeled pharmacy bottle in your carry-on.",
+    "Atomoxetine",
     1,
-    "The original label identifies a legal prescription and helps prevent loss or diversion."
+    "Atomoxetine has low misuse risk and is not controlled, which removes a target for diversion."
    ],
    [
-    "Put a week of tablets in an unlabeled bag to save space.",
+    "Methylphenidate",
     0,
-    "Unlabeled controlled drugs can't be identified as prescribed."
+    "Methylphenidate is Schedule II and a diversion target."
    ],
    [
-    "Ask a friend to carry the bottle in their luggage.",
+    "Dextroamphetamine",
     0,
-    "Giving custody to others risks diversion."
+    "Dextroamphetamine is Schedule II and often sold as a street drug."
    ],
    [
-    "Mail the tablets to your family ahead of time.",
+    "Sodium oxybate",
     0,
-    "Mailing risks loss and diversion."
+    "Sodium oxybate treats narcolepsy and has misuse warnings."
    ]
   ]
  },
@@ -620,30 +620,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Missing doses with worsening symptoms in a child suggest caregiver diversion",
-  "stem": "A nurse notes that Corbin Lake, 9, has fewer tablets left than expected at each visit, yet his teacher reports his symptoms are worse. Which action is the priority?",
-  "st": "Fewer pills plus worse symptoms: where are the pills going?",
-  "src": "Std",
+  "fx": "Diverted stimulant overdose: tachycardia, dysrhythmia, hypertension",
+  "stem": "Ethan, 16, comes to the emergency department after taking 4 methylphenidate tablets he bought from a classmate. Which finding should the nurse address first?",
+  "st": "Rank the cardiovascular adverse effects above discomfort.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Explore who has access to the medication and report concerns to the provider.",
+    "Irregular heart rate of 152/min",
     1,
-    "Missing tablets with worse control suggests someone else is taking them."
+    "Dysrhythmia and tachycardia are dangerous adverse effects in overdose."
    ],
    [
-    "Request a higher dose because the current one is not working.",
+    "Reports feeling jittery and anxious",
     0,
-    "Raising the dose may increase diverted supply."
+    "Anxiety matters but is less urgent than a dysrhythmia."
    ],
    [
-    "Praise the family for good adherence and continue the current plan.",
+    "Has not eaten since breakfast",
     0,
-    "The counts do not match prescribed use."
+    "Appetite loss is expected and not urgent."
    ],
    [
-    "Switch the tablets to a weekly pill organizer kept on the kitchen counter.",
+    "Says he will not be able to sleep tonight",
     0,
-    "Does not address who is taking the tablets."
+    "Insomnia is expected and not urgent."
    ]
   ]
  },
@@ -652,37 +652,40 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "mx",
-  "fx": "Match ADHD and narcolepsy drugs to their action",
-  "stem": "A nurse is preparing a study guide. For each drug, select its main action.",
-  "st": "Release, reuptake block, alpha2 or NE-only.",
-  "src": "Ch 57 S8, S10, S11",
-  "rowHead": "Drug",
+  "fx": "Methylphenidate findings: routine monitoring versus prompt report",
+  "stem": "A nurse reviews phone messages from families of children taking methylphenidate. Classify each finding.",
+  "st": "Blood, skin, and genital findings are serious; appetite change is monitored.",
+  "src": "Ch 57 S10",
+  "rowHead": "Finding",
   "cols": [
-   "Releases norepinephrine and dopamine",
-   "Blocks norepinephrine and dopamine reuptake",
-   "Blocks norepinephrine reuptake only",
-   "Antihypertensive acting in prefrontal cortex"
+   "Monitor at next visit",
+   "Report promptly"
   ],
   "rows": [
    [
-    "Dextroamphetamine",
+    "Eats less at lunch",
     0,
-    "Amphetamine: releases norepinephrine and raises dopamine."
+    "Appetite suppression with weight loss is tracked at visits."
    ],
    [
-    "Methylphenidate",
+    "Painful erection lasting 3 hours",
     1,
-    "Blocks reuptake of norepinephrine and dopamine."
+    "Priapism is a listed emergency."
    ],
    [
-    "Atomoxetine",
-    2,
-    "Selective norepinephrine reuptake inhibitor."
+    "Fever and sore throat with pallor and fatigue",
+    1,
+    "These suggest leukopenia or anemia, both listed adverse effects."
    ],
    [
-    "Guanfacine",
-    3,
-    "Antihypertensive thought to affect prefrontal behavioral inhibition."
+    "Red, scaling skin over arms and chest",
+    1,
+    "This suggests exfoliative dermatitis."
+   ],
+   [
+    "Mildly restless in the afternoon",
+    0,
+    "Mild restlessness is monitored; marked hyperactivity is reported."
    ]
   ]
  }

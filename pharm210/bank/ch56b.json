@@ -4,30 +4,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Chlorpromazine is a first-generation antipsychotic like haloperidol",
-  "stem": "Raymond Szabo, 45, with schizophrenia is switched from haloperidol to chlorpromazine. His wife asks whether the new drug avoids movement side effects. Which response is accurate?",
-  "st": "Same generation, same class of risks.",
-  "src": "Ch 56 S8, S10",
+  "fx": "haloperidol blocks postsynaptic dopamine receptors, reducing positive symptoms",
+  "stem": "The mother of Andre, 19, newly diagnosed with schizophrenia, asks how haloperidol will help his hallucinations. Which response by the nurse is appropriate?",
+  "st": "Positive symptoms come from dopamine overactivity.",
+  "src": "Ch 56 S6, S8",
   "o": [
    [
-    "It is in the same older group as haloperidol, so movement effects can still occur.",
+    "It blocks dopamine receptors, which are overactive in these symptoms.",
     1,
-    "Chlorpromazine and haloperidol are both first-generation prototypes; both can cause extrapyramidal effects."
+    "Positive symptoms relate to dopamine overactivity; haloperidol blocks postsynaptic dopamine receptors."
    ],
    [
-    "It is an atypical drug, so movement effects cannot occur.",
+    "It increases dopamine to correct low activity in the brain.",
     0,
-    "Clozapine is the atypical prototype; chlorpromazine is first-generation."
+    "Low dopamine activity is linked to negative symptoms; haloperidol blocks dopamine."
    ],
    [
-    "It works mainly on negative symptoms, so it has no dopamine effect.",
+    "It increases serotonin and norepinephrine by blocking reuptake.",
     0,
-    "First-generation drugs block dopamine and work best on positive symptoms."
+    "This is the action of venlafaxine."
    ],
    [
-    "It requires weekly blood counts like clozapine.",
+    "It enhances GABA to calm the brain and promote sleep.",
     0,
-    "ANC monitoring is a clozapine requirement."
+    "This describes benzodiazepines."
    ]
   ]
  },
@@ -36,30 +36,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Multiple psychotic episodes: at least 5 years or lifelong therapy",
-  "stem": "Wendell Ames, 38, is being discharged after his third hospitalization for schizophrenia. He asks how long he must keep taking haloperidol. Which response is accurate?",
-  "st": "Count the episodes before you answer.",
-  "src": "Ch 56 S15",
+  "fx": "haloperidol is used for Tourette syndrome tics",
+  "stem": "A nurse in a pediatric neurology clinic is reviewing a prescription for haloperidol for Ethan, 14. Which condition in his chart explains this prescription?",
+  "st": "Recall the non-psychotic use listed for haloperidol.",
+  "src": "Ch 56 S8",
   "o": [
    [
-    "At least 5 years, and possibly for life, after several episodes.",
+    "Tourette syndrome with motor and vocal tics",
     1,
-    "After multiple episodes therapy continues at least 5 years or for life."
+    "Tourette syndrome is a listed haloperidol use."
    ],
    [
-    "For 1 year from today, and then you may stop taking it.",
+    "Attention-deficit hyperactivity disorder",
     0,
-    "One year applies after a first episode."
+    "ADHD is treated with stimulants such as methylphenidate."
    ],
    [
-    "Until the voices stop, and then again only when they return.",
+    "Absence seizures at school",
     0,
-    "As-needed use leads to relapse."
+    "Absence seizures are treated with valproate."
    ],
    [
-    "For 72 hours, until symptoms are controlled.",
+    "Nighttime enuresis",
     0,
-    "48 to 72 hours describes control of an acute episode, not duration."
+    "Enuresis is a listed use of imipramine."
    ]
   ]
  },
@@ -68,40 +68,40 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "sata",
-  "fx": "Long-term goals of antipsychotic therapy",
-  "stem": "A nurse is writing long-term goals for Felicity Odum, 30, who has chronic schizophrenia and takes haloperidol. Which goals are appropriate? Select all that apply.",
-  "st": "Long-term = coping, function, and preventing relapse.",
-  "src": "Ch 56 S12, S13",
+  "fx": "haloperidol targets positive symptoms: hallucinations, delusions, disorganized speech",
+  "stem": "A nurse is planning care for Marisol, 24, who started haloperidol for schizophrenia. Which symptoms should the nurse expect haloperidol to improve most? Select all that apply.",
+  "st": "Typical agents work best on positive (dopamine overactivity) symptoms.",
+  "src": "Ch 56 S5, S6, S7, S8",
   "o": [
    [
-    "Coping with her environment improves.",
+    "Hearing voices no one else hears",
     1,
-    "Listed long-term goal."
+    "Hallucinations are positive symptoms, which typical agents treat best."
    ],
    [
-    "She performs her own self-care and ADLs.",
+    "Believing the television sends her messages",
     1,
-    "Promoting optimal self-care and ADLs is a long-term goal."
+    "Delusions are positive symptoms."
    ],
    [
-    "She avoids acute episodes and rehospitalization.",
+    "Disorganized, hard-to-follow speech",
     1,
-    "Preventing acute episodes and hospitalizations is a long-term goal."
+    "Confused thoughts and disorganized speech are positive symptoms."
    ],
    [
-    "She takes part in more social activities.",
-    1,
-    "Increased socialization follows symptom control."
-   ],
-   [
-    "She no longer needs medication after 3 months.",
+    "Lack of pleasure in activities",
     0,
-    "Therapy lasts at least 1 year; relapse is high when stopped."
+    "Anhedonia is a negative symptom; atypical agents work better."
    ],
    [
-    "She is sedated enough to sleep most of the day.",
+    "Poor grooming and hygiene",
     0,
-    "The goal is minimal or tolerable adverse effects, not sedation."
+    "Poor grooming is a negative symptom."
+   ],
+   [
+    "Lack of motivation to get out of bed",
+    0,
+    "Avolition is a negative symptom."
    ]
   ]
  },
@@ -110,30 +110,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Sudden hallucinations over hours suggest delirium, not schizophrenia",
-  "stem": "Agnes Whitlow, 84, is 2 days postoperative and has been seeing insects on the wall since last night. She has no psychiatric history. Which action should the nurse take first?",
-  "st": "New, sudden confusion in an older adult: look for a medical cause.",
-  "src": "Ch 56 S3",
+  "fx": "negative-symptom-predominant schizophrenia responds better to atypicals than haloperidol",
+  "stem": "A nurse is reviewing the plan for Dmitri, 35, with schizophrenia whose main symptoms are withdrawal, blunted affect, and lack of motivation. The provider is considering haloperidol. Which information should the nurse share?",
+  "st": "Match symptom type to drug generation.",
+  "src": "Ch 56 S5, S7, S8",
   "o": [
    [
-    "Assess for causes such as infection, hypoxia, and new medications.",
+    "Atypical agents treat these negative symptoms more effectively.",
     1,
-    "Hallucinations developing over hours to days suggest delirium, which has a treatable cause."
+    "Typical agents like haloperidol work best on positive symptoms; atypicals are more effective for negative ones."
    ],
    [
-    "Request a prescription for haloperidol to treat her schizophrenia.",
+    "Haloperidol is preferred because it works on all symptoms.",
     0,
-    "Schizophrenia starts in adolescence or early adulthood, not suddenly at 84."
+    "Haloperidol is less effective for negative symptoms."
    ],
    [
-    "Document the finding as a fixed delusion in the nursing notes.",
+    "Haloperidol is approved only for Tourette syndrome.",
     0,
-    "Seeing things that are not there is a hallucination, not a false belief."
+    "It is also used for acute psychosis and chronic schizophrenia."
    ],
    [
-    "Reassure her and recheck in the morning.",
+    "Negative symptoms need a benzodiazepine instead.",
     0,
-    "Delirium needs prompt assessment."
+    "Benzodiazepines do not treat negative symptoms of schizophrenia."
    ]
   ]
  },
@@ -142,30 +142,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Maintenance antipsychotic therapy requires close supervision and contact",
-  "stem": "A nurse is planning discharge for Bastian Kroll, 26, who will continue oral haloperidol at home after his first episode. Which plan best supports effective maintenance therapy?",
-  "st": "Effective maintenance depends on follow-up.",
-  "src": "Ch 56 S14, S15",
+  "fx": "haloperidol is a first-generation agent used for chronic schizophrenia",
+  "stem": "A nurse is teaching a student about Paulette, 48, who has taken haloperidol for chronic schizophrenia for 10 years. Which statement by the student indicates understanding of this medication?",
+  "st": "Classify the drug, then its target symptoms.",
+  "src": "Ch 56 S8",
   "o": [
    [
-    "Schedule regular follow-up visits and phone contact.",
+    "It is a typical agent that mainly controls positive symptoms.",
     1,
-    "Effective maintenance therapy requires close supervision and contact."
+    "Haloperidol is a first-generation (typical) antipsychotic, more effective for positive symptoms."
    ],
    [
-    "Give a 6-month supply and a follow-up visit at the end.",
+    "It is an atypical agent with low risk of movement problems.",
     0,
-    "Infrequent contact misses nonadherence, the main cause of relapse."
+    "Low EPS risk describes second-generation agents such as clozapine."
    ],
    [
-    "Teach him to adjust the dose to how he feels.",
+    "It is approved to treat agitation in older adults with dementia.",
     0,
-    "Doses are individualized by the provider."
+    "Haloperidol is not approved for dementia-related psychosis."
    ],
    [
-    "Switch him to IM injections given at each hospitalization.",
+    "It works mainly by blocking serotonin reuptake.",
     0,
-    "IM dosing is for acute episodes, followed by oral therapy."
+    "Haloperidol blocks postsynaptic dopamine receptors."
    ]
   ]
  },
@@ -174,30 +174,30 @@
   "mk": "56",
   "tp": "b29",
   "fmt": "mc",
-  "fx": "Schizophrenia onset: adolescence or early adulthood, earlier in males",
-  "stem": "A nurse is teaching a community group about schizophrenia. Which statement by a participant indicates understanding?",
-  "st": "Recall who, and when.",
-  "src": "Ch 56 S5",
+  "fx": "question haloperidol for an older adult with dementia-related agitation",
+  "stem": "On a geropsychiatric unit, a charge nurse audits four new haloperidol orders written overnight. Which order needs clarification with the prescriber?",
+  "st": "Find the use the FDA has not approved.",
+  "src": "Ch 56 S8, S9",
   "o": [
    [
-    "It often begins in the late teens or early adult years, earlier in males.",
+    "Frank, 81, vascular dementia with hallucinations",
     1,
-    "Onset is adolescence or early adulthood and earlier in males."
+    "Haloperidol is not approved for dementia-related psychosis; older adults with dementia have increased risk of death."
    ],
    [
-    "It affects women about twice as often as men.",
+    "Opal, 66, chronic schizophrenia with relapse of delusions",
     0,
-    "Males and females are equally affected; the 2:1 ratio describes depression."
+    "Chronic schizophrenia is a listed use."
    ],
    [
-    "It usually begins after age 60, once memory starts to decline.",
+    "Victor, 70, acute psychosis without dementia",
     0,
-    "New psychosis late in life suggests delirium or dementia."
+    "Acute psychosis is a listed use."
    ],
    [
-    "It is caused only by stressful events in a person's life.",
+    "Hazel, 67, long-standing Tourette syndrome tics",
     0,
-    "Etiology is unknown; genetics are strongly suspected."
+    "Tourette syndrome is a listed use."
    ]
   ]
  },
@@ -349,30 +349,30 @@
   "mk": "56",
   "tp": "b30",
   "fmt": "mc",
-  "fx": "Acute dystonia occurs early, especially in young males",
-  "stem": "A nurse is caring for four clients receiving haloperidol. Which client should the nurse monitor most closely for acute dystonia?",
-  "st": "Dystonia: early in therapy, young male.",
-  "src": "Std",
+  "fx": "haloperidol palpitations with fainting: torsades or sudden death risk needs immediate follow-up",
+  "stem": "A nurse is checking on four clients who take haloperidol. Which client requires immediate follow-up?",
+  "st": "Haloperidol cardiovascular effects include QT prolongation, torsades de pointes, tachycardia, and sudden death.",
+  "src": "Ch 56 S9, S12",
   "o": [
    [
-    "Jace Holloway, 19, who received his first IM dose today",
+    "Basil, 30, who slept 8 hours for the first time in a week",
+    0,
+    "Normalized sleep is a first-week therapy goal (S12)."
+   ],
+   [
+    "Rosalind, 48, who fainted after a racing, fluttering heartbeat",
     1,
-    "Acute dystonia usually occurs within days of starting, most often in young males."
+    "Palpitations with syncope suggest a dysrhythmia such as torsades de pointes, which can cause sudden death."
    ],
    [
-    "Ernest Mabry, 72, on the same dose for 15 years",
+    "Ike, 22, who reports the voices are quieter",
     0,
-    "Long-term use raises TD risk, not acute dystonia."
+    "Fewer hallucinations is the intended effect on positive symptoms."
    ],
    [
-    "Gloria Vance, 55, stable on haloperidol for 6 years",
+    "Martina, 37, who is eating full meals again",
     0,
-    "Stable long-term therapy carries lower acute dystonia risk."
-   ],
-   [
-    "Nadine Price, 63, with Tourette syndrome on a low dose for 4 years",
-    0,
-    "Low, long-term dosing has lower acute risk."
+    "Normalized eating is an expected first-week goal of therapy."
    ]
   ]
  },
@@ -422,31 +422,41 @@
   "id": "m56b-13",
   "mk": "56",
   "tp": "b31",
-  "fmt": "mc",
-  "fx": "Clozapine commonly causes excessive salivation",
-  "stem": "Pierce Landry, 36, who began clozapine 2 weeks ago, reports a wet pillow each morning from drooling. Vital signs are normal and his ANC is 2,400/mm³ (1,500 to 8,000/mm³). Which response is best?",
-  "st": "Separate a nuisance effect from the black box risks.",
-  "src": "Std",
-  "o": [
+  "fmt": "mx",
+  "fx": "clozapine boxed warnings versus other listed adverse effects",
+  "stem": "A nurse is preparing a teaching sheet for clients starting clozapine. For each item, indicate whether it is a boxed warning or another listed adverse effect.",
+  "st": "S11 boxed warnings: death in dementia, seizures, fatal agranulocytosis, hyperglycemia and weight gain.",
+  "src": "Ch 56 S11",
+  "rowHead": "Clozapine risk",
+  "cols": [
+   "Boxed warning",
+   "Other adverse effect"
+  ],
+  "rows": [
    [
-    "This is a common clozapine effect; place a towel and tell the provider.",
+    "Fatal agranulocytosis",
+    0,
+    "S11 lists fatal agranulocytosis as a boxed warning."
+   ],
+   [
+    "Increased risk of seizures",
+    0,
+    "S11 lists increased seizure risk as a boxed warning."
+   ],
+   [
+    "Hyperglycemia and weight gain",
+    0,
+    "S11 lists hyperglycemia and weight gain as a boxed warning."
+   ],
+   [
+    "Severe constipation",
     1,
-    "Hypersalivation is common with clozapine and is managed, not an emergency."
+    "Severe constipation is a listed risk on S11 but not a boxed warning."
    ],
    [
-    "Stop clozapine now because of agranulocytosis.",
-    0,
-    "His ANC is normal and he has no fever or sore throat."
-   ],
-   [
-    "This shows he is holding the tablets in his cheek instead of swallowing.",
-    0,
-    "Drooling is a drug effect, not a sign of cheeking."
-   ],
-   [
-    "This is tardive dyskinesia, and the drooling will be permanent.",
-    0,
-    "TD is lip smacking and tongue movement, and clozapine carries low TD risk."
+    "ECG changes",
+    1,
+    "ECG changes are listed adverse effects, not a boxed warning."
    ]
   ]
  },
@@ -487,30 +497,30 @@
   "mk": "56",
   "tp": "b31",
   "fmt": "mc",
-  "fx": "Clozapine causes orthostatic hypotension at the start of therapy",
-  "stem": "Tobias Wren, 42, received his first clozapine doses this week. When he stands, his BP falls from 124/78 to 96/60 mm Hg and he feels dizzy. Which instruction should the nurse give?",
-  "st": "First-week dizziness on standing: protect from falls.",
-  "src": "Std",
+  "fx": "clozapine adverse effects include MI: crushing chest pain needs an immediate ECG",
+  "stem": "Desmond, 54, who takes clozapine, reports crushing chest pressure and is diaphoretic. Which action should the nurse take first?",
+  "st": "S11: clozapine adverse effects include ECG changes, myocarditis, and MI.",
+  "src": "Ch 56 S11",
   "o": [
    [
-    "Sit at the bedside before standing and call for help to walk.",
+    "Offer a stool softener for his constipation",
+    0,
+    "Constipation is a clozapine risk but does not explain chest pressure with diaphoresis."
+   ],
+   [
+    "Obtain a 12-lead ECG and notify the provider",
     1,
-    "Orthostatic hypotension is common early in clozapine therapy; fall prevention is the priority."
+    "Clozapine can cause ECG changes and MI; chest pressure with diaphoresis requires immediate cardiac evaluation."
    ],
    [
-    "Drink a cup of coffee before getting up.",
+    "Check his fasting glucose before breakfast",
     0,
-    "Caffeine does not reliably treat orthostatic hypotension."
+    "Hyperglycemia monitoring matters, but a possible MI comes first."
    ],
    [
-    "Stand up quickly so the dizziness passes faster.",
+    "Reassure him this is anxiety from his illness",
     0,
-    "Rapid standing worsens the drop."
-   ],
-   [
-    "Take a double dose at bedtime to avoid daytime dizziness.",
-    0,
-    "Doubling increases seizures and hypotension."
+    "Attributing chest pain to anxiety delays care for a possible MI."
    ]
   ]
  },
@@ -519,30 +529,30 @@
   "mk": "56",
   "tp": "b31",
   "fmt": "mc",
-  "fx": "Stopping smoking raises clozapine levels",
-  "stem": "Celeste Moreau, 38, who takes clozapine, quit smoking 1 week ago and is now very drowsy with slurred speech. Which explanation should the nurse consider?",
-  "st": "Smoking speeds clozapine breakdown.",
-  "src": "Std",
+  "fx": "clozapine weight gain is a boxed warning: track weight and report rapid gain",
+  "stem": "Ophelia, 29, started clozapine 2 months ago and has gained 7 kg (15.4 lb). She says, \"It is only my appearance, so it does not matter.\" Which response by the nurse is best?",
+  "st": "Weight gain is part of a clozapine boxed warning along with hyperglycemia.",
+  "src": "Ch 56 S11",
   "o": [
    [
-    "Quitting smoking can raise clozapine blood levels.",
+    "\"Weight gain is rare with clozapine, so we will look for another cause.\"",
+    0,
+    "Weight gain is a listed clozapine boxed warning, not rare."
+   ],
+   [
+    "\"Weight gain is a serious clozapine risk, so we will track it and report it.\"",
     1,
-    "Tobacco smoke speeds clozapine metabolism; quitting raises levels and toxicity risk."
+    "Clozapine has a boxed warning for weight gain and hyperglycemia that requires monitoring."
    ],
    [
-    "Nicotine withdrawal always causes slurred speech.",
+    "\"Skip doses on days you feel bloated.\"",
     0,
-    "Withdrawal causes irritability and cravings, not marked sedation and slurred speech."
+    "Skipping doses risks relapse; the high relapse rate comes from stopping therapy."
    ],
    [
-    "Smoking cessation lowers clozapine levels.",
+    "\"Gaining weight shows the medicine is working.\"",
     0,
-    "The effect is the opposite."
-   ],
-   [
-    "Her ANC must be low.",
-    0,
-    "Low ANC causes infection signs, not sedation."
+    "Weight gain is an adverse effect, not a sign of therapeutic response."
    ]
   ]
  },
@@ -582,31 +592,41 @@
   "id": "m56b-18",
   "mk": "56",
   "tp": "b31",
-  "fmt": "mc",
-  "fx": "Clozapine is reserved for treatment-resistant schizophrenia",
-  "stem": "The family of Quincy Hale, 25, asks why clozapine was not his first drug. Which response is accurate?",
-  "st": "Effective, but the black box risks place it after other drugs.",
-  "src": "Std",
+  "fmt": "sata",
+  "fx": "reportable clozapine adverse effects versus therapeutic response",
+  "stem": "Benedikt, 34, has taken clozapine for 3 weeks. Which findings should the nurse report to the provider? Select all that apply.",
+  "st": "Sort each finding: S11 adverse effects are reported; S12 first-week goals show the drug is working.",
+  "src": "Ch 56 S11, S12",
   "o": [
    [
-    "Its serious risks mean it is used after other drugs have not worked.",
+    "Temperature 38.6 C (101.5 F) with a sore throat",
     1,
-    "Because of agranulocytosis, seizures, and myocarditis, clozapine is usually reserved for treatment-resistant illness."
+    "Fever with sore throat can signal fatal agranulocytosis, a boxed warning."
    ],
    [
-    "It is weaker than haloperidol, so it is used last.",
-    0,
-    "It is often effective when others fail."
+    "No bowel movement for 4 days with a firm, distended abdomen",
+    1,
+    "Clozapine carries a risk of severe constipation."
    ],
    [
-    "It causes the most tardive dyskinesia, so it is used last.",
-    0,
-    "Atypicals have lower TD risk."
+    "A brief episode of full-body jerking last night",
+    1,
+    "Clozapine has a boxed warning for increased seizure risk."
    ],
    [
-    "It can only be given by injection.",
+    "Chest pain with shortness of breath and fever",
+    1,
+    "Myocarditis and MI are listed clozapine adverse effects."
+   ],
+   [
+    "Sleeping through the night and eating regular meals",
     0,
-    "Clozapine is oral."
+    "Normalized sleeping and eating patterns are first-week therapy goals (S12)."
+   ],
+   [
+    "Fewer hallucinations than at admission",
+    0,
+    "Reduced positive symptoms show therapeutic response."
    ]
   ]
  },

@@ -4,30 +4,30 @@
   "mk": "59",
   "tp": "b14",
   "fmt": "mc",
-  "fx": "Eye ointment: thin ribbon into lower conjunctival sac, inner to outer canthus",
-  "stem": "A nurse is preparing to apply an ophthalmic ointment for Agnes Thornbury, 77, after giving her atropine drops. Which technique is correct?",
-  "st": "Ointment goes in the same pocket as drops, in a line, without touching the eye.",
-  "src": "Std",
+  "fx": "Why the lacrimal sac is pressed after atropine drops",
+  "stem": "Ines, 44, asks why the nurse presses the inner corner of her eye after giving atropine drops. Which response is accurate?",
+  "st": "Know the purpose of nasolacrimal occlusion.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Squeeze a thin ribbon along the lower lid pocket from inner to outer corner",
+    "It limits drug absorption into the rest of your body.",
     1,
-    "Placing a thin ribbon in the lower conjunctival sac from the inner to the outer canthus spreads the drug evenly and keeps the tip off Agnes's eye."
+    "Occlusion reduces systemic absorption and systemic effects."
    ],
    [
-    "Apply a thick line along the upper lid margin from outer to inner corner",
+    "It helps the pupil dilate faster.",
     0,
-    "The lower conjunctival sac is the target, and moving outer to inner pushes material toward the tear duct."
+    "Pressure does not speed dilation."
    ],
    [
-    "Place a pea-sized amount directly on the center of the cornea",
+    "It stops the stinging the drop causes.",
     0,
-    "Placing medication on the cornea is uncomfortable and can injure it."
+    "Stinging is expected and eases over time."
    ],
    [
-    "Rub the ointment into the closed eyelid with a gloved fingertip",
+    "It prevents the drop from causing photophobia.",
     0,
-    "Rubbing the lid does not deliver the drug into the eye and risks contamination."
+    "Photophobia still occurs; sunglasses help."
    ]
   ]
  },
@@ -36,30 +36,30 @@
   "mk": "59",
   "tp": "b14",
   "fmt": "mc",
-  "fx": "If an eye drop misses the eye, instill another drop",
-  "stem": "A nurse instills one drop of atropine 1% into the right eye of Kenji Watanabe, 8, but sees the drop land on his cheek. Which action should the nurse take?",
-  "st": "The dose did not reach the conjunctival sac.",
-  "src": "Std",
+  "fx": "Location of nasolacrimal occlusion",
+  "stem": "A nurse observes a student giving atropine eye drops. Which action by the student needs correction?",
+  "st": "Find where the lacrimal sac is.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Instill another drop into the lower conjunctival sac",
+    "Pressing on the outer corner of the eye",
     1,
-    "A drop that lands on the skin was not absorbed by the eye, so it is repeated to give Kenji the prescribed dose."
+    "The lacrimal sac is at the inner corner by the nose."
    ],
    [
-    "Document the dose as given because some may have entered",
+    "Pressing at the inner corner by the nose",
     0,
-    "Documenting a dose that was not delivered is inaccurate; the drop must reach the sac."
+    "This is the correct site."
    ],
    [
-    "Wait until the next scheduled dose",
+    "Holding the pressure for about 1 minute",
     0,
-    "Skipping the dose leaves him without the intended effect."
+    "One to 2 minutes is correct."
    ],
    [
-    "Give two drops now to make sure enough is absorbed",
+    "Applying the pressure right after instilling",
     0,
-    "Two drops exceed the prescribed dose and raise systemic anticholinergic risk in a child."
+    "Pressure is applied after the drop is in."
    ]
   ]
  },
@@ -68,30 +68,30 @@
   "mk": "59",
   "tp": "b14",
   "fmt": "mc",
-  "fx": "Verify the bottle is ophthalmic, not otic, before instilling eye drops",
-  "stem": "A nurse is preparing atropine eye drops for Lucia Ferrante, 52, and finds two similar small bottles in her bin. Which action best prevents a medication error?",
-  "st": "Only one preparation is safe for the eye.",
-  "src": "Std",
+  "fx": "Pressing for only seconds needs further teaching",
+  "stem": "A nurse teaches Gus, 63, to give atropine eye drops at home. Which statement needs further teaching?",
+  "st": "Compare the time with the slide.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Confirm the label reads \"ophthalmic\" before instilling",
+    "I will press the inner corner for about 10 seconds.",
     1,
-    "Only ophthalmic products are sterile and formulated for the eye; an otic product can injure Lucia's eye."
+    "Pressure should be held 1 to 2 minutes to limit absorption."
    ],
    [
-    "Choose the bottle with the most liquid left in it",
+    "I will press near my nose after the drop goes in.",
     0,
-    "Volume does not identify the correct preparation."
+    "This is the correct site."
    ],
    [
-    "Ask Lucia which bottle she used last at home",
+    "I will wear sunglasses when I go outside.",
     0,
-    "The nurse must verify the label; the client may not know."
+    "This is correct for photophobia."
    ],
    [
-    "Use whichever bottle has a dropper tip",
+    "I will expect some blurring that gets better.",
     0,
-    "Both ear and eye products may have dropper tips."
+    "Blurred vision diminishes over time."
    ]
   ]
  },
@@ -100,30 +100,30 @@
   "mk": "59",
   "tp": "b14",
   "fmt": "mc",
-  "fx": "Wash hands and use a separate tissue for each eye to prevent cross-contamination",
-  "stem": "A nurse is giving atropine eye drops to both eyes of Ruben Castellanos, 60, who has uveitis in the right eye only. Which action prevents spreading infection or inflammation between eyes?",
-  "st": "Think contamination, not dose.",
-  "src": "Std",
+  "fx": "Inflamed eye absorbs more drug: occlusion matters more",
+  "stem": "Pilar, 8, has uveitis with a very red, inflamed eye and needs atropine drops. Which statement explains why occlusion is especially important?",
+  "st": "Recall what increases ophthalmic absorption.",
+  "src": "Ch 59 S5, S12",
   "o": [
    [
-    "Use a separate clean tissue to blot each eye",
+    "An inflamed eye absorbs more drug, so more can reach her body.",
     1,
-    "A separate tissue for each eye prevents carrying drainage from Ruben's affected right eye to the left."
+    "Absorption increases with hyperemia and inflammation; occlusion limits systemic effects."
    ],
    [
-    "Blot both eyes with the same tissue, starting with the right",
+    "Inflammation blocks the drug, so pressure pushes it in.",
     0,
-    "Starting with the affected eye transfers material to the unaffected eye."
+    "Inflammation increases absorption."
    ],
    [
-    "Touch the dropper tip to the lower lid to steady it",
+    "Children cannot have the pupil dilated without pressure.",
     0,
-    "Touching the lid contaminates the tip and the bottle."
+    "Pressure does not cause dilation."
    ],
    [
-    "Instill the drops into the inner corner of each eye",
+    "Pressure treats uveitis along with atropine.",
     0,
-    "The inner corner drains to the tear duct and increases systemic absorption; drops go into the lower sac."
+    "Pressure only limits systemic absorption."
    ]
   ]
  },
@@ -324,30 +324,30 @@
   "mk": "59",
   "tp": "b16",
   "fmt": "mc",
-  "fx": "Timolol can mask hypoglycemia in clients with diabetes",
-  "stem": "Hector Ruiz, 62, has type 1 diabetes and a new prescription for timolol eye drops. Which teaching is most important for the nurse to include?",
-  "st": "Beta blockers hide the warning signs driven by adrenaline.",
-  "src": "Std",
+  "fx": "Clarify timolol for a client with heart disease",
+  "stem": "During medication reconciliation, a nurse finds a new timolol eye drop prescription. Which client should the nurse ask the provider about first?",
+  "st": "Systemic effects are most common in respiratory or cardiac disease.",
+  "src": "Ch 59 S7",
   "o": [
    [
-    "Check glucose often; shakiness and racing heart may not appear",
+    "Walt, 77, hospitalized last month for heart failure",
     1,
-    "Absorbed timolol can blunt tachycardia and tremor, so Hector may not notice hypoglycemia; frequent glucose checks are needed."
+    "Cardiac disease may make this class unsafe."
    ],
    [
-    "Stop insulin on days the eye drops are used",
+    "June, 64, with secondary glaucoma after eye surgery",
     0,
-    "Stopping insulin causes hyperglycemia and ketoacidosis in type 1 diabetes."
+    "Secondary glaucoma is a listed use."
    ],
    [
-    "Expect the drops to raise his blood glucose markedly",
+    "Ari, 58, with ocular hypertension and no other history",
     0,
-    "Timolol is not known for causing marked hyperglycemia; the concern is masked hypoglycemia."
+    "Ocular hypertension is a listed use."
    ],
    [
-    "Take the eye drops only when glucose is above 200 mg/dL",
+    "Faye, 71, with chronic open-angle glaucoma and arthritis",
     0,
-    "Glaucoma drops are taken on schedule regardless of glucose level."
+    "This is a listed use; arthritis is not a concern."
    ]
   ]
  },
@@ -420,30 +420,30 @@
   "mk": "59",
   "tp": "b17",
   "fmt": "mc",
-  "fx": "No contact lenses during bacterial conjunctivitis treatment",
-  "stem": "A nurse is teaching Simone Achterberg, 24, who wears soft contact lenses and has bacterial conjunctivitis treated with ophthalmic ciprofloxacin. Which statement indicates understanding?",
-  "st": "Lenses can harbor bacteria and hold the drug against the eye.",
-  "src": "Std",
+  "fx": "Fluoroquinolones are the most common ophthalmic antibacterial",
+  "stem": "Darius, 26, is diagnosed with bacterial conjunctivitis. Which drug class should the nurse expect for treatment?",
+  "st": "Recall the most commonly prescribed ophthalmic antibacterial.",
+  "src": "Ch 59 S10",
   "o": [
    [
-    "\"I will wear my glasses until the infection clears.\"",
+    "Fluoroquinolone",
     1,
-    "Lenses can trap bacteria and reinfect the eye; Simone should avoid them during treatment and replace contaminated lenses or cases."
+    "Ciprofloxacin, a fluoroquinolone, is most commonly prescribed for bacterial conjunctivitis."
    ],
    [
-    "\"I can put my lenses in right after each drop.\"",
+    "Prostaglandin analog",
     0,
-    "Inserting lenses during an active infection risks reinfection and corneal injury."
+    "This class treats glaucoma."
    ],
    [
-    "\"I will store my lenses in tap water overnight.\"",
+    "Anticholinergic",
     0,
-    "Tap water can contain organisms that cause serious eye infection."
+    "Atropine dilates the pupil; it does not treat infection."
    ],
    [
-    "\"I can wear the same lenses once the redness fades.\"",
+    "Corticosteroid",
     0,
-    "Lenses worn during infection may be contaminated and should be replaced."
+    "Dexamethasone treats allergic conjunctivitis and iritis."
    ]
   ]
  },
@@ -484,30 +484,30 @@
   "mk": "59",
   "tp": "b17",
   "fmt": "mc",
-  "fx": "Eye ointment temporarily blurs vision; apply at bedtime when possible",
-  "stem": "Clara Benedetti, 35, receives an antibacterial eye ointment for conjunctivitis. She reports that her vision is blurry for several minutes after each application. Which response by the nurse is appropriate?",
-  "st": "Distinguish an expected vehicle effect from a red flag.",
-  "src": "Std",
+  "fx": "Ciprofloxacin drops for a corneal ulcer with conjunctivitis",
+  "stem": "Celia, 33, wears contact lenses and has bacterial conjunctivitis with a corneal ulcer. Which prescription treats both problems?",
+  "st": "Recall the two slide uses of ophthalmic ciprofloxacin.",
+  "src": "Ch 59 S10",
   "o": [
    [
-    "\"This is expected; avoid driving until it clears.\"",
+    "Ciprofloxacin ophthalmic drops",
     1,
-    "Ointment forms a film that blurs vision briefly; it is expected and Clara should wait for vision to clear before driving."
+    "Ciprofloxacin treats corneal ulcers and bacterial conjunctivitis."
    ],
    [
-    "\"Stop the ointment and switch to eye drops.\"",
+    "Dexamethasone ophthalmic drops",
     0,
-    "Brief blurring does not require stopping a prescribed medication."
+    "A steroid does not treat bacterial infection."
    ],
    [
-    "\"This means the infection has spread to the cornea.\"",
+    "Pilocarpine ophthalmic drops",
     0,
-    "Blurring right after ointment is from the medication film, not a sign of spread."
+    "Pilocarpine treats glaucoma."
    ],
    [
-    "\"Rinse your eye with water right after applying it.\"",
+    "Brimonidine ophthalmic drops",
     0,
-    "Rinsing washes away the drug before it can work."
+    "Brimonidine treats glaucoma."
    ]
   ]
  },
@@ -516,30 +516,30 @@
   "mk": "59",
   "tp": "b18",
   "fmt": "mc",
-  "fx": "Atropine eye drops can cause urinary retention in older men with BPH",
-  "stem": "A nurse is caring for Frederick Olsen, 79, who has benign prostatic hyperplasia and receives atropine eye drops for uveitis. Which finding requires follow-up?",
-  "st": "Systemic anticholinergic effects include the bladder.",
-  "src": "Std",
+  "fx": "Atropine blurred vision is temporary: needs further teaching",
+  "stem": "A nurse teaches Omar, 52, about atropine eye drops. Which statement needs further teaching?",
+  "st": "Recall that the ocular side effects diminish.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Has not voided in 9 hours with lower abdominal fullness",
+    "This blurring means the drops are damaging my eye for good.",
     1,
-    "Absorbed atropine blocks bladder contraction; in a man with BPH this can cause acute urinary retention."
+    "Blurred vision is expected and diminishes over time."
    ],
    [
-    "Reports stinging when the drops are instilled",
+    "Light may bother me, so I will bring sunglasses.",
     0,
-    "Stinging is an expected local effect."
+    "This is correct for photophobia."
    ],
    [
-    "Wears sunglasses because light is bothersome",
+    "The drops may sting when they go in.",
     0,
-    "Photophobia is expected; sunglasses are the correct response."
+    "Stinging is expected."
    ],
    [
-    "Reports blurred near vision",
+    "I will press near my nose after each drop.",
     0,
-    "Blurred vision from cycloplegia is expected and diminishes over time."
+    "This limits systemic absorption."
    ]
   ]
  },
@@ -622,40 +622,40 @@
   "mk": "59",
   "tp": "b14",
   "fmt": "sata",
-  "fx": "Pediatric eye drop administration: positioning and restraint for safety",
-  "stem": "A nurse is instilling atropine eye drops in Liam Okonkwo, 3, who is crying and moving his head. Which actions are appropriate? Select all that apply.",
-  "st": "Safe positioning comes before precision.",
-  "src": "Std",
+  "fx": "Atropine administration in a child with an inflamed eye",
+  "stem": "A nurse is giving atropine drops to Kenji, 6, who has an inflamed eye. Which actions are correct? Select all that apply.",
+  "st": "Combine the occlusion, spacing, and absorption rules.",
+  "src": "Ch 59 S5, S12",
   "o": [
    [
-    "Have a parent hold him with his head stabilized",
+    "Apply pressure over the lacrimal sac after the drop.",
     1,
-    "Stabilizing the head prevents the tip from touching or injuring the eye."
+    "Nasolacrimal occlusion limits systemic effects."
    ],
    [
-    "Rest the hand holding the bottle on his forehead",
+    "Keep the pressure on for 1 to 2 minutes.",
     1,
-    "Bracing the hand moves with the child and keeps the tip from striking the eye."
+    "This is the slide duration."
    ],
    [
-    "Pull down the lower lid and drop into the pocket",
+    "Recognize that inflammation increases absorption.",
     1,
-    "The lower conjunctival sac is the correct target."
+    "Hyperemia and inflammation increase absorption."
    ],
    [
-    "Wait until he is calm if the dose is not time-critical",
+    "Space any other eye drop 5 to 10 minutes apart.",
     1,
-    "A calmer child allows safer instillation."
+    "This prevents washout."
    ],
    [
-    "Pry his eye open and drop onto the cornea",
+    "Give an extra drop to make sure enough is absorbed.",
     0,
-    "Dropping onto the cornea is painful and can injure it."
+    "Extra drops raise systemic absorption."
    ],
    [
-    "Rinse the dropper tip under the tap afterward",
+    "Skip occlusion because children absorb less drug.",
     0,
-    "Rinsing contaminates the tip; replace the cap without touching it."
+    "Occlusion is needed, especially with inflammation."
    ]
   ]
  }

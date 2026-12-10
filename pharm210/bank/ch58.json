@@ -36,30 +36,30 @@
   "mk": "58",
   "tp": "b19",
   "fmt": "mc",
-  "fx": "Naloxone is short acting; sedation can return and need repeat doses",
-  "stem": "A nurse is caring for Priya Raman, 41, who woke after one dose of naloxone for an overdose of a long-acting opioid. Forty-five minutes later she is difficult to arouse and her respirations are 8/min. Which action should the nurse take?",
-  "st": "Compare how long the antidote lasts with how long the opioid lasts.",
-  "src": "Std",
+  "fx": "Evaluate naloxone: rising respirations and alertness",
+  "stem": "A nurse gives naloxone to Corey, 29, whose respiratory rate was 5/min after a heroin overdose. Which finding 3 minutes later shows the intended effect?",
+  "st": "The intended effect reverses opioid sedation and respiratory depression.",
+  "src": "Ch 58 S3, S15",
   "o": [
    [
-    "Prepare another dose of naloxone and support ventilation",
+    "Respiratory rate 14/min and he opens his eyes to voice",
     1,
-    "Naloxone can wear off before a long-acting opioid does, so Priya's returning respiratory depression calls for airway support and a repeat dose."
+    "Naloxone reverses opioid respiratory depression and sedation, the targets of therapy."
    ],
    [
-    "Allow her to sleep because the overdose was already reversed",
+    "Pupils remain pinpoint and he does not respond",
     0,
-    "One response to naloxone does not rule out recurrence. A rate of 8/min is dangerous."
+    "No change means the reversal has not worked yet."
    ],
    [
-    "Prepare flumazenil to reverse the remaining sedation",
+    "Blood pressure falls from 118/70 to 96/60 mm Hg",
     0,
-    "Flumazenil reverses benzodiazepines. Priya took an opioid."
+    "Hypotension is not the intended effect."
    ],
    [
-    "Give the first dose of oral naltrexone to block the opioid",
+    "He sleeps deeply with a respiratory rate of 6/min",
     0,
-    "Naltrexone is used for dependence after detoxification, not for acute respiratory depression."
+    "Continued sedation and slow breathing show no effect."
    ]
   ]
  },
@@ -68,45 +68,40 @@
   "mk": "58",
   "tp": "b19",
   "fmt": "sata",
-  "fx": "Naloxone can precipitate acute withdrawal in opioid-dependent clients",
-  "stem": "Luis Ferreira, 36, has used opioids daily for 2 years and has just received naloxone for an overdose. Which findings should the nurse anticipate as signs of precipitated opioid withdrawal? Select all that apply.",
-  "st": "Withdrawal is the opposite of the drug effect: opioids slow everything down.",
-  "src": "Std",
+  "fx": "Identify which clients naloxone is intended for",
+  "stem": "A nurse is reviewing four emergency admissions. For which clients should the nurse expect naloxone to be given? Select all that apply.",
+  "st": "Naloxone is the antidote for opioids only.",
+  "src": "Ch 58 S3, S15",
   "o": [
    [
-    "Agitation and restlessness",
+    "Aiden, 24, found unresponsive with a respiratory rate of 4/min after injecting heroin",
     1,
-    "Abrupt removal of opioid effect causes agitation in a dependent client like Luis."
+    "Opioid overdose with respiratory depression is the main use."
    ],
    [
-    "Nausea, vomiting, and diarrhea",
+    "Mabel, 71, very drowsy with respirations of 7/min after extra oxycodone doses",
     1,
-    "Gastrointestinal activity rebounds once the opioid is displaced; protect his airway."
+    "Naloxone reverses opioid sedation and respiratory depression."
    ],
    [
-    "Sweating and piloerection",
+    "Jonah, 3, lethargic with slow breathing after chewing a fentanyl patch",
     1,
-    "These are autonomic signs of opioid withdrawal."
+    "Fentanyl is an opioid, so naloxone reverses its effects."
    ],
    [
-    "Yawning, tearing, and rhinorrhea",
-    1,
-    "These are classic opioid withdrawal findings."
-   ],
-   [
-    "Pinpoint pupils",
+    "Priya, 33, drowsy after taking 20 alprazolam tablets",
     0,
-    "Miosis is an opioid effect. Withdrawal produces dilated pupils."
+    "Benzodiazepine overdose is treated with flumazenil."
    ],
    [
-    "Respiratory rate of 7/min",
+    "Wes, 40, agitated with chest pain after using cocaine",
     0,
-    "This indicates ongoing or returning opioid toxicity, not withdrawal."
+    "Cocaine is a stimulant; naloxone has no effect."
    ],
    [
-    "Constipation",
+    "Lou, 52, legally intoxicated with alcohol only",
     0,
-    "Constipation is caused by opioid use; withdrawal causes diarrhea."
+    "Naloxone does not reverse alcohol intoxication."
    ]
   ]
  },
@@ -779,30 +774,30 @@
   "mk": "58",
   "tp": "b25",
   "fmt": "mc",
-  "fx": "Question other QT-prolonging drugs in clients taking methadone",
-  "stem": "A nurse is reviewing new prescriptions for Denise Achterberg, 42, who takes methadone for opioid use disorder and has a respiratory infection. Which prescription should the nurse question?",
-  "st": "Find the drug that stacks onto methadone's cardiac risk.",
-  "src": "Std",
+  "fx": "Explain why methadone requires ECG monitoring",
+  "stem": "Dolores, 46, starting methadone maintenance asks why she needs a heart tracing before and after the dose is increased. Which response is accurate?",
+  "st": "Name the methadone cardiac risk.",
+  "src": "Ch 58 S13",
   "o": [
    [
-    "Azithromycin by mouth once daily",
+    "Methadone can lengthen the QT interval and cause a dangerous rhythm.",
     1,
-    "Azithromycin can prolong the QT interval and adds to methadone's risk of a dangerous rhythm."
+    "Life-threatening QT prolongation is the methadone cardiac risk."
    ],
    [
-    "Acetaminophen by mouth for fever",
+    "Methadone slows the heart until it blocks electrical signals.",
     0,
-    "Acetaminophen does not prolong the QT interval."
+    "Heart block is not the risk named on the slide."
    ],
    [
-    "Saline nasal spray for congestion",
+    "Methadone causes heart valve damage seen only on an ECG.",
     0,
-    "Saline has no cardiac effect."
+    "Valve damage is not a methadone risk, and ECGs do not show valves."
    ],
    [
-    "Guaifenesin by mouth for cough",
+    "Methadone raises cholesterol, which shows on an ECG.",
     0,
-    "Plain guaifenesin does not affect cardiac repolarization."
+    "ECGs do not measure cholesterol."
    ]
   ]
  },
@@ -858,44 +853,44 @@
   "mk": "58",
   "tp": "b24",
   "fmt": "cloze",
-  "fx": "Tolerance versus physical dependence definitions",
-  "stem": "A nurse is documenting the history of Brianna Soto, 34, who now needs much more of an opioid to feel the same effect and develops sweating and cramps when she stops. Complete the statement.",
-  "st": "One term is about dose, the other about what happens on stopping.",
-  "src": "Ch 58 S2-10",
-  "s": "Needing a larger dose to get the same effect is {0}, and having symptoms when the drug is stopped shows {1}.",
+  "fx": "Methadone decreases cravings; one daily dose at a clinic",
+  "stem": "Complete the statement about methadone for opioid use disorder.",
+  "st": "Recall what methadone does and how it is given.",
+  "src": "Ch 58 S13",
+  "s": "Methadone {0} and is usually given as {1}.",
   "b": [
    [
     [
-     "tolerance",
+     "decreases opioid cravings and blocks euphoria",
      1,
-     "Brianna's rising dose requirement is tolerance."
+     "Methadone reduces cravings and blocks the euphoria from other opioids."
     ],
     [
-     "psychological dependence",
+     "produces euphoria that replaces heroin",
      0,
-     "This is craving and seeking the satisfaction of the drug, not a dose increase."
+     "Methadone blocks euphoria rather than producing it."
     ],
     [
-     "detoxification",
+     "causes illness if opioids are used",
      0,
-     "Detoxification is a treatment goal."
+     "That describes an aversive drug like disulfiram with alcohol."
     ]
    ],
    [
     [
-     "physical dependence",
+     "a single daily dose at a clinic",
      1,
-     "Sweating and cramps on stopping are a withdrawal syndrome."
+     "Methadone is given once daily at a treatment clinic."
     ],
     [
-     "psychological dependence",
+     "a sublingual film the client must not swallow",
      0,
-     "Psychological dependence is craving, without necessarily having physical withdrawal."
+     "That describes buprenorphine."
     ],
     [
-     "tolerance",
+     "an injection only during emergencies",
      0,
-     "Tolerance describes reduced effect, not the symptoms after stopping."
+     "Emergency injection describes naloxone."
     ]
    ]
   ]
@@ -905,50 +900,40 @@
   "mk": "58",
   "tp": "b19",
   "fmt": "sata",
-  "fx": "Depressants versus stimulants and mind-altering substances",
-  "stem": "A nurse is teaching a community group about categories of misused substances. Which should the nurse identify as central nervous system depressants? Select all that apply.",
-  "st": "Ask whether the substance slows or speeds the nervous system.",
-  "src": "Ch 58 S2-10",
+  "fx": "Naloxone family teaching: reverses opioid breathing depression",
+  "stem": "A nurse is teaching the sister of Marcus, 31, who uses fentanyl, about naloxone. Which statements by the nurse are accurate? Select all that apply.",
+  "st": "Keep to what naloxone reverses and why that matters.",
+  "src": "Ch 58 S3, S15",
   "o": [
    [
-    "Alcohol",
+    "Most opioid deaths happen because breathing slows or stops.",
     1,
-    "Alcohol is a depressant."
+    "Respiratory depression is the most common cause of opioid death."
    ],
    [
-    "Benzodiazepines",
+    "Naloxone reverses the slowed breathing caused by opioids.",
     1,
-    "These are depressants; flumazenil reverses them."
+    "That is the intended effect."
    ],
    [
-    "Opioids",
+    "Naloxone can wake a person who is sedated from opioids.",
     1,
-    "Opioids are depressants that can stop breathing."
+    "It reverses opioid sedation."
    ],
    [
-    "Sedative-hypnotics",
-    1,
-    "These sleep drugs depress the CNS."
-   ],
-   [
-    "Cocaine",
+    "Naloxone will also reverse an alcohol overdose.",
     0,
-    "Cocaine is a stimulant."
+    "It works only on opioids."
    ],
    [
-    "Nicotine",
+    "Naloxone treats his cravings for opioids.",
     0,
-    "Nicotine is a stimulant."
+    "Naloxone is an antidote, not a craving treatment."
    ],
    [
-    "Methamphetamine",
+    "Naloxone reverses sedation from benzodiazepines.",
     0,
-    "Methamphetamine is a stimulant."
-   ],
-   [
-    "MDMA",
-    0,
-    "MDMA is classed as a mind-altering drug."
+    "Flumazenil is the benzodiazepine antidote."
    ]
   ]
  },
@@ -957,45 +942,40 @@
   "mk": "58",
   "tp": "b21",
   "fmt": "sata",
-  "fx": "Substance use prevention: reduce availability and demand",
-  "stem": "A school nurse is planning a program to prevent substance use disorder in a community. Which strategies should the nurse include? Select all that apply.",
-  "st": "Prevention acts before use starts; treatment acts after.",
-  "src": "Ch 58 S2-10",
+  "fx": "Chlordiazepoxide adverse effects during alcohol withdrawal",
+  "stem": "Calvin, 50, is receiving chlordiazepoxide for alcohol withdrawal. Which findings should the nurse recognize as adverse effects of the drug? Select all that apply.",
+  "st": "Select CNS-depressant effects listed for chlordiazepoxide.",
+  "src": "Ch 58 S11",
   "o": [
    [
-    "Reduce access to substances in homes and the community",
+    "Sedation",
     1,
-    "Decreasing availability is a prevention strategy."
+    "Sedation is a listed side effect."
    ],
    [
-    "Provide education that lowers demand for substances",
+    "Lethargy",
     1,
-    "Decreasing demand is a prevention strategy."
+    "Lethargy is listed."
    ],
    [
-    "Promote appropriate prescribing of controlled drugs",
+    "Disorientation",
     1,
-    "Careful prescribing limits exposure and surplus supply."
+    "Disorientation is listed; protect safety."
    ],
    [
-    "Teach families about safe medication use at home",
+    "Depressed mood",
     1,
-    "Home education supports prevention."
+    "Depression is listed."
    ],
    [
-    "Start disulfiram for students who have tried alcohol",
+    "Hand tremor and sweating",
     0,
-    "Disulfiram treats alcohol use disorder with informed consent; it is not a prevention tool."
+    "These are alcohol withdrawal signs the drug treats."
    ],
    [
-    "Arrange medical detoxification for all attendees",
+    "Rising blood pressure and pulse",
     0,
-    "Detoxification is a treatment goal for people already dependent."
-   ],
-   [
-    "Stock leftover prescriptions for future illness",
-    0,
-    "Keeping leftover drugs increases availability."
+    "Autonomic hyperactivity reflects withdrawal, not the drug."
    ]
   ]
  }

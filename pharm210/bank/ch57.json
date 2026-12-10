@@ -37,7 +37,7 @@
   "tp": "b26",
   "fmt": "mc",
   "fx": "Cardiac dysrhythmia is an adverse effect of dextroamphetamine",
-  "stem": "Aaliyah, 24, a graduate student with narcolepsy, has taken dextroamphetamine for 6 weeks. At her clinic visit, which finding needs urgent follow-up?",
+  "stem": "A nurse is monitoring Aaliyah, 24, who takes dextroamphetamine for narcolepsy. Which finding requires immediate follow-up?",
   "st": "Separate expected stimulant effects from cardiac red flags.",
   "src": "Ch 57 S8-S9",
   "o": [
@@ -68,30 +68,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Take stimulant doses early in the day to avoid insomnia",
-  "stem": "A nurse is teaching the parents of Ravi, 11, who takes immediate-release dextroamphetamine twice daily. Which statement by a parent needs further teaching?",
-  "st": "Look for the timing that would keep a child awake.",
-  "src": "Std",
+  "fx": "Dextroamphetamine is contraindicated in pregnancy",
+  "stem": "Renata, 27, takes dextroamphetamine for narcolepsy. At a clinic visit she tells the nurse her home pregnancy test was positive this morning. Which action should the nurse take?",
+  "st": "Match the new client information to the slide contraindication list.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "We will check his weight and height as the provider directs.",
-    0,
-    "Growth monitoring is appropriate because appetite is suppressed."
-   ],
-   [
-    "We will give the second dose right before he goes to bed.",
+    "Notify the provider because pregnancy is a contraindication to dextroamphetamine.",
     1,
-    "A stimulant at bedtime causes insomnia; the last dose should be given early enough to protect sleep."
+    "Pregnancy is listed on the slide as a contraindication, so the provider must reassess this prescription now."
    ],
    [
-    "We will give the first dose in the morning on school days.",
+    "Tell her to take the dose with food to limit nausea in early pregnancy.",
     0,
-    "Morning dosing is appropriate."
+    "Taking it with food does not address a drug that is contraindicated in pregnancy."
    ],
    [
-    "We will report a racing heart, chest pain, or fainting.",
+    "Reassure her that narcolepsy drugs are safe once the first trimester ends.",
     0,
-    "These cardiac warning signs must be reported."
+    "No trimester makes dextroamphetamine safe; pregnancy is a contraindication throughout."
+   ],
+   [
+    "Advise her to cut the dose in half until her prenatal visit.",
+    0,
+    "Self-adjusting a Schedule II drug is unsafe and still exposes the fetus."
    ]
   ]
  },
@@ -101,7 +101,7 @@
   "tp": "b26",
   "fmt": "sata",
   "fx": "Dextroamphetamine contraindications from client history",
-  "stem": "Carmen, 29, is referred for dextroamphetamine. Which items in her intake history are contraindications the nurse should report? Select all that apply.",
+  "stem": "A nurse is reviewing the history of Carmen, 29, who has a new prescription for dextroamphetamine. Which findings should the nurse report as contraindications? Select all that apply.",
   "st": "Screen for heart, blood pressure, agitation, pregnancy, and drug use history.",
   "src": "Ch 57 S8",
   "o": [
@@ -147,30 +147,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Anorexia from dextroamphetamine: give with or after breakfast, track growth",
-  "stem": "A nurse is evaluating Mei, 8, who has taken dextroamphetamine for 4 months. Her parent says she skips most of her lunch and has lost 1.8 kg (4 lb). Which suggestion should the nurse make?",
-  "st": "Work around the appetite suppression without stopping or doubling the drug.",
-  "src": "Std",
+  "fx": "Dextroamphetamine suppresses appetite; monitor weight",
+  "stem": "Kofi, 10, started dextroamphetamine for ADHD 6 weeks ago. His mother says he \"barely touches lunch.\" His weight is down 1.4 kg (3 lb). Which explanation should the nurse give?",
+  "st": "Link the finding to the drug action listed on the slide.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "Serve a nutritious breakfast around the morning dose and offer healthy snacks later",
+    "The drug suppresses appetite, so his weight will be tracked.",
     1,
-    "Eating before the effect peaks and adding nutrient-dense snacks offsets appetite loss while her weight is monitored."
+    "The slide lists appetite suppression and anorexia; weight is monitored and the provider is told about ongoing loss."
    ],
    [
-    "Skip the medication on school days until she regains the weight she has lost",
+    "Poor appetite means the dose is too low to control his ADHD.",
     0,
-    "School days are when symptom control is needed; changes require the provider."
+    "Appetite loss is a drug effect, not a sign of underdosing."
    ],
    [
-    "Move the morning dose to the evening so that she can eat a full school lunch",
+    "Poor appetite is caused by drowsiness from the medication.",
     0,
-    "An evening stimulant would cause insomnia and would not treat school symptoms."
+    "Dextroamphetamine increases alertness; it does not sedate."
    ],
    [
-    "Allow her to graze on low-calorie foods so that she does not feel pressured",
+    "Weight loss shows a hypersensitivity reaction, so stop the drug today.",
     0,
-    "Low-calorie foods will not correct her weight loss."
+    "Appetite loss is not a hypersensitivity reaction, and stopping a Schedule II stimulant is a provider decision."
    ]
   ]
  },
@@ -333,7 +333,7 @@
   "tp": "b27",
   "fmt": "sata",
   "fx": "Methylphenidate monitoring: vital signs, sleep, blood counts, skin",
-  "stem": "Grace, 34, takes extended-release methylphenidate for ADHD. Her nurse practitioner asks the nurse to draft an ongoing monitoring plan. Which items belong in it? Select all that apply.",
+  "stem": "A nurse is creating a monitoring plan for Grace, 34, who takes extended-release methylphenidate for ADHD. Which items should the nurse include? Select all that apply.",
   "st": "Tie each item to a listed adverse effect.",
   "src": "Ch 57 S10",
   "o": [
@@ -380,7 +380,7 @@
   "tp": "b27",
   "fmt": "sata",
   "fx": "Methylphenidate contraindications: heart disease, drug misuse, hyperthyroidism",
-  "stem": "Hector, 40, an accountant, was recently diagnosed with adult ADHD, and methylphenidate is planned. Which items in his medical record are contraindications to this drug? Select all that apply.",
+  "stem": "A nurse is reviewing the chart of Hector, 40, before he starts methylphenidate. Which findings should the nurse report to the provider as contraindications? Select all that apply.",
   "st": "Look for heart, thyroid, and substance history.",
   "src": "Ch 57 S10",
   "o": [
@@ -539,30 +539,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "School stimulant doses: locked storage, counted, given by nurse",
-  "stem": "A school nurse is receiving a supply of methylphenidate for Kayla, 9, from her parent. Which action best reduces the risk of diversion?",
-  "st": "Controlled substances need a count and a lock.",
-  "src": "Std",
+  "fx": "Methylphenidate is Schedule II: high misuse and street value",
+  "stem": "A school nurse explains to Mrs. Ortega why her son's methylphenidate must be counted when she drops it off. Which statement is accurate?",
+  "st": "Tie handling rules to the drug schedule on the slide.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Accept the tablets in an unlabeled bag and count them at the end of the month",
-    0,
-    "Unlabeled, uncounted drugs cannot be verified."
-   ],
-   [
-    "Count the tablets with the parent, document, and store them in a locked cabinet",
+    "It is Schedule II with a high risk of misuse and diversion.",
     1,
-    "A witnessed count, a record, and locked storage create accountability for a Schedule II drug."
+    "Methylphenidate is Schedule II with risk of abuse and dependence; counting detects diversion."
    ],
    [
-    "Let Kayla keep one day's tablet in her backpack and take it at lunch on her own",
+    "It loses potency quickly, so counting keeps doses fresh.",
     0,
-    "A child carrying the drug can lose it, share it, or have it taken."
+    "Counting is a diversion control, not a potency check."
    ],
    [
-    "Have the classroom teacher keep the bottle in a desk drawer for easy access",
+    "It is counted because it is an over-the-counter product.",
     0,
-    "An unlocked drawer allows access by others."
+    "It is a Schedule II prescription drug, not OTC."
+   ],
+   [
+    "It is counted only because students may forget doses.",
+    0,
+    "Missed doses are not the reason controlled drugs are counted."
    ]
   ]
  },
@@ -635,40 +635,40 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "sata",
-  "fx": "Home measures that prevent stimulant diversion",
-  "stem": "The parents of Marcos, 15, worry that classmates might ask him for his methylphenidate pills. How can the family keep his stimulant from being diverted? Select all that apply.",
-  "st": "Choose actions that limit access and make missing tablets visible.",
-  "src": "Std",
+  "fx": "Clues that a client may be diverting methylphenidate",
+  "stem": "A nurse reviews the chart of Bryce, 20, a college student prescribed methylphenidate. Which findings suggest possible diversion? Select all that apply.",
+  "st": "Look for signs the drug is leaving the client rather than producing effects.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Count the tablets at regular intervals.",
+    "Classmates ask him to sell them pills before exams.",
     1,
-    "Counting detects missing tablets early."
+    "The drug has high misuse potential and is sold on the street."
    ],
    [
-    "Watch Marcos take each dose when possible.",
+    "His symptoms are unchanged despite reported adherence.",
     1,
-    "Supervision reduces stockpiling and giving tablets away."
+    "Lack of effect with full use may mean doses are not being taken."
    ],
    [
-    "Keep the bottle in a locked location.",
+    "He reports running out of tablets 10 days early.",
     1,
-    "This limits access by Marcos's friends and family members."
+    "Early depletion suggests sale, sharing, or misuse."
    ],
    [
-    "Store extra tablets in the kitchen cabinet for convenience.",
+    "He has the side effects of insomnia and reduced appetite.",
     0,
-    "An open cabinet is easy to access."
+    "These are expected adverse effects that suggest he is taking the drug."
    ],
    [
-    "Send the whole bottle with him on overnight school trips.",
+    "He wants a pill box to remember morning doses.",
     0,
-    "A full bottle gives unsupervised access to many tablets."
+    "This supports adherence, not diversion."
    ],
    [
-    "Dispose of unused tablets through a drug take-back program.",
+    "He has a prior history of selling prescription drugs.",
     1,
-    "Removing leftovers prevents later misuse."
+    "A history of drug misuse is a contraindication and raises diversion risk."
    ]
   ]
  },
@@ -677,30 +677,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Schedule II prescriptions cannot be refilled",
-  "stem": "A nurse is reinforcing teaching with the parent of Anika, 12, who takes methylphenidate. Which statement by the parent indicates understanding of the drug's controlled status?",
-  "st": "Schedule II has the tightest prescription rules of the usable drugs.",
-  "src": "Std",
+  "fx": "History of drug misuse contraindicates methylphenidate",
+  "stem": "Gwen, 38, has ADHD and completed treatment for cocaine use disorder 1 year ago. The provider orders methylphenidate. Which action by the nurse is appropriate?",
+  "st": "Check the slide contraindications before giving a Schedule II stimulant.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "The pharmacy can refill it five times within the next six months.",
-    0,
-    "That rule applies to Schedule III and IV drugs."
-   ],
-   [
-    "We need a new prescription each time because it cannot be refilled.",
+    "Clarify the order; past drug misuse is a contraindication.",
     1,
-    "Federal law does not allow refills of Schedule II prescriptions."
+    "The slide lists history of drug misuse as a contraindication due to abuse and dependence risk."
    ],
    [
-    "We can phone for refills as we would for her allergy medicine.",
+    "Give it because her cocaine use ended a year ago.",
     0,
-    "Routine phone refills are not allowed for Schedule II drugs."
+    "A past history still counts as a contraindication."
    ],
    [
-    "We can borrow tablets from a relative if we run out on a weekend.",
+    "Give it with a sedative to prevent cravings.",
     0,
-    "Using another person's controlled drug is illegal and unsafe."
+    "Adding a sedative does not remove misuse risk."
+   ],
+   [
+    "Give the extended-release form, which has no misuse risk.",
+    0,
+    "Both forms are Schedule II with dependence risk."
    ]
   ]
  },
@@ -756,36 +756,40 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mx",
-  "fx": "Differentiate narcolepsy manifestations: cataplexy, sleep paralysis, hypnagogic hallucinations",
-  "stem": "A nurse is taking a history from Whitney, 26, who has narcolepsy and takes dextroamphetamine. For each report, specify the manifestation it describes.",
-  "st": "Emotion with weakness, unable to move on waking, or vivid dreamlike images.",
-  "src": "Ch 57 S5",
-  "rowHead": "Report",
+  "fx": "Classify dextroamphetamine findings: expected versus report",
+  "stem": "A nurse is reviewing findings for Hana, 34, who takes dextroamphetamine for narcolepsy. Classify each finding.",
+  "st": "Expected effects come from increased alertness and appetite suppression; cardiac findings are red flags.",
+  "src": "Ch 57 S8",
+  "rowHead": "Finding",
   "cols": [
-   "Cataplexy",
-   "Sleep paralysis",
-   "Hypnagogic hallucination"
+   "Expected effect",
+   "Report to provider"
   ],
   "rows": [
    [
-    "I see frightening figures as I am dozing off.",
-    2,
-    "Vivid dreamlike experiences while falling asleep are hypnagogic hallucinations."
+    "Feels more alert at work",
+    0,
+    "Increased alertness is the intended effect in narcolepsy."
    ],
    [
-    "I cannot move or speak for a moment when I wake.",
+    "Smaller appetite at lunch",
+    0,
+    "Appetite suppression is a known effect; weight is monitored."
+   ],
+   [
+    "Irregular pulse of 128/min",
     1,
-    "Temporary inability to move or talk on waking is sleep paralysis."
+    "Tachycardia and dysrhythmias are adverse effects that need prompt evaluation."
    ],
    [
-    "My jaw goes slack when I am suddenly startled.",
-    0,
-    "A sudden emotional reaction with loss of tone is cataplexy."
+    "Blood pressure 168/100 mm Hg",
+    1,
+    "Hypertension is a listed adverse effect and a cardiovascular risk."
    ],
    [
-    "My knees give way when I laugh hard.",
-    0,
-    "Emotion-triggered loss of muscle tone is cataplexy."
+    "Chest pain while climbing stairs",
+    1,
+    "The boxed warning includes sudden death from cardiovascular events; chest pain is urgent."
    ]
   ]
  },
@@ -794,30 +798,30 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Narcolepsy lifestyle: regular sleep times, naps, avoid shift work",
-  "stem": "A nurse is teaching Gavin, 30, who has narcolepsy and takes a stimulant. Which statement by Gavin needs further teaching?",
-  "st": "Anything that disrupts sleep regularity worsens narcolepsy.",
-  "src": "Ch 57 S6",
+  "fx": "Severe anxiety or agitation contraindicates dextroamphetamine",
+  "stem": "A provider plans to prescribe dextroamphetamine for Dmitri, 19, who has ADHD. Which finding in his history should the nurse report before the first dose?",
+  "st": "Find the history item on the slide contraindication list.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "I may take a short nap during my lunch break when I am able to.",
-    0,
-    "Short naps can help."
-   ],
-   [
-    "I will go to bed and wake up at about the same times every day.",
-    0,
-    "A regular sleep schedule is recommended."
-   ],
-   [
-    "I will make sure I do not cut my sleep short to finish other tasks.",
-    0,
-    "Preventing sleep deprivation is part of treatment."
-   ],
-   [
-    "I will switch to rotating night shifts since the medicine keeps me awake.",
+    "Panic attacks with severe agitation several times a week",
     1,
-    "Shift work should be avoided; medication does not replace regular sleep."
+    "Severe anxiety or agitation is a listed contraindication; the drug can worsen anxiety."
+   ],
+   [
+    "Seasonal allergies treated with a nasal spray",
+    0,
+    "Allergic rhinitis is not a contraindication to dextroamphetamine."
+   ],
+   [
+    "A broken wrist that healed 2 years ago",
+    0,
+    "A healed fracture has no bearing on stimulant safety."
+   ],
+   [
+    "Trouble finishing reading assignments on time",
+    0,
+    "This reflects ADHD inattention, which the drug is meant to treat."
    ]
   ]
  },
@@ -826,30 +830,30 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "mc",
-  "fx": "Atomoxetine: monitor youth for suicidal ideation",
-  "stem": "A nurse is teaching the family of Camille, 15, whose provider changed her from methylphenidate to atomoxetine. Which finding should the family report immediately?",
-  "st": "Know the boxed warning that comes with the non-stimulant.",
-  "src": "Ch 57 S11",
+  "fx": "Exfoliative dermatitis on methylphenidate needs prompt report",
+  "stem": "Aarav, 12, takes methylphenidate. His father calls because Aarav has red, peeling skin spreading over his trunk. Which response by the nurse is appropriate?",
+  "st": "Separate a listed serious skin reaction from a minor complaint.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "A question about why the drug is not controlled",
-    0,
-    "This is a teaching need; atomoxetine has low misuse potential."
-   ],
-   [
-    "A mildly smaller appetite at the evening meal",
-    0,
-    "This can be monitored at follow-up."
-   ],
-   [
-    "A dry mouth that improves with sips of water",
-    0,
-    "This is a minor effect."
-   ],
-   [
-    "New talk about wanting to die or harming herself",
+    "Hold the next dose and have him seen today for this skin reaction.",
     1,
-    "Atomoxetine carries a boxed warning for suicidal ideation in young clients."
+    "Exfoliative dermatitis is a listed adverse effect of methylphenidate and needs same-day evaluation."
+   ],
+   [
+    "Apply lotion; peeling is common when children grow quickly.",
+    0,
+    "Widespread red, peeling skin is not a growth change and must not be dismissed."
+   ],
+   [
+    "Give the dose with breakfast to prevent the rash.",
+    0,
+    "Food does not prevent a drug skin reaction."
+   ],
+   [
+    "Switch to the immediate-release tablet tonight.",
+    0,
+    "Changing the form is a provider decision and does not treat the reaction."
    ]
   ]
  },
@@ -858,30 +862,30 @@
   "mk": "57",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Atomoxetine is non-controlled with low misuse potential",
-  "stem": "A nurse is caring for Reggie, 19, who has ADHD and a history of selling prescription stimulants. Which medication should the nurse expect the provider to consider?",
-  "st": "Choose the ADHD drug that is not a controlled substance.",
-  "src": "Ch 57 S11",
+  "fx": "Boxed warning: methylphenidate dependence",
+  "stem": "Teo, 17, asks why his methylphenidate label has a boxed warning. Which response by the nurse is accurate?",
+  "st": "Recall the specific boxed warning on the slide.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Dextroamphetamine",
-    0,
-    "It is Schedule II with high misuse potential."
-   ],
-   [
-    "Methylphenidate",
-    0,
-    "It is Schedule II and could be diverted again."
-   ],
-   [
-    "Atomoxetine",
+    "It warns that the drug can cause dependence, so take only as prescribed.",
     1,
-    "It is a selective norepinephrine reuptake inhibitor that is not controlled and has low misuse potential."
+    "The boxed warning for methylphenidate is risk of dependence."
    ],
    [
-    "Sodium oxybate",
+    "It warns that the drug can cause suicidal thoughts in teens.",
     0,
-    "It treats narcolepsy and carries a warning for abuse and misuse."
+    "That boxed warning belongs to atomoxetine."
+   ],
+   [
+    "It warns that the drug can cause respiratory depression.",
+    0,
+    "That warning applies to CNS depressants, not methylphenidate."
+   ],
+   [
+    "It warns that the drug can cause liver failure.",
+    0,
+    "Hepatotoxicity is not the methylphenidate boxed warning."
    ]
   ]
  },
@@ -890,40 +894,40 @@
   "mk": "57",
   "tp": "b27",
   "fmt": "sata",
-  "fx": "Guanfacine lowers blood pressure and heart rate",
-  "stem": "Priscilla, 8, has switched from methylphenidate to guanfacine for ADHD. At her 2-week check, which findings could be caused by guanfacine? Select all that apply.",
-  "st": "Guanfacine is an antihypertensive: its effects run opposite to a stimulant.",
-  "src": "Ch 57 S11, Std",
+  "fx": "Methylphenidate monitoring parameters at a follow-up visit",
+  "stem": "A nurse is completing a 3-month follow-up for Sienna, 8, who takes methylphenidate. Which data should the nurse collect? Select all that apply.",
+  "st": "Monitor what the slide lists as adverse effects.",
+  "src": "Ch 57 S10",
   "o": [
    [
-    "Increased restlessness and insomnia",
-    0,
-    "These are typical stimulant effects."
-   ],
-   [
-    "Heart rate of 52/min",
+    "Heart rate and blood pressure",
     1,
-    "Guanfacine can cause bradycardia."
+    "Tachycardia and hypertension are listed adverse effects."
    ],
    [
-    "Heart rate of 140/min",
-    0,
-    "Tachycardia is expected from stimulants, not guanfacine."
-   ],
-   [
-    "Blood pressure of 148/94 mm Hg",
-    0,
-    "Guanfacine lowers rather than raises pressure."
-   ],
-   [
-    "Unusual daytime sleepiness",
+    "Weight on the growth chart",
     1,
-    "Sedation is a common effect of guanfacine."
+    "Weight loss is a listed adverse effect."
    ],
    [
-    "Blood pressure of 78/46 mm Hg",
+    "Hours of sleep each night",
     1,
-    "Guanfacine can cause hypotension."
+    "Insomnia is a listed adverse effect."
+   ],
+   [
+    "Hair thinning or bald patches",
+    1,
+    "Alopecia is a listed adverse effect."
+   ],
+   [
+    "Serum potassium level",
+    0,
+    "Potassium is not a listed monitoring need for methylphenidate."
+   ],
+   [
+    "Bowel sounds for paralytic ileus",
+    0,
+    "Ileus is not a methylphenidate adverse effect."
    ]
   ]
  },
@@ -932,40 +936,40 @@
   "mk": "57",
   "tp": "b26",
   "fmt": "sata",
-  "fx": "Sodium oxybate: CNS depression, avoid other depressants",
-  "stem": "A nurse is teaching Fiona, 37, who has narcolepsy with cataplexy and is changing from dextroamphetamine to sodium oxybate. Which statements should the nurse include? Select all that apply.",
-  "st": "The boxed warning is CNS depression plus misuse.",
-  "src": "Ch 57 S11, Std",
+  "fx": "Dextroamphetamine adverse effects to teach",
+  "stem": "Leilani, 16, is starting dextroamphetamine for ADHD. Which reactions should the nurse tell her family to watch for? Select all that apply.",
+  "st": "Use the adverse-effect list on the slide; drop effects that belong to depressants.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "It works by releasing norepinephrine like your last drug.",
-    0,
-    "It is a sodium salt of GABA, not an amphetamine."
-   ],
-   [
-    "It is used to treat cataplexy and daytime sleepiness.",
+    "Fast or pounding heartbeat",
     1,
-    "These are its uses in narcolepsy."
+    "Tachycardia and dysrhythmias are listed adverse effects."
    ],
    [
-    "Do not drink alcohol while taking it.",
+    "Nervousness or anxiety",
     1,
-    "Alcohol adds to CNS and respiratory depression."
+    "Anxiety is a listed adverse effect."
    ],
    [
-    "It has a potential for abuse and misuse.",
+    "Nausea, vomiting, or diarrhea",
     1,
-    "Its boxed warning includes abuse and misuse."
+    "NVD is listed among the adverse effects."
    ],
    [
-    "Take it in the morning before driving to work.",
-    0,
-    "It is taken at night; it causes marked sedation."
+    "Loss of appetite",
+    1,
+    "Anorexia is listed; weight is monitored."
    ],
    [
-    "A sleeping pill can be added if you wake early.",
+    "Slow, shallow breathing",
     0,
-    "Sedative-hypnotics with sodium oxybate risk severe respiratory depression."
+    "Respiratory depression belongs to CNS depressants, not stimulants."
+   ],
+   [
+    "Increased hunger and weight gain",
+    0,
+    "The drug suppresses appetite, the opposite effect."
    ]
   ]
  }

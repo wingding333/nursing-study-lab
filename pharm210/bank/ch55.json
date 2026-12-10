@@ -772,30 +772,30 @@
   "mk": "55",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Duplicate bupropion products raise seizure risk",
-  "stem": "A nurse finds that Mateo Ruiz, 53, takes bupropion SR for depression and was just given a second bupropion prescription under a different brand name for smoking cessation. Which action should the nurse take?",
-  "st": "Two brands, one drug: dose-related risk.",
-  "src": "Std",
+  "fx": "early bupropion agitation and restlessness may need a short-term sedative",
+  "stem": "Corinne, 34, started bupropion for depression 5 days ago. She reports feeling restless and keyed up, with trouble settling at night. Her vital signs are within expected limits and she has no seizure history. Which action should the nurse anticipate?",
+  "st": "S15: bupropion causes agitation, anxiety, excitement, restlessness; a sedative may be needed when first taking it.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Give both, since the two brands are used for different purposes",
+    "Stopping bupropion immediately and starting an MAOI",
     0,
-    "The purpose differs but the drug is the same."
+    "MAOIs are third-line, and switching abruptly is not indicated for expected early stimulation."
    ],
    [
-    "Give both, spacing them so they are taken one hour apart",
-    0,
-    "Spacing by an hour does not lower the total daily dose."
-   ],
-   [
-    "Hold the new one and contact the prescriber about duplication",
+    "Adding a short-term sedative while she adjusts to the drug",
     1,
-    "Taking two bupropion products raises the total dose and the dose-related risk of seizures."
+    "S15 notes a sedative may be needed when first taking bupropion because of agitation and restlessness."
    ],
    [
-    "Stop all bupropion permanently and document an allergy",
+    "Doubling the dose to reach full effect faster",
     0,
-    "There is no allergy, and stopping is not the nurse's decision."
+    "A higher dose would worsen stimulation and raise seizure risk."
+   ],
+   [
+    "Adding lithium to stabilize her mood",
+    0,
+    "Lithium treats mania of bipolar disorder, not drug-induced restlessness."
    ]
   ]
  },

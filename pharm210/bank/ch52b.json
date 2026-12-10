@@ -36,30 +36,30 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "Mild, intermittent, indistinct pressure headaches fit tension-type headache, the most common type",
-  "stem": "Talia, 16, tells the school nurse she gets mild, on-and-off headaches during exam weeks that feel like vague pressure, with no nausea or light sensitivity. She asks whether she has migraines like her mother. Which response by the nurse is accurate?",
-  "st": "Match the pattern (severity, timing, symptoms) to the headache type before thinking about family history.",
+  "fx": "tension-type headache is the most common headache in the general population",
+  "stem": "A nurse is giving a community talk on headaches. A participant asks which headache type is most common in the general population. Which response by the nurse is accurate?",
+  "st": "Pick the headache type the slides call most common, not the most severe.",
   "src": "Ch 52 S2",
   "o": [
    [
-    "This fits tension-type headache, the most common type, often set off by stress.",
+    "Migraine, because it is both episodic and chronic",
+    0,
+    "Migraine is described as a severe, disabling disorder; the slides do not call it the most common type."
+   ],
+   [
+    "Cluster headache, because attacks recur daily for weeks",
+    0,
+    "Cluster headache is severe and recurrent, but it is far less common than tension-type headache."
+   ],
+   [
+    "Tension-type headache, which is usually mild and intermittent",
     1,
-    "The slides describe tension-type headache as the most common type: intermittent, mild, often indistinct, and triggered by stress."
+    "The slides state tension-type headaches are the most common in the general population and are intermittent and mild."
    ],
    [
-    "This fits migraine, because migraine runs in families and comes and goes in episodes.",
+    "Medication-overuse headache, because analgesics are widely used",
     0,
-    "Migraine is severe and disabling with nausea, vertigo or photophobia; she has none of these."
-   ],
-   [
-    "This fits cluster headache, because yours happen during certain weeks of the year.",
-    0,
-    "Cluster headache is severe, one-sided pain behind the eye at the same time daily for weeks."
-   ],
-   [
-    "This fits medication-overuse headache, which is the usual type in teenagers.",
-    0,
-    "Medication-overuse headache needs acute drug use 10 to 15 or more days a month for 3 months."
+    "Medication-overuse headache is a secondary headache in people already taking frequent acute medication; it is not the most common type."
    ]
   ]
  },
@@ -68,30 +68,30 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "smoking is the modifiable cluster headache risk factor to target",
-  "stem": "A nurse is caring for Desmond, 41, who has cluster headaches. He smokes 1 pack of cigarettes a day, his father had cluster headaches, and he works rotating shifts. He asks what he can change to lower his risk. Which risk factor should the nurse address?",
-  "st": "Separate risk factors the client can change from those he cannot.",
-  "src": "Std",
+  "fx": "stress reduction is the nondrug measure targeting the tension headache trigger",
+  "stem": "A nurse is planning care for Yvette, 46, a hospital administrator with frequent tension-type headaches that start during budget meetings. Which intervention best addresses her identified risk factor?",
+  "st": "Match the intervention to the trigger the slide names for tension-type headache.",
+  "src": "Ch 52 S2, S3",
   "o": [
    [
-    "His family history of cluster headache",
-    0,
-    "Family history is a cluster risk factor, but it cannot be modified."
-   ],
-   [
-    "His male sex and his age of 41",
-    0,
-    "Male sex and age 20 to 50 are cluster risk factors that cannot be changed."
-   ],
-   [
-    "His daily cigarette smoking",
+    "Teach relaxation and stress-reduction strategies to use during the workday",
     1,
-    "Smoking is a cluster headache risk factor that he can change; cessation support is the actionable teaching."
+    "Stress triggers tension-type headache, and the slides list rest, relaxation, and stress reduction as acute therapy."
    ],
    [
-    "His habit of skipping breakfast on night shifts",
+    "Encourage her to take an analgesic every morning before meetings",
     0,
-    "Skipped meals are a trigger for tension-type headache, not a recognized cluster risk factor."
+    "Scheduled daily analgesics risk medication-overuse headache (10 to 15 days a month for 3 months)."
+   ],
+   [
+    "Recommend 100% oxygen by non-rebreather mask at headache onset",
+    0,
+    "High-flow oxygen is cluster headache therapy, not treatment for tension-type headache."
+   ],
+   [
+    "Suggest estradiol to prevent the headaches around her cycle",
+    0,
+    "Estradiol prevents menstrual migraine; her headaches follow work stress, not her cycle."
    ]
   ]
  },
@@ -100,45 +100,40 @@
   "mk": "52",
   "tp": "b1",
   "fmt": "sata",
-  "fx": "eyestrain, anxiety, fatigue and neck strain are tension headache risk factors",
-  "stem": "A nurse is assessing Chiamaka, 27, a medical coder who reports a dull pressure around both temples most afternoons. Which findings in her history are risk factors for tension-type headache? Select all that apply.",
-  "st": "Tension-type risk factors are muscle, posture, strain and emotional load, not vascular or hormonal factors.",
-  "src": "Std",
+  "fx": "history findings that raise risk of worsening headache: stress, analgesic overuse, menses",
+  "stem": "A nurse is reviewing the history of Tamsin, 33, who has recurrent headaches. Which findings are risk factors or triggers for headache identified in the client data? Select all that apply.",
+  "st": "Sort each finding by the headache type it triggers on S2; only true triggers are correct.",
+  "src": "Ch 52 S2",
   "o": [
    [
-    "Reads small print on two monitors for 9 hours without breaks",
+    "She has taken an OTC analgesic 14 days a month for the past 4 months",
     1,
-    "Prolonged eyestrain is a tension-type headache risk factor."
+    "Acute medication use 10 to 15 or more days a month for 3 months causes medication-overuse headache."
    ],
    [
-    "Reports constant worry about losing her job",
+    "She started a high-pressure new job 6 weeks ago",
     1,
-    "Anxiety is a tension-type headache risk factor."
+    "Stress triggers both tension-type and cluster headaches."
    ],
    [
-    "Feels exhausted most days from caring for a newborn",
+    "Her worst headaches begin 2 days before her period",
     1,
-    "Fatigue is a tension-type headache risk factor."
+    "Menstruation is a migraine trigger; menstrual migraine is most common from 2 days before menses to day 3 of bleeding."
    ],
    [
-    "Holds her phone between her ear and shoulder during calls",
-    1,
-    "Neck and shoulder muscle strain from poor posture is a tension-type risk factor."
-   ],
-   [
-    "Headaches begin 2 days before her menstrual period",
+    "She takes magnesium and riboflavin supplements daily",
     0,
-    "Headaches tied to the premenstrual estrogen drop point to menstrual migraine."
+    "Magnesium and riboflavin are listed as moderately effective migraine prevention, not triggers."
    ],
    [
-    "Her brother has cluster headaches",
+    "She uses relaxation breathing when pain starts",
     0,
-    "Family history is a cluster headache risk factor, not a tension-type risk factor."
+    "Relaxation is a nonpharmacologic treatment for tension-type headache, not a risk factor."
    ],
    [
-    "Sees flashing zigzag lines before the pain starts",
+    "Her blood pressure is 116/72 mm Hg",
     0,
-    "An aura is a feature of migraine, not a tension-type risk factor."
+    "This is a normal reading and is not a listed headache trigger."
    ]
   ]
  },
@@ -190,30 +185,30 @@
   "mk": "52",
   "tp": "b2",
   "fmt": "mc",
-  "fx": "cluster oxygen is given for about 15 minutes per attack",
-  "stem": "During his third week of cluster attacks, Kofi, 38, receives high-flow oxygen through a face mask in the emergency department. Pacing the room, he wants to know when the treatment will end. Which response by the nurse is accurate?",
-  "st": "Recall how long a single oxygen treatment for cluster headache usually runs.",
-  "src": "Std",
+  "fx": "client statement showing understanding that oxygen relieves cluster pain by vasoconstriction",
+  "stem": "After teaching, Ines, 31, who uses home oxygen for cluster headaches, makes four statements. Which statement indicates she understands why the oxygen works?",
+  "st": "The only correct mechanism is cerebral vasoconstriction from a high oxygen concentration.",
+  "src": "Ch 52 S3",
   "o": [
    [
-    "About 15 minutes, which is usually enough to stop the attack",
+    "\"It replaces oxygen my brain loses during an attack.\"",
+    0,
+    "Cluster attacks are not caused by low oxygen; her saturation is typically normal."
+   ],
+   [
+    "\"It makes the vessels in my head tighten up, so the pain eases.\"",
     1,
-    "High-flow 100% oxygen is typically given for about 15 minutes and often aborts the attack in that time."
+    "S3: the high oxygen concentration causes cerebral vasoconstriction, relieving cluster pain."
    ],
    [
-    "Until your oxygen saturation rises above 95%",
+    "\"It calms the nerve behind my eye the way a sedative would.\"",
     0,
-    "Cluster oxygen is not titrated to saturation; it is given at high concentration for its vascular effect."
+    "Oxygen has no sedative action; the effect is vascular."
    ],
    [
-    "Continuously for 24 hours to prevent the next attack",
+    "\"It lowers the swelling the way naproxen blocks prostaglandins.\"",
     0,
-    "Oxygen is an abortive treatment for an attack, not a continuous preventive therapy."
-   ],
-   [
-    "About 2 minutes, because longer use causes oxygen toxicity",
-    0,
-    "A short course of about 15 minutes is standard; 2 minutes is too brief to abort the attack."
+    "Prostaglandin inhibition describes NSAIDs and aspirin, not oxygen."
    ]
   ]
  },
@@ -344,7 +339,7 @@
   "tp": "b3",
   "fmt": "mc",
   "fx": "Prinzmetal (vasospastic) angina contraindicates sumatriptan",
-  "stem": "Ottilie, 47, a teacher with migraine attacks twice a month, is offered sumatriptan by her new primary care provider. While reviewing her cardiology notes, which history finding should the nurse bring to the provider before the first dose?",
+  "stem": "A nurse is reviewing a new prescription for sumatriptan for Ottilie, 47, who has migraine. Which finding in her history should prompt the nurse to question the prescription?",
   "st": "Sumatriptan constricts blood vessels; look for a condition made worse by vessel spasm.",
   "src": "Ch 52 S10; Std",
   "o": [
@@ -375,30 +370,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "hemiplegic migraine contraindicates sumatriptan",
-  "stem": "A nurse in a neurology clinic is caring for Soren, 24, whose migraines begin with weakness of his right arm and face that lasts for an hour. His provider documents hemiplegic migraine. He asks for a sumatriptan prescription. Which response by the nurse is appropriate?",
-  "st": "Some migraine subtypes carry a stroke-like risk that vasoconstrictors can worsen.",
-  "src": "Std",
+  "fx": "sumatriptan with phenelzine (MAOI) risks serotonin syndrome",
+  "stem": "Yolanda, 50, takes phenelzine for depression and has just been prescribed sumatriptan for migraine. Which action should the nurse take?",
+  "st": "S11: no other drugs that raise serotonin; phenelzine raises serotonin by blocking MAO.",
+  "src": "Ch 52 S11; Ch 55 S14",
   "o": [
    [
-    "It is avoided in your migraine type because it narrows brain vessels",
+    "Teach her to take the two drugs at least 2 hours apart",
+    0,
+    "Spacing doses does not prevent the interaction; MAO inhibition is irreversible."
+   ],
+   [
+    "Hold sumatriptan and contact the provider about the combination",
     1,
-    "Hemiplegic migraine is a contraindication; triptan vasoconstriction raises the risk of cerebral ischemia."
+    "Phenelzine increases serotonin; adding sumatriptan risks serotonin syndrome."
    ],
    [
-    "Sumatriptan is safe if you take it before the weakness starts",
+    "Teach her to take sumatriptan only with a tyramine-free meal",
     0,
-    "Timing does not remove the contraindication in hemiplegic migraine."
+    "Tyramine restriction prevents hypertensive crisis with phenelzine; it does not prevent serotonin syndrome."
    ],
    [
-    "It is safe at your age as long as you have no heart disease at all",
+    "Give sumatriptan and check her blood pressure in 4 hours",
     0,
-    "Even without heart disease, hemiplegic migraine contraindicates triptans."
-   ],
-   [
-    "Sumatriptan should be taken daily to prevent the weakness",
-    0,
-    "Sumatriptan is an abortive drug, and it is contraindicated in this migraine type."
+    "Blood pressure monitoring does not make a contraindicated serotonergic combination safe."
    ]
   ]
  },
@@ -513,30 +508,30 @@
   "mk": "52",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "ubrogepant: avoid high-fat meals and grapefruit juice",
-  "stem": "A nurse is teaching Rosalba, 35, who has a new prescription for ubrogepant for migraine. Which statement by the client indicates understanding?",
-  "st": "Gepant teaching centers on food and CYP3A4 interactions.",
-  "src": "Ch 52 S13",
+  "fx": "prior coronary stent is a contraindication to sumatriptan",
+  "stem": "A nurse is preparing to give sumatriptan to Hector, 58, who has an acute migraine. Which finding in his history should the nurse report to the provider before giving the medication?",
+  "st": "Triptans constrict vessels; find the coronary history.",
+  "src": "Ch 52 S10",
   "o": [
    [
-    "I will take it with a cheeseburger so it absorbs better",
-    0,
-    "A high-fat meal delays absorption by about 2 hours and lowers the concentration by about 22%."
-   ],
-   [
-    "I will skip my morning grapefruit juice while I take this",
+    "Coronary artery stent placed 2 years ago",
     1,
-    "Grapefruit juice is a CYP3A4 inhibitor; ubrogepant is contraindicated with strong CYP3A4 inhibitors."
+    "Coronary artery disease is a contraindication; vasoconstriction can cause MI."
    ],
    [
-    "I will take it every day to stop migraines from starting",
+    "Mild intermittent asthma using an inhaler monthly",
     0,
-    "Ubrogepant treats episodic migraine attacks; it is not a daily preventive."
+    "Asthma is a caution for naproxen, not sumatriptan."
    ],
    [
-    "I can take it with the azole antifungal for my yeast infection",
+    "Seasonal allergies treated with loratadine",
     0,
-    "Azole antifungals are strong CYP3A4 inhibitors and must not be combined with ubrogepant."
+    "Loratadine has no relevant interaction with sumatriptan."
+   ],
+   [
+    "Visual zigzag lines before his headaches",
+    0,
+    "An aura describes migraine and does not contraindicate a triptan."
    ]
   ]
  },
@@ -663,30 +658,30 @@
   "mk": "52",
   "tp": "b4",
   "fmt": "mc",
-  "fx": "heart failure: naproxen causes sodium and fluid retention",
-  "stem": "A nurse is caring for Cornelius, 69, who has heart failure and has taken naproxen daily for 3 weeks for headaches. Which finding requires immediate follow-up?",
-  "st": "NSAIDs retain sodium and water; look for decompensation.",
-  "src": "Std",
+  "fx": "hypertension is a naproxen caution; boxed warning for cardiovascular events",
+  "stem": "A nurse is assessing Clifford, 58, who has hypertension and requests naproxen for frequent tension headaches. His blood pressure is 164/98 mm Hg. Which action should the nurse take?",
+  "st": "Naproxen: use cautiously in HTN and CV dysfunction; boxed warning for cardiovascular events.",
+  "src": "Ch 52 S6",
   "o": [
    [
-    "Weight gain of 2.3 kg (5 lb) in 3 days with new ankle edema",
+    "Give the naproxen and recheck the pressure in 1 week",
+    0,
+    "Delaying reassessment ignores that HTN is a listed caution and naproxen carries a cardiovascular boxed warning."
+   ],
+   [
+    "Report the reading and his request to the provider",
     1,
-    "NSAIDs cause sodium and fluid retention that can worsen heart failure; rapid weight gain signals decompensation."
+    "Uncontrolled hypertension is a naproxen caution, and the boxed warning cites cardiovascular events."
    ],
    [
-    "Mild heartburn after taking the tablet without food",
+    "Give naproxen with food to prevent the rise in pressure",
     0,
-    "Dyspepsia is a common NSAID effect; teach to take with food."
+    "Food reduces GI upset; it does not reduce cardiovascular risk."
    ],
    [
-    "Headache relief within 1 hour of each dose",
+    "Substitute an acetaminophen-aspirin-caffeine product",
     0,
-    "Headache relief is the therapeutic effect."
-   ],
-   [
-    "Occasional nausea in the morning",
-    0,
-    "Nausea is a common, non-urgent GI effect."
+    "Caffeine causes tachycardia and other cardiovascular effects, so it is not a safe swap here."
    ]
   ]
  },
@@ -695,40 +690,40 @@
   "mk": "52",
   "tp": "b4",
   "fmt": "sata",
-  "fx": "NSAIDs contraindicated after CABG; SSRIs and dehydration add naproxen risk",
-  "stem": "A nurse is reviewing four clients who request naproxen for headache. Which client findings increase the risk of harm from naproxen? Select all that apply.",
-  "st": "Think about bleeding, cardiovascular, and kidney risk added by each finding.",
-  "src": "Std",
+  "fx": "naproxen contraindications and cautions across client histories",
+  "stem": "A nurse is screening clients before naproxen is prescribed for headache. Which clients have a contraindication or caution to naproxen? Select all that apply.",
+  "st": "S6 lists contraindications (NSAID or aspirin allergy, pregnancy, lactation, renal disease) and cautions (asthma, CV, HTN, GI bleeding, ulcer).",
+  "src": "Ch 52 S6",
   "o": [
    [
-    "Ignatius, 64, had coronary artery bypass surgery 5 days ago",
+    "Noor, 30, who is breastfeeding her 2-month-old",
     1,
-    "NSAIDs are contraindicated for pain right after CABG because of increased MI and stroke risk."
+    "Lactation is a listed contraindication to naproxen."
    ],
    [
-    "Willa, 52, takes sertraline daily",
+    "Abel, 66, with a duodenal ulcer treated last year",
     1,
-    "SSRIs impair platelet function; combined with an NSAID, GI bleeding risk increases."
+    "Peptic ulcer history is a caution because naproxen causes GI bleeding."
    ],
    [
-    "Pavel, 33, has had vomiting and diarrhea for 2 days and little fluid intake",
+    "Ruth, 59, with chronic kidney disease, creatinine 2.4 mg/dL (0.6 to 1.1)",
     1,
-    "Dehydration plus an NSAID reduces kidney blood flow and can cause acute kidney injury."
+    "Naproxen should be avoided with renal disease."
    ],
    [
-    "Tamsin, 26, has occasional tension headaches and no other history",
+    "Keon, 48, who had hives after taking aspirin",
+    1,
+    "Aspirin allergy is a contraindication because of cross-sensitivity among NSAIDs."
+   ],
+   [
+    "Lise, 35, with hypothyroidism on levothyroxine",
     0,
-    "No added risk factors; naproxen is a reasonable choice taken with food."
+    "Hypothyroidism is not a listed naproxen contraindication or caution."
    ],
    [
-    "Kwabena, 40, uses a daily multivitamin",
+    "Pavel, 24, with seasonal pollen allergies",
     0,
-    "A multivitamin does not raise naproxen risk."
-   ],
-   [
-    "Lucinda, 58, takes prednisone for an arthritis flare",
-    1,
-    "Corticosteroids with an NSAID markedly increase peptic ulcer and GI bleeding risk."
+    "Pollen allergy is not an aspirin or NSAID allergy and is not a naproxen caution."
    ]
   ]
  },

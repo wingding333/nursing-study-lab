@@ -36,30 +36,30 @@
   "mk": "58",
   "tp": "b19",
   "fmt": "mc",
-  "fx": "Postoperative opioid oversedation: titrate small naloxone doses to keep analgesia",
-  "stem": "A nurse is caring for Harold Brisk, 71, on postoperative day 1 after a hip replacement. He has a morphine PCA, is difficult to arouse, and has respirations of 8/min. The provider prescribes naloxone IV. Which approach reflects the intended effect of naloxone for this client?",
-  "st": "In a client who still needs pain control, the goal is breathing, not zero opioid effect.",
-  "src": "Std",
+  "fx": "Naloxone targets respiratory depression, the main cause of opioid death",
+  "stem": "The partner of Leon, 38, asks why the nurse gave naloxone so quickly after Leon's overdose. Which response is accurate?",
+  "st": "Link the drug to the leading cause of opioid death.",
+  "src": "Ch 58 S3, S15",
   "o": [
    [
-    "Give small diluted doses until respirations improve",
+    "Slowed breathing causes most opioid deaths, and naloxone reverses it.",
     1,
-    "Titrating small doses restores Harold's breathing and alertness while leaving some analgesia, avoiding sudden severe pain and withdrawal."
+    "Respiratory depression is the most common cause of opioid death."
    ],
    [
-    "Give the full adult overdose dose as a rapid IV push",
+    "Naloxone prevents the liver damage that kills most users.",
     0,
-    "A large bolus reverses all analgesia at once, causing severe pain, hypertension and tachycardia in a fresh surgical client."
+    "Liver injury is not the main cause of opioid death."
    ],
    [
-    "Give it only if his oxygen saturation drops below 85%",
+    "Naloxone lowers his heart rate, which was dangerously high.",
     0,
-    "Respirations of 8/min with sedation already meet the need for reversal; waiting for severe hypoxemia delays treatment."
+    "Naloxone does not treat tachycardia."
    ],
    [
-    "Give it to keep him pain-free while the PCA runs",
+    "Naloxone starts his addiction treatment right away.",
     0,
-    "Naloxone blocks opioid analgesia; it does not add pain relief."
+    "Naloxone is an antidote, not a maintenance drug."
    ]
   ]
  },
@@ -68,30 +68,30 @@
   "mk": "58",
   "tp": "b19",
   "fmt": "mc",
-  "fx": "Bystander naloxone is safe when unsure whether opioids caused collapse",
-  "stem": "A nurse is teaching Rosa Delgado, whose 19-year-old son uses opioids, how to use intranasal naloxone. Rosa asks, \"What if I give it and he did not actually take anything?\" Which response by the nurse is correct?",
-  "st": "Weigh harm of giving versus harm of withholding in a possible overdose.",
-  "src": "Std",
+  "fx": "Suspected opioid overdose in the ED: give naloxone",
+  "stem": "Zoe, 22, arrives in the emergency department with pinpoint pupils, a respiratory rate of 6/min, and needle marks. Which medication should the nurse prepare?",
+  "st": "Choose the opioid antidote.",
+  "src": "Ch 58 S3, S15",
   "o": [
    [
-    "\"It will not harm him if no opioid is in his system.\"",
+    "Naloxone",
     1,
-    "Naloxone has no meaningful effect without opioids present, so giving it when unsure is safe and may save his life."
+    "Naloxone is the antidote for suspected opioid overdose."
    ],
    [
-    "\"It can stop his breathing if he took nothing.\"",
+    "Flumazenil",
     0,
-    "Naloxone does not cause respiratory depression; this belief could delay a life-saving dose."
+    "Flumazenil reverses benzodiazepines."
    ],
    [
-    "\"Wait to see if his lips turn blue before giving it.\"",
+    "Naltrexone",
     0,
-    "Cyanosis is a late sign of hypoxia. Rosa should give naloxone when he is unresponsive with slow or no breathing."
+    "Naltrexone is an oral maintenance antagonist, not an emergency antidote."
    ],
    [
-    "\"Only give it after an emergency crew confirms opioids.\"",
+    "Methadone",
     0,
-    "Waiting for confirmation delays reversal; naloxone is given first and emergency services are called."
+    "Methadone is a full agonist and would worsen respiratory depression."
    ]
   ]
  },
@@ -133,7 +133,7 @@
   "tp": "b20",
   "fmt": "mc",
   "fx": "Question chlordiazepoxide in severe hepatic disease",
-  "stem": "A float nurse on a general medicine floor sees chlordiazepoxide ordered for four clients with different diagnoses. For which client should the nurse question the chlordiazepoxide order?",
+  "stem": "A nurse is reviewing prescriptions for clients on a medical unit. For which client should the nurse question a prescription for chlordiazepoxide?",
   "st": "This drug is cleared by the liver; find the client who cannot clear it.",
   "src": "Ch 58 S11",
   "o": [
@@ -238,30 +238,30 @@
   "mk": "58",
   "tp": "b21",
   "fmt": "mc",
-  "fx": "Withdrawal scale scores guide symptom-triggered chlordiazepoxide dosing",
-  "stem": "A nurse is caring for Lorenzo Pike, 50, admitted 10 hours after his last drink. He has a symptom-triggered prescription for chlordiazepoxide. Which nursing action determines when the next dose is given?",
-  "st": "Symptom-triggered means the assessment drives the dose.",
-  "src": "Std",
+  "fx": "Depression is a chlordiazepoxide side effect to report",
+  "stem": "On day 3 of chlordiazepoxide for alcohol withdrawal, Ruth, 57, is tearful and says she feels hopeless. Which action should the nurse take?",
+  "st": "Check whether the finding is a listed side effect.",
+  "src": "Ch 58 S11",
   "o": [
    [
-    "Scoring his withdrawal signs on a standardized scale",
+    "Assess her mood and safety and report it as a possible drug effect.",
     1,
-    "A withdrawal scale (such as CIWA-Ar) scores tremor, sweating, agitation and anxiety; a score above the set threshold triggers Lorenzo's dose."
+    "Depression is a listed side effect and needs assessment, including suicide risk."
    ],
    [
-    "Checking his blood alcohol level every hour",
+    "Give an extra dose because she is still in withdrawal.",
     0,
-    "Blood alcohol level does not measure withdrawal severity."
+    "Low mood is not a withdrawal sign that calls for more drug."
    ],
    [
-    "Waiting until he asks for medication",
+    "Tell her sadness is normal and will pass.",
     0,
-    "Clients in withdrawal may be too confused to ask; objective scoring is required."
+    "This dismisses a listed adverse effect."
    ],
    [
-    "Giving it every 4 hours whether or not symptoms occur",
+    "Stop the drug and offer a glass of warm milk.",
     0,
-    "That is fixed scheduling, not the symptom-triggered approach that was prescribed."
+    "Stopping abruptly is not a nursing decision."
    ]
   ]
  },
@@ -462,30 +462,30 @@
   "mk": "58",
   "tp": "b24",
   "fmt": "mc",
-  "fx": "Clonidine relieves autonomic symptoms of opioid withdrawal; monitor BP",
-  "stem": "A nurse is caring for Javier Montoya, 31, who is withdrawing from heroin and is prescribed clonidine. Which assessment is the priority before each dose?",
-  "st": "Know why clonidine is used here, then its main adverse effect.",
-  "src": "Std",
+  "fx": "Naltrexone reduces both alcohol and opioid cravings",
+  "stem": "Kai, 34, has opioid use disorder and alcohol use disorder and has completed detoxification. Which medication addresses cravings for both?",
+  "st": "Choose the pure antagonist with two craving indications.",
+  "src": "Ch 58 S13-S14",
   "o": [
    [
-    "Blood pressure",
+    "Naltrexone",
     1,
-    "Clonidine calms sweating, tachycardia and anxiety by lowering sympathetic outflow; it can cause hypotension, so Javier's BP is checked first."
+    "Naltrexone is a pure opioid antagonist that also decreases alcohol cravings."
    ],
    [
-    "Pupil size",
+    "Methadone",
     0,
-    "Pupil size helps rate withdrawal but does not decide whether clonidine is safe to give."
+    "Methadone treats opioid dependence, not alcohol cravings."
    ],
    [
-    "Blood glucose",
+    "Disulfiram",
     0,
-    "Clonidine does not cause clinically important glucose changes."
+    "Disulfiram deters drinking but does not reduce cravings."
    ],
    [
-    "Liver enzymes",
+    "Chlordiazepoxide",
     0,
-    "Liver enzymes are monitored with naltrexone, not with clonidine."
+    "Chlordiazepoxide treats acute alcohol withdrawal."
    ]
   ]
  },
@@ -526,30 +526,30 @@
   "mk": "58",
   "tp": "b24",
   "fmt": "mc",
-  "fx": "Opioid withdrawal is rarely fatal; alcohol withdrawal can be life-threatening",
-  "stem": "At 0700 a nurse on a substance use detoxification unit receives handoff on four clients withdrawing from alcohol or opioids. Which client should the nurse assess first?",
-  "st": "Compare which withdrawal syndrome can kill.",
-  "src": "Std",
+  "fx": "Methadone blocks opioid euphoria",
+  "stem": "Nate, 41, in a methadone program admits using heroin last weekend and says, \"I did not even feel it.\" Which explanation should the nurse give?",
+  "st": "Recall the second therapeutic action of methadone.",
+  "src": "Ch 58 S13",
   "o": [
    [
-    "Client 2 days after his last drink with new confusion",
+    "Methadone blocks the euphoria from other opioids.",
     1,
-    "New confusion 2 days after alcohol cessation suggests developing delirium tremens, which can be fatal."
+    "Methadone decreases cravings and blocks euphoria."
    ],
    [
-    "Client in heroin withdrawal with yawning and rhinorrhea",
+    "Methadone made him allergic to heroin.",
     0,
-    "Opioid withdrawal is very uncomfortable but rarely life-threatening."
+    "Methadone does not cause allergy."
    ],
    [
-    "Client on methadone asking about clinic hours",
+    "Methadone causes vomiting when heroin is used.",
     0,
-    "This is a teaching need, not an unstable finding."
+    "That aversive model describes disulfiram with alcohol."
    ],
    [
-    "Client in opioid withdrawal with diarrhea and cramps",
+    "His heroin was probably fake.",
     0,
-    "GI symptoms are expected in opioid withdrawal and can be treated after the urgent client."
+    "This ignores the drug action and his risk."
    ]
   ]
  },

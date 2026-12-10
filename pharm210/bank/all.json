@@ -3,46 +3,31 @@
   "id": "mall-01",
   "mk": "all",
   "tp": "b1",
-  "fmt": "sata",
-  "fx": "Cluster headache risk factors in one client: male 20 to 50, smoking, alcohol during a cluster period, stress",
-  "stem": "Rashad, 31, a firefighter, describes stabbing pain behind his right eye that wakes him at 2 a.m. every night for the past 3 weeks. Which details from his history are risk factors for this type of headache? Select all that apply.",
-  "st": "Name the headache type from the pattern first, then sort each detail by the headache type it belongs to.",
-  "src": "Ch 52 S2; Std",
+  "fmt": "mc",
+  "fx": "Stress is a modifiable tension-type headache trigger",
+  "stem": "Abby, 35, a call-center manager, has frequent mild, band-like headaches during busy weeks. Which risk factor should the nurse target in teaching?",
+  "st": "Identify the slide trigger for tension-type headache.",
+  "src": "Ch 52 S2, S3",
   "o": [
    [
-    "He has smoked a pack of cigarettes a day since age 18",
+    "Work stress, using relaxation methods",
     1,
-    "Tobacco use is a cluster headache risk factor."
+    "Stress triggers tension-type headaches; relaxation is a first-line nonpharmacologic measure."
    ],
    [
-    "He drinks two beers each night to help him fall asleep",
-    1,
-    "Alcohol during a cluster period can provoke attacks."
-   ],
-   [
-    "He is a man in his early thirties",
-    1,
-    "Cluster headache is more common in men aged 20 to 50 (Std)."
-   ],
-   [
-    "He reports high stress since a promotion last month",
-    1,
-    "Stress is a listed trigger for cluster headache (Ch 52 S2)."
-   ],
-   [
-    "His headaches began after he got new reading glasses",
+    "Menstruation, using hormonal cycle timing",
     0,
-    "Eyestrain is a tension-type headache risk factor."
+    "Menstruation is a migraine trigger."
    ],
    [
-    "He takes ibuprofen for back pain 20 days each month",
+    "Low oxygen, using 100% oxygen",
     0,
-    "Frequent acute analgesic use is a risk for medication-overuse headache."
+    "Oxygen is used for cluster headache."
    ],
    [
-    "His sister's headaches start with each menstrual period",
+    "Bright light, using darkened rooms",
     0,
-    "Menstruation triggers migraine, and it does not apply to him."
+    "Photophobia is associated with migraine."
    ]
   ]
  },
@@ -108,30 +93,30 @@
   "mk": "all",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "Ergot-to-triptan spacing: calculate the 24-hour wait before sumatriptan",
-  "stem": "Ingrid, 38, uses ergotamine for some migraine attacks and was just prescribed sumatriptan for others. She took ergotamine at 0800 on Monday and asks when she may first use sumatriptan if that migraine returns. Which response by the nurse is accurate?",
-  "st": "Two vasoconstrictors need a fixed gap; count the hours.",
-  "src": "Std",
+  "fx": "Severe hepatic impairment contraindicates sumatriptan",
+  "stem": "Which prescription should the nurse question? Iris, 56, has migraines and severe hepatic impairment from cirrhosis.",
+  "st": "Screen for the slide contraindications.",
+  "src": "Ch 52 S10",
   "o": [
    [
-    "No earlier than 0800 on Tuesday",
+    "Sumatriptan at migraine onset",
     1,
-    "A triptan is not given within 24 hours of an ergot because the combined vasoconstriction can cause ischemia."
+    "Severe hepatic impairment is a listed contraindication."
    ],
    [
-    "As soon as she is sure the ergotamine has failed",
+    "Rest in a dark, quiet room during attacks",
     0,
-    "Failure of the ergot does not remove its vasoconstriction; the 24-hour gap still applies."
+    "Nonpharmacologic measures are appropriate."
    ],
    [
-    "Any time after 1200 on Monday",
+    "Daily headache diary",
     0,
-    "Four hours is far short of the required 24-hour separation."
+    "A diary is a safe tracking tool."
    ],
    [
-    "Not until 2 weeks have passed",
+    "Antiemetic for migraine nausea as needed",
     0,
-    "A 14-day gap applies to MAOIs, not ergot drugs."
+    "This is not contraindicated by the slide."
    ]
   ]
  },
@@ -140,30 +125,30 @@
   "mk": "all",
   "tp": "b3",
   "fmt": "mc",
-  "fx": "Ergotamine with CYP3A4 inhibitor causes limb or cerebral ischemia",
-  "stem": "Tobias, 29, uses ergotamine for migraine. Which newly prescribed medication should the nurse question before he leaves the clinic?",
-  "st": "For ergots, scan the list for azole antifungals and macrolides.",
-  "src": "Ch 52 S9",
+  "fx": "Coronary artery disease contraindicates sumatriptan",
+  "stem": "Gil, 61, had a myocardial infarction with a coronary stent 2 years ago and now has migraines. Which response should the nurse give when he asks for sumatriptan?",
+  "st": "Recall the cardiac contraindication.",
+  "src": "Ch 52 S10, S11",
   "o": [
    [
-    "Cephalexin for a skin infection",
-    0,
-    "A cephalosporin does not meaningfully inhibit CYP3A4."
-   ],
-   [
-    "Nystatin suspension for oral thrush",
-    0,
-    "Nystatin is an antifungal that is barely absorbed; the concern is with azole antifungals."
-   ],
-   [
-    "Loratadine for seasonal allergies",
-    0,
-    "Loratadine is not a strong CYP3A4 inhibitor and adds no vasospasm risk."
-   ],
-   [
-    "Clarithromycin for a sinus infection",
+    "Sumatriptan is not safe with coronary artery disease.",
     1,
-    "This macrolide strongly inhibits CYP3A4, raising ergotamine levels and risking vasospasm with limb or brain ischemia (boxed warning)."
+    "CAD is a contraindication; the drug constricts vessels."
+   ],
+   [
+    "It is safe if you take it with food.",
+    0,
+    "Food does not remove cardiac risk."
+   ],
+   [
+    "It is safe once you are pain free for a year.",
+    0,
+    "CAD remains a contraindication."
+   ],
+   [
+    "It is safe in a half dose.",
+    0,
+    "Dose reduction does not remove the contraindication."
    ]
   ]
  },
@@ -173,7 +158,7 @@
   "tp": "b4",
   "fmt": "sata",
   "fx": "Histories that make a naproxen prescription unsafe",
-  "stem": "A preoperative holding-area nurse finds that the anesthesia team has ordered oral naproxen for postoperative pain for seven clients. For which clients should the nurse question the order before giving it? Select all that apply.",
+  "stem": "A nurse is reviewing new prescriptions for naproxen. For which clients should the nurse question the prescription before giving it?",
   "st": "Screen each client for kidney, bleeding, heart, airway and pregnancy risk.",
   "src": "Ch 52 S6",
   "o": [
@@ -251,30 +236,30 @@
   "mk": "all",
   "tp": "b6",
   "fmt": "mc",
-  "fx": "Separate doxycycline from calcium and iron while reducing GI upset",
-  "stem": "Harper, 22, starts doxycycline for acne. Her home medications include ferrous sulfate and calcium carbonate. Which statement shows that she understands how to take doxycycline?",
-  "st": "A correct answer must handle both the stomach and the minerals.",
-  "src": "Std",
+  "fx": "Doxycycline for acne: epigastric pain is a known effect",
+  "stem": "Hal, 23, started doxycycline for acne and reports upper abdominal burning. Which response by the nurse is accurate?",
+  "st": "Recognize a listed GI side effect.",
+  "src": "Ch 61 S14",
   "o": [
    [
-    "\"I'll swallow it together with my iron each morning so I remember all of them.\"",
-    0,
-    "Iron chelates doxycycline; the doses need to be separated."
-   ],
-   [
-    "\"I'll take it with a glass of milk and my calcium so my stomach stays settled.\"",
-    0,
-    "Milk and calcium bind doxycycline and reduce absorption."
-   ],
-   [
-    "\"I'll take it upright with a full glass of water, hours apart from my iron and calcium.\"",
+    "Upper abdominal pain is a known side effect of this drug.",
     1,
-    "Water and an upright position protect the esophagus, and spacing prevents the minerals from binding the drug."
+    "Epigastric pain is listed for doxycycline."
    ],
    [
-    "\"I'll take it at bedtime with a sip of water and lie down so I sleep through nausea.\"",
+    "This means the acne is spreading inside.",
     0,
-    "Lying down with little water invites pill esophagitis."
+    "Acne does not cause GI pain."
+   ],
+   [
+    "This is a sign of a serious tendon problem.",
+    0,
+    "Tendon effects belong to fluoroquinolones."
+   ],
+   [
+    "This means you are allergic and must never take it again.",
+    0,
+    "GI distress is not an allergy."
    ]
   ]
  },
@@ -326,30 +311,30 @@
   "mk": "all",
   "tp": "b8",
   "fmt": "mc",
-  "fx": "Acyclovir does not make HSV-1 sores non-contagious: no contact sports until lesions crust",
-  "stem": "Mila, 15, a high school wrestler, has a cluster of cold sores on her lip and starts oral acyclovir. Which instruction by the nurse is accurate?",
-  "st": "Acyclovir shortens the outbreak; ask whether it changes contagiousness.",
-  "src": "Ch 61 S15; Std",
+  "fx": "Acyclovir does not cure HSV or end transmission",
+  "stem": "Nadia, 26, is finishing oral acyclovir for a first outbreak of genital herpes. Which statement indicates that she needs further teaching?",
+  "st": "Watch for any statement implying cure.",
+  "src": "Ch 61 S15",
   "o": [
    [
-    "Avoid skin-to-skin contact sports until the sores fully crust over",
+    "\"I could have more outbreaks later and need treatment again.\"",
+    0,
+    "Recurrence is expected because HSV persists."
+   ],
+   [
+    "\"I'll start my prescribed dose when I first feel tingling.\"",
+    0,
+    "Starting early at the prodrome gives the best effect."
+   ],
+   [
+    "\"This medicine can make an outbreak shorter and less severe.\"",
+    0,
+    "That is the intended effect of acyclovir."
+   ],
+   [
+    "\"Once the sores heal, the virus is gone and my partner is safe.\"",
     1,
-    "Acyclovir shortens and eases the outbreak but does not cure HSV or stop spread while lesions are open."
-   ],
-   [
-    "You can wrestle tomorrow because the pills make the sores non-contagious",
-    0,
-    "Acyclovir does not make active lesions non-contagious."
-   ],
-   [
-    "Stop the pills as soon as the tingling and pain go away",
-    0,
-    "The prescribed course should be finished for the best effect."
-   ],
-   [
-    "Borrow a teammate's antiviral cream if you run out",
-    0,
-    "Sharing medication and applicators spreads infection and is unsafe."
+    "HSV is chronic; acyclovir shortens outbreaks but does not cure, and the virus can still be passed on."
    ]
   ]
  },
@@ -358,30 +343,30 @@
   "mk": "all",
   "tp": "b9",
   "fmt": "mc",
-  "fx": "Tetracyclines with isotretinoin risk intracranial hypertension",
-  "stem": "Julian, 19, takes isotretinoin for severe nodular acne. He was seen at a walk-in clinic and brings new prescriptions to the nurse. Which one should the nurse question?",
-  "st": "Look for a drug that shares a rare but serious toxicity.",
-  "src": "Std",
+  "fx": "Isotretinoin sun sensitivity requires protection",
+  "stem": "Sage, 18, on isotretinoin, plans a beach vacation. Which instruction should the nurse give?",
+  "st": "Recall the photosensitivity effect.",
+  "src": "Ch 61 S17",
   "o": [
    [
-    "Lubricating eye drops as needed",
-    0,
-    "These relieve the dry eyes isotretinoin commonly causes."
-   ],
-   [
-    "Doxycycline 100 mg twice daily",
+    "Use sunscreen and cover up; you burn more easily.",
     1,
-    "Combining a tetracycline with isotretinoin raises the risk of intracranial hypertension."
+    "Sun sensitivity is a common isotretinoin side effect."
    ],
    [
-    "Petrolatum lip balm several times daily",
+    "Sun exposure will speed acne healing.",
     0,
-    "This treats the expected dry, cracked lips."
+    "Sun sensitivity raises burn risk."
    ],
    [
-    "Broad-spectrum sunscreen each morning",
+    "Stop taking isotretinoin while you are on the trip.",
     0,
-    "Sunscreen is appropriate because isotretinoin increases sun sensitivity."
+    "Stopping is not the teaching."
+   ],
+   [
+    "Take a vitamin A supplement to protect skin.",
+    0,
+    "Vitamin A supplements are avoided."
    ]
   ]
  },
@@ -422,30 +407,30 @@
   "mk": "all",
   "tp": "b10",
   "fmt": "mc",
-  "fx": "Ciprofloxacin is contraindicated with tizanidine",
-  "stem": "Octavia, 48, takes tizanidine for muscle spasticity. She is now diagnosed with necrotizing otitis externa. What should the nurse do about a prescription for ciprofloxacin?",
-  "st": "Check the home medication list before the antibiotic's own side effects.",
-  "src": "Std",
+  "fx": "Ciprofloxacin suicidal ideation: report immediately",
+  "stem": "Wanda, 48, is taking ciprofloxacin and says, \"I don't see a reason to keep living.\" Which action is the priority?",
+  "st": "Recall the CNS boxed-warning effects.",
+  "src": "Ch 60 S8",
   "o": [
    [
-    "Hold it and notify the prescriber of the tizanidine",
+    "Stay with her and report it now.",
     1,
-    "Ciprofloxacin blocks tizanidine metabolism, causing severe hypotension and sedation; the combination is contraindicated."
+    "Suicidal ideation is a CNS boxed-warning effect needing immediate action."
    ],
    [
-    "Give it with milk to limit nausea and cramping",
+    "Advise her to rest; it will pass.",
     0,
-    "Dairy reduces ciprofloxacin absorption and ignores the interaction."
+    "Dismissing suicidal thoughts is unsafe."
    ],
    [
-    "Give it and tell her to double her water intake",
+    "Schedule a follow-up in a week.",
     0,
-    "Hydration is reasonable but does not prevent the interaction."
+    "Delay is unsafe."
    ],
    [
-    "Give it and schedule tizanidine two hours later",
+    "Give the next dose with food.",
     0,
-    "Spacing does not help because the interaction is enzyme inhibition, not binding in the gut."
+    "Food does not affect this."
    ]
   ]
  },
@@ -454,30 +439,30 @@
   "mk": "all",
   "tp": "b11",
   "fmt": "mc",
-  "fx": "Question neomycin otic drops with a perforated eardrum",
-  "stem": "Emmett, 31, has otitis externa. Otoscopy also shows a perforated tympanic membrane. Which prescription should the nurse question?",
-  "st": "Ask what happens if an otic drug gets past the eardrum.",
-  "src": "Std",
+  "fx": "Neomycin-polymyxin B-hydrocortisone: two antibiotics plus a steroid",
+  "stem": "Emmett, 31, has otitis externa and asks why his drops have three drugs. Which statement shows he understands?",
+  "st": "The combination has anti-infective and anti-inflammatory parts.",
+  "src": "Ch 60 S6",
   "o": [
    [
-    "Keep the ear dry with a petroleum jelly cotton ball when bathing",
-    0,
-    "Keeping the ear dry is correct for both the infection and the perforation."
-   ],
-   [
-    "Acetaminophen by mouth every 6 hours for ear pain",
-    0,
-    "Acetaminophen is an appropriate adjuvant for pain."
-   ],
-   [
-    "Neomycin-polymyxin B-hydrocortisone ear drops",
+    "Two drugs fight infection and one calms swelling.",
     1,
-    "Neomycin is an aminoglycoside that can be ototoxic if it reaches the middle and inner ear through a perforation."
+    "Neomycin and polymyxin B are anti-infectives; hydrocortisone is the steroid."
    ],
    [
-    "Return visit in 2 weeks to recheck the eardrum",
+    "All three drugs kill fungus in my ear.",
     0,
-    "Follow-up is appropriate and carries no risk."
+    "Fungal infection is a contraindication."
+   ],
+   [
+    "One drug numbs, one dries, one cleans the ear.",
+    0,
+    "This does not describe the drugs."
+   ],
+   [
+    "Three drugs treat my middle-ear infection.",
+    0,
+    "It treats otitis externa."
    ]
   ]
  },
@@ -697,14 +682,14 @@
   "tp": "b17",
   "fmt": "mc",
   "fx": "Question a steroid-only eye drop for bacterial conjunctivitis",
-  "stem": "Sunita, 44, a kindergarten teacher, is diagnosed with bacterial conjunctivitis after several children in her class had pink eye. The nurse reviews her discharge orders. Which order should the nurse question?",
+  "stem": "Sunita, 44, has a red eye with thick yellow discharge and lids stuck shut on waking. Bacterial conjunctivitis is diagnosed. Which prescription should the nurse question?",
   "st": "Separate drugs that kill organisms from drugs that only quiet inflammation.",
-  "src": "Std",
+  "src": "Ch 59 S10, S11",
   "o": [
    [
-    "Discarding the eye makeup used this week",
+    "Acetaminophen by mouth for eye discomfort",
     0,
-    "Contaminated products can reinfect the eye."
+    "An analgesic for discomfort is reasonable."
    ],
    [
     "Ciprofloxacin ophthalmic drops",
@@ -714,12 +699,12 @@
    [
     "Dexamethasone eye drops as the only medication",
     1,
-    "A steroid alone suppresses immune response without treating the bacteria; it is used for allergic conjunctivitis and iritis."
+    "A steroid treats allergic conjunctivitis and iritis; it does not treat bacteria."
    ],
    [
-    "A separate clean cloth for wiping each eye",
+    "Wait 5 minutes between any two eye drops",
     0,
-    "This limits spread of infection."
+    "Multiple drops need 5- to 10-minute intervals."
    ]
   ]
  },
@@ -728,30 +713,30 @@
   "mk": "all",
   "tp": "b18",
   "fmt": "mc",
-  "fx": "Recognize systemic anticholinergic toxicity from atropine eye drops",
-  "stem": "A clinic nurse is monitoring four clients after eye medications. Which client requires immediate follow-up?",
-  "st": "Local discomfort is expected; whole-body signs are not.",
-  "src": "Std",
+  "fx": "Atropine causes mydriasis, which causes photophobia",
+  "stem": "Tess, 31, had atropine drops instilled before a refraction exam and asks why light hurts. Which explanation is accurate?",
+  "st": "Link the drug action to the side effect.",
+  "src": "Ch 59 S5",
   "o": [
    [
-    "Pia, 3, after atropine drops: flushed, 39.1 C (102.4 F), HR 178, confused",
+    "The drug dilates the pupil, so more light enters the eye.",
     1,
-    "Fever, flushing, marked tachycardia and confusion show systemic atropine toxicity, to which young children are especially prone."
+    "Atropine blocks acetylcholine and causes mydriasis, which causes photophobia."
    ],
    [
-    "Hollis, 50, after atropine drops: reports glare and wants the blinds closed",
+    "The drug constricts the pupil and strains the eye.",
     0,
-    "Photophobia is expected with mydriasis and improves with sunglasses."
+    "Constriction (miosis) is caused by pilocarpine."
    ],
    [
-    "Stuart, 72, after bimatoprost drops: eyes are tearing",
+    "The drug raises eye pressure, which causes light pain.",
     0,
-    "Tearing is a listed local effect and is not urgent."
+    "This does not explain photophobia from atropine."
    ],
    [
-    "Mina, 36, after atropine drops: print looks blurry",
+    "The drug is an allergen that inflames the eye.",
     0,
-    "Blurred vision from cycloplegia is expected."
+    "Photophobia is expected, not allergic."
    ]
   ]
  },
@@ -1135,30 +1120,30 @@
   "mk": "all",
   "tp": "b26",
   "fmt": "mc",
-  "fx": "Dextroamphetamine with an MAOI risks hypertensive crisis",
-  "stem": "Annika, 24, is newly prescribed dextroamphetamine for narcolepsy. Which medication on her home list is most important to report before the first dose?",
-  "st": "Find the drug that keeps released norepinephrine from being broken down.",
-  "src": "Std",
+  "fx": "History of illicit drug use contraindicates dextroamphetamine",
+  "stem": "Before Theo, 24, starts dextroamphetamine for narcolepsy, which history finding should the nurse report?",
+  "st": "Screen the history against the contraindication list.",
+  "src": "Ch 57 S8",
   "o": [
    [
-    "Phenelzine for depression",
+    "Methamphetamine use until last year",
     1,
-    "An amphetamine releases norepinephrine and the MAOI blocks its breakdown, risking hypertensive crisis."
+    "A history of illicit drug use is a contraindication."
    ],
    [
-    "Acetaminophen for cramps",
+    "Falls asleep during lectures",
     0,
-    "Acetaminophen does not raise catecholamines."
+    "This is the narcolepsy symptom being treated."
    ],
    [
-    "Loratadine for allergies",
+    "Seasonal allergic rhinitis",
     0,
-    "Loratadine has no dangerous interaction with amphetamines."
+    "Not a contraindication."
    ],
    [
-    "Nystatin for oral thrush",
+    "Previous appendectomy",
     0,
-    "Nystatin is barely absorbed and does not interact."
+    "Not a contraindication."
    ]
   ]
  },
@@ -1241,30 +1226,30 @@
   "mk": "all",
   "tp": "b28",
   "fmt": "mc",
-  "fx": "Dispose of leftover stimulants through a take-back program to prevent diversion",
-  "stem": "Jasper, 17, has switched from methylphenidate to atomoxetine. His mother has 40 leftover methylphenidate tablets and asks what to do with them. Which response by the nurse is best?",
-  "st": "Unused Schedule II tablets are a diversion supply until they are gone.",
-  "src": "Std",
+  "fx": "Choose noncontrolled atomoxetine with a history of stimulant misuse",
+  "stem": "Jasper, 17, has ADHD and a history of selling prescription stimulants. Which medication order should the nurse expect as the most appropriate choice?",
+  "st": "Pick the option without controlled-substance status.",
+  "src": "Ch 57 S11",
   "o": [
    [
-    "Take them to a drug take-back site or pharmacy kiosk",
+    "Atomoxetine, with monitoring of mood",
     1,
-    "Take-back disposal removes the supply so it cannot be diverted or misused."
+    "Atomoxetine is not a controlled substance and has low misuse potential; watch for suicidal ideation."
    ],
    [
-    "Keep them locked up in case he needs them again later",
+    "Dextroamphetamine solution, given by a parent",
     0,
-    "Stockpiling unused Schedule II tablets keeps the diversion risk; a new prescription would be needed anyway."
+    "Dextroamphetamine is Schedule II with high misuse potential."
    ],
    [
-    "Give them to a relative whose child also has ADHD",
+    "Extended-release methylphenidate, counted weekly",
     0,
-    "Sharing a controlled substance is illegal and dangerous."
+    "Methylphenidate is Schedule II and remains divertible."
    ],
    [
-    "Toss the bottle in the kitchen trash with the label on",
+    "Sodium oxybate at bedtime",
     0,
-    "Pills in household trash can be retrieved and diverted."
+    "Sodium oxybate treats narcolepsy and carries an abuse warning."
    ]
   ]
  },
@@ -1274,7 +1259,7 @@
   "tp": "b29",
   "fmt": "mc",
   "fx": "Haloperidol suits acute positive symptoms better than negative symptoms",
-  "stem": "At the start of an evening shift on a mixed psychiatric and medical unit, a nurse gets handoff on four clients. Which client is most likely to have haloperidol ordered?",
+  "stem": "A nurse is receiving report on four clients. For which client is haloperidol the most expected prescription?",
   "st": "First-generation drugs work best on added behaviors, not lost ones.",
   "src": "Ch 56 S8, S14",
   "o": [
@@ -1305,30 +1290,30 @@
   "mk": "all",
   "tp": "b30",
   "fmt": "mc",
-  "fx": "Syncope with palpitations and low potassium on haloperidol signals QT prolongation: priority over chronic EPS",
-  "stem": "A nurse in a community mental health clinic returns four phone messages from clients who take oral haloperidol. Which client should the nurse call first?",
-  "st": "Ask which effect can cause sudden death, not just discomfort.",
-  "src": "Ch 56 S9-10",
+  "fx": "Prioritize acute dystonia affecting the throat over other EPS",
+  "stem": "Four clients taking haloperidol report new problems. Which client should the nurse see first?",
+  "st": "Among movement effects, ask which one can block the airway.",
+  "src": "Ch 56 S10; Std",
   "o": [
    [
-    "Herman, 61, whose hands tremble and whose steps have become short and shuffling",
+    "Herman, with a shuffling gait and drooling",
     0,
-    "Drug-induced parkinsonism needs follow-up and fall precautions but is not immediately life-threatening."
+    "Drug-induced parkinsonism needs follow-up and fall precautions."
    ],
    [
-    "Dolores, 52, who fainted after a racing heartbeat; potassium 3.1 mEq/L (3.5 to 5.0)",
+    "Quentin, with a twisted neck, upward gaze and trouble swallowing",
     1,
-    "Haloperidol prolongs the QT interval; syncope with palpitations and hypokalemia suggests torsades, which can cause sudden death."
+    "Acute dystonia involving the neck and throat can compromise the airway and needs an anticholinergic promptly."
    ],
    [
-    "Sasha, 29, who paces all day and says her legs will not let her sit still",
+    "Sasha, who paces the hall and says she cannot sit still",
     0,
-    "Akathisia is distressing and needs treatment but is not life-threatening."
+    "Akathisia is distressing and needs treatment but does not threaten the airway."
    ],
    [
-    "Odile, 66, whose tongue has darted in and out of her mouth for several months",
+    "Odile, with lip smacking that began months ago",
     0,
-    "Tardive dyskinesia must be reported but develops slowly and is not an emergency."
+    "Tardive dyskinesia must be reported but develops slowly."
    ]
   ]
  },
@@ -1416,30 +1401,30 @@
   "mk": "all",
   "tp": "b32",
   "fmt": "mc",
-  "fx": "Fluoxetine requires about five weeks before starting an MAOI",
-  "stem": "Valentina, 46, is switching from fluoxetine to phenelzine. Her last fluoxetine dose was 8 days ago and the new prescription says to start phenelzine today. What should the nurse do?",
-  "st": "Fluoxetine stays in the body far longer than most antidepressants.",
-  "src": "Std",
+  "fx": "Fluoxetine cannot be taken with an MAOI",
+  "stem": "Which prescription should the nurse question for Rhonda, 48, who takes phenelzine?",
+  "st": "Recall the fluoxetine contraindication.",
+  "src": "Ch 55 S12",
   "o": [
    [
-    "Give half the phenelzine dose for the first week",
-    0,
-    "A lower dose does not remove the interaction."
-   ],
-   [
-    "Give phenelzine because 7 days have already passed",
-    0,
-    "Seven days is far too short after fluoxetine."
-   ],
-   [
-    "Give phenelzine and take her temperature every 4 hours",
-    0,
-    "Monitoring does not make a contraindicated start safe."
-   ],
-   [
-    "Hold phenelzine and ask for a washout of about 5 weeks",
+    "Fluoxetine 20 mg each morning",
     1,
-    "Fluoxetine and its active metabolite persist, so starting an MAOI this soon risks serotonin syndrome."
+    "Fluoxetine cannot be taken with MAOIs; combining risks serotonin syndrome."
+   ],
+   [
+    "Acetaminophen for headache",
+    0,
+    "Not contraindicated on the slide."
+   ],
+   [
+    "Low-tyramine diet",
+    0,
+    "This is required with phenelzine."
+   ],
+   [
+    "Weekly blood pressure checks",
+    0,
+    "Monitoring is appropriate."
    ]
   ]
  },
@@ -1552,30 +1537,30 @@
   "mk": "all",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Bupropion is contraindicated with bulimia while fluoxetine treats it",
-  "stem": "Margot, 23, has depression and active bulimia nervosa. Which prescription should the nurse question?",
-  "st": "Think about which antidepressant lowers the seizure threshold.",
-  "src": "Std",
+  "fx": "Bupropion early restlessness may need a short-term sedative",
+  "stem": "Doreen, 42, started bupropion for depression 5 days ago and reports agitation, restlessness, and excitement. Which response is accurate?",
+  "st": "Recall the CNS adverse effects and slide management.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Fluoxetine capsule each morning",
-    0,
-    "Fluoxetine is used to treat bulimia nervosa."
-   ],
-   [
-    "Serum electrolytes at each visit",
-    0,
-    "Monitoring electrolytes is appropriate with purging."
-   ],
-   [
-    "Weekly cognitive behavioral therapy",
-    0,
-    "Therapy is appropriate for both conditions."
-   ],
-   [
-    "Bupropion extended release each morning",
+    "Report it; a sedative may be added at the start.",
     1,
-    "Bupropion causes seizures, and the risk is higher with bulimia or anorexia, so it is contraindicated."
+    "Agitation and restlessness are listed; a sedative may be needed early."
+   ],
+   [
+    "These effects mean the dose is too low to work.",
+    0,
+    "They are adverse effects, not underdosing."
+   ],
+   [
+    "This is bupropion withdrawal.",
+    0,
+    "She is starting, not stopping."
+   ],
+   [
+    "Drink coffee to stay calm.",
+    0,
+    "Caffeine worsens restlessness."
    ]
   ]
  },
@@ -1810,22 +1795,22 @@
   "src": "Ch 53 S22",
   "o": [
    [
-    "Farah, on valproate, with severe upper abdominal pain and vomiting",
+    "Farah, on valproate, with severe abdominal pain and vomiting",
     1,
     "These suggest pancreatitis, a life-threatening boxed warning that requires stopping valproate and urgent evaluation."
    ],
    [
-    "Simon, on valproate, with a fine hand tremor that started last month",
+    "Simon, on valproate, with a fine hand tremor",
     0,
     "Tremor is a known effect that can be addressed at follow-up."
    ],
    [
-    "Greta, on gabapentin, with mild sleepiness after her evening dose",
+    "Greta, on gabapentin, with mild sleepiness",
     0,
     "Somnolence is an expected effect."
    ],
    [
-    "Louis, on phenytoin, with puffy, overgrown gums at his dental visit",
+    "Louis, on phenytoin, with puffy, overgrown gums at the dentist",
     0,
     "Gingival hyperplasia needs dental care and is not urgent."
    ]
@@ -1900,30 +1885,30 @@
   "mk": "all",
   "tp": "b40",
   "fmt": "mc",
-  "fx": "Baclofen omitted during an NPO admission: clarify to prevent an abrupt-withdrawal reaction",
-  "stem": "Ingeborg, 44, has multiple sclerosis and takes oral baclofen 20 mg three times daily. She is admitted for bowel surgery and is NPO, and the admission orders leave out baclofen. Which action should the nurse take?",
-  "st": "Ask what happens when a GABA derivative is stopped suddenly.",
-  "src": "Std",
+  "fx": "Baclofen confusion and weakness: fall precautions",
+  "stem": "Agnes, 74, with multiple sclerosis, started baclofen and is confused and weak. Which action is the priority?",
+  "st": "Recall the CNS adverse effects and safety.",
+  "src": "Ch 53 S27",
   "o": [
    [
-    "Ask the provider how baclofen will be continued while she is NPO",
+    "Implement fall precautions and report the changes.",
     1,
-    "Suddenly missing doses can cause withdrawal: high fever, confusion, rebound spasticity and seizures."
+    "Confusion and weakness are listed adverse effects that raise fall risk."
    ],
    [
-    "Hold baclofen until she can eat, then restart the home dose",
+    "Increase the dose to reduce weakness.",
     0,
-    "Several days without baclofen can trigger withdrawal."
+    "More drug worsens CNS effects."
    ],
    [
-    "Give her home dose with a full glass of water before surgery",
+    "Encourage walking alone to build strength.",
     0,
-    "Giving an oral drug against NPO orders without a prescription is outside the plan; the provider decides the route."
+    "Unsafe with confusion."
    ],
    [
-    "Document the omission as an expected result of NPO status",
+    "Ignore it; these never occur with baclofen.",
     0,
-    "The omission is not benign; it needs clarification, not just documentation."
+    "These are listed adverse effects."
    ]
   ]
  },
@@ -1932,30 +1917,30 @@
   "mk": "all",
   "tp": "b41",
   "fmt": "mc",
-  "fx": "Question full-dose gabapentin with reduced kidney function",
-  "stem": "Ambrose, 78, has postherpetic neuralgia. His eGFR is 22 mL/min (above 60). Which prescription should the nurse question?",
-  "st": "Check how the drug leaves the body.",
-  "src": "Std",
+  "fx": "Gabapentin ataxia and dizziness: fall safety guidance",
+  "stem": "Herb, 68, starting gabapentin for postherpetic neuralgia, asks what to watch for. Which guidance is priority?",
+  "st": "Recall the slide adverse effects that affect safety.",
+  "src": "Ch 53 S18",
   "o": [
    [
-    "Mood screening at follow-up visits",
-    0,
-    "Screening for suicidal ideation is appropriate."
-   ],
-   [
-    "Gabapentin 1,200 mg three times daily",
+    "Rise slowly; it can cause dizziness and unsteadiness.",
     1,
-    "Gabapentin is cleared by the kidneys; this high dose can accumulate and cause severe sedation."
+    "Dizziness and ataxia are listed adverse effects."
    ],
    [
-    "Fall precautions while the dose is adjusted",
+    "Expect hair loss in the first week.",
     0,
-    "Dizziness and ataxia make this appropriate."
+    "Not listed for gabapentin."
    ],
    [
-    "Pain rating before and after each dose",
+    "Stop the drug right away if you feel sleepy.",
     0,
-    "This is appropriate evaluation."
+    "Do not stop abruptly."
+   ],
+   [
+    "Take it on an empty stomach.",
+    0,
+    "Take with food."
    ]
   ]
  },
@@ -2011,30 +1996,30 @@
   "mk": "all",
   "tp": "b1",
   "fmt": "mc",
-  "fx": "Medication overuse headache from frequent acute medication use",
-  "stem": "Renata, 45, reports tension headaches that are now nearly daily. For 4 months she has taken an aspirin-acetaminophen-caffeine product about 20 days a month. Which response by the nurse is best?",
-  "st": "Count the days of acute medication per month.",
-  "src": "Ch 52 S2, S7",
+  "fx": "Cluster headache pattern with stress as a trigger",
+  "stem": "Ray, 30, a law student in exam season, has severe pain behind one eye every night at 2 AM for 3 weeks. Which risk factor in his history should the nurse identify?",
+  "st": "Match the daily clustered pattern and its slide trigger.",
+  "src": "Ch 52 S2",
   "o": [
    [
-    "\"Using it this often can itself cause headaches; let's plan with your provider.\"",
+    "High stress from exams",
     1,
-    "Acute medication on 10 to 15 or more days a month for 3 months can cause medication overuse headache."
+    "Cluster headaches recur at the same time daily for weeks and can be triggered by stress."
    ],
    [
-    "\"Add naproxen on the days the combination product does not work.\"",
+    "Regular aerobic exercise",
     0,
-    "Adding another analgesic worsens overuse and doubles NSAID bleeding risk."
+    "Exercise is not a listed trigger."
    ],
    [
-    "\"Take it earlier each day so the headache never gets started.\"",
+    "Recent menstrual cycle",
     0,
-    "Daily pre-emptive use increases overuse headache."
+    "Menstruation triggers migraine; Ray is male."
    ],
    [
-    "\"Switch to a cup of strong coffee with each tablet.\"",
+    "Taking acetaminophen 2 days a month",
     0,
-    "The product already contains caffeine; more adds restlessness and tachycardia."
+    "Overuse requires 10 to 15 or more days a month."
    ]
   ]
  },
@@ -2043,30 +2028,30 @@
   "mk": "all",
   "tp": "b35",
   "fmt": "mc",
-  "fx": "Lithium level above 1.5 with GI symptoms is the priority",
-  "stem": "A psychiatric nurse has four clients on mood medications. Which client should the nurse see first?",
-  "st": "Check any drug level against its ceiling first.",
-  "src": "Ch 55 S15, S16",
+  "fx": "Seizure is a bupropion adverse effect",
+  "stem": "Harvey, 55, taking bupropion for smoking cessation, has his first seizure. He has no seizure history. Which conclusion should the nurse draw?",
+  "st": "Recall the serious bupropion adverse effect.",
+  "src": "Ch 55 S15",
   "o": [
    [
-    "Osric: lithium 0.8 mEq/L (below 1.5), fine hand tremor",
-    0,
-    "A fine tremor with a safe level is a common effect."
-   ],
-   [
-    "Leif: mirtazapine, reports a bigger appetite",
-    0,
-    "Increased appetite is an expected effect."
-   ],
-   [
-    "Tamsin: bupropion started last week, restless in the evening",
-    0,
-    "Restlessness is expected early and can be addressed after the toxic client."
-   ],
-   [
-    "Bianca: lithium 1.9 mEq/L (below 1.5), new vomiting and confusion",
+    "The seizure may be an adverse effect of bupropion.",
     1,
-    "The level is toxic with symptoms; hold lithium and notify the prescriber immediately."
+    "Seizures are a listed adverse effect."
+   ],
+   [
+    "The seizure is from nicotine withdrawal.",
+    0,
+    "Nicotine withdrawal does not cause seizures here."
+   ],
+   [
+    "The seizure means he needs more bupropion.",
+    0,
+    "More drug raises risk."
+   ],
+   [
+    "Seizures are unrelated to antidepressants.",
+    0,
+    "Bupropion lists seizures."
    ]
   ]
  }
