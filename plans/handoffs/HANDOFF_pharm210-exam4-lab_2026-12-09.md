@@ -25,3 +25,12 @@
 - play_sim2.py fixed and passing (28 modules both sizes, KEYBOARD FAILS []): added pharm210/tools/_serve.py (scripts were importing ../tools/_serve.py, which serves the NURS 316 page), bowtie answers in ANSQ, same-hash route() in kbd test.
 - play_mock_crash.py and play_nav.py still 316-era (BM_SCORED etc.); fail identically on live 94262c3. Not regressions; rewrite if needed.
 - Next: Lia checks V7 (Settings > Copy protection now asks for password). After the 12/10 exam: merge into main (needs permission). Commit trailer on f0b4741 names the earlier session id by mistake.
+
+## Update 12/10 ~04:20 ET (scheduled resume, same seq)
+- Found drift: live 1796868956-3eeb (Listen podcast, published ~02:15 UTC) was built from an uncommitted merge; branch pharm210-takeover lacked the full build, and the Back bar + 8-part "Teach me" podcast list existed only on the live page.
+- Recovered: merged lbc/cool-volta-d6dkzc + pharm210-takeover (bank conflicts -> takeover side, matches live per item), extracted mod_nav_backbar.js and the live mod_podcast.js from the page (9194bd2).
+- Fixed (dc99e40): Listen-to-this-topic opened the wrong Part (map still for old 4 episodes); how-to card named removed episodes; check.js stubs for new modules; tools/play_smoke.py added.
+- PUBLISHED V20 1796894318-c291 (index.html only). Smoke: 33 views x 2 sizes, 0 errors, 0 overflow; podFor map verified.
+- All of this is on branch lbc/great-hawking-cxce5q (this session can only push there). main and pharm210-takeover are behind; merge into main needs Lia's permission.
+- Open: 83 NEAR pairs in check.js (blueprint rewrites); old ep00-ep10 audio still hosted but unlisted (Lia's 12/10 choice? not confirmed); desktop/downloads capabilities undeclared (cram save).
+- Next: Lia's exam is today. After it: merge branch into main with her OK; near-dup cleanup only if the lab is reused.
